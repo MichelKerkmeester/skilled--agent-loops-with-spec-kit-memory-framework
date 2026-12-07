@@ -1,0 +1,11 @@
+# Rendered by skilled bots from com.skilled.bots.acme-tool.digest.0.plist. Change it with bots schedule install, never by hand.
+[Unit]
+Description=skilled bots schedule com.skilled.bots.acme-tool.digest.0
+
+[Timer]
+OnActiveSec=900s
+OnUnitActiveSec=900s
+Unit=com.skilled.bots.acme-tool.digest.0.service
+
+[Install]
+WantedBy=timers.target

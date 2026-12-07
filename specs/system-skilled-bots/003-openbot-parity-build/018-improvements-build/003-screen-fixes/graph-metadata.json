@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/003-screen-fixes",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/003-screen-fixes",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "screen fixes",
+      "phase 3 screen fixes",
+      "chat tab and screen failures",
+      "screen fixes plan",
+      "screen fixes tasks",
+      "screen fixes acceptance criteria",
+      "screen fixes goal",
+      "screen fixes implementation summary"
+    ],
+    "key_topics": [
+      "screen",
+      "phase",
+      "chat",
+      "tab",
+      "failures",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal",
+      "implementation",
+      "summary"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/crates/bots-tui/src/state.rs",
+      ".skilled/crates/bots-tui/tests/chat.rs",
+      ".skilled/crates/bots-tui/src/keys.rs",
+      ".skilled/crates/bots-tui/README.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts",
+      "evidence/review.md",
+      ".skilled/bin/bots.cjs",
+      ".skilled/crates/bots-tui/src/cli.rs",
+      ".skilled/crates/bots-tui/src/model.rs",
+      ".skilled/crates/bots-tui/src/lib.rs",
+      ".skilled/crates/bots-tui/src/app.rs",
+      ".skilled/crates/bots-tui/src/terminal.rs",
+      ".skilled/crates/bots-tui/design/chat-mockups.md",
+      ".skilled/crates/bots-tui/design/mockups.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "state.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/state.rs",
+        "source": "derived"
+      },
+      {
+        "name": "chat.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/tests/chat.rs",
+        "source": "derived"
+      },
+      {
+        "name": "keys.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/keys.rs",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/crates/bots-tui/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "channel-whatsapp.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "cli.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/cli.rs",
+        "source": "derived"
+      },
+      {
+        "name": "model.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/model.rs",
+        "source": "derived"
+      },
+      {
+        "name": "lib.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/lib.rs",
+        "source": "derived"
+      },
+      {
+        "name": "app.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/app.rs",
+        "source": "derived"
+      },
+      {
+        "name": "terminal.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/terminal.rs",
+        "source": "derived"
+      },
+      {
+        "name": "chat-mockups.md",
+        "kind": "doc",
+        "path": ".skilled/crates/bots-tui/design/chat-mockups.md",
+        "source": "derived"
+      },
+      {
+        "name": "mockups.md",
+        "kind": "doc",
+        "path": ".skilled/crates/bots-tui/design/mockups.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Eleven screen findings were deferred, so the chat tab loses its place and the screen can draw wrong data",
+    "created_at": "2026-11-29T18:40:58Z",
+    "last_save_at": "2026-12-03T16:05:12.932Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:9e0b90b7902718e4868c5bbe4918cf5674a38ff3da1f6de696efd4ef7ec3cd82",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "defc86c1cc089b3ba1ca0cbb3e987af45f9d300883405bda88bcef02b83db152",
+      "plan.md": "a3dad1b3c2ae26dfae6fc5e7e24b3dd6f7d7a2a35d00a1124b4dbaa9db6864bd",
+      "tasks.md": "96a8969ce563f9d0fdd7688fba6caea52702953fdb7825f2a61298d49fbbea14",
+      "implementation-summary.md": "cc4d22181fc98f5dd9e94f779391455cc4dfd039423eec7a3c7b48718ce04d0c"
+    },
+    "last_active_at": null
+  }
+}

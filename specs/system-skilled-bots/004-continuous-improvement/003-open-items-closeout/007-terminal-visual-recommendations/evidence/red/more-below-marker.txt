@@ -1,0 +1,45 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running tests/chat.rs (target/debug/deps/chat-f2bba2e1178df160)
+
+running 2 tests
+test a_reply_that_fits_draws_no_more_below_marker ... ok
+test a_reply_taller_than_the_pane_says_more_is_below ... FAILED
+
+failures:
+
+---- a_reply_taller_than_the_pane_says_more_is_below stdout ----
+
+thread 'a_reply_taller_than_the_pane_says_more_is_below' (290915592) panicked at tests/chat.rs:2683:28:
+no more-below marker:  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago 
+ ╭─ hello · 3 messages ───────────────────────────────────────────────────────╮ 
+ │   ↑ 2 earlier messages · PgUp                                              │ 
+ │                                                                            │ 
+ │ • tall line 01                                                             │ 
+ │   tall line 02                                                             │ 
+ │   tall line 03                                                             │ 
+ │   tall line 04                                                             │ 
+ │   tall line 05                                                             │ 
+ │   tall line 06                                                             │ 
+ │   tall line 07                                                             │ 
+ │   tall line 08                                                             │ 
+ │   tall line 09                                                             │ 
+ │   tall line 10                                                             │ 
+ │   tall line 11                                                             │ 
+ │   tall line 12                                                             │ 
+ │   tall line 13                                                             │ 
+ │   tall line 14                                                             │ 
+ │                                                                            │ 
+ │ ───────────────────────────────────────────────────────────────── hello ── │ 
+ │ ❯ Enter to type                                                            │ 
+ │ ────────────────────────────────────────────────────────────────────────── │ 
+ ╰────────────────────────────────────────────────────────────────────────────╯ 
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit   
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    a_reply_taller_than_the_pane_says_more_is_below
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 162 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test chat`

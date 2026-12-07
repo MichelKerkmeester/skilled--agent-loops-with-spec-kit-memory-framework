@@ -1,0 +1,9 @@
+$ cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml
+# ran: ( cd "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.Z3AsdOksOK/clone" && cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml )
+   Compiling bots-tui v0.1.0 (/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.Z3AsdOksOK/clone/.skilled/crates/bots-tui)
+    Finished `release` profile [optimized] target(s) in 3.39s
+exit=0
+$ .skilled/crates/bots-tui/target/release/bots-ui --version
+# ran: crun .skilled/crates/bots-tui/target/release/bots-ui --version
+bots-ui 0.1.0 contract 1
+exit=0

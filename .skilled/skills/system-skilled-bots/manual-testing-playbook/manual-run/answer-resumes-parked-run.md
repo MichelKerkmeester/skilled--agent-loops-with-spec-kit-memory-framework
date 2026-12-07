@@ -1,7 +1,7 @@
 ---
 title: "BOT-015 -- Answering a needs-you item resumes the parked run"
 description: "This scenario validates the answer path for `BOT-015`. It focuses on `bots answer` queueing one resume request, a repeated answer staying a duplicate and the drain running the resumed bot to completion."
-version: 1.0.0.0
+version: 1.0.3.0
 ---
 
 # BOT-015 -- Answering a needs-you item resumes the parked run
@@ -40,7 +40,7 @@ Operators run the exact prompt and command sequence for `BOT-015` and confirm th
 
 - Prompt: `Answer my bot's question with keep it and let it finish the job.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. The drain dispatches the resumed run, so this applies to it too. Keep those words out of bot ids, temp paths, the answer text and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. The drain dispatches the resumed run, so this applies to it too. Keep those words out of bot ids, temp paths, the answer text and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. `STUB:park-edit=parked-note.txt` writes that file and asks on the first run. On a run whose prompt carries the answer, it checks the file is still there and writes `parked-note.txt.resumed`.
 
@@ -87,7 +87,7 @@ rm -rf "$W" && unset -f pbots records
 - Drain: one line `<request id> ran` and `exit=0`.
 - Both files exist in the checkout.
 - Inbox: `bots: no open or expired needs-you items`.
-- `records` prints two `pb-park` lines: the parked run with `blockedStop` and the resumed run with `converged`.
+- `records` prints two `pb-park` lines: the parked run with `awaiting-decision` and the resumed run with `converged`.
 
 ### Evidence
 
@@ -124,7 +124,7 @@ Every command's output with its exit, the extracted item id, the `ls` result and
 | `.skilled/skills/system-skilled-bots/runtime/lib/answer.ts` | Records the answer, then queues one resume request |
 | `.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts` | Claims and runs the resume request |
 | `.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts` | Builds the resumed prompt with the answer |
-| `.skilled/skills/system-skilled-bots/bots-run/references/run-queue-and-answer.md` | The run mode's answer reference |
+| `.skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md` | The run mode's answer reference |
 | `.skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts` | Automated answer coverage |
 | `.skilled/skills/system-skilled-bots/runtime/tests/resume.vitest.ts` | Automated resume coverage |
 

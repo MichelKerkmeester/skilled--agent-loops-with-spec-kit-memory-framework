@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/007-terminal-visual-recommendations",
+  "spec_folder": "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/007-terminal-visual-recommendations",
+  "parent_id": "system-skilled-bots/004-continuous-improvement/003-open-items-closeout",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "terminal visual recommendations",
+      "phase 7 terminal visual recommendations",
+      "terminal visual recommendations plan",
+      "terminal visual recommendations tasks",
+      "terminal visual recommendations acceptance",
+      "terminal visual recommendations goal",
+      "terminal visual recommendations implementation summary"
+    ],
+    "key_topics": [
+      "terminal",
+      "visual",
+      "recommendations",
+      "phase",
+      "plan",
+      "tasks",
+      "acceptance",
+      "goal",
+      "implementation",
+      "summary",
+      "screen",
+      "drew"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      "evidence/red/interposer-slow-split-and-unasked.txt",
+      "evidence/red/crossterm-scheme-report-wedge.txt",
+      "tests/README.md",
+      "evidence/red-runs.md",
+      "evidence/scenario-runs.md",
+      "evidence/red/interposer-pty.txt",
+      "evidence/red/osc11-upper-case-late-answer.txt",
+      "evidence/red/theme-follow.txt",
+      "evidence/red/r2-esc-then-sequence.txt",
+      "evidence/red/r2-late-pause-answer.txt",
+      "evidence/red/r2-panic-while-lent.txt",
+      "evidence/red/r2-pause-prefix-and-copy-cases.txt",
+      "evidence/red/r2-teardown-each-alone.txt",
+      "evidence/red/r3-pause-drops-prefix.txt"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "interposer-slow-split-and-unasked.txt",
+        "kind": "file",
+        "path": "evidence/red/interposer-slow-split-and-unasked.txt",
+        "source": "derived"
+      },
+      {
+        "name": "crossterm-scheme-report-wedge.txt",
+        "kind": "file",
+        "path": "evidence/red/crossterm-scheme-report-wedge.txt",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "tests/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "red-runs.md",
+        "kind": "doc",
+        "path": "evidence/red-runs.md",
+        "source": "derived"
+      },
+      {
+        "name": "scenario-runs.md",
+        "kind": "doc",
+        "path": "evidence/scenario-runs.md",
+        "source": "derived"
+      },
+      {
+        "name": "interposer-pty.txt",
+        "kind": "file",
+        "path": "evidence/red/interposer-pty.txt",
+        "source": "derived"
+      },
+      {
+        "name": "osc11-upper-case-late-answer.txt",
+        "kind": "file",
+        "path": "evidence/red/osc11-upper-case-late-answer.txt",
+        "source": "derived"
+      },
+      {
+        "name": "theme-follow.txt",
+        "kind": "file",
+        "path": "evidence/red/theme-follow.txt",
+        "source": "derived"
+      },
+      {
+        "name": "r2-esc-then-sequence.txt",
+        "kind": "file",
+        "path": "evidence/red/r2-esc-then-sequence.txt",
+        "source": "derived"
+      },
+      {
+        "name": "r2-late-pause-answer.txt",
+        "kind": "file",
+        "path": "evidence/red/r2-late-pause-answer.txt",
+        "source": "derived"
+      },
+      {
+        "name": "r2-panic-while-lent.txt",
+        "kind": "file",
+        "path": "evidence/red/r2-panic-while-lent.txt",
+        "source": "derived"
+      },
+      {
+        "name": "r2-pause-prefix-and-copy-cases.txt",
+        "kind": "file",
+        "path": "evidence/red/r2-pause-prefix-and-copy-cases.txt",
+        "source": "derived"
+      },
+      {
+        "name": "r2-teardown-each-alone.txt",
+        "kind": "file",
+        "path": "evidence/red/r2-teardown-each-alone.txt",
+        "source": "derived"
+      },
+      {
+        "name": "r3-pause-drops-prefix.txt",
+        "kind": "file",
+        "path": "evidence/red/r3-pause-drops-prefix.txt",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The screen drew five bands with no edges between its parts, counted one question in three places and lost the bots column on every laptop width below 132 columns",
+    "created_at": "2026-12-05T14:20:22Z",
+    "last_save_at": "2026-12-06T17:25:33.047Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:c7e5c440e3a225028fa4cfffdc582593614848329a7fe9780f568864bcdbff63",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "db8456e58c18c965a5c74cd74368423f51f979d34b32ad5f7ab0732d5115ce70",
+      "plan.md": "9461d28be98bc0df39e08beb8e0d43ab56d8ae06d7b76fb3f34963b36a777521",
+      "tasks.md": "e1a6fd3ba50ed7d8a4855fbfd954f15c0357cd0e136097aadc3b515b4b0a831a",
+      "implementation-summary.md": "68e8346f17ee1ac74e9f64dbedad4fc34c6e46d5a547a46de873a5abb430420e"
+    },
+    "last_active_at": null
+  }
+}

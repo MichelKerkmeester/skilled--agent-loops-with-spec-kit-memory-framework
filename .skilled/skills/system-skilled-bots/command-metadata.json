@@ -1,17 +1,19 @@
 [
   {
-    "command": "/bots:author",
-    "ownerMode": "author",
-    "description": "Write or edit a bot's BOT.md from the template, then hand the check to /doctor:bots. :auto/:confirm.",
-    "argumentHint": "<bot-id> [--repo <path>] [:auto|:confirm]",
+    "command": "/bots:create",
+    "ownerMode": "skilled-bot-creation",
+    "description": "Write or edit a bot's BOT.md from the template or a recipe, then hand the check to /doctor:bots. :auto/:confirm.",
+    "argumentHint": "<bot-id> [--repo <path>] [--recipe <name>] [:auto|:confirm]",
     "mutating": "mutates",
     "gate3_location": "bots/<bot-id>/BOT.md in the consumer repository named by --repo",
     "userIntent": {
-      "job": "I want to write or change a bot definition and know it passes the checker before anything runs it.",
+      "job": "I want to write or change a bot definition, or start one from a recipe, and know it passes the checker before anything runs it.",
       "ownedSignals": [
         "author a bot",
         "write a bot",
-        "new bot.md"
+        "new bot.md",
+        "make a workflow",
+        "bot recipe"
       ]
     },
     "choreography": [
@@ -23,19 +25,19 @@
       },
       {
         "order": 2,
-        "skill": "bots-author",
-        "resource": ".skilled/skills/system-skilled-bots/bots-author/SKILL.md",
-        "action": "load the author mode contract, then apply its workflow to $ARGUMENTS"
+        "skill": "skilled-bot-creation",
+        "resource": ".skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md",
+        "action": "load the create mode contract, then apply its workflow to $ARGUMENTS"
       },
       {
         "order": 3,
-        "skill": "bots-author",
-        "resource": ".skilled/commands/bots/assets/bots-author-presentation.txt",
+        "skill": "skilled-bot-creation",
+        "resource": ".skilled/commands/bots/assets/bots-create-presentation.txt",
         "action": "load the presentation contract before showing any setup question or result"
       }
     ],
     "discriminator": {
-      "whenToUse": "The request names the author mode of a file-defined bot.",
+      "whenToUse": "The request names the create mode of a file-defined bot.",
       "preferSiblingWhen": [
         {
           "sibling": "/bots:run",
@@ -46,9 +48,9 @@
   },
   {
     "command": "/bots:run",
-    "ownerMode": "run",
-    "description": "Start a bot run, queue or drain bot run requests, or answer a needs-you item. :auto/:confirm.",
-    "argumentHint": "<bot-id|drain|enqueue <bot-id> --source <name> --key <key>|answer <item-id> <text>> [--repo <path>] [:auto|:confirm]",
+    "ownerMode": "skilled-bot-execution",
+    "description": "Run, queue or drain runs, answer an item, chat, manage channels, remember or propose a skill. :auto/:confirm.",
+    "argumentHint": "<bot-id|drain|enqueue <bot-id> --source <name> --key <key>|answer|chat|channel|remember|skill propose> [--as <name>] [--repo <path>] [:auto|:confirm]",
     "mutating": "mutates",
     "gate3_location": "the run record under the user-level state root, and the consumer checkout when a shared-isolation run edits files",
     "ask_first": [
@@ -60,7 +62,11 @@
       "ownedSignals": [
         "run the bot",
         "drain the bot queue",
-        "answer the bot"
+        "answer the bot",
+        "chat with the bot",
+        "manage bot channels",
+        "remember for the bot",
+        "propose a bot skill"
       ]
     },
     "choreography": [
@@ -72,13 +78,13 @@
       },
       {
         "order": 2,
-        "skill": "bots-run",
-        "resource": ".skilled/skills/system-skilled-bots/bots-run/SKILL.md",
+        "skill": "skilled-bot-execution",
+        "resource": ".skilled/skills/system-skilled-bots/skilled-bot-execution/SKILL.md",
         "action": "load the run mode contract, then apply its workflow to $ARGUMENTS"
       },
       {
         "order": 3,
-        "skill": "bots-run",
+        "skill": "skilled-bot-execution",
         "resource": ".skilled/commands/bots/assets/bots-run-presentation.txt",
         "action": "load the presentation contract before showing any setup question or result"
       }
@@ -95,9 +101,9 @@
   },
   {
     "command": "/bots:schedule",
-    "ownerMode": "schedule",
-    "description": "Install or remove a cron bot's launchd schedule, or enable, disable, pause or resume a bot. :auto/:confirm.",
-    "argumentHint": "<install|uninstall|enable|disable|pause|resume> <bot-id> [--repo <path>] [:auto|:confirm]",
+    "ownerMode": "skilled-bot-scheduling",
+    "description": "Preview, install or remove a cron bot's schedule or a listener, daemon, tunnel, intake or drain job, or enable, disable, pause or resume a bot. :auto/:confirm.",
+    "argumentHint": "<preview|install|uninstall|enable|disable|pause|resume> <bot-id|drain|listen:<channel>|daemon:signal|tunnel:whatsapp|intake:<provider>> [--repo <path>] [--full-access] [--port <n>] [--team <id>] [:auto|:confirm]",
     "mutating": "mutates",
     "gate3_location": "a launchd agent under ~/Library/LaunchAgents and control state under the user-level state root",
     "ask_first": [
@@ -105,10 +111,11 @@
       "outside-repo"
     ],
     "userIntent": {
-      "job": "I want a cron bot on its launchd schedule, held or released, or taken off it.",
+      "job": "I want to preview a cron bot's fire times, or put it on its launchd schedule, held or released, or take it off.",
       "ownedSignals": [
         "schedule a bot",
         "bot schedule",
+        "preview a bot schedule",
         "pause the bot"
       ]
     },
@@ -121,13 +128,13 @@
       },
       {
         "order": 2,
-        "skill": "bots-schedule",
-        "resource": ".skilled/skills/system-skilled-bots/bots-schedule/SKILL.md",
+        "skill": "skilled-bot-scheduling",
+        "resource": ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md",
         "action": "load the schedule mode contract, then apply its workflow to $ARGUMENTS"
       },
       {
         "order": 3,
-        "skill": "bots-schedule",
+        "skill": "skilled-bot-scheduling",
         "resource": ".skilled/commands/bots/assets/bots-schedule-presentation.txt",
         "action": "load the presentation contract before showing any setup question or result"
       }
@@ -144,9 +151,9 @@
   },
   {
     "command": "/bots:status",
-    "ownerMode": "status",
-    "description": "Read installed bots, last runs, deliveries and the needs-you inbox. Read-only. :auto/:confirm.",
-    "argumentHint": "[status|inbox] [--json] [--all] [--repo <path>] [:auto|:confirm]",
+    "ownerMode": "skilled-bot-status",
+    "description": "Read installed bots, last runs, deliveries, activity, routines and needs-you items. Read-only. :auto/:confirm.",
+    "argumentHint": "[status|activity|inbox|routines] [--json] [--all] [--repo <path>] [:auto|:confirm]",
     "mutating": "read-only",
     "gate3_location": "n/a: reads only; --rebuild rewrites the status index under the user-level state root",
     "userIntent": {
@@ -154,7 +161,9 @@
       "ownedSignals": [
         "bot status",
         "bot inbox",
-        "which bots are installed"
+        "which bots are installed",
+        "bot activity",
+        "bot routines"
       ]
     },
     "choreography": [
@@ -166,13 +175,13 @@
       },
       {
         "order": 2,
-        "skill": "bots-status",
-        "resource": ".skilled/skills/system-skilled-bots/bots-status/SKILL.md",
+        "skill": "skilled-bot-status",
+        "resource": ".skilled/skills/system-skilled-bots/skilled-bot-status/SKILL.md",
         "action": "load the status mode contract, then apply its workflow to $ARGUMENTS"
       },
       {
         "order": 3,
-        "skill": "bots-status",
+        "skill": "skilled-bot-status",
         "resource": ".skilled/commands/bots/assets/bots-status-presentation.txt",
         "action": "load the presentation contract before showing any setup question or result"
       }

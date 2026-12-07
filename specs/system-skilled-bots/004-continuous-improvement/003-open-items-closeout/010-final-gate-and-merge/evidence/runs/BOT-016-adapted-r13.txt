@@ -1,0 +1,31 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub bash /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/BOT-016-adapted-r13/block.sh (tmux -L bp-BOT-016-adapted-r13, detached)
+ENV:
+COLORTERM=truecolor
+EXECUTOR=stub
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-016-adapted-r13,87037,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+pi: /Users/michelkerkmeester/.local/bin/pi
+1
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.1VEoupYdNB
+pi shim: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.1VEoupYdNB/pibin/pi
+[executor-audit] child stdout 97 bytes, not echoed
+Warning: No project session found with id 'f11f4893-1194-4f8b-9fe3-169484ec12a9'; creating a new session with that id.
+Warning: No models match pattern "opencode-go/hy4-flash-free"
+bots: pb-tree run 20261207T064203Z-c3917aaf completed
+exit=0
+20261207T064203Z-c3917aaf | pb-tree | converged | null | [{"channel":"local-only","target":"local","state":"not-attempted","evidence":null}] | /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.1VEoupYdNB/wt/001-bot-pb-tree | {"postureSource":"definition","baseCommit":"7c0cc44329e389aaa57e135be8a6459fbb34ace1","links":[],"createdDirs":[],"setupMs":293,"disposition":"removed","keptReason":null,"detail":"base from env"}
+/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.1VEoupYdNB/checkout  7c0cc44 [main]
+SCENARIO-DONE exit=0

@@ -1,0 +1,11 @@
+     × names each target with its file, size and SHA-256 beside the contract 4ms
+     × maps the two macOS machines to their targets and anything else to none 0ms
+     × passes matching bytes and refuses a changed byte, a missing target, a bad checksum and another contract 1ms
+     × downloads from a release folder, verifies and installs an executable binary, and writes nothing on a refusal 1ms
+     × runs as the release step: manifest writes the file and verify exits 0 on a match and 4 on a mismatch 22ms
+     × asks one typed yes naming the download, the check and the place, then installs the verified binary 1ms
+     × downloads nothing on a no, without a terminal, inside a bot run or on a machine with no release 1ms
+     × refuses a release built for another contract and keeps the old binary 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  8 failed (8)

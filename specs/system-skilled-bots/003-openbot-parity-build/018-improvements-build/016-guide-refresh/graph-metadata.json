@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/016-guide-refresh",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/016-guide-refresh",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "guide refresh",
+      "phase 16 guide refresh",
+      "guides describe the 018 build",
+      "guide refresh plan",
+      "guide refresh tasks",
+      "guide refresh acceptance criteria",
+      "guide refresh goal",
+      "guide refresh implementation summary"
+    ],
+    "key_topics": [
+      "guide",
+      "refresh",
+      "phase",
+      "guides",
+      "describe",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal",
+      "implementation",
+      "summary"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/INSTALL-GUIDE.md",
+      ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/scenario-inventory.md",
+      ".skilled/commands/bots/create.md",
+      "scratch/delta.md",
+      "scratch/runs/pairs.sh",
+      "evidence/flag-exclusions.md",
+      "evidence/example-runs.md",
+      "scratch/runs/user-8.sh",
+      "scratch/runs/fixes-user.sh",
+      "evidence/voice.md",
+      "evidence/claim-review.md",
+      "scratch/delta-user-4-5.md",
+      "scratch/delta-user-7.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "INSTALL-GUIDE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/INSTALL-GUIDE.md",
+        "source": "derived"
+      },
+      {
+        "name": "USER-GUIDE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+        "source": "derived"
+      },
+      {
+        "name": "scenario-inventory.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/scenario-inventory.md",
+        "source": "derived"
+      },
+      {
+        "name": "create.md",
+        "kind": "doc",
+        "path": ".skilled/commands/bots/create.md",
+        "source": "derived"
+      },
+      {
+        "name": "delta.md",
+        "kind": "doc",
+        "path": "scratch/delta.md",
+        "source": "derived"
+      },
+      {
+        "name": "pairs.sh",
+        "kind": "script",
+        "path": "scratch/runs/pairs.sh",
+        "source": "derived"
+      },
+      {
+        "name": "flag-exclusions.md",
+        "kind": "doc",
+        "path": "evidence/flag-exclusions.md",
+        "source": "derived"
+      },
+      {
+        "name": "example-runs.md",
+        "kind": "doc",
+        "path": "evidence/example-runs.md",
+        "source": "derived"
+      },
+      {
+        "name": "user-8.sh",
+        "kind": "script",
+        "path": "scratch/runs/user-8.sh",
+        "source": "derived"
+      },
+      {
+        "name": "fixes-user.sh",
+        "kind": "script",
+        "path": "scratch/runs/fixes-user.sh",
+        "source": "derived"
+      },
+      {
+        "name": "voice.md",
+        "kind": "doc",
+        "path": "evidence/voice.md",
+        "source": "derived"
+      },
+      {
+        "name": "claim-review.md",
+        "kind": "doc",
+        "path": "evidence/claim-review.md",
+        "source": "derived"
+      },
+      {
+        "name": "delta-user-4-5.md",
+        "kind": "doc",
+        "path": "scratch/delta-user-4-5.md",
+        "source": "derived"
+      },
+      {
+        "name": "delta-user-7.md",
+        "kind": "doc",
+        "path": "scratch/delta-user-7.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Both guides must describe what 018 built, and today they do not",
+    "created_at": "2026-11-29T18:41:11Z",
+    "last_save_at": "2026-12-02T20:08:13.005Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:402bb6a5baa476d997ca0900a40314c0adbed307c629c5513a643bffaa96f36d",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "440322219c058aa5d3584ddabbf990fddf8ddcc46e9df3debe3a9654c1771985",
+      "plan.md": "20d87ca7fde4c3883195365834d1811eb0dabf719f106a37c44c55629a2ce619",
+      "tasks.md": "64ab92ced21ffa87268468c8030ee5f7a4ccc67209e2f054d343edc91bbd196d",
+      "implementation-summary.md": "0ad9ef865d00ae829d03162daf87b5738be97109199e29076ce9e7171783f64b"
+    },
+    "last_active_at": null
+  }
+}

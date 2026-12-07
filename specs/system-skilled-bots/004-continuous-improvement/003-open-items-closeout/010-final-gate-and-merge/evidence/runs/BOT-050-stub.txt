@@ -1,0 +1,36 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub bash /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/BOT-050-stub/block.sh (tmux -L bp-BOT-050-stub, detached)
+ENV:
+COLORTERM=truecolor
+EXECUTOR=stub
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.pi/agent/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/.local/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.local/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin:/Users/michelkerkmeester/.lmstudio/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-050-stub,38170,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.qZnSZMNxWS
+entryCount: 52 byteCount: 3579
+before: 7f923a20191ec33717dbb7c2ed76c2e4461c3610a931d29227e252d296a4ecab
+bots: memory-full: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.qZnSZMNxWS/state/memory/shared.md (52 entries, 3579 bytes), free a line with bots remember --forget <entry-id>
+exit=4
+after: 7f923a20191ec33717dbb7c2ed76c2e4461c3610a931d29227e252d296a4ecab
+unchanged
+bots: memory-entry-too-long: 401
+exit=2
+700 /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.qZnSZMNxWS/state/memory
+600 /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.qZnSZMNxWS/state/memory/shared.md
+bots: bot-id-invalid: ../escape
+exit=2
+bots: bot-id-invalid: pb ask
+exit=2
+entryCount: 52
+SCENARIO-DONE exit=0

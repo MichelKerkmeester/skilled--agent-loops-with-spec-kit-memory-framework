@@ -24,6 +24,7 @@ Each row below is one run folder. Rows are written by the benchmark harness at t
 
 | Executed | Folder | Runtime | Result | Verdict | Source |
 |---|---|---|---|---|---|
+| 2026-11-28 | [`2026-11-28--manual-testing-playbook--executor-audit/`](./2026-11-28--manual-testing-playbook--executor-audit/README.md) | Mistral Vibe deepseek-flash workers on macOS, node 26, no tty | 2 PASS, 1 FAIL | **FAIL** | `source.md` in the run folder |
 | 2026-07-21 | [`compiled-routing/2026-07-21--real--luna-high`](./compiled-routing/2026-07-21--real--luna-high/) | skill-benchmark | complete | PASS | [`source.md`](./compiled-routing/2026-07-21--real--luna-high/source.md) |
 | 2026-07-21 | [`compiled-routing/2026-07-21--verify--luna-high`](./compiled-routing/2026-07-21--verify--luna-high/) | skill-benchmark | complete | PASS | [`source.md`](./compiled-routing/2026-07-21--verify--luna-high/source.md) |
 | 2026-07-21 | [`compiled-routing/2026-07-21--playbook-verify--sonnet`](./compiled-routing/2026-07-21--playbook-verify--sonnet/) | skill-benchmark | complete | UNKNOWN | [`source.md`](./compiled-routing/2026-07-21--playbook-verify--sonnet/source.md) |

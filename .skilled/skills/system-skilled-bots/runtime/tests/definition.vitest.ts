@@ -1,10 +1,20 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: BOT.md Definition Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// These tests prove that a BOT.md definition parses from its worked shapes and
+// that a rejected definition names each defect. They also prove that isolation
+// resolves, that the author template parses once its placeholder id is filled,
+// that executor bounds are checked and that the memory key and the skills list
+// are carried.
+
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
 import { executorConfigSchema } from '../../../system-deep-loop/runtime/lib/deep-loop/executor-config.js';
-import { DEFAULT_BUDGET, DEFAULT_RUNTIME, checkExecutorBounds, parseDefinition, readDefinition, resolveIsolation } from '../lib/definition.js';
+import { DEFAULT_BUDGET, DEFAULT_RUNTIME, EVENT_SOURCES, TRIGGER_KINDS, checkExecutorBounds, parseDefinition, parseTrigger, readDefinition, resolveIsolation } from '../lib/definition.js';
 import { defaultRepoConfig } from '../lib/repo-config.js';
 
 const FIXTURES = join(import.meta.dirname, 'fixtures');
@@ -37,16 +47,61 @@ describe('worked shapes', () => {
     if (!result.ok) throw new Error(result.reason);
     expect(result.value).toEqual({
       id: 'tidy-notes',
+      alias: null,
       trigger: { kind: 'manual' },
+      routine: null,
       runtime: { kind: 'native' },
       budget: DEFAULT_BUDGET,
       enabled: true,
+      memory: true,
+      cursor: false,
+      recovery: false,
+      skills: [],
       delivery: { mode: 'targets', targets: [], onFailure: null },
-      posture: { isolation: null, sandbox: null, secrets: null },
+      posture: { isolation: null, sandbox: null, secrets: null, apps: null },
       precheck: null,
+      postcheck: null,
+      stallMinutes: null,
       specFolder: null,
       body: 'Tidy the notes folder when asked.',
     });
+  });
+
+  it('carries the routine block and derives the trigger', () => {
+    const text = [
+      '---',
+      'id: nightly-report',
+      'routine:',
+      '  what: the nightly report',
+      '  starts:',
+      '    - {kind: cron, expression: "0 2 * * *"}',
+      '  does: act',
+      '  until: the report is filed',
+      '  until_check: test -f reports/nightly.md',
+      'runtime: {kind: cli-codex}',
+      'isolation: shared',
+      '---',
+      'Write the nightly report.',
+    ].join('\n');
+
+    const result = parseDefinition(text);
+    if (!result.ok) throw new Error(result.reason);
+    expect(result.value.trigger).toEqual({ kind: 'cron', expression: '0 2 * * *' });
+    expect(result.value.routine).toEqual({
+      what: 'the nightly report',
+      starts: [{ kind: 'cron', expression: '0 2 * * *' }],
+      does: 'act',
+      until: 'the report is filed',
+      untilCheck: 'test -f reports/nightly.md',
+    });
+    expect(result.value.delivery).toEqual({ mode: 'targets', targets: [], onFailure: null });
+
+    const conflicted = text.replace('id: nightly-report', 'id: nightly-report\ntrigger: {kind: manual}');
+    expect(parseDefinition(conflicted)).toMatchObject({ ok: false, reason: 'routine-trigger-conflict' });
+
+    const told = parseDefinition(text.replace('does: act', 'does: tell'));
+    if (!told.ok) throw new Error(told.reason);
+    expect(told.value.delivery).toEqual({ mode: 'local-only' });
   });
 });
 
@@ -107,7 +162,7 @@ describe('resolveIsolation', () => {
   it('takes the repository default, and the definition over it', () => {
     const config = { ...defaultRepoConfig(), defaultIsolation: 'shared' as const };
     expect(resolveIsolation(manual(), config)).toEqual({ ok: true, value: 'shared' });
-    const declared = { ...manual(), posture: { isolation: 'worktree' as const, sandbox: null, secrets: null } };
+    const declared = { ...manual(), posture: { isolation: 'worktree' as const, sandbox: null, secrets: null, apps: null } };
     expect(resolveIsolation(declared, config)).toEqual({ ok: true, value: 'worktree' });
   });
 });
@@ -122,6 +177,12 @@ describe('author template', () => {
 
   it('fails as written, so an unfilled template never runs', () => {
     expect(parseDefinition(readFileSync(TEMPLATE, 'utf8'))).toMatchObject({ ok: false, reason: 'id-invalid' });
+  });
+
+  it('names the three shapes a routine start list takes', () => {
+    const text = readFileSync(TEMPLATE, 'utf8').replace(/\n# ?/g, ' ');
+    expect(text).toContain('one start, several cron starts or one cron start beside one event start');
+    expect(text).not.toContain('its one start');
   });
 });
 
@@ -140,5 +201,183 @@ describe('checkExecutorBounds', () => {
     expect(checkExecutorBounds({ runtime: { ...DEFAULT_RUNTIME }, budget: { ...DEFAULT_BUDGET, timeoutSeconds: ceiling } }).ok).toBe(true);
     expect(checkExecutorBounds({ runtime: { ...DEFAULT_RUNTIME }, budget: { ...DEFAULT_BUDGET, timeoutSeconds: ceiling + 1 } }))
       .toMatchObject({ ok: false, reason: 'budget.timeoutSeconds-out-of-bounds' });
+  });
+});
+
+describe('memory key', () => {
+  it('boolean', () => {
+    // A cli runtime keeps the memory key the only thing the definition varies.
+    const bot = (...lines: string[]) =>
+      ['---', 'id: b', 'trigger: {kind: manual}', 'runtime: {kind: cli-codex}', ...lines, '---', 'body', ''].join('\n');
+
+    const absent = parseDefinition(bot());
+    if (!absent.ok) throw new Error(absent.reason);
+    expect(absent.value.memory).toBe(true);
+
+    const off = parseDefinition(bot('memory: false'));
+    if (!off.ok) throw new Error(off.reason);
+    expect(off.value.memory).toBe(false);
+
+    const on = parseDefinition(bot('memory: true'));
+    if (!on.ok) throw new Error(on.reason);
+    expect(on.value.memory).toBe(true);
+
+    expect(parseDefinition(bot('memory: maybe'))).toMatchObject({ ok: false, reason: 'memory-invalid' });
+    expect(parseDefinition(bot('memory: 1'))).toMatchObject({ reason: 'memory-invalid' });
+  });
+});
+
+describe('parseDefinition', () => {
+  // A cli runtime keeps the skills key the only thing the definition varies.
+  const bot = (...lines: string[]) =>
+    ['---', 'id: b', 'trigger: {kind: manual}', 'runtime: {kind: cli-codex}', ...lines, '---', 'body', ''].join('\n');
+
+  it('carries the skills list', () => {
+    const one = parseDefinition(bot('skills: [sk-code]'));
+    if (!one.ok) throw new Error(one.reason);
+    expect(one.value.skills).toEqual(['sk-code']);
+
+    const two = parseDefinition(bot('skills: [sk-code, sk-doc]'));
+    if (!two.ok) throw new Error(two.reason);
+    expect(two.value.skills).toEqual(['sk-code', 'sk-doc']);
+  });
+
+  it('defaults skills to an empty list', () => {
+    const absent = parseDefinition(bot());
+    if (!absent.ok) throw new Error(absent.reason);
+    expect(absent.value.skills).toEqual([]);
+
+    const empty = parseDefinition(bot('skills: []'));
+    if (!empty.ok) throw new Error(empty.reason);
+    expect(empty.value.skills).toEqual([]);
+  });
+
+  it('refuses a skills value that is not a list', () => {
+    expect(parseDefinition(bot('skills: sk-code'))).toMatchObject({
+      ok: false,
+      reason: 'skills-name-invalid',
+      detail: 'not a list',
+    });
+    expect(parseDefinition(bot('skills: [sk-code, sk-code]'))).toMatchObject({ ok: false, reason: 'skills-duplicate' });
+    expect(parseDefinition(bot('skills: [Sk-Code]'))).toMatchObject({ ok: false, reason: 'skills-name-invalid' });
+  });
+});
+
+describe('WF-07 event start', () => {
+  const START = '{kind: event, source: clickup, events: [taskStatusUpdated], field: {path: history_items.0.after.status, equals: "code review"}}';
+
+  function eventBot(start: string): string {
+    return [
+      '---',
+      'id: review-on-status',
+      'routine:',
+      '  what: review a task once it moves to code review',
+      '  starts:',
+      `    - ${start}`,
+      '  does: act',
+      'runtime: {kind: cli-codex}',
+      'isolation: shared',
+      '---',
+      'Review the task the event names.',
+    ].join('\n');
+  }
+
+  it('parses a ClickUp taskStatusUpdated start on the after status', () => {
+    const result = parseDefinition(eventBot(START));
+    if (!result.ok) throw new Error(result.reason);
+    const start = { kind: 'event', source: 'clickup', events: ['taskStatusUpdated'], field: { path: 'history_items.0.after.status', equals: 'code review' } };
+    expect(result.value.trigger).toEqual(start);
+    expect(result.value.routine?.starts).toEqual([start]);
+  });
+
+  it('refuses an unknown source by name', () => {
+    expect(parseDefinition(eventBot(START.replace('clickup', 'jira')))).toMatchObject({ ok: false, reason: 'routine-event-source-unknown' });
+    expect(parseTrigger({ kind: 'event', events: ['taskStatusUpdated'] })).toMatchObject({ ok: false, reason: 'routine-event-source-unknown' });
+  });
+
+  it('parses an event start declared as the top-level trigger', () => {
+    const result = parseDefinition([
+      '---',
+      'id: review-on-status',
+      'trigger: {kind: event, source: clickup, events: [taskStatusUpdated]}',
+      'runtime: {kind: cli-codex}',
+      'isolation: shared',
+      '---',
+      'Review the task the event names.',
+    ].join('\n'));
+    if (!result.ok) throw new Error(result.reason);
+    expect(result.value.trigger).toEqual({ kind: 'event', source: 'clickup', events: ['taskStatusUpdated'], field: null });
+    expect(result.value.routine).toBeNull();
+  });
+
+  it('checks the event types and the one field', () => {
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: [] })).toMatchObject({ ok: false, reason: 'trigger-events-invalid' });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: [''] })).toMatchObject({ ok: false, reason: 'trigger-events-invalid' });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a\tb'] })).toMatchObject({ ok: false, reason: 'trigger-events-invalid' });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a\nb'] })).toMatchObject({ ok: false, reason: 'trigger-events-invalid' });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['taskStatusUpdated '] })).toMatchObject({ ok: false, reason: 'trigger-events-invalid' });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'], field: { path: 'a..b', equals: 'x' } })).toMatchObject({ ok: false, reason: 'trigger-field-invalid' });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'], field: { path: 'a', equals: '' } })).toMatchObject({ ok: false, reason: 'trigger-field-invalid' });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'], field: { path: 'a', equals: 'x', extra: 1 } })).toEqual({ ok: false, reason: 'unknown-key', detail: 'trigger.field.extra' });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'], name: 'x' })).toEqual({ ok: false, reason: 'unknown-key', detail: 'trigger.name' });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: Array.from({ length: 21 }, (_, index) => `e${index}`) })).toMatchObject({ ok: false, reason: 'trigger-events-invalid' });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: Array.from({ length: 20 }, (_, index) => `e${index}`) })).toMatchObject({ ok: true });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'.repeat(129)] })).toMatchObject({ ok: false, reason: 'trigger-events-invalid' });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'.repeat(128)] })).toMatchObject({ ok: true });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'], field: { path: 'a', equals: 'x'.repeat(257) } })).toMatchObject({ ok: false, reason: 'trigger-field-invalid' });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'], field: { path: 'a', equals: 'x'.repeat(256) } })).toMatchObject({ ok: true });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'], field: { path: 'a.b.c.d.e.f.g.h.i', equals: 'x' } })).toMatchObject({ ok: false, reason: 'trigger-field-invalid' });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'], field: { path: 'a.b.c.d.e.f.g.h', equals: 'x' } })).toMatchObject({ ok: true });
+    expect(parseTrigger({ kind: 'event', source: 'clickup', events: ['a'] })).toEqual({ ok: true, value: { kind: 'event', source: 'clickup', events: ['a'], field: null } });
+  });
+
+  it('lists event among the trigger kinds and clickup as the one source', () => {
+    expect(TRIGGER_KINDS).toContain('event');
+    expect(EVENT_SOURCES).toEqual(['clickup']);
+  });
+});
+
+describe('WF-15 cursor key', () => {
+  const bot = (trigger: string, ...lines: string[]) =>
+    ['---', 'id: b', trigger, 'runtime: {kind: cli-codex}', ...lines, '---', 'body', ''].join('\n');
+
+  it('reads true or false and is false when absent', () => {
+    const absent = parseDefinition(bot('trigger: {kind: cron, expression: "0 9 * * *"}'));
+    if (!absent.ok) throw new Error(absent.reason);
+    expect(absent.value.cursor).toBe(false);
+
+    const on = parseDefinition(bot('trigger: {kind: cron, expression: "0 9 * * *"}', 'cursor: true'));
+    if (!on.ok) throw new Error(on.reason);
+    expect(on.value.cursor).toBe(true);
+
+    const off = parseDefinition(bot('trigger: {kind: cron, expression: "0 9 * * *"}', 'cursor: false'));
+    if (!off.ok) throw new Error(off.reason);
+    expect(off.value.cursor).toBe(false);
+
+    expect(parseDefinition(bot('trigger: {kind: cron, expression: "0 9 * * *"}', 'cursor: maybe'))).toMatchObject({ ok: false, reason: 'cursor-invalid' });
+    expect(parseDefinition(bot('trigger: {kind: cron, expression: "0 9 * * *"}', 'cursor: 1'))).toMatchObject({ ok: false, reason: 'cursor-invalid' });
+  });
+
+  it('refuses a cursor on a bot whose trigger is not cron', () => {
+    expect(parseDefinition(bot('trigger: {kind: manual}', 'cursor: true'))).toMatchObject({ ok: false, reason: 'cursor-needs-cron' });
+    expect(parseDefinition(bot('trigger: {kind: manual}', 'cursor: false'))).toMatchObject({ ok: true });
+
+    // The event start is the trigger, so the cron start beside it does not earn a cursor.
+    const polled = parseDefinition([
+      '---',
+      'id: b',
+      'routine:',
+      '  what: the review',
+      '  starts:',
+      '    - {kind: cron, expression: "*/30 * * * *"}',
+      '    - {kind: event, source: clickup, events: [taskStatusUpdated]}',
+      '  does: tell',
+      'cursor: true',
+      'runtime: {kind: cli-codex}',
+      '---',
+      'body',
+      '',
+    ].join('\n'));
+    expect(polled).toMatchObject({ ok: false, reason: 'cursor-needs-cron' });
   });
 });

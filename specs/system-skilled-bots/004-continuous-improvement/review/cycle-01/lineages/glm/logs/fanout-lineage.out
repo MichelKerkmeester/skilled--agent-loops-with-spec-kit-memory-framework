@@ -1,0 +1,11 @@
+All artifacts verified: 3 iterations recorded through the gateway (ledger seq 1–9), terminal-gates row present, synthesis closeout carries `stopReason: maxIterationsReached`, config status `complete`, registry shows 4/4 dimensions covered with 0 P0 / 0 P1 / 4 P2.
+
+**Lineage summary (glm, session fanout-glm-1796339596530-y6lz3k):**
+- **Iteration 1 — correctness:** empty-drain fast path proven equivalent to a full drain on an empty queue (both resolve context under `resolveEnv`); claim-sidecar protocol, retry bound, request-id binding, exit-code table and lazy loading verified clean. 2 P2: malformed drain line keeps `.json` in requestId (request-drain.ts:384); misleading `enqueue needs a bot id` refusal (bots.cjs:404).
+- **Iteration 2 — security:** zero findings; setup record/undo integrity, remove-path allowlist + sha256 gating, child-write guards, secret handling and grant-id validation all verified; 6 candidates chased to disproof with citations.
+- **Iteration 3 — traceability + maintainability:** core protocols recorded `notApplicable` with evidence — the governing packet is an unfilled scaffold (P2, GLM-I3-P2-004, downgradeTrigger to P1 on remediation planning); 1 P2: `channel-busy` message-prefix coupling (setup-steps.ts:258 ↔ channel.ts:523).
+- **Terminal gates at the stop:** evidence pass; scope fail (`findings-out-of-scope` — the packet-doc finding's primary file sits outside the six scope files); coverage fail (`coverage-too-young`). Lineage-derived verdict: **FAIL** (required gates failing at stop), recorded in `review-report.md` with a Planning Packet; per-iteration final lines: PASS ×3.
+
+Files written (all inside the lineage dir): `deep-review-config.json`, `deep-review-state.jsonl` (via gateway only), `deep-review-findings-registry.json`, `deep-review-strategy.md`, `deep-review-dashboard.md` (reducer), `iterations/iteration-001..003.md`, `deltas/iter-001..003.jsonl`, `review-report.md`, working records under `.executor-state/`, `graph-db/` coverage store. No file outside the lineage directory was created, modified, or deleted; no nested CLI/agent dispatch was used.
+
+FANOUT_LINEAGE_COMPLETE:glm

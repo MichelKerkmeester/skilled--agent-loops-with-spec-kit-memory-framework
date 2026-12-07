@@ -1,0 +1,58 @@
+== bots runtime npm test (suite-lock)
+ Test Files  90 passed (90)
+      Tests  1783 passed (1783)
+EXIT 0
+== bots runtime typecheck
+> ../../system-spec-kit/node_modules/.bin/tsc --noEmit --composite false -p tsconfig.json
+
+TC EXIT 0
+== deep-loop typecheck
+TC EXIT 0
+== deep-loop npm test (suite-lock)
+ Test Files  232 passed (232)
+      Tests  4099 passed | 11 skipped (4110)
+EXIT 0
+PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=124 categories=18 operator=118 routing_gold_excluded=6 violations=0 warnings=0
+exit=0
+
+== review r1 round
+== bots runtime npm test (suite-lock)
+ Test Files  92 passed (92)
+      Tests  1798 passed (1798)
+EXIT 0
+== bots runtime typecheck
+TC EXIT 0
+== deep-loop npm test (suite-lock)
+ Test Files  232 passed (232)
+      Tests  4100 passed | 11 skipped (4111)
+EXIT 0
+== deep-loop typecheck
+TC EXIT 0
+PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=125 categories=18 operator=119 routing_gold_excluded=6 violations=0 warnings=0
+exit=0
+
+== --no-motion passthrough
+== bots runtime npm test (suite-lock)
+ Test Files  92 passed (92)
+      Tests  1799 passed (1799)
+EXIT 0
+== bots runtime typecheck
+TC EXIT 0
+PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=125 categories=18 operator=119 routing_gold_excluded=6 violations=0 warnings=0
+exit=0
+
+== review r2 round
+== bots runtime npm test (suite-lock)
+ Test Files  93 passed (93)
+      Tests  1807 passed (1807)
+EXIT 0
+== bots runtime typecheck
+TC EXIT 0
+== deep-loop npm test (suite-lock)
+ Test Files  232 passed (232)
+      Tests  4101 passed | 11 skipped (4112)
+EXIT 0
+== deep-loop typecheck
+TC EXIT 0
+PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=125 categories=18 operator=119 routing_gold_excluded=6 violations=0 warnings=0
+exit=0

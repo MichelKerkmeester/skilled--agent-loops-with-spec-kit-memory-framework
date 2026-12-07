@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "key map delta",
+      "phase 20 key map delta",
+      "terminal key map approval",
+      "key map delta plan",
+      "phase 20 key map delta plan",
+      "key map delta tasks",
+      "phase 20 key map delta tasks",
+      "key map delta acceptance criteria",
+      "phase 20 key map approval criteria",
+      "key map delta goal",
+      "phase 20 key map approval",
+      "terminal key map delta"
+    ],
+    "key_topics": [
+      "key",
+      "map",
+      "delta",
+      "phase",
+      "terminal",
+      "approval",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal",
+      "research"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "design/key-map.md",
+      "design/approval-question.md",
+      "evidence/review.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/key-map.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/approval-question.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/decision-record.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/evidence/review.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/spec.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/decision-record.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/spec.md",
+      ".skilled/crates/bots-tui/src/app.rs",
+      ".skilled/crates/bots-tui/tests/end_to_end.rs",
+      ".skilled/crates/bots-tui/README.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "key-map.md",
+        "kind": "doc",
+        "path": "design/key-map.md",
+        "source": "derived"
+      },
+      {
+        "name": "approval-question.md",
+        "kind": "doc",
+        "path": "design/approval-question.md",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
+        "name": "app.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/app.rs",
+        "source": "derived"
+      },
+      {
+        "name": "end_to_end.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/tests/end_to_end.rs",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/crates/bots-tui/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview This",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "No Rust",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "The Measured Behavior",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The 016.006 research ranked 16 rows that change or add a key, and the key map the screen follows today is an approved contract of 84 rows that binds none of them",
+    "created_at": "2026-12-02T02:30:32Z",
+    "last_save_at": "2026-12-03T07:43:39.813Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:9df38bb40a4ae13fc893dc056c37d5bd97ae4f229c49b60e197c1e22acb7b890",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "d91c3e450e8cd29ead42344cf740305c451d3dba694e6d99bf9955b915ea1697",
+      "plan.md": "7006aaea1134d0f7994252c340f31cf4d71b1dcc71b25e9a0cc7e203a6206d85",
+      "tasks.md": "3f5b71b6feb2ce9f35b7b25788e83fae94567ce0c70245cb03b5a354174e4e7f",
+      "decision-record.md": "2e969f25db9a1cd5407688ea66e0cd6594dba2f9c3af63d21e08664fdf5cf72f",
+      "implementation-summary.md": "e4157f809b842d1adcfb37409756e8f47c951fad9a9a42c16d05f0b1df79aa81"
+    },
+    "last_active_at": null
+  }
+}

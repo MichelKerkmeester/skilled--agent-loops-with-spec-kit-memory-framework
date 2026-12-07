@@ -1,0 +1,7 @@
+thread 'fold::a_list_that_fits_draws_every_group_open' (289053861) panicked at tests/panes/fold.rs:149:5:
+
+╭─ Activity · 2 need you · 1 working · 1 failed ─────────╮ ╭─ hello · 1 needs you ───────────────────────────────────╮
+--
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 134 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `--test panes`

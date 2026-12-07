@@ -39,7 +39,7 @@
       "acceptance"
     ],
     "importance_tier": "important",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -58,7 +58,7 @@
       ".skilled/skills/system-skilled-bots/runtime/tests/status-index.vitest.ts",
       ".skilled/skills/system-skilled-bots/runtime/tests/status.vitest.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
-      ".skilled/skills/system-skilled-bots/bots-status/references/status-and-inbox.md",
+      "design/sequences.md",
       "design/prompt-line.md",
       "design/records.md"
     ],
@@ -166,9 +166,9 @@
         "source": "derived"
       },
       {
-        "name": "status-and-inbox.md",
+        "name": "sequences.md",
         "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/bots-status/references/status-and-inbox.md",
+        "path": "design/sequences.md",
         "source": "derived"
       },
       {
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "A bot run starts in a directory its prompt never names",
     "created_at": "2026-11-25T07:13:39Z",
-    "last_save_at": "2026-11-27T15:32:06.592Z",
+    "last_save_at": "2026-12-03T16:19:30.290Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,13 +221,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:4ee06abe7dcbe8fc9d8d192061230994dfb2ad90db18b016cad5585f986c4c3e",
+    "source_fingerprint": "sha256:077e7929191ffdb1209d02f8dad93d4ddf13ca657c6a865e32efe69b3a21e803",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "5b84e6fc031995ea6df5666d775a383344fbb2c935d466e179a231c77c6ccbf6",
+      "spec.md": "39b9c58c54174ccc0218fbde6b23a6e8ee6caa7db8018562f9083555c98b36dc",
       "plan.md": "23e81b914e1c18ccc1d60fe60dd13e69cf4527b2913d8a44150bdc472d294cca",
-      "tasks.md": "f4437bce84b560e92ff5b5cfbae0340b8b8334d0019104592035094e85a8159d",
-      "implementation-summary.md": "c527b9a6057fbb3a88200339287e92ce9f9e5894837567d128e8b3a8b9b5989b"
+      "tasks.md": "c829d70af2f888539c7d62ba4d614a412a7f5f55165cb6be9f5aa81f750b8e2e",
+      "implementation-summary.md": "0bf738ef1a09c068a7006f8f886aa47f52b490a8f7be9e6d7aee90e0d5073a7f"
     },
     "last_active_at": null
   }

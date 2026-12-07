@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/011-bot-identity-and-sessions",
+  "spec_folder": "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/011-bot-identity-and-sessions",
+  "parent_id": "system-skilled-bots/004-continuous-improvement/003-open-items-closeout",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "bot identity and sessions",
+      "phase 11 bot identity and sessions",
+      "bot identity and sessions plan",
+      "bot identity and sessions tasks",
+      "bot identity acceptance criteria",
+      "session title acceptance",
+      "bot alias acceptance",
+      "bot agents md acceptance",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding"
+    ],
+    "key_topics": [
+      "bot",
+      "identity",
+      "sessions",
+      "phase",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "session",
+      "title",
+      "alias",
+      "agents"
+    ],
+    "importance_tier": "important",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      ".skilled/bin/bots.cjs",
+      "runtime/lib/README.md",
+      "evidence/red/bot-identity-red.txt",
+      "evidence/red/channel-alias-red.txt",
+      "evidence/scenario-runs.md",
+      "evidence/gates.txt",
+      "evidence/r1/red-identity.txt",
+      "evidence/r1/green-identity.txt",
+      "evidence/r1/roster-alias-mutation.txt",
+      "evidence/r2/red-titles.txt",
+      "evidence/r2/green-titles.txt",
+      "evidence/r3/red-rename-dash.txt",
+      "evidence/r3/green-rename-dash.txt"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "runtime/lib/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "bot-identity-red.txt",
+        "kind": "file",
+        "path": "evidence/red/bot-identity-red.txt",
+        "source": "derived"
+      },
+      {
+        "name": "channel-alias-red.txt",
+        "kind": "file",
+        "path": "evidence/red/channel-alias-red.txt",
+        "source": "derived"
+      },
+      {
+        "name": "scenario-runs.md",
+        "kind": "doc",
+        "path": "evidence/scenario-runs.md",
+        "source": "derived"
+      },
+      {
+        "name": "gates.txt",
+        "kind": "file",
+        "path": "evidence/gates.txt",
+        "source": "derived"
+      },
+      {
+        "name": "red-identity.txt",
+        "kind": "file",
+        "path": "evidence/r1/red-identity.txt",
+        "source": "derived"
+      },
+      {
+        "name": "green-identity.txt",
+        "kind": "file",
+        "path": "evidence/r1/green-identity.txt",
+        "source": "derived"
+      },
+      {
+        "name": "roster-alias-mutation.txt",
+        "kind": "file",
+        "path": "evidence/r1/roster-alias-mutation.txt",
+        "source": "derived"
+      },
+      {
+        "name": "red-titles.txt",
+        "kind": "file",
+        "path": "evidence/r2/red-titles.txt",
+        "source": "derived"
+      },
+      {
+        "name": "green-titles.txt",
+        "kind": "file",
+        "path": "evidence/r2/green-titles.txt",
+        "source": "derived"
+      },
+      {
+        "name": "red-rename-dash.txt",
+        "kind": "file",
+        "path": "evidence/r3/red-rename-dash.txt",
+        "source": "derived"
+      },
+      {
+        "name": "green-rename-dash.txt",
+        "kind": "file",
+        "path": "evidence/r3/green-rename-dash.txt",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Decisions",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Critical Dependencies",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "A bot's chat conversations carry no name, so `bots chat --list` and the Chat tab cannot tell one session from another the way Claude Code sessions can",
+    "created_at": "2026-12-05T23:08:40Z",
+    "last_save_at": "2026-12-06T17:25:37.584Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:cf50dc80f7897e7528fe98098bfd1311488498c0ac9949d334481800d42a4fa0",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "651d09cddca201f3c6f7b18882c5b5c9864a2091e549df3530a7c7f0cb156d28",
+      "plan.md": "75eea2141a787275ccd8345900ab02593754cbd3797e276d77da3427164135b1",
+      "tasks.md": "d7203195307eee9e3a89284388128e6c9bda01d04b2daf432880ea096c1d9067",
+      "decision-record.md": "821a6ba381f79c6f9c29004aa768fc1c698b99b0e993732da3f21b472e55f9be",
+      "implementation-summary.md": "839f564f8dab2b2af416b0f9377de5c2e2a9673deac831f3e6c80fce25cd5700"
+    },
+    "last_active_at": null
+  }
+}

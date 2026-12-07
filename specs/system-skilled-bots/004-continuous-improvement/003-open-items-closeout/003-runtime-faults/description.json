@@ -1,0 +1,19 @@
+{
+  "specFolder": "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/003-runtime-faults",
+  "description": "Phase 3: runtime-faults",
+  "keywords": [
+    "phase",
+    "runtime-faults"
+  ],
+  "lastUpdated": "2026-12-05T14:20:19.252Z",
+  "specId": "003",
+  "folderSlug": "runtime-faults",
+  "parentChain": [
+    "system-skilled-bots",
+    "004-continuous-improvement",
+    "003-open-items-closeout"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "3"
+}

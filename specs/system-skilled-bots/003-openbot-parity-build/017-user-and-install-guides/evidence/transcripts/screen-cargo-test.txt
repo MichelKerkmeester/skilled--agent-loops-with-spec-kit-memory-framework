@@ -1,0 +1,438 @@
+# setup: the log was captured from a background run of the same command, then printed here
+$ cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml
+# ran: cat "$W/cargo-test-clean.log"; (exit 0)
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling unicode-segmentation v1.13.3
+   Compiling cfg-if v1.0.5
+   Compiling rustversion v1.0.23
+   Compiling bitflags v2.13.2
+   Compiling thiserror v2.0.21
+   Compiling ident_case v1.0.1
+   Compiling strsim v0.11.1
+   Compiling allocator-api2 v0.2.21
+   Compiling foldhash v0.2.0
+   Compiling equivalent v1.0.3
+   Compiling either v1.19.0
+   Compiling heck v0.5.0
+   Compiling itoa v1.0.18
+   Compiling parking_lot_core v0.9.12
+   Compiling unicode-width v0.2.2
+   Compiling ryu v1.0.23
+   Compiling signal-hook v0.3.18
+   Compiling static_assertions v1.1.0
+   Compiling log v0.4.34
+   Compiling itertools v0.14.0
+   Compiling indoc v2.0.8
+   Compiling rustix v1.1.5
+   Compiling critical-section v1.2.0
+   Compiling smallvec v1.16.3
+   Compiling hashbrown v0.17.1
+   Compiling convert_case v0.10.0
+   Compiling scopeguard v1.2.0
+   Compiling num-conv v0.2.2
+   Compiling powerfmt v0.2.1
+   Compiling litrs v1.0.1
+   Compiling deranged v0.5.9
+   Compiling lock_api v0.4.14
+   Compiling time-core v0.1.9
+   Compiling serde_core v1.0.229
+   Compiling line-clipping v0.3.8
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.154
+   Compiling serde v1.0.229
+   Compiling memchr v2.8.3
+   Compiling lru v0.18.5
+   Compiling document-features v0.2.12
+   Compiling castaway v0.2.4
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling compact_str v0.9.1
+   Compiling errno v0.3.14
+   Compiling num_threads v0.1.8
+   Compiling mio v1.2.4
+   Compiling unicode-truncate v2.0.1
+   Compiling time v0.3.55
+   Compiling signal-hook-registry v1.4.8
+   Compiling parking_lot v0.12.5
+   Compiling signal-hook-mio v0.2.5
+   Compiling strum_macros v0.28.0
+   Compiling derive_more-impl v2.1.1
+   Compiling derive_more v2.1.1
+   Compiling crossterm v0.29.0
+   Compiling darling_core v0.24.1
+   Compiling strum v0.28.0
+   Compiling thiserror-impl v2.0.21
+   Compiling serde_derive v1.0.229
+   Compiling kasuari v0.4.13
+   Compiling darling_macro v0.24.1
+   Compiling ratatui-core v0.1.2
+   Compiling darling v0.24.1
+   Compiling instability v0.3.14
+   Compiling ratatui-widgets v0.3.2
+   Compiling ratatui-crossterm v0.1.2
+   Compiling ratatui-macros v0.7.2
+   Compiling ratatui v0.30.2
+   Compiling bots-tui v0.1.0 (/Users/michelkerkmeester/worktrees/public/596-openbot-017-guides-build/.skilled/crates/bots-tui)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.50s
+     Running unittests src/lib.rs (.skilled/crates/bots-tui/target/debug/deps/bots_tui-3fe2326a1898cc03)
+
+running 151 tests
+bots-ui 0.1.0 contract 1
+test cli::tests::chat_argv_keeps_the_draft_out ... ok
+test cli::tests::answer_argv_carries_scope ... ok
+test cli::tests::argv_never_carries_as ... ok
+test args::ascii_flag_selects_the_ascii_glyphs ... ok
+test args::repo_and_tree_are_required ... ok
+test args::mono_flag_selects_mono ... ok
+test args::unknown_option_is_a_usage_error ... ok
+test args::version_flag_prints_the_contract ... ok
+test cli::tests::chat_read_of_the_surface_starts_nothing ... ok
+test app::tests::esc_writes_nothing ... ok
+test app::tests::empty_frame_draws ... ok
+test cli::tests::newer_version_is_a_failed_read ... ok
+test cli::tests::program_defaults_to_node_and_bots_cjs ... ok
+test app::tests::run_returns_the_quit_code ... ok
+test cli::tests::progress_line_never_becomes_the_warning ... ok
+test cli::tests::answer_failure_without_stderr_names_the_exit ... ok
+test cli::tests::answer_refusal_names_the_reason ... ok
+test cli::tests::refusal_name_reads_only_kebab_names ... ok
+test cli::tests::read_failure_composes_the_line ... ok
+test cli::tests::answer_success_is_ok ... ok
+test cli::tests::child_stdin_is_null ... ok
+test data::tests::chat_read_without_a_bot_is_refused ... ok
+test cli::tests::chat_transcript_failure_composes_the_line ... ok
+test cli::tests::chat_send_writes_the_draft_on_stdin ... ok
+test cli::tests::chat_send_drops_the_progress_line ... ok
+test cli::tests::chat_send_failure_warning_has_no_progress_line ... ok
+test event::tests::closed_input_is_one_event ... ok
+test event::tests::keys_map_to_the_table_keys ... ok
+test event::tests::paste_is_one_event ... ok
+test event::tests::release_is_ignored ... ok
+test keys::tests::alt_2_selects_inbox ... ok
+test keys::tests::bracket_left_cycles_back ... ok
+test keys::tests::bracket_right_cycles_forward ... ok
+test keys::tests::chat_rows_hold_nineteen_rows ... ok
+test keys::tests::ctrl_c_quits_and_emits_no_answer ... ok
+test keys::tests::ctrl_d_quits ... ok
+test keys::tests::ctrl_p_opens_palette ... ok
+test keys::tests::digit_row_returns_the_pressed_digit ... ok
+test keys::tests::every_row_has_a_label ... ok
+test keys::tests::list_keys_move_the_selection ... ok
+test keys::tests::overlay_bindings_carry_labels ... ok
+test keys::tests::overlay_rows_follow_the_phase ... ok
+test keys::tests::palette_action_takes_the_first_bound_row ... ok
+test keys::tests::palette_filter_keeps_matching_labels ... ok
+test keys::tests::palette_filter_pauses_shortcuts ... ok
+test keys::tests::palette_lists_one_row_per_label ... ok
+test keys::tests::palette_up_and_down_move_the_selection ... ok
+test keys::tests::printable_row_returns_the_pressed_char ... ok
+test keys::tests::resolve_walks_the_context_stack ... ok
+test keys::tests::row_holds_reads_the_conditions ... ok
+test keys::tests::shell_split_sits_before_the_main_quit_keys ... ok
+test keys::tests::text_mode_pauses_every_single_key_row ... ok
+test keys::tests::when_conditions_gate_a_row ... ok
+test model::tests::missing_key_takes_default ... ok
+test model::tests::null_options_parse_as_empty ... ok
+test model::tests::parse_utc_reads_the_runtime_shape ... ok
+test model::tests::parse_utc_refuses_other_shapes ... ok
+test model::tests::sample_payloads_parse ... ok
+test model::tests::transcript_parses_every_role ... ok
+test model::tests::unknown_state_keeps_raw ... ok
+test state::on_chat_action::appended_send_reads_the_transcript_again ... ok
+test state::on_chat_action::blank_draft_sends_nothing ... ok
+test state::on_chat_action::context_follows_the_chat_mode ... ok
+test state::on_chat_action::enter_types_and_send_hands_off_the_trimmed_draft ... ok
+test state::on_chat_action::first_visit_opens_the_picker_for_four_bots_and_chooses_a_lone_bot ... ok
+test state::on_chat_action::history_recalls_and_restores_the_draft ... ok
+test state::on_chat_action::paste_appends_while_typing_and_never_sends ... ok
+test state::on_chat_action::picker_moves_and_chooses ... ok
+test state::on_chat_action::refused_send_puts_the_draft_back ... ok
+test cli::tests::read_parses_the_fixture ... ok
+test state::on_chat_action::window_drops_whole_messages_and_marks_them ... ok
+test state::on_overlay_action::close_while_sending_keeps_the_answer ... ok
+test state::on_overlay_action::open_item_picks_its_phase ... ok
+test state::on_overlay_action::outcome_word_stays_until_the_next_poll ... ok
+test state::on_overlay_action::overlay_locks_after_first_press ... ok
+test state::on_overlay_action::overlay_moves_on_refresh_and_reply ... ok
+test state::on_overlay_action::overlay_transition_table ... ok
+test state::on_overlay_action::paste_appends_only_while_typing ... ok
+test state::on_shell_action::palette_opens_and_closes ... ok
+test state::on_shell_action::palette_run_takes_the_row_bound_where_it_opened ... ok
+test state::on_shell_action::palette_selection_stays_in_view ... ok
+test state::on_shell_action::select_tab_switches_and_refreshes ... ok
+test state::tests::answered_issues_no_fetch ... ok
+test state::tests::clean_read_clears_only_its_own_line ... ok
+test state::tests::esc_produces_no_answer_effect ... ok
+test state::tests::failed_fetch_keeps_rows ... ok
+test state::tests::foreign_identity_rows_reach_no_pane ... ok
+test state::tests::foreign_item_cannot_be_answered ... ok
+test state::tests::in_flight_surface_is_not_fetched_twice ... ok
+test state::tests::outcome_word_survives_an_older_read ... ok
+test state::tests::paste_does_nothing ... ok
+test state::tests::quit_arms_return_their_codes ... ok
+test state::tests::refresh_issues_at_most_three_fetches ... ok
+test state::tests::selection_is_a_row_key_per_pane ... ok
+test state::tests::stale_generation_is_dropped ... ok
+test state::tests::unknown_identity_keeps_every_row ... ok
+test terminal::tests::enter_failure_restores ... ok
+test terminal::tests::restore_is_idempotent ... ok
+test terminal::tests::restore_runs_on_exit ... ok
+test terminal::tests::restore_runs_on_panic ... ok
+test data::tests::chat_job_replies_with_its_outcome ... ok
+test theme::tests::ascii_glyphs_are_ascii ... ok
+test theme::tests::every_marker_has_an_ascii_counterpart ... ok
+test theme::tests::focus_mark_and_rule_follow_ascii ... ok
+test theme::tests::marker_draws_one_glyph_per_state ... ok
+test data::tests::chat_read_goes_to_the_transcript_call ... ok
+test cli::tests::chat_transcript_refuses_another_conversation ... ok
+test theme::tests::mono_resets_every_colour ... ok
+test theme::tests::printable_replaces_control_characters ... ok
+test terminal::tests::signal_becomes_terminate_event ... ok
+test view::footer::tests::key_line_drops_whole_labels ... ok
+test view::footer::tests::key_line_follows_the_context ... ok
+test view::footer::tests::status_text_takes_the_first_line ... ok
+test view::header::tests::stale_label_formats_the_age ... ok
+test view::header::tests::title_counts_only_bot_rows ... ok
+test theme::tests::mono_draws_the_same_symbols ... ok
+test cli::tests::chat_transcript_reads_the_fixture ... ok
+test view::banner::tests::banner_counts_open_items ... ok
+test view::overlay::tests::gone_replaces_the_choices ... ok
+test view::banner::tests::banner_is_blank_with_none ... ok
+test view::overlay::tests::grant_row_draws_only_when_present ... ok
+test view::overlay::tests::sending_dims_every_key ... ok
+test view::overlay::tests::short_body_keeps_the_head_and_status ... ok
+test view::overlay::tests::refused_adds_the_stderr_line ... ok
+test view::panes::tests::clips_by_display_width ... ok
+test view::tabs::tests::draw_reverses_only_the_active_tab ... ok
+test view::tabs::tests::tab_line_marks_the_active_tab ... ok
+test view::tests::bands_never_underflow ... ok
+test view::tests::bands_split_the_seven_rows ... ok
+test view::tests::no_size_draws_the_empty_frame ... ok
+test view::tests::palette_rect_matches_the_frame ... ok
+test view::tests::palette_panel_draws_at_the_frame_position ... ok
+test view::overlay::tests::overlay_draws_deny_first ... ok
+test view::tests::window_start_keeps_the_selection_visible ... ok
+test view::overlay::tests::overlay_labels_are_drawn ... ok
+test view::overlay::tests::typing_draws_the_line_and_the_cursor ... ok
+test view::tests::rule_spans_the_width ... ok
+test cli::tests::read_warning_keeps_the_payload ... ok
+test state::on_chat_action::scroll_clamps_to_the_lines_above_the_window ... ok
+test view::tests::too_small_draws_the_resize_line ... ok
+test app::tests::closed_input_writes_nothing ... ok
+test cli::tests::chat_send_routes_each_code ... ok
+test data::tests::shutdown_drops_queued_reads ... ok
+test cli::tests::read_past_timeout_is_killed ... ok
+test data::tests::child_past_timeout_is_killed ... ok
+test cli::tests::chat_send_outlives_the_read_deadline ... ok
+test app::tests::chat_send_does_not_hold_the_quit ... ok
+test data::tests::chat_shutdown_returns_while_a_send_runs ... ok
+test data::tests::loop_thread_spawns_nothing ... ok
+test cli::tests::chat_send_leaves_no_stderr_file ... ok
+test data::tests::answer_jumps_queued_reads ... ok
+
+test result: ok. 151 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.15s
+
+     Running unittests src/main.rs (.skilled/crates/bots-tui/target/debug/deps/bots_ui-3bc995afc3ec4447)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/answer_flow.rs (.skilled/crates/bots-tui/target/debug/deps/answer_flow-13150469812dbb89)
+
+running 24 tests
+test support::flow_lands_the_reads ... ok
+test no_write::unbound_key_writes_nothing ... ok
+test no_write::typing_pauses_single_key_shortcuts ... ok
+test no_write::blank_line_sends_nothing ... ok
+test no_write::ctrl_c_closes_overlay_and_writes_nothing ... ok
+test refusal::refusal_shows_stderr_and_keeps_item ... ok
+test no_write::esc_closes_overlay_and_writes_nothing ... ok
+test no_write::paste_never_answers ... ok
+test refusal::expired_item_cannot_be_answered ... ok
+test no_write::closed_input_writes_nothing ... ok
+test lock::refresh_while_sending_keeps_sending ... ok
+test refusal::gone_class_refusal_moves_to_gone ... ok
+test refusal::gone_item_disables_keys ... ok
+test lock::reopen_while_in_flight_stays_locked ... ok
+test refusal::item_busy_refusal_keeps_the_overlay ... ok
+test writes::free_text_answer_writes_typed_line ... ok
+test writes::digit_picks_option_inside_overlay_only ... ok
+test writes::review_reject_records_deny ... ok
+test writes::dash_led_text_follows_the_terminator ... ok
+test writes::text_mode_accepts_a_leading_y ... ok
+test lock::second_press_writes_nothing ... ok
+test writes::argv_is_exactly_answer_id_text_scope ... ok
+test quit::quit_does_not_wait_for_answer ... ok
+test quit::quit_starts_a_queued_answer_detached ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.48s
+
+     Running tests/chat.rs (.skilled/crates/bots-tui/target/debug/deps/chat-f2bba2e1178df160)
+
+running 41 tests
+test flow::keys_sending_lines ... ok
+test flow::keys_main_lines ... ok
+test flow::keys_typing_lines ... ok
+test flow::keys_picking_lines ... ok
+test flow::paste_joins_lines_into_the_draft ... ok
+test snapshot::frame_c01_80x24 ... ok
+test snapshot::frame_c02_80x24 ... ok
+test snapshot::frame_c01_120x40 ... ok
+test snapshot::frame_c02_120x40 ... ok
+test snapshot::frame_c03_80x24 ... ok
+test snapshot::frame_c03_120x40 ... ok
+test snapshot::frame_c04_80x24 ... ok
+test snapshot::frame_c04_120x40 ... ok
+test snapshot::frame_c05_80x24 ... ok
+test snapshot::frame_c06_80x24 ... ok
+test snapshot::chat_mockups_load_at_both_sizes ... ok
+test snapshot::frame_c06_120x40 ... ok
+test snapshot::frame_c05_120x40 ... ok
+test snapshot::frame_c07_80x24 ... ok
+test snapshot::frame_c08_80x24 ... ok
+test snapshot::frame_c09_80x24 ... ok
+test snapshot::frame_c07_120x40 ... ok
+test snapshot::frame_c09_120x40 ... ok
+test snapshot::frame_c08_120x40 ... ok
+test snapshot::frame_c10_80x24 ... ok
+test snapshot::frame_c11_80x24 ... ok
+test snapshot::frame_c10_120x40 ... ok
+test snapshot::frame_c12_80x24 ... ok
+test snapshot::frame_c11_120x40 ... ok
+test snapshot::frame_c12_120x40 ... ok
+test snapshot::frame_c13_80x24 ... ok
+test snapshot::frame_c13_120x40 ... ok
+test flow::exit_2_puts_the_draft_back ... ok
+test flow::exit_4_puts_the_draft_back_and_sends_once_more ... ok
+test flow::exit_5_reads_the_parked_reply ... ok
+test flow::exit_0_reads_the_transcript_again ... ok
+test flow::exit_1_reads_the_failure_and_names_it ... ok
+test flow::send_reads_back_through_the_transcript ... ok
+test flow::worker_send_has_no_deadline_and_its_own_group ... ok
+test flow::quit_does_not_wait_for_a_chat_send ... ok
+test flow::worker_reads_go_on_while_a_send_is_out ... ok
+
+test result: ok. 41 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.32s
+
+     Running tests/cli_client.rs (.skilled/crates/bots-tui/target/debug/deps/cli_client-29b740e764ba1354)
+
+running 8 tests
+test frame_loader_reads_frame_1 ... ok
+test reads_activity ... ok
+test reads_inbox ... ok
+test reads_routines ... ok
+test reads_status ... ok
+test non_zero_exit_carries_stderr ... ok
+test empty_scenario_reads_no_rows ... ok
+test answer_once_and_deny_are_logged ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/end_to_end.rs (.skilled/crates/bots-tui/target/debug/deps/end_to_end-f56f1e3aad618450)
+
+running 2 tests
+test scripted_loop_draws_frame_one ... ok
+test scripted_answer_draws_frame_27 ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running tests/panes.rs (.skilled/crates/bots-tui/target/debug/deps/panes-f0429eac747875a7)
+
+running 52 tests
+test budget::two_thousand_rows_draw_under_16ms ... ignored, a timing check the operator runs locally, so a loaded runner cannot fail the gate
+test markers::scheduled_recurring_and_unknown_carry_their_own_glyph ... ok
+test reorder::selection_survives_reorder ... ok
+test snapshot::activity_empty_80x24 ... ok
+test activity::activity_rows_match_the_frame ... ok
+test activity::down_moves_the_mark_and_the_detail ... ok
+test sanitize::control_characters_never_reach_the_buffer ... ok
+test clip::clip_never_splits_a_wide_cell ... ok
+test inbox::expired_item_draws_dimmed_without_answer_key ... ok
+test routines::routine_row_draws_bot_id_sentence_and_state ... ok
+test markers::panes_draw_the_ascii_markers ... ok
+test routines::routines_empty_line_says_what_a_routine_is ... ok
+test inbox::unknown_state_draws_dimmed_without_answer_key ... ok
+test snapshot::activity_empty_120x40 ... ok
+test snapshot::activity_error_80x24 ... ok
+test activity::activity_groups_draw_in_payload_order ... ok
+test snapshot::activity_loading_80x24 ... ok
+test snapshot::activity_loading_120x40 ... ok
+test inbox::inbox_rows_match_the_frame ... ok
+test snapshot::inbox_error_80x24 ... ok
+test snapshot::activity_error_120x40 ... ok
+test snapshot::inbox_empty_80x24 ... ok
+test snapshot::activity_rows_80x24 ... ok
+test inbox::answered_row_draws_its_outcome_word ... ok
+test chat::chat_body_draws_the_first_message ... ok
+test snapshot::activity_stale_80x24 ... ok
+test snapshot::inbox_loading_80x24 ... ok
+test snapshot::activity_rows_120x40 ... ok
+test snapshot::inbox_empty_120x40 ... ok
+test snapshot::inbox_rows_80x24 ... ok
+test snapshot::inbox_error_120x40 ... ok
+test snapshot::inbox_loading_120x40 ... ok
+test snapshot::activity_stale_120x40 ... ok
+test snapshot::routines_empty_80x24 ... ok
+test snapshot::routines_error_80x24 ... ok
+test snapshot::routines_loading_80x24 ... ok
+test snapshot::inbox_stale_80x24 ... ok
+test snapshot::inbox_rows_120x40 ... ok
+test snapshot::routines_rows_80x24 ... ok
+test snapshot::routines_error_120x40 ... ok
+test snapshot::routines_loading_120x40 ... ok
+test snapshot::inbox_stale_120x40 ... ok
+test snapshot::routines_empty_120x40 ... ok
+test snapshot::routines_stale_80x24 ... ok
+test states::error_keeps_rows_and_sets_stale ... ok
+test snapshot::routines_rows_120x40 ... ok
+test snapshot::corrections_name_only_real_frames ... ok
+test snapshot::routines_stale_120x40 ... ok
+test states::loading_draws_a_named_line ... ok
+test wide::detail_draws_as_a_right_column_at_120 ... ok
+test states::every_state_frame_matches ... ok
+test budget::two_thousand_rows_visit_at_most_the_body_height ... ok
+
+test result: ok. 51 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/pty_smoke.rs (.skilled/crates/bots-tui/target/debug/deps/pty_smoke-9c3da498f2b497f1)
+
+running 2 tests
+test version_exits_cleanly_when_the_reader_is_gone ... ok
+test answers_one_item_in_a_pseudo_terminal ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s
+
+     Running tests/render_keys.rs (.skilled/crates/bots-tui/target/debug/deps/render_keys-f8fa24a0e15f01ce)
+
+running 17 tests
+test palette_esc_closes ... ok
+test chat_tab_carries_the_active_mark ... ok
+test palette_enter_runs_the_selected_action ... ok
+test status_row_draws_first_stderr_line ... ok
+test header_keeps_the_count_on_error ... ok
+test status_row_is_blank_without_error ... ok
+test shell_snapshot_80x24 ... ok
+test shell_snapshot_120x40 ... ok
+test header_draws_stale_age ... ok
+test palette_filters_as_the_operator_types ... ok
+test status_row_strips_control_characters ... ok
+test header_draws_bot_count ... ok
+test footer_names_alt_1_4_brackets_ctrl_p_ctrl_d ... ok
+test chat_footer_draws_the_four_lines ... ok
+test palette_lists_every_binding ... ok
+test too_small_draws_resize_line_only ... ok
+test every_bound_label_is_drawn ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+   Doc-tests bots_tui
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit=0

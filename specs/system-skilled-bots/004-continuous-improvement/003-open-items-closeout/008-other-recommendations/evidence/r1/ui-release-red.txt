@@ -1,0 +1,136 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+ ❯ |process| tests/ui-release.vitest.ts (14 tests | 7 failed) 89ms
+     × asks gh attestation verify with the repo and the release workflow, and passes only on its exit 0 2ms
+     × verifies a staged copy that is neither the installed path nor executable, before anything is installed 2ms
+     × installs nothing when the attestation fails or no verifier is given, and has no way around it 2ms
+     × refuses a disk error with ui-install-failed and leaves no staged file 1ms
+     × refuses a release whose download was redirected away from https 1ms
+     × asks one typed yes naming the download, the check and the place, then installs the verified binary 3ms
+     × refuses with ui-attestation-unavailable when gh is missing, and installs nothing 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/ui-release.vitest.ts > the build attestation check > asks gh attestation verify with the repo and the release workflow, and passes only on its exit 0
+TypeError: release.ghAttestationVerifier is not a function
+ ❯ tests/ui-release.vitest.ts:145:20
+    143|     writeFileSync(file, 'binary');
+    144|     const passing = fakeGh(0);
+    145|     expect(release.ghAttestationVerifier({ repo: REPO, signerWorkflow:…
+       |                    ^
+    146|     expect(readFileSync(passing.log, 'utf8')).toBe(`attestation verify…
+    147|     const failing = fakeGh(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |process| tests/ui-release.vitest.ts > the build attestation check > verifies a staged copy that is neither the installed path nor executable, before anything is installed
+AssertionError: expected null not to be null
+ ❯ tests/ui-release.vitest.ts:164:22
+    162|     });
+    163|     expect(done.ok).toBe(true);
+    164|     expect(seen).not.toBeNull();
+       |                      ^
+    165|     expect(seen!.path).not.toBe(dest);
+    166|     expect(seen!.mode & 0o111).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |process| tests/ui-release.vitest.ts > the build attestation check > installs nothing when the attestation fails or no verifier is given, and has no way around it
+AssertionError: expected { ok: true, value: { …(3) } } to match object { ok: false, …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
+-   "reason": "ui-attestation-failed",
++   "ok": true,
+  }
+
+ ❯ tests/ui-release.vitest.ts:177:20
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |process| tests/ui-release.vitest.ts > download failures > refuses a disk error with ui-install-failed and leaves no staged file
+Error: EACCES: permission denied, open '/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-ui-locked-pnRRHh/bots-ui.download-64998'
+ ❯ Object.downloadAndVerify ../scripts/bots-ui-release.cjs:142:6
+ ❯ tests/ui-release.vitest.ts:191:20
+    189|     chmodSync(locked, 0o500);
+    190|     try {
+    191|       const done = await release.downloadAndVerify({ attest: attestOk,…
+       |                    ^
+    192|       expect(done).toMatchObject({ ok: false, reason: 'ui-install-fail…
+    193|     } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |process| tests/ui-release.vitest.ts > download failures > refuses a release whose download was redirected away from https
+AssertionError: expected { ok: true, value: { …(3) } } to match object { ok: false, …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
+-   "reason": "ui-download-insecure",
++   "ok": true,
+  }
+
+ ❯ tests/ui-release.vitest.ts:216:22
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |process| tests/ui-release.vitest.ts > bots ui --download > asks one typed yes naming the download, the check and the place, then installs the verified binary
+AssertionError: expected '  download /private/var/folders/3c/zf…' to contain 'check its build attestation with gh a…'
+
+- Expected
++ Received
+
+- check its build attestation with gh attestation verify
++   download /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-ui-release-jVhNDj/bots-ui-manifest.json and /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-ui-release-jVhNDj/bots-ui-aarch64-apple-darwin
++   check its SHA-256 against the manifest and its contract against 1
++   install it at /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-ui-crate-GVPmLP/target/release/bots-ui
++ bots: bots-ui 0.1.0 (contract 1, aarch64-apple-darwin) verified sha256 fa0cce8ab923e5f9befab6c4772a21ac3c46c2f1eb5b9bb7ec913c321b8fa0cb, installed at /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-ui-crate-GVPmLP/target/release/bots-ui
++
+
+ ❯ tests/ui-release.vitest.ts:251:30
+    249|     expect(run.out.join('')).toContain(`download ${dir}/bots-ui-manife…
+    250|     expect(run.out.join('')).toContain(`check its SHA-256 against the …
+    251|     expect(run.out.join('')).toContain('check its build attestation wi…
+       |                              ^
+    252|     expect(run.out.join('')).toMatch(/bots: bots-ui 0\.1\.0 \(contract…
+    253|     expect(existsSync(bin)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  |process| tests/ui-release.vitest.ts > bots ui --download > refuses with ui-attestation-unavailable when gh is missing, and installs nothing
+AssertionError: expected +0 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 0
+
+ ❯ tests/ui-release.vitest.ts:277:43
+    275|     const bin = join(tempDir('bots-ui-crate-'), 'bots-ui');
+    276|     const run = io({ bin, base: dir, attest: undefined, gh: join(tempD…
+    277|     expect(await uiDownloadOffer(run.io)).toBe(4);
+       |                                           ^
+    278|     expect(run.err.join('')).toContain('bots: ui-attestation-unavailab…
+    279|     expect(existsSync(bin)).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 7 passed (14)
+   Start at  08:46:14
+   Duration  192ms (transform 36ms, setup 0ms, import 51ms, tests 89ms, environment 0ms)
+
+exit=1

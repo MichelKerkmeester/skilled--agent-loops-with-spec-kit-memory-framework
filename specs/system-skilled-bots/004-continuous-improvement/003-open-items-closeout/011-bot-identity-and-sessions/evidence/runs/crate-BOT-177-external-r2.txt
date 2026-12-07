@@ -1,0 +1,36 @@
+## Verdict: PASS
+
+BOT-177, `VARIANT=external`, 140x30, clean detached tmux session on socket `c011r2-177-external`. All four turns' expected signals observed.
+
+### Two deviations I made, disclosed
+
+1. **First start omitted the `env -i` wrapper.** The brief's start command carries it, and it is the load-bearing part (the runtime refuses an ancestry or environment naming an executor). I killed that server immediately, saved its pane to `aborted-tainted-attempt.txt`, and re-ran the exact command. Its world (`tmp.YuoIIdYGG5`) was identified by provenance and cleaned.
+2. **One write outside `$R`.** I redirected `bots status --json` to `$HOME/status.json` in the side window, then copied it to `$R/status.json` and deleted the stray. Everything else is inside `$R`. `git status --porcelain` is empty and `git diff --numstat` reports 0 lines, so no repository file was touched.
+
+### Turn results
+
+| Turn | Expected signal | Seen | Quoted evidence |
+|---|---|---|---|
+| 1 `@h` | `@helper` then `@hal`, then `hello.txt` | Yes | `❯ @helper` / `@hal` / `bots/pb-chat/BOT.md` / `bots/pb-hal/BOT.md` / `hello.txt`, draft `❯ @h` |
+| 2 `@he` | bot rows narrow to `@helper` | Yes | `❯ @helper` then `hello.txt`, draft `❯ @he` |
+| 2 `Enter` | draft reads `@helper`, list closed, nothing sent | Yes | draft `❯ @helper`; footer back to `Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit`; header still `helper · Hello · 2 messages` |
+| 3 `@pb` | `@pb-chat`, `@pb-hal`, `@pb-plain` | Yes | `❯ @pb-chat` / `@pb-hal` / `@pb-plain`, draft `❯ @pb` |
+| 4 bare `@` | `hello.txt` and the bot files, no row starting with `@` | Yes | `❯ bots/config.json` / `bots/pb-chat/BOT.md` / `bots/pb-hal/BOT.md` / `bots/pb-plain/BOT.md` / `hello.txt`, draft `❯ @`. The leading `❯` is the selection caret, not a row prefix. |
+
+Alias order matched bot id order (pb-chat then pb-hal). No id row preceded an alias row.
+
+### External variant: real reply landed
+
+`• Hi there! How can I help you today?` attributed `helper · now`, header `helper · Hello · 2 messages`, sender line `michelkerkmeester → helper · 1m ago`. A real `cli-pi` run on `glm-5.3-flash` answered. No message was sent at Turn 2 (count stayed at 2). Status index confirms the pre-screen dispatch: `"exitReason": "converged"`, `"aliases": {"pb-chat": "helper", "pb-hal": "hal"}`.
+
+### A false alarm I chased down, not a defect
+
+My first Turn 1 sent `@h` as one `send-keys -l` string and **no list opened**. I did not grade that as a failure. Controlled A/B from an identical cleared draft: one-string `@h` gives `helper-row-count=0` and no popup; discrete `@` then `h` gives `❯ @helper` / `@hal` (`ab-onestring-at-h.txt`, `ab-charwise-at-h.txt`). The TUI reads a burst as a paste and suppresses completion; `src/paste_burst.rs` exists in the crate. The graded run used discrete keystrokes. Worth noting as a real behaviour: pasting `@helper` will not open the list, which is arguably wrong for a paste, but it is outside this scenario's contract.
+
+Two smaller notes: the TUI cleared the pane scrollback, so I could **not** observe the `cargo build` or pre-screen `chat` exit codes (inferred, not confirmed; the converged status row is the confirmation that the dispatch worked). And the first `Ctrl+D` presses did nothing because `EXIT_HINT_MS = 2_000` (`src/update/mod.rs` `tick_exit_hint`) expired between my presses; 0.4s apart it exited cleanly to `bash-3.2$`.
+
+Nothing is blocked on you. World cleanup done via `clean-path.sh` on both `tmp.4SIw2O1sb0` and `tmp.YuoIIdYGG5`; server killed; the scenario's own cleanup block was not run.
+
+### Files in `$R` (34)
+
+`ab-charwise-at-h.txt`, `ab-onestring-at-h.txt`, `aborted-tainted-attempt.txt`, `block-output.txt`, `block.sh`, `exit-1.txt` through `exit-5.txt`, `final.txt`, `mode-after-esc.txt`, `poll.txt`, `probe-0-cleared.txt`, `probe-1-bare-at.txt`, `side-status.txt`, `side.txt`, `status.json`, `turn-0-opening.txt`, `turn-1-charwise.txt`, `turn-1-poll-1.txt` through `turn-1-poll-6.txt`, `turn-1.txt`, `turn-1a-typed-mode.txt`, `turn-2a-narrowed.txt`, `turn-2b-draft.txt`, `turn-3.txt`, `turn-4.txt`, `turn-4a-escaped.txt`, `world-path.txt`

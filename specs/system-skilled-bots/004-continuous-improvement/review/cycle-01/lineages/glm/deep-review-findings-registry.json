@@ -1,0 +1,246 @@
+{
+  "sessionId": "fanout-glm-1796339596530-y6lz3k",
+  "parentSessionId": "2026-12-03T23:12:24Z",
+  "generation": 1,
+  "lineageMode": "new",
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "maxIterationsReached",
+    "totalIterations": 3,
+    "timestamp": "2026-12-03T23:22:43.859Z"
+  },
+  "status": "COMPLETE",
+  "openFindings": [
+    {
+      "findingId": "GLM-I1-P2-001",
+      "severity": "P2",
+      "title": "Malformed-request drain line keeps the .json suffix in its requestId",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+      "line": 384,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "GLM-I1-P2-002",
+      "severity": "P2",
+      "title": "enqueue refuses extra positionals with a misleading needs-a-bot-id message",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 404,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "GLM-I3-P2-003",
+      "severity": "P2",
+      "title": "Setup lock refusal classified by matching another module's error message text",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts",
+      "line": 258,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 3,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 3,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "GLM-I3-P2-004",
+      "severity": "P2",
+      "title": "Governing spec packet is an unfilled scaffold, so review outcomes have no acceptance criteria to attach to",
+      "file": "specs/system-skilled-bots/004-continuous-improvement/spec.md",
+      "line": 83,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 3,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 3,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    }
+  ],
+  "resolvedFindings": [],
+  "blockedStopHistory": [],
+  "terminalGates": {
+    "run": 3,
+    "stopReason": "maxIterationsReached",
+    "failedRequiredGateIds": [
+      "scope",
+      "coverage"
+    ]
+  },
+  "persistentSameSeverity": [],
+  "severityChanged": [],
+  "repeatedFindings": [],
+  "dimensionCoverage": {
+    "correctness": true,
+    "security": true,
+    "traceability": true,
+    "maintainability": true
+  },
+  "findingsBySeverity": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 4
+  },
+  "openFindingsCount": 4,
+  "resolvedFindingsCount": 0,
+  "convergenceScore": 0.5,
+  "graphConvergenceScore": 0.4,
+  "graphDecision": "STOP_BLOCKED",
+  "graphBlockers": [
+    {
+      "count": 0,
+      "description": "Graph-side dimension coverage 0%; registry coverage 2/4 with traceability and maintainability open in the final iteration.",
+      "severity": "blocking",
+      "type": "uncovered_dimensions"
+    }
+  ],
+  "graphSignals": {
+    "dimensionCoverage": 0,
+    "evidenceDensity": 0,
+    "findingStability": 0,
+    "hotspotSaturation": 1,
+    "p0ResolutionRate": 1,
+    "score": 0.4
+  },
+  "candidateCoverage": {
+    "covered": [],
+    "ruledOut": [],
+    "deferred": [],
+    "blocked": [],
+    "byBugClass": {}
+  },
+  "searchDebt": [],
+  "ruledOutCandidates": [],
+  "cleanSearchProof": [],
+  "searchCoverage": {
+    "requiredBugClasses": [],
+    "covered": [],
+    "ruledOut": [],
+    "deferred": [],
+    "blocked": [],
+    "graphCoverageMode": null
+  },
+  "traceability": {
+    "summary": {
+      "required": 0,
+      "executed": 0,
+      "pass": 0,
+      "partial": 0,
+      "fail": 0,
+      "blocked": 0,
+      "notApplicable": 2,
+      "gatingFailures": 0
+    },
+    "results": [
+      {
+        "applicable": false,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/spec.md:83",
+          "specs/system-skilled-bots/004-continuous-improvement/spec.md:36"
+        ],
+        "gateClass": "hard",
+        "protocolId": "spec_code",
+        "status": "notApplicable",
+        "summary": "governing spec is an unfilled scaffold; no filled requirement names the reviewed files, so there is no spec claim to align; the gap is recorded as finding GLM-I3-P2-004"
+      },
+      {
+        "applicable": false,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/acceptance-criteria.md:56",
+          "specs/system-skilled-bots/004-continuous-improvement/acceptance-criteria.md:82"
+        ],
+        "gateClass": "hard",
+        "protocolId": "checklist_evidence",
+        "status": "notApplicable",
+        "summary": "the acceptance checklist holds one placeholder row (AC-001, Unmet, no verification content), so no criterion exists against which implementation evidence could be recorded"
+      }
+    ],
+    "unfinishedCoreProtocols": []
+  },
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": ""
+  },
+  "fieldWarnings": [],
+  "corruptionWarnings": []
+}

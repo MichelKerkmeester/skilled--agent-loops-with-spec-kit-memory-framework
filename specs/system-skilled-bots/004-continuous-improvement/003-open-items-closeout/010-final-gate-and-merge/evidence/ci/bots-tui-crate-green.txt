@@ -1,0 +1,17 @@
+$ suite-lock.sh <wt> cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml   (macOS host)
+test input::tests::emptying_the_queues_leaves_a_close_nothing_to_wait_for ... ok
+test gallery_shows_every_component ... ok
+test a_quiet_minute_starts_few_cli_calls has been running for over 60 seconds
+test a_quiet_minute_starts_few_cli_calls ... ok
+summed over 16 test binaries: passed=1210 failed=0 ignored=1
+exit=0
+$ cargo fmt --check --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml
+exit=0
+$ cargo clippy --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --all-targets -- -D warnings
+    Checking bots-tui v0.1.0 ... Finished `dev` profile [unoptimized + debuginfo] target(s) in 9.64s (rerun on the final sources)
+exit=0
+Note: the non-macOS branch of the pty test is selected with cfg!(), so it is type-checked and linted on this host, but it only runs on Linux: it is proven by the next CI run alone.
+
+Gallery names (files written by gallery_shows_every_component after the change, newer than a marker):
+activity-row.ans composer.ans detail-block.ans empty-state.ans error-body.ans first-run.ans footer-keys.ans group-heading.ans header.ans help-panel.ans highlight.ans inbox-row.ans loading.ans markdown.ans overlay-panel.ans palette-confirm.ans palette-panel.ans pane-frame.ans pane-title.ans panel.ans picker-row.ans routine-row.ans rule.ans scroll-marker.ans selection-mark.ans sidebar.ans status-line.ans status-mark.ans tab-bar.ans theme-list.ans too-small.ans turn.ans welcome.ans working-line.ans 
+34 files, 0 with an underscore (banner has no gallery entry)

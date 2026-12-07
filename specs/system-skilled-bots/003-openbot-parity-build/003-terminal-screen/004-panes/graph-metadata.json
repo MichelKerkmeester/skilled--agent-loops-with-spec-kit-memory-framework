@@ -39,7 +39,7 @@
       "shell"
     ],
     "importance_tier": "important",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -196,7 +196,7 @@
     ],
     "causal_summary": "The shell 003 lands draws a header, a tab bar, a footer and an empty body",
     "created_at": "2026-11-25T20:22:34Z",
-    "last_save_at": "2026-11-27T15:42:09.560Z",
+    "last_save_at": "2026-12-06T10:16:31.233Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,13 +207,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:efa14e15889a6d14e4725f478689a267fb42d4a6dfee6edd365ca787953c40a4",
+    "source_fingerprint": "sha256:7602de4bbe182170df651f4748a476276000e2d04c621f5f3dd9eeb716a2bf99",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "5e0de4a602ca9ba41f4714819765df4ec60a09ef0074391684b38d1477d62751",
-      "plan.md": "4fb965f7d235a1fda9830df4b47dcf5715dd343a765f808a23f8af814d7d8054",
-      "tasks.md": "281e35089a726ef005b5427e61b4e0b5d099573bd763b0ebac91a0e76f051053",
-      "implementation-summary.md": "cd25aac9e2a41214f4876f4ff904828d9ffdb2f20258c1e58fb46addf21af29f"
+      "spec.md": "0d6e7fb1a4c9df4f5f5b02826bd8607fb95371e1df340a7ba4f52845bbc0da9b",
+      "plan.md": "36cc8acc4afd15a71f907718ca5fde39abed456cc14363deef399987ef23f118",
+      "tasks.md": "fe19047b0873ef903a98b195c97186c1c0de0e5e27bf13e4cd3ee4c307973c77",
+      "implementation-summary.md": "4d2c94670036d3bae789cb1586943f876087911fe0c86c98880d3d4ab7f89773"
     },
     "last_active_at": null
   }

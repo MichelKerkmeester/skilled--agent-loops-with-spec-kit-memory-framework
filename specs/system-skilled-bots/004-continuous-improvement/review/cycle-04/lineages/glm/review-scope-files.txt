@@ -1,0 +1,5 @@
+.skilled/bin/bots.cjs
+.skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts
+.skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts
+.skilled/skills/system-skilled-bots/runtime/lib/secrets.ts
+.skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts

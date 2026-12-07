@@ -1,0 +1,24 @@
+{
+  "iteration": 2,
+  "status": "complete",
+  "newInfoRatio": 0.94,
+  "noveltyJustification": "7 of 8 findings are fully new to this packet and 1 is a partial confirmation that the 013 verdict rows record the current approval behaviour as intended.",
+  "keyQuestions": ["Where do the skilled bots approvals, needs-you items and activity feed still fall short of OpenBot approvals and activity, and which runtime logic changes would make an approval faster and safer to answer?"],
+  "answeredQuestions": ["Where do the skilled bots approvals, needs-you items and activity feed still fall short of OpenBot approvals and activity, and which runtime logic changes would make an approval faster and safer to answer?"],
+  "ruledOut": ["Treating the missing ladder rungs 2 to 4 as a defect rather than a missing store", "Reading the activity feed as a staleness triage surface"],
+  "focusTrack": "approvals",
+  "edgeCase": "none",
+  "toolsUsed": ["Read", "Grep", "Bash"],
+  "sourcesQueried": [".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts:33", ".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts:46", ".skilled/skills/system-skilled-bots/runtime/lib/approval.ts:104", ".skilled/skills/system-skilled-bots/runtime/lib/approval.ts:144", ".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:276", ".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:403", ".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:448", ".skilled/skills/system-skilled-bots/runtime/lib/activity.ts:27", "specs/system-skilled-bots/context/OpenBot-main/docs/approvals.md:5", "specs/system-skilled-bots/context/OpenBot-main/docs/approvals.md:20", "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/verdicts-activity-screen.csv:3"],
+  "findings": [
+    {"id": "f-iter002-001", "label": "Rungs 2 to 4 of the approval ladder are unimplemented: NOT_IMPLEMENTED_RUNGS names rule, auto-review and extra-vigilant, and decideApproval can only return kind or the bot fallback, while OpenBot's ladder has all four rungs.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts:33", "specs/system-skilled-bots/context/OpenBot-main/docs/approvals.md:5"]},
+    {"id": "f-iter002-002", "label": "There is no standing-allow store: SCOPES is once and deny only and UNSUPPORTED_SCOPES names always and conversation, so the operator re-answers the same kind of question on every run where OpenBot saves a removable rule.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts:46", "specs/system-skilled-bots/context/OpenBot-main/docs/approvals.md:20"]},
+    {"id": "f-iter002-003", "label": "Expiry is silent and one-way: needsYouState derives expired from the clock alone and an expired item holds nothing, so a parked run whose question lapsed is never resumed and the operator gets no signal.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:276", ".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:403"]},
+    {"id": "f-iter002-004", "label": "One unreadable item file holds every bot in the identity: holdForBot returns unlistable as soon as the needs-you folder cannot be listed, with no per-bot diagnosis of which file to repair.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:448"]},
+    {"id": "f-iter002-005", "label": "The activity feed carries no age or expiry signal: ACTIVITY_GROUPS has seven state groups and no ordering by how long an item has waited, so the operator cannot triage by staleness.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/activity.ts:27"]},
+    {"id": "f-iter002-006", "label": "Definition drift is reported without a diff: checkApproval names the changed files and the approval time but not the changed lines, so the operator must diff by hand before re-approving.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/approval.ts:144"]},
+    {"id": "f-iter002-007", "label": "Approval is whole-file: approveDefinition hashes the entire BOT.md and bots/config.json, so a comment-only edit invalidates the approval for every unattended run of that bot.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/approval.ts:104"]},
+    {"id": "f-iter002-008", "label": "The 013 run confirms the current approval behaviour is intended rather than defective: BOT-041 records the past-expiry copy reading expired and BOT-042 records --as needing a tty.", "sources": ["specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/verdicts-activity-screen.csv:3"]}
+  ],
+  "proposals": []
+}

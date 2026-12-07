@@ -1,7 +1,7 @@
 ---
 title: "BOT-056 -- A named skill's body reaches the prompt inside its own block"
 description: "This scenario proves that `skills:` parses into a list of names, that the runner loads each named skill's body from the skilled tree and inserts it at the skills position inside one `<skill_content name=\"<name>\">` block per skill, that the block sits after the memory block and before the standing body, and that a name which does not resolve refuses the run before dispatch."
-version: 1.0.1.0
+version: 1.0.3.0
 ---
 
 # BOT-056 -- A named skill's body reaches the prompt inside its own block
@@ -26,7 +26,7 @@ A skill the bot never receives is a name in a file that does nothing, and a body
 - Real user request: `Give my bot the notes skill, show me the body arrived in its own block, and show me a missing skill is refused.`
 - Prompt: `Give my bot the notes skill, show me the body arrived in its own block, and show me a missing skill is refused.`
 - Expected execution process: build the world with a skill and two bots, append a memory fact, run the bot that names the skill, read its receipt, run the bot naming a missing skill, then run the checker.
-- Expected signals: the prompt carries one `<skill_content name="pb-notes">` block holding the body, the block sits after the memory block and before the standing body, the missing name exits 4 with `skills-unknown`, and the checker prints one `FAIL:` line naming it.
+- Expected signals: the prompt carries one `<skill_content name="pb-notes">` block holding the body, the block sits after the memory block and before the standing body, the missing name exits 4 with `skill-unknown`, and the checker prints one `FAIL:` line naming it.
 - Desired user-visible outcome: the operator sees the skill body in its own block and a missing skill refused before anything runs.
 - Pass/fail: PASS if the block holds the body at the right position and the missing name is refused by both the run and the checker. FAIL if the body is absent, the block is unlabelled, the position is wrong or the missing name dispatches.
 
@@ -38,7 +38,7 @@ A skill the bot never receives is a name in a file that does nothing, and a body
 
 - Prompt: `Give my bot the notes skill, show me the body arrived in its own block, and show me a missing skill is refused.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. The stub writes the whole prompt it received to `$HOME/stub-receipts/<run id>.json`, which is how the block is read without a model.
 
@@ -74,8 +74,8 @@ pbots run pb-skill; echo "exit=$?"
 # 6. Turn 5: a name that does not resolve is refused before dispatch.
 pbots run pb-missing; echo "exit=$?"
 # 7. Turn 6: the checker reports the same problem.
-pbots check; echo "exit=$?"
-pbots check | grep -c 'skills-unknown'
+"$NODE" "$REPO_ROOT/.skilled/skills/system-skilled-bots/scripts/bot-check.cjs" "$W/checkout"; echo "exit=$?"
+"$NODE" "$REPO_ROOT/.skilled/skills/system-skilled-bots/scripts/bot-check.cjs" "$W/checkout" | grep -c 'skills-unknown: pb-missing'
 # Last. Remove the throwaway world.
 rm -rf "$W" && unset -f pbots
 ```
@@ -98,19 +98,19 @@ rm -rf "$W" && unset -f pbots
 
 ### Turn 5 -- a missing skill is refused before dispatch
 
-- Expected: `bots: skills-unknown` and `exit=4`, with no receipt written for `pb-missing`.
+- Expected: `bots: pb-missing refused before dispatch (skill-unknown): pb-absent` and `exit=4`, with no receipt written for `pb-missing`.
 
 ### Turn 6 -- the checker agrees
 
-- Expected: `exit=1` and `grep -c 'skills-unknown'` printing `1`.
+- Expected: `exit=1` and `grep -c 'skills-unknown: pb-missing'` printing `1`.
 
 ### Expected
 
 - `exit=0` on the append and on the run.
 - One labelled block holding the body.
 - `memory` before `skill` before `body`.
-- `bots: skills-unknown` and `exit=4` on the missing name.
-- One checker line naming `skills-unknown`.
+- `bots: pb-missing refused before dispatch (skill-unknown): pb-absent` and `exit=4` on the missing name.
+- One checker line naming `skills-unknown` for `pb-missing`.
 
 ### Evidence
 
@@ -149,7 +149,7 @@ The append line, the run line with its exit, the block line, the three-index lin
 |---|---|
 | `.skilled/skills/system-skilled-bots/runtime/lib/definition.ts` | Parses `skills` into a list of names |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/skills.ts` | Loads each body and wraps it |
-| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/prompt.ts` | Inserts the blocks at the skills position |
+| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Inserts the blocks at the skills position |
 | `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor` | Writes the prompt it received to a receipt |
 
 The `skills` key is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md:160]. The loader and the wrapper are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md:161]. The untrusted-block rule is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md:176].

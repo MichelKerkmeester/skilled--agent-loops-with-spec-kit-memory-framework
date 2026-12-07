@@ -1,0 +1,31 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                  read 0s ago
+ ╭─ Bots 4 ───────────────────╮ ╭─ archive · 2 messages ──────────────────────────────────────────────────────────────────────────╮
+ │  H  hello ●        10d ago │ │ ❯ how did the shadow week go?                                                                   │
+ │     ● Ship the release?    │ │   ada → archive · 10d ago                                                                       │
+ │                            │ │                                                                                                 │
+ │  D  digest ●       10d ago │ │ • Latency held steady while shadow mode ran:                                                    │
+ │     ● Which channel?       │ │                                                                                                 │
+ │                            │ │   Percentile  Legacy worker  Queue v2                                                           │
+ │  N  nightly-report ◑   now │ │   ───────────────────────────────────                                                           │
+ │     ◑ Working              │ │   p50         120 ms         96 ms                                                              │
+ │                            │ │   p99         980 ms         890 ms                                                             │
+ │  A  archive                │ │                                                                                                 │
+ │     Run ended 10d ago      │ │   ▎ Retro theme: fewer handoffs, smaller diffs.                                                 │
+ │                            │ │                                                                                                 │
+ │                            │ │   ✓ Shadow mode enabled in staging                                                              │
+ │                            │ │   ○ Production canary tenants selected                                                          │
+ │                            │ │                                                                                                 │
+ │                            │ │   ───────────────────────────────────────────────────────────────────────────────────────────── │
+ │                            │ │                                                                                                 │
+ │                            │ │   Treat the p99 gap as noise until the canary week closes.                                      │
+ │                            │ │   archive · 10d ago                                                                             │
+ │                            │ │                                                                                                 │
+ │                            │ │                                                                                                 │
+ │                            │ │                                                                                                 │
+ │                            │ │                                                                                                 │
+ │                            │ │ ──────────────────────────────────────────────────────────────────────────────────── archive ── │
+ │                            │ │ ❯   Message archive                                                                             │
+ │                            │ │ ─────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+cursor 36 26 1

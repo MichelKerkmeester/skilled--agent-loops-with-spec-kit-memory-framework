@@ -20,7 +20,8 @@ import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
 import { writeStateAtomic } from '../../../system-deep-loop/runtime/lib/deep-loop/atomic-state.js';
-import { translateCron } from './cron-translator.js';
+import { translateCronStarts } from './cron-translator.js';
+import { readRunRecord } from './run-record.js';
 import { listSlots } from './slot-lister.js';
 import { slotSnapshotFile, STATE_DIR_MODE } from './state-root.js';
 
@@ -36,10 +37,12 @@ import type { SkippedSlotSummary } from './run-record.js';
 /** How a fire relates to its slot: within grace, past it, or standing in for missed slots. */
 export const LATENESS_CLASSES = ['on-time', 'late', 'catch-up'] as const;
 
+/** One of the lateness classes a fire can carry. */
 export type LatenessClass = (typeof LATENESS_CLASSES)[number];
 
 /** The grace window is half the schedule period, held between these bounds. */
 export const GRACE_MIN_SECONDS = 120;
+/** The widest grace window, in seconds. */
 export const GRACE_MAX_SECONDS = 7_200;
 
 /** Why a fired slot was counted as skipped instead of dispatched: the bot waits on a decision. */
@@ -69,6 +72,7 @@ export interface SlotSnapshot {
   runId: string;
 }
 
+/** What one fire needs in order to be accounted for. */
 export interface AccountInput {
   translation: Translation;
   /** When launchd started the job. */
@@ -79,12 +83,15 @@ export interface AccountInput {
   summaryCap: number;
 }
 
+/** What one schedule fire needs in order to be recorded and snapshotted. */
 export interface ScheduledFireInput {
   stateRoot: string;
   identity: string;
   botId: string;
   scheduleIndex: number;
   trigger: Trigger;
+  /** Every cron expression the bot schedules, in start order. Absent reads as the trigger's one expression. */
+  expressions?: readonly string[];
   firedAt: Date;
   runId: string;
   summaryCap: number;
@@ -200,7 +207,8 @@ export function readSlotSnapshot(stateRoot: string, identity: string, botId: str
  *
  * The trigger is the definition as it reads at fire time. A trigger that is
  * no longer a cron, or whose cron no longer translates, cannot say what the
- * fire stood for, so it is refused and no snapshot is written.
+ * fire stood for, so it is refused and no snapshot is written. The fire is
+ * read against the merged slots of every expression the caller passes.
  *
  * @returns The account, or `schedule-not-cron`, `schedule-index-invalid` or a translator refusal.
  */
@@ -208,7 +216,8 @@ export function recordScheduledFire(input: ScheduledFireInput): Result<FireAccou
   if (input.trigger.kind !== 'cron') return { ok: false, reason: 'schedule-not-cron', detail: input.trigger.kind };
   // A definition holds one trigger, so a schedule index past 0 names a schedule that no longer exists.
   if (input.scheduleIndex !== 0) return { ok: false, reason: 'schedule-index-invalid', detail: String(input.scheduleIndex) };
-  const translation = translateCron(input.trigger.expression);
+  // A bot with several cron starts runs one job whose slots are the union of the starts, so the fire is read against all of them.
+  const translation = translateCronStarts(input.expressions ?? [input.trigger.expression]);
   if (!translation.ok) return translation;
 
   const snapshot = readSlotSnapshot(input.stateRoot, input.identity, input.botId, input.scheduleIndex);
@@ -227,4 +236,56 @@ export function recordScheduledFire(input: ScheduledFireInput): Result<FireAccou
     runId: input.runId,
   } satisfies SlotSnapshot);
   return account;
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 5. LAST FIRE
+// ───────────────────────────────────────────────────────────────────
+
+/** A routine's last fire as the routines view shows it. */
+export interface LastFireView {
+  scheduledAt: string | null;
+  firedAt: string;
+  latenessSeconds: number | null;
+  latenessClass: string | null;
+}
+
+/** The slots the last fire stood in for, which were never run. */
+export interface MissedSlots {
+  count: number;
+  first: string | null;
+  last: string | null;
+}
+
+/**
+ * The last fire of a bot's schedule and the slots it stood in for. The snapshot names the fire and
+ * its run, and that run's record holds the lateness and the skipped-slot summary. A skipped slot is
+ * reported here as missed and is never fired. A record that does not read leaves the lateness null
+ * and the missed slots unknown, so nothing is guessed.
+ *
+ * @returns The last fire and its missed slots, or null when the schedule never fired.
+ */
+export function readLastFire(stateRoot: string, identity: string, botId: string): { lastFire: LastFireView; missed: MissedSlots | null } | null {
+  const snapshot = readSlotSnapshot(stateRoot, identity, botId, 0);
+  if (snapshot === null) return null;
+
+  const read = readRunRecord(stateRoot, identity, snapshot.runId);
+  if (!read.ok) {
+    return { lastFire: { scheduledAt: snapshot.scheduledAt, firedAt: snapshot.firedAt, latenessSeconds: null, latenessClass: null }, missed: null };
+  }
+
+  const dispatch = read.value.record.dispatch;
+  const skipped = dispatch.skippedSlots;
+  return {
+    lastFire: {
+      scheduledAt: snapshot.scheduledAt,
+      firedAt: snapshot.firedAt,
+      latenessSeconds: dispatch.latenessSeconds ?? null,
+      latenessClass: dispatch.latenessClass ?? null,
+    },
+    // A record with no summary cannot say what the fire stood in for, so the count is unknown, never zero.
+    missed: skipped === null || skipped === undefined
+      ? null
+      : { count: skipped.count, first: skipped.first ?? null, last: skipped.last ?? null },
+  };
 }

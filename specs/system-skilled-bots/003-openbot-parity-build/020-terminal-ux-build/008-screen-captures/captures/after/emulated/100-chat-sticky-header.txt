@@ -1,0 +1,25 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
+──────────────────────────────┬────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │ hello · 8 messages
+                              │
+  A  archive                  │
+     Run ended 9d ago         │
+                              │   ↑ 4 earlier messages · PgUp · @digest summarize the open review threads
+  D  digest            9d ago │
+     ● Which channel?         │ ❯ a
+                              │   ada → hello · 9d ago
+▌ H  hello             9d ago │
+▌    ● Ship the release?      │ • fixture reply
+                              │   hello · 9d ago
+  N  nightly-report           │
+     ✗ Run failed 9d ago      │ ❯ b
+                              │
+                              │   ↓ 1 newer message · Jump to bottom · End
+                              │
+                              │ ───────────────────────────────────────────────────────────────────────────────────────────────── hello ──
+                              │ ❯ Enter to type
+                              │ ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+cursor 138 14 0

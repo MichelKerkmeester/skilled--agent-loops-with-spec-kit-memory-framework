@@ -7,17 +7,23 @@
 // never from this checkout's own remote.
 
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join, relative, resolve } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { cleanupTemp, isolatedEnv, tempRepo } from './support.js';
+import { defaultRepoConfig } from '../lib/repo-config.js';
+import { identityStatePaths, userStateRoot } from '../lib/state-root.js';
+import { SEEN_FOLDER_ADVISORY_LIMIT } from '../lib/workflow.js';
+import { cleanupTemp, isolatedEnv, tempDir, tempRepo } from './support.js';
 
 const SCRIPTS = resolve(import.meta.dirname, '..', '..', 'scripts');
 const CHECKER = join(SCRIPTS, 'bot-check.cjs');
 const FIXTURES = join(SCRIPTS, 'fixtures');
+
+/** A fixture's root UTCP config is the config its checker run reads, not an injected defect. */
+const UTCP_CONFIG = '.utcp_config.json';
 
 const { HARD_INVARIANTS, ADVISORY_INVARIANTS } = createRequire(import.meta.url)(CHECKER) as {
   HARD_INVARIANTS: readonly string[];
@@ -44,6 +50,26 @@ const DEFECTS: Record<string, string> = {
   'reserved-id': 'reserved-id',
   'executor-kind-native': 'executor-kind-native',
   'posture-unhonorable': 'posture-unhonorable',
+  'apps-unknown-server': 'apps-unknown-server',
+  'routine-trigger-conflict': 'definition.routine-trigger-conflict',
+  'routine-tell-with-targets': 'definition.routine-tell-with-targets',
+  'routine-starts-empty': 'definition.routine-starts-empty',
+  'routine-starts-multiple-cron': 'definition.routine-starts-multiple-cron',
+  'routine-starts-cron-not-first': 'definition.routine-starts-cron-not-first',
+  'routine-starts-multiple': 'definition.routine-starts-multiple',
+  'routine-until-check-without-outcome': 'definition.routine-until-check-without-outcome',
+  'routine-until-shell-metacharacters': 'definition.routine-until-shell-metacharacters',
+  'routine-floor': 'routine-floor-15-minutes',
+  'skills-unknown': 'skills-unknown',
+  'skills-too-large': 'skills-too-large',
+  'skills-over-budget': 'skills-over-budget',
+  'workflow-file-invalid': 'workflow.file-invalid',
+  'workflow-duplicate-id': 'workflow.duplicate-id',
+  'workflow-step-bot-unknown': 'workflow.step-bot-unknown',
+  'workflow-step-precheck-mismatch': 'workflow.step-precheck-mismatch',
+  'workflow-needs-unknown': 'workflow.needs-unknown',
+  'workflow-needs-cycle': 'workflow.needs-cycle',
+  'workflow-event-source-unknown': 'workflow.event-source-unknown',
 };
 
 interface Run {
@@ -56,10 +82,29 @@ function run(target: string, ...flags: string[]): Run {
   return { lines: result.stdout.split('\n').filter((line) => line !== ''), status: result.status };
 }
 
-/** A copy of one fixture inside a temp repository with no remote. */
+/** Run the checker with a given environment, for a test that seeds the queue's state folders. */
+function runWith(env: NodeJS.ProcessEnv, target: string, ...flags: string[]): Run {
+  const result = spawnSync(process.execPath, [CHECKER, target, ...flags], { env, encoding: 'utf8' });
+  return { lines: result.stdout.split('\n').filter((line) => line !== ''), status: result.status };
+}
+
+/** Run the exported runCheck in a child process, for an option the command line does not take. */
+function runCheckWith(env: NodeJS.ProcessEnv, target: string, options: Record<string, unknown>): Run {
+  const script = [
+    `require(${JSON.stringify(CHECKER)})`,
+    `.runCheck(${JSON.stringify(target)}, { ...${JSON.stringify(options)}, env: process.env })`,
+    '.then((result) => { console.log(result.lines.join("\\n")); process.exitCode = result.exitCode; });',
+  ].join('');
+  const result = spawnSync(process.execPath, ['-e', script], { env, encoding: 'utf8' });
+  return { lines: result.stdout.split('\n').filter((line) => line !== ''), status: result.status };
+}
+
+/** A copy of one fixture inside a temp repository with no remote, with the fixture's root UTCP config when it has one. */
 function copyFixture(name: string): string {
   const repo = tempRepo();
   cpSync(join(FIXTURES, name, 'bots'), join(repo, 'bots'), { recursive: true });
+  const utcp = join(FIXTURES, name, UTCP_CONFIG);
+  if (existsSync(utcp)) cpSync(utcp, join(repo, UTCP_CONFIG));
   return repo;
 }
 
@@ -84,20 +129,34 @@ function lineChanges(before: string, after: string): number {
   return a.filter((line) => !b.includes(line)).length + b.filter((line) => !a.includes(line)).length;
 }
 
+/** The clean checkout a defect fixture is a copy of: workflow-clean for a workflow fixture, routine-clean for a routine fixture and clean for the rest. */
+function baseOf(name: string): string {
+  if (name.startsWith('workflow-')) return 'workflow-clean';
+  return name.startsWith('routine-') ? 'routine-clean' : 'clean';
+}
+
+/** A clean checkout whose bot declares apps, so the checkout's UTCP config alone decides the verdict. */
+function appsRepo(): string {
+  const repo = copyFixture('clean');
+  const bot = join(repo, 'bots', 'nightly-digest', 'BOT.md');
+  writeFileSync(bot, readFileSync(bot, 'utf8').replace('isolation: shared', 'isolation: shared\napps: [github]'));
+  return repo;
+}
+
 afterEach(() => cleanupTemp());
 
 describe('fixtures', () => {
-  it('has one defect fixture per hard invariant, plus the clean one', () => {
+  it('has one defect fixture per hard invariant, plus the four clean ones', () => {
     expect(Object.values(DEFECTS).sort()).toEqual([...HARD_INVARIANTS].sort());
     const folders = readdirSync(FIXTURES).filter((name) => statSync(join(FIXTURES, name)).isDirectory()).sort();
-    expect(folders).toEqual(['clean', ...Object.keys(DEFECTS)].sort());
+    expect(folders).toEqual(['clean', 'routine-clean', 'skills-clean', 'workflow-clean', ...Object.keys(DEFECTS)].sort());
   });
 
   it('differs from the clean fixture by one injected defect each', () => {
-    const clean = tree(join(FIXTURES, 'clean'));
     for (const name of Object.keys(DEFECTS)) {
+      const clean = tree(join(FIXTURES, baseOf(name)));
       const defect = tree(join(FIXTURES, name));
-      const added = [...defect.keys()].filter((path) => !clean.has(path));
+      const added = [...defect.keys()].filter((path) => !clean.has(path) && path !== UTCP_CONFIG);
       const removed = [...clean.keys()].filter((path) => !defect.has(path));
       const changed = [...clean.keys()].filter((path) => defect.has(path) && defect.get(path) !== clean.get(path));
       expect(removed, name).toEqual([]);
@@ -106,6 +165,20 @@ describe('fixtures', () => {
       for (const path of changed) {
         expect(lineChanges(clean.get(path) ?? '', defect.get(path) ?? ''), `${name}: ${path}`).toBeLessThanOrEqual(2);
       }
+    }
+  });
+
+  it('prints the routine invariant for each defect fixture', () => {
+    const clean = run(copyFixture('routine-clean'));
+    expect(clean.status).toBe(0);
+    expect(clean.lines.some((line) => line.startsWith('FAIL:'))).toBe(false);
+    expect(clean.lines.some((line) => line.startsWith('PASS: routine-floor-15-minutes: '))).toBe(true);
+
+    for (const [name, id] of Object.entries(DEFECTS)) {
+      if (!name.startsWith('routine-')) continue;
+      const result = run(copyFixture(name));
+      expect(result.status, name).toBe(1);
+      expect(result.lines.some((line) => line.startsWith(`FAIL: ${id}: `)), name).toBe(true);
     }
   });
 });
@@ -189,5 +262,225 @@ describe('bot-check.cjs', () => {
 
   it('exits 2 on an unknown option', () => {
     expect(run(copyFixture('clean'), '--fast').status).toBe(2);
+  });
+});
+
+describe('the apps invariant', () => {
+  it('keeps the INFO line for a bot that declares apps in a checkout with no UTCP config', () => {
+    const repo = appsRepo();
+    expect(existsSync(join(repo, UTCP_CONFIG))).toBe(false);
+    const result = run(repo);
+    expect(result.status).toBe(0);
+    expect(result.lines).toContainEqual(expect.stringMatching(/^INFO: apps-unknown-server: .*\.utcp_config\.json is not there, so no server name can be checked$/));
+  });
+
+  it('fails a bot that declares apps in a checkout whose UTCP config does not parse', () => {
+    const repo = appsRepo();
+    writeFileSync(join(repo, UTCP_CONFIG), '{ not json');
+    const result = run(repo);
+    expect(result.status).toBe(1);
+    expect(result.lines).toContainEqual(expect.stringMatching(/^FAIL: apps-unknown-server: .*\.utcp_config\.json does not read \(utcp-config-invalid: .*\), so the runner refuses this bot's runs until it reads$/));
+  });
+});
+
+describe('the skills invariants', () => {
+  it('refuses an unknown skill', () => {
+    const unknown = run(copyFixture('skills-unknown'));
+    expect(unknown.status).toBe(1);
+    expect(unknown.lines.some((line) => line.startsWith('FAIL: skills-unknown: nightly-digest: no-such-skill'))).toBe(true);
+
+    const clean = run(copyFixture('skills-clean'));
+    expect(clean.status).toBe(0);
+    expect(clean.lines.some((line) => line.startsWith('FAIL:'))).toBe(false);
+    expect(clean.lines.some((line) => line.startsWith('PASS: skills: '))).toBe(true);
+  });
+
+  it('refuses a body over the per-skill cap', () => {
+    const result = run(copyFixture('skills-too-large'));
+    expect(result.status).toBe(1);
+    expect(result.lines.some((line) => line.startsWith('FAIL: skills-too-large: nightly-digest: sk-git is ') && line.endsWith(' bytes, over 16384'))).toBe(true);
+  });
+
+  it('refuses a list over the total cap', () => {
+    const result = run(copyFixture('skills-over-budget'));
+    expect(result.status).toBe(1);
+    expect(result.lines.some((line) => line.startsWith('FAIL: skills-over-budget: nightly-digest: sk-doc takes the list to ') && line.endsWith(' bytes, over 20480'))).toBe(true);
+  });
+});
+
+describe('WF-08 workflow invariants', () => {
+  it('passes the clean workflow checkout with its workflow lines', () => {
+    const result = run(copyFixture('workflow-clean'));
+    expect(result.status).toBe(0);
+    expect(result.lines.some((line) => line.startsWith('FAIL:'))).toBe(false);
+    expect(result.lines).toContain('PASS: workflow: bots/review-chain.workflow.yaml parses as review-chain with 2 step(s)');
+    expect(result.lines.some((line) => line.startsWith('PASS: workflow-steps: bots/review-chain.workflow.yaml: '))).toBe(true);
+    expect(result.lines).toContain("PASS: workflow-chain: bots/review-chain.workflow.yaml: the drain follows 2 step(s) from sort under the step cap of 8, once an operator approves the file's sha256");
+  });
+
+  it('says the drain follows only eight steps of a nine-step workflow', () => {
+    const repo = copyFixture('workflow-clean');
+    const steps = ['what: sort the open issues nine times', 'steps:', '  - id: sort', '    bot: triage'];
+    for (let index = 2; index <= 9; index += 1) {
+      steps.push(`  - id: s${index}`, '    bot: triage', `    needs: [${index === 2 ? 'sort' : `s${index - 1}`}]`);
+    }
+    writeFileSync(join(repo, 'bots', 'review-chain.workflow.yaml'), `${steps.join('\n')}\n`);
+    const result = run(repo);
+    expect(result.status).toBe(0);
+    expect(result.lines).toContain('INFO: workflow-chain: bots/review-chain.workflow.yaml: the drain follows 8 of its 9 steps from sort and refuses the rest, because the step cap is 8');
+  });
+
+  it('says the drain starts no chain from a workflow whose first step needs another step', () => {
+    const repo = copyFixture('workflow-clean');
+    const path = join(repo, 'bots', 'review-chain.workflow.yaml');
+    const fixture = readFileSync(path, 'utf8');
+    const steps = [
+      'steps:',
+      '  - id: check',
+      '    bot: review',
+      '    precheck: "test -f notes/ready.md"',
+      '    needs: [sort]',
+      '  - id: sort',
+      '    bot: triage',
+    ];
+    writeFileSync(path, `${fixture.slice(0, fixture.indexOf('steps:'))}${steps.join('\n')}\n`);
+    const result = run(repo);
+    expect(result.status).toBe(0);
+    expect(result.lines).toContain('INFO: workflow-chain: bots/review-chain.workflow.yaml: the drain starts no chain from it, because its first step check needs another step');
+  });
+
+  it('fails a step naming a missing bot with a FAIL line and exit 1', () => {
+    const result = run(copyFixture('workflow-step-bot-unknown'));
+    expect(result.status).toBe(1);
+    expect(result.lines).toContain('FAIL: workflow.step-bot-unknown: bots/review-chain.workflow.yaml: step check names bot reviewer, which has no parsed bots/reviewer/BOT.md');
+  });
+
+  it('keeps a control character in a workflow file from forging a line', () => {
+    const repo = copyFixture('workflow-clean');
+    const path = join(repo, 'bots', 'review-chain.workflow.yaml');
+    writeFileSync(path, readFileSync(path, 'utf8').replace('needs: [sort]', 'needs: ["zz\\nPASS: forged"]'));
+    const result = run(repo);
+    expect(result.status).toBe(1);
+    const forged = result.lines.filter((line) => line.includes('forged'));
+    expect(forged).toHaveLength(1);
+    expect(forged[0]?.startsWith('FAIL: workflow.needs-unknown: ')).toBe(true);
+
+    const forgedText = readFileSync(path, 'utf8');
+    for (const separator of ['\u2028', '\u2029', '\u0085', '\u009b']) {
+      writeFileSync(path, forgedText.replace('needs: ["zz\\nPASS: forged"]', `needs: ["zz${separator}x"]`));
+      const separated = run(repo);
+      expect(separated.status, separator).toBe(1);
+      const needs = separated.lines.filter((line) => line.startsWith('FAIL: workflow.needs-unknown: '));
+      expect(needs, separator).toHaveLength(1);
+      expect(separated.lines.some((line) => line.includes(separator)), separator).toBe(false);
+    }
+  });
+
+  it('fails each workflow defect fixture by its own id', () => {
+    for (const [name, id] of Object.entries(DEFECTS)) {
+      if (!name.startsWith('workflow-')) continue;
+      const result = run(copyFixture(name));
+      expect(result.status, name).toBe(1);
+      expect(result.lines.some((line) => line.startsWith(`FAIL: ${id}: bots/review-chain.workflow.yaml: `)), name).toBe(true);
+    }
+  });
+
+  it('passes the step once its bot declares the precheck it names', () => {
+    const repo = copyFixture('workflow-step-precheck-mismatch');
+    expect(run(repo).status).toBe(1);
+
+    const bot = join(repo, 'bots', 'review', 'BOT.md');
+    writeFileSync(bot, readFileSync(bot, 'utf8').replace('precheck: "test -f notes/ready.md"', 'precheck: "test -f notes/done.md"'));
+    const result = run(repo);
+    expect(result.status).toBe(0);
+    expect(result.lines.some((line) => line.startsWith('FAIL:'))).toBe(false);
+  });
+
+  it('checks workflow files when no BOT.md exists', () => {
+    const repo = tempRepo();
+    mkdirSync(join(repo, 'bots'));
+    writeFileSync(join(repo, 'bots', 'config.json'), JSON.stringify({ identity: 'local/tool' }));
+    writeFileSync(join(repo, 'bots', 'lone.workflow.yaml'), 'what: one step\nsteps:\n  - id: only\n    bot: ghost\n');
+    const result = run(repo);
+    expect(result.status).toBe(1);
+    expect(result.lines.some((line) => line.startsWith('INFO: no-definitions: '))).toBe(true);
+    expect(result.lines.some((line) => line.startsWith('FAIL: workflow.step-bot-unknown: bots/lone.workflow.yaml: step only names bot ghost'))).toBe(true);
+  });
+
+  it('advises on quarantined event requests and a large seen folder, and fails them under --strict', () => {
+    expect([...ADVISORY_INVARIANTS].sort()).toEqual(['workflow.quarantined-events', 'workflow.seen-folder-large']);
+    const env = isolatedEnv(tempDir('bots-state-'));
+    const requests = identityStatePaths(userStateRoot(defaultRepoConfig(), env), 'local/tool').requests;
+    const repo = copyFixture('workflow-clean');
+    const clean = runWith(env, repo);
+    expect(clean.status).toBe(0);
+    expect(clean.lines.some((line) => line.startsWith('WARN:'))).toBe(false);
+
+    mkdirSync(requests.quarantine, { recursive: true });
+    writeFileSync(join(requests.quarantine, 'rq-1.json'), JSON.stringify({ source: 'clickup' }));
+    writeFileSync(join(requests.quarantine, 'rq-1.json.reason.json'), '{}');
+    writeFileSync(join(requests.quarantine, 'rq-2.json'), JSON.stringify({ source: 'cli' }));
+    const advised = runWith(env, repo);
+    expect(advised.status).toBe(0);
+    expect(advised.lines).toContainEqual(expect.stringMatching(/^WARN: workflow\.quarantined-events: 1 event request\(s\) from clickup sit in .*, each with its reason file beside it$/));
+
+    const strict = runWith(env, repo, '--strict');
+    expect(strict.status).toBe(1);
+    expect(strict.lines.some((line) => line.startsWith('FAIL: workflow.quarantined-events: '))).toBe(true);
+
+    mkdirSync(requests.seen, { recursive: true });
+    for (const name of ['m-1', 'm-2', 'm-3']) writeFileSync(join(requests.seen, name), '');
+    expect(runWith(env, repo).lines.some((line) => line.startsWith('WARN: workflow.seen-folder-large: '))).toBe(false);
+    const large = runCheckWith(env, repo, { seenLimit: 2 });
+    expect(large.status).toBe(0);
+    expect(large.lines.some((line) => line.startsWith('WARN: workflow.seen-folder-large: ') && line.endsWith(' holds 3 seen markers, over 2'))).toBe(true);
+    expect(SEEN_FOLDER_ADVISORY_LIMIT).toBe(5000);
+  }, 60_000);
+});
+
+describe('IO-37 the checker accepts several cron starts', () => {
+  it('passes two cron starts and names both in the schedule line', () => {
+    const repo = copyFixture('routine-clean');
+    const digest = join(repo, 'bots', 'digest', 'BOT.md');
+    const one = '    - {kind: cron, expression: "15 */6 * * *"}';
+    writeFileSync(digest, readFileSync(digest, 'utf8').replace(one, `${one}\n    - {kind: cron, expression: "0 9 * * *"}`));
+    const result = run(repo);
+    expect(result.status).toBe(0);
+    expect(result.lines.filter((line) => line.startsWith('FAIL:'))).toEqual([]);
+    expect(result.lines.some((line) => line.startsWith('PASS: schedule: ') && line.includes('"15 */6 * * *" and "0 9 * * *"'))).toBe(true);
+  });
+
+  it('fails two starts whose merged slots come closer than 15 minutes', () => {
+    const repo = copyFixture('routine-clean');
+    const digest = join(repo, 'bots', 'digest', 'BOT.md');
+    const one = '    - {kind: cron, expression: "15 */6 * * *"}';
+    writeFileSync(digest, readFileSync(digest, 'utf8').replace(one, `${one}\n    - {kind: cron, expression: "20 */6 * * *"}`));
+    const result = run(repo);
+    expect(result.status).toBe(1);
+    expect(result.lines.some((line) => line.startsWith('FAIL: routine-floor-15-minutes: '))).toBe(true);
+  });
+
+  it('fails a poll start under the floor as the intake does', () => {
+    const repo = copyFixture('routine-clean');
+    const digest = join(repo, 'bots', 'digest', 'BOT.md');
+    const one = '    - {kind: cron, expression: "15 */6 * * *"}';
+    const poll = '    - {kind: event, source: clickup, events: [taskStatusUpdated]}\n    - {kind: cron, expression: "* * * * *"}';
+    writeFileSync(digest, readFileSync(digest, 'utf8').replace(one, poll));
+    const result = run(repo);
+    expect(result.status).toBe(1);
+    expect(result.lines.some((line) => line.startsWith('FAIL: routine-floor-15-minutes: '))).toBe(true);
+  });
+
+  it('fails a cron start beside an event start of a source that has no poll', () => {
+    for (const source of ['github', 'linear']) {
+      const repo = copyFixture('routine-clean');
+      const digest = join(repo, 'bots', 'digest', 'BOT.md');
+      const one = '    - {kind: cron, expression: "15 */6 * * *"}';
+      const starts = `    - {kind: event, source: ${source}, events: [push]}\n    - {kind: cron, expression: "*/30 * * * *"}`;
+      writeFileSync(digest, readFileSync(digest, 'utf8').replace(one, starts));
+      const result = run(repo);
+      expect(result.status, source).toBe(1);
+      expect(result.lines.some((line) => line.startsWith('FAIL: ') && line.includes('routine-event-source-unknown')), source).toBe(true);
+    }
   });
 });

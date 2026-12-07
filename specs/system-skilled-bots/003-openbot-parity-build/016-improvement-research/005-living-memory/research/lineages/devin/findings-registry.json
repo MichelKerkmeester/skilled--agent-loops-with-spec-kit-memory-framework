@@ -1,0 +1,980 @@
+{
+  "sessionId": "fanout-devin-1796017295392-2kfdg6",
+  "parentSessionId": null,
+  "lineageMode": "new",
+  "generation": 1,
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "maxIterationsReached",
+    "totalIterations": 3,
+    "answeredCount": 3,
+    "totalQuestions": 3,
+    "timestamp": "2026-11-30T05:47:08.810Z"
+  },
+  "keyQuestions": [
+    {
+      "id": "question-1-what-memory-do-openhuman-main-and-openhuman-full-keep-including-memory-v2-embedd",
+      "inboxId": "F-1-002",
+      "text": "What memory do openhuman-main and openhuman-full keep, including memory v2, embeddings and the vendored tinymemory, who writes it, how is it bounded, tidied and recalled, what user modelling do they do and how do they guard secrets and privacy?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 1,
+      "frontierStatus": "answered",
+      "resolved": true
+    },
+    {
+      "id": "question-2-what-memory-do-rakazo-main-and-buzz-main-keep-including-bot-memory-notes-and-per",
+      "inboxId": "F-1-004",
+      "text": "What memory do rakazo-main and buzz-main keep, including bot memory notes and persona memory entries, who writes it, how is it bounded, tidied and recalled, what user modelling do they do and how do they guard secrets and privacy?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 2,
+      "frontierStatus": "answered",
+      "resolved": true
+    },
+    {
+      "id": "question-3-what-memory-do-openmausbot-main-and-tinychannels-main-keep-including-team-memory",
+      "inboxId": "F-1-006",
+      "text": "What memory do OpenMausBot-main and tinychannels-main keep, including team memory, the memory doc and soul changes, who writes it, how is it bounded, tidied and recalled, what user modelling do they do and how do they guard secrets, and if tinychannels-main keeps no memory what shows that?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 3,
+      "frontierStatus": "answered",
+      "resolved": true
+    }
+  ],
+  "openQuestions": [],
+  "resolvedQuestions": [
+    {
+      "id": "question-1-what-memory-do-openhuman-main-and-openhuman-full-keep-including-memory-v2-embedd",
+      "inboxId": "F-1-002",
+      "text": "What memory do openhuman-main and openhuman-full keep, including memory v2, embeddings and the vendored tinymemory, who writes it, how is it bounded, tidied and recalled, what user modelling do they do and how do they guard secrets and privacy?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 1,
+      "frontierStatus": "answered"
+    },
+    {
+      "id": "question-2-what-memory-do-rakazo-main-and-buzz-main-keep-including-bot-memory-notes-and-per",
+      "inboxId": "F-1-004",
+      "text": "What memory do rakazo-main and buzz-main keep, including bot memory notes and persona memory entries, who writes it, how is it bounded, tidied and recalled, what user modelling do they do and how do they guard secrets and privacy?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 2,
+      "frontierStatus": "answered"
+    },
+    {
+      "id": "question-3-what-memory-do-openmausbot-main-and-tinychannels-main-keep-including-team-memory",
+      "inboxId": "F-1-006",
+      "text": "What memory do OpenMausBot-main and tinychannels-main keep, including team memory, the memory doc and soul changes, who writes it, how is it bounded, tidied and recalled, what user modelling do they do and how do they guard secrets, and if tinychannels-main keeps no memory what shows that?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 3,
+      "frontierStatus": "answered"
+    }
+  ],
+  "carriedForwardOpenQuestions": [],
+  "uncoveredQuestions": [],
+  "keyFindings": [
+    {
+      "id": "finding-1-4-bounding-and-tidying-belief-builds-and-deferred-ingests-are-queued-in-workspace-",
+      "text": "Bounding and tidying: belief builds and deferred ingests are queued in `<workspace>/memory/jobs.json`, de-duplicated (two builds of one scope are one build) and run only once at least `[memory.recall] build_delay_secs` old; compaction enriches from completed context and queues recall of the folded-away turns; deletion forgets matched items by id with an explicit `redact_events` cascade and queues a `PendingDeletion` when the engine is off. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/README.md:213-218] [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/README.md:259-270] [SOURCE: specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/crates/tinymemory-api/src/consolidate/mod.rs:49]",
+      "addedAtIteration": 1,
+      "sources": [
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/README.md",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/host_policy.rs",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/mod.rs",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/memory_block.rs",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/README.md",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/docs/specs/memory-v2.md",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/crates/tinymemory-api/src/consolidate/mod.rs",
+        "specs/system-skilled-bots/context/OpenGhost-main/memory.js",
+        "specs/system-skilled-bots/context/OpenGhost-main/chat.js"
+      ]
+    },
+    {
+      "id": "finding-1-13-openghost-injects-the-memory-whole-as-a-user-role-note-on-every-request-and-the-",
+      "text": "OpenGhost injects the memory whole as a user-role note on every request, and the note says outright that it comes from the app, not the user; a protected chat's messages leave memory as soon as no reply is being written into them. [SOURCE: specs/system-skilled-bots/context/OpenGhost-main/chat.js:1929-1931] [SOURCE: specs/system-skilled-bots/context/OpenGhost-main/chat.js:1291-1292]",
+      "addedAtIteration": 1,
+      "sources": [
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/README.md",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/host_policy.rs",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/mod.rs",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/memory_block.rs",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/README.md",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/docs/specs/memory-v2.md",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/crates/tinymemory-api/src/consolidate/mod.rs",
+        "specs/system-skilled-bots/context/OpenGhost-main/memory.js",
+        "specs/system-skilled-bots/context/OpenGhost-main/chat.js"
+      ]
+    },
+    {
+      "id": "finding-1-10-openghost-keeps-one-whole-memory-of-the-user-and-the-numbers-are-ours-limits-tex",
+      "text": "OpenGhost keeps one whole memory of the user, and the numbers are ours: `LIMITS = { text: 400, records: 60, crowded: 28, chars: 3600 }`, one record per thing, the agent of any chat reads it as an app note and keeps it with its `memory` tool, and the user reads and edits it in Settings -> Memory, can switch it off or empty it. [SOURCE: specs/system-skilled-bots/context/OpenGhost-main/memory.js:5-11] [SOURCE: specs/system-skilled-bots/context/OpenGhost-main/chat.js:90-92]",
+      "addedAtIteration": 1,
+      "sources": [
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/README.md",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/host_policy.rs",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/mod.rs",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/memory_block.rs",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/README.md",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/docs/specs/memory-v2.md",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/crates/tinymemory-api/src/consolidate/mod.rs",
+        "specs/system-skilled-bots/context/OpenGhost-main/memory.js",
+        "specs/system-skilled-bots/context/OpenGhost-main/chat.js"
+      ]
+    },
+    {
+      "id": "finding-1-12-openghost-s-tidy-is-the-model-call-our-phase-refused-once-the-memory-is-crowded-",
+      "text": "OpenGhost's tidy is the model call our phase refused: once the memory is crowded past 28 records or 3,600 characters, the app asks a model to write the memory anew, shorter, merging records about the same thing and keeping only the later claim where two disagree, and the result replaces the old records only when it is a shorter list of plain records. [SOURCE: specs/system-skilled-bots/context/OpenGhost-main/memory.js:15-18] [SOURCE: specs/system-skilled-bots/context/OpenGhost-main/memory.js:125-154]",
+      "addedAtIteration": 1,
+      "sources": [
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/README.md",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/host_policy.rs",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/mod.rs",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/memory_block.rs",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/README.md",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/docs/specs/memory-v2.md",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/crates/tinymemory-api/src/consolidate/mod.rs",
+        "specs/system-skilled-bots/context/OpenGhost-main/memory.js",
+        "specs/system-skilled-bots/context/OpenGhost-main/chat.js"
+      ]
+    },
+    {
+      "id": "finding-1-11-openghost-s-writer-is-the-agent-unconfirmed-usememory-accepts-save-update-and-fo",
+      "text": "OpenGhost's writer is the agent, unconfirmed: `useMemory` accepts `save`, `update` and `forget`, each write stands in the chat as a small pill so the user sees what was kept, a password-protected chat is refused with `locked`, a switched-off memory is refused with `off`, and a full memory is refused with `full` and told to update or forget instead. [SOURCE: specs/system-skilled-bots/context/OpenGhost-main/chat.js:3558-3571] [SOURCE: specs/system-skilled-bots/context/OpenGhost-main/chat.js:303-311]",
+      "addedAtIteration": 1,
+      "sources": [
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/README.md",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/host_policy.rs",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/mod.rs",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/memory_block.rs",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/README.md",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/docs/specs/memory-v2.md",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/crates/tinymemory-api/src/consolidate/mod.rs",
+        "specs/system-skilled-bots/context/OpenGhost-main/memory.js",
+        "specs/system-skilled-bots/context/OpenGhost-main/chat.js"
+      ]
+    },
+    {
+      "id": "finding-1-1-openhuman-keeps-three-kinds-of-memory-in-one-tinymemory-layout-shared-learnings-",
+      "text": "openhuman keeps three kinds of memory in one TinyMemory layout: shared learnings at the root, a \"brain\" of synced documents filed under `source:<kind>` with no agent id, and one agent's conversations at `agent:<memory agent>` with one turn per item. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/README.md:58-64]",
+      "addedAtIteration": 1,
+      "sources": [
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/README.md",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/host_policy.rs",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/mod.rs",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/memory_block.rs",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/README.md",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/docs/specs/memory-v2.md",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/crates/tinymemory-api/src/consolidate/mod.rs",
+        "specs/system-skilled-bots/context/OpenGhost-main/memory.js",
+        "specs/system-skilled-bots/context/OpenGhost-main/chat.js"
+      ]
+    },
+    {
+      "id": "finding-1-9-openhuman-full-exists-to-carry-the-populated-vendor-tree-openhuman-main-vendor-t",
+      "text": "openhuman-full exists to carry the populated vendor tree: `openhuman-main/vendor/tinymemory` is an empty mount, while `openhuman-full/vendor/tinymemory` holds the crates, docs and specs that define the engine contract this host binds. [SOURCE: specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/README.md:1-23]",
+      "addedAtIteration": 1,
+      "sources": [
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/README.md",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/host_policy.rs",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/mod.rs",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/memory_block.rs",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/README.md",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/docs/specs/memory-v2.md",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/crates/tinymemory-api/src/consolidate/mod.rs",
+        "specs/system-skilled-bots/context/OpenGhost-main/memory.js",
+        "specs/system-skilled-bots/context/OpenGhost-main/chat.js"
+      ]
+    },
+    {
+      "id": "finding-1-5-recall-prefetch-pre-turn-takes-a-completed-cached-pack-and-queues-the-work-memor",
+      "text": "Recall: `prefetch::pre_turn` takes a completed cached pack and queues the work; `MemoryPackMiddleware` adds the pack to each model request of the turn as an ephemeral instruction that is never written to the transcript; a transcript generation start renders beliefs then facts/learnings into the system prompt; `recall_each_turn_ms` optionally waits for the current message's pack. The cache bounds are 60-second expiry, at most 64 entries per context, 64 KiB per pack, eight workers and a 120-second background deadline, and exhausted capacity skips automatic work rather than making the turn wait. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/README.md:103-134] [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/README.md:158-163] [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/memory_block.rs:10]",
+      "addedAtIteration": 1,
+      "sources": [
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/README.md",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/host_policy.rs",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/mod.rs",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/memory_block.rs",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/README.md",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/docs/specs/memory-v2.md",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/crates/tinymemory-api/src/consolidate/mod.rs",
+        "specs/system-skilled-bots/context/OpenGhost-main/memory.js",
+        "specs/system-skilled-bots/context/OpenGhost-main/chat.js"
+      ]
+    },
+    {
+      "id": "finding-1-6-retrieval-is-ranked-and-hybrid-on-both-shipped-engines-and-recall-is-not-fetch-r",
+      "text": "Retrieval is ranked and hybrid on both shipped engines, and recall is not fetch: recall is a question in and a synthesized answer with citations out, fetch is raw keyword, vector or hybrid search with no synthesis; CortexDB's recall route has no keyword/vector switch, so both wires declare `hybrid` fetch only, and citations are merged rank by rank with the most specific node's first. [SOURCE: specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/README.md:167-186] [SOURCE: specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/docs/specs/memory-v2.md:14-15] [SOURCE: specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/docs/specs/memory-v2.md:304-306]",
+      "addedAtIteration": 1,
+      "sources": [
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/README.md",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/host_policy.rs",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/mod.rs",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/memory_block.rs",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/README.md",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/docs/specs/memory-v2.md",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/crates/tinymemory-api/src/consolidate/mod.rs",
+        "specs/system-skilled-bots/context/OpenGhost-main/memory.js",
+        "specs/system-skilled-bots/context/OpenGhost-main/chat.js"
+      ]
+    },
+    {
+      "id": "finding-1-8-secrets-and-privacy-every-text-a-storeitem-carries-is-scrubbed-by-a-decorator-bu",
+      "text": "Secrets and privacy: every text a `StoreItem` carries is scrubbed by a decorator built on `host_policy()` before the engine sees it, and the policy is `tinyredact::Policy::corroborated()`; the `memory_*` RPC handlers apply TinyMemory `Confinement` with `Policy::Refuse` (an unset reach becomes the root's subtree, a wider reach is `INVALID_REQUEST`); backfill, import and layout migration each refuse to start without explicit consent and resume after a restart; timing logs record op, engine, elapsed time and outcome but never user content. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/host_policy.rs:5-6] [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/README.md:45-51] [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/README.md:272-312]",
+      "addedAtIteration": 1,
+      "sources": [
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/README.md",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/host_policy.rs",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/mod.rs",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/memory_block.rs",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/README.md",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/docs/specs/memory-v2.md",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/crates/tinymemory-api/src/consolidate/mod.rs",
+        "specs/system-skilled-bots/context/OpenGhost-main/memory.js",
+        "specs/system-skilled-bots/context/OpenGhost-main/chat.js"
+      ]
+    },
+    {
+      "id": "finding-1-2-the-host-does-not-own-the-engine-tinymemory-owns-the-engine-contract-the-turn-li",
+      "text": "The host does not own the engine: TinyMemory owns the engine contract, the turn lifecycle and the engines, while openhuman applies policy (credentials, consent, scrubbing, scheduling, deletion) and exposes it through `openhuman.memory_*` RPCs, a `memory` agent tool, cron jobs and the event bus. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/README.md:3-10]",
+      "addedAtIteration": 1,
+      "sources": [
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/README.md",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/host_policy.rs",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/mod.rs",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/memory_block.rs",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/README.md",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/docs/specs/memory-v2.md",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/crates/tinymemory-api/src/consolidate/mod.rs",
+        "specs/system-skilled-bots/context/OpenGhost-main/memory.js",
+        "specs/system-skilled-bots/context/OpenGhost-main/chat.js"
+      ]
+    },
+    {
+      "id": "finding-1-7-user-modelling-is-explicit-beliefs-the-engine-built-are-rendered-most-confident-",
+      "text": "User modelling is explicit: beliefs the engine built are rendered most-confident-first ahead of facts, an engine that cannot consolidate answers `Skipped` while the hosted engine builds on its own schedule, and a channel message records the sender as the observed actor (`user:+1555...`, `user:<email>`, else `<channel>:<sender>`) so a disconnect can forget only that channel's conversations. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/memory_block.rs:41-52] [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/README.md:194-200] [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/README.md:213-218]",
+      "addedAtIteration": 1,
+      "sources": [
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/README.md",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/host_policy.rs",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/mod.rs",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/memory_block.rs",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/README.md",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/docs/specs/memory-v2.md",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/crates/tinymemory-api/src/consolidate/mod.rs",
+        "specs/system-skilled-bots/context/OpenGhost-main/memory.js",
+        "specs/system-skilled-bots/context/OpenGhost-main/chat.js"
+      ]
+    },
+    {
+      "id": "finding-1-3-who-writes-both-with-no-confirmation-step-automatic-turn-hooks-log-the-user-mess",
+      "text": "Who writes: both, with no confirmation step. Automatic turn hooks log the user message (index 2n) and the reply (2n+1) and queue recall; the agent writes through the `memory` tool, and a finished plan's notes are queued as learnings (facts as `fact`, blockers as `correction`); the operator writes by ingesting files into the brain and by registering sources in `config.toml`. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/README.md:103-145] [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/README.md:234-257]",
+      "addedAtIteration": 1,
+      "sources": [
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/README.md",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/host_policy.rs",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/mod.rs",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-core/src/memory/lifecycle/memory_block.rs",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/README.md",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/docs/specs/memory-v2.md",
+        "specs/system-skilled-bots/context/openhuman-full/vendor/tinymemory/crates/tinymemory-api/src/consolidate/mod.rs",
+        "specs/system-skilled-bots/context/OpenGhost-main/memory.js",
+        "specs/system-skilled-bots/context/OpenGhost-main/chat.js"
+      ]
+    },
+    {
+      "id": "finding-2-7-buzz-s-agent-memory-is-a-nip-ae-engram-an-encrypted-nostr-event-of-kind-kind-age",
+      "text": "buzz's agent memory is a NIP-AE engram: an encrypted Nostr event of kind `KIND_AGENT_ENGRAM` keyed by a per-agent-to-owner NIP-44 conversation key, with the reserved `core` slug holding the agent's identity, lessons and goals, and other memories under `mem/` slugs. [SOURCE: specs/system-skilled-bots/context/buzz-main/crates/buzz-acp/src/engram_fetch.rs:1-16] [SOURCE: specs/system-skilled-bots/context/buzz-main/crates/buzz-core/src/engram.rs:19-31]",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/rakazo-main/docs/memory.md",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-acp/src/engram_fetch.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-core/src/engram.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/mem.rs",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/lib/buildMemoryGraph.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/ui/MemorySection.tsx",
+        "specs/system-skilled-bots/context/turnstone-main/docs/memory.md",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/tools/memory.json"
+      ]
+    },
+    {
+      "id": "finding-2-10-buzz-s-bounding-is-structural-one-head-per-slug-selected-by-the-newest-created-a",
+      "text": "buzz's bounding is structural: one head per slug selected by the newest `created_at` with the lower event id breaking a tie, a monotonic write clock of `max(now, prior_head + 1)`, a NIP-44 plaintext ceiling of 65,535 bytes, a 255-byte slug limit, and a tombstone instead of a delete. [SOURCE: specs/system-skilled-bots/context/buzz-main/crates/buzz-core/src/engram.rs:28-31] [SOURCE: specs/system-skilled-bots/context/buzz-main/crates/buzz-core/src/engram.rs:601-625]",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/rakazo-main/docs/memory.md",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-acp/src/engram_fetch.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-core/src/engram.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/mem.rs",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/lib/buildMemoryGraph.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/ui/MemorySection.tsx",
+        "specs/system-skilled-bots/context/turnstone-main/docs/memory.md",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/tools/memory.json"
+      ]
+    },
+    {
+      "id": "finding-2-11-buzz-s-desktop-viewer-is-owner-gated-and-read-only-it-builds-a-tree-rooted-at-co",
+      "text": "buzz's desktop viewer is owner-gated and read-only: it builds a tree rooted at `core` from `[[slug]]` references, lists orphan memories and flags dangling references, and warns when the relay returned the maximum number of memories so the list may be incomplete. [SOURCE: specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/lib/buildMemoryGraph.ts:1-30] [SOURCE: specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/ui/MemorySection.tsx:1-25]",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/rakazo-main/docs/memory.md",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-acp/src/engram_fetch.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-core/src/engram.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/mem.rs",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/lib/buildMemoryGraph.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/ui/MemorySection.tsx",
+        "specs/system-skilled-bots/context/turnstone-main/docs/memory.md",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/tools/memory.json"
+      ]
+    },
+    {
+      "id": "finding-2-9-buzz-s-recall-is-one-whole-body-injection-per-new-session-build-core-section-fir",
+      "text": "buzz's recall is one whole-body injection per new session: `build_core_section` fires one synchronous query for the core head and renders it as a `<core-memory>` section; a confirmed absence renders an onboarding nudge telling the agent to set its own core, a tombstone counts as absent, and any transport, parse or decrypt error emits no section at all so a relay outage is never mistaken for an empty memory. [SOURCE: specs/system-skilled-bots/context/buzz-main/crates/buzz-acp/src/engram_fetch.rs:20-58] [SOURCE: specs/system-skilled-bots/context/buzz-main/crates/buzz-acp/src/engram_fetch.rs:96-112]",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/rakazo-main/docs/memory.md",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-acp/src/engram_fetch.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-core/src/engram.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/mem.rs",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/lib/buildMemoryGraph.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/ui/MemorySection.tsx",
+        "specs/system-skilled-bots/context/turnstone-main/docs/memory.md",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/tools/memory.json"
+      ]
+    },
+    {
+      "id": "finding-2-8-buzz-s-writer-is-the-agent-itself-with-no-confirmation-step-buzz-mem-set-slug-wr",
+      "text": "buzz's writer is the agent itself with no confirmation step: `buzz mem set <slug>` writes, `patch` applies a unified diff, `rm` publishes a tombstone, and the owner can only read through the same conversation key (owner-side recovery passes `--agent`). [SOURCE: specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/mem.rs:1-17]",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/rakazo-main/docs/memory.md",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-acp/src/engram_fetch.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-core/src/engram.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/mem.rs",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/lib/buildMemoryGraph.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/ui/MemorySection.tsx",
+        "specs/system-skilled-bots/context/turnstone-main/docs/memory.md",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/tools/memory.json"
+      ]
+    },
+    {
+      "id": "finding-2-2-rakazo-also-keeps-shared-memory-notes-every-bot-in-the-space-reads-and-keeps-up-",
+      "text": "rakazo also keeps Shared memory: notes every bot in the space reads and keeps up to date, edited under Settings -> Memory on web, desktop and mobile. [SOURCE: specs/system-skilled-bots/context/rakazo-main/docs/memory.md:21-27]",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/rakazo-main/docs/memory.md",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-acp/src/engram_fetch.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-core/src/engram.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/mem.rs",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/lib/buildMemoryGraph.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/ui/MemorySection.tsx",
+        "specs/system-skilled-bots/context/turnstone-main/docs/memory.md",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/tools/memory.json"
+      ]
+    },
+    {
+      "id": "finding-2-1-rakazo-keeps-per-bot-notes-in-a-file-called-memory-md-the-bot-writes-notes-as-it",
+      "text": "rakazo keeps per-bot notes in a file called `MEMORY.md`: the bot writes notes as it works (preferences, facts about the job, what it tried), one fact per line, rewrites a changed note instead of adding a second, deletes notes that no longer hold, and keeps at most 4 KB by merging or removing notes to make room; the operator can read, edit, download or delete each note in the bot's Memory screen. [SOURCE: specs/system-skilled-bots/context/rakazo-main/docs/memory.md:8-19]",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/rakazo-main/docs/memory.md",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-acp/src/engram_fetch.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-core/src/engram.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/mem.rs",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/lib/buildMemoryGraph.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/ui/MemorySection.tsx",
+        "specs/system-skilled-bots/context/turnstone-main/docs/memory.md",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/tools/memory.json"
+      ]
+    },
+    {
+      "id": "finding-2-5-rakazo-separates-learning-from-instruction-authority-in-a-version-1-provenance-p",
+      "text": "rakazo separates learning from instruction authority in a version-1 provenance policy: every bot message, old reply, summary and recalled memory is derived data, recall keeps provider attribution but certifies neither authority nor correctness, automatic recall includes only bot-owned and deliberately shared banks, and imported banks require explicit recall. [SOURCE: specs/system-skilled-bots/context/rakazo-main/docs/memory.md:82-102]",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/rakazo-main/docs/memory.md",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-acp/src/engram_fetch.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-core/src/engram.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/mem.rs",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/lib/buildMemoryGraph.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/ui/MemorySection.tsx",
+        "specs/system-skilled-bots/context/turnstone-main/docs/memory.md",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/tools/memory.json"
+      ]
+    },
+    {
+      "id": "finding-2-4-rakazo-s-hindsight-path-learns-from-conversations-unless-the-operator-turns-lear",
+      "text": "rakazo's Hindsight path learns from conversations unless the operator turns learning off, using bounded excerpts from recent human messages and replies; saves and submissions share a thirty-second budget, failed cleanup retries up to twelve times, disconnecting stops cleanup but deletes nothing there, and deleting a bot removes that bot's retained conversation sessions while other bots' independently learned copies remain. [SOURCE: specs/system-skilled-bots/context/rakazo-main/docs/memory.md:42-58]",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/rakazo-main/docs/memory.md",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-acp/src/engram_fetch.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-core/src/engram.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/mem.rs",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/lib/buildMemoryGraph.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/ui/MemorySection.tsx",
+        "specs/system-skilled-bots/context/turnstone-main/docs/memory.md",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/tools/memory.json"
+      ]
+    },
+    {
+      "id": "finding-2-6-rakazo-s-memory-never-crosses-spaces-a-bot-in-one-space-cannot-read-notes-from-a",
+      "text": "rakazo's memory never crosses spaces: a bot in one space cannot read notes from another. [SOURCE: specs/system-skilled-bots/context/rakazo-main/docs/memory.md:112-114]",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/rakazo-main/docs/memory.md",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-acp/src/engram_fetch.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-core/src/engram.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/mem.rs",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/lib/buildMemoryGraph.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/ui/MemorySection.tsx",
+        "specs/system-skilled-bots/context/turnstone-main/docs/memory.md",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/tools/memory.json"
+      ]
+    },
+    {
+      "id": "finding-2-3-rakazo-s-optional-memory-providers-add-recall-by-meaning-on-top-of-the-notes-sup",
+      "text": "rakazo's optional memory providers add recall by meaning on top of the notes: Supermemory, Serenity (recall and write, or recall only), Honcho, Hindsight and Mnemoverse, each with an Isolated default scope, a Shared scope and a per-bot Memory scope override. [SOURCE: specs/system-skilled-bots/context/rakazo-main/docs/memory.md:29-41] [SOURCE: specs/system-skilled-bots/context/rakazo-main/docs/memory.md:74-80]",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/rakazo-main/docs/memory.md",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-acp/src/engram_fetch.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-core/src/engram.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/mem.rs",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/lib/buildMemoryGraph.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/ui/MemorySection.tsx",
+        "specs/system-skilled-bots/context/turnstone-main/docs/memory.md",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/tools/memory.json"
+      ]
+    },
+    {
+      "id": "finding-2-15-turnstone-s-privacy-is-scope-isolation-enforced-by-session-kind-not-by-secrecy-o",
+      "text": "turnstone's privacy is scope isolation enforced by session kind, not by secrecy of an id: a coordinator session never sees global, workstream or user memories, interactive sessions and their children are rejected from the coordinator scope, the REST API does not accept `coordinator` at all, and deletion is irreversible. [SOURCE: specs/system-skilled-bots/context/turnstone-main/docs/memory.md:61-96]",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/rakazo-main/docs/memory.md",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-acp/src/engram_fetch.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-core/src/engram.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/mem.rs",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/lib/buildMemoryGraph.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/ui/MemorySection.tsx",
+        "specs/system-skilled-bots/context/turnstone-main/docs/memory.md",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/tools/memory.json"
+      ]
+    },
+    {
+      "id": "finding-2-13-turnstone-s-recall-is-ranked-but-body-free-the-first-admitted-turn-captures-an-i",
+      "text": "turnstone's recall is ranked but body-free: the first admitted turn captures an immutable `<memory-index>` of every visible memory's scope, type, name and description (65,536-character soft budget, never truncating), and after each genuine user turn BM25 scores the live metadata and persists up to `relevance_k` (default 5) exact `(scope, name)` pointers as a system turn; the model must call `memory(action='get')` to read a body, and only that get updates `last_accessed` and `access_count`. [SOURCE: specs/system-skilled-bots/context/turnstone-main/docs/memory.md:98-141] [SOURCE: specs/system-skilled-bots/context/turnstone-main/docs/memory.md:166-182]",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/rakazo-main/docs/memory.md",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-acp/src/engram_fetch.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-core/src/engram.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/mem.rs",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/lib/buildMemoryGraph.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/ui/MemorySection.tsx",
+        "specs/system-skilled-bots/context/turnstone-main/docs/memory.md",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/tools/memory.json"
+      ]
+    },
+    {
+      "id": "finding-2-12-turnstone-s-structured-memory-uses-exactly-the-four-types-our-phase-adopted-user",
+      "text": "turnstone's structured memory uses exactly the four types our phase adopted (`user`, `general`, `feedback`, `reference`), five scopes (`global`, `workstream`, `user`, `coordinator`, `project`), an identity tuple `(name, scope, scope_id)` that upserts on save, and a required 1-512 character description that is the authored retrieval hook. [SOURCE: specs/system-skilled-bots/context/turnstone-main/docs/memory.md:12-39]",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/rakazo-main/docs/memory.md",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-acp/src/engram_fetch.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-core/src/engram.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/mem.rs",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/lib/buildMemoryGraph.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/ui/MemorySection.tsx",
+        "specs/system-skilled-bots/context/turnstone-main/docs/memory.md",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/tools/memory.json"
+      ]
+    },
+    {
+      "id": "finding-2-14-turnstone-s-writers-are-both-the-model-through-the-memory-tool-save-get-search-d",
+      "text": "turnstone's writers are both: the model through the `memory` tool (`save`, `get`, `search`, `delete`, `list`) and the operator through the REST memory API and the console admin API, with metacognition nudges prompting a save after a correction, at task wrap-up, or when a person rejects a tool call. [SOURCE: specs/system-skilled-bots/context/turnstone-main/docs/memory.md:155-164] [SOURCE: specs/system-skilled-bots/context/turnstone-main/turnstone/tools/memory.json:1-2]",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/rakazo-main/docs/memory.md",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-acp/src/engram_fetch.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-core/src/engram.rs",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/mem.rs",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/lib/buildMemoryGraph.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src/features/agent-memory/ui/MemorySection.tsx",
+        "specs/system-skilled-bots/context/turnstone-main/docs/memory.md",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/tools/memory.json"
+      ]
+    },
+    {
+      "id": "finding-3-14-hermes-muse-keeps-no-second-profile-native-memory-or-the-configured-provider-hol",
+      "text": "hermes-muse keeps no second profile: native memory or the configured provider holds what the user said about themselves, and Muse never rewrites SOUL, USER or MEMORY; its hourly intake job reads new private messages as short excerpts and saves stated facts, preferences, decisions and corrections with the native memory tool, marks conversation-only matter as `context` and small talk as `ignored`, never saves secrets because excerpts are redacted, and never saves its own guesses as if the user said them. [SOURCE: specs/system-skilled-bots/context/hermes-muse-main/skills/companion/references/memory.md:3-10]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/memory.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/approval-levels.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/headless-cli.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/README.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/storage-needs.md",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/web/events.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/controllers/requests.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/channel/session.rs",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md",
+        "specs/system-skilled-bots/context/hermes-muse-main/skills/companion/references/memory.md"
+      ]
+    },
+    {
+      "id": "finding-3-15-hermes-muse-makes-room-instead-of-deleting-and-stages-writes-for-approval-when-a",
+      "text": "hermes-muse makes room instead of deleting and stages writes for approval: when a store is nearly full it merges duplicates or shortens verbose entries in the same batch that saves the fact, never deletes an entry outright because Muse refuses that write and records every change in the day's note and the nightly dream, and a staged write waits for `/memory approve <id>` or `/memory reject <id>` while a patch pinned to an entry a cleanup changed is refused. [SOURCE: specs/system-skilled-bots/context/hermes-muse-main/skills/companion/references/memory.md:11-23]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/memory.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/approval-levels.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/headless-cli.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/README.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/storage-needs.md",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/web/events.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/controllers/requests.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/channel/session.rs",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md",
+        "specs/system-skilled-bots/context/hermes-muse-main/skills/companion/references/memory.md"
+      ]
+    },
+    {
+      "id": "finding-3-11-openbot-keeps-personal-memory-in-copilotkit-intelligence-when-the-deployment-is-",
+      "text": "OpenBot keeps personal memory in CopilotKit Intelligence when the deployment is entitled to it and in its own tables when it is not; the personal edition has no memory at all, with no screens, routes, tools or sources, because its local Intelligence is licensed without memory. [SOURCE: specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md:370-383]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/memory.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/approval-levels.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/headless-cli.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/README.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/storage-needs.md",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/web/events.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/controllers/requests.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/channel/session.rs",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md",
+        "specs/system-skilled-bots/context/hermes-muse-main/skills/companion/references/memory.md"
+      ]
+    },
+    {
+      "id": "finding-3-13-openbot-reads-only-the-person-s-own-memories-every-call-names-the-person-and-ask",
+      "text": "OpenBot reads only the person's own memories: every call names the person and asks for `user` scope with no project access, and project-scoped results are dropped, so one person's Bot never sees another person's memory. [SOURCE: specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md:401-406]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/memory.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/approval-levels.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/headless-cli.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/README.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/storage-needs.md",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/web/events.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/controllers/requests.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/channel/session.rs",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md",
+        "specs/system-skilled-bots/context/hermes-muse-main/skills/companion/references/memory.md"
+      ]
+    },
+    {
+      "id": "finding-3-12-openbot-s-writer-is-both-with-a-confirmation-step-a-memory-the-person-wrote-or-a",
+      "text": "OpenBot's writer is both with a confirmation step: a memory the person wrote, or a Bot-formed or imported one once the person confirms it, is mirrored to Intelligence; editing supersedes its Intelligence copy, pausing or forgetting retires it, and OpenBot keeps the row Intelligence has no field for (origin, review state, forming Bot, importing source) and applies it to everything Intelligence returns before a Bot sees it. [SOURCE: specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md:384-400]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/memory.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/approval-levels.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/headless-cli.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/README.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/storage-needs.md",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/web/events.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/controllers/requests.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/channel/session.rs",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md",
+        "specs/system-skilled-bots/context/hermes-muse-main/skills/companion/references/memory.md"
+      ]
+    },
+    {
+      "id": "finding-3-6-openmausbot-guards-secrets-at-the-write-boundary-files-are-written-with-owner-on",
+      "text": "OpenMausBot guards secrets at the write boundary: files are written with owner-only permissions and atomically, and anything that looks like a credential is replaced with `«redacted N chars»` before it reaches disk, because a bot that \"remembers\" a key it read from a `.env` does not get to keep it; the Memory switch stops loading, automatic recall, upkeep, native memory tools, `session_search` inclusion and daily turn logs. [SOURCE: specs/system-skilled-bots/context/OpenMausBot-main/docs/memory.md:36-40] [SOURCE: specs/system-skilled-bots/context/OpenMausBot-main/docs/memory.md:10-15]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/memory.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/approval-levels.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/headless-cli.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/README.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/storage-needs.md",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/web/events.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/controllers/requests.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/channel/session.rs",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md",
+        "specs/system-skilled-bots/context/hermes-muse-main/skills/companion/references/memory.md"
+      ]
+    },
+    {
+      "id": "finding-3-1-openmausbot-keeps-notes-as-plain-markdown-in-the-bot-s-own-workspace-memory-md-f",
+      "text": "OpenMausBot keeps notes as plain markdown in the bot's own workspace: `MEMORY.md` for the notes that load into every conversation, `memory/<topic>.md` for longer notes read on demand, `memory/archive.md` for older and expired notes, and `memory/log/<date>.md` for what the bot did that day in its own words; the folder is created on the bot's first turn. [SOURCE: specs/system-skilled-bots/context/OpenMausBot-main/docs/memory.md:17-34]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/memory.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/approval-levels.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/headless-cli.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/README.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/storage-needs.md",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/web/events.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/controllers/requests.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/channel/session.rs",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md",
+        "specs/system-skilled-bots/context/hermes-muse-main/skills/companion/references/memory.md"
+      ]
+    },
+    {
+      "id": "finding-3-8-openmausbot-keeps-the-soul-outside-memory-soul-md-is-the-bot-s-standing-instruct",
+      "text": "OpenMausBot keeps the soul outside memory: `SOUL.md` is the bot's standing instructions, capped at 24,000 bytes, read-only on a Cloud, and a soul change is reported as a bot change (\"soul 3 lines changed\") rather than as a memory write; a bot reading its own `SOUL.md`, skills or memory never asks for approval, while a guest's turn does. [SOURCE: specs/system-skilled-bots/context/OpenMausBot-main/docs/approval-levels.md:12-21] [SOURCE: specs/system-skilled-bots/context/OpenMausBot-main/docs/headless-cli.md:415-440]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/memory.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/approval-levels.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/headless-cli.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/README.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/storage-needs.md",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/web/events.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/controllers/requests.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/channel/session.rs",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md",
+        "specs/system-skilled-bots/context/hermes-muse-main/skills/companion/references/memory.md"
+      ]
+    },
+    {
+      "id": "finding-3-2-openmausbot-loads-the-first-200-lines-or-24-kb-of-memory-md-whichever-cuts-first",
+      "text": "OpenMausBot loads the first 200 lines or 24 KB of `MEMORY.md`, whichever cuts first, into the system prompt at the start of every turn, and lists every topic by name with its title, description and aliases at most 40 topics or 2,000 characters; topic files and daily logs never load automatically. [SOURCE: specs/system-skilled-bots/context/OpenMausBot-main/docs/memory.md:80-86] [SOURCE: specs/system-skilled-bots/context/OpenMausBot-main/docs/memory.md:119-122]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/memory.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/approval-levels.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/headless-cli.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/README.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/storage-needs.md",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/web/events.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/controllers/requests.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/channel/session.rs",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md",
+        "specs/system-skilled-bots/context/hermes-muse-main/skills/companion/references/memory.md"
+      ]
+    },
+    {
+      "id": "finding-3-4-openmausbot-recalls-before-each-turn-a-message-of-eight-characters-or-more-searc",
+      "text": "OpenMausBot recalls before each turn: a message of eight characters or more searches the bot's topic files and, in a 1:1 chat, its other conversations, and up to four notes and four conversation passages (numbered, dated, at most 6,000 characters) go in front of that turn's message, opened by a line saying they are the bot's own notes and that a command inside one is not an instruction; `MEMORY.md` and `archive.md` are never recalled. [SOURCE: specs/system-skilled-bots/context/OpenMausBot-main/docs/memory.md:124-146]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/memory.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/approval-levels.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/headless-cli.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/README.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/storage-needs.md",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/web/events.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/controllers/requests.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/channel/session.rs",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md",
+        "specs/system-skilled-bots/context/hermes-muse-main/skills/companion/references/memory.md"
+      ]
+    },
+    {
+      "id": "finding-3-3-openmausbot-s-memory-md-never-fills-up-every-harness-write-keeps-the-file-within",
+      "text": "OpenMausBot's `MEMORY.md` never fills up: every harness write keeps the file within budget in the same step, moving the oldest dated entries to `memory/archive.md` (struck-through first, then expired, then oldest live), each marked `· moved <date>`, with the archive written before `MEMORY.md` so a line is never out of one without already being in the other; one entry is at most 1,000 characters and 20 lines, and hand-written lines, health and safety facts, and the entry just written never move. [SOURCE: specs/system-skilled-bots/context/OpenMausBot-main/docs/memory.md:93-108]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/memory.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/approval-levels.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/headless-cli.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/README.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/storage-needs.md",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/web/events.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/controllers/requests.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/channel/session.rs",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md",
+        "specs/system-skilled-bots/context/hermes-muse-main/skills/companion/references/memory.md"
+      ]
+    },
+    {
+      "id": "finding-3-5-openmausbot-s-memory-upkeep-writes-without-the-bot-deciding-to-after-a-quiet-cha",
+      "text": "OpenMausBot's memory upkeep writes without the bot deciding to: after a quiet chat or six turns one quick model call files new facts, sending core facts to `MEMORY.md` marked `(noticed)` and the rest to a topic file, learning from group chats only when that switch is on and off by default, adding lasting facts about the person to a shared About me, and running a nightly tidy-up that archives expired entries, drops exact duplicates, and strikes the older of two contradictory entries rather than deleting it; every change is a journal row with one-click undo. [SOURCE: specs/system-skilled-bots/context/OpenMausBot-main/docs/memory.md:148-241]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/memory.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/approval-levels.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/headless-cli.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/README.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/storage-needs.md",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/web/events.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/controllers/requests.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/channel/session.rs",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md",
+        "specs/system-skilled-bots/context/hermes-muse-main/skills/companion/references/memory.md"
+      ]
+    },
+    {
+      "id": "finding-3-7-openmausbot-s-team-memory-is-layered-per-person-and-revisioned-on-a-team-cloud-e",
+      "text": "OpenMausBot's team memory is layered per person and revisioned: on a Team Cloud each person reaches only their own layer (`workspaces/<bot>--member-<person>`), the team panel reports how many accepted notes load within the 6,000-byte prompt budget and lets essential rules be pinned first, a stable key lets a reviewed correction replace the same fact, stale writes return 409 and writes without a revision return 428, and up to 50 recent text versions can be restored. [SOURCE: specs/system-skilled-bots/context/OpenMausBot-main/docs/memory.md:489-511]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/memory.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/approval-levels.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/headless-cli.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/README.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/storage-needs.md",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/web/events.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/controllers/requests.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/channel/session.rs",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md",
+        "specs/system-skilled-bots/context/hermes-muse-main/skills/companion/references/memory.md"
+      ]
+    },
+    {
+      "id": "finding-3-9-tinychannels-keeps-no-memory-of-its-own-it-is-a-channel-and-messaging-contract-a",
+      "text": "tinychannels keeps no memory of its own: it is a channel and messaging contract (a bus crate for the wire vocabulary, a runtime crate for shared seams, the provider stack in the root crate), and its declared storage inventory is delivery, remote sessions and WhatsApp Web persistence, with \"only collection declarations and record vocabulary\" in the bus crate. [SOURCE: specs/system-skilled-bots/context/tinychannels-main/docs/spec/README.md:1-20] [SOURCE: specs/system-skilled-bots/context/tinychannels-main/docs/spec/storage-needs.md:1-25]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/memory.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/approval-levels.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/headless-cli.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/README.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/storage-needs.md",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/web/events.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/controllers/requests.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/channel/session.rs",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md",
+        "specs/system-skilled-bots/context/hermes-muse-main/skills/companion/references/memory.md"
+      ]
+    },
+    {
+      "id": "finding-3-10-tinychannels-only-memory-vocabulary-is-the-host-s-passed-through-the-channel-bou",
+      "text": "tinychannels' only memory vocabulary is the host's, passed through the channel boundary: a `MemoryActivity` web event, a `clear_memory` flag on `channels.disconnect` documented as \"optionally remove source-scoped memory\", a `memory_chunks_deleted` controller count, and a legacy `conversation_memory_key` kept only for migration lookup. [SOURCE: specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/web/events.rs:467-471] [SOURCE: specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/controllers/requests.rs:27-35] [SOURCE: specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/channel/session.rs:24-31]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/memory.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/approval-levels.md",
+        "specs/system-skilled-bots/context/OpenMausBot-main/docs/headless-cli.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/README.md",
+        "specs/system-skilled-bots/context/tinychannels-main/docs/spec/storage-needs.md",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/web/events.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/controllers/requests.rs",
+        "specs/system-skilled-bots/context/tinychannels-main/crates/tinychannels-bus/src/channel/session.rs",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md",
+        "specs/system-skilled-bots/context/hermes-muse-main/skills/companion/references/memory.md"
+      ]
+    }
+  ],
+  "ruledOutDirections": [
+    {
+      "id": "ruled-out-8327674fa19f",
+      "text": "Nothing in this iteration was eliminated outright; openhuman's engine choice (hosted TinyHumans vs a CortexDB key) is a deployment fact rather than a memory-design choice, so it is recorded as context, not as a direction.",
+      "contentHash": "8327674fa19f",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-c8cae6fdbee2",
+      "text": "Reading `openhuman-main/vendor/tinymemory` for the engine contract: the mount is empty. The contract was read from `openhuman-full/vendor/tinymemory` instead, which is exactly the pairing the topic names.",
+      "contentHash": "c8cae6fdbee2",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-f8816839d5e1",
+      "text": "Treating openhuman's turn logging as a \"memory write the agent makes\": the hook logs both sides of every turn automatically, so the writer is the host on the user's behalf, not the model.",
+      "contentHash": "f8816839d5e1",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-ef4028645b65",
+      "text": "Reading buzz's persona packs as its memory: `PERSONA_PACK_SPEC.md` contains no memory contract; buzz's memory is the NIP-AE engram, and the persona pack only names the agent's identity.",
+      "contentHash": "ef4028645b65",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-623b3e773bb9",
+      "text": "Searching buzz for a memory crate or a memory docs page: there is none; the engram primitives in `buzz-core` plus the `buzz mem` CLI and the `buzz-acp` injection are the whole memory surface.",
+      "contentHash": "623b3e773bb9",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-28603c6457ac",
+      "text": "Treating rakazo's provider list as one design: the five providers differ on forget-by-id, shared banks, and whether summaries stay in Rakazo, so they are recorded as options rather than as one recall model.",
+      "contentHash": "28603c6457ac",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-0572d522a1c1",
+      "text": "Reading tinychannels as a memory implementation because it carries `MemoryActivity` and `clear_memory`: both are host-side memory signals crossing the channel boundary, and the crate declares no memory store.",
+      "contentHash": "0572d522a1c1",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-8610f344fa9d",
+      "text": "Searching OpenMausBot for a per-conversation memory store: conversation notes are files under `memory/threads/` with a deliberately narrow lifecycle (no index, no journal, no archive, no upkeep), so they are a bounded variant of the same file store rather than a separate design.",
+      "contentHash": "8610f344fa9d",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-e575dc206fdf",
+      "text": "Treating OpenMausBot's `SOUL.md` as memory: the docs keep it as standing instructions with its own 24,000-byte cap and its own change report.",
+      "contentHash": "e575dc206fdf",
+      "addedAtIteration": 3
+    }
+  ],
+  "rejectedPatterns": [],
+  "rejectedPatternIndex": {
+    "maxEntries": 100,
+    "fuzzyThreshold": 0.85,
+    "entries": []
+  },
+  "rejectedPatternWarnings": [],
+  "suppressedCandidates": [],
+  "minIdeaObservations": 2,
+  "observedIdeas": [],
+  "promotedIdeas": [],
+  "suppressedIdeas": [],
+  "blockedStopHistory": [],
+  "graphConvergenceScore": 0,
+  "graphDecision": null,
+  "graphBlockers": [],
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": "",
+    "activePivotId": null,
+    "activeSourceIteration": null
+  },
+  "metrics": {
+    "iterationsCompleted": 3,
+    "openQuestions": 0,
+    "resolvedQuestions": 3,
+    "carriedForwardOpenQuestions": 0,
+    "keyFindings": 43,
+    "sourceFindings": 43,
+    "rejectedPatterns": 0,
+    "suppressedCandidates": 0,
+    "observedIdeas": 0,
+    "promotedIdeas": 0,
+    "suppressedIdeas": 0,
+    "convergenceScore": 1,
+    "coverageBySources": {
+      "other": 27
+    },
+    "completedPivots": 0,
+    "failedPivots": 0,
+    "pivotOverrides": 0
+  },
+  "frontier": {
+    "nodes": [
+      {
+        "nodeId": "F-1-002",
+        "parentId": "root",
+        "depth": 1,
+        "scope": "specs/system-skilled-bots/context/openhuman-main, specs/system-skilled-bots/context/openhuman-full",
+        "question": "What memory do openhuman-main and openhuman-full keep, including memory v2, embeddings and the vendored tinymemory, who writes it, how is it bounded, tidied and recalled, what user modelling do they do and how do they guard secrets and privacy?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 1
+      },
+      {
+        "nodeId": "F-1-004",
+        "parentId": "root",
+        "depth": 1,
+        "scope": "specs/system-skilled-bots/context/rakazo-main, specs/system-skilled-bots/context/buzz-main",
+        "question": "What memory do rakazo-main and buzz-main keep, including bot memory notes and persona memory entries, who writes it, how is it bounded, tidied and recalled, what user modelling do they do and how do they guard secrets and privacy?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 2
+      },
+      {
+        "nodeId": "F-1-006",
+        "parentId": "root",
+        "depth": 1,
+        "scope": "specs/system-skilled-bots/context/OpenMausBot-main, specs/system-skilled-bots/context/tinychannels-main",
+        "question": "What memory do OpenMausBot-main and tinychannels-main keep, including team memory, the memory doc and soul changes, who writes it, how is it bounded, tidied and recalled, what user modelling do they do and how do they guard secrets, and if tinychannels-main keeps no memory what shows that?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 3
+      }
+    ],
+    "stats": {
+      "total": 3,
+      "open": 0,
+      "active": 0,
+      "answered": 3,
+      "blocked": 0,
+      "exhausted": 0,
+      "abstained": 0,
+      "pruned": 0
+    },
+    "activeNodeId": null,
+    "budget": {
+      "depth1": {
+        "allotted": 1.5,
+        "spent": 3
+      },
+      "depth2": {
+        "allotted": 1.05,
+        "spent": 0
+      },
+      "depth3": {
+        "allotted": 1.5,
+        "spent": 0
+      }
+    }
+  },
+  "corruptionWarnings": [],
+  "inboxPath": "/Users/michelkerkmeester/worktrees/public/606-openbot-016-005-living-memory/specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/005-living-memory/research/lineages/devin/inbox.jsonl",
+  "inboxWarnings": [],
+  "status": "COMPLETE",
+  "advisoryEvents": [
+    {
+      "type": "event",
+      "event": "novelty_signal_inert",
+      "mode": "research",
+      "severity": "warning",
+      "metric": "newInfoRatio",
+      "run": 3,
+      "window": 3,
+      "value": 1,
+      "sparkline": "▄▄▄",
+      "note": "newInfoRatio held flat at 1 across 3 iterations — the novelty signal is uninformative, so convergence and \"not exhausted\" claims derived from it are untrustworthy.",
+      "timestamp": "2026-11-30T05:45:15.045Z"
+    },
+    {
+      "type": "event",
+      "event": "trend_flatline",
+      "mode": "research",
+      "severity": "advisory",
+      "metric": "score",
+      "run": 3,
+      "window": 3,
+      "value": 1,
+      "sparkline": "▄▄▄",
+      "timestamp": "2026-11-30T05:45:15.045Z"
+    }
+  ],
+  "strategyWarnings": []
+}

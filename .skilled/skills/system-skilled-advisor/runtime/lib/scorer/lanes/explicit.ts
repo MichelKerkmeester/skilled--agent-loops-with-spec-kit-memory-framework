@@ -332,6 +332,46 @@ function hasCloseContentWords(promptContent: readonly string[], phrase: string, 
   return false;
 }
 
+// A declared phrase written around a name still names that phrase: "chat with
+// the weekly-report bot" asks for "chat with the bot". Only phrases of three or
+// more words qualify, and the name must sit directly before the phrase's last
+// word, so a prompt that merely shares the phrase's words apart does not match.
+// The extra word must be a hyphenated name such as weekly-report or
+// nightly-digest, because a plain word is what an unrelated prompt carries. The
+// phrase's last word must be the skill's own id noun, because a name in any
+// other slot belongs to whatever that last word names.
+const ONE_SLOT_MIN_WORDS = 3;
+// A hyphenated name is one word to the reader, so the prompt is read with its
+// hyphens kept and the name fills a single slot.
+const PROMPT_WORD = /[\w-]+/g;
+// The extra word holds a hyphen between two letters or digits, which is what
+// makes it a name rather than an ordinary word.
+const HYPHENATED_NAME = /[a-z0-9]-[a-z0-9]/;
+// The last segment of a skill id is the noun that names it, and a segment
+// shorter than four letters is an ordinary word that names nothing.
+const ID_NOUN_MIN_LENGTH = 4;
+
+function hasOneSlotPhraseMatch(promptLower: string, phrase: string, skillId: string): boolean {
+  const phraseWords = tokenize(phrase, true);
+  if (phraseWords.length < ONE_SLOT_MIN_WORDS) return false;
+  const idNoun = skillId.split('-').at(-1) ?? '';
+  if (idNoun.length < ID_NOUN_MIN_LENGTH) return false;
+  const lastWord = phraseWords[phraseWords.length - 1];
+  if (lastWord !== idNoun && lastWord !== idNoun.replace(/s$/, '')) return false;
+  const promptWords = promptLower.match(PROMPT_WORD) ?? [];
+  const lastIndex = phraseWords.length - 1;
+  const head = phraseWords.slice(0, lastIndex);
+  const phraseWordSet = new Set(phraseWords);
+  for (let start = 0; start + phraseWords.length < promptWords.length; start += 1) {
+    if (!head.every((word, offset) => promptWords[start + offset] === word)) continue;
+    const extra = promptWords[start + lastIndex];
+    if (extra === undefined || phraseWordSet.has(extra)) continue;
+    if (!HYPHENATED_NAME.test(extra)) continue;
+    if (promptWords[start + lastIndex + 1] === phraseWords[lastIndex]) return true;
+  }
+  return false;
+}
+
 const SLASH_TARGET_PHRASE = /^\/\S+\s+\S/;
 
 function escapeRegExp(value: string): string {
@@ -546,6 +586,14 @@ export function scoreExplicitLane(
           options.includeProducerIdentity ? skillId : undefined,
         );
       } else if (skill.kind === 'command' && !bareSlash && hasCloseContentWords(promptContent, normalized, promptWords)) {
+        push(
+          scores,
+          skillId,
+          phraseSpecificity(phrase) * NEAR_PHRASE_FACTOR,
+          `author~:${phrase}`,
+          options.includeProducerIdentity ? skillId : undefined,
+        );
+      } else if (hasOneSlotPhraseMatch(lower, normalized, skillId)) {
         push(
           scores,
           skillId,

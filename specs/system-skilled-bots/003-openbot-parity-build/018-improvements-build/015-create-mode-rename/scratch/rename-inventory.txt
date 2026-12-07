@@ -1,0 +1,102 @@
+README.md
+.codex/prompts/bots-author.md
+.pi/prompts/bots-author.md
+.dsh/prompts/bots-author.md
+.vibe/prompts/bots-author.md
+.skilled/skills/README.txt
+.skilled/commands/doctor/bots.md
+.skilled/commands/README.txt
+.skilled/commands/doctor/assets/doctor-bots-presentation.txt
+.skilled/commands/doctor/assets/doctor-bots-auto.yaml
+.skilled/commands/doctor/assets/doctor-bots-confirm.yaml
+.skilled/bin/lib/compiled-routing/009-parent-hub-rollout/011-system-skilled-bots/fixtures/canary-cases.v1.json
+.skilled/commands/bots/assets/bots-author-confirm.yaml
+.skilled/commands/bots/assets/bots-author-auto.yaml
+.skilled/commands/bots/assets/bots-author-presentation.txt
+.skilled/commands/bots/author.md
+.skilled/skills/system-skill-advisor/runtime/lib/command-attach.ts
+.skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json
+.skilled/skills/system-skill-advisor/runtime/lib/scorer/projection.ts
+.skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-prompts.jsonl
+.skilled/skills/system-skill-advisor/runtime/scripts/routing-accuracy/command-routing-baseline.json
+.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py
+.skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/scoring-compatibility.json
+.skilled/skills/system-skill-advisor/runtime/scripts/command-bridges/command-bridges.generated.json
+.skilled/skills/system-spec-kit/runtime/data/trigger-index.json
+.skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/generation-diagnostics.json
+.skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/corpus-manifest.json
+.skilled/skills/system-spec-kit/runtime/cli/retrieval/fixtures/phrase-variants.json
+.skilled/skills/system-skilled-bots/assets/architecture-map.html
+.skilled/skills/system-skilled-bots/hub-router.json
+.skilled/skills/system-skilled-bots/SKILL.md
+.skilled/skills/system-skilled-bots/README.md
+.skilled/skills/system-skilled-bots/ROUTER.md
+.skilled/skills/system-skilled-bots/scripts/README.md
+.skilled/skills/system-skilled-bots/USER-GUIDE.md
+.skilled/skills/system-skilled-bots/description.json
+.skilled/skills/system-skilled-bots/manual-testing-playbook/bot-authoring/author-and-check-bot.md
+.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/author-new-bot.md
+.skilled/skills/system-skilled-bots/command-metadata.json
+.skilled/skills/system-skilled-bots/leaf-manifest.json
+.skilled/skills/system-skilled-bots/graph-metadata.json
+.skilled/skills/system-skilled-bots/mode-registry.json
+.skilled/skills/system-skilled-bots/bots-author/SKILL.md
+.skilled/skills/system-skilled-bots/bots-author/README.md
+.skilled/skills/system-skilled-bots/ARCHITECTURE.md
+.skilled/skills/system-skilled-bots/bots-author/ROUTER.md
+.skilled/skills/system-skilled-bots/INSTALL-GUIDE.md
+.skilled/skills/system-skilled-bots/runtime/lib/README.md
+.skilled/skills/system-skilled-bots/feature-catalog/hub-routing/four-mode-hub-routing.md
+.skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md
+.skilled/skills/system-skilled-bots/feature-catalog/definition/bot-definition-contract.md
+.codex/prompts/bots-author.md
+.pi/prompts/bots-author.md
+.vibe/prompts/bots-author.md
+.dsh/prompts/bots-author.md
+.skilled/commands/bots/assets/bots-author-confirm.yaml
+.skilled/commands/bots/assets/bots-author-auto.yaml
+.skilled/commands/bots/assets/bots-author-presentation.txt
+.skilled/skills/system-skilled-bots/bots-author/SKILL.md
+.skilled/skills/system-skilled-bots/bots-author/README.md
+.skilled/skills/system-skilled-bots/bots-author/ROUTER.md
+.skilled/skills/system-skilled-bots/bots-author/references/bot-definition.md
+.skilled/skills/system-skilled-bots/assets/architecture-map.html:995:<desc id="map-hub-desc">The skill advisor picks the hub, and the hub router picks one of four modes. The run, schedule and status modes call the bots CLI within their tool limits. The author mode writes a definition and hands the check to the doctor command. A rename of the author mode to create is planned.</desc>
+.skilled/skills/system-skilled-bots/assets/architecture-map.html:1043:<text x="500.0" y="5686" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">author mode</text>
+.skilled/skills/system-skilled-bots/assets/architecture-map.html:1092:          <li>The status mode may run only the four read verbs. The author mode may run no shell command at all.</li>
+.skilled/skills/system-skilled-bots/assets/architecture-map.html:1098:          <li>The author mode, its folder <code>bots-author/</code> and its command <code>/bots:author</code> become create, <code>bots-create/</code> and <code>/bots:create</code> <span class="tag">[planned: create-mode-rename]</span>.</li>
+.skilled/skills/system-skilled-bots/assets/architecture-map.html:1170:        <tr><td><span class="tag">[planned: create-mode-rename]</span></td><td>The author mode, its folder and its command take the name create</td><td>8</td></tr>
+.skilled/commands/bots/assets/bots-author-confirm.yaml:8:action: "Resolve the inputs, load the bots-author mode contract, run its workflow with one checkpoint and render the result through the presentation contract"
+.skilled/commands/bots/assets/bots-author-auto.yaml:6:action: "Resolve the inputs, load the bots-author mode contract, run its workflow and render the result through the presentation contract"
+.skilled/skills/system-skilled-bots/command-metadata.json:28:        "action": "load the author mode contract, then apply its workflow to $ARGUMENTS"
+.skilled/skills/system-skilled-bots/command-metadata.json:38:      "whenToUse": "The request names the author mode of a file-defined bot.",
+.skilled/skills/system-skilled-bots/INSTALL-GUIDE.md:423:- [bots-author/SKILL.md](./bots-author/SKILL.md) holds the author mode, which writes or edits one `BOT.md`.
+.skilled/skills/system-skilled-bots/ARCHITECTURE.md:390:- The author mode becomes the create mode: the mode id, the mode folder `bots-create/`, the command `/bots:create` and its workflow files all take the new name. The CLI, the runtime and the crate do not change `[planned: create-mode-rename]`.
+.skilled/skills/system-skilled-bots/ARCHITECTURE.md:811:| 16 | The author mode is renamed to create, and nothing in the CLI or the runtime changes with it `[planned: create-mode-rename]` | Planned |
+.skilled/skills/system-skilled-bots/bots-status/references/terminal-screen.md:41:- **Out of scope**: what the verbs themselves do, which the status, run and author modes own, plus the frame fixtures under `design/` that the frame tests read.
+.skilled/skills/system-skilled-bots/bots-author/SKILL.md:10:The author mode of the `system-skilled-bots` hub. It writes or edits one `BOT.md` under a repository's `bots/` folder from the shipped template. The mode grants no Bash, so the definition checker does not run here: `/doctor:bots` runs it read-only over the whole `bots/` folder once the file is written.
+.skilled/skills/system-skilled-bots/bots-author/SKILL.md:16:Use this packet when the `system-skilled-bots` hub selects the `author` mode, or when `/bots:author` names it.
+.skilled/skills/system-skilled-bots/bots-author/README.md:9:> The author mode of `system-skilled-bots`. It writes or edits one `BOT.md` under a repository's `bots/` folder from the shipped template, and the definition check runs under `/doctor:bots`.
+.skilled/skills/system-skilled-bots/bots-author/README.md:15:The author mode turns a request about a file-defined bot into one `BOT.md` on disk. A bot is a single file under a repository's `bots/` folder, and this mode decides what that file says, not whether the bot runs. The table names what it covers and what it hands to the sibling modes.
+.skilled/skills/system-skilled-bots/bots-author/README.md:24:Every author request reaches this mode through the hub's `author` signal, or through `/bots:author`. The mode holds no routing logic of its own. Its `ROUTER.md` selects the one reference leaf it loads, and that leaf names the template fields.
+.skilled/skills/system-skilled-bots/bots-author/README.md:30:A consumer repository holds only its `bots/` folder. The author mode writes inside that folder and nowhere else.
+.skilled/skills/system-skilled-bots/manual-testing-playbook/bot-authoring/author-and-check-bot.md:109:| `.skilled/skills/system-skilled-bots/bots-author/references/bot-definition.md` | The author mode's field and checker reference |
+.skilled/skills/system-skilled-bots/bots-author/ROUTER.md:25:A request reaches this packet when the `system-skilled-bots` hub's `author` signal selects it, or through `/bots:author`. The router selects from one reference leaf under `references/`: `references/bot-definition.md`.
+.skilled/skills/system-skilled-bots/bots-author/references/bot-definition.md:23:Give the author mode one place that names the file layout and the template, so a new bot is written from the shipped template and checked by the same predicates the runner and installer use.
+.skilled/skills/system-skilled-bots/bots-author/references/bot-definition.md:64:The author mode does not run the checker, because it grants no Bash. Hand the check to `/doctor:bots`, which runs the definition checker read-only over the repository's `bots/` folder:
+.skilled/skills/system-skilled-bots/feature-catalog/definition/definition-checker.md:28:The checker only reads. `/doctor:bots` runs it and reports each failed invariant, and the author mode, which grants no Bash, hands the check to that command instead of running it.
+.skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md:70:A bot is `bots/<id>/BOT.md` with frontmatter fields for id, trigger, runtime, budget, delivery, isolation, sandbox, precheck and spec folder, plus a non-empty body that becomes the prompt. Triggers are `cron`, `queue`, `git-hook` or `manual`. Unknown keys are refused, and an undeclared isolation with no repository default is refused as `isolation-undeclared`. The author mode writes from the shipped template and hands the check to `/doctor:bots`.
+.skilled/skills/system-skilled-bots/feature-catalog/definition/bot-definition-contract.md:18:A bot is one `bots/<id>/BOT.md` file: YAML frontmatter for the machine fields and a body for the standing instructions. The checker, the runner and the installer all import the same predicates, so a field rule exists once and a file the checker passes is one the runtime accepts. The author mode writes the file from the shipped template and hands the check to `/doctor:bots`.
+.skilled/skills/system-skilled-bots/feature-catalog/definition/bot-definition-contract.md:61:| `.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/author-new-bot.md` | Manual playbook | Routes an author request to the author mode |
+.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/author-new-bot.md:2:title: "BOT-001 -- New bot request routes to author"
+.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/author-new-bot.md:16:# BOT-001 -- New bot request routes to author
+.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/author-new-bot.md:24:The prompt asks for a new bot and names what it should do, so the hub routes to `author`. It also says "every morning", a timing word, so this scenario checks that a definition request does not drift to `schedule`.
+.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/author-new-bot.md:36:- Objective: Route a request to write a new bot definition to author.
+.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/author-new-bot.md:40:- Expected signals: the router prints `action: "route"` with one target whose `workflowMode` is `author` under `skillId: "system-skilled-bots"`
+.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/author-new-bot.md:42:- Pass/fail: PASS if the router routes to `author`. FAIL if it defers or routes elsewhere. SKIP only when the router cannot start, naming the failure.
+.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/author-new-bot.md:58:| BOT-001 | Hub Routing | New bot request routes to author | `author a bot that summarizes open pull requests every morning` | 1. `node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "author a bot that summarizes open pull requests every morning"` | the router prints `action: "route"` with one target whose `workflowMode` is `author` under `skillId: "system-skilled-bots"` | The exact command, its exit status and the full JSON. | PASS if the router routes to `author`. FAIL if it defers or routes elsewhere. SKIP only when the router cannot start, naming the failure. | Check the phrases this prompt carries against the classes in `hub-router.json` and the aliases in `mode-registry.json`. A miss is a routing finding for the routing owner. Never reword the prompt or the gold to make it pass. |
+.skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/author-new-bot.md:72:- **Pass**: the router routes to `author`.
+.skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md:90:### BOT-001 | New bot request routes to author
+.skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md:93:Route a request to write a new bot definition to author.
+.skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md:98:Expected signals: the router prints `action: "route"` with one target whose `workflowMode` is `author` under `skillId: "system-skilled-bots"`
+.skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md:1006:| BOT-001 | New bot request routes to author | Hub Routing | [BOT-001](hub-routing/author-new-bot.md) | [four-mode-hub-routing](../feature-catalog/hub-routing/four-mode-hub-routing.md) |
+.skilled/skills/system-skilled-bots/feature-catalog/hub-routing/four-mode-hub-routing.md:60:- [../definition/bot-definition-contract.md](../definition/bot-definition-contract.md) - what the author mode writes

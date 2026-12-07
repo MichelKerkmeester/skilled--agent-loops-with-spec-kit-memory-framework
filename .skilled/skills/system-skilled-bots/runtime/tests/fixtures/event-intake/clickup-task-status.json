@@ -1,0 +1,21 @@
+{
+  "event": "taskStatusUpdated",
+  "history_items": [
+    {
+      "id": "2800763136717140857",
+      "type": 1,
+      "date": "1642734631523",
+      "field": "status",
+      "before": {
+        "status": "in progress",
+        "type": "custom"
+      },
+      "after": {
+        "status": "code review",
+        "type": "custom"
+      }
+    }
+  ],
+  "task_id": "1vj37mc",
+  "webhook_id": "7fa3ec74-69a8-4530-a251-8a13730bd204"
+}

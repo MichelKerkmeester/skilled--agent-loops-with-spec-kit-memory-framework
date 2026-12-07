@@ -208,6 +208,102 @@ describe('read-only question about git history', () => {
   });
 });
 
+describe('read-only prompt that carries a skill intent signal', () => {
+  const bots: SkillProjection = {
+    ...skill('system-skilled-bots'),
+    intentSignals: ['routine bots', 'what every bot is doing'],
+  };
+
+  it('lets a skill answer a list prompt that carries its two-word signal', () => {
+    expect(readOnlyRouteAllowed('list the routine bots with their start, outcome and failure streak', bots)).toBe(true);
+  });
+
+  it('keeps the floor on an explain prompt that carries the same phrase', () => {
+    expect(readOnlyRouteAllowed('explain what every bot is doing right now', bots)).toBe(false);
+  });
+
+  it('keeps the floor when the matching signal is one word', () => {
+    const singleWord: SkillProjection = { ...skill('system-skilled-bots'), intentSignals: ['bots'] };
+    expect(readOnlyRouteAllowed('list the bots', singleWord)).toBe(false);
+  });
+
+  it('keeps the floor when the matching signal does not name the skill id noun', () => {
+    const tooling: SkillProjection = {
+      ...skill('mcp-tooling'),
+      intentSignals: ['web products', 'task list', 'decision tree', 'environment variables', 'what shipped'],
+    };
+    for (const prompt of [
+      'list the environment variables the server reads at startup',
+      'list the web products we sell in europe',
+      'show the task list for this sprint',
+      'show the decision tree for refunds',
+      'list what shipped last week',
+    ]) {
+      expect(readOnlyRouteAllowed(prompt, tooling)).toBe(false);
+    }
+  });
+
+  it('yields to a read-only command bridge that lifts on the same prompt', () => {
+    expect(readOnlyRouteAllowed(
+      'list the routine bots with their start, outcome and failure streak',
+      bots,
+      true,
+    )).toBe(false);
+  });
+});
+
+describe('declared phrase written around a name', () => {
+  const projection = createFixtureProjection([
+    { ...skill('system-skilled-bots'), intentSignals: ['chat with the bot'] },
+    skill('sk-doc'),
+  ]);
+
+  function nearPhraseEvidence(prompt: string): string[] {
+    return scoreExplicitLane(prompt.toLowerCase(), projection)
+      .filter((match) => match.skillId === 'system-skilled-bots')
+      .flatMap((match) => match.evidence);
+  }
+
+  const botPhrases = createFixtureProjection([
+    { ...skill('system-skilled-bots'), intentSignals: ['run a bot', 'create a bot', 'edit a bot', 'chat with the bot'] },
+  ]);
+
+  function botPhraseEvidence(prompt: string): string[] {
+    return scoreExplicitLane(prompt.toLowerCase(), botPhrases)
+      .filter((match) => match.skillId === 'system-skilled-bots')
+      .flatMap((match) => match.evidence);
+  }
+
+  it('reads a name inside the phrase as the phrase itself', () => {
+    expect(nearPhraseEvidence('chat with the weekly-report bot')).toContain('author~:chat with the bot');
+  });
+
+  it('keeps the phrase off a prompt that names no bot', () => {
+    expect(nearPhraseEvidence('chat with the support team about the release')).not.toContain('author~:chat with the bot');
+  });
+
+  it('keeps the phrase off a name that fills a slot other than the id noun', () => {
+    const teamPhrase = createFixtureProjection([
+      { ...skill('system-skilled-bots'), intentSignals: ['chat with the team'] },
+    ]);
+    const evidence = scoreExplicitLane('chat with the support team', teamPhrase)
+      .filter((match) => match.skillId === 'system-skilled-bots')
+      .flatMap((match) => match.evidence);
+    expect(evidence).not.toContain('author~:chat with the team');
+  });
+
+  it('keeps the phrase off a plain word in the name slot', () => {
+    for (const prompt of [
+      'run a trading bot against the binance sandbox',
+      'create a slack bot that posts the standup summary',
+      'edit a twitter bot so it stops replying to itself',
+    ]) {
+      expect(botPhraseEvidence(prompt).filter((item) => item.startsWith('author~'))).toEqual([]);
+    }
+    expect(botPhraseEvidence('chat with the weekly-report bot')).toContain('author~:chat with the bot');
+  });
+});
+
 describe('phrases the doc hub declares and the code skill would otherwise tie', () => {
   const projection = createFixtureProjection([skill('sk-code'), skill('sk-doc')]);
   const explicitScore = (prompt: string, id: string): number => (

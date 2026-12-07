@@ -1,0 +1,41 @@
+bots · 4 bots · index 7d ago
+ [1 Activity]  2 Inbox   3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Activity                                                                                    │
+                                                                                            │
+  Loading…  bots activity --json                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+! 2 pending approvals · Alt+2 → inbox
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+cursor 140 36 0

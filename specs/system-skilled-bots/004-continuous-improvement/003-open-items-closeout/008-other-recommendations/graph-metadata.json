@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/008-other-recommendations",
+  "spec_folder": "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/008-other-recommendations",
+  "parent_id": "system-skilled-bots/004-continuous-improvement/003-open-items-closeout",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "other recommendations",
+      "phase 8 other recommendations",
+      "systemd user timers",
+      "bots ui download",
+      "capability report",
+      "injection warnings",
+      "other recommendations plan",
+      "other recommendations tasks",
+      "other recommendations acceptance",
+      "bots ui release publish hold",
+      "systemd backend acceptance",
+      "other recommendations goal"
+    ],
+    "key_topics": [
+      "recommendations",
+      "phase",
+      "systemd",
+      "user",
+      "timers",
+      "bots",
+      "download",
+      "capability",
+      "report",
+      "injection",
+      "warnings",
+      "plan"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/bin/bots.cjs",
+      ".github/workflows/bots-ui-release.yml",
+      ".github/workflows/bots-runtime.yml",
+      "evidence/release-dry-run.txt",
+      "evidence/scenario-runs.md",
+      "evidence/r2/ui-release-red.txt",
+      "evidence/r2/gates.txt",
+      "evidence/r1/systemd-render-red.txt",
+      "evidence/r1/ui-release-red.txt",
+      "evidence/r1/gates.txt",
+      "evidence/crate-quiet-minute-red.txt",
+      "evidence/red/fixture-lag-red.txt",
+      ".skilled/skills/system-skilled-bots/runtime/lib/injection-scan.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/systemd-render.ts"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "bots-ui-release.yml",
+        "kind": "config",
+        "path": ".github/workflows/bots-ui-release.yml",
+        "source": "derived"
+      },
+      {
+        "name": "bots-runtime.yml",
+        "kind": "config",
+        "path": ".github/workflows/bots-runtime.yml",
+        "source": "derived"
+      },
+      {
+        "name": "release-dry-run.txt",
+        "kind": "file",
+        "path": "evidence/release-dry-run.txt",
+        "source": "derived"
+      },
+      {
+        "name": "scenario-runs.md",
+        "kind": "doc",
+        "path": "evidence/scenario-runs.md",
+        "source": "derived"
+      },
+      {
+        "name": "ui-release-red.txt",
+        "kind": "file",
+        "path": "evidence/r2/ui-release-red.txt",
+        "source": "derived"
+      },
+      {
+        "name": "gates.txt",
+        "kind": "file",
+        "path": "evidence/r2/gates.txt",
+        "source": "derived"
+      },
+      {
+        "name": "systemd-render-red.txt",
+        "kind": "file",
+        "path": "evidence/r1/systemd-render-red.txt",
+        "source": "derived"
+      },
+      {
+        "name": "crate-quiet-minute-red.txt",
+        "kind": "file",
+        "path": "evidence/crate-quiet-minute-red.txt",
+        "source": "derived"
+      },
+      {
+        "name": "fixture-lag-red.txt",
+        "kind": "file",
+        "path": "evidence/red/fixture-lag-red.txt",
+        "source": "derived"
+      },
+      {
+        "name": "injection-scan.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/injection-scan.ts",
+        "source": "derived"
+      },
+      {
+        "name": "systemd-render.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/systemd-render.ts",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Progress",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "CI kept four screen payloads equal to their source and left the chat transcript, the conversation list and the inbox with grants unchecked, so a runtime change could break the screen with both suites green",
+    "created_at": "2026-12-05T14:20:23Z",
+    "last_save_at": "2026-12-06T17:25:34.495Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:4364b222092e46675743376dcaa1bb4da22052aede094b024628663565bc93c7",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "d8fea9198e7f9789cb60c4e40b8f67814394e6bc682f139c5b335f2f8f5311eb",
+      "plan.md": "252affeb7841215b697625fad96095d6f080dac5811757dda139a27328baa130",
+      "tasks.md": "1a1eb1cc011c95e54e205875c171d1ca633f320651db2a3fae07baba5fbc80c9",
+      "implementation-summary.md": "2f8c5f9eb6357a43934d66f0f73f51310a38aa0f269e8506956aaece4f66d482"
+    },
+    "last_active_at": null
+  }
+}

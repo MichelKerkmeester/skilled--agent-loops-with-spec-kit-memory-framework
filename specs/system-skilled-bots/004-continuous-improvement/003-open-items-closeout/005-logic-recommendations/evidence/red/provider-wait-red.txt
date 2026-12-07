@@ -1,0 +1,138 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+[executor-audit] child stdout 0 bytes, not echoed
+Error: 429 Too Many Requests: rate limit reached for this model
+[executor-audit] child stdout 0 bytes, not echoed
+Error: something broke
+[executor-audit] child stdout 0 bytes, not echoed
+Error: 429 Too Many Requests: rate limit reached for this model
+[executor-audit] child stdout 0 bytes, not echoed
+Error: 429 Too Many Requests: rate limit reached for this model
+[executor-audit] child stdout 0 bytes, not echoed
+Error: 429 Too Many Requests: rate limit reached for this model
+ ❯ |process| tests/provider-wait.vitest.ts (6 tests | 5 failed) 5718ms
+     × records a rate-limited run under its own reason and names the marker it matched 959ms
+     × leaves provider waits out of the failure streak 2083ms
+     × sends the request back with a long not-before time, no attempt counted and the cause on the request 475ms
+     × never quarantines a request within the retry bound while the provider stays down 716ms
+     × keeps a chat request waiting rather than quarantining it 579ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/provider-wait.vitest.ts > a provider outage waits instead of failing > records a rate-limited run under its own reason and names the marker it matched
+AssertionError: expected { kind: 'failed', …(5) } to match object { kind: 'failed', …(2) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "class": "environment",
+    "kind": "failed",
+-   "reason": undefined,
++   "reason": "crash",
+  }
+
+ ❯ tests/provider-wait.vitest.ts:56:21
+     54|     const world = botWorld();
+     55|     const outcome = await runBot(world.input('manual-ok', { buildComma…
+     56|     expect(outcome).toMatchObject({ kind: 'failed', reason: PROVIDER_U…
+       |                     ^
+     57|     if (outcome.runId === null) throw new Error('no run id');
+     58|     const read = readRunRecord(world.stateRoot, IDENTITY, outcome.runI…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |process| tests/provider-wait.vitest.ts > a provider outage waits instead of failing > leaves provider waits out of the failure streak
+AssertionError: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ tests/provider-wait.vitest.ts:73:67
+     71|     const world = botWorld();
+     72|     for (let run = 0; run < 3; run += 1) await runBot(world.input('man…
+     73|     expect(failureStreak(world.stateRoot, IDENTITY, 'manual-ok')).toBe…
+       |                                                                   ^
+     74|     await runBot(world.input('manual-ok', { buildCommand: crashed }));
+     75|     expect(failureStreak(world.stateRoot, IDENTITY, 'manual-ok')).toBe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |process| tests/provider-wait.vitest.ts > a provider outage waits instead of failing > sends the request back with a long not-before time, no attempt counted and the cause on the request
+AssertionError: expected [ { …(6) } ] to match object [ { …(3) } ]
+(9 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  [
+    {
+-     "outcome": "deferred",
+-     "reason": undefined,
++     "outcome": "retry",
++     "reason": null,
+      "requestId": "rq-f9466a2ebd0f3d6aa7ca4d021f171f91",
+    },
+  ]
+
+ ❯ tests/provider-wait.vitest.ts:84:32
+     82|     const report = await drain(world, { runBot: providerDown, clock: (…
+     83|     if (!report.ok) throw new Error(report.reason);
+     84|     expect(report.value.lines).toMatchObject([{ requestId, outcome: 'd…
+       |                                ^
+     85|     const record = inboxRecord(world, requestId);
+     86|     expect(record.attempts).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |process| tests/provider-wait.vitest.ts > a provider outage waits instead of failing > never quarantines a request within the retry bound while the provider stays down
+Error: ENOENT: no such file or directory, open '/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-state-jOh1Gj/system-skilled-bots/acme%2Ftool/requests/inbox/rq-08b8be2355bb788a8b6cf471d86fe937.json'
+ ❯ inboxRecord tests/provider-wait.vitest.ts:47:21
+     45|
+     46| function inboxRecord(world: BotWorld, requestId: string): { attempts: …
+     47|   return JSON.parse(readFileSync(join(queueOf(world).inbox, `${request…
+       |                     ^
+     48| }
+     49|
+ ❯ tests/provider-wait.vitest.ts:97:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |process| tests/provider-wait.vitest.ts > a provider outage waits instead of failing > keeps a chat request waiting rather than quarantining it
+AssertionError: expected [ { …(6) } ] to match object [ { …(3) } ]
+(9 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  [
+    {
+-     "outcome": "deferred",
++     "outcome": "quarantined",
+      "reason": undefined,
+      "requestId": "rq-d49224f0345c25158865eda22cc4ed50",
+    },
+  ]
+
+ ❯ tests/provider-wait.vitest.ts:108:32
+    106|     const report = await drain(world, { runBot: providerDown, clock: (…
+    107|     if (!report.ok) throw new Error(report.reason);
+    108|     expect(report.value.lines).toMatchObject([{ requestId, outcome: 'd…
+       |                                ^
+    109|     expect(entries(queueOf(world).inbox)).toEqual([`${requestId}.json`…
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 1 passed (6)
+   Start at  21:06:01
+   Duration  6.28s (transform 370ms, setup 0ms, import 491ms, tests 5.72s, environment 0ms)
+
+EXIT 1

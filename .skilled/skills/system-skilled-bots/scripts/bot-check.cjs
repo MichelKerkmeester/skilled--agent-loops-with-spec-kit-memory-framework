@@ -7,10 +7,16 @@
 // nobody is watching. This checker audits a repository's bots/ folder
 // before anything installs it, and it imports the very predicates the
 // runner and installer use: the definition parser, the config reader, the
-// identity resolver, the executor bounds, the cron translator, the label
-// grammar, the worktree shared-path resolver and the delivery channel list.
+// identity resolver, the executor bounds, the cron translator, the routine
+// floor, the label grammar, the worktree shared-path resolver, the
+// delivery channel list, the apps resolver, the skills loader, the workflow
+// file reader, the declared chain planner, the AGENTS.md reader and the
+// secret detector. It also checks across definitions what one file cannot:
+// ids and aliases unique, and no alias equal to an id.
 // It restates no field rule, so it cannot pass a file the runtime would
-// refuse. It only reads.
+// refuse. Workflow files, `bots/<workflow-id>.workflow.yaml`, are checked
+// the same way and print under `workflow.<reason>`, and a `workflow-chain`
+// line says how the drain follows each one as a chain. It only reads.
 //
 // Usage:
 //   node bot-check.cjs <checkout-root> [--strict]
@@ -22,7 +28,7 @@
 
 'use strict';
 
-const { existsSync, readdirSync, statSync } = require('node:fs');
+const { existsSync, readdirSync, readFileSync, statSync } = require('node:fs');
 const { createRequire } = require('node:module');
 const { join, relative, resolve } = require('node:path');
 
@@ -55,17 +61,49 @@ const HARD_INVARIANTS = Object.freeze([
   'reserved-id',
   'executor-kind-native',
   'posture-unhonorable',
+  'apps-unknown-server',
+  'definition.routine-trigger-conflict',
+  'definition.routine-tell-with-targets',
+  'definition.routine-starts-empty',
+  'definition.routine-starts-multiple-cron',
+  'definition.routine-starts-cron-not-first',
+  'definition.routine-starts-multiple',
+  'definition.routine-until-check-without-outcome',
+  'definition.routine-until-shell-metacharacters',
+  'routine-floor-15-minutes',
+  'skills-unknown',
+  'skills-too-large',
+  'skills-over-budget',
+  'workflow.file-invalid',
+  'workflow.duplicate-id',
+  'workflow.step-bot-unknown',
+  'workflow.step-precheck-mismatch',
+  'workflow.needs-unknown',
+  'workflow.needs-cycle',
+  'workflow.event-source-unknown',
 ]);
 
 /**
- * Advisory invariant ids: WARN by default, FAIL under --strict. None is defined
- * now: a folder whose name differs from its id is a hard failure, because the
- * runner and the installer refuse that definition.
+ * Advisory invariant ids: WARN by default, FAIL under --strict. Both read the
+ * queue's state folders for this identity and never write them. A folder whose
+ * name differs from its id stays a hard failure, because the runner and the
+ * installer refuse that definition.
  */
-const ADVISORY_INVARIANTS = Object.freeze([]);
+const ADVISORY_INVARIANTS = Object.freeze(['workflow.quarantined-events', 'workflow.seen-folder-large']);
 
 const DEFINITION_FILE = 'BOT.md';
 const RUNTIME_DIR = resolve(__dirname, '..', 'runtime');
+// The checker audits the skills folder of the tree it ships in, four folders above this file,
+// because a fixture copied into a temp repository has no skills folder of its own.
+const SKILLED_TREE = resolve(__dirname, '..', '..', '..', '..');
+// The runtime's run refusals and the invariant each one fails here. The checker audits the
+// list, so its names are plural.
+const SKILL_INVARIANTS = Object.freeze({
+  'skill-unknown': 'skills-unknown',
+  'skill-unreadable': 'skills-unreadable',
+  'skill-too-large': 'skills-too-large',
+  'skills-over-budget': 'skills-over-budget',
+});
 
 // ───────────────────────────────────────────────────────────────────
 // 2. LOADING
@@ -86,7 +124,7 @@ async function loadRuntime() {
   const loader = register({ namespace: 'bot-check' });
   const lib = (name) => loader.import(join(RUNTIME_DIR, 'lib', `${name}.ts`), __filename);
   try {
-    const [definition, repoConfig, identity, translator, label, isolation, delivery, posture] = await Promise.all([
+    const [definition, repoConfig, identity, translator, label, isolation, delivery, posture, routine, slotAccounting, apps, skills, workflow, chain, stateRoot, dispatch] = await Promise.all([
       lib('definition'),
       lib('repo-config'),
       lib('identity'),
@@ -95,8 +133,16 @@ async function loadRuntime() {
       lib('isolation'),
       lib('delivery'),
       lib('posture'),
+      lib('routine'),
+      lib('slot-accounting'),
+      lib('apps'),
+      lib('skills'),
+      lib('workflow'),
+      lib('chain'),
+      lib('state-root'),
+      lib('dispatch'),
     ]);
-    return { definition, repoConfig, identity, translator, label, isolation, delivery, posture };
+    return { definition, repoConfig, identity, translator, label, isolation, delivery, posture, routine, slotAccounting, apps, skills, workflow, chain, stateRoot, dispatch };
   } finally {
     await loader.unregister();
   }
@@ -110,7 +156,7 @@ async function loadRuntime() {
  * Audit one checkout's bots/ folder.
  *
  * @param {string} checkoutRoot - The repository checkout that holds bots/.
- * @param {{strict?: boolean, env?: NodeJS.ProcessEnv}} options
+ * @param {{strict?: boolean, env?: NodeJS.ProcessEnv, seenLimit?: number}} options - seenLimit is the seen marker count past which the queue advisory fires, the runtime's own limit when absent.
  * @returns {Promise<{lines: string[], exitCode: 0|1|2}>}
  */
 async function runCheck(checkoutRoot, options = {}) {
@@ -118,17 +164,19 @@ async function runCheck(checkoutRoot, options = {}) {
   const env = options.env ?? process.env;
   const lines = [];
   let failed = false;
-  const pass = (id, message) => lines.push(`PASS: ${id}: ${message}`);
-  const info = (id, message) => lines.push(`INFO: ${id}: ${message}`);
+  // A message can quote file text, so a control character becomes a space and every finding stays one line.
+  const oneLine = (message) => String(message).replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ');
+  const pass = (id, message) => lines.push(`PASS: ${id}: ${oneLine(message)}`);
+  const info = (id, message) => lines.push(`INFO: ${id}: ${oneLine(message)}`);
   const fail = (id, message) => {
     failed = true;
-    lines.push(`FAIL: ${id}: ${message}`);
+    lines.push(`FAIL: ${id}: ${oneLine(message)}`);
   };
   const advise = (id, message) => {
     if (strict) fail(id, message);
-    else lines.push(`WARN: ${id}: ${message}`);
+    else lines.push(`WARN: ${id}: ${oneLine(message)}`);
   };
-  const stop = (id, message) => ({ lines: [...lines, `FAIL: ${id}: ${message}`], exitCode: 2 });
+  const stop = (id, message) => ({ lines: [...lines, `FAIL: ${id}: ${oneLine(message)}`], exitCode: 2 });
 
   const root = resolve(checkoutRoot);
   if (!existsSync(root) || !statSync(root).isDirectory()) return stop('target-missing', `${root} is not a folder`);
@@ -138,6 +186,52 @@ async function runCheck(checkoutRoot, options = {}) {
   }
 
   const runtime = await loadRuntime();
+
+  // Every bot that parses, by id, so a workflow step is checked against the BOT.md it names.
+  const knownBots = new Map();
+  // Workflow files sit beside the bot folders and are checked after every bot, so a step sees every bot.
+  const auditWorkflows = () => {
+    for (const name of runtime.workflow.listWorkflowFiles(botsDir)) {
+      const path = join(botsDir, name);
+      const shown = relative(root, path);
+      const parsed = runtime.workflow.readWorkflow(path);
+      if (!parsed.ok) {
+        fail(`workflow.${parsed.reason}`, describe(shown, parsed));
+        continue;
+      }
+      pass('workflow', `${shown} parses as ${parsed.value.id} with ${parsed.value.steps.length} step(s)`);
+      const findings = runtime.workflow.checkWorkflowSteps(parsed.value, knownBots);
+      for (const finding of findings) fail(`workflow.${finding.reason}`, `${shown}: ${finding.detail}`);
+      if (findings.length === 0) pass('workflow-steps', `${shown}: every step names a parsed bot and the precheck it declares`);
+      // The drain starts a chain run when the first step completes and follows it under the step cap.
+      const steps = parsed.value.steps;
+      const start = runtime.chain.chainStartStep(parsed.value);
+      const cap = runtime.chain.CHAIN_STEP_CAP;
+      if (start === null) {
+        info('workflow-chain', `${shown}: the drain starts no chain from it, because its first step ${steps[0].id} needs another step`);
+      } else if (steps.length > cap) {
+        info('workflow-chain', `${shown}: the drain follows ${cap} of its ${steps.length} steps from ${start.id} and refuses the rest, because the step cap is ${cap}`);
+      } else {
+        pass('workflow-chain', `${shown}: the drain follows ${steps.length} step(s) from ${start.id} under the step cap of ${cap}, once an operator approves the file's sha256`);
+      }
+    }
+  };
+
+  // The queue's own folders, read only: event requests the drain quarantined, and the seen markers a prune would clear.
+  const auditQueue = () => {
+    if (!config.ok || identity === null) return;
+    const folders = runtime.stateRoot.identityStatePaths(runtime.stateRoot.userStateRoot(config.value, env), identity).requests;
+    const sources = runtime.definition.EVENT_SOURCES;
+    const quarantined = listNames(folders.quarantine)
+      .filter((name) => !name.endsWith('.reason.json') && !name.endsWith('.owner.json'))
+      .filter((name) => sources.includes(readSource(join(folders.quarantine, name))));
+    if (quarantined.length > 0) {
+      advise('workflow.quarantined-events', `${quarantined.length} event request(s) from ${sources.join(', ')} sit in ${folders.quarantine}, each with its reason file beside it`);
+    }
+    const seen = listNames(folders.seen).length;
+    const limit = options.seenLimit ?? runtime.workflow.SEEN_FOLDER_ADVISORY_LIMIT;
+    if (seen > limit) advise('workflow.seen-folder-large', `${folders.seen} holds ${seen} seen markers, over ${limit}`);
+  };
 
   // Repository policy and identity come first: every label depends on them.
   const config = runtime.repoConfig.readRepoConfig(root);
@@ -178,10 +272,14 @@ async function runCheck(checkoutRoot, options = {}) {
     .filter((path) => existsSync(path));
   if (definitions.length === 0) {
     info('no-definitions', `no bots/<id>/${DEFINITION_FILE} under ${relative(process.cwd(), botsDir) || botsDir}`);
+    auditWorkflows();
+    auditQueue();
     return { lines, exitCode: failed ? 1 : 0 };
   }
 
   const seen = new Map();
+  // Every parsed alias, checked once every id is known, because an alias must equal no id in the checkout.
+  const aliases = [];
   for (const path of definitions) {
     const shown = relative(root, path);
     const folder = relative(botsDir, path).split(/[\\/]/)[0];
@@ -192,6 +290,7 @@ async function runCheck(checkoutRoot, options = {}) {
     }
     const bot = parsed.value;
     pass('definition', `${shown} parses as ${bot.id}`);
+    if (!knownBots.has(bot.id)) knownBots.set(bot.id, { precheck: bot.precheck });
 
     if (seen.has(bot.id)) {
       fail('duplicate-id', `${shown} reuses id ${bot.id} from ${seen.get(bot.id)}`);
@@ -202,6 +301,19 @@ async function runCheck(checkoutRoot, options = {}) {
       fail('reserved-id', `${shown}: id ${bot.id} is reserved for the repository's own agent`);
     }
     if (folder !== bot.id) fail('folder-id-mismatch', `${shown}: folder ${folder} differs from id ${bot.id}`);
+    if (bot.alias !== null) aliases.push({ shown, id: bot.id, alias: bot.alias });
+
+    // The runner's own reader, so a file the runner would refuse fails here first. The checker reads no
+    // vault, so its secret scan is the token prefixes; the runner adds every stored value.
+    const agents = runtime.definition.readAgentsFile(root, folder);
+    if (!agents.ok) {
+      fail(agents.reason, agents.detail);
+    } else if (agents.value !== null) {
+      const match = runtime.dispatch.findSecretLiteral(agents.value.text, new Map());
+      const bytes = statSync(join(botsDir, folder, runtime.definition.AGENTS_FILE)).size;
+      if (match !== null) fail('agents-md-secret', `${agents.value.path} holds a literal of ${match.kind} ${match.name}`);
+      else pass('agents-md', `${agents.value.path} ${bytes} bytes within ${runtime.definition.AGENTS_MD_MAX_BYTES}`);
+    }
 
     const bounds = runtime.definition.checkExecutorBounds(bot);
     if (bounds.ok) pass('executor-bounds', `${shown}: runtime ${bot.runtime.kind} within the executor's bounds`);
@@ -225,6 +337,28 @@ async function runCheck(checkoutRoot, options = {}) {
       }
     }
 
+    // The runner's own resolver, so a name the runner would refuse fails here first. A config
+    // that is not there is a checkout defect and is reported, never failed. A config that does
+    // not read is failed, because the runner refuses every run of a bot with apps then.
+    if (bot.posture.apps !== null) {
+      const appsId = 'apps-unknown-server';
+      const apps = runtime.apps.resolveApps(root, bot.posture.apps);
+      if (!apps.ok && apps.reason === appsId) fail(appsId, `${shown}: ${apps.detail}`);
+      else if (!apps.ok && apps.reason === 'utcp-config-missing') info(appsId, `${apps.detail} is not there, so no server name can be checked`);
+      else if (!apps.ok) fail(appsId, `${join(root, runtime.apps.UTCP_CONFIG_NAME)} does not read (${apps.reason}: ${apps.detail}), so the runner refuses this bot's runs until it reads`);
+    }
+
+    // The runner's own loader with no pin, so a list the runner would refuse fails here before
+    // anything installs. A pin is a run's concern, not the author's.
+    if (bot.skills.length > 0) {
+      const loaded = runtime.skills.loadSkills({ skilledTree: SKILLED_TREE, names: bot.skills, pins: null });
+      if (loaded.ok) {
+        pass('skills', `${shown}: ${loaded.value.length} skill(s) within ${runtime.skills.SKILL_MAX_BYTES} bytes each and ${runtime.skills.SKILLS_TOTAL_MAX_BYTES} together`);
+      } else {
+        fail(SKILL_INVARIANTS[loaded.reason] ?? loaded.reason, `${bot.id}: ${loaded.detail}`);
+      }
+    }
+
     if (bot.delivery.mode === 'targets') {
       const targets = [...bot.delivery.targets, ...(bot.delivery.onFailure ?? [])];
       const unknown = targets.filter((target) => !runtime.delivery.parseTarget(target).known);
@@ -235,16 +369,25 @@ async function runCheck(checkoutRoot, options = {}) {
       }
     }
 
-    if (bot.trigger.kind === 'cron') {
-      const translation = runtime.translator.translateCron(bot.trigger.expression);
+    // Every cron start a routine holds fires the bot's one job, a poll start beside an event start included,
+    // so each is translated and the floor is read over their merged slots.
+    const expressions = runtime.routine.cronExpressions(bot.routine, bot.trigger);
+    if (expressions.length > 0) {
+      const quoted = expressions.map((expression) => `"${expression}"`).join(' and ');
+      const translation = expressions.length > 1
+        ? runtime.translator.translateCronStarts(expressions)
+        : runtime.translator.translateCron(expressions[0]);
       if (!translation.ok) {
-        fail(translation.reason, describe(`${shown}: "${bot.trigger.expression}"`, translation));
+        fail(translation.reason, describe(`${shown}: ${quoted}`, translation));
       } else {
         const shape = translation.value.kind === 'interval'
           ? `StartInterval ${translation.value.startInterval}`
           : `${translation.value.entries.length} calendar dictionaries`;
-        pass('schedule', `${shown}: "${bot.trigger.expression}" translates to ${shape}`);
-        if (identity !== null && !runtime.label.RESERVED_BOT_IDS.includes(bot.id)) {
+        pass('schedule', `${shown}: ${quoted} translates to ${shape}`);
+        const floor = runtime.routine.checkStartsFloor(expressions, runtime.slotAccounting.schedulePeriodSeconds(translation.value, new Date()));
+        if (floor.ok) pass('routine-floor-15-minutes', `${shown}: ${quoted} ${expressions.length > 1 ? 'fire' : 'fires'} at most every 15 minutes`);
+        else fail(floor.reason, `${shown}: ${floor.detail}`);
+        if (bot.trigger.kind === 'cron' && identity !== null && !runtime.label.RESERVED_BOT_IDS.includes(bot.id)) {
           const built = runtime.label.buildBotLabel(identity, bot.id, 0);
           if (built.ok) pass('label', `${shown}: ${built.value}`);
           else fail(`label.${built.reason}`, describe(shown, built));
@@ -253,11 +396,48 @@ async function runCheck(checkoutRoot, options = {}) {
     }
   }
 
+  // An alias answers `@<alias>` beside every id, so it must be unique and equal no id, reserved ones included.
+  const aliasOwners = new Map();
+  for (const { shown, id, alias } of aliases) {
+    if (alias === id) {
+      fail('alias-id-clash', `${shown}: alias ${alias} is the bot's own id`);
+    } else if (seen.has(alias) || runtime.label.RESERVED_BOT_IDS.includes(alias)) {
+      fail('alias-id-clash', `${shown}: alias ${alias} is the id of another bot`);
+    } else if (aliasOwners.has(alias)) {
+      fail('duplicate-alias', `${shown} reuses alias ${alias} from ${aliasOwners.get(alias)}`);
+    } else {
+      aliasOwners.set(alias, shown);
+      pass('alias', `${shown}: ${alias}`);
+    }
+  }
+
+  auditWorkflows();
+  auditQueue();
+
   return { lines, exitCode: failed ? 1 : 0 };
 }
 
 function describe(subject, refusal) {
   return refusal.detail === undefined ? `${subject}: ${refusal.reason}` : `${subject}: ${refusal.reason} (${refusal.detail})`;
+}
+
+/** The names in one folder, or none when it is missing or unreadable. */
+function listNames(folder) {
+  try {
+    return readdirSync(folder);
+  } catch {
+    return [];
+  }
+}
+
+/** The `source` of one queued request file, or null when it does not read as a request. */
+function readSource(path) {
+  try {
+    const parsed = JSON.parse(readFileSync(path, 'utf8'));
+    return parsed !== null && typeof parsed === 'object' && typeof parsed.source === 'string' ? parsed.source : null;
+  } catch {
+    return null;
+  }
 }
 
 // ───────────────────────────────────────────────────────────────────

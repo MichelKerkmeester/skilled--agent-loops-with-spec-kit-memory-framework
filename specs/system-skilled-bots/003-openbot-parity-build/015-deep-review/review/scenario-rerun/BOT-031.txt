@@ -1,0 +1,37 @@
+# scenario: .skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/memory-proposal-confirm.md
+# started: 2026-11-29T14:40:14Z
+# ppid: 4850
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.IgA6TnD2jA
+[executor-audit] child stdout 55 bytes, not echoed
+bots: pb-ask run 20261129T144016Z-4916d6da completed
+exit=0
+20261129T144016Z-4916d6da | pb-ask | converged | null
+open	20261129T144016Z-4916d6da	memory-proposals	post	kind	-	created 2026-11-29T14:40:18.565Z	expires 2026-12-06T14:40:18.565Z
+	Remember this fact for pb-ask: The release notes ship on Friday.
+	- confirm
+	- reject
+exit=0
+20261129T144016Z-4916d6da | memory-proposals | memory-proposal | open | ["confirm","reject"] | reference | The release notes ship on Friday. | pb-ask
+item1: 20261129T144016Z-4916d6da
+bots: review-answer-invalid: maybe
+exit=4
+20261129T144016Z-4916d6da | memory-proposals | memory-proposal | open | ["confirm","reject"] | reference | The release notes ship on Friday. | pb-ask
+bots: item 20261129T144016Z-4916d6da answered; memory-proposal review recorded
+exit=0
+20261129T144016Z-4916d6da | memory-proposals | memory-proposal | answered | ["confirm","reject"] | reference | The release notes ship on Friday. | pb-ask
+bots: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.IgA6TnD2jA/state/local%2Fbots-playbook/memory/pb-ask.md (1 of 60 entries, 126 of 3600 bytes)
+	c8ea4cd6	reference	2026-11-29	michelkerkmeester	bot:pb-ask (run 20261129T144016Z-4916d6da)	The release notes ship on Friday.
+exit=0
+[executor-audit] child stdout 55 bytes, not echoed
+bots: pb-ask run 20261129T144020Z-6c633b37 completed
+exit=0
+item2: 20261129T144020Z-6c633b37
+bots: item 20261129T144020Z-6c633b37 answered; memory-proposal review recorded
+exit=0
+bots: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.IgA6TnD2jA/state/local%2Fbots-playbook/memory/pb-ask.md (1 of 60 entries, 126 of 3600 bytes)
+	c8ea4cd6	reference	2026-11-29	michelkerkmeester	bot:pb-ask (run 20261129T144016Z-4916d6da)	The release notes ship on Friday.
+exit=0
+20261129T144016Z-4916d6da | pb-ask | converged | null
+20261129T144020Z-6c633b37 | pb-ask | converged | null
+# block-exit: 0
+# finished: 2026-11-29T14:40:23Z

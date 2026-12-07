@@ -1,0 +1,41 @@
+# scenario: .skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/chat-appends-one-message.md
+# started: 2026-11-29T14:40:14Z
+# ppid: 4850
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.BAgWfwb1z1
+· pb-chat · working…
+[executor-audit] child stdout 10 bytes, not echoed
+pb-chat › stub done
+exit=0
+{
+  "version": 1,
+  "conversationId": "pb-chat",
+  "messages": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261129T144016Z-74b2bbe0",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "human",
+      "text": "Prepare the release notes.",
+      "at": "2026-11-29T14:40:16.712Z",
+      "runId": null,
+      "by": "michelkerkmeester"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261129T144016Z-18ea7b65",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "bot",
+      "text": "stub done",
+      "at": "2026-11-29T14:40:19.309Z",
+      "runId": "20261129T144016Z-18ea7b65",
+      "by": "bot"
+    }
+  ]
+}
+exit=0
+       2
+20261129T144016Z-18ea7b65 | pb-chat | converged | null | [{"channel":"local-only","target":"local","state":"not-attempted","evidence":null}] | null | null
+# block-exit: 0
+# finished: 2026-11-29T14:40:20Z

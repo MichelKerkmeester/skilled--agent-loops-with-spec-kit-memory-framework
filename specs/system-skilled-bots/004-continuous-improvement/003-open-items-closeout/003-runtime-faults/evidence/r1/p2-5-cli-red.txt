@@ -1,0 +1,42 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-deep-loop/runtime
+
+ ❯ |parallel| tests/unit/loop-lock-cli-start-token.vitest.ts (2 tests | 1 failed) 401ms
+     × reads a lock whose pid is alive but started at another time as stale and not alive 216ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |parallel| tests/unit/loop-lock-cli-start-token.vitest.ts > loop-lock CLI status and the owner start token > reads a lock whose pid is alive but started at another time as stale and not alive
+AssertionError: expected { command: 'status', …(6) } to match object { command: 'status', …(4) }
+(9 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "alive": false,
++   "alive": true,
+    "command": "status",
+    "exists": true,
+-   "held": false,
+-   "stale": true,
++   "held": true,
++   "stale": false,
+  }
+
+ ❯ tests/unit/loop-lock-cli-start-token.vitest.ts:54:47
+     52| describe('loop-lock CLI status and the owner start token', () => {
+     53|   it('reads a lock whose pid is alive but started at another time as s…
+     54|     expect(status(lockWith(EARLIER_PROCESS))).toMatchObject({ command:…
+       |                                               ^
+     55|   });
+     56|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  17:29:46
+   Duration  522ms (transform 18ms, setup 18ms, import 11ms, tests 401ms, environment 0ms)
+

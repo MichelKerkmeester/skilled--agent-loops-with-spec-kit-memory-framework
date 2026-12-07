@@ -24,6 +24,7 @@ import type { InstallerSeams } from './installer.js';
 /** launchctl's exit status for a label the domain does not hold: not loaded. */
 export const PRINT_NOT_FOUND_STATUS = 113;
 
+/** The sentinel a field reads when launchctl's output did not carry a value. */
 export const UNKNOWN = 'unknown';
 
 /** What launchd reports for one label. */
@@ -38,6 +39,7 @@ export interface LaunchdPrint {
   lastExitCode: number | null | typeof UNKNOWN;
 }
 
+/** The three top-level fields read from one `launchctl print` output. */
 export interface ParsedPrint {
   state: string;
   runs: number | typeof UNKNOWN;

@@ -1,0 +1,59 @@
+# scenario: .skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/channel-non-approver.md
+# started: 2026-11-29T14:40:14Z
+# ppid: 4850
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.5luPTvacJK
+exit=0
+exit=0
+owner michelkerkmeester
+member bob
+exit=0
+{
+  "schemaVersion": 1,
+  "owner": "michelkerkmeester",
+  "members": [
+    "bob"
+  ]
+}
+bots: channel-roster-owner: michelkerkmeester is the owner
+exit=4
+{
+  "schemaVersion": 1,
+  "owner": "michelkerkmeester",
+  "members": [
+    "bob"
+  ]
+}
+[executor-audit] child stdout 128 bytes, not echoed
+pb-ask › needs you: Ship the release notes now or wait for review? (item 20261129T144019Z-fcc88c96)
+Skilled bot pb-ask
+Run 20261129T144019Z-fcc88c96: needs your decision
+Reason: awaiting-decision
+Needs-you item 20261129T144019Z-fcc88c96: Ship the release notes now or wait for review?
+Record: <bots state>/local%2Fbots-playbook/records/20261129T144019Z-fcc88c96.json
+
+Reply with a number:
+1  ship now
+2  wait for review
+exit=0
+20261129T144019Z-fcc88c96 | decision | open | null | {"kind":"post","action":"Ship the release notes now or wait for review?","rung":"kind","scope":null,"grantedBy":null,"grantedAt":null}
+exit=0
+bots: michelkerkmeester is not on the roster
+exit=0
+owner bob
+member bob
+exit=0
+Skilled bot pb-ask
+Run 20261129T144019Z-fcc88c96: needs your decision
+Reason: awaiting-decision
+Needs-you item 20261129T144019Z-fcc88c96: Ship the release notes now or wait for review?
+Record: <bots state>/local%2Fbots-playbook/records/20261129T144019Z-fcc88c96.json
+
+Reply with a number:
+1  ship now
+2  wait for review
+michelkerkmeester is not an owner or member of this host's roster, so the answer was not recorded.
+exit=0
+20261129T144019Z-fcc88c96 | decision | open | null | {"kind":"post","action":"Ship the release notes now or wait for review?","rung":"kind","scope":null,"grantedBy":null,"grantedAt":null}
+exit=0
+# block-exit: 0
+# finished: 2026-11-29T14:40:22Z

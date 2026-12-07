@@ -1,0 +1,71 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+ ❯ |process| tests/bot-identity.vitest.ts (23 tests | 3 failed | 20 skipped) 436ms
+     × a stored value split by a zero-width space or soft hyphen never becomes a title or a rename 7ms
+     × a title stays bounded in code units however many combining marks one character carries 0ms
+     × an operator title is checked again at display and hidden once it holds a stored value 428ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/bot-identity.vitest.ts > title secrecy and length bounds > a stored value split by a zero-width space or soft hyphen never becomes a title or a rename
+AssertionError: expected 'log in with sekret-value-9911' to be null
+
+- Expected:
+null
+
++ Received:
+"log in with sekret-value-9911"
+
+ ❯ tests/bot-identity.vitest.ts:418:76
+    416|   it('a stored value split by a zero-width space or soft hyphen never …
+    417|     const known = new Map([['TOKEN', 'sekret-value-9911']]);
+    418|     expect(autoTitle(first('log in with sekret-\u200Bvalue-9911'), kno…
+       |                                                                            ^
+    419|     expect(autoTitle(first('log in with sekret-\u00ADvalue-9911'), kno…
+    420|     const world = botWorld();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |process| tests/bot-identity.vitest.ts > title secrecy and length bounds > a title stays bounded in code units however many combining marks one character carries
+AssertionError: expected 3004 to be less than or equal to 240
+ ❯ tests/bot-identity.vitest.ts:428:26
+    426|     const zalgo = `a${'\u0301'.repeat(3000)} hi`;
+    427|     const title = autoTitle(first(zalgo), NO_SECRETS) ?? '';
+    428|     expect(title.length).toBeLessThanOrEqual(4 * TITLE_MAX_CHARS);
+       |                          ^
+    429|     expect(title.startsWith('a\u0301')).toBe(true);
+    430|     expect(title).not.toMatch(LONE_SURROGATE);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |process| tests/bot-identity.vitest.ts > title secrecy and length bounds > an operator title is checked again at display and hidden once it holds a stored value
+AssertionError: expected { title: 'login planted-x-7788', …(1) } to deeply equal { title: null, source: null }
+
+- Expected
++ Received
+
+  {
+-   "source": null,
+-   "title": null,
++   "source": "operator",
++   "title": "login planted-x-7788",
+  }
+
+ ❯ tests/bot-identity.vitest.ts:447:117
+    445|     const messages = conversationModule.readConversation(fileOf(world,…
+    446|     expect(conversationTitle(world.stateRoot, IDENTITY, 'manual-ok', m…
+    447|     expect(conversationTitle(world.stateRoot, IDENTITY, 'manual-ok', m…
+       |                                                                                                                     ^
+    448|   });
+    449| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 20 skipped (23)
+   Start at  07:22:44
+   Duration  925ms (transform 318ms, setup 0ms, import 435ms, tests 436ms, environment 0ms)
+
+exit=1

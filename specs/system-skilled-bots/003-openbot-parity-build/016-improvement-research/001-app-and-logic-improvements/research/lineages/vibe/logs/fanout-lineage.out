@@ -1,0 +1,12 @@
+The `vibe` lineage is complete. Ten expansive iterations ran inline, each with an iteration file, a delta, a gateway record and a reducer pass; the frontier drained after iteration 5 and iterations 6–10 used broadened angles.
+
+**Result**
+- 10 iterations, 98 findings, 0 open questions, 5 resolved, `corrupt: 0`
+- Gateway stream: 12 records (run-open, 10 iterations, synthesis closeout) — all exit 0, projection refreshed each time
+- `research.md` carries the exact `| ID | Opportunity | Area | Value | Cost | Evidence | Plan seed |` header with 18 ranked rows, IO-01 to IO-18; every row has a citation and a phase-shaped plan seed, and the frozen-decision guard prints 0
+- Synthesis closeout recorded `stopReason: maxIterationsReached`; config status flipped to `complete`; registry reads `COMPLETE`
+- All writes stayed inside `research/lineages/vibe/`
+
+One correction is on the record: iteration 8 claimed the non-approver count was never surfaced, and iteration 9 found `channel list` prints it at `bots.cjs:1186`. The withdrawal is recorded in iteration 9 and in `research.md`'s Limits section rather than quietly dropped.
+
+FANOUT_LINEAGE_COMPLETE:vibe

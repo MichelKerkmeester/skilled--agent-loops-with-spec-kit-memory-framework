@@ -1,0 +1,30 @@
+# setup: mkdir -p bots/digest
+# setup: printf -- '---\nid: digest\ntrigger: {kind: cron, expression: "0 2 * * *"}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\n---\nSummarize the commits merged since the last run.\n' > bots/digest/BOT.md
+# setup: cat bots/digest/BOT.md
+---
+id: digest
+trigger: {kind: cron, expression: "0 2 * * *"}
+runtime: {kind: cli-codex}
+isolation: shared
+delivery: local-only
+---
+Summarize the commits merged since the last run.
+# setup: pbots run digest
+[executor-audit] child stdout 10 bytes, not echoed
+bots: digest run 20261129T182738Z-c41f5502 completed
+$ bots schedule install digest
+# ran: sbots schedule install digest
+  render	0
+  lint	0
+  disable	0	first-install
+  bootout	-	not loaded; nothing to boot out
+  move	0	/Users/michelkerkmeester/Library/LaunchAgents/com.skilled.bots.local_2fbots-guide.digest.0.plist
+  bootstrap	5	held (first-install): Bootstrap failed: 5: Input/output error
+Try re-running the command as root for richer errors.
+  print	1	not loaded: held disabled
+  read-back	0
+bots: installed com.skilled.bots.local_2fbots-guide.digest.0 at /Users/michelkerkmeester/Library/LaunchAgents/com.skilled.bots.local_2fbots-guide.digest.0.plist
+bots: held disabled (first-install); nothing fires until: bots enable digest
+bots: next fire: UNKNOWN
+bots: check: ok
+exit=0

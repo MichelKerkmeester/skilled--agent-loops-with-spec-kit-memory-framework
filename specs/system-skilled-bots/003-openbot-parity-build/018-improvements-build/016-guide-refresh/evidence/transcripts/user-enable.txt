@@ -1,0 +1,7 @@
+$ bots enable digest
+# ran: sbots enable digest
+  enable	0	com.skilled.bots.local_2fbots-guide.digest.0
+  bootstrap	0	com.skilled.bots.local_2fbots-guide.digest.0
+  print	0	com.skilled.bots.local_2fbots-guide.digest.0
+bots: digest no longer disabled
+exit=0

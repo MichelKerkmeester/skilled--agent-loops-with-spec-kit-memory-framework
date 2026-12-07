@@ -1,0 +1,13 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
+──────────────────────────────┬────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │  ────────────────────────────────────────────────────────────────────────────────────────────────────────
+                              │  Commands                                                                                          1 of 1
+▌ A  archive                  │
+  D  digest            9d ago │ •/run
+  H  hello             9d ago │
+  N  nightly-report           │  ❯ run      bots run -- archive
+                              │ ❯   Message archive
+
+ Enter confirm · Esc back
+ Ctrl+C close · Ctrl+D exit
+cursor 68 10 0

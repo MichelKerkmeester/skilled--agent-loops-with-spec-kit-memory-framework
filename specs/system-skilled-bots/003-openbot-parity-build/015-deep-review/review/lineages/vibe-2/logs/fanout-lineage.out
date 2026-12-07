@@ -1,0 +1,32 @@
+The lineage is complete. Here is what closed it out.
+
+## What was blocking
+
+Two legal-stop gates failed and the stop decision sat at `STUCK_RECOVERY`, which is not a legal stop:
+
+- `hotspotSaturationGate` — `hotspotSaturated` was `null` because the coverage graph was **empty**. `step_seed_coverage_graph` had never run, so `graph.trace` was `[]` and the graph decision was `CONTINUE`, which `combineGraphDecision` maps to `CONTINUE` no matter what the stop candidate was.
+- `evidenceDensityGate` — `evidenceBackedP0P1` 6 against `activeP1` 7. `V2-R9-P1-001` cited the playbook *directory* with `line: null`.
+
+## What I did
+
+1. **Seeded the graph** — 385 nodes (380 FILE from `review-scope-files.txt`, 4 DIMENSION, 1 SLICE) and 384 COVERS edges, then derived FINDING nodes from all eleven deltas via `upsert.cjs --state-log --delta-dir --iteration N`.
+2. **Iteration 12** — resolved `V2-R9-P1-001` as superseded and re-filed the same defect at `manual-testing-playbook.md:26`, the completeness claim it contradicts. Verified all five surfaces ship (`bots.cjs:55,74,91,126,1999`) and that the corpus has zero hits for any of them. Added the `EVIDENCE_FOR` edge for the resolved row so the graph's `evidenceDensity` reached 1.0.
+3. **Legal stop at iteration 12** — `STOP` / `converged` / `frontier_drained`, all nine gates passing, graph `STOP_ALLOWED`.
+4. **Terminal gates caught a real defect in my own review** — the `scope` gate failed on `V2-R9-P2-002`, which cited `.skilled/skills/system-spec-kit/runtime/data/trigger-index.json`, outside the 380-file scope. **Iteration 13** resolved it as out-of-scope and carried it to Deferred Items. All three terminal gates then passed.
+5. **Recorded the stop** — `deep_review.terminal_gates_recorded` at ledger sequence 15, `failedRequiredGateIds: []`.
+6. **Synthesis** — verdict `CONDITIONAL`, `review-report.md` with the nine core sections plus Dimension Expansion Map and Search Ledger, `synthesis_complete` at sequence 16, config `status: complete`, reducer clean.
+
+## Final state
+
+| Item | Value |
+|---|---|
+| Iterations | 13 of 24, stop `converged` / `composite_converged` |
+| Findings | 0 P0, 7 P1, 10 P2 (17 open, 2 resolved) |
+| Terminal gates | evidence pass, scope pass, coverage pass |
+| Graph | 404 nodes, 401 edges, `STOP_ALLOWED`, all five signals 1.0 |
+| Frontier | 2 nodes, both `answered` on all four dimensions |
+| Writes outside lineage | none |
+
+One cosmetic note: `V2-R12-P1-001` shows `findingClass: UNKNOWN` in the registry because the delta `finding` row omitted the field and the reducer does not backfill it from `findingDetails`. The report marks it `UNKNOWN` per the spec rather than inferring it from prose.
+
+FANOUT_LINEAGE_COMPLETE:vibe-2

@@ -37,7 +37,7 @@
       "directive"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -45,20 +45,20 @@
       "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/memory.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/label.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
       ".skilled/bin/bots.cjs",
       ".skilled/skills/system-skilled-bots/assets/bot-template.txt",
       ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
-      ".skilled/skills/system-skilled-bots/bots-run/references/run-queue-and-answer.md",
       ".skilled/skills/system-skilled-bots/bots-run/SKILL.md",
-      ".skilled/skills/system-skilled-bots/bots-author/references/bot-definition.md"
+      ".skilled/skills/system-skilled-bots/bots-run/references/run-queue-and-answer.md"
     ],
     "entities": [
       {
@@ -98,9 +98,39 @@
         "source": "derived"
       },
       {
+        "name": "memory.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/memory.ts",
+        "source": "derived"
+      },
+      {
         "name": "state-root.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
+        "source": "derived"
+      },
+      {
+        "name": "definition.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts",
+        "source": "derived"
+      },
+      {
+        "name": "label.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/label.ts",
+        "source": "derived"
+      },
+      {
+        "name": "needs-you.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts",
+        "source": "derived"
+      },
+      {
+        "name": "run-record.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts",
         "source": "derived"
       },
       {
@@ -116,33 +146,9 @@
         "source": "derived"
       },
       {
-        "name": "run-record.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts",
-        "source": "derived"
-      },
-      {
-        "name": "needs-you.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts",
-        "source": "derived"
-      },
-      {
         "name": "answer.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
-        "source": "derived"
-      },
-      {
-        "name": "definition.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts",
-        "source": "derived"
-      },
-      {
-        "name": "label.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/label.ts",
         "source": "derived"
       },
       {
@@ -164,21 +170,15 @@
         "source": "derived"
       },
       {
-        "name": "run-queue-and-answer.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/bots-run/references/run-queue-and-answer.md",
-        "source": "derived"
-      },
-      {
         "name": "SKILL.md",
         "kind": "doc",
         "path": ".skilled/skills/system-skilled-bots/bots-run/SKILL.md",
         "source": "derived"
       },
       {
-        "name": "bot-definition.md",
+        "name": "run-queue-and-answer.md",
         "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/bots-author/references/bot-definition.md",
+        "path": ".skilled/skills/system-skilled-bots/bots-run/references/run-queue-and-answer.md",
         "source": "derived"
       },
       {
@@ -208,7 +208,7 @@
     ],
     "causal_summary": "A bot starts every run with its BOT.md body, the bound spec folder and the decision rule, and nothing else [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:315]",
     "created_at": "2026-11-25T07:13:40Z",
-    "last_save_at": "2026-11-27T17:52:50.874Z",
+    "last_save_at": "2026-11-28T11:12:00.793Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,13 +219,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:e71524bad541266ea9f95891c6852d4bd914504a476a84eb1fdee76f259ee15f",
+    "source_fingerprint": "sha256:9a111997d7468313a7ab511fadd2d1f54d47fcbb68761e3e7557bda4fbaa535c",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "e363b2f7ba947779237dd10d296480761176b227f6b114a8296059d5b6a8925a",
+      "spec.md": "fcff74ac6754ff8f0b6e8660e4e0f01c1b2c7d6971b5a6582206f48a5bcde73c",
       "plan.md": "5ae05dd79bbf9678b0512d5b5cb0a3c79224de954d9011a84b899c287c4edf42",
-      "tasks.md": "8fc426f649870aebe54d44202b86104de3a31089d9822a307df6d7c3de896ca0",
-      "implementation-summary.md": "767e4ff3293abf5575b51d6a3fca0f123e61029d1e8b968021e0b6a1e55ca959"
+      "tasks.md": "24959d9723f7f21155ce86ceedc8bb5f1ad50bf1262a2861c9f61659fb43a0ff",
+      "implementation-summary.md": "7e61d27b89a2333fff0bbdc421bee28717b4e8bef9dc1f4ac2b1bf6250dccedb"
     },
     "last_active_at": null
   }

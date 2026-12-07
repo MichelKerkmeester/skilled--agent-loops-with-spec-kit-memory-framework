@@ -1,0 +1,18 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-bots/003-openbot-parity-build/018-improvements-build",
+  "description": "Phase 18: improvements-build",
+  "keywords": [
+    "phase",
+    "improvements-build"
+  ],
+  "lastUpdated": "2026-11-29T18:51:32.208Z",
+  "specId": "018",
+  "folderSlug": "improvements-build",
+  "parentChain": [
+    "system-skilled-bots",
+    "003-openbot-parity-build"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

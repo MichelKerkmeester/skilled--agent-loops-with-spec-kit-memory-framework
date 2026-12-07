@@ -1,0 +1,152 @@
+{
+  "contract": 1,
+  "payloads": {
+    "chat-transcript": {
+      "$": [
+        "object"
+      ],
+      "$.conversationId": [
+        "string"
+      ],
+      "$.messages": [
+        "array"
+      ],
+      "$.messages[]": [
+        "object"
+      ],
+      "$.messages[].at": [
+        "string"
+      ],
+      "$.messages[].botId": [
+        "string"
+      ],
+      "$.messages[].by": [
+        "string"
+      ],
+      "$.messages[].conversationId": [
+        "string"
+      ],
+      "$.messages[].id": [
+        "string"
+      ],
+      "$.messages[].role": [
+        "string"
+      ],
+      "$.messages[].runId": [
+        "null",
+        "string"
+      ],
+      "$.messages[].schemaVersion": [
+        "number"
+      ],
+      "$.messages[].text": [
+        "string"
+      ],
+      "$.version": [
+        "number"
+      ]
+    },
+    "chat-list": {
+      "$": [
+        "object"
+      ],
+      "$.alias": [
+        "null"
+      ],
+      "$.botId": [
+        "string"
+      ],
+      "$.conversations": [
+        "array"
+      ],
+      "$.conversations[]": [
+        "object"
+      ],
+      "$.conversations[].conversationId": [
+        "string"
+      ],
+      "$.conversations[].lastMessageAt": [
+        "string"
+      ],
+      "$.conversations[].title": [
+        "string"
+      ],
+      "$.conversations[].titleSource": [
+        "string"
+      ],
+      "$.version": [
+        "number"
+      ]
+    },
+    "inbox": {
+      "$": [
+        "object"
+      ],
+      "$.items": [
+        "array"
+      ],
+      "$.items[]": [
+        "object"
+      ],
+      "$.items[].answer": [
+        "null"
+      ],
+      "$.items[].at": [
+        "string"
+      ],
+      "$.items[].botId": [
+        "string"
+      ],
+      "$.items[].createdAt": [
+        "string"
+      ],
+      "$.items[].expiresAt": [
+        "string"
+      ],
+      "$.items[].grants": [
+        "object"
+      ],
+      "$.items[].grants.action": [
+        "string"
+      ],
+      "$.items[].grants.grantedAt": [
+        "null"
+      ],
+      "$.items[].grants.grantedBy": [
+        "null"
+      ],
+      "$.items[].grants.kind": [
+        "string"
+      ],
+      "$.items[].grants.rung": [
+        "string"
+      ],
+      "$.items[].grants.scope": [
+        "null"
+      ],
+      "$.items[].id": [
+        "string"
+      ],
+      "$.items[].kind": [
+        "null"
+      ],
+      "$.items[].options": [
+        "array",
+        "null"
+      ],
+      "$.items[].options[]": [
+        "string"
+      ],
+      "$.items[].question": [
+        "string"
+      ],
+      "$.items[].state": [
+        "string"
+      ],
+      "$.version": [
+        "number"
+      ]
+    }
+  },
+  "fixtureLag": {}
+}

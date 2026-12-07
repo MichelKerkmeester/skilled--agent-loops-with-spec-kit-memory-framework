@@ -1,0 +1,41 @@
+bots · 4 bots · index 6d ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+
+
+
+
+
+                                                                                ┌ Approval ────────────────────────────────────────────────────────────────────────────────────────┐
+                                                                                │ hello · open · 6d ago                                                                            │
+                                                                                │                                                                                                  │
+                                                                                │ Ship the release?                                                                                │
+                                                                                │                                                                                                  │
+                                                                                │   1. Approve once                                                                                │
+                                                                                │   2. Deny                                                                                        │
+                                                                                │   3. Type an answer…                                                                             │
+                                                                                │                                                                                                  │
+                                                                                │ Re-run: bots answer --scope once --repo /tmp/bc.zDY8x3/repo -- 20261125T211204Z-7c1e9a40 approve │
+                                                                                │                                                                                                  │
+                                                                                │                                                                                                  │
+                                                                                │                                                                                                  │
+                                                                                │                                                                                                  │
+                                                                                │                                                                                                  │
+                                                                                │ status   bots-ui: answer timed out after 30s, it may have landed                                 │
+                                                                                └──────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+
+
+
+bots-ui: answer timed out after 30s, it may have landed Re-run: bots answer --scope once --repo /tmp/bc.zDY8x3/repo -- 20261125T211204Z-7c1e9a40 approve
+↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+cursor 56 39 0

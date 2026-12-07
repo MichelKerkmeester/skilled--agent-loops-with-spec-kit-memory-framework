@@ -1,0 +1,49 @@
+# setup: mkdir -p bots/triage
+# setup: cat > bots/triage/BOT.md <<'BOT'
+---
+id: triage
+trigger: {kind: manual}
+runtime: {kind: cli-codex}
+isolation: shared
+delivery: local-only
+---
+Sort the open issues into notes/sorted.md.
+BOT
+# setup: mkdir -p bots/review
+# setup: cat > bots/review/BOT.md <<'BOT'
+---
+id: review
+trigger: {kind: manual}
+runtime: {kind: cli-codex}
+isolation: shared
+delivery: local-only
+---
+Review the issues in notes/sorted.md and write notes/review.md.
+BOT
+# setup: cat > bots/review-chain.workflow.yaml <<'YAML'
+what: sort the open issues, then review them
+steps:
+  - id: sort
+    bot: triage
+  - id: check
+    bot: review
+    needs: [sort]
+YAML
+# setup: cat bots/review-chain.workflow.yaml
+what: sort the open issues, then review them
+steps:
+  - id: sort
+    bot: triage
+  - id: check
+    bot: review
+    needs: [sort]
+$ bots workflow check
+# ran: pbots workflow check
+PASS: workflow: bots/review-chain.workflow.yaml parses as review-chain with 2 step(s)
+PASS: workflow-steps: bots/review-chain.workflow.yaml: every step names a parsed bot and the precheck it declares
+PASS: workflow-chain: bots/review-chain.workflow.yaml: the drain follows 2 step(s) from sort under the step cap of 8, once an operator approves the file's sha256
+exit=0
+$ bots workflow approve review-chain
+# ran: pbots workflow approve review-chain
+bots: approved workflow review-chain sha256:88a046470e808df53637752f7ebb4ad5bbbe4fca04ea8c9cd213ad346980a559
+exit=0

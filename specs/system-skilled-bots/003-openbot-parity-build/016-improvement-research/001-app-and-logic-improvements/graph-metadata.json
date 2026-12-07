@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/016-improvement-research/001-app-and-logic-improvements",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/016-improvement-research/001-app-and-logic-improvements",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build/016-improvement-research",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "improvement research",
+      "phase 16 improvement research",
+      "skilled bots improvement research",
+      "app and logic improvements research",
+      "improvement research plan",
+      "skilled bots improvement research plan",
+      "improvement research tasks",
+      "skilled bots improvement research tasks",
+      "improvement research acceptance criteria",
+      "app and logic improvements goal",
+      "improvement research implementation summary"
+    ],
+    "key_topics": [
+      "improvement",
+      "research",
+      "phase",
+      "skilled",
+      "bots",
+      "app",
+      "logic",
+      "improvements",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md",
+      "research/orchestration-summary.json",
+      "research/findings-registry.json",
+      "research/fanout-attribution.md",
+      ".vibe/config.toml",
+      ".skilled/crates/bots-tui/src/view/overlay.rs",
+      ".skilled/crates/bots-tui/src/keys.rs",
+      ".skilled/crates/bots-tui/tests/answer_flow.rs",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/delivery.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts",
+      ".skilled/bin/bots.cjs",
+      ".skilled/crates/bots-tui/src/state.rs",
+      ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "orchestration-summary.json",
+        "kind": "config",
+        "path": "research/orchestration-summary.json",
+        "source": "derived"
+      },
+      {
+        "name": "findings-registry.json",
+        "kind": "config",
+        "path": "research/findings-registry.json",
+        "source": "derived"
+      },
+      {
+        "name": "fanout-attribution.md",
+        "kind": "doc",
+        "path": "research/fanout-attribution.md",
+        "source": "derived"
+      },
+      {
+        "name": "config.toml",
+        "kind": "file",
+        "path": ".vibe/config.toml",
+        "source": "derived"
+      },
+      {
+        "name": "overlay.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/view/overlay.rs",
+        "source": "derived"
+      },
+      {
+        "name": "keys.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/keys.rs",
+        "source": "derived"
+      },
+      {
+        "name": "answer_flow.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/tests/answer_flow.rs",
+        "source": "derived"
+      },
+      {
+        "name": "channel-link.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts",
+        "source": "derived"
+      },
+      {
+        "name": "delivery.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/delivery.ts",
+        "source": "derived"
+      },
+      {
+        "name": "repo-config.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "state.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/state.rs",
+        "source": "derived"
+      },
+      {
+        "name": "routine-state.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Phases 001 to 015 build, prove, align and review the OpenBot parity surface, but no phase looks across the finished surface for what an operator would still want improved",
+    "created_at": "2026-11-29T14:31:23Z",
+    "last_save_at": "2026-11-29T16:59:50.539Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:492eb17b42fbf066ef60930be1f3ca74ebed4c98550b45d7ed6f36842afb32b0",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "68b9b46d288c3354ba23b3afea2d9aaf1c25906a773d69cf98608f2ea2d2f5e9",
+      "plan.md": "430eb3f4a66d50d9f8ef2976597cd138866cb56373df77fee6c94b894306740f",
+      "tasks.md": "d156633cb3023684b93634c132cf26cae659c784983113ee4ca200406e410460",
+      "implementation-summary.md": "35972175b22863bc69808951df49b87ba84323b4f7931c097437ec736d8ae005",
+      "research/research.md": "d72c13722e993611c32d7401d405cc449cdaa3bfcb3c656b2d37ac75c7a7a298"
+    },
+    "last_active_at": null
+  }
+}

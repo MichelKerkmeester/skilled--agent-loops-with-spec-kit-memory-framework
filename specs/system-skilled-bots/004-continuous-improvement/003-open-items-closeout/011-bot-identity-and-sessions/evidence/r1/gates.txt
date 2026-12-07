@@ -1,0 +1,20 @@
+# Review r1 gate, 2026-12-06T06:16:37Z, worktree 655
+
+## bots npm test under suite-lock.sh (baseline 1830 passed / 96 files)
+ Test Files  96 passed (96)
+      Tests  1839 passed (1839)
+exit=0
+
+## npm run typecheck
+exit=0
+
+## playbook validator (baseline scenarios=134 violations=0)
+PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=134 categories=19 operator=128 routing_gold_excluded=6 violations=0 warnings=0
+exit=0
+
+## cargo test --locked
+not run: no crate file or fixture changed
+
+## validate.sh --strict
+Summary: Errors: 0  Warnings: 0
+RESULT: PASSED

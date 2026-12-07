@@ -1,0 +1,55 @@
+================ BOT-094 run start: EXECUTOR=pi ================
+cwd: /Users/michelkerkmeester/worktrees/public/657-openbot-closeout-coverage
+node: /Users/michelkerkmeester/.local/bin/node v26.13.0
+REPO_ROOT: /Users/michelkerkmeester/worktrees/public/657-openbot-closeout-coverage
+    Finished `release` profile [optimized] target(s) in 0.15s
+build exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.zyDi6pd71l
+/Users/michelkerkmeester/.local/bin/pi
+exit=0
+ready
+exit=0
+1
+exit=0
+---- enable ----
+enable exit=0
+---- send hello ----
+· pb-chat · working…
+[executor-audit] child stdout 38 bytes, not echoed
+Warning: No models match pattern "opencode-go/hy4-flash-free"
+pb-chat › Hello! 👋 How can I help you today?
+send exit=0
+---- step 2 (real window, turns 1-5): SKIP operator window only ----
+---- step 3 headless tmux ----
+new-session exit=0
+---- grep 1: caption at 140x40 ----
+1
+exit=0
+---- grep 2: caption at 46x36 ----
+1
+exit=0
+---- grep 3: composer row at 92x12 ----
+1
+exit=0
+---- pane capture at 92x12 ----
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                    1 bot
+───────────────────────────────────────────━━━━━━━━─────────────────────────────────────────
+ ❯ hello
+   michelkerkmeester → pb-chat · now
+
+ • Hello! 👋 How can I help you today?
+   pb-chat · now
+
+ ❯   Message pb-chat
+
+ Enter send · Ctrl+J new line · Esc leave · ? every key
+ Ctrl+D exit
+---- end pane capture ----
+kill exit=1
+---- route evidence in state root ----
+llmgateway/glm-5.3-flash
+route grep exit=0
+---- records / transcript ----
+---- build exit was: 0 ----
+removed world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.zyDi6pd71l
+================ BOT-094 run end: EXECUTOR=pi ================

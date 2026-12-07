@@ -1,3 +1,10 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Posture Matrix Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// These tests prove the posture matrix: which sandbox and isolation class each
+// executor kind honors, and which postures it refuses.
+
 import { describe, expect, it } from 'vitest';
 
 import { EXECUTOR_KINDS } from '../../../system-deep-loop/runtime/lib/deep-loop/executor-config.js';
@@ -9,7 +16,7 @@ import type { BotDefinition } from '../lib/definition.js';
 
 function definition(kind: string, sandbox: string | null, isolation: 'shared' | 'worktree' | null = 'shared') {
   return {
-    posture: { isolation, sandbox, secrets: null },
+    posture: { isolation, sandbox, secrets: null, apps: null },
     runtime: { kind },
     budget: { ...DEFAULT_BUDGET },
   } satisfies Pick<BotDefinition, 'posture' | 'runtime' | 'budget'>;
@@ -54,6 +61,25 @@ describe('posture matrix', () => {
       expect(verdict(kind, 'danger-full-access')).toBe('posture-unhonorable');
       // An undeclared sandbox resolves to workspace-write, which neither kind can honor.
       expect(verdict(kind, null)).toBe('posture-unhonorable');
+    }
+  });
+
+  it('caps a declared danger-full-access without full access', () => {
+    // cli-codex carries an OS-level sandbox, so it is the kind that can honor the class at all.
+    const capped = validatePosture(definition('cli-codex', 'danger-full-access'), defaultRepoConfig());
+    expect(capped).toMatchObject({
+      ok: true,
+      value: { posture: { sandbox: 'workspace-write' }, executor: { sandboxMode: 'workspace-write' } },
+    });
+    const granted = validatePosture(definition('cli-codex', 'danger-full-access'), defaultRepoConfig(), { fullAccess: true });
+    expect(granted).toMatchObject({
+      ok: true,
+      value: { posture: { sandbox: 'danger-full-access' }, executor: { sandboxMode: 'danger-full-access' } },
+    });
+    // A class the definition may ask for on its own reads the same either way.
+    for (const sandbox of ['read-only', 'workspace-write']) {
+      expect(validatePosture(definition('cli-codex', sandbox), defaultRepoConfig())).toMatchObject({ ok: true, value: { posture: { sandbox } } });
+      expect(validatePosture(definition('cli-codex', sandbox), defaultRepoConfig(), { fullAccess: true })).toMatchObject({ ok: true, value: { posture: { sandbox } } });
     }
   });
 

@@ -1,0 +1,78 @@
+# scenario: .skilled/skills/system-skilled-bots/manual-testing-playbook/routines/floor-fifteen-minutes.md
+# started: 2026-11-29T14:42:10Z
+# ppid: 17789
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.JpukRXAbrV
+PASS: config: bots/config.json reads cleanly
+PASS: identity: local/bots-playbook (from config)
+PASS: definition: bots/pb-fifteen/BOT.md parses as pb-fifteen
+PASS: executor-bounds: bots/pb-fifteen/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/pb-fifteen/BOT.md: shared
+PASS: posture: bots/pb-fifteen/BOT.md: cli-codex honors sandbox workspace-write
+PASS: schedule: bots/pb-fifteen/BOT.md: "*/15 * * * *" translates to 4 calendar dictionaries
+PASS: routine-floor-15-minutes: bots/pb-fifteen/BOT.md: "*/15 * * * *" fires at most every 15 minutes
+PASS: label: bots/pb-fifteen/BOT.md: com.skilled.bots.local_2fbots-playbook.pb-fifteen.0
+PASS: definition: bots/pb-five/BOT.md parses as pb-five
+PASS: executor-bounds: bots/pb-five/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/pb-five/BOT.md: shared
+PASS: posture: bots/pb-five/BOT.md: cli-codex honors sandbox workspace-write
+PASS: schedule: bots/pb-five/BOT.md: "*/5 * * * *" translates to 12 calendar dictionaries
+FAIL: routine-floor-15-minutes: bots/pb-five/BOT.md: "*/5 * * * *" is under the 900-second floor
+PASS: label: bots/pb-five/BOT.md: com.skilled.bots.local_2fbots-playbook.pb-five.0
+PASS: definition: bots/pb-fourteen/BOT.md parses as pb-fourteen
+PASS: executor-bounds: bots/pb-fourteen/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/pb-fourteen/BOT.md: shared
+PASS: posture: bots/pb-fourteen/BOT.md: cli-codex honors sandbox workspace-write
+PASS: schedule: bots/pb-fourteen/BOT.md: "*/14 * * * *" translates to 5 calendar dictionaries
+FAIL: routine-floor-15-minutes: bots/pb-fourteen/BOT.md: "*/14 * * * *" is under the 900-second floor
+PASS: label: bots/pb-fourteen/BOT.md: com.skilled.bots.local_2fbots-playbook.pb-fourteen.0
+exit=1
+bots: routine-floor-15-minutes: bots/pb-five/BOT.md: "*/5 * * * *" is under the 900-second floor
+exit=4
+bots: routine-floor-15-minutes: bots/pb-fourteen/BOT.md: "*/14 * * * *" is under the 900-second floor
+exit=4
+  render	0
+  lint	0
+  disable	0	first-install
+  bootout	-	not loaded; nothing to boot out
+  move	0	/Users/michelkerkmeester/Library/LaunchAgents/com.skilled.bots.local_2fbots-playbook.pb-fifteen.0.plist
+  bootstrap	5	held (first-install): Bootstrap failed: 5: Input/output error
+Try re-running the command as root for richer errors.
+  print	1	not loaded: held disabled
+  read-back	0
+bots: installed com.skilled.bots.local_2fbots-playbook.pb-fifteen.0 at /Users/michelkerkmeester/Library/LaunchAgents/com.skilled.bots.local_2fbots-playbook.pb-fifteen.0.plist
+bots: held disabled (first-install); nothing fires until: bots enable pb-fifteen
+bots: next fire: UNKNOWN
+bots: check: ok
+exit=0
+label: com.skilled.bots.local_2fbots-playbook.pb-fifteen.0
+{
+  "version": 1,
+  "routines": [
+    {
+      "botId": "pb-fifteen",
+      "what": "Run on a */15 minute cron.",
+      "starts": [
+        {
+          "kind": "cron",
+          "expression": "*/15 * * * *",
+          "summary": "every 15m"
+        }
+      ],
+      "does": "act",
+      "until": null,
+      "untilMetAt": null,
+      "failureStreak": 0,
+      "switch": "enabled"
+    }
+  ]
+}
+exit=0
+  delete	0	com.skilled.bots.local_2fbots-playbook.pb-fifteen.0
+bots: removed com.skilled.bots.local_2fbots-playbook.pb-fifteen.0
+bots: com.skilled.bots.local_2fbots-playbook.pb-fifteen.0 stays in the scheduler's disabled list (harmless with no job file)
+bots: run folders and run records were left in place
+exit=0
+ls: /Users/michelkerkmeester/Library/LaunchAgents/com.skilled.bots.local_2fbots-playbook.pb-fifteen.0.plist: No such file or directory
+0
+# block-exit: 0
+# finished: 2026-11-29T14:42:12Z

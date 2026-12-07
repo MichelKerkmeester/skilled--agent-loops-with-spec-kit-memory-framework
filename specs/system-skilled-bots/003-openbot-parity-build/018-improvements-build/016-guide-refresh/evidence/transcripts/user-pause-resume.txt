@@ -1,0 +1,8 @@
+$ bots pause digest
+# ran: sbots pause digest
+bots: digest paused
+exit=0
+$ bots resume digest
+# ran: sbots resume digest
+bots: digest no longer paused
+exit=0

@@ -1,0 +1,23 @@
+     × renders a calendar bot job as a oneshot service and a persistent timer, byte for byte 3ms
+     × renders an interval bot job with an active-time timer 0ms
+     × renders the drain job as a path unit on the inbox with the throttle held by the service 0ms
+     × renders a kept-alive listener as a restarting service with no timer 0ms
+     × maps every launchd calendar key, with Sunday as 0 or 7 and an absent key as every value 2ms
+     × quotes an argument and a value systemd would otherwise split or expand 0ms
+     × refuses a job document it cannot express 2ms
+     × reads a rendered job file exactly as plutil does 5ms
+     × holds a first install, enables it with one typed verb, disables it and removes it, all through systemctl --user 301ms
+     × picks systemd on Linux and launchd on macOS, and builds the Linux seams without calling systemctl 0ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+Error: not-built: 
+Error: not-built: 
+Error: not-built: 
+Error: not-built: 
+AssertionError: expected '' to be '*-*-* *:05:00' // Object.is equality
+Error: not-built: 
+AssertionError: expected { ok: false, reason: 'not-built' } to match object { ok: false, …(1) }
+Error: not-built: 
+Error: install-step-failed: lint exited 64: nothing changed
+AssertionError: expected false to be true // Object.is equality
+ Test Files  1 failed (1)
+      Tests  10 failed (10)

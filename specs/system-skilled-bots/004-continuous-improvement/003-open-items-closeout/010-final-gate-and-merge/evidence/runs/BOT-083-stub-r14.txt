@@ -1,0 +1,1057 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub tmux -L bp-BOT-083-stub-r14 new-session -d -x 80 -y 24 bash; then: source /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-083-stub-r14/block.sh
+BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-083-stub-r14/block.sh  CLEANUP: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-083-stub-r14/cleanup.sh
+=== CAPTURE: T1 open frame (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 7s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                           pb-chat · 2 bots ready                           │
+ │                                 No run yet                                 │
+ │                                                                            │
+ │                   type + Enter   send to pb-chat                           │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                   click          any tab, row, button                      │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                        │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T2 typing hi one (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 2s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                           pb-chat · 2 bots ready                           │
+ │                                 No run yet                                 │
+ │                                                                            │
+ │                   type + Enter   send to pb-chat                           │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                   click          any tab, row, button                      │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ hi one                                                                   │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T2 immediately after Enter (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 3s ago
+ ╭─ pb-chat · 0 messages · working ───────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ⠋ pb-chat is working… 0s                                                   │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯                                                                          │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter queue   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T2 reply landed (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 5s ago
+ ╭─ pb-chat · hi one · 2 messages ────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ❯ hi one                                                                   │
+ │   michelkerkmeester → pb-chat · now                                        │
+ │                                                                            │
+ │ • stub done                                                                │
+ │   pb-chat · now                                                            │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                        │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send  Ctrl+J new line  Esc leave  Ctrl+D exit             ✓ pb-chat done
+=== END CAPTURE ===
+=== CAPTURE: T3 after Esc leaves typing (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 2s ago
+ ╭─ pb-chat · hi one · 2 messages ────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ❯ hi one                                                                   │
+ │   michelkerkmeester → pb-chat · now                                        │
+ │                                                                            │
+ │ • stub done                                                                │
+ │   pb-chat · now                                                            │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  ? help  Ctrl+D exit       ✓ pb-chat done
+=== END CAPTURE ===
+=== CAPTURE: T3 picker open over pb-chat (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 3s ago
+ ╭─ choose a bot ─────────────────────────────────────────────────────────────╮
+ │ ❯ pb-chat                                                                  │
+ │   pb-two                                                                   │
+ │                                                                            │
+ │   The bot you pick is the default bot of its own conversation.             │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ select   Enter choose   Esc close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T4 Down moves mark to pb-two (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 1s ago
+ ╭─ choose a bot ─────────────────────────────────────────────────────────────╮
+ │   pb-chat                                                                  │
+ │ ❯ pb-two                                                                   │
+ │                                                                            │
+ │   The bot you pick is the default bot of its own conversation.             │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ select   Enter choose   Esc close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T4 just after Enter (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 1s ago
+ ╭─ pb-two ───────────────────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                           pb-two · 2 bots ready                            │
+ │                         Loading the conversation.                          │
+ │                                                                            │
+ │                   type + Enter   send to pb-two                            │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                   click          any tab, row, button                      │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ──────────────────────────────────────────────────────────────── pb-two ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T4 pb-two empty frame after read (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 3s ago
+ ╭─ pb-two · 0 messages ──────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                           pb-two · 2 bots ready                            │
+ │                                 No run yet                                 │
+ │                                                                            │
+ │                   type + Enter   send to pb-two                            │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                   click          any tab, row, button                      │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ──────────────────────────────────────────────────────────────── pb-two ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T4 Enter takes the keys back on pb-two (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 2s ago
+ ╭─ pb-two · 0 messages ──────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                           pb-two · 2 bots ready                            │
+ │                                 No run yet                                 │
+ │                                                                            │
+ │                   type + Enter   send to pb-two                            │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                   click          any tab, row, button                      │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ──────────────────────────────────────────────────────────────── pb-two ── │
+ │ ❯   Message pb-two                                                         │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T5 typing hi two on pb-two (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 4s ago
+ ╭─ pb-two · 0 messages ──────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                           pb-two · 2 bots ready                            │
+ │                                 No run yet                                 │
+ │                                                                            │
+ │                   type + Enter   send to pb-two                            │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                   click          any tab, row, button                      │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ──────────────────────────────────────────────────────────────── pb-two ── │
+ │ ❯ hi two                                                                   │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T5 immediately after Enter (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 4s ago
+ ╭─ pb-two · 0 messages · working ────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ⠋ pb-two is working… 0s                                                    │
+ │                                                                            │
+ │ ──────────────────────────────────────────────────────────────── pb-two ── │
+ │ ❯                                                                          │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter queue   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T5 reply landed on pb-two (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 1s ago
+ ╭─ pb-two · hi two · 2 messages ─────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ❯ hi two                                                                   │
+ │   michelkerkmeester → pb-two · now                                         │
+ │                                                                            │
+ │ • stub done                                                                │
+ │   pb-two · now                                                             │
+ │                                                                            │
+ │ ──────────────────────────────────────────────────────────────── pb-two ── │
+ │ ❯   Message pb-two                                                         │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send  Ctrl+J new line  Esc leave  Ctrl+D exit              ✓ pb-two done
+=== END CAPTURE ===
+=== CAPTURE: T6 picker opens with mark on pb-two (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 4s ago
+ ╭─ choose a bot ─────────────────────────────────────────────────────────────╮
+ │   pb-chat                                                                  │
+ │ ❯ pb-two                                                                   │
+ │                                                                            │
+ │   The bot you pick is the default bot of its own conversation.             │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ select   Enter choose   Esc close   Ctrl+D exit               ✓ pb-two done
+=== END CAPTURE ===
+=== CAPTURE: T6 Up moves mark to pb-chat (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 2s ago
+ ╭─ choose a bot ─────────────────────────────────────────────────────────────╮
+ │ ❯ pb-chat                                                                  │
+ │   pb-two                                                                   │
+ │                                                                            │
+ │   The bot you pick is the default bot of its own conversation.             │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ select   Enter choose   Esc close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T6 just after choosing pb-chat (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 2s ago
+ ╭─ pb-chat ──────────────────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                           pb-chat · 2 bots ready                           │
+ │                         Loading the conversation.                          │
+ │                                                                            │
+ │                   type + Enter   send to pb-chat                           │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                   click          any tab, row, button                      │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T6 pb-chat conversation brought back (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 4s ago
+ ╭─ pb-chat · hi one · 2 messages ────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ❯ hi one                                                                   │
+ │   michelkerkmeester → pb-chat · now                                        │
+ │                                                                            │
+ │ • stub done                                                                │
+ │   pb-chat · now                                                            │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T7 picker open with mark moved off pb-chat (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 3s ago
+ ╭─ choose a bot ─────────────────────────────────────────────────────────────╮
+ │   pb-chat                                                                  │
+ │ ❯ pb-two                                                                   │
+ │                                                                            │
+ │   The bot you pick is the default bot of its own conversation.             │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ select   Enter choose   Esc close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T7 Esc keeps pb-chat (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 4s ago
+ ╭─ pb-chat · hi one · 2 messages ────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ❯ hi one                                                                   │
+ │   michelkerkmeester → pb-chat · now                                        │
+ │                                                                            │
+ │ • stub done                                                                │
+ │   pb-chat · now                                                            │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T7 Ctrl+C closes picker keeps pb-chat (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 4s ago
+ ╭─ pb-chat · hi one · 2 messages ────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ❯ hi one                                                                   │
+ │   michelkerkmeester → pb-chat · now                                        │
+ │                                                                            │
+ │ • stub done                                                                │
+ │   pb-chat · now                                                            │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T8 draft kept typed on pb-chat (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 3s ago
+ ╭─ pb-chat · hi one · 2 messages ────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ❯ hi one                                                                   │
+ │   michelkerkmeester → pb-chat · now                                        │
+ │                                                                            │
+ │ • stub done                                                                │
+ │   pb-chat · now                                                            │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ draft kept                                                               │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T8 Esc leaves typing with draft held (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 4s ago
+ ╭─ pb-chat · hi one · 2 messages ────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ❯ hi one                                                                   │
+ │   michelkerkmeester → pb-chat · now                                        │
+ │                                                                            │
+ │ • stub done                                                                │
+ │   pb-chat · now                                                            │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T8 picker with mark on pb-two (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 2s ago
+ ╭─ choose a bot ─────────────────────────────────────────────────────────────╮
+ │   pb-chat                                                                  │
+ │ ❯ pb-two                                                                   │
+ │                                                                            │
+ │   The bot you pick is the default bot of its own conversation.             │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ select   Enter choose   Esc close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T8 just after choosing pb-two, draft should still be held (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 2s ago
+ ╭─ pb-two ───────────────────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                           pb-two · 2 bots ready                            │
+ │                         Loading the conversation.                          │
+ │                                                                            │
+ │                   type + Enter   send to pb-two                            │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                   click          any tab, row, button                      │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ──────────────────────────────────────────────────────────────── pb-two ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T8 pb-two at rest with draft held (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 4s ago
+ ╭─ pb-two · hi two · 2 messages ─────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ❯ hi two                                                                   │
+ │   michelkerkmeester → pb-two · now                                         │
+ │                                                                            │
+ │ • stub done                                                                │
+ │   pb-two · now                                                             │
+ │                                                                            │
+ │ ──────────────────────────────────────────────────────────────── pb-two ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T8 draft kept drawn on pb-two (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ ╭─ pb-two · hi two · 2 messages ─────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ❯ hi two                                                                   │
+ │   michelkerkmeester → pb-two · now                                         │
+ │                                                                            │
+ │ • stub done                                                                │
+ │   pb-two · now                                                             │
+ │                                                                            │
+ │ ──────────────────────────────────────────────────────────────── pb-two ── │
+ │ ❯ draft kept                                                               │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T8 Ctrl+U clears the draft (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 4s ago
+ ╭─ pb-two · hi two · 2 messages ─────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ❯ hi two                                                                   │
+ │   michelkerkmeester → pb-two · now                                         │
+ │                                                                            │
+ │ • stub done                                                                │
+ │   pb-two · now                                                             │
+ │                                                                            │
+ │ ──────────────────────────────────────────────────────────────── pb-two ── │
+ │ ❯   Message pb-two                                                         │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T8 Esc after clearing, pb-two at rest (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ ╭─ pb-two · hi two · 2 messages ─────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ❯ hi two                                                                   │
+ │   michelkerkmeester → pb-two · now                                         │
+ │                                                                            │
+ │ • stub done                                                                │
+ │   pb-two · now                                                             │
+ │                                                                            │
+ │ ──────────────────────────────────────────────────────────────── pb-two ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T9 picker with mark on pb-chat (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 5s ago
+ ╭─ choose a bot ─────────────────────────────────────────────────────────────╮
+ │ ❯ pb-chat                                                                  │
+ │   pb-two                                                                   │
+ │                                                                            │
+ │   The bot you pick is the default bot of its own conversation.             │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ select   Enter choose   Esc close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T9 pb-chat conversation draws again (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 2s ago
+ ╭─ pb-chat · hi one · 2 messages ────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ❯ hi one                                                                   │
+ │   michelkerkmeester → pb-chat · now                                        │
+ │                                                                            │
+ │ • stub done                                                                │
+ │   pb-chat · now                                                            │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T9 draft reads @pb-two hi there (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 1s ago
+ ╭─ pb-chat · hi one · 2 messages ────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ❯ hi one                                                                   │
+ │   michelkerkmeester → pb-chat · 1m ago                                     │
+ │                                                                            │
+ │ • stub done                                                                │
+ │   pb-chat · 1m ago                                                         │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ @pb-two hi there                                                         │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T9 just after Enter on the addressed line (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 1s ago
+ ╭─ pb-chat · hi one · 2 messages · working ──────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ❯ hi one                                                                   │
+ │   michelkerkmeester → pb-chat · 1m ago                                     │
+ │                                                                            │
+ │ • stub done                                                                │
+ │   pb-chat · 1m ago                                                         │
+ │                                                                            │
+ │ ⠙ pb-chat is working… 0s                                                   │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯                                                                          │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter queue   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: T9 addressed reply landed (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 3s ago
+ ╭─ pb-chat · hi one · 4 messages ────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ❯ hi one                                                                   │
+ │   michelkerkmeester → pb-chat · 1m ago                                     │
+ │                                                                            │
+ │ • stub done                                                                │
+ │   pb-chat · 1m ago                                                         │
+ │                                                                            │
+ │ ❯ @pb-two hi there                                                         │
+ │   michelkerkmeester → pb-two · now                                         │
+ │                                                                            │
+ │ • stub done                                                                │
+ │   pb-two · now                                                             │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                        │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send  Ctrl+J new line  Esc leave  Ctrl+D exit             ✓ pb-chat done
+=== END CAPTURE ===
+=== CAPTURE: T10 first Ctrl+D shows the exit hint (window 0) ===
+ bots   1 Activity (1)   2 Inbox   3 Routines   4 Chat              read 1s ago
+ ╭─ pb-chat · hi one · 4 messages ────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ❯ hi one                                                                   │
+ │   michelkerkmeester → pb-chat · 1m ago                                     │
+ │                                                                            │
+ │ • stub done                                                                │
+ │   pb-chat · 1m ago                                                         │
+ │                                                                            │
+ │ ❯ @pb-two hi there                                                         │
+ │   michelkerkmeester → pb-two · now                                         │
+ │                                                                            │
+ │ • stub done                                                                │
+ │   pb-two · now                                                             │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                        │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send  Ctrl+J new line  Esc leave  Ctrl+D exit        Second Ctrl+D quits
+=== END CAPTURE ===
+=== CAPTURE: T10 second Ctrl+D leaves the screen (window 0) ===
+      "id": "msg-20261207T072928Z-edf3b558",
+      "conversationId": "pb-two",
+      "botId": "pb-two",
+      "role": "human",
+      "text": "hi two",
+      "at": "2026-12-07T07:29:28.778Z",
+      "runId": null,
+      "by": "michelkerkmeester"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261207T072928Z-308fab20",
+      "conversationId": "pb-two",
+      "botId": "pb-two",
+      "role": "bot",
+      "text": "stub done",
+      "at": "2026-12-07T07:29:29.322Z",
+      "runId": "20261207T072928Z-308fab20",
+      "by": "bot"
+    }
+  ]
+}
+exit=0
+bash-3.2$
+=== END CAPTURE ===
+=== SCROLLBACK window 0 ===
+
+The default interactive shell is now zsh.
+To update your account to use zsh, please run `chsh -s /bin/zsh`.
+For more details, please visit https://support.apple.com/kb/HT208050.
+bash-3.2$ cd '/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-cra
+te' && echo ENV: && env | sort | sed 's/^\(LLMGATEWAY_API_KEY\)=.*/\1=<redacted>
+/' && echo --- && source '/Users/michelkerkmeester/worktrees/public/656-openbot-
+closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-083-stub-r1
+4/block.sh'
+ENV:
+COLORTERM=truecolor
+EXECUTOR=stub
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.ski
+lled/skills/.state/vibe-runs/010-runs/workers/BOT-083-stub-r14
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/us
+r/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.s
+ystem/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/
+bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/us
+r/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin
+:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/b
+in:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.ant
+igravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.
+bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/b
+in:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmee
+ster/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.f
+nm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/m
+ichelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/s
+bin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.
+nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/
+.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-083-stub-r14,48341,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+    Finished `release` profile [optimized] target(s) in 0.07s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.7vwwUvWsXy
+exit=0
+exit=0
+{
+  "version": 1,
+  "conversationId": "pb-chat",
+  "messages": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261207T072911Z-6a50fbf5",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "human",
+      "text": "hi one",
+      "at": "2026-12-07T07:29:11.346Z",
+      "runId": null,
+      "by": "michelkerkmeester"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261207T072911Z-6e52a8ad",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "bot",
+      "text": "stub done",
+      "at": "2026-12-07T07:29:11.912Z",
+      "runId": "20261207T072911Z-6e52a8ad",
+      "by": "bot"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261207T073015Z-b78ced83",
+      "conversationId": "pb-chat",
+      "botId": "pb-two",
+      "role": "human",
+      "text": "@pb-two hi there",
+      "at": "2026-12-07T07:30:15.935Z",
+      "runId": null,
+      "by": "michelkerkmeester"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261207T073015Z-4920434c",
+      "conversationId": "pb-chat",
+      "botId": "pb-two",
+      "role": "bot",
+      "text": "stub done",
+      "at": "2026-12-07T07:30:16.466Z",
+      "runId": "20261207T073015Z-4920434c",
+      "by": "bot"
+    }
+  ]
+}
+exit=0
+{
+  "version": 1,
+  "conversationId": "pb-two",
+  "messages": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261207T072928Z-edf3b558",
+      "conversationId": "pb-two",
+      "botId": "pb-two",
+      "role": "human",
+      "text": "hi two",
+      "at": "2026-12-07T07:29:28.778Z",
+      "runId": null,
+      "by": "michelkerkmeester"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261207T072928Z-308fab20",
+      "conversationId": "pb-two",
+      "botId": "pb-two",
+      "role": "bot",
+      "text": "stub done",
+      "at": "2026-12-07T07:29:29.322Z",
+      "runId": "20261207T072928Z-308fab20",
+      "by": "bot"
+    }
+  ]
+}
+exit=0
+bash-3.2$ source '/Users/michelkerkmeester/worktrees/public/656-openbot-closeout
+-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-083-stub-r14/cleanu
+p.sh'; echo CLEANUP-DONE
+CLEANUP-DONE
+bash-3.2$
+SCENARIO-DONE
+
+=== OPERATOR NOTE: observations the scenario asks the evidence to record ===
+- Screen size: opened once at 80 columns by 24 rows in a detached tmux session with a clean environment.
+- Build and world: `Finished release profile [optimized] target(s) in 0.07s` then `exit=0`; both `pbots enable` calls printed `exit=0`; the world printed `world: /private/var/.../tmp.7vwwUvWsXy`.
+- Notice row: no notice row stood directly above the composer's top rule after any send, and the log holds no `✗` mark and no `Enter send again` anywhere. The status bar carried `✓ pb-chat done` and `✓ pb-two done` instead.
+- Working line names: Turn 2 drew the mark ⠋ with `pb-chat is working… 0s`; Turn 5 drew ⠋ with `pb-two is working… 0s`; Turn 9 drew ⠙ with `pb-chat is working… 0s`, so the frame caught for the addressed send named `pb-chat`.
+- Partial turn: the `· no reply yet` alternative did not draw in any frame.
+- Turn 8 consequence: with the draft held under `pb-two` and the keys taken, `Enter` would have sent `draft kept` to `pb-two`, and `Esc` then `b` then `Up` then `Enter` would have carried the same draft back to `pb-chat` without sending it. The run cleared it with `Ctrl+U` and pressed `Esc` before Turn 9.
+- Account: both sender lines read `michelkerkmeester`, matching `"by": "michelkerkmeester"` in the two human entries of both transcript objects.
+- Reads: `chat pb-chat --transcript --json` printed version 1, conversationId pb-chat and four messages; `chat pb-two --transcript --json` printed conversationId pb-two and two messages; both ended `exit=0`.

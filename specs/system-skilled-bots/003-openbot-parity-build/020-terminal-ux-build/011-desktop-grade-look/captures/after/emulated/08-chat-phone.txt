@@ -1,0 +1,13 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                               4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────
+
+   ↑ 3 earlier messages · PgUp · @digest summarize the open review threads
+
+ • Two threads wait on you: the release notes and the cache key.
+   digest · 9d ago
+
+ ❯   Message archive
+                                                               ● 2 need you · Alt+2 → inbox
+ Enter send · Ctrl+J new line · Esc leave · ? every key
+ Ctrl+D exit
+cursor 3 8 1

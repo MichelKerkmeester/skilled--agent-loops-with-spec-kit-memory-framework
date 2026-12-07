@@ -1,0 +1,1893 @@
+{
+  "mergedFrom": [
+    "luna",
+    "swe"
+  ],
+  "lineageExecutors": {
+    "luna": {
+      "kind": "cli-codex",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "max"
+    },
+    "swe": {
+      "kind": "cli-devin",
+      "model": "swe-2-max",
+      "reasoningEffort": null
+    }
+  },
+  "mergedVerdict": "FAIL",
+  "failedRequiredGateIds": [
+    "coverage"
+  ],
+  "openFindings": [
+    {
+      "findingId": "R9-P1-001",
+      "severity": "P1",
+      "title": "AC-003 does not prove the required render output",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md",
+      "line": 68,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 9,
+      "lastSeen": 9,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 9,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "luna"
+      ]
+    },
+    {
+      "findingId": "R1-P1-001",
+      "severity": "P1",
+      "title": "AC-005 can clear without checking the stated build-row conditions",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md",
+      "line": 70,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 8,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "luna"
+      ]
+    },
+    {
+      "findingId": "R3-P1-002",
+      "severity": "P1",
+      "title": "AC-006 does not prove the operator approval it requires",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md",
+      "line": 71,
+      "description": "",
+      "findingClass": "traceability",
+      "deltaStatus": null,
+      "scopeProof": "AC-006, REQ-006, D8, and the planned decision-record updates are all target packet requirements.",
+      "affectedSurfaceHints": [
+        "AskUserQuestion handoff",
+        "visual-spec approval row",
+        "Q075–Q078",
+        "Phase 3 entry gate"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 3,
+      "lastSeen": 8,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 3,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "luna"
+      ]
+    },
+    {
+      "findingId": "R2-P2-001",
+      "severity": "P2",
+      "title": "AC-016 does not verify the Orca MIT permission notice",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md",
+      "line": 81,
+      "description": "",
+      "findingClass": "security",
+      "deltaStatus": null,
+      "scopeProof": "AC-016 and REQ-016 are inside the target; the MIT license and notice-file convention are explicitly named integration evidence for this design.",
+      "affectedSurfaceHints": [
+        "AC-016",
+        "REQ-016",
+        "VR-01",
+        "Orca section in THIRD_PARTY_NOTICES.md"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 8,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "luna"
+      ]
+    },
+    {
+      "findingId": "R10-P1-001",
+      "severity": "P1",
+      "title": "AC-017 can pass with only one VR-15 test",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md",
+      "line": 82,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 10,
+      "lastSeen": 10,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 10,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "luna"
+      ]
+    },
+    {
+      "findingId": "R9-P1-002",
+      "severity": "P1",
+      "title": "AC-020 can pass without a real-phone check",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md",
+      "line": 85,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 9,
+      "lastSeen": 9,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 9,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "luna"
+      ]
+    },
+    {
+      "findingId": "R2-P2-006",
+      "severity": "P2",
+      "title": "build.py uses frame id/name/before fields as path components with no allowlist",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/build.py",
+      "line": 363,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "swe"
+      ],
+      "_untrusted": [
+        {
+          "lineage": "swe",
+          "reason": "runner_failed:exit"
+        }
+      ]
+    },
+    {
+      "findingId": "R3-P2-007",
+      "severity": "P2",
+      "title": "D-row and spec citations of Q075-Q078 and the ninth-child parent state are forward references with no marker",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md",
+      "line": 40,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 3,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 3,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "swe"
+      ],
+      "_untrusted": [
+        {
+          "lineage": "swe",
+          "reason": "runner_failed:exit"
+        }
+      ]
+    },
+    {
+      "findingId": "R3-P1-001",
+      "severity": "P1",
+      "title": "Phase 1b parent updates are absent from the completion oracle",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md",
+      "line": 168,
+      "description": "",
+      "findingClass": "traceability",
+      "deltaStatus": null,
+      "scopeProof": "The planned parent edits and local closure gates are in the target; parent goal/spec and decision rows are named integration context.",
+      "affectedSurfaceHints": [
+        "phase map",
+        "child binding",
+        "PD-1 crate order",
+        "002 wait",
+        "shared-file ownership",
+        "Q075–Q078",
+        "Phase 3 gate"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 3,
+      "lastSeen": 8,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 3,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "luna"
+      ]
+    },
+    {
+      "findingId": "R4-P2-008",
+      "severity": "P2",
+      "title": "REQ-016 (Orca notices section) has no owning task verify line or CHK row",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/tasks.md",
+      "line": 78,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": "open",
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 4,
+      "lastSeen": 4,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 4,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "swe"
+      ],
+      "_untrusted": [
+        {
+          "lineage": "swe",
+          "reason": "runner_failed:exit"
+        }
+      ]
+    },
+    {
+      "findingId": "R6-P2-009",
+      "severity": "P2",
+      "title": "spec:272 'the only OSC handler is 52' misses the OSC 7501 responder registered via query-reply.ts/terminal-init.ts",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md",
+      "line": 272,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": "open",
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 6,
+      "lastSeen": 6,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 6,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "swe"
+      ],
+      "_untrusted": [
+        {
+          "lineage": "swe",
+          "reason": "runner_failed:exit"
+        }
+      ]
+    },
+    {
+      "findingId": "R1-P2-003",
+      "severity": "P2",
+      "title": "Task-document order diverges from the mandated build order with no row-level marker",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/tasks.md",
+      "line": 85,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "swe"
+      ],
+      "_untrusted": [
+        {
+          "lineage": "swe",
+          "reason": "runner_failed:exit"
+        }
+      ]
+    },
+    {
+      "findingId": "R1-P2-004",
+      "severity": "P2",
+      "title": "The before-set provenance named in the limitations is a stale sha",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/implementation-summary.md",
+      "line": 160,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "swe"
+      ],
+      "_untrusted": [
+        {
+          "lineage": "swe",
+          "reason": "runner_failed:exit"
+        }
+      ]
+    },
+    {
+      "findingId": "R1-P2-002",
+      "severity": "P2",
+      "title": "The crate-gate harness path is machine-local, names a different checkout, and is unresolvable in this worktree",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/tasks.md",
+      "line": 36,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "swe"
+      ],
+      "_untrusted": [
+        {
+          "lineage": "swe",
+          "reason": "runner_failed:exit"
+        }
+      ]
+    },
+    {
+      "findingId": "R1-P2-001",
+      "severity": "P2",
+      "title": "The Definition-of-Ready pin is a stale base sha",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/plan.md",
+      "line": 42,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "swe"
+      ],
+      "_untrusted": [
+        {
+          "lineage": "swe",
+          "reason": "runner_failed:exit"
+        }
+      ]
+    },
+    {
+      "findingId": "R1-P2-005",
+      "severity": "P2",
+      "title": "Two completed tasks carry a stale REQ-005 verify count",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/tasks.md",
+      "line": 60,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "swe"
+      ],
+      "_untrusted": [
+        {
+          "lineage": "swe",
+          "reason": "runner_failed:exit"
+        }
+      ]
+    },
+    {
+      "findingId": "R2-P1-001",
+      "severity": "P1",
+      "title": "VR-10 omits the known guard against approving an unseen question",
+      "file": ".skilled/crates/bots-tui/src/state.rs",
+      "line": 3004,
+      "description": "",
+      "findingClass": "security",
+      "deltaStatus": null,
+      "scopeProof": "OX-06, the VR-10 requirement, terminal-floor rules, and the existing answer handler are all in the declared review target; the Orca license/source checkout is supporting context only.",
+      "affectedSurfaceHints": [
+        "approval overlay",
+        "optionless approval action",
+        "24x8 floor",
+        "phone use",
+        "VR-10",
+        "answer-flow tests"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 8,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "luna"
+      ]
+    },
+    {
+      "findingId": "R8-P2-001",
+      "severity": "P2",
+      "title": "VR-16 omits the named Ctrl+L redraw action",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md",
+      "line": 137,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 8,
+      "lastSeen": 8,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 8,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "luna"
+      ]
+    }
+  ],
+  "resolvedFindings": [],
+  "findingsBySeverity": {
+    "P0": 0,
+    "P1": 7,
+    "P2": 11
+  },
+  "openFindingsCount": 18,
+  "resolvedFindingsCount": 0,
+  "activeP0": 0,
+  "activeP1": 7,
+  "activeP2": 11,
+  "searchDebt": [
+    {
+      "iteration": 5,
+      "id": "SL-023",
+      "dimension": "correctness",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:412",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/review/lineages/luna/review-scope-files.txt:8"
+      ],
+      "bugClass": "frame_text_raster_mismatch",
+      "disposition": "blocked",
+      "rationale": "The requested raster and generated-text comparison cannot be confirmed from the bound sources.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:412",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/review/lineages/luna/review-scope-files.txt:8"
+      ],
+      "reason": "M01–M58 generated .txt/.png outputs and renderer implementation are absent from review scope."
+    },
+    {
+      "iteration": 2,
+      "id": "SL-010",
+      "dimension": "security",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:137",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/review/lineages/luna/review-scope-files.txt:1"
+      ],
+      "bugClass": "phone_byte_action_mismatch",
+      "disposition": "blocked",
+      "rationale": "The phone test intent is clear, but actual byte routing is unverified.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:137",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/review/lineages/luna/review-scope-files.txt:1"
+      ],
+      "reason": "src/event.rs is outside the pre-bound scope."
+    },
+    {
+      "iteration": 4,
+      "id": "SL-019",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/src/model.rs:22",
+        ".skilled/crates/bots-tui/src/model.rs:45",
+        ".skilled/crates/bots-tui/src/model.rs:195",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:135"
+      ],
+      "bugClass": "status_payload_field_provenance",
+      "disposition": "blocked",
+      "rationale": "The model surface does not show the claimed fields, but the producer that could establish the raw payload contract is not in the review boundary.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/src/model.rs:22",
+        ".skilled/crates/bots-tui/src/model.rs:45",
+        ".skilled/crates/bots-tui/src/model.rs:195",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:135"
+      ],
+      "reason": "Cannot confirm whether the external status payload contains lastRun/dispatchedAt/exitReason/exitClass without its producer path."
+    }
+  ],
+  "dimensionCoverage": {
+    "correctness": true,
+    "maintainability": true,
+    "security": true,
+    "traceability": true
+  },
+  "traceability": {
+    "summary": {
+      "required": 2,
+      "executed": 2,
+      "pass": 0,
+      "partial": 1,
+      "fail": 1,
+      "blocked": 0,
+      "notApplicable": 0,
+      "gatingFailures": 2
+    },
+    "results": [
+      {
+        "applicable": true,
+        "evidence": [
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md:68",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md:70",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md:71",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md:81",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md:82",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md:85",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:136",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:195",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:209",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:212",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/goal.md:72"
+        ],
+        "gateClass": "hard",
+        "protocolId": "checklist_evidence",
+        "status": "fail",
+        "summary": "Active AC-003, AC-005, AC-006, AC-016, AC-017, and AC-020 proof gaps remain open."
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:136",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md:82"
+        ],
+        "gateClass": "hard",
+        "protocolId": "spec_code",
+        "status": "partial",
+        "summary": "VR-15 names three phone-grid tests while AC-017 checks for one matching test; the unbuilt test bodies remain unreviewed."
+      }
+    ],
+    "unfinishedCoreProtocols": [
+      "spec_code"
+    ]
+  },
+  "searchCoverage": {
+    "requiredBugClasses": [
+      "acceptance_oracle_gap",
+      "approval_visibility_guard",
+      "brand_copy_boundary",
+      "conversation_shape_drift",
+      "cross_packet_decision_collision",
+      "frame_text_raster_mismatch",
+      "phone_byte_action_mismatch",
+      "source_citation_drift",
+      "third_party_license_notice"
+    ],
+    "covered": [
+      "acceptance_oracle_gap",
+      "acceptance_render_provenance",
+      "approval_visibility_guard",
+      "brand_copy_boundary",
+      "conversation_shape_alignment",
+      "cross_packet_decision_collision",
+      "phone_action_test_coverage",
+      "phone_check_oracle_content",
+      "phone_grid_layout",
+      "phone_grid_test_coverage_oracle",
+      "source_citation_drift",
+      "third_party_license_notice"
+    ],
+    "ruledOut": [
+      "brand_copy_boundary",
+      "capture_harness_order",
+      "missing_ox_citation",
+      "phone_key_map_scope_collision",
+      "stale_orca_source_path"
+    ],
+    "deferred": [
+      "conversation_shape_drift",
+      "phone_byte_action_mismatch"
+    ],
+    "blocked": [
+      "frame_text_raster_mismatch",
+      "phone_byte_action_mismatch",
+      "status_payload_field_provenance"
+    ],
+    "graphCoverageMode": "graphless_fallback"
+  },
+  "candidateCoverage": {
+    "covered": [
+      "acceptance_oracle_gap",
+      "acceptance_render_provenance",
+      "approval_visibility_guard",
+      "brand_copy_boundary",
+      "conversation_shape_alignment",
+      "cross_packet_decision_collision",
+      "phone_action_test_coverage",
+      "phone_check_acceptance_oracle",
+      "phone_check_oracle_content",
+      "phone_grid_layout",
+      "phone_grid_test_coverage_oracle",
+      "phone_redraw_action_test_coverage",
+      "source_citation_drift",
+      "third_party_license_notice"
+    ],
+    "ruledOut": [
+      "brand_copy_boundary",
+      "capture_harness_order",
+      "composer_hint_hierarchy",
+      "conversation_turn_shape_alignment",
+      "frame_grid_geometry",
+      "frame_index_metadata_consistency",
+      "layout_geometry",
+      "missing_ox_citation",
+      "orca_sidebar_conversation_separation",
+      "permission_selection_shape",
+      "phone_byte_test_seam",
+      "phone_frame_grid_visibility",
+      "phone_key_map_scope_collision",
+      "phone_keyboard_bottom_rows",
+      "phone_landscape_approval_fit",
+      "phone_printable_key_coverage",
+      "row_commit_wave",
+      "shared_view_file_change_coordination",
+      "source_citation_drift",
+      "stale_orca_source_path"
+    ],
+    "deferred": [],
+    "blocked": [
+      "frame_text_raster_mismatch",
+      "phone_byte_action_mismatch",
+      "status_payload_field_provenance"
+    ],
+    "byBugClass": {
+      "acceptance_oracle_gap": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "acceptance_oracle_gap_followup": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "acceptance_oracle_gate_recheck": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "acceptance_render_provenance": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          9,
+          10
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "approval_visibility_guard": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "brand_copy_boundary": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "brand_license_boundary": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "capture_harness_order": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "composer_hint_hierarchy": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          7
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "conversation_shape_alignment": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          7,
+          8,
+          9,
+          10
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "conversation_shape_drift": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "conversation_turn_shape_alignment": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          7
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "cross_packet_decision_collision": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "frame_grid_geometry": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "frame_index_metadata_consistency": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "frame_text_raster_mismatch": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": true,
+        "iterations": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "layout_geometry": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "missing_ox_citation": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "orca_sidebar_conversation_separation": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          7
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "permission_selection_shape": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          7
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "phone_action_test_coverage": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          8,
+          9,
+          10
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "phone_byte_action_mismatch": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": true,
+        "iterations": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "phone_byte_test_seam": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          4
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "phone_check_acceptance_oracle": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          9
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "phone_check_oracle_content": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          9,
+          10
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "phone_frame_grid_visibility": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          6
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "phone_grid_layout": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "phone_grid_test_coverage_oracle": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          10
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "phone_key_map_scope_collision": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "phone_keyboard_bottom_rows": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          6
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "phone_landscape_approval_fit": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          6
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "phone_printable_key_coverage": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          8
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "phone_redraw_action_test_coverage": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          8
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "row_commit_wave": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          4
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "shared_view_file_change_coordination": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          4
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "source_citation_drift": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "stale_orca_source_path": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "status_payload_field_provenance": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": true,
+        "iterations": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "third_party_license_notice": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "lineages": [
+          "luna"
+        ]
+      }
+    }
+  },
+  "divergenceByLineage": {
+    "luna": {
+      "started": [],
+      "completed": [],
+      "failed": [],
+      "overrides": [],
+      "saturatedDirections": [],
+      "remainingFrontier": [],
+      "currentFocus": ""
+    },
+    "swe": {
+      "started": [],
+      "completed": [],
+      "failed": [],
+      "overrides": [],
+      "saturatedDirections": [],
+      "remainingFrontier": [],
+      "currentFocus": ""
+    }
+  },
+  "ruledOutCandidates": [
+    {
+      "iteration": 1,
+      "id": "SL-002",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/src/state.rs:857",
+        ".skilled/crates/bots-tui/src/view/mod.rs:91",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:123"
+      ],
+      "bugClass": "layout_geometry",
+      "disposition": "ruled_out",
+      "rationale": "The current code exposes the exact body and band producers named by the plan.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/src/state.rs:857",
+        ".skilled/crates/bots-tui/src/view/mod.rs:91"
+      ],
+      "reason": "Direct reads confirmed a localized, buildable geometry change with an existing test surface.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-007",
+      "dimension": "security",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:483",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/research.md:181"
+      ],
+      "bugClass": "source_citation_drift",
+      "disposition": "ruled_out",
+      "rationale": "The local Orca tree is at the pinned full hash and no cited path or OX row was missing.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:17",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:483",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/research.md:181"
+      ],
+      "reason": "Verified all source paths and used OX identifiers against the target's pinned references.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-008",
+      "dimension": "security",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:493",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/claude-code-shapes.md:13"
+      ],
+      "bugClass": "brand_copy_boundary",
+      "disposition": "ruled_out",
+      "rationale": "Direct text-frame scan found no brand strings in the displayed frame content.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:493",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/claude-code-shapes.md:13"
+      ],
+      "reason": "The product string does not appear in the 58 text-frame blocks; raster marks remain unchecked.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 3,
+      "id": "SL-014",
+      "dimension": "traceability",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/goal.md:46",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/goal.md:47",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/goal.md:47"
+      ],
+      "bugClass": "phone_key_map_scope_collision",
+      "disposition": "ruled_out",
+      "rationale": "The key-map approval boundary and the target no-key rule agree.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/goal.md:46",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/goal.md:47",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/goal.md:47"
+      ],
+      "reason": "Any phone key changes are explicitly reserved for child 001.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 3,
+      "id": "SL-015",
+      "dimension": "traceability",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/spec.md:183",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:206",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:168"
+      ],
+      "bugClass": "capture_harness_order",
+      "disposition": "ruled_out",
+      "rationale": "The output is shared intentionally and the harness is reusable after the redesigned build.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/spec.md:183",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:206"
+      ],
+      "reason": "008 owns the capture harness; target REQ-014 calls it after the planned 009-before-002 build sequence.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 4,
+      "id": "SL-017",
+      "dimension": "maintainability",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:122",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:135",
+        ".skilled/crates/bots-tui/src/view/mod.rs:13",
+        ".skilled/crates/bots-tui/src/state.rs:857"
+      ],
+      "bugClass": "shared_view_file_change_coordination",
+      "disposition": "ruled_out",
+      "rationale": "The row map uses existing extension points and names the new view module explicitly.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:122",
+        ".skilled/crates/bots-tui/src/theme.rs:104",
+        ".skilled/crates/bots-tui/src/view/mod.rs:13",
+        ".skilled/crates/bots-tui/src/state.rs:857"
+      ],
+      "reason": "No additional renderer or test framework is required by the mapped rows.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 4,
+      "id": "SL-018",
+      "dimension": "maintainability",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:137",
+        ".skilled/crates/bots-tui/tests/pty_smoke.rs:196"
+      ],
+      "bugClass": "phone_byte_test_seam",
+      "disposition": "ruled_out",
+      "rationale": "The existing PTY test harness already accepts raw byte input.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/tests/pty_smoke.rs:196",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:137"
+      ],
+      "reason": "VR-16 can add a test-only case using the current writer without adding a harness or dependency.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 4,
+      "id": "SL-020",
+      "dimension": "maintainability",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:118",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:151",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/tasks.md:122"
+      ],
+      "bugClass": "row_commit_wave",
+      "disposition": "ruled_out",
+      "rationale": "The shared-file group is explicitly described as one commit in the execution order and task wave.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:118",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/tasks.md:122"
+      ],
+      "reason": "The specific VR-02–04 exception is repeated with its shared-file rationale; no active commit-plan ambiguity remains.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 5,
+      "id": "SL-021",
+      "dimension": "correctness",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:9",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:105"
+      ],
+      "bugClass": "frame_grid_geometry",
+      "disposition": "ruled_out",
+      "rationale": "The declared source grids and row counts are internally consistent.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:9",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:2347"
+      ],
+      "reason": "No text-grid geometry mismatch was observed in the scoped frame source; renderer cell-width behavior is not established by this check.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 5,
+      "id": "SL-022",
+      "dimension": "correctness",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:9",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:416"
+      ],
+      "bugClass": "frame_index_metadata_consistency",
+      "disposition": "ruled_out",
+      "rationale": "The index and frame headers agree for IDs, names, and terminal dimensions.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:9",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:416"
+      ],
+      "reason": "No frame-index metadata mismatch was observed.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 6,
+      "id": "SL-024",
+      "dimension": "correctness",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:109",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:1630",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:1900"
+      ],
+      "bugClass": "phone_frame_grid_visibility",
+      "disposition": "ruled_out",
+      "rationale": "The sampled phone frame grids and layout placements match the design rules.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:109",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:1630",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:1900"
+      ],
+      "reason": "No phone portrait/landscape grid mismatch was observed in the scoped source.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 6,
+      "id": "SL-025",
+      "dimension": "correctness",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:262",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:2101",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:2126"
+      ],
+      "bugClass": "phone_keyboard_bottom_rows",
+      "disposition": "ruled_out",
+      "rationale": "The sampled keyboard-open frames preserve their required interaction content in the visible bottom rows.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:262",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:2101",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:2126"
+      ],
+      "reason": "No missing composer/ask/reply content was observed in M52 or M53.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 6,
+      "id": "SL-026",
+      "dimension": "correctness",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:1984",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:136"
+      ],
+      "bugClass": "phone_landscape_approval_fit",
+      "disposition": "ruled_out",
+      "rationale": "The compact approval frame matches the documented title-drop and reply visibility behavior.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:1984",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:136"
+      ],
+      "reason": "M47 contains all three reply rows after dropping the separate title.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 7,
+      "id": "SL-027",
+      "dimension": "correctness",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/claude-code-shapes.md:26",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:205",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:2151"
+      ],
+      "bugClass": "conversation_turn_shape_alignment",
+      "disposition": "ruled_out",
+      "rationale": "The selected conversation samples match the named reference grammar.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/claude-code-shapes.md:26",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:205",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:2151"
+      ],
+      "reason": "No text-level operator/reply/metadata mismatch was observed in M05/M54/M57.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 7,
+      "id": "SL-028",
+      "dimension": "correctness",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/claude-code-shapes.md:34",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:506",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:719"
+      ],
+      "bugClass": "composer_hint_hierarchy",
+      "disposition": "ruled_out",
+      "rationale": "The sampled prompt and hint layouts match the named unframed reference pattern.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/claude-code-shapes.md:34",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/claude-code-shapes.md:35",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:506",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:719"
+      ],
+      "reason": "No composer/hint hierarchy mismatch was observed in M12/M17.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 7,
+      "id": "SL-029",
+      "dimension": "correctness",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/claude-code-shapes.md:36",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/claude-code-shapes.md:37",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:254",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:1046"
+      ],
+      "bugClass": "permission_selection_shape",
+      "disposition": "ruled_out",
+      "rationale": "Approval text layout aligns with CC-11/12 while the open-state selection difference is an explicit frozen-key decision.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/claude-code-shapes.md:36",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/claude-code-shapes.md:37",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:254",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:1046"
+      ],
+      "reason": "No unframed permission hierarchy defect was observed; no-preselection is named in the design decision.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 7,
+      "id": "SL-030",
+      "dimension": "correctness",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:553",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:2249"
+      ],
+      "bugClass": "orca_sidebar_conversation_separation",
+      "disposition": "ruled_out",
+      "rationale": "The frame vocabulary and separate sidebar preserve Orca identity while applying the requested conversation layout.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:553",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:2249"
+      ],
+      "reason": "No text-level sidebar/conversation collision was observed.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 8,
+      "id": "SL-032",
+      "dimension": "correctness",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:310",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:137"
+      ],
+      "bugClass": "phone_printable_key_coverage",
+      "disposition": "ruled_out",
+      "rationale": "The generic typed-text wording could cover ordinary printable symbols and evidence does not establish omission.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:311",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:137"
+      ],
+      "reason": "No additional printable-key coverage finding is raised.",
+      "lineage": "luna"
+    }
+  ],
+  "untrustedLineages": [
+    {
+      "lineage": "swe",
+      "runnerStatus": "failed",
+      "failureClass": "exit",
+      "unexaminedPasses": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  ]
+}

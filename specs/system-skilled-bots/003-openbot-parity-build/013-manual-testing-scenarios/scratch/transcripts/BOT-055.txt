@@ -1,0 +1,12 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.U9IqZH0P8u
+bots: secret pb-token stored (file)
+exit=0
+[executor-audit] child stdout 20 bytes, not echoed
+bots: pb-print run 20261128T195655Z-3048a518 completed
+exit=0
+/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.U9IqZH0P8u/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261128T195655Z-3048a518/stdout.log
+/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.U9IqZH0P8u/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261128T195655Z-3048a518/stdout.log:1:token: [redacted: pb-token]
+20261128T195655Z-3048a518 | pb-print | converged | [{"cause":"secret-in-output","names":["pb-token"],"detail":"2 stretches in stdout, stdout.log"}] | [{"channel":"local-only","target":"local","state":"not-attempted","evidence":null}]
+bots: pb-paste refused before dispatch (body-secret): body holds a literal of key vault:pb-token
+exit=4
+block exit=0

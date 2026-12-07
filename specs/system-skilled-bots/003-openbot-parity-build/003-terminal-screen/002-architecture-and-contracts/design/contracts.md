@@ -22,7 +22,7 @@ Frame numbers are the state index in `001-ux-and-component-map/design/mockups.md
 
 ## 1. THE SAMPLE FILES AND THE ONE DATA SET
 
-The four samples live beside this file in `design/payloads/`: `status.json`, `activity.json`, `inbox.json` and `routines.json`. The build copies them into `crates/bots-tui/tests/fixtures/payloads/`, and the fixture script prints the file for the verb it is asked for. The literal blocks in sections 4 to 7 are copies of those files. Each block is preceded by a `payload:<verb>` comment so a check can pair it with its file:
+The four samples live beside this file in `design/payloads/`: `status.json`, `activity.json`, `inbox.json` and `routines.json`. The build copies them into `.skilled/crates/bots-tui/tests/fixtures/payloads/`, and the fixture script prints the file for the verb it is asked for. The literal blocks in sections 4 to 7 are copies of those files. Each block is preceded by a `payload:<verb>` comment so a check can pair it with its file:
 
 ```bash
 cd specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design
@@ -272,13 +272,16 @@ The screen draws groups, rows, items and routines in payload order, and never re
     }
   ],
   "duplicateRoots": [],
-  "notes": []
+  "notes": [],
+  "listeners": [
+    { "identity": "skilled-scratch/hello", "channel": "telegram", "state": "up", "since": "2026-11-25T08:00:00.000Z" }
+  ]
 }
 ```
 
 ### Fields
 
-"Today" in the producer column means the key ships now, read from `StatusReport`, `BotStatusRow`, `LastRun`, `ItemStatusRow` and `LaunchdPrint`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:42-114] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/launchctl-print.ts:30-39] The real payload is pretty-printed with two-space indent. [SOURCE: .skilled/bin/bots.cjs:386-388]
+"Today" in the producer column means the key ships now, read from `StatusReport`, `BotStatusRow`, `ListenerStatusRow`, `LastRun`, `ItemStatusRow` and `LaunchdPrint`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:42-114] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:140-148] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/launchctl-print.ts:30-39] The real payload is pretty-printed with two-space indent. [SOURCE: .skilled/bin/bots.cjs:386-388]
 
 | Key | Type | Null | Format | Producer | Drawn by |
 |-----|------|------|--------|----------|----------|
@@ -291,6 +294,8 @@ The screen draws groups, rows, items and routines in payload order, and never re
 | `rows` | array of bot rows and item rows | no | tagged by `kind` | today | header bot count |
 | `duplicateRoots` | array of `{identity, paths}` | no | | today | not drawn |
 | `notes` | string array | no | free text | today | not drawn |
+| `listeners` | array of `{identity, channel, state, since}` | no | `state` is `up` or `down`, `since` an ISO 8601 UTC instant or null while down | today | header `listener down: <channels>` |
+| `quarantined` | array of `{identity, reason, count, requestIds}` | no | one entry per identity and quarantine reason, sorted by reason, `requestIds` sorted, an unreadable reason under `reason-unreadable` | packet 018.008 | not drawn |
 
 Bot row (`kind` is `bot`):
 
@@ -314,6 +319,7 @@ Bot row (`kind` is `bot`):
 | `lastRun.exitClass`, `.needsYouItemId` | string | yes | | today | not drawn |
 | `lastRun.delivery` | array of `{channel, state}` | no | | today | not drawn |
 | `lastRun.branch`, `.worktreePath` | string | yes | | packet 004 | not drawn [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/004-computer-exposure/spec.md:55] |
+| `lastRun.durationMinutes` | number | yes, none measured or an older index row | minutes, at most one decimal in the text form | packet 018.008 | not drawn |
 
 Item row (`kind` is `needs-you`): `kind`, `identity`, `itemId`, `botId`, `runId`, `state` (`needs-you` or `expired`), `createdAt`, `expiresAt`. All are non-null strings, the two times ISO 8601 UTC. None is drawn. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:90-99]
 
@@ -325,6 +331,7 @@ Item row (`kind` is `needs-you`): `kind`, `identity`, `itemId`, `botId`, `runId`
 | `index 12s ago` | `updatedAt`, else `builtAt` | the age formatter. `never` when both are null |
 | `stale 2m` at the header's right | `stale` and `updatedAt` | drawn only when `stale` is true, as `stale` and then the age formatter's output for `updatedAt` |
 | `status failed` at the header's right | the last status read | drawn when the last read failed, with the last good count and age kept (frame 17) [SOURCE: 001-ux-and-component-map/design/mockups.md:1304] |
+| `listener down: <channels>` at the header's right | `listeners` | drawn when at least one listener's `state` is `down`, naming each down channel once, sorted, in the error colour. Drawn after `status failed` and the stale label in priority. Absent while every listener is up |
 
 ---
 
@@ -553,7 +560,7 @@ The ten item keys are packet 001's. [SOURCE: specs/system-skilled-bots/003-openb
 | `items` | array | no | open items newest first, then expired items newest first. The screen never asks for `--all` | packet 001 | pane title counts, banner |
 | `id` | string | no | equal to the parked run's id | packet 001 | detail `id`, the overlay's captured id, the answer argv |
 | `botId` | string | no | bot id, or a reserved sentinel such as `memory-proposals` after packet 005 | packet 001 | row column 1, detail `botId`, overlay title line |
-| `kind` | string | yes, until packet 005 | `decision`, `memory-proposal`, `skill-proposal` | key packet 001, values packet 005 and 009 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, section "10. OPEN QUESTIONS"] | detail `kind`, null drawn as `decision`, the absent-means-decision default |
+| `kind` | string | yes, until packet 005 | `decision`, `memory-proposal`, `skill-proposal`, `failure-notice` | key packet 001, values packet 005, 009 and 018.004 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, section "10. OPEN QUESTIONS"] | detail `kind`, null drawn as `decision`, the absent-means-decision default |
 | `question` | string | no | free text, sanitized | packet 001 | row column 4, overlay question line |
 | `state` | string | no | `open`, `expired` and `answered` only under `--all` | packet 001 | row glyph `!` when `open`, none when `expired`, row column 2, detail `state` |
 | `at` | string | no | ISO 8601 UTC, equal to `createdAt` | packet 001 | row column 3 on an open item, detail `at`, overlay age |
@@ -580,6 +587,10 @@ The ten item keys are packet 001's. [SOURCE: specs/system-skilled-bots/003-openb
 
 Selection key: `id`.
 
+### The refresh call
+
+When the inbox and at least one other surface are due, the screen answers the whole refresh with one child: `inbox --json --with <tab>,status`, where `<tab>` is `activity` or `routines`. The chat tab keeps its own `chat --transcript` child beside it, and a single due surface keeps its plain read. A failed call or a document that does not parse marks every surface it asked for with the same error, and a failed part marks only its own surface. [SOURCE: .skilled/crates/bots-tui/src/state.rs:1035] [SOURCE: .skilled/crates/bots-tui/src/cli.rs:491]
+
 ---
 
 ## 7. `bots routines --json`
@@ -601,6 +612,10 @@ Selection key: `id`.
       "until": "the digest is sent",
       "untilMetAt": null,
       "failureStreak": 0,
+      "nextFireAt": "2026-12-01T00:15:00.000Z",
+      "lastRun": { "runId": "20261130T181500Z-digest", "at": "2026-11-30T18:15:00.000Z", "outcome": "completed" },
+      "lastFire": { "scheduledAt": "2026-11-30T18:15:00.000Z", "firedAt": "2026-11-30T18:15:04.000Z", "latenessSeconds": 4, "latenessClass": "on-time" },
+      "missed": { "count": 0, "first": null, "last": null },
       "switch": "enabled"
     },
     {
@@ -613,6 +628,10 @@ Selection key: `id`.
       "until": "the report is filed",
       "untilMetAt": null,
       "failureStreak": 1,
+      "nextFireAt": "2026-12-01T02:00:00.000Z",
+      "lastRun": { "runId": "20261130T091200Z-nightly", "at": "2026-11-30T09:12:00.000Z", "outcome": "failed" },
+      "lastFire": { "scheduledAt": "2026-11-30T02:00:00.000Z", "firedAt": "2026-11-30T09:12:00.000Z", "latenessSeconds": 25920, "latenessClass": "catch-up" },
+      "missed": { "count": 1, "first": "2026-11-29T02:00:00.000Z", "last": "2026-11-29T02:00:00.000Z" },
       "switch": "enabled"
     }
   ]
@@ -637,9 +656,13 @@ Packet 002 names seven parts and gives three of them no key. [SOURCE: specs/syst
 | `until` | string | yes, for a routine with no outcome | free text, never executed | packet 002 | row `until "…"` in quotes, detail `until` bare, `-` when null |
 | `untilMetAt` | string | yes, until `until_check` exits 0 | ISO 8601 UTC | packet 002 | detail `untilMetAt`, `-` when null |
 | `failureStreak` | integer | no | 0 or more, counted from the newest record back, skipping a refusal whose `exit.class` is null and stopping at the first other record that is not a failed run | packet 002 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md, REQ-006] | row `streak 0`, detail `streak` |
+| `nextFireAt` | string | yes, a start that is not cron, a schedule that is not installed and a held one | ISO 8601 UTC, the next fire of the bot's installed unheld schedule, worked out on each read | packet 018.004 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/004-routine-clock/spec.md, REQ-003] | state line `next <instant>`, detail `nextFire`, `-` when null |
+| `lastRun` | object | yes, until a run is recorded | `{runId, at, outcome}`: the routine state's last run, `outcome` one of `completed`, `failed`, `refused` or `awaiting-decision` | packet 018.004 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/004-routine-clock/spec.md, REQ-002] | state line `last <outcome>`, detail `lastRun` as `<runId> <outcome>`, `-` when null |
+| `lastFire` | object | yes, when the schedule never fired | `{scheduledAt, firedAt, latenessSeconds, latenessClass}`: the last schedule fire from the slot snapshot and its run record, `latenessClass` one of `on-time`, `late` or `catch-up` | packet 018.004 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:242-247] | detail `lastFire` as `<scheduledAt instant> <latenessClass>`, `-` when null |
+| `missed` | object | yes, when the schedule never fired or its run record does not read | `{count, first, last}`: the slots the last fire stood in for and never ran, `first` and `last` ISO instants or `null` | packet 018.004 [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:264-287] | detail `missed` as the count, `-` when null |
 | `switch` | string | no | `enabled`, `paused`, `completed`, `disabled` or `fatigued`, the first that applies in the order `fatigued`, `disabled`, `completed`, `paused`, else `enabled` | packet 002 | row `state enabled`, detail `switch` |
 
-`fatigued` is the `disabled` switch set by the ten-failure rule with `fatiguedAt` recorded, so the operator can tell a bot the runtime stopped from one they stopped. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md, REQ-006]
+`fatigued` is the `disabled` switch set by the fatigue stop at `fatigueThreshold`, 10 by default, with `fatiguedAt` recorded, so the operator can tell a bot the runtime stopped from one they stopped. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md, REQ-006]
 
 ### Derived strings
 
@@ -647,7 +670,7 @@ Packet 002 names seven parts and gives three of them no key. [SOURCE: specs/syst
 |-------|------|
 | `Routines · 2 routines` | `routines.length`, `routine` when it is 1 |
 | `starts  every 6h · does tell · until "the digest is sent"` | `starts[0].summary`, else `starts[0].expression`, else `starts[0].kind`, then `does`, then `until` in double quotes. The `until` part is left out when `until` is null |
-| `state   enabled · streak 0` | `switch`, then `failureStreak` |
+| `state   enabled · streak 0 · next 2026-12-01T00:15:00Z · last completed` | `switch`, then `failureStreak`, then `nextFireAt` as the fraction-free instant, `-` when null, then `lastRun.outcome`, `-` when null |
 | `untilMetAt -` | the fraction-free instant, `-` when null |
 
 Selection key: `botId`.
@@ -674,13 +697,13 @@ What each exit means, from the code for `status` and `inbox`, and from packet 00
 | Exit | When | Stderr shape | Source |
 |------|------|--------------|--------|
 | 0 | a good read | empty | [SOURCE: .skilled/bin/bots.cjs:386-391] |
-| 0 | inbox read with an unreadable item file | one `bots: item <id> did not read` line per item, the good items still printed | [SOURCE: .skilled/bin/bots.cjs:472] |
-| 1 | the status index cannot be opened, read or built | `bots: <reason>: <detail>` followed by the rebuild hint `run bots status --rebuild` | [SOURCE: .skilled/bin/bots.cjs:364-367] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:323] |
+| 0 | inbox read with an unreadable item file | one `bots: read failed: item <id>` line per item, the good items still printed | [SOURCE: .skilled/bin/bots.cjs:2258] |
+| 1 | the status index cannot be opened, read or built | under `--json`, the one-line error object of `contracts/cli-json.md` section 5. Without `--json`, `bots: <reason>: <detail>` followed by the rebuild hint `run bots status --rebuild` | [SOURCE: .skilled/bin/bots.cjs:1852] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:323] |
 | 1 | the status modules failed to load | `bots: the status modules did not load: <message>` | [SOURCE: .skilled/bin/bots.cjs:352-354] |
-| 1 | the needs-you folder cannot be listed | `bots: the needs-you folder could not be listed (<error>)` and then `open items may be hidden` | [SOURCE: .skilled/bin/bots.cjs:462-463] |
+| 1 | the needs-you folder cannot be listed | `bots: read failed: the needs-you folder (<error>); open items may be hidden` | [SOURCE: .skilled/bin/bots.cjs:2210] |
 | 1 | an uncaught error | `bots: <message>` | [SOURCE: .skilled/bin/bots.cjs:541-546] |
 | 2 | a usage error, an unknown verb or option included | `bots: <message>` and then the whole usage text | [SOURCE: .skilled/bin/bots.cjs:94-98] |
-| 4 | the repository config or identity refuses | `bots: <reason>: <detail>`, or the identity-unknown sentence | [SOURCE: .skilled/bin/bots.cjs:208-214] [SOURCE: .skilled/bin/bots.cjs:356-360] [SOURCE: .skilled/bin/bots.cjs:452-455] |
+| 4 | the repository config or identity refuses | under `--json`, the one-line error object of `contracts/cli-json.md` section 5, with no prose line. Without `--json`, `bots: <reason>: <detail>`, or the identity-unknown sentence | [SOURCE: .skilled/bin/bots.cjs:600-608] [SOURCE: .skilled/bin/bots.cjs:2199] |
 
 How the screen draws them:
 
@@ -724,6 +747,8 @@ An identity whose stamp did not move costs one stamp read, which status already 
 The rewrite gap is closed by packet 001 (`001-activity-and-actor/design/data-model.md` section 6). A record is rewritten under the same id after its terminal write, by delivery and by the answer's `answeredBy` stamp, and neither rewrite changes a summary field. `indexRunRecord` keeps an existing run row and replaces its delivery rows, so step 2 passes every listed record through it and needs no insert-or-replace.
 
 **The proof packet 001 owes.** With an index built, a run finishes, and the next `bots activity --json`, with no `--rebuild`, lists that run's row while `bots status --json` prints `"stale": false`. The criterion is in section 13.1.
+
+**How often the screen reads.** The screen polls every 5 seconds while something changes and every 10 seconds once a poll found nothing new. A key, a paste, a landed answer, a verb send, a chat send, a failed read or a read whose rows changed brings the 5-second poll back, and a key pulls the next poll to at most 5 seconds away. [SOURCE: .skilled/crates/bots-tui/src/state.rs:324]
 
 ---
 

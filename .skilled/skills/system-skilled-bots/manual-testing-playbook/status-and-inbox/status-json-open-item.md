@@ -1,7 +1,7 @@
 ---
 title: "BOT-023 -- Status and the inbox agree on an open needs-you item"
 description: "This scenario validates status and the inbox for `BOT-023`. It focuses on a parked run's item showing in text status, in `--json` status and in the inbox under the same item id."
-version: 1.0.0.0
+version: 1.0.3.0
 ---
 
 # BOT-023 -- Status and the inbox agree on an open needs-you item
@@ -28,7 +28,7 @@ Operators run the exact prompt and command sequence for `BOT-023` and confirm th
 - Real user request: `What do my bots need from me right now? Give it to me as JSON too.`
 - Prompt: `What do my bots need from me right now? Give it to me as JSON too.`
 - Expected execution process: build the world with an asking bot, run it until it parks, read text status, JSON status and the inbox, then remove the world.
-- Expected signals: the run exits 5 and names an item id. Text status prints an `open` line with that item id ending `see bots inbox`. The JSON parses and holds the item id. The inbox lists the same id as `open`.
+- Expected signals: the run exits 5 and names an item id. Text status prints a `needs-you` line with that item id ending `see bots inbox`. The JSON parses and holds the item id. The inbox lists the same id as `open`.
 - Desired user-visible outcome: the operator sees one open question, the same in every view.
 - Pass/fail: PASS if all three views carry the run's item id and the JSON parses. FAIL if any view misses the item, the ids differ or the JSON does not parse.
 
@@ -40,7 +40,7 @@ Operators run the exact prompt and command sequence for `BOT-023` and confirm th
 
 - Prompt: `What do my bots need from me right now? Give it to me as JSON too.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. `STUB:decide=` makes it ask.
 
@@ -79,7 +79,7 @@ rm -rf "$W" && unset -f pbots records
 ### Expected
 
 - `bots: pb-query run <run id> is waiting on a decision: item <item id>. See bots inbox.` and `exit=5`, then `item: <item id>`.
-- Text status: a line `open<TAB>local/bots-playbook<TAB>pb-query<TAB>item <item id><TAB>run <run id><TAB>expires ...<TAB>see bots inbox` and `exit=0`.
+- Text status: a line `needs-you<TAB>local/bots-playbook<TAB>pb-query<TAB>item <item id><TAB>run <run id><TAB>expires ...<TAB>see bots inbox` and `exit=0`. The status item row's state is `needs-you` or `expired`, while `open` is the inbox item's state.
 - JSON status: `exit=0`, then `json ok, item present: true`.
 - Inbox: `open<TAB><item id><TAB>pb-query...`, the question `Publish the notes today?` and `exit=0`.
 
@@ -117,7 +117,7 @@ The run line, the item id, the text status, the JSON check line, `status.json` i
 | `.skilled/bin/bots.cjs` | The `status` and `inbox` verbs and the JSON output |
 | `.skilled/skills/system-skilled-bots/runtime/lib/status.ts` | The status rows for open items |
 | `.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts` | Lists the items the inbox shows |
-| `.skilled/skills/system-skilled-bots/bots-status/references/status-and-inbox.md` | The status mode's verb reference |
+| `.skilled/skills/system-skilled-bots/skilled-bot-status/references/status-and-inbox.md` | The status mode's verb reference |
 | `.skilled/skills/system-skilled-bots/runtime/tests/status.vitest.ts` | Automated status coverage |
 
 ---

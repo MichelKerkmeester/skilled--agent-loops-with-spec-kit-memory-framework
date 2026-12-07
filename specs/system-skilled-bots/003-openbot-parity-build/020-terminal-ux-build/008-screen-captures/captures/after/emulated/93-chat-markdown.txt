@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
+──────────────────────────────┬────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │ hello · 2 messages
+                              │
+  A  archive                  │ ❯ how is the CI cache key built?
+     Run ended 9d ago         │   ada → hello · 9d ago
+                              │
+  D  digest            9d ago │ • The cache key comes from the lockfile, so two jobs share it:
+     ● Which channel?         │
+                              │   ◦ lint restores it first
+▌ H  hello             9d ago │   ◦ test saves it after the run
+▌    ● Ship the release?      │
+                              │   fn cache_key(lock: &str) -> String {
+  N  nightly-report           │       let hash = blake3::hash(lock.as_bytes());
+     ✗ Run failed 9d ago      │       format!("deps-{}", hash.to_hex())
+                              │   }
+                              │
+                              │   See https://example.com/ci/cache for the run that wrote it.
+                              │   hello · 9d ago
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │ ● hello asks: Ship the release? · Alt+2 → inbox
+                              │ ───────────────────────────────────────────────────────────────────────────────────────────────── hello ──
+                              │ ❯ Enter to type
+                              │ ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+cursor 102 33 0

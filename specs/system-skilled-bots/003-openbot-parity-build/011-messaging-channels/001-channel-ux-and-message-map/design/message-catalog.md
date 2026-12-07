@@ -7,7 +7,7 @@ trigger_phrases:
   - "approval prompt text"
 importance_tier: "important"
 contextType: "implementation"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Channel message catalog
@@ -22,7 +22,7 @@ The samples use the screen's data set: identity `skilled-scratch/hello`, operato
 
 **Run messages are `deliveryMessage()` and nothing else.** A prompt, a completed notice and a failure notice are the title line of `deliveryMessage()`, a newline, then its body, unchanged. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:171-189] REQ-014, now in `../../005-polling-transports/spec.md`, forbids re-rendering the question (pre-expansion `spec.md` line 201 at commit `de601a1b444`), so a channel never writes `digest needs you: Which channel?` the way the contract's queue sample does. That sample is a cross-file fix in the parent spec.
 
-**Choice lines are the one addition.** A prompt on a transport without buttons appends a blank line and the choice block of rows M01 or M03. A prompt with buttons appends `Press a button to answer.` and carries the choices as buttons. The choice block is built by `channel-approval.ts` from the approval index entry. The option text is bot-authored, because the runner fills `options` from the bot's `[OPTION]` lines. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1105] So the whole outbound text, `deliveryMessage()` plus the choice block and every button label pass `findSecretLiteral` against the known secrets before the queue entry is written. Today's check covers the title and the body only. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:291] A hit withholds the whole prompt with the evidence `delivery.ts` already writes: `withheld: the message holds a literal of <kind> <name>`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:341-343]
+**Choice lines are the one addition.** A prompt on a transport without buttons appends a blank line and the choice block of rows M01 or M03. A prompt with buttons appends `Press a button to answer.` and carries the choices as buttons. The one exception is a Slack prompt with an option label over 75 characters, the cap on a Slack button label. It goes out in the M01 text form with its choice block, and `reply-grammar.md` answers it. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/002-adapter-and-record-contracts/design/capabilities.md:85] The choice block is built by `channel-approval.ts` from the approval index entry. The option text is bot-authored, because the runner fills `options` from the bot's `[OPTION]` lines. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1105] So the whole outbound text, `deliveryMessage()` plus the choice block and every button label pass `findSecretLiteral` against the known secrets before the queue entry is written. Today's check covers the title and the body only. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:291] A hit withholds the whole prompt with the evidence `delivery.ts` already writes: `withheld: the message holds a literal of <kind> <name>`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:341-343]
 
 **Replies are constants.** The echo and every refusal reply are fixed strings in one table in `channel.ts`, filled with an item id, an instant, an actor name, a channel name, a count or seconds. None carries bot-authored text, so none needs the literal check. The echo names the chosen number and never the option text for the same reason.
 
@@ -40,8 +40,8 @@ The samples use the screen's data set: identity `skilled-scratch/hello`, operato
 
 | ID | Message | Surface | Built by | Bot-authored text | Varies | Golden |
 |----|---------|---------|----------|-------------------|--------|--------|
-| M01 | Approval prompt with options, text form | `signal`, `whatsapp`, `terminal` | `delivery.ts`, then `channel-approval.ts` | Question and options, checked | run, bot, item, question, options | `golden/M01-prompt-options-text.txt` |
-| M02 | Approval prompt with options, button form | `telegram`, `slack` | `delivery.ts`, then `channel-approval.ts` | Question and button labels, checked | as M01 | `golden/M02-prompt-options-buttons.txt` |
+| M01 | Approval prompt with options, text form | `signal`, `whatsapp`, `terminal` and `slack` for a prompt with an option label over 75 characters | `delivery.ts`, then `channel-approval.ts` | Question and options, checked | run, bot, item, question, options | `golden/M01-prompt-options-text.txt` |
+| M02 | Approval prompt with options, button form | `telegram` and `slack`, on Slack only when no option label is over 75 characters | `delivery.ts`, then `channel-approval.ts` | Question and button labels, checked | as M01 | `golden/M02-prompt-options-buttons.txt` |
 | M03 | Approval prompt with no options, text form | `signal`, `whatsapp`, `terminal` | `delivery.ts`, then `channel-approval.ts` | Question, checked | run, bot, item, question | `golden/M03-prompt-yesno-text.txt` |
 | M04 | Approval prompt with no options, button form | `telegram`, `slack` | `delivery.ts`, then `channel-approval.ts` | Question, checked | as M03 | `golden/M04-prompt-yesno-buttons.txt` |
 | M05 | Run completed | every channel target | `delivery.ts` | None | run, bot | `golden/M05-run-completed.txt` |
@@ -63,6 +63,7 @@ The samples use the screen's data set: identity `skilled-scratch/hello`, operato
 | M21 | Uncertain delivery | host stderr of `bots channel drain` | `bots.cjs` | None | channel, key | `golden/M21-delivery-unknown.txt` |
 | M22 | A message that names no bot this host runs | the chat that sent it | `channel.ts` table | None | none | `golden/M22-bot-unknown.txt` |
 | M23 | A bare reply while two prompts are open | a linked chat | `channel.ts` table | None | the open item ids | `golden/M23-reply-ambiguous.txt` |
+| M24 | A run start refused by the roster | a linked chat | `channel.ts` table | None | actor | `golden/M24-run-not-approver.txt` |
 
 The refusal rows are every refusal `contracts/refusals.md` section 3.10 lists that a person in a chat can cause, plus every `answerItem` refusal the `channel` surface can reach in `contracts/answer-seam.md` section 1: `item-answered-differently` and `item-busy`. `channel-signature`, `channel-daemon-unreachable`, `channel-listening` and `unsupported` have no chat row, because no person in a chat causes them. The first answers an HTTP request and the other three are host lines `refusals.md` already fixes as `bots: <reason>`.
 
@@ -144,7 +145,7 @@ Reason: maxDurationReached
 Record: <bots state>/skilled-scratch%2Fhello/records/20261125T193000Z-5e6f7a8b.json
 ```
 
-**M07** to **M23**, one line each:
+**M07** to **M24**, one line each:
 
 | ID | Text |
 |----|------|
@@ -165,6 +166,7 @@ Record: <bots state>/skilled-scratch%2Fhello/records/20261125T193000Z-5e6f7a8b.j
 | M21 | `bots: channel telegram: notice-20261125T210504Z-3f9d2b11-telegram is unknown: the send may have landed, so it is not retried` |
 | M22 | `This message names no bot this host runs. Start it with @ and the bot id, for example @digest Which channel?` |
 | M23 | `Two prompts are open in this chat, 20261125T210504Z-3f9d2b11 and 20261125T211204Z-7c1e9a40, so a bare reply answers neither. Answer on the host.` |
+| M24 | `mallory is not an owner or member of this host's roster, so no run was started.` |
 
 Rules for the varying fields:
 
@@ -172,6 +174,7 @@ Rules for the varying fields:
 - M12 counts down from 4 to 1. The fifth wrong code sends M13 instead, with 300 seconds.
 - M13 rounds the seconds left up to a whole number, so it never prints 0.
 - M14 names the linked actor, never the chat's display name, so a chat cannot claim another person's name in the reply either.
+- M24 answers a run start where M14 answers an answer, and a run start on a host with no roster gets M17.
 - M20 names the highest choice number of the newest open prompt in that conversation. On a prompt with no options every reply `reply-grammar.md` accepts is a choice, so M20 is never sent there.
 - M22 is sent for a message with no `@<bot-id>` address and for one whose address names no bot definition. It names neither, and it lists no bot, so a stranger learns nothing about the host.
 - M23 names the open item ids in the order their prompts were delivered, oldest first. It is sent when more than one delivered prompt is open in the conversation and the reply is a bare number, `YES` or `NO`, because none of the three says which prompt it means.
@@ -191,4 +194,4 @@ for r in channel-unlinked channel-locked answer-not-approver item-expired channe
 for f in $D/golden/*.txt; do id=$(basename "$f" | cut -c1-3); t=$(sed -n '1p' "$f"); rg -qF -- "$t" $D/message-catalog.md || echo "DRIFT $id"; done
 ```
 
-The first prints 40: 23 catalog rows and 17 one-line rows. The second prints 23. The two loops print nothing.
+The first prints 42: 24 catalog rows and 18 one-line rows. The second prints 24. The two loops print nothing.

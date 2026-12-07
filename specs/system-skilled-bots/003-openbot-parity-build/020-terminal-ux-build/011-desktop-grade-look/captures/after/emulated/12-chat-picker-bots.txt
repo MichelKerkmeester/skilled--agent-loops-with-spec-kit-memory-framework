@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
+──────────────────────────────┬────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │ choose a bot
+                              │
+▌ A  archive                  │ ❯ archive
+▌    Run ended 9d ago         │   digest
+                              │   hello
+  D  digest            9d ago │   nightly-report
+     ● Which channel?         │
+                              │   The bot you pick is the default bot of its own conversation.
+  H  hello             9d ago │
+     ● Ship the release?      │
+                              │
+  N  nightly-report           │
+     ✗ Run failed 9d ago      │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+ ✗ bots-ui: chat --list --json printed bot hello, not archive
+ ↑↓ select · Enter choose · Esc close
+ Ctrl+C close · Ctrl+D exit
+cursor 61 37 0

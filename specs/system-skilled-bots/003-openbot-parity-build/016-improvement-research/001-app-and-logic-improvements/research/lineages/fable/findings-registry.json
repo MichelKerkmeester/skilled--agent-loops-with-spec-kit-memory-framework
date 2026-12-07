@@ -1,0 +1,1090 @@
+{
+  "sessionId": "fanout-fable-1795969351716-hwidy5",
+  "parentSessionId": null,
+  "lineageMode": "new",
+  "generation": 1,
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "maxIterationsReached",
+    "totalIterations": 5,
+    "answeredCount": 3,
+    "totalQuestions": 3,
+    "timestamp": "2026-11-29T16:37:38.453Z"
+  },
+  "keyQuestions": [
+    {
+      "id": "question-1-how-do-comparable-terminal-ui-tools-and-agent-consoles-lazygit-k9s-gitui-btop-te",
+      "inboxId": "F-1-001",
+      "text": "How do comparable terminal UI tools and agent consoles (lazygit, k9s, gitui, btop, Textual and Ratatui apps, agent TUIs) handle navigation, discoverability, live status and inline approval, and which of those patterns would most improve the bots-tui terminal screen after the parity build?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 1,
+      "frontierStatus": "answered",
+      "resolved": true
+    },
+    {
+      "id": "question-2-how-do-openbot-routines-and-comparable-agent-schedulers-and-job-runners-handle-s",
+      "inboxId": "F-1-003",
+      "text": "How do OpenBot routines and comparable agent schedulers and job runners handle schedule authoring, run history, retries, pause and resume and missed-run catch-up, and what routine logic improvements does skilled bots still lack?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 2,
+      "frontierStatus": "answered",
+      "resolved": true
+    },
+    {
+      "id": "question-3-how-do-openbot-conversations-and-comparable-chat-bot-frameworks-for-slack-telegr",
+      "inboxId": "F-1-005",
+      "text": "How do OpenBot conversations and comparable chat bot frameworks for Slack, Telegram and WhatsApp handle threading, delivery receipts, rate limits, linking and offline replies, and which conversation and messaging channel improvements matter most for skilled bots?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 3,
+      "frontierStatus": "answered",
+      "resolved": true
+    }
+  ],
+  "openQuestions": [],
+  "resolvedQuestions": [
+    {
+      "id": "question-1-how-do-comparable-terminal-ui-tools-and-agent-consoles-lazygit-k9s-gitui-btop-te",
+      "inboxId": "F-1-001",
+      "text": "How do comparable terminal UI tools and agent consoles (lazygit, k9s, gitui, btop, Textual and Ratatui apps, agent TUIs) handle navigation, discoverability, live status and inline approval, and which of those patterns would most improve the bots-tui terminal screen after the parity build?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 1,
+      "frontierStatus": "answered"
+    },
+    {
+      "id": "question-2-how-do-openbot-routines-and-comparable-agent-schedulers-and-job-runners-handle-s",
+      "inboxId": "F-1-003",
+      "text": "How do OpenBot routines and comparable agent schedulers and job runners handle schedule authoring, run history, retries, pause and resume and missed-run catch-up, and what routine logic improvements does skilled bots still lack?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 2,
+      "frontierStatus": "answered"
+    },
+    {
+      "id": "question-3-how-do-openbot-conversations-and-comparable-chat-bot-frameworks-for-slack-telegr",
+      "inboxId": "F-1-005",
+      "text": "How do OpenBot conversations and comparable chat bot frameworks for Slack, Telegram and WhatsApp handle threading, delivery receipts, rate limits, linking and offline replies, and which conversation and messaging channel improvements matter most for skilled bots?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 3,
+      "frontierStatus": "answered"
+    }
+  ],
+  "carriedForwardOpenQuestions": [],
+  "uncoveredQuestions": [],
+  "keyFindings": [
+    {
+      "id": "finding-1-3-enter-opens-a-row-only-on-the-inbox-tab-the-row-is-bound-when-when-inboxtab-sour",
+      "text": "`Enter` opens a row only on the inbox tab: the row is bound `when: &[When::InboxTab]` [SOURCE: .skilled/crates/bots-tui/src/keys.rs:288]. Activity and Routines rows show an inline detail block (`activity_detail`, `routines_detail`) but have no action [SOURCE: .skilled/crates/bots-tui/src/view/panes.rs:605] [SOURCE: .skilled/crates/bots-tui/src/view/panes.rs:912]. There is no jump from a `needs_you` activity row to its inbox item, from a routine to its last run, or from a run to its log or run folder. k9s and lazygit both make `Enter` drill into the selected row on every view (https://k9scli.io/topics/commands/).",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/README.md:17, :114-157, :167",
+        ".skilled/crates/bots-tui/src/README.md:83",
+        ".skilled/crates/bots-tui/src/keys.rs:288-294, :317, :330, :556, :791-824",
+        ".skilled/crates/bots-tui/src/state.rs:487-492, :668",
+        ".skilled/crates/bots-tui/src/cli.rs:77, :93-104",
+        ".skilled/crates/bots-tui/src/event.rs:27",
+        ".skilled/crates/bots-tui/src/view/panes.rs:366, :605, :912",
+        ".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:30",
+        ".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts:7, :32, :69",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md",
+        "https://k9scli.io/topics/commands/",
+        "https://sources.debian.org/src/lazygit/0.57.0%2Bds1-1/docs/keybindings/Keybindings_en.md",
+        "https://manpages.debian.org/unstable/lazygit/lazygit.1.en.html",
+        "https://textual.textualize.io/guide/command_palette/",
+        "https://developers.openai.com/codex/agent-approvals-security.md"
+      ]
+    },
+    {
+      "id": "finding-1-6-help-and-the-palette-share-one-key-ctrl-p-or-both-open-the-palette-source-skille",
+      "text": "Help and the palette share one key: `Ctrl+P` or `?` both open the palette [SOURCE: .skilled/crates/bots-tui/README.md:120]. k9s gives `?` a dedicated help screen with resource-specific keys in their own column and general keys beside them (https://k9scli.io/topics/commands/), and lazygit's `?` opens a filterable keybindings menu for the current panel (https://sources.debian.org/src/lazygit/0.57.0%2Bds1-1/docs/keybindings/Keybindings_en.md). List motion is `Up` and `Down` only [SOURCE: .skilled/crates/bots-tui/README.md:137], where lazygit also binds `j` and `k` (https://manpages.debian.org/unstable/lazygit/lazygit.1.en.html). Both are cheap: outside typing contexts the printable keys are free.",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/README.md:17, :114-157, :167",
+        ".skilled/crates/bots-tui/src/README.md:83",
+        ".skilled/crates/bots-tui/src/keys.rs:288-294, :317, :330, :556, :791-824",
+        ".skilled/crates/bots-tui/src/state.rs:487-492, :668",
+        ".skilled/crates/bots-tui/src/cli.rs:77, :93-104",
+        ".skilled/crates/bots-tui/src/event.rs:27",
+        ".skilled/crates/bots-tui/src/view/panes.rs:366, :605, :912",
+        ".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:30",
+        ".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts:7, :32, :69",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md",
+        "https://k9scli.io/topics/commands/",
+        "https://sources.debian.org/src/lazygit/0.57.0%2Bds1-1/docs/keybindings/Keybindings_en.md",
+        "https://manpages.debian.org/unstable/lazygit/lazygit.1.en.html",
+        "https://textual.textualize.io/guide/command_palette/",
+        "https://developers.openai.com/codex/agent-approvals-security.md"
+      ]
+    },
+    {
+      "id": "finding-1-7-live-status-is-polled-by-child-process-the-event-source-ticks-once-a-second-sour",
+      "text": "Live status is polled by child process. The event source ticks once a second [SOURCE: .skilled/crates/bots-tui/src/event.rs:27], each read is a `bots <verb> --json` child with a 10 second deadline [SOURCE: .skilled/crates/bots-tui/src/cli.rs:77], and the chat transcript is re-read every 5 seconds while the tab is open [SOURCE: .skilled/crates/bots-tui/README.md:177]. The header shows the read's age and a stale title on a failed read [SOURCE: .skilled/crates/bots-tui/src/view/panes.rs:366]. No manual refresh key exists in the key table, so an operator who just answered an item in another terminal waits for the next cycle. [INFERENCE: based on the key table in README.md:114-157 holding no refresh row and the tick-driven refresh in state.rs:668] A `r` refresh key and a visible \"refreshing\" mark are the low-cost form; a streaming read is the higher-cost form.",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/README.md:17, :114-157, :167",
+        ".skilled/crates/bots-tui/src/README.md:83",
+        ".skilled/crates/bots-tui/src/keys.rs:288-294, :317, :330, :556, :791-824",
+        ".skilled/crates/bots-tui/src/state.rs:487-492, :668",
+        ".skilled/crates/bots-tui/src/cli.rs:77, :93-104",
+        ".skilled/crates/bots-tui/src/event.rs:27",
+        ".skilled/crates/bots-tui/src/view/panes.rs:366, :605, :912",
+        ".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:30",
+        ".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts:7, :32, :69",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md",
+        "https://k9scli.io/topics/commands/",
+        "https://sources.debian.org/src/lazygit/0.57.0%2Bds1-1/docs/keybindings/Keybindings_en.md",
+        "https://manpages.debian.org/unstable/lazygit/lazygit.1.en.html",
+        "https://textual.textualize.io/guide/command_palette/",
+        "https://developers.openai.com/codex/agent-approvals-security.md"
+      ]
+    },
+    {
+      "id": "finding-1-2-no-list-on-any-tab-can-be-filtered-or-searched-the-list-rows-are-select-page-and",
+      "text": "No list on any tab can be filtered or searched. The list rows are select, page and `Enter open` only [SOURCE: .skilled/crates/bots-tui/README.md:137] [SOURCE: .skilled/crates/bots-tui/README.md:139]. k9s filters any resource view with `/`, with regex, inverse and fuzzy forms (https://k9scli.io/topics/commands/), and lazygit filters the current view with `/` (https://sources.debian.org/src/lazygit/0.57.0%2Bds1-1/docs/keybindings/Keybindings_en.md). With many bots the Activity and Routines tabs have no way to narrow to one bot or one state.",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/README.md:17, :114-157, :167",
+        ".skilled/crates/bots-tui/src/README.md:83",
+        ".skilled/crates/bots-tui/src/keys.rs:288-294, :317, :330, :556, :791-824",
+        ".skilled/crates/bots-tui/src/state.rs:487-492, :668",
+        ".skilled/crates/bots-tui/src/cli.rs:77, :93-104",
+        ".skilled/crates/bots-tui/src/event.rs:27",
+        ".skilled/crates/bots-tui/src/view/panes.rs:366, :605, :912",
+        ".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:30",
+        ".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts:7, :32, :69",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md",
+        "https://k9scli.io/topics/commands/",
+        "https://sources.debian.org/src/lazygit/0.57.0%2Bds1-1/docs/keybindings/Keybindings_en.md",
+        "https://manpages.debian.org/unstable/lazygit/lazygit.1.en.html",
+        "https://textual.textualize.io/guide/command_palette/",
+        "https://developers.openai.com/codex/agent-approvals-security.md"
+      ]
+    },
+    {
+      "id": "finding-1-5-the-answer-overlay-offers-y-approve-once-n-deny-numbered-picks-and-a-typed-line-",
+      "text": "The answer overlay offers `y approve once`, `n deny`, numbered picks and a typed line [SOURCE: .skilled/crates/bots-tui/src/keys.rs:330] [SOURCE: .skilled/crates/bots-tui/src/keys.rs:317], because the runtime knows only the scopes `once` and `deny` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:30] and the TUI mirrors them [SOURCE: .skilled/crates/bots-tui/src/state.rs:487]. The approval ladder implements only the first rung and the bot fallback, and every decision asks [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts:7] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts:69]. Agent consoles expose approval as a policy the operator sets per session, not only per prompt (https://developers.openai.com/codex/agent-approvals-security.md). A bounded standing grant (one action kind, one bot, an expiry) is the pattern that removes repeat-prompt fatigue without removing the operator.",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/README.md:17, :114-157, :167",
+        ".skilled/crates/bots-tui/src/README.md:83",
+        ".skilled/crates/bots-tui/src/keys.rs:288-294, :317, :330, :556, :791-824",
+        ".skilled/crates/bots-tui/src/state.rs:487-492, :668",
+        ".skilled/crates/bots-tui/src/cli.rs:77, :93-104",
+        ".skilled/crates/bots-tui/src/event.rs:27",
+        ".skilled/crates/bots-tui/src/view/panes.rs:366, :605, :912",
+        ".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:30",
+        ".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts:7, :32, :69",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md",
+        "https://k9scli.io/topics/commands/",
+        "https://sources.debian.org/src/lazygit/0.57.0%2Bds1-1/docs/keybindings/Keybindings_en.md",
+        "https://manpages.debian.org/unstable/lazygit/lazygit.1.en.html",
+        "https://textual.textualize.io/guide/command_palette/",
+        "https://developers.openai.com/codex/agent-approvals-security.md"
+      ]
+    },
+    {
+      "id": "finding-1-1-the-command-palette-is-a-key-cheat-sheet-not-a-command-surface-its-entries-are-t",
+      "text": "The command palette is a key cheat sheet, not a command surface. Its entries are the key rows of the shell, list and overlay tables, one per distinct label, so it lists \"Alt+1..4 tabs\", \"[ ] cycle\", \"Ctrl+C exit\" and the list keys, and nothing that names a bot operation [SOURCE: .skilled/crates/bots-tui/src/keys.rs:791] [SOURCE: .skilled/crates/bots-tui/src/keys.rs:808]. The filter is a lowercase substring match in table order and the palette shows four lines [SOURCE: .skilled/crates/bots-tui/src/keys.rs:818] [SOURCE: .skilled/crates/bots-tui/src/keys.rs:556]. Textual's built-in palette fuzzy-matches and takes commands from provider classes with a `discover` method that lists commands before any typing (https://textual.textualize.io/guide/command_palette/), and k9s opens a `:` command field that accepts resource names and aliases (https://k9scli.io/topics/commands/). A palette that carried operator verbs such as \"run <bot> now\", \"pause routine\", \"open inbox item\" and \"go to bot\" would be the single largest discoverability gain.",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/README.md:17, :114-157, :167",
+        ".skilled/crates/bots-tui/src/README.md:83",
+        ".skilled/crates/bots-tui/src/keys.rs:288-294, :317, :330, :556, :791-824",
+        ".skilled/crates/bots-tui/src/state.rs:487-492, :668",
+        ".skilled/crates/bots-tui/src/cli.rs:77, :93-104",
+        ".skilled/crates/bots-tui/src/event.rs:27",
+        ".skilled/crates/bots-tui/src/view/panes.rs:366, :605, :912",
+        ".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:30",
+        ".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts:7, :32, :69",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md",
+        "https://k9scli.io/topics/commands/",
+        "https://sources.debian.org/src/lazygit/0.57.0%2Bds1-1/docs/keybindings/Keybindings_en.md",
+        "https://manpages.debian.org/unstable/lazygit/lazygit.1.en.html",
+        "https://textual.textualize.io/guide/command_palette/",
+        "https://developers.openai.com/codex/agent-approvals-security.md"
+      ]
+    },
+    {
+      "id": "finding-1-4-the-screen-has-exactly-one-write-the-binary-draws-the-bots-cli-s-json-reads-and-",
+      "text": "The screen has exactly one write. The binary \"draws the bots CLI's JSON reads and answers a needs-you item\" [SOURCE: .skilled/crates/bots-tui/README.md:17], and the worker module is described as running \"every read and the one write\" [SOURCE: .skilled/crates/bots-tui/src/README.md:83]. The Routines tab is read-only, so an operator who sees a misbehaving routine must leave the screen to pause, resume or run it from the CLI. Operator-initiated verbs from the screen keep the no-bot-to-bot rule intact, because the actor is still the person at the keyboard.",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/README.md:17, :114-157, :167",
+        ".skilled/crates/bots-tui/src/README.md:83",
+        ".skilled/crates/bots-tui/src/keys.rs:288-294, :317, :330, :556, :791-824",
+        ".skilled/crates/bots-tui/src/state.rs:487-492, :668",
+        ".skilled/crates/bots-tui/src/cli.rs:77, :93-104",
+        ".skilled/crates/bots-tui/src/event.rs:27",
+        ".skilled/crates/bots-tui/src/view/panes.rs:366, :605, :912",
+        ".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:30",
+        ".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts:7, :32, :69",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md",
+        "https://k9scli.io/topics/commands/",
+        "https://sources.debian.org/src/lazygit/0.57.0%2Bds1-1/docs/keybindings/Keybindings_en.md",
+        "https://manpages.debian.org/unstable/lazygit/lazygit.1.en.html",
+        "https://textual.textualize.io/guide/command_palette/",
+        "https://developers.openai.com/codex/agent-approvals-security.md"
+      ]
+    },
+    {
+      "id": "finding-2-2-a-routine-has-one-start-starts-is-a-list-but-more-than-one-cron-start-is-refused",
+      "text": "A routine has one start. `starts` is a list, but more than one cron start is refused as `routine-starts-multiple-cron` and the detail says \"one start is supported\" [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/routine.ts:95], and only the first start renders into the trigger the installer and status read [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/routine.ts:155]. OpenBot's New routine screen offers \"On a schedule, When something happens, or Now, once\" [SOURCE: specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:38]. \"Weekdays at nine and Fridays at four\" therefore needs two bot folders with the same body. The cron translator already emits several calendar dictionaries for one expression [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts:18], so several cron starts for one bot is an extension of an existing shape, not a new scheduler.",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:38, :107-145",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts:95-99, :155-168",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:38-41, :229",
+        ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:5-12, :45",
+        ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts:5-10, :18",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:120, :700",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:120",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:159",
+        ".skilled/bin/bots.cjs:29-110",
+        ".skilled/crates/bots-tui/src/model.rs:157-174",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md:9, :28",
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:7",
+        "specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:115",
+        "https://docs.temporal.io/evaluate/features/schedules",
+        "https://docs.temporal.io/cli/schedule/",
+        "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/"
+      ]
+    },
+    {
+      "id": "finding-2-4-failure-is-quiet-until-the-tenth-in-a-row-openbot-posts-exactly-one-message-on-t",
+      "text": "Failure is quiet until the tenth in a row. OpenBot posts \"exactly one message\" on \"the first failure after a success\" and a second when ten failures switch the routine off [SOURCE: specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:120]. The routine state module defines only the threshold of ten and the one fatigue question [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:38] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:41]; between failure one and failure ten the operator's only signal is the `failureStreak` number on a row [SOURCE: .skilled/crates/bots-tui/src/model.rs:171]. [INFERENCE: based on routine-state.ts holding no first-failure notice and a grep of the runtime lib for \"first failure\" returning nothing; a run's own delivery may still report a failed run for a bot that declares a delivery channel, which this iteration did not trace.] A one-time \"this routine started failing\" notice on the first failure after a success is an OpenBot rule the build left out.",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:38, :107-145",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts:95-99, :155-168",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:38-41, :229",
+        ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:5-12, :45",
+        ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts:5-10, :18",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:120, :700",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:120",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:159",
+        ".skilled/bin/bots.cjs:29-110",
+        ".skilled/crates/bots-tui/src/model.rs:157-174",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md:9, :28",
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:7",
+        "specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:115",
+        "https://docs.temporal.io/evaluate/features/schedules",
+        "https://docs.temporal.io/cli/schedule/",
+        "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/"
+      ]
+    },
+    {
+      "id": "finding-2-3-missed-slots-are-skipped-never-replayed-and-that-matches-openbot-on-purpose-open",
+      "text": "Missed slots are skipped, never replayed, and that matches OpenBot on purpose. OpenBot: \"A routine's next run is a stamp, not a queue\" and a backlog is drained \"without firing anything for it\" [SOURCE: specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:134]. Skilled bots: \"Missed slots are summarized and never run: a backfill would turn one wake-up into a burst of unattended runs\" [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:10], with a grace window capped at 7,200 seconds [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:45]. Temporal offers a catchup window and an operator `backfill` (https://docs.temporal.io/evaluate/features/schedules), and Kubernetes has `startingDeadlineSeconds` (https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/). No automatic backfill should be added. The operator gap is only visibility: the summary of missed slots exists in the fire record but not on the screen (finding 1), and `bots run <id>` is already the manual catch-up.",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:38, :107-145",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts:95-99, :155-168",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:38-41, :229",
+        ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:5-12, :45",
+        ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts:5-10, :18",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:120, :700",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:120",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:159",
+        ".skilled/bin/bots.cjs:29-110",
+        ".skilled/crates/bots-tui/src/model.rs:157-174",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md:9, :28",
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:7",
+        "specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:115",
+        "https://docs.temporal.io/evaluate/features/schedules",
+        "https://docs.temporal.io/cli/schedule/",
+        "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/"
+      ]
+    },
+    {
+      "id": "finding-2-7-overlap-is-handled-and-at-parity-a-fire-that-finds-the-bot-s-lease-held-is-skipp",
+      "text": "Overlap is handled and at parity. A fire that finds the bot's lease held is skipped and not counted as a failure [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:229] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:159], which is Temporal's default Skip overlap policy (https://docs.temporal.io/evaluate/features/schedules) and Kubernetes' `Forbid` (https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/). No gap.",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:38, :107-145",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts:95-99, :155-168",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:38-41, :229",
+        ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:5-12, :45",
+        ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts:5-10, :18",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:120, :700",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:120",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:159",
+        ".skilled/bin/bots.cjs:29-110",
+        ".skilled/crates/bots-tui/src/model.rs:157-174",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md:9, :28",
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:7",
+        "specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:115",
+        "https://docs.temporal.io/evaluate/features/schedules",
+        "https://docs.temporal.io/cli/schedule/",
+        "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/"
+      ]
+    },
+    {
+      "id": "finding-2-6-schedule-authoring-has-no-preview-an-author-writes-cron-in-bot-md-the-translator",
+      "text": "Schedule authoring has no preview. An author writes cron in BOT.md; the translator turns it into launchd dictionaries or refuses it by invariant id [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts:5], and `describeStart` returns null for a cron expression it cannot phrase [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/routine.ts:167]. The CLI's schedule verb is `install` and `uninstall` only [SOURCE: .skilled/bin/bots.cjs:55]. Nothing prints \"this will fire at these five times\" before the schedule is live, and phrases are in the machine's local time with no zone named [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/routine.ts:167]. Kubernetes lets a CronJob name its zone with `.spec.timeZone` (https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/). A read-only `bots schedule preview <id>` over the existing slot lister, printing the phrase, the zone and the next five slots, removes the \"did I write the cron right\" loop.",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:38, :107-145",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts:95-99, :155-168",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:38-41, :229",
+        ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:5-12, :45",
+        ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts:5-10, :18",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:120, :700",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:120",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:159",
+        ".skilled/bin/bots.cjs:29-110",
+        ".skilled/crates/bots-tui/src/model.rs:157-174",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md:9, :28",
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:7",
+        "specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:115",
+        "https://docs.temporal.io/evaluate/features/schedules",
+        "https://docs.temporal.io/cli/schedule/",
+        "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/"
+      ]
+    },
+    {
+      "id": "finding-2-8-the-one-routine-defect-the-manual-run-found-is-fixed-and-it-names-a-friction-cla",
+      "text": "The one routine defect the manual run found is fixed, and it names a friction class. BOT-036 and BOT-038 saw the floor refusal surface as `checker-failed` instead of `routine-floor-15-minutes` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md:9]; the 015 fix pass made the installer preflight return the floor refusal by its own name [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:7]. The class is \"a specific refusal hidden behind a generic wrapper name\": the same first-pass run also met `skilled-tree-refused: skilled-tree-is-worktree` and `runner-unresolved` when installing from a worktree [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md:28]. OpenBot's 20-enabled cap was left out by a recorded decision and is not reopened [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:115].",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:38, :107-145",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts:95-99, :155-168",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:38-41, :229",
+        ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:5-12, :45",
+        ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts:5-10, :18",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:120, :700",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:120",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:159",
+        ".skilled/bin/bots.cjs:29-110",
+        ".skilled/crates/bots-tui/src/model.rs:157-174",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md:9, :28",
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:7",
+        "specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:115",
+        "https://docs.temporal.io/evaluate/features/schedules",
+        "https://docs.temporal.io/cli/schedule/",
+        "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/"
+      ]
+    },
+    {
+      "id": "finding-2-1-the-routines-payload-says-nothing-about-time-a-routine-row-carries-what-starts-d",
+      "text": "The Routines payload says nothing about time. A routine row carries `what`, `starts`, `does`, `until`, `untilMetAt`, `failureStreak` and `switch` [SOURCE: .skilled/crates/bots-tui/src/model.rs:157], so the Routines tab cannot show when a routine fires next, when it last ran, how that run ended or whether the last fire stood in for missed slots. The runtime already knows all three: the status module computes a next fire for scheduled rows [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:700], it holds a `lastRun` per bot [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:120], and slot accounting names each fire's slot, its lateness and the slots it stood in for [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:5]. Temporal's schedule CLI has `describe` and `list` beside `pause` and `trigger` (https://docs.temporal.io/cli/schedule/), and a Kubernetes CronJob keeps a history of finished Jobs per schedule (https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/). Joining data the runtime already has into the routines payload is the cheapest high-value routine change.",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:38, :107-145",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts:95-99, :155-168",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:38-41, :229",
+        ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:5-12, :45",
+        ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts:5-10, :18",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:120, :700",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:120",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:159",
+        ".skilled/bin/bots.cjs:29-110",
+        ".skilled/crates/bots-tui/src/model.rs:157-174",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md:9, :28",
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:7",
+        "specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:115",
+        "https://docs.temporal.io/evaluate/features/schedules",
+        "https://docs.temporal.io/cli/schedule/",
+        "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/"
+      ]
+    },
+    {
+      "id": "finding-2-5-there-is-no-retry-policy-and-none-is-needed-a-grep-of-dispatch-ts-runner-ts-and-",
+      "text": "There is no retry policy, and none is needed. A grep of `dispatch.ts`, `runner.ts` and `request-drain.ts` finds no retry count; the drain treats `lease-held` and `awaiting-resume-hold` as transient causes and tries the request again later [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:120]. OpenBot states that the fatigue rule \"is deliberately not a retry policy\" [SOURCE: specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:125]. Ruled out as a recommendation.",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:38, :107-145",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts:95-99, :155-168",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:38-41, :229",
+        ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:5-12, :45",
+        ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts:5-10, :18",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:120, :700",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:120",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:159",
+        ".skilled/bin/bots.cjs:29-110",
+        ".skilled/crates/bots-tui/src/model.rs:157-174",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md:9, :28",
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:7",
+        "specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md:115",
+        "https://docs.temporal.io/evaluate/features/schedules",
+        "https://docs.temporal.io/cli/schedule/",
+        "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/"
+      ]
+    },
+    {
+      "id": "finding-3-3-a-chat-message-gets-no-sign-of-life-until-the-run-ends-each-message-is-one-bot-r",
+      "text": "A chat message gets no sign of life until the run ends. Each message is one bot run [SOURCE: .skilled/bin/bots.cjs:75], a run can last minutes [SOURCE: .skilled/crates/bots-tui/README.md:170], and the Telegram and Slack transports contain no typing action or receipt message (a grep for `sendChatAction` returns nothing). [INFERENCE: based on that grep and on the reply table at channel.ts:740-755 holding no \"received\" line] The Telegram transport does answer a button press on receipt \"so the person's client stops its spinner\" [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts:16], so the pattern is known but not applied to typed chat. An immediate \"received, run <id> started\" line, or a typing action where the platform has one, tells the person the host is alive.",
+      "addedAtIteration": 3,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel.ts:142-182, :740-755",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:5-12",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-approval.ts:4-10",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:4-10",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts:5-20, :289, :554, :747",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts:5, :765, :807",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:5-21, :124, :913-935",
+        ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:5-11",
+        ".skilled/bin/bots.cjs:55, :74-75, :98-107",
+        ".skilled/crates/bots-tui/README.md:126, :170",
+        "https://docs.slack.dev/reference/methods/chat.postMessage/",
+        "https://docs.slack.dev/reference/methods/chat.update/",
+        "https://docs.slack.dev/apis/web-api/rate-limits",
+        "https://docs.bird.com/applications/channels/whatsapp/whatsapps-customer-care-window",
+        "https://developers.secure.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages"
+      ]
+    },
+    {
+      "id": "finding-3-9-a-stale-comment-in-the-whatsapp-module-says-this-build-sends-nothing-so-it-is-re",
+      "text": "A stale comment in the WhatsApp module says \"This build sends nothing, so it is read by no call yet\" about the Graph fetch [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:124], while the same file holds the chunk send path and its rate-limit handling [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:913]. One of the two is out of date; it should be reconciled before any WhatsApp work is planned.",
+      "addedAtIteration": 3,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel.ts:142-182, :740-755",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:5-12",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-approval.ts:4-10",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:4-10",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts:5-20, :289, :554, :747",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts:5, :765, :807",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:5-21, :124, :913-935",
+        ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:5-11",
+        ".skilled/bin/bots.cjs:55, :74-75, :98-107",
+        ".skilled/crates/bots-tui/README.md:126, :170",
+        "https://docs.slack.dev/reference/methods/chat.postMessage/",
+        "https://docs.slack.dev/reference/methods/chat.update/",
+        "https://docs.slack.dev/apis/web-api/rate-limits",
+        "https://docs.bird.com/applications/channels/whatsapp/whatsapps-customer-care-window",
+        "https://developers.secure.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages"
+      ]
+    },
+    {
+      "id": "finding-3-8-conversations-cannot-be-listed-or-searched-bots-chat-id-takes-conversation-name-",
+      "text": "Conversations cannot be listed or searched. `bots chat <id>` takes `--conversation <name>` [SOURCE: .skilled/bin/bots.cjs:74] and each conversation is one append-only file [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:5], but the usage text has no verb that lists a bot's conversations, and the TUI's chat tab picks a bot, not a conversation [SOURCE: .skilled/crates/bots-tui/README.md:126]. A named conversation started from a channel or the CLI is reachable only by remembering its name. A `bots chat <id> --list` read and a conversation picker beside the bot picker is a small addition.",
+      "addedAtIteration": 3,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel.ts:142-182, :740-755",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:5-12",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-approval.ts:4-10",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:4-10",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts:5-20, :289, :554, :747",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts:5, :765, :807",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:5-21, :124, :913-935",
+        ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:5-11",
+        ".skilled/bin/bots.cjs:55, :74-75, :98-107",
+        ".skilled/crates/bots-tui/README.md:126, :170",
+        "https://docs.slack.dev/reference/methods/chat.postMessage/",
+        "https://docs.slack.dev/reference/methods/chat.update/",
+        "https://docs.slack.dev/apis/web-api/rate-limits",
+        "https://docs.bird.com/applications/channels/whatsapp/whatsapps-customer-care-window",
+        "https://developers.secure.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages"
+      ]
+    },
+    {
+      "id": "finding-3-1-every-transport-declares-edit-false-react-false-and-file-false-source-skilled-sk",
+      "text": "Every transport declares `edit: false`, `react: false` and `file: false` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel.ts:149] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel.ts:169]. An approval prompt with buttons therefore stays on screen unchanged after it is answered, and the outcome arrives as a new message, \"Answer ... recorded for item ... The run resumes.\" [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel.ts:741]. A prompt answered from the terminal leaves live-looking buttons in the chat, and a late press gets \"already answered ... from another surface\" [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel.ts:752]. Slack's `chat.update` rewrites a posted message by its `ts` (https://docs.slack.dev/reference/methods/chat.update/). Editing the prompt in place to \"Approved by <actor>\" on Slack and Telegram, where the platform allows it, closes the stale-prompt gap.",
+      "addedAtIteration": 3,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel.ts:142-182, :740-755",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:5-12",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-approval.ts:4-10",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:4-10",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts:5-20, :289, :554, :747",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts:5, :765, :807",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:5-21, :124, :913-935",
+        ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:5-11",
+        ".skilled/bin/bots.cjs:55, :74-75, :98-107",
+        ".skilled/crates/bots-tui/README.md:126, :170",
+        "https://docs.slack.dev/reference/methods/chat.postMessage/",
+        "https://docs.slack.dev/reference/methods/chat.update/",
+        "https://docs.slack.dev/apis/web-api/rate-limits",
+        "https://docs.bird.com/applications/channels/whatsapp/whatsapps-customer-care-window",
+        "https://developers.secure.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages"
+      ]
+    },
+    {
+      "id": "finding-3-7-linking-is-sound-and-needs-no-change-a-one-time-code-valid-five-minutes-source-s",
+      "text": "Linking is sound and needs no change: a one-time code valid five minutes [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel.ts:743], a lock of 300 seconds after five wrong codes [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel.ts:747], a roster that alone decides who may answer [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:6], and approvals refused in group chats [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel.ts:750].",
+      "addedAtIteration": 3,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel.ts:142-182, :740-755",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:5-12",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-approval.ts:4-10",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:4-10",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts:5-20, :289, :554, :747",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts:5, :765, :807",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:5-21, :124, :913-935",
+        ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:5-11",
+        ".skilled/bin/bots.cjs:55, :74-75, :98-107",
+        ".skilled/crates/bots-tui/README.md:126, :170",
+        "https://docs.slack.dev/reference/methods/chat.postMessage/",
+        "https://docs.slack.dev/reference/methods/chat.update/",
+        "https://docs.slack.dev/apis/web-api/rate-limits",
+        "https://docs.bird.com/applications/channels/whatsapp/whatsapps-customer-care-window",
+        "https://developers.secure.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages"
+      ]
+    },
+    {
+      "id": "finding-3-4-nothing-keeps-a-listener-running-bots-channel-listen-channel-runs-one-transport-",
+      "text": "Nothing keeps a listener running. `bots channel listen <channel>` runs \"one transport until stopped\" [SOURCE: .skilled/bin/bots.cjs:106], the schedule verb installs a cron bot's schedule or the queue-drain job only [SOURCE: .skilled/bin/bots.cjs:55], and `channel list` reports linked chats and queued sends, not whether a listener is up [SOURCE: .skilled/bin/bots.cjs:98]. After a reboot or a closed terminal, chat answers and chat messages stop with no signal on any surface. Telegram's long poll needs \"no public URL and no local daemon\" [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts:5], and WhatsApp needs the operator's tunnel as the public side [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:6]. A launchd job per listener, installed by the same installer that already renders plists, plus a listener heartbeat that `channel list`, `status` and the TUI can show, is the largest reliability gain for channels.",
+      "addedAtIteration": 3,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel.ts:142-182, :740-755",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:5-12",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-approval.ts:4-10",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:4-10",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts:5-20, :289, :554, :747",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts:5, :765, :807",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:5-21, :124, :913-935",
+        ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:5-11",
+        ".skilled/bin/bots.cjs:55, :74-75, :98-107",
+        ".skilled/crates/bots-tui/README.md:126, :170",
+        "https://docs.slack.dev/reference/methods/chat.postMessage/",
+        "https://docs.slack.dev/reference/methods/chat.update/",
+        "https://docs.slack.dev/apis/web-api/rate-limits",
+        "https://docs.bird.com/applications/channels/whatsapp/whatsapps-customer-care-window",
+        "https://developers.secure.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages"
+      ]
+    },
+    {
+      "id": "finding-3-6-rate-limits-retries-and-duplicate-protection-are-at-parity-with-platform-rules-s",
+      "text": "Rate limits, retries and duplicate protection are at parity with platform rules. Slack 429 and `ratelimited` are read as retryable with the wait [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts:807], Telegram's `retry_after` is honoured [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts:289], WhatsApp 429 is the one retried 4xx [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:932], and the queue never retries a send whose result is uncertain [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:9]. Slack documents roughly one message per second per channel and a `Retry-After` header on 429 (https://docs.slack.dev/apis/web-api/rate-limits). WhatsApp failed statuses move a delivered entry to failed [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:18]. No gap.",
+      "addedAtIteration": 3,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel.ts:142-182, :740-755",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:5-12",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-approval.ts:4-10",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:4-10",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts:5-20, :289, :554, :747",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts:5, :765, :807",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:5-21, :124, :913-935",
+        ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:5-11",
+        ".skilled/bin/bots.cjs:55, :74-75, :98-107",
+        ".skilled/crates/bots-tui/README.md:126, :170",
+        "https://docs.slack.dev/reference/methods/chat.postMessage/",
+        "https://docs.slack.dev/reference/methods/chat.update/",
+        "https://docs.slack.dev/apis/web-api/rate-limits",
+        "https://docs.bird.com/applications/channels/whatsapp/whatsapps-customer-care-window",
+        "https://developers.secure.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages"
+      ]
+    },
+    {
+      "id": "finding-3-2-slack-replies-are-not-threaded-a-grep-of-channel-slack-ts-for-thread-ts-returns-",
+      "text": "Slack replies are not threaded. A grep of `channel-slack.ts` for `thread_ts` returns nothing, and the capability matrix has no threading key [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel.ts:163]. [INFERENCE: based on the absent `thread_ts` and the eight capability keys listed at channel.ts:143-152] Slack threads a reply when `chat.postMessage` carries the parent's `ts` as `thread_ts` (https://docs.slack.dev/reference/methods/chat.postMessage/). With several bots sharing one direct chat, a run's prompt, its answer receipt and its final tell interleave with other runs; one thread per run keeps question and outcome together.",
+      "addedAtIteration": 3,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel.ts:142-182, :740-755",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:5-12",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-approval.ts:4-10",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:4-10",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts:5-20, :289, :554, :747",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts:5, :765, :807",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:5-21, :124, :913-935",
+        ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:5-11",
+        ".skilled/bin/bots.cjs:55, :74-75, :98-107",
+        ".skilled/crates/bots-tui/README.md:126, :170",
+        "https://docs.slack.dev/reference/methods/chat.postMessage/",
+        "https://docs.slack.dev/reference/methods/chat.update/",
+        "https://docs.slack.dev/apis/web-api/rate-limits",
+        "https://docs.bird.com/applications/channels/whatsapp/whatsapps-customer-care-window",
+        "https://developers.secure.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages"
+      ]
+    },
+    {
+      "id": "finding-3-5-the-whatsapp-transport-has-no-notion-of-the-customer-service-window-a-grep-of-ch",
+      "text": "The WhatsApp transport has no notion of the customer service window. A grep of `channel-whatsapp.ts` for \"window\" and \"template\" returns nothing relevant. [INFERENCE: based on that grep] WhatsApp lets a business send free-form messages only within 24 hours of the person's last message; after that only approved templates go through (https://docs.bird.com/applications/channels/whatsapp/whatsapps-customer-care-window) (https://developers.secure.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages). A routine that tells once a day, or an approval prompt raised overnight, reaches a person who last wrote more than a day ago, and the platform rejects it. The queue would record a refusal with no hint of the cause. Tracking the last inbound instant per linked chat, naming the refusal `whatsapp-window-closed` and optionally falling back to one approved template (\"You have a pending item, reply to open it\") turns a silent miss into a visible state.",
+      "addedAtIteration": 3,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel.ts:142-182, :740-755",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:5-12",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-approval.ts:4-10",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:4-10",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts:5-20, :289, :554, :747",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts:5, :765, :807",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:5-21, :124, :913-935",
+        ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:5-11",
+        ".skilled/bin/bots.cjs:55, :74-75, :98-107",
+        ".skilled/crates/bots-tui/README.md:126, :170",
+        "https://docs.slack.dev/reference/methods/chat.postMessage/",
+        "https://docs.slack.dev/reference/methods/chat.update/",
+        "https://docs.slack.dev/apis/web-api/rate-limits",
+        "https://docs.bird.com/applications/channels/whatsapp/whatsapps-customer-care-window",
+        "https://developers.secure.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages"
+      ]
+    },
+    {
+      "id": "finding-4-4-failure-paths-on-the-screen-leave-the-operator-without-a-next-step-a-timed-out-a",
+      "text": "Failure paths on the screen leave the operator without a next step. A timed-out answer draws no command to re-run it (F105) [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:110], and a read cancelled at quit is classified as a timeout (F030) [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:35]. The answer deadline is 30 seconds [SOURCE: .skilled/crates/bots-tui/src/cli.rs:78], so on a busy host the operator can press `y`, see a timeout and not know whether the answer landed.",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/review-report.md:1-140",
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:33-121",
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/deep-review-findings-registry.json",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/verdicts-activity-screen.csv:1-3",
+        ".skilled/crates/bots-tui/src/cli.rs:78",
+        ".skilled/crates/bots-tui/README.md:105",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:7"
+      ]
+    },
+    {
+      "id": "finding-4-6-small-and-plain-terminals-are-under-served-between-the-size-floor-and-the-mockup",
+      "text": "Small and plain terminals are under-served. Between the size floor and the mockup size, the chat composer, the header flag and the active tab can be hidden (F113) [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:118]; under `--ascii` the frame still draws non-ASCII separators, arrows, ellipsis and box borders (F114) [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:119]; and the README's FLAGS section lists two of the five flags the binary parses (F041) [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:46] [SOURCE: .skilled/crates/bots-tui/README.md:105].",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/review-report.md:1-140",
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:33-121",
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/deep-review-findings-registry.json",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/verdicts-activity-screen.csv:1-3",
+        ".skilled/crates/bots-tui/src/cli.rs:78",
+        ".skilled/crates/bots-tui/README.md:105",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:7"
+      ]
+    },
+    {
+      "id": "finding-4-9-the-013-run-itself-recorded-no-screen-friction-the-activity-and-inbox-scenarios-",
+      "text": "The 013 run itself recorded no screen friction: the activity and inbox scenarios BOT-040 and BOT-041 passed on all turns [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/verdicts-activity-screen.csv:2]. [INFERENCE: based on the scenarios asserting payload keys and exit codes, per the verdict text at verdicts-activity-screen.csv:2-3] The manual run checks contracts, not feel, so the review's P2 rows are the only recorded evidence of screen feel, and no scenario yet drives a long question, a small terminal or a mid-send bot switch.",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/review-report.md:1-140",
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:33-121",
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/deep-review-findings-registry.json",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/verdicts-activity-screen.csv:1-3",
+        ".skilled/crates/bots-tui/src/cli.rs:78",
+        ".skilled/crates/bots-tui/README.md:105",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:7"
+      ]
+    },
+    {
+      "id": "finding-4-2-the-approval-overlay-cuts-a-long-question-and-long-options-to-one-line-f111-sour",
+      "text": "The approval overlay cuts a long question and long options to one line (F111) [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:116]. This is the one place where the operator decides whether a bot may act, so a clipped question means approving text that was not read. It also weakens iteration 1's finding 5: any wider grant scope would be granted from a view that may hide the action. Wrapping the question and the options, with a scroll when they exceed the panel, has to land before any change to grant scopes.",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/review-report.md:1-140",
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:33-121",
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/deep-review-findings-registry.json",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/verdicts-activity-screen.csv:1-3",
+        ".skilled/crates/bots-tui/src/cli.rs:78",
+        ".skilled/crates/bots-tui/README.md:105",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:7"
+      ]
+    },
+    {
+      "id": "finding-4-3-the-chat-tab-carries-four-deferred-defects-that-make-it-feel-unfinished-the-comp",
+      "text": "The chat tab carries four deferred defects that make it feel unfinished: the composer never places the cursor, so typing draws no caret (F110) [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:115]; the bot picker has no window, so the selection can leave the screen (F112) [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:117]; the picker selects by row index, so a status read can change the bot `Enter` chooses (F107) [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:112]; and changing the bot while a send is out draws the send under the other conversation (F106) [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:111]. F107 and F106 can put a message, or its display, on the wrong bot.",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/review-report.md:1-140",
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:33-121",
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/deep-review-findings-registry.json",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/verdicts-activity-screen.csv:1-3",
+        ".skilled/crates/bots-tui/src/cli.rs:78",
+        ".skilled/crates/bots-tui/README.md:105",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:7"
+      ]
+    },
+    {
+      "id": "finding-4-1-the-review-left-123-p2-advisories-deferred-and-names-them-the-starter-for-a-late",
+      "text": "The review left 123 P2 advisories deferred and names them \"the starter for a later packet\" [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/review-report.md:104]. Of the deferred rows in this lineage's share, eleven are things an operator sees on the terminal screen, and they have never been ranked by operator value. The rows below are the ones worth a build phase; the Rust style rows (F125 to F136) are not.",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/review-report.md:1-140",
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:33-121",
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/deep-review-findings-registry.json",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/verdicts-activity-screen.csv:1-3",
+        ".skilled/crates/bots-tui/src/cli.rs:78",
+        ".skilled/crates/bots-tui/README.md:105",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:7"
+      ]
+    },
+    {
+      "id": "finding-4-5-the-screen-can-show-the-wrong-data-for-a-moment-the-first-poll-draws-another-che",
+      "text": "The screen can show the wrong data for a moment. The first poll draws another checkout's activity rows until the status read lands (F109) [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:114], and a payload object without its envelope key reads as an empty list (F108) [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:113], so a contract break looks like \"nothing to do\".",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/review-report.md:1-140",
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:33-121",
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/deep-review-findings-registry.json",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/verdicts-activity-screen.csv:1-3",
+        ".skilled/crates/bots-tui/src/cli.rs:78",
+        ".skilled/crates/bots-tui/README.md:105",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:7"
+      ]
+    },
+    {
+      "id": "finding-4-7-three-deferred-channel-advisories-are-about-who-may-act-from-a-chat-which-makes-",
+      "text": "Three deferred channel advisories are about who may act from a chat, which makes them more than polish: an actor removed from the roster keeps starting runs from a linked chat (F069) [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:74]; a pending link code outlives unlink, so a chat can link to a channel just switched off (F082) [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:87]; and the roster is read, changed and written with no lock (F080) [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:85]. The Telegram inline keyboard is also unbounded in button count (F044) [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:49]. F069 contradicts the link module's own rule that \"only an actor it names may answer from a chat\" [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:7]: answers are gated, chat runs are not.",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/review-report.md:1-140",
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:33-121",
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/deep-review-findings-registry.json",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/verdicts-activity-screen.csv:1-3",
+        ".skilled/crates/bots-tui/src/cli.rs:78",
+        ".skilled/crates/bots-tui/README.md:105",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:7"
+      ]
+    },
+    {
+      "id": "finding-4-8-two-deferred-advisories-make-status-lie-about-a-routine-or-a-conversation-a-gran",
+      "text": "Two deferred advisories make status lie about a routine or a conversation: a grant install over a live schedule drops the job from its record and status reports the bot as not installed (F116) [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:121], and a chat transcript loses an earlier unanswered message's no-reply marker as soon as any later bot reply lands (F028) [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:33].",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/review-report.md:1-140",
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md:33-121",
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/deep-review-findings-registry.json",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/verdicts-activity-screen.csv:1-3",
+        ".skilled/crates/bots-tui/src/cli.rs:78",
+        ".skilled/crates/bots-tui/README.md:105",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:7"
+      ]
+    },
+    {
+      "id": "finding-5-1-correction-to-iteration-2-finding-4-a-failed-routine-run-is-not-silent-it-is-rep",
+      "text": "Correction to iteration 2, finding 4: a failed routine run is not silent, it is repeated. `resolveDeliveryEntries` sends a failed run \"to the failure override when one is declared\", else to the declared targets [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:148] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:163], and the runner calls it for every terminal record with no streak input [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:462]. A bot with a delivery target therefore sends one failure message per failed fire, up to nine before the fatigue stop at ten [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:38], where OpenBot posts \"exactly one message\" on \"the first failure after a success, not every failure\" [SOURCE: specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:120]. A `local-only` bot sends nothing at all [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:163]. The gap is the missing first-failure-after-success rule: it would cut eight repeat messages for a bot with a target and is the natural place to raise one notice for a bot without one. [INFERENCE: that no later step drops the repeats, based on the queue's idempotency key being per run, channel-queue.ts:5-8]",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:146-166",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:462",
+        ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts:57, :215-226",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:124, :850, :950",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel.ts:183-192, :630, :671",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts:17",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:38",
+        ".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts:32",
+        ".skilled/crates/bots-tui/README.md:63-68",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:120",
+        "https://core.telegram.org/bots/faq",
+        "https://kiwix.lema.org/stackoverflow.com_en_all_2023-11/questions/34087808/telegram-bot-and-the-method-getupdates"
+      ]
+    },
+    {
+      "id": "finding-5-4-every-opportunity-has-a-test-seam-for-its-first-acceptance-check-the-crate-has-i",
+      "text": "Every opportunity has a test seam for its first acceptance check. The crate has integration targets for keys and rendering, panes, chat, the answer flow, the CLI client and a pty smoke test [SOURCE: .skilled/crates/bots-tui/README.md:63], driven by a fake bots CLI [SOURCE: .skilled/crates/bots-tui/README.md:68]. The runtime has one vitest file per module, including `delivery.vitest.ts`, `cron-translator.vitest.ts`, `channel-conformance.vitest.ts` and `installer.vitest.ts` [SOURCE: .skilled/skills/system-skilled-bots/runtime/README.md:1]. [INFERENCE: file names read from a directory listing of runtime/tests; the README citation anchors the folder, not each file] Plan seeds can therefore name a concrete failing test as the first acceptance check instead of a manual observation.",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:146-166",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:462",
+        ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts:57, :215-226",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:124, :850, :950",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel.ts:183-192, :630, :671",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts:17",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:38",
+        ".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts:32",
+        ".skilled/crates/bots-tui/README.md:63-68",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:120",
+        "https://core.telegram.org/bots/faq",
+        "https://kiwix.lema.org/stackoverflow.com_en_all_2023-11/questions/34087808/telegram-bot-and-the-method-getupdates"
+      ]
+    },
+    {
+      "id": "finding-5-3-listener-liveness-is-already-on-disk-each-channel-has-a-listen-lease-file-source",
+      "text": "Listener liveness is already on disk. Each channel has a listen lease file [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel.ts:630] that the listener takes and holds [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel.ts:671]. `channel list` and the status payload could report \"listener up since\" or \"no listener\" from that lease without a new store, which lowers the cost of the listener-health half of iteration 3's finding 4. The cost of downtime is platform-dependent: Telegram confirms updates by offset and returns the earliest unconfirmed ones on the next poll (https://core.telegram.org/bots/faq), and secondary sources quoting the Bot API put the retention at 24 hours (https://kiwix.lema.org/stackoverflow.com_en_all_2023-11/questions/34087808/telegram-bot-and-the-method-getupdates); the official method page was not reached this iteration, so the 24 hour figure is unverified. Slack acknowledges an envelope only after the seen record is written [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts:17].",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:146-166",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:462",
+        ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts:57, :215-226",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:124, :850, :950",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel.ts:183-192, :630, :671",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts:17",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:38",
+        ".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts:32",
+        ".skilled/crates/bots-tui/README.md:63-68",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:120",
+        "https://core.telegram.org/bots/faq",
+        "https://kiwix.lema.org/stackoverflow.com_en_all_2023-11/questions/34087808/telegram-bot-and-the-method-getupdates"
+      ]
+    },
+    {
+      "id": "finding-5-5-rank-order-by-value-against-cost-fixed-for-the-synthesis-small-and-high-first-wr",
+      "text": "Rank order by value against cost, fixed for the synthesis. Small and high first: wrap the approval overlay (F111), fix the chat tab's four defects, gate chat runs on the roster (F069), collapse repeat failure messages, add time and history to the routines payload, add `Enter` drill-in, list filter, refresh key and `j`/`k`. Medium cost and high value next: a kept-alive listener with health, a command-carrying palette with operator verbs, in-place prompt edits and a chat receipt. Then the WhatsApp window state, a schedule preview, several cron starts, Slack threading and a conversation list. A bounded standing grant is ranked last: it is the only item that changes what an approval means, it depends on the overlay fix, and the ladder's later rungs are marked as having no store [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts:32]. [INFERENCE: the ordering is a judgment from the evidence of iterations 1 to 4; an operator's own priority for channels over the screen would move the listener item up]",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:146-166",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:462",
+        ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts:57, :215-226",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:124, :850, :950",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel.ts:183-192, :630, :671",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts:17",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:38",
+        ".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts:32",
+        ".skilled/crates/bots-tui/README.md:63-68",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:120",
+        "https://core.telegram.org/bots/faq",
+        "https://kiwix.lema.org/stackoverflow.com_en_all_2023-11/questions/34087808/telegram-bot-and-the-method-getupdates"
+      ]
+    },
+    {
+      "id": "finding-5-2-resolution-of-iteration-3-finding-9-the-whatsapp-send-path-is-live-the-adapter-s",
+      "text": "Resolution of iteration 3, finding 9: the WhatsApp send path is live. The adapter's `send` posts each chunk through `postChunk` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:950] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:850], and the capability matrix declares `sendText: true` for WhatsApp [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel.ts:184]. The comment \"This build sends nothing\" [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:124] is stale. The customer service window finding therefore applies to real traffic.",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:146-166",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:462",
+        ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts:57, :215-226",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:124, :850, :950",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel.ts:183-192, :630, :671",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts:17",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:38",
+        ".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts:32",
+        ".skilled/crates/bots-tui/README.md:63-68",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:120",
+        "https://core.telegram.org/bots/faq",
+        "https://kiwix.lema.org/stackoverflow.com_en_all_2023-11/questions/34087808/telegram-bot-and-the-method-getupdates"
+      ]
+    }
+  ],
+  "ruledOutDirections": [
+    {
+      "id": "ruled-out-51f58d46189e",
+      "text": "A separate graphical or desktop surface for discoverability: outside the frozen decisions, not considered.",
+      "contentHash": "51f58d46189e",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-e3c120285eba",
+      "text": "Mouse support as a discoverability answer: none of the compared tools lean on it for their core flows, and the crate turns on no mouse mode in `terminal.rs`; not pursued.",
+      "contentHash": "e3c120285eba",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-54a2426d3dcd",
+      "text": "The Codex approval-prompt option list (\"don't ask again\") could not be confirmed from a primary page in one search; the claim was narrowed to \"approval is a policy\" which the official page supports.",
+      "contentHash": "54a2426d3dcd",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-a4719e2b3549",
+      "text": "A retry policy for routine runs: OpenBot rejects it by design and the drain already re-tries transient causes.",
+      "contentHash": "a4719e2b3549",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-6d694df1c14d",
+      "text": "Automatic backfill of missed slots: contradicts both products' stated rule.",
+      "contentHash": "6d694df1c14d",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-014b1031d3be",
+      "text": "Bot-authored routines (`create_routine` from chat) and goals with event subscriptions: a bot would schedule or wake work, which the charter forbids.",
+      "contentHash": "014b1031d3be",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-2454a1e5e04d",
+      "text": "systemd `list-timers` column semantics could not be confirmed from a primary page in one search; the comparison was made with Temporal and Kubernetes instead.",
+      "contentHash": "2454a1e5e04d",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-de45bc090feb",
+      "text": "The 20-enabled cap: left out by a recorded 002 decision.",
+      "contentHash": "de45bc090feb",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-e4ecf2256399",
+      "text": "File and image sending as a near-term gap: no friction evidence in the 013 run or the 015 review.",
+      "contentHash": "e4ecf2256399",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-f99bbbd4b147",
+      "text": "Group-chat approvals and bots posting to shared channels: refused by design (M16) and outside the charter where another bot would be the reader.",
+      "contentHash": "f99bbbd4b147",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-91434efc054b",
+      "text": "OpenBot's `docs/` hold no channel threading or acknowledgement rule to compare with; its chat surface is its own web app, so the platform docs were the comparison source.",
+      "contentHash": "91434efc054b",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-49b307ba072c",
+      "text": "The Telegram half of one combined web search returned nothing; Telegram claims in this iteration rest on the product source only.",
+      "contentHash": "49b307ba072c",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-cc3c8ffded3a",
+      "text": "Re-ranking advisories outside this lineage's share (CLI, approvals logic, memory, skills).",
+      "contentHash": "cc3c8ffded3a",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-6cabc9f9a86d",
+      "text": "The fix ledger carries no finding text, only the file and class; titles had to be read from the registry JSON.",
+      "contentHash": "6cabc9f9a86d",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-bef43c689fa3",
+      "text": "The Rust style advisories F125 to F136 as improvement opportunities: they change no operator outcome.",
+      "contentHash": "bef43c689fa3",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-60cb775e9427",
+      "text": "\"Failures are silent until fatigue\" as stated in iteration 2: replaced by finding 1.",
+      "contentHash": "60cb775e9427",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-7891a76f0168",
+      "text": "A new store for listener health: the lease file already exists.",
+      "contentHash": "7891a76f0168",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-0ea567ade5a0",
+      "text": "None this iteration.",
+      "contentHash": "0ea567ade5a0",
+      "addedAtIteration": 5
+    }
+  ],
+  "rejectedPatterns": [],
+  "rejectedPatternIndex": {
+    "maxEntries": 100,
+    "fuzzyThreshold": 0.85,
+    "entries": []
+  },
+  "rejectedPatternWarnings": [],
+  "suppressedCandidates": [],
+  "minIdeaObservations": 2,
+  "observedIdeas": [],
+  "promotedIdeas": [],
+  "suppressedIdeas": [],
+  "blockedStopHistory": [],
+  "graphConvergenceScore": 0,
+  "graphDecision": null,
+  "graphBlockers": [],
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": "",
+    "activePivotId": null,
+    "activeSourceIteration": null
+  },
+  "metrics": {
+    "iterationsCompleted": 5,
+    "openQuestions": 0,
+    "resolvedQuestions": 3,
+    "carriedForwardOpenQuestions": 0,
+    "keyFindings": 38,
+    "sourceFindings": 38,
+    "rejectedPatterns": 0,
+    "suppressedCandidates": 0,
+    "observedIdeas": 0,
+    "promotedIdeas": 0,
+    "suppressedIdeas": 0,
+    "convergenceScore": 0.6,
+    "coverageBySources": {
+      "code": 48,
+      "core.telegram.org": 1,
+      "developers.openai.com": 1,
+      "developers.secure.facebook.com": 1,
+      "docs.bird.com": 1,
+      "docs.slack.dev": 3,
+      "docs.temporal.io": 2,
+      "k9scli.io": 1,
+      "kiwix.lema.org": 1,
+      "kubernetes.io": 1,
+      "manpages.debian.org": 1,
+      "other": 35,
+      "sources.debian.org": 1,
+      "textual.textualize.io": 1
+    },
+    "completedPivots": 0,
+    "failedPivots": 0,
+    "pivotOverrides": 0
+  },
+  "frontier": {
+    "nodes": [
+      {
+        "nodeId": "F-1-001",
+        "parentId": "root",
+        "depth": 1,
+        "scope": ".skilled/crates/bots-tui, web search on comparable terminal UI tools",
+        "question": "How do comparable terminal UI tools and agent consoles (lazygit, k9s, gitui, btop, Textual and Ratatui apps, agent TUIs) handle navigation, discoverability, live status and inline approval, and which of those patterns would most improve the bots-tui terminal screen after the parity build?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 1
+      },
+      {
+        "nodeId": "F-1-003",
+        "parentId": "root",
+        "depth": 1,
+        "scope": ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts, .skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts, specs/system-skilled-bots/context/OpenBot-main/docs/routines.md, web search on agent schedulers",
+        "question": "How do OpenBot routines and comparable agent schedulers and job runners handle schedule authoring, run history, retries, pause and resume and missed-run catch-up, and what routine logic improvements does skilled bots still lack?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 2
+      },
+      {
+        "nodeId": "F-1-005",
+        "parentId": "root",
+        "depth": 1,
+        "scope": ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts, .skilled/skills/system-skilled-bots/runtime/lib/channel.ts, .skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts, .skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts, .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts, web search on chat bot frameworks",
+        "question": "How do OpenBot conversations and comparable chat bot frameworks for Slack, Telegram and WhatsApp handle threading, delivery receipts, rate limits, linking and offline replies, and which conversation and messaging channel improvements matter most for skilled bots?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 3
+      }
+    ],
+    "stats": {
+      "total": 3,
+      "open": 0,
+      "active": 0,
+      "answered": 3,
+      "blocked": 0,
+      "exhausted": 0,
+      "abstained": 0,
+      "pruned": 0
+    },
+    "activeNodeId": null,
+    "budget": {
+      "depth1": {
+        "allotted": 2.5,
+        "spent": 3
+      },
+      "depth2": {
+        "allotted": 1.75,
+        "spent": 0
+      },
+      "depth3": {
+        "allotted": 2.5,
+        "spent": 0
+      }
+    }
+  },
+  "corruptionWarnings": [],
+  "inboxPath": "/Users/michelkerkmeester/worktrees/public/595-openbot-016-research-run/specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/001-app-and-logic-improvements/research/lineages/fable/inbox.jsonl",
+  "inboxWarnings": [],
+  "status": "COMPLETE",
+  "advisoryEvents": [],
+  "strategyWarnings": []
+}

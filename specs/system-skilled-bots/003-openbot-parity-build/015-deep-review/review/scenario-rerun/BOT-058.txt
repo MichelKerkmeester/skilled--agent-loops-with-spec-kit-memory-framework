@@ -1,0 +1,26 @@
+# scenario: .skilled/skills/system-skilled-bots/manual-testing-playbook/channels/queue-unknown-not-retried.md
+# started: 2026-11-29T14:40:14Z
+# ppid: 4850
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.rhhhkBEB9k
+bots: secret signal stored (file)
+exit=0
+exit=0
+bots: signal link code 199352, valid for 5 minutes
+exit=0
+port=8080
+bots: channel signal: send-86ff1525cd9f471def626fce1daa9feb is unknown: the send may have landed, so it is not retried
+bots: channel signal: send-86ff1525cd9f471def626fce1daa9feb unknown
+exit=1
+       1
+1
+       1
+exit=0
+       1
+signal enabled secret signal linked 1 queued 0
+exit=0
+1
+1
+desktop telegram slack signal whatsapp
+count=5
+# block-exit: 0
+# finished: 2026-11-29T14:40:20Z

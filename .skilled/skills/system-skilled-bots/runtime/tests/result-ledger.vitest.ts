@@ -1,3 +1,12 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Run Result Ledger Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// The run result ledger stores one result event per run key, replays a re-send
+// of the same event and refuses a second, different result under that key. It
+// retries a failed write with the same event object and refuses to bind a
+// checkout that has no commit.
+
 import { join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';

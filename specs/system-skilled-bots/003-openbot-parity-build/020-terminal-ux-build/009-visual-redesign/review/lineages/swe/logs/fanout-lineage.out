@@ -1,0 +1,304 @@
+I'm dispatched as a detached fan-out lineage executor for the deep-review workflow. Let me start by reading the skill contract, workflow YAML, and the lineage's current state.
+
+The lineage directory is fresh (ledgers + scope file exist, no state files yet). Let me map the workflow steps and read the key inputs.
+
+Let me get the full step map and read the phase sections of the YAML.
+
+A prior `swe` lineage was archived — this is a fresh restart. The coverage DB env is already bound to the lineage's `graph-db`. Let me check the parent review dir and the gateway's expectations.
+
+The archived run gives me the exact working shapes. Let me check the remaining .work files and the archived strategy/iteration format.
+
+Lock acquired (pid 268). Let me check what executor field the archived lineage config carried and what verify-iteration requires.
+
+Config written. Now the run-open event through the gateway (step_create_state_log).
+
+Run initialized in the ledger (sequence 1, projection refreshed). Now the findings registry and strategy file.
+
+Now the strategy file — modeled on the template and the prior run's well-formed version.
+
+Now seed the coverage graph — FILE nodes per scope file, SLICE nodes per grouping, COVERS edges.
+
+Graph seeded (66 nodes / 58 edges). phase_init complete. Now I'll write the graph-event builder helper (mirroring the proven baseline) inside `.work/`, then start the loop.
+
+Now render the iteration-1 prompt file, then perform the review inline.
+
+Now performing iteration 1 inline — correctness dimension. Let me survey the review target docs.
+
+Core packet docs read. Now goal.md, implementation-summary.md, evidence/review.md, and visual-spec.md structure — plus running the read-only REQ check commands the docs themselves name.
+
+Strong signal: REQ checks pass (4/12/7/58/58/19, tail `Pending`, 41 DV rows, Base `ce58a78e8d9`, 87 before PNGs). Two prior findings still live: `plan.md:42` pins stale `5642c84f779` and `tasks.md:36` keeps the machine-local `L=` path. Let me verify the crate-side measured claims.
+
+Crate-side premises confirmed: `theme.rs` palette, `saturating_sub(7)` at both sites, 12 `REVERSED` sites, no `vr_` tests, no `sidebar.rs`, and `model.rs` `LastRun` lacks `dispatchedAt`/`exitReason`/`exitClass` that the status fixture holds — VR-14's premise is accurate. Note: `LastRun`'s `at`/`outcome` fields don't exist in the fixture's `lastRun` keys — worth a look. Now checking visual-spec.md section 11.3 item count and compare.html `src=` resolution.
+
+Section 11.3 names exactly four items — T007's "four key items" is correct; review.md's `v2-3` "three items" is a historical row reconciled by `v3-17` adding the fourth (ruled out, not a finding). Let me verify which before-set `design/mockups/before/` actually holds — the limitation text names `5fef2225ede` but T018 retook at `f34615e45da`.
+
+All 25 `mockups/before/` PNGs are byte-identical to `captures/before/emulated/` (the `f34615e45da` set) — the limitation text naming `5fef2225ede` is stale. One more check on the `lastRun` shape: which row kinds carry the rich keys vs `at`/`outcome`.
+
+Bot-row `lastRun` is a different shape than routine `LastRun` — let me confirm the routine fields are real and the bot struct ignores `lastRun` today.
+
+`StatusRow` has no `last_run` field — VR-14's premise holds exactly (payload carries it, model ignores it, row adds it). Ruled out. Last check: is `$L` (suite-lock path) actually referenced anywhere, or dead-but-nonportable?
+
+`.state` is gitignored and `suite-lock.sh` doesn't exist in this worktree — the P0 gate (REQ-012/AC-012/CHK-006) can only run on the coordinator's main checkout, and `$L` is dead-but-nonportable. Confirmed finding. I have my finding set; now the iteration file template contract.
+
+Template contract confirmed. Let me check the proven archived iteration file + delta shape, then write iteration-1 artifacts.
+
+The archived delta gives me the proven shape — and notes the archive used `iteration-001.md` naming. Let me check what `verify-iteration.cjs` requires exactly and look at the archived iter-record for field parity.
+
+The archived narrative starts with `# Review Iteration 001`, not `DEEP-REVIEW`. Let me check what verify-iteration actually requires in the narrative vs the state record.
+
+The archive's shape is proven. Let me check `build-graph-event.cjs` and the reducer's delta expectations before writing artifacts.
+
+Let me check the seeded node id format so `graphEvents` edges reference real node ids.
+
+Node ids confirmed (`FILE:<path>`, `SLICE:<name>`). Writing the three iteration-1 artifacts now — narrative, delta, and gateway record.
+
+Now append the iteration record through the gateway, then run the verification step.
+
+Append committed (seq 3, projection refreshed). Let me pull the exact loop-phase step commands from the YAML, then run verify-iteration.
+
+Running verify-iteration for iteration 1.
+
+Iteration 1 verified. Checking how claim adjudication is recorded — whether the archived run appended an event for it.
+
+Zero new P0/P1 → adjudication is vacuous-pass. Writing the event and appending, then reducer + upsert.
+
+Reducer registered 5 findings. Now the graph upsert for iteration-1 events.
+
+Iteration 1 closed — 5 findings registered, graph upserted (9 nodes/15 edges). Moving to iteration 2: lock refresh + convergence check first.
+
+Convergence: CONTINUE (policy max-iterations), graph blocked only on uncovered dimensions — expected. `checklist_evidence` is an unfinished core protocol to raise later. Appending the graph event, refreshing the lock, and rendering prompt 2.
+
+Lock refreshed. Rendering prompt-2 and starting the security pass — checking `build.py` (untrusted frame text → ANSI/HTML), `model.rs` parse safety, and `pty_smoke.rs` byte handling.
+
+`build.py` escapes all interpolated HTML fields and uses list-form `subprocess.run` — clean. Checking whether frame `id`/`before` fields are sanitized before use as file paths (traversal risk).
+
+`id`/`name`/`before` go straight into `os.path.join` with no allowlist — traversal-shaped write if frame text is ever machine-generated. Checking `cols`/`rows`/`caret` parsing and then the crate-side parse/pty surfaces.
+
+`build.py` validation is strict for `cols`/`rows`/`caret`/`light` and role tags are regex-locked — only the path fields lack an allowlist. Now checking the app side: does `app.rs`/`main.rs` exec commands from payload-derived values, and does any frame text draw a bot-to-bot surface (D7)?
+
+PTY shim uses `serde_json::to_string` for path quoting — clean. `cli.rs` spawns from config, not payloads. Checking `render_sfmono.py` for the same path-handling class before writing up iteration 2.
+
+Important: the sibling's `run-meta.txt` says `5fef2225ede` — but that's 008's own set. Let me check the packet's own `captures/before/` metadata — T018 claims it was retaken at `f34615e45da`.
+
+`captures/before/run-meta.txt` reads `Head: f34615e45da` — self-consistent; the stale text is only in the limitation (F4 stands). Scanning frames.md for directive-like embedded content, then writing iteration-2 artifacts.
+
+Clean scan — 58 frame fences, markers well-formed, no embedded directives. Iteration 2 has one new finding. Checking the registry's id convention before writing artifacts.
+
+Registry uses `findingId` — next is `R2-P2-006`. Writing iteration-2 artifacts: prompt, narrative, delta, record.
+
+Iteration 2 closed (1 orphan edge — `build.py` isn't a scope FILE node; harmless). Iteration 3 — traceability. Lock refresh + convergence first.
+
+`stop_decision` is top-level — my earlier read was wrong level. Rechecking:
+
+CONTINUE — missing: traceability, maintainability. `checklist_evidence` still unfinished; I'll drive it to pass this iteration. Rendering prompt-3 then running the full traceability sweep.
+
+All 58 M-ids cited and present. Fixing prompt-3 counts, then the deep cross-reference sweep.
+
+VR test names consistent (spec.md is the single copy — 29 names), DV ids all defined, CC-01..18 all defined and citations resolve. Now resolving the nine lifted Orca paths in §16 against the pinned source.
+
+All 53 Orca citations resolve in-range. Spot-checking three for content match, then mapping Breaks cells to real files.
+
+Orca line contents match their claims (hue values at 165/169/173 = amber/question/red roles; status shapes comment; tile colour constant). The "unresolved" list is subdirectory paths my roots didn't cover — verifying directly.
+
+All test files, sibling specs, and decision-record exist — but `rg` finds no `Q07[5-8]` rows in `decision-record.md` while spec D1/D3 cite `(Q076)`/`(Q077)` — forward references pending T009. Verifying the last cross-ref paths, then writing iteration-3 artifacts.
+
+Parent docs consistently say "eight children" — the ninth child's parent-registration is deliberately deferred to Phase 1b (spec:103 names it). Quick check that PD-5/PD-6/OX-13 resolve, then writing iteration-3 artifacts.
+
+My `rg -rn` typo replaced `OX-13` with "n" in output — the refs exist. Checking where OX-13 is defined (should be 020.001's decisions):
+
+All references resolve — OX-13 is self-defined in the packet's `research.md:188`. Iteration 3: one P2 (forward-referenced parent state). Writing artifacts.
+
+Iteration 3 closed — 7 findings. Iteration 4: maintainability. Refresh lock, convergence, then the pass — including REQ-011's packet-copy diffs (read-only) and a dry parse of all 58 frames.
+
+Only `maintainability` remains uncovered; core protocols finished. Running the maintainability checks.
+
+All 58 frames parse cleanly, REQ-011 copies identical, sizes match the named grid set — but ~130 distinct raw `#hex/#hex` role pairs are embedded in frames. The tile blue `#b3dbf4` appears alongside near-identical variants `#b1d9f2`/`#b2d9f2` — possible palette drift the grammar permits. Let me check which elements those pairs decorate.
+
+The `▀` tile cells show real drift — the pinned tile colour `#b3dbf4` vs off-palette `#b1d9f2`/`#b2d9f2`/`#b9e2fb`. Quantifying before I call it:
+
+Those `▀` cells form a pixel-art avatar mosaic in one frame region — let me see which frame that is.
+
+That mosaic is inside **M29 first-run-mascot** — the declined frame, so it's mascot pixel art, not tile drift. Let me confirm the band hex pairs outside M29 are only the spec'd pairs, and check the "28 rows" claim.
+
+Band pairs are disciplined — only the 4 spec'd pairs outside M29. Now the "28 rows" claim — tasks.md is at packet root, not `tasks/`:
+
+28 TX rows confirmed exactly. Checking the packet's own 20-row claim and whether `design/mockups/` has operability docs:
+
+REQ-016 is absent from tasks.md — checking whether it exists in spec.md:
+
+REQ-016 is the only REQ with no task or CHK coverage — T101 writes the Orca notices section but verifies under REQ-008. Checking REQ-020/021 bindings to complete the picture:
+
+REQ-020/021 covered by T020/T119/T021. **Iteration-4 finding**: REQ-016 has zero task-layer coverage — T101 implements it under REQ-008's verify tag, and no CHK row carries its check; only the AC-016 closeout row backstops it. P2. Let me pull the iter-3 record shape to mirror:
+
+Shape confirmed. Writing iteration-4 artifacts — prompt, narrative, delta:
+
+Verified. Claim adjudication, reducer, then graph upsert:
+
+8 open findings registered. Graph upsert for iteration 4:
+
+Nodes/edges take inline JSON, not paths:
+
+Edges need `sourceId`/`targetId` keys. Re-running with the corrected shape (the finding→file edge already landed via state-log derivation):
+
+Iteration 4 closed — 8 open findings, all dimensions covered. Iteration 5: **frame/mockup-vs-spec consistency** (operator focus 2) — .txt frames vs visual-spec rules, plus opening PNGs.The warning is a false positive — the iterations item was updated in place, not removed. Continuing to iteration 5.
+
+All dimensions covered. Rendering prompt-5, then the consistency pass — pick representative .txt frames and check against visual-spec chrome rules:
+
+M01 renders sidebar+detail with a `│` divider. Checking whether the spec mandates that divider, and the rest of the frame:
+
+M01 matches spec (divider at col 31 per §123, `┬` junction per §96, 5-row chrome, two footer rows). Checking a phone frame and a chat/composer frame:
+
+Phone frames consistent with spec (collapsed tabs per §190, bare composer row, numbered approval options). Now opening PNGs to verify rendered output matches .txt:
+
+Both PNGs render the spec faithfully — `▌` edge mark, blue initial tiles, band only behind operator turns, collapsed phone tabs. Checking a light-theme frame + the mockups.md inventory table vs actual files:
+
+Wrong doc path — the frame inventory is visual-spec.md's M-table. Comparing that table against files:
+
+Spec table splits id/name into columns — extracting pairs properly:
+
+All 58 id↔name pairs match. Verifying spec-table sizes against actual frame dims:
+
+All 58 frames match declared spec sizes. Opening the light-theme PNG to verify the light band renders:
+
+M18 light theme renders correctly — dark text on white, tiles and `▌` mark correct. This pass is clean: 58/58 id↔name pairs, 58/58 sizes, PNGs match spec. No new findings — writing artifacts:
+
+No new findings — minimal upsert to register iteration 5's coverage in the graph:
+
+Iteration 5 closed. Iteration 6: **Orca mobile terminal — grids, key bytes, taps, keyboard** (focus 5). Refresh + convergence, then read §11 and its Orca mobile sources:
+
+Verifying §11.1's load-bearing claims against the Orca source — byte encodings and key lists first:
+
+Grid, font, modifiers, floor all verified. Now the byte encodings and dock key lists:
+
+Byte encodings verified (Alt=ESC prefix, arrows CSI A-D, ⌫=7f, app-mode SS3). Checking PgUp/Home/End, the More-key inventory, and whether the crate ever sets application cursor mode:
+
+query-reply.ts mentions OSC 7501 — checking whether §11.1's "only OSC handler is 52" is accurate:
+
+query-reply.ts also installs an OSC 7501 responder (lines 69-79) — the spec's "only OSC handler is 52" may be imprecise. Checking if it's actually wired:
+
+The `rg -rn` typo again — but the hits are real: `attachProgramStatusQueryReplies` IS wired via terminal-init.ts. So the phone answers OSC 7501 too, contradicting "only OSC handler is 52". Checking bots-tui's own OSC usage:
+
+bots-tui writes only OSC 2 (app.rs:104) — design conclusion holds, but "only OSC handler is 52" misses the OSC 7501 responder. Checking the last claim — 32-arrow drag:
+
+Verified — `buildTuiScrollInput` caps at 32 arrows (mouse-input-encoding.ts:245-251). **Iteration-6 finding**: spec:272's "only OSC handler is 52" misses the OSC 7501 responder wired via terminal-init.ts. Writing artifacts:
+
+Found it — the evidenceRefs array closed with `}` instead of `]`. Fixing:
+
+My fix removed the wrong `]`. Rebuilding the record cleanly via json.dumps:
+
+Iteration 6 closed — 9 open findings. Iteration 7: **sibling collisions + 020-parent decisions** (focus 6):
+
+Reading the parent's shared-files table and each sibling's scope to map file-collision surface:
+
+Parent's shared-files table covers 001-008 only — 009's rows pending T007 (already R3-P2-007). Checking sibling Waits-for lines and whether 001 is still open to absorb §11.3's key items:
+
+Sibling wait chains are coherent. Checking 009's own wait declaration and 008's merge status:
+
+008 stays "In Progress" until after 020.007 — its harness/before-set merge (5fef2225ede) is what 009's "after 020.008 merges" waits on. One open question: §11.3 delegates phone key changes to 001's delta, but 001 writes no product keys — checking who implements them:
+
+Four items confirmed for 001's delta. One checkable premise: "Tab is free in the key map today" — verifying against keys.rs:
+
+Tab is free — premise verified. Iteration 7 is a clean pass: wait chains, PD amendments, and 008's non-circular merge ordering all coherent (the parent-registration gap is already R3-P2-007). Writing artifacts:
+
+Iteration 7 closed. Iteration 8: **acceptance/goal criteria that can fail** (focus 7) — auditing every AC row's verify command for correctness:
+
+Auditing the AC rows that could fail for the wrong reason — running the current-state checks that are runnable today: playbook validator, AC-021's screenshot dir, review.md fail rows:
+
+AC-007's mechanics check out (v2 pass row exists; v3 revise row correctly keeps it Unmet). Checking AC-009's `Build base:` convention against implementation-summary.md and AC-006/AC-020's line-format expectations:
+
+AC-009's `Build base:` mechanism is coherent (T100 writes it; check fails closed). Now goal.md's durable criteria:
+
+Goal criteria are coherent and fail-closed. Spot-checking the four CHK rows not yet seen (001, 002, 011, 014):
+
+All live checks pass — CHK-011 clean, scratch correct, 87 before PNGs. Iteration 8 finds no new defects; the two gate-layer gaps were already found (R1-P2-002, R4-P2-008). Writing artifacts:
+
+Iteration 8 closed. Iteration 9: **Claude-Code-shape fidelity + Anthropic-mark check** (focus 3):
+
+Decision changed to **STUCK_RECOVERY** — two consecutive zero-finding iterations tripped the stuck detector. Checking what it requires:
+
+All gates pass; this signals saturation rather than blocking. Let me check what the workflow prescribes for `stuckRecovery` — one recovery iteration or an immediate stop:
+
+The `rg -rn` mangling again — but the contract is clear: `stuckRecovery` is a legal frozen stop reason. Checking the YAML's prescribed action on STUCK_RECOVERY:
+
+Recovery protocol is clear: append a `stuck_recovery` event, then run one **escalate-severity** recovery iteration (P0/P1 hunt). If it finds only P2/nothing and all dimensions are covered → exit to synthesis with `stopReason:"stuckRecovery"`. Appending the event, then hunting:
+
+Canonical stem is `deep_review.recovery_started` with `fromIterationId`/`targetDimensionId`/`normalizedStopReason`. Fixing:
+
+All `recovery_started` fields are required including `priorTailDigest` (64-hex) and `originatingPauseEventId`. Checking how the YAML normally emits this event:
+
+Now I have the exact template. Computing `priorTailDigest` (sha256 of the state log) and appending:
+
+Recovery event committed (seq 27). Now the recovery iteration — escalate-severity hunt. Highest-yield checks: task-order vs mandated build order severity, the Enter-on-inbox and prompt-cursor claims, and Activity-read gating:
+
+The divergence is real: spec wants VR-14 after VR-07/before VR-08, but tasks order it T114 (after T113/VR-13). Checking whether VR-08's tests assume VR-14's sidebar exists — that decides P1 vs P2:
+
+The W4 wave row (tasks.md:122) binds "the order of visual-spec.md section 16" — execution order is preserved despite T-numbering, so R1-P2-003 stays P2. Now the Enter/prompt-cursor and Activity-gating claims:
+
+Enter-with-cursor-None does nothing (state.rs:3023) — §11.3 verified. Two more escalate checks: the fs_09 merge claim and Anthropic marks in frames:
+
+fs_09 claim verified exactly (absent at base, present at merge). Checking VR-08's Breaks column and whether `Claude:` annotations leak into rendered output:
+
+Annotations don't render into .txt/.ans — clean. One last escalate check: map frame role letters to spec's 7 named roles via build.py's ROLES:
+
+Roles map cleanly to spec semantics (`w`=`#be8104` working hue per v2-6, `t`=tile `fg16/bg153` matching §76's indexed tier exactly). **Recovery result: no P0/P1 upgrades** — every strong claim re-verified. Per protocol, all dimensions covered → exit to synthesis after this iteration. Writing iteration-9 artifacts:
+
+Iteration 9 closed. Recovery found only P2s with all dimensions covered — the legal stop is `stuckRecovery`. Moving to terminal gates + synthesis.
+
+All 3 terminal gates pass. Appending the recorded event — checking its required data fields first:
+
+`stuckRecovery` isn't in this stem's stopReason enum — checking what the YAML actually appends for terminal gates:
+
+Per YAML:1341, `terminal_stop_reason` maps to `"converged"` for a stuckRecovery stop. Appending the gates record:
+
+Terminal gates recorded (seq 30). This session is a §2-bound autonomous child (`AI_SESSION_CHILD=1`), Gate 3 pre-resolved to the lineage dir — continuing the synthesis phase. Reading the YAML's phase_synthesis steps:
+
+phase_synthesis starts at line 2070. Reading it:
+
+Zero P0/P1 → selfcheck adjudication is vacuous. Checking the archived lineage's synthesis artifacts to mirror exactly:
+
+Checking the luna lineage's state log for the completed-run closeout sequence:
+
+No completed sibling — following schema directly. Pulling the exact shapes for the three closeout events:
+
+I have the field shapes. Now checking the state log's event ids (needed for `finalizedEventRange`, `convergenceEventId`, etc.):
+
+Event ids live in the ledger, not the projected state log. Checking the ledger structure:
+
+Decoding a frame's canonical event to find the eventId field:
+
+Full event map in hand. Checking the YAML's exact closeout append shapes for synthesis_started/report_committed/run_completed:
+
+There's a `synthesis-closeout.cjs` driver. Reading the full convergence-report step and the script's interface:
+
+The closeout driver stages `synthesis_complete` itself — I need verdict + report first. Checking the verdict script interface and release-readiness values:
+
+**Verdict: PASS** (has_advisories=true, P0=0 P1=0 P2=9). Readiness state = `in-progress` (reason `stuckRecovery` ≠ `converged`). Emitting the resource-map, then pulling the report's required sections:
+
+Selfcheck needs zero adjudications (no P0/P1) — its trailing reducer pass I already ran. Now the report's required section list:
+
+Pulling signal values from the last convergence event (frame 26):
+
+Graph-side `dimensionCoverage` read 0 (the seeded graph lacked DIMENSION↔FILE edges — instrumentation gap worth noting in the appendix); the registry's authoritative coverage is 4/4. Writing the report:
+
+Now the closeout driver — stages `synthesis_complete` into a temp dir, then append via gateway:
+
+Closeout committed (seq 31). Config status flip + dashboard refresh + lock release remain. Checking config's fanout markers first:
+
+No `fanout` key → dashboard refresh applies. Flipping status to `complete`, refreshing, releasing the lock:
+
+Lock released. Final artifact verification before the completion marker:
+
+All artifacts consistent (31 ledger frames ↔ 31 log rows, final row `synthesis_complete`, config `complete`, lock released). Quick dashboard sanity check, then done:
+
+Dashboard reads `COMPLETE` / `PASS`. The lineage is fully closed out.
+
+## Summary
+
+**Deep-review lineage `swe` complete** — 9 iterations, legal stop via `stuckRecovery`.
+
+- **Verdict**: PASS (hasAdvisories=true) — 0 P0, 0 P1, 9 P2 advisory findings
+- **Findings**: stale shas/counts (×3), machine-local gate path, task-order divergence, build.py path-field allowlist, Phase-1b forward refs, REQ-016 verify gap, OSC-52 claim precision
+- **Recovery path**: iter-9 escalate-severity pass re-verified every load-bearing claim (fs_09 merge sha, Activity gating, cursor-None Enter, all 10 git shas, role decoding, zero Anthropic marks in rendered output) — no severity upgrades
+- **Closeout**: terminal gates 3/3 pass (seq 30) → `review-report.md` + `resource-map.md` written → `synthesis_complete` committed (seq 31) → config `complete` → dashboard COMPLETE → lock released
+
+FANOUT_LINEAGE_COMPLETE:swe

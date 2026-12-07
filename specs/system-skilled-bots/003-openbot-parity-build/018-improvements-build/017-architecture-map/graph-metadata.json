@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "architecture map",
+      "phase 17 architecture map",
+      "whole system architecture map",
+      "architecture map plan",
+      "architecture map tasks",
+      "architecture map acceptance criteria",
+      "architecture map goal",
+      "architecture map implementation summary"
+    ],
+    "key_topics": [
+      "architecture",
+      "map",
+      "phase",
+      "whole",
+      "system",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal",
+      "implementation",
+      "summary"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+      ".skilled/skills/system-skilled-bots/assets/architecture-map.html",
+      ".skilled/skills/system-skilled-bots/README.md",
+      ".skilled/skills/system-skilled-bots/SKILL.md",
+      "evidence/plan-conflicts.md",
+      "evidence/review.md",
+      "evidence/link-review.md",
+      ".skilled/repo-rules/skill-hub-routing.md",
+      ".skilled/bin/lib/compiled-routing/013-live-activation/activation/system-skilled-bots/manifest.json",
+      "specs/sk-doc/z_archive/019-skill-routing-refactor/015-router-unification-program/013-live-activation/activation/system-skilled-bots/manifest.json",
+      "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map/evidence/review.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map/evidence/plan-conflicts.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+        "source": "derived"
+      },
+      {
+        "name": "architecture-map.html",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/assets/architecture-map.html",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan-conflicts.md",
+        "kind": "doc",
+        "path": "evidence/plan-conflicts.md",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
+        "name": "link-review.md",
+        "kind": "doc",
+        "path": "evidence/link-review.md",
+        "source": "derived"
+      },
+      {
+        "name": "skill-hub-routing.md",
+        "kind": "doc",
+        "path": ".skilled/repo-rules/skill-hub-routing.md",
+        "source": "derived"
+      },
+      {
+        "name": "manifest.json",
+        "kind": "config",
+        "path": ".skilled/bin/lib/compiled-routing/013-live-activation/activation/system-skilled-bots/manifest.json",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "The Files",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "An operator has no single place that shows the whole of skilled bots and how the parts connect",
+    "created_at": "2026-11-29T19:49:43Z",
+    "last_save_at": "2026-12-03T16:05:29.845Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:6af5316f425daa9aa61ed60e1f0253b4043a2ecaf2e9e97bbdcebc73fc1bb6bb",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "52ea4f0d1ced8c87993bea5223601bf287eb75c212f1d6b49ef871d1f589f3a1",
+      "plan.md": "a36394dd090e3b3a87e88b84995dea3d5057169cc6cd5fc923916f4af5088516",
+      "tasks.md": "9284be82e64e77bf4c0686e2cb6dc334383f055f7b5054678244e938e9b3a40d",
+      "implementation-summary.md": "4fa025865af5816cec505da5fae5f34bb0557ec33ef1755e6dac6c30c1c51526"
+    },
+    "last_active_at": null
+  }
+}

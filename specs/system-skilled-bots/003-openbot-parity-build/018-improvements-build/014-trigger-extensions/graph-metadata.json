@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/014-trigger-extensions",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/014-trigger-extensions",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "trigger extensions",
+      "phase 14 trigger extensions",
+      "poll cursor and cron starts",
+      "trigger extensions plan",
+      "trigger extensions tasks",
+      "trigger extensions acceptance criteria",
+      "trigger extensions goal",
+      "trigger extensions decision record",
+      "poll reconcile shared key",
+      "trigger extensions implementation summary"
+    ],
+    "key_topics": [
+      "trigger",
+      "extensions",
+      "phase",
+      "poll",
+      "cursor",
+      "cron",
+      "starts",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts",
+      ".skilled/bin/bots.cjs",
+      ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts",
+      ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
+      ".skilled/skills/system-skilled-bots/assets/bot-template.txt",
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+      "runtime/lib/README.md",
+      "evidence/review.md",
+      ".skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "definition.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts",
+        "source": "derived"
+      },
+      {
+        "name": "routine.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts",
+        "source": "derived"
+      },
+      {
+        "name": "event-intake.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "executor-audit.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts",
+        "source": "derived"
+      },
+      {
+        "name": "bot-check.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "bot-template.txt",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/assets/bot-template.txt",
+        "source": "derived"
+      },
+      {
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "runtime/lib/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
+        "name": "bot-definition.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md",
+        "source": "derived"
+      },
+      {
+        "name": "records.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
+        "source": "derived"
+      },
+      {
+        "name": "state-root.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Decisions",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Critical Dependencies",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "A polling bot has no cursor on the cron trigger, so it cannot resume from its last watermark",
+    "created_at": "2026-11-29T18:41:08Z",
+    "last_save_at": "2026-12-03T16:05:25.804Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:c92f1ffcdba1c86692ce7666ae23c0637f22cb613db051b31e988fc5ca4e565a",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "43cb7f750628f85ae44967d62e9c48041340536ca27616a529e3c70fbc708409",
+      "plan.md": "5acdf4fd8244e563e40863c24a75df31f4cf07e49e457b14ef150575235d35c7",
+      "tasks.md": "a6d96ad40a5e998e33ac5e0bf3f4cb973c80ec24b79d04412f564e6b8adf121a",
+      "decision-record.md": "621e8ee31d3f57ae1ffe9ae77cbf4ff61811e82423a001eca088d82ee3dec5ea",
+      "implementation-summary.md": "0c5a62fa34dfdfa6383bf3317f9af86ea27ba0705eafdd21d095cb6f8e81051c"
+    },
+    "last_active_at": null
+  }
+}

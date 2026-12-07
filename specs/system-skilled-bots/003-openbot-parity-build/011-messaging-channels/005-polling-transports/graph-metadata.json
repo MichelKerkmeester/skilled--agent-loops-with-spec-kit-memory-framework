@@ -38,7 +38,7 @@
       "listen"
     ],
     "importance_tier": "important",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -46,7 +46,14 @@
       "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md",
-      ".skilled/bin/bots.cjs"
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-terminal.ts",
+      ".skilled/bin/bots.cjs",
+      ".skilled/skills/system-skilled-bots/runtime/tests/channel-transports.vitest.ts",
+      "design/wire-notes.md",
+      "tests/fixtures/README.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/005-polling-transports/design/wire-notes.md"
     ],
     "entities": [
       {
@@ -86,9 +93,45 @@
         "source": "derived"
       },
       {
+        "name": "channel-telegram.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts",
+        "source": "derived"
+      },
+      {
+        "name": "channel-slack.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts",
+        "source": "derived"
+      },
+      {
+        "name": "channel-terminal.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/channel-terminal.ts",
+        "source": "derived"
+      },
+      {
         "name": "bots.cjs",
         "kind": "file",
         "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "channel-transports.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/channel-transports.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "wire-notes.md",
+        "kind": "doc",
+        "path": "design/wire-notes.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "tests/fixtures/README.md",
         "source": "derived"
       },
       {
@@ -156,47 +199,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Pattern One",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Notation",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Wire Table",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Block Kit",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Prove Telegram",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The contract, the index and the queue exist after children 003 and 004 and nothing speaks to a real provider",
     "created_at": "2026-11-26T00:00:20Z",
-    "last_save_at": "2026-11-27T15:42:09.612Z",
+    "last_save_at": "2026-12-03T16:04:56.087Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,13 +214,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:8dd653eec1de0421e98aa4c9bf8dd315a6e59280239ba541b21316a9b6fd84b1",
+    "source_fingerprint": "sha256:ef2a52285675cce55c6f26220feb33d7034b4976365288ea2d24b4c89e5ef5cc",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "e2e362dcdd333910785e037442bd0c10b411735ef8b9ac5a3ff181e2f7ec2c23",
+      "spec.md": "a09910370b02971dfbeea952cfd84cdd97ad019d9873dc271865f0970f314ae7",
       "plan.md": "07e3ef6a228963b540f7cb4a9e47cb2808e230e00057654dc24e61a718d3a559",
-      "tasks.md": "e577a42741afb90d77a5a8712f9cf34c6c8edeb42c29443547cc8cd81f5c32d2",
-      "implementation-summary.md": "d9a02390124e43dee70ac18746f550bc94eba25aeb3c30e811fd65434ff27bd9"
+      "tasks.md": "04a4e87651ee556bee7a6ab4077255b6ff0a8cb28dc9dd01945bc8d91bd6efcd",
+      "implementation-summary.md": "ff39fa50622c963e68d026199d72767e9bbece87a65f23f9857a02c80e1f6d0a"
     },
     "last_active_at": null
   }

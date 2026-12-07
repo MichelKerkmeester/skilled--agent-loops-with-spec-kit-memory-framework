@@ -1,0 +1,61 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.cThAX1tGRJ
+bots: no routines
+exit=0
+{
+  "version": 1,
+  "routines": []
+}
+exit=0
+pb-digest	weekdays 09:00	act	The summary is posted and the operator has read it.	-	enabled	streak 0
+exit=0
+{
+  "version": 1,
+  "routines": [
+    {
+      "botId": "pb-digest",
+      "what": "Summarize the commits merged since the last run.",
+      "starts": [
+        {
+          "kind": "cron",
+          "expression": "0 9 * * 1-5",
+          "summary": "weekdays 09:00"
+        }
+      ],
+      "does": "act",
+      "until": "The summary is posted and the operator has read it.",
+      "untilMetAt": null,
+      "failureStreak": 0,
+      "switch": "enabled"
+    }
+  ]
+}
+exit=0
+bots: pb-both refused before dispatch (definition-malformed): routine-trigger-conflict
+exit=4
+bots: pb-tell refused before dispatch (definition-malformed): routine-tell-with-targets
+exit=4
+bots: pb-both did not read: routine-trigger-conflict
+bots: pb-tell did not read: routine-tell-with-targets
+{
+  "version": 1,
+  "routines": [
+    {
+      "botId": "pb-digest",
+      "what": "Summarize the commits merged since the last run.",
+      "starts": [
+        {
+          "kind": "cron",
+          "expression": "0 9 * * 1-5",
+          "summary": "weekdays 09:00"
+        }
+      ],
+      "does": "act",
+      "until": "The summary is posted and the operator has read it.",
+      "untilMetAt": null,
+      "failureStreak": 0,
+      "switch": "enabled"
+    }
+  ]
+}
+exit=0
+block exit=0

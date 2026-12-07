@@ -1,0 +1,35 @@
+# scenario: .skilled/skills/system-skilled-bots/manual-testing-playbook/apps/apps-unknown-server.md
+# started: 2026-11-29T14:40:14Z
+# ppid: 4850
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.ftwWlRtkqZ
+bots: pb-typo refused before dispatch (apps-refused): apps-unknown-server: notse, serach
+exit=4
+PASS: config: bots/config.json reads cleanly
+PASS: identity: local/bots-playbook (from config)
+FAIL: definition.apps-invalid: bots/pb-blank/BOT.md: apps-invalid (apps: entry 1 is not a non-empty string)
+FAIL: definition.apps-invalid: bots/pb-scalar/BOT.md: apps-invalid (apps: expected a list of server names)
+PASS: definition: bots/pb-shared/BOT.md parses as pb-shared
+PASS: executor-bounds: bots/pb-shared/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/pb-shared/BOT.md: shared
+PASS: posture: bots/pb-shared/BOT.md: cli-codex honors sandbox workspace-write
+PASS: definition: bots/pb-typo/BOT.md parses as pb-typo
+PASS: executor-bounds: bots/pb-typo/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/pb-typo/BOT.md: worktree
+PASS: posture: bots/pb-typo/BOT.md: cli-codex honors sandbox workspace-write
+PASS: worktree-shared-paths: bots/pb-typo/BOT.md: links 6 shared paths from launcher
+FAIL: apps-unknown-server: bots/pb-typo/BOT.md: notse, serach
+exit=1
+1
+bots: pb-scalar refused before dispatch (definition-malformed): apps-invalid
+exit=4
+bots: pb-blank refused before dispatch (definition-malformed): apps-invalid
+exit=4
+bots: pb-shared refused before dispatch (apps-unenforceable): apps is declared and isolation is shared, so a filtered config needs a worktree
+exit=4
+pb-typo | apps-refused | apps-refused
+pb-scalar | definition-malformed | definition-malformed
+pb-blank | definition-malformed | definition-malformed
+pb-shared | apps-unenforceable | apps-unenforceable
+ls: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.ftwWlRtkqZ/acct/stub-receipts: No such file or directory
+# block-exit: 0
+# finished: 2026-11-29T14:40:19Z

@@ -1,0 +1,24 @@
+test style::look::tests::a_still_look_draws_the_working_glyph ... FAILED
+test args::no_motion_comes_from_the_flag_or_the_switch ... FAILED
+test app::tests::a_still_screen_never_ticks_faster_for_a_send ... FAILED
+
+failures:
+
+--
+thread 'style::look::tests::a_still_look_draws_the_working_glyph' (290046367) panicked at src/style/look.rs:1713:13:
+assertion `left == right` failed: at 0
+  left: "⠋"
+ right: "◑"
+--
+thread 'args::no_motion_comes_from_the_flag_or_the_switch' (290046366) panicked at src/lib.rs:576:43:
+--no-motion parses: "unknown option: --no-motion"
+
+---- app::tests::a_still_screen_never_ticks_faster_for_a_send stdout ----
+--
+thread 'app::tests::a_still_screen_never_ticks_faster_for_a_send' (290046365) panicked at src/app.rs:1147:9:
+assertion failed: !app.working().load(Ordering::Relaxed)
+
+
+--
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 550 filtered out; finished in 0.00s
+

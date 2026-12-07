@@ -1,0 +1,7 @@
+{"nodes":[
+{"id":"DIMENSION:maintainability","type":"DIMENSION","attrs":{"name":"maintainability","iteration":4}},
+{"id":"FINDING:R4-P2-008","type":"FINDING","attrs":{"severity":"P2","status":"open","title":"REQ-016 (Orca notices section) has no owning task verify line or CHK row","iteration":4}},
+{"id":"FILE:specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/tasks.md","type":"FILE","attrs":{"path":"specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/tasks.md"}}],
+"edges":[
+{"id":"E-R4-P2-008-dim","type":"EVIDENCE_FOR","from":"FINDING:R4-P2-008","to":"DIMENSION:maintainability"},
+{"id":"E-R4-P2-008-file","type":"IN_FILE","from":"FINDING:R4-P2-008","to":"FILE:specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/tasks.md"}]}

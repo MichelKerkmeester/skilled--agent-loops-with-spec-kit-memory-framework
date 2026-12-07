@@ -1,18 +1,40 @@
-// Resume requests: keyed by the needs-you item, so a second send is a duplicate, and drained like any request.
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Resume Request Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// Resume requests: keyed by the needs-you item, so a second send is a
+// duplicate, and drained like any request.
+
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { answerItem } from '../lib/answer.js';
 import { enqueueFromCheckout, RETRY_BOUND, readQuarantineReasons } from '../lib/request-queue.js';
 import { runBot } from '../lib/runner.js';
+import { installFile } from '../lib/state-root.js';
 import { writeNeedsYouItem, readNeedsYouItem } from '../lib/needs-you.js';
 import { approveBots, botWorld, IDENTITY, stubRunCount, writeBot } from './runner-support.js';
 import { drain, entries, queueOf, records, writeItem } from './queue-support.js';
-import { cleanupTemp } from './support.js';
+import { cleanupTemp, tempDir } from './support.js';
 
+import type { NeedsYouItem } from '../lib/needs-you.js';
 import type { BotWorld } from './runner-support.js';
 
 afterEach(cleanupTemp);
+
+/** The item as a real answer leaves it: the answer and its grant written together, with one scope, actor and instant. */
+function answeredAs(item: NeedsYouItem, text: string, extra: Partial<NeedsYouItem> = {}): NeedsYouItem {
+  const answeredAt = new Date().toISOString();
+  const grants = item.grants ?? null;
+  return {
+    ...item,
+    ...extra,
+    answer: { text, answeredAt, by: 'ada', scope: 'once' },
+    grants: grants === null ? null : { ...grants, scope: 'once', grantedBy: 'ada', grantedAt: answeredAt },
+  };
+}
 
 function enqueueResume(world: BotWorld, botId: string, itemId: string) {
   return enqueueFromCheckout(world.checkoutRoot, { kind: 'resume', workflowId: botId, source: 'answer', eventId: itemId }, world.env);
@@ -25,7 +47,7 @@ describe('resume requests', () => {
     if (parked.kind !== 'awaiting-decision') throw new Error(`expected a parked run, got ${parked.kind}`);
     const item = readNeedsYouItem(world.stateRoot, IDENTITY, parked.itemId);
     if (!item.ok) throw new Error(item.reason);
-    writeNeedsYouItem(world.stateRoot, { ...item.value, answer: { text: 'merge', answeredAt: new Date().toISOString() } });
+    writeNeedsYouItem(world.stateRoot, answeredAs(item.value, 'merge'));
 
     const first = enqueueResume(world, 'needs-decision', parked.itemId);
     const second = enqueueResume(world, 'needs-decision', parked.itemId);
@@ -43,6 +65,48 @@ describe('resume requests', () => {
     expect(resumed[0]?.request.requestId).toBe(requestId);
   }, 120_000);
 
+  it('keeps danger-full-access for a full-access bot the drain resumes', async () => {
+    const world = botWorld();
+    const botId = 'full-access-decision';
+    writeBot(world, botId, [
+      '---',
+      `id: ${botId}`,
+      'trigger: {kind: manual}',
+      'runtime: {kind: cli-codex}',
+      'isolation: shared',
+      'sandbox: danger-full-access',
+      '---',
+      'Merge the fix branch when it is ready.',
+      'STUB:decide=Merge the fix branch or open a PR?',
+      'STUB:option=merge',
+      'STUB:option=open a PR',
+      '',
+    ].join('\n'));
+    // The operator's install-time flag is the only thing that lifts the cap on a declared class.
+    const installPath = installFile(world.stateRoot, IDENTITY, botId);
+    mkdirSync(dirname(installPath), { recursive: true });
+    writeFileSync(installPath, JSON.stringify({ schemaVersion: 1, agent: 'bot', botId, identity: IDENTITY, labels: [], plistPaths: [], fullAccess: true }));
+
+    const parked = await runBot(world.input(botId));
+    if (parked.kind !== 'awaiting-decision') throw new Error(`expected a parked run, got ${parked.kind}`);
+    const item = readNeedsYouItem(world.stateRoot, IDENTITY, parked.itemId);
+    if (!item.ok) throw new Error(item.reason);
+    writeNeedsYouItem(world.stateRoot, answeredAs(item.value, 'merge'));
+    const sent = enqueueResume(world, botId, parked.itemId);
+    if (!sent.ok) throw new Error(sent.reason);
+
+    const report = await drain(world);
+    if (!report.ok) throw new Error(report.reason);
+    expect(report.value.lines).toMatchObject([{ requestId: sent.value.requestId, outcome: 'ran' }]);
+
+    const parkedRecord = records(world).find((record) => record.identity.runId === parked.runId);
+    expect(parkedRecord?.posture.sandbox).toBe('danger-full-access');
+    const resumed = records(world).filter((record) => record.request.resumedItemId === parked.itemId);
+    expect(resumed).toHaveLength(1);
+    expect(resumed[0]?.posture.sandbox).toBe('danger-full-access');
+    expect(resumed[0]?.exit.refusal?.cause).not.toBe('resume-posture-changed');
+  }, 120_000);
+
   it('retries a failing resume run to the bound and then quarantines it', async () => {
     const world = botWorld();
     // A resumed run dispatches the parked prompt, so the failing directive rides in it.
@@ -50,8 +114,10 @@ describe('resume requests', () => {
     const sent = enqueueResume(world, 'crash', item.id);
     if (!sent.ok) throw new Error(sent.reason);
 
+    // Each retry waits a growing delay, so every pass runs an hour after the last.
+    const start = Date.now();
     for (let pass = 0; pass < RETRY_BOUND; pass += 1) {
-      const report = await drain(world);
+      const report = await drain(world, { clock: () => new Date(start + pass * 60 * 60_000) });
       if (!report.ok) throw new Error(report.reason);
     }
     expect(stubRunCount(world)).toBe(RETRY_BOUND);
@@ -90,14 +156,16 @@ describe('resume requests', () => {
 
     const held = await drain(world);
     if (!held.ok) throw new Error(held.reason);
-    expect(held.value.lines).toMatchObject([{ requestId: queued.value.requestId, outcome: 'retry' }]);
+    expect(held.value.lines).toMatchObject([{ requestId: queued.value.requestId, outcome: 'deferred', reason: 'awaiting-resume-hold' }]);
     expect(stubRunCount(world)).toBe(0);
 
-    const answered = answerItem({ checkoutRoot: world.checkoutRoot, itemId: open.id, text: 'merge', env: world.env });
+    const answered = answerItem({ checkoutRoot: world.checkoutRoot, itemId: open.id, text: 'merge', env: world.env, surface: 'terminal' });
     if (!answered.ok) throw new Error(answered.reason);
     // Inbox order follows request ids, so the queued request may meet the hold once more before the resume runs.
+    // A deferred request waits for its not-before time, so each pass runs an hour after the last.
+    const start = Date.now();
     for (let pass = 0; pass < 2 && entries(queueOf(world).inbox).length > 0; pass += 1) {
-      const report = await drain(world);
+      const report = await drain(world, { clock: () => new Date(start + (pass + 1) * 60 * 60_000) });
       if (!report.ok) throw new Error(report.reason);
     }
     expect(entries(queueOf(world).inbox)).toEqual([]);
@@ -108,4 +176,37 @@ describe('resume requests', () => {
     expect(resumedAt).toBeDefined();
     expect(Date.parse(queuedRuns[0]?.dispatch.dispatchedAt ?? '')).toBeGreaterThanOrEqual(Date.parse(resumedAt ?? ''));
   }, 120_000);
+
+  it('keeps the parked tree when the resumed dispatch starts no child', async () => {
+    const world = botWorld({ SPECKIT_WORKTREE_BASE: tempDir('bots-wt-base-') });
+    writeBot(world, 'park-tree', [
+      '---',
+      'id: park-tree',
+      'trigger: {kind: manual}',
+      'runtime: {kind: cli-codex}',
+      'isolation: worktree',
+      '---',
+      'Review the notes and ask before deleting any.',
+      'STUB:decide=Delete the stale notes?',
+      '',
+    ].join('\n'));
+    const parked = await runBot(world.input('park-tree', { senders: {} }));
+    if (parked.kind !== 'awaiting-decision') throw new Error(`expected a parked run, got ${parked.kind}`);
+    const tree = records(world).find((record) => record.identity.runId === parked.runId)?.evidence.worktreePath as string;
+    const item = readNeedsYouItem(world.stateRoot, IDENTITY, parked.itemId);
+    if (!item.ok) throw new Error(item.reason);
+    writeNeedsYouItem(world.stateRoot, answeredAs(item.value, 'keep them'));
+
+    // The recursion guard refuses the resumed dispatch, so no child starts in the tree.
+    const resumed = await runBot(world.input('park-tree', {
+      senders: {},
+      guard: { ancestryCmdlines: ['codex'], statePaths: [] },
+      request: { kind: 'resume', requestId: 'rq-guard-tree', itemId: parked.itemId },
+    }));
+    expect(resumed).toMatchObject({ kind: 'failed', class: 'hub', recursionGuard: true });
+    expect(stubRunCount(world)).toBe(1);
+    const resumedRecord = records(world).find((record) => record.identity.runId === resumed.runId);
+    expect(resumedRecord?.evidence.worktree).toMatchObject({ disposition: 'kept', keptReason: 'awaiting-decision' });
+    expect(existsSync(tree)).toBe(true);
+  }, 90_000);
 });

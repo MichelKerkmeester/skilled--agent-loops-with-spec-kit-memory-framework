@@ -1,0 +1,82 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.jGPn0Irl2Z
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-until run 20261128T190303Z-718aca0e completed
+run 1 exit=0
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-until run 20261128T190304Z-c89f5205 completed
+run 2 exit=0
+bots: pb-until refused before dispatch (routine-completed)
+run 3 exit=4
+20261128T190303Z-718aca0e | pb-until | converged | {"met":false}
+20261128T190304Z-c89f5205 | pb-until | converged | {"met":true}
+20261128T190305Z-50368437 | pb-until | routine-completed | null
+{
+  "version": 1,
+  "routines": [
+    {
+      "botId": "pb-until",
+      "what": "Write the summary.",
+      "starts": [
+        {
+          "kind": "manual",
+          "summary": "by hand"
+        }
+      ],
+      "does": "act",
+      "until": "The summary file exists.",
+      "untilMetAt": "2026-11-28T19:03:04.812Z",
+      "failureStreak": 0,
+      "switch": "completed"
+    }
+  ]
+}
+exit=0
+bots: pb-until refused before dispatch (routine-completed)
+exit=4
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-prose run 20261128T190305Z-9f9140db completed
+exit=0
+"botId": "pb-prose"
+bots: pb-check refused before dispatch (definition-malformed): routine-until-check-without-outcome
+exit=4
+bots: pb-meta refused before dispatch (definition-malformed): routine-until-shell-metacharacters
+exit=4
+bots: pb-check did not read: routine-until-check-without-outcome
+bots: pb-meta did not read: routine-until-shell-metacharacters
+{
+  "version": 1,
+  "routines": [
+    {
+      "botId": "pb-prose",
+      "what": "Prose only.",
+      "starts": [
+        {
+          "kind": "manual",
+          "summary": "by hand"
+        }
+      ],
+      "does": "act",
+      "until": "The operator is happy.",
+      "untilMetAt": null,
+      "failureStreak": 0,
+      "switch": "enabled"
+    },
+    {
+      "botId": "pb-until",
+      "what": "Write the summary.",
+      "starts": [
+        {
+          "kind": "manual",
+          "summary": "by hand"
+        }
+      ],
+      "does": "act",
+      "until": "The summary file exists.",
+      "untilMetAt": "2026-11-28T19:03:04.812Z",
+      "failureStreak": 0,
+      "switch": "completed"
+    }
+  ]
+}
+exit=0
+block exit=0

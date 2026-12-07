@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
+────────────────────━━━━━━━━━━┯━━───────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │ 2 need you · 1 expired                              A   archive  Expired
+                              │
+▌ A  archive                  │ Permission needed 1                                Delete the old runs?
+▌    Run ended 9d ago         │   ● Ship the release?                     9d ago
+                              │     hello                                          asked 10d ago · 24 Nov 21:14
+  D  digest            9d ago │ Waiting for you 1                                  expired 9d ago
+     ● Which channel?         │   ● Which channel?                        9d ago
+                              │     digest
+  H  hello             9d ago │
+     ● Ship the release?      │ Expired 1
+                              │     Delete the old runs?                 10d ago
+  N  nightly-report           │     archive
+     ✗ Run failed 9d ago      │
+                              │     Expired items stay listed and cannot be
+                              │     answered.
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │  ────────────────────────────────────────────────────────────────────────────────────────────────────────
+                              │  Permission needed  archive · 9d ago · expired
+                              │
+                              │  Delete the old runs?
+                              │
+                              │  none
+                              │
+                              │  This item is no longer open. Esc closes.
+                              │
+
+ Esc close
+ PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+cursor 48 39 0

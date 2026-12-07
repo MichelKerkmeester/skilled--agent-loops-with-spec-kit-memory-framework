@@ -1,14 +1,20 @@
-// Race: two drain processes released together against one request leave exactly one run, joined to it.
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Drain Race Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// Race: two drain processes released together against one request leave exactly
+// one run, joined to it. A claim whose drain died is quarantined instead of
+// being dispatched a second time.
 
-import { spawn } from 'node:child_process';
-import { existsSync, writeFileSync } from 'node:fs';
+import { spawn, spawnSync } from 'node:child_process';
+import { existsSync, renameSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { enqueueFromCheckout } from '../lib/request-queue.js';
+import { enqueueFromCheckout, readQuarantineReasons } from '../lib/request-queue.js';
 import { approveBots, botWorld, stubRunCount, waitFor } from './runner-support.js';
-import { entries, queueOf, records } from './queue-support.js';
+import { drain, entries, plantDispatchEvidence, queueOf, records } from './queue-support.js';
 import { cleanupTemp, tempDir } from './support.js';
 
 import type { DrainLine, DrainReport } from '../lib/request-drain.js';
@@ -41,6 +47,32 @@ function linesOf(stdout: string): DrainLine[] {
   const report = JSON.parse(stdout.trim().split('\n').at(-1) ?? '{}') as { ok: boolean; value?: DrainReport; reason?: string };
   if (!report.ok || report.value === undefined) throw new Error(`drain refused: ${report.reason ?? stdout}`);
   return report.value.lines;
+}
+
+/** A pid no process holds: a child that has already exited. */
+function deadPid(): number {
+  const child = spawnSync(process.execPath, ['-e', '']);
+  if (child.pid === undefined) throw new Error('the exited child reported no pid');
+  return child.pid;
+}
+
+/** Enqueue one resume request and return its id. */
+function enqueueResume(world: BotWorld, itemId: string): string {
+  const sent = enqueueFromCheckout(
+    world.checkoutRoot,
+    { kind: 'resume', workflowId: 'manual-ok', source: 'answer', eventId: itemId },
+    world.env,
+  );
+  if (!sent.ok) throw new Error(sent.reason);
+  return sent.value.requestId;
+}
+
+/** Put one resume request in the claimed folder with an owner sidecar naming `pid`. */
+function claimWithOwner(world: BotWorld, requestId: string, pid: number): void {
+  const folders = queueOf(world);
+  const name = `${requestId}.json`;
+  renameSync(join(folders.inbox, name), join(folders.claimed, name));
+  writeFileSync(join(folders.claimed, `${name}.owner.json`), `${JSON.stringify({ pid, claimedAt: new Date().toISOString() })}\n`);
 }
 
 describe('drain race', () => {
@@ -87,4 +119,62 @@ describe('drain race', () => {
     console.log(`drain race: lost claim reported in ${lostClaims} of ${ROUNDS} rounds`);
     expect(lostClaims).toBeGreaterThan(ROUNDS / 2);
   }, 900_000);
+});
+
+describe('orphaned claims', () => {
+  it('quarantines a claimed resume request whose owner is gone instead of dispatching it again', async () => {
+    const world = botWorld();
+    const requestId = enqueueResume(world, 'item-orphaned');
+    const owner = deadPid();
+    claimWithOwner(world, requestId, owner);
+    // The dead drain's run had written its side file, so it may have dispatched the request.
+    plantDispatchEvidence(world, requestId, owner);
+
+    const report = await drain(world);
+    if (!report.ok) throw new Error(report.reason);
+    expect(report.value.lines).toMatchObject([{ requestId, outcome: 'quarantined', reason: 'claim-orphaned' }]);
+    expect(entries(queueOf(world).claimed)).toEqual([]);
+    expect(readQuarantineReasons(queueOf(world))).toMatchObject([
+      { requestId, reason: 'claim-orphaned', detail: expect.stringContaining('pid') },
+    ]);
+    expect(stubRunCount(world)).toBe(0);
+  }, 120_000);
+
+  it('leaves a claimed request whose owner is still running in the claimed folder', async () => {
+    const world = botWorld();
+    const requestId = enqueueResume(world, 'item-live');
+    claimWithOwner(world, requestId, process.pid);
+
+    const report = await drain(world);
+    if (!report.ok) throw new Error(report.reason);
+    expect(report.value.lines).toEqual([]);
+    expect(report.value.claimedAtStart).toEqual([`${requestId}.json`]);
+    expect(entries(queueOf(world).claimed)).toEqual([`${requestId}.json`, `${requestId}.json.owner.json`]);
+    expect(entries(queueOf(world).quarantine)).toEqual([]);
+  }, 120_000);
+
+  it('leaves a claim it recovered for a retry out of the claims it reports as not redispatched', async () => {
+    const world = botWorld();
+    const sent = enqueueFromCheckout(
+      world.checkoutRoot,
+      { workflowId: 'manual-ok', source: 'test', eventId: 'item-recovered' },
+      world.env,
+    );
+    if (!sent.ok) throw new Error(sent.reason);
+    const requestId = sent.value.requestId;
+    // No dispatch evidence: the claim died before its run started, so the pass puts the request back to try it again.
+    claimWithOwner(world, requestId, deadPid());
+    // The put-back entry waits one retry delay. The clock moves on with every read, the way a pass whose own runs
+    // outlast that delay does.
+    let passClock = Date.now();
+    const report = await drain(world, { clock: () => new Date((passClock += 60_000)) });
+    if (!report.ok) throw new Error(report.reason);
+    expect(report.value.lines).toMatchObject([
+      { requestId, outcome: 'retry', reason: 'claim-orphaned' },
+      { requestId, outcome: 'ran' },
+    ]);
+    expect(stubRunCount(world)).toBe(1);
+    expect(report.value.claimedAtStart).toEqual([]);
+    expect(entries(queueOf(world).claimed)).toEqual([]);
+  }, 120_000);
 });

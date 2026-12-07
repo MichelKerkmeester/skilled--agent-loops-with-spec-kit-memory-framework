@@ -1,0 +1,830 @@
+{
+  "sessionId": "fanout-pi-1795942815799-kltu0c",
+  "parentSessionId": null,
+  "generation": 1,
+  "lineageMode": "new",
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "converged",
+    "totalIterations": 12,
+    "timestamp": "2026-11-29T09:12:43.201Z"
+  },
+  "status": "COMPLETE",
+  "openFindings": [
+    {
+      "findingId": "R1-P2-001",
+      "severity": "P2",
+      "title": "A chat transcript loses an earlier unanswered message's no-reply marker as soon as any later bot reply lands",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts",
+      "line": 369,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P2-002",
+      "severity": "P2",
+      "title": "answerItem's documented refusal list omits two refusals the function actually returns",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
+      "line": 264,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R12-P2-001",
+      "severity": "P2",
+      "title": "The answer call block is copied into every chat adapter, and two copies are identical apart from one reply constant",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts",
+      "line": 490,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "maintainability",
+      "firstSeen": 12,
+      "lastSeen": 12,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 12,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "maintainability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R2-P2-001",
+      "severity": "P2",
+      "title": "F003 and F007 confirmed: the module inventory's opening count is stale by 18 modules",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      "line": 15,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R2-P2-002",
+      "severity": "P2",
+      "title": "F004 and F008 confirmed: the FILES table lists 48 of the 50 modules",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      "line": 45,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R2-P2-003",
+      "severity": "P2",
+      "title": "The module inventory's 49th row is the ambient declaration, so the table reads one module fuller than it is",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      "line": 97,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": "F008",
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R2-P2-004",
+      "severity": "P2",
+      "title": "F005 and F010 confirmed: the delivery.ts row states a single channel the module does not have",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      "line": 74,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R2-P2-005",
+      "severity": "P2",
+      "title": "F009 confirmed: the runner.ts row drops two steps from the fixed order it claims to state",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      "line": 69,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R2-P2-006",
+      "severity": "P2",
+      "title": "F006 confirmed: the mockup state index still calls the Chat tab a placeholder the crate no longer draws",
+      "file": ".skilled/crates/bots-tui/design/mockups.md",
+      "line": 50,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R2-P2-007",
+      "severity": "P2",
+      "title": "F011 confirmed: two state-root-relative paths are named in a README whose reference checker resolves repository paths",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      "line": 80,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R2-P2-008",
+      "severity": "P2",
+      "title": "F021 confirmed: no scenario covers the one flag that keeps a definition's full-access sandbox",
+      "file": ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
+      "line": 1,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R2-P2-009",
+      "severity": "P2",
+      "title": "F022 confirmed: no scenario covers bots channel unlink",
+      "file": ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
+      "line": 1,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R2-P2-010",
+      "severity": "P2",
+      "title": "F023 confirmed: no scenario covers bots chat --conversation <name>",
+      "file": ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
+      "line": 1,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R2-P2-011",
+      "severity": "P2",
+      "title": "F024 confirmed: the terminal screen's display surface has no scenario",
+      "file": ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
+      "line": 1,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R2-P2-012",
+      "severity": "P2",
+      "title": "The answer.ts responsibility row states one third of what the module does",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      "line": 81,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R5-P2-001",
+      "severity": "P2",
+      "title": "Two pipeline headers promise that every refusal is quarantined, while the routing table retries two causes and stops the pass on two more",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+      "line": 8,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 5,
+      "lastSeen": 5,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 5,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R6-P2-001",
+      "severity": "P2",
+      "title": "The resume-id write and the generation stamp are copied three times inside one function, and the review copy records an id no request backs",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
+      "line": 375,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "maintainability",
+      "firstSeen": 6,
+      "lastSeen": 6,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 6,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "maintainability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R6-P2-002",
+      "severity": "P2",
+      "title": "readQuarantineReasons is exported with no caller, and it parses every reason file without a guard",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+      "line": 351,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "maintainability",
+      "firstSeen": 6,
+      "lastSeen": 6,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 6,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "maintainability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R8-P2-001",
+      "severity": "P2",
+      "title": "The vault upgrade note tells an operator to rename the secret's value where it means the vault entry's name",
+      "file": ".skilled/skills/system-skilled-bots/bots-author/references/bot-definition.md",
+      "line": 56,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "maintainability",
+      "firstSeen": 8,
+      "lastSeen": 8,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 8,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "maintainability"
+      ],
+      "mergedFindingIds": []
+    }
+  ],
+  "resolvedFindings": [],
+  "blockedStopHistory": [],
+  "terminalGates": {
+    "run": 13,
+    "stopReason": "converged",
+    "failedRequiredGateIds": []
+  },
+  "persistentSameSeverity": [],
+  "severityChanged": [],
+  "repeatedFindings": [],
+  "dimensionCoverage": {
+    "correctness": true,
+    "security": true,
+    "traceability": true,
+    "maintainability": true
+  },
+  "findingsBySeverity": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 19
+  },
+  "openFindingsCount": 19,
+  "resolvedFindingsCount": 0,
+  "convergenceScore": 0,
+  "graphConvergenceScore": 0,
+  "graphDecision": null,
+  "graphBlockers": [],
+  "graphSignals": {},
+  "candidateCoverage": {
+    "covered": [
+      "frontier:F-1-003",
+      "frontier:F-1-008",
+      "frontier:F-2-009"
+    ],
+    "ruledOut": [],
+    "deferred": [],
+    "blocked": [],
+    "byBugClass": {
+      "frontier:F-1-003": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          6
+        ]
+      },
+      "frontier:F-1-008": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          8
+        ]
+      },
+      "frontier:F-2-009": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          11
+        ]
+      }
+    }
+  },
+  "searchDebt": [],
+  "ruledOutCandidates": [],
+  "cleanSearchProof": [],
+  "searchCoverage": {
+    "requiredBugClasses": [],
+    "covered": [],
+    "ruledOut": [],
+    "deferred": [],
+    "blocked": [],
+    "graphCoverageMode": null
+  },
+  "frontier": {
+    "nodes": [
+      {
+        "nodeId": "F-1-003",
+        "parentId": "root",
+        "depth": 1,
+        "scope": [
+          ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts"
+        ],
+        "question": "Does the request pipeline (answer, request-drain, request-queue, request-record, conversation, skill-proposal) enforce the approval ladder, the actor and roster checks and the two review settles, and does a resumed run's answer reach its conversation?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 6,
+        "coveredDimensions": [
+          "correctness",
+          "security",
+          "traceability",
+          "maintainability"
+        ],
+        "nextDimension": null,
+        "visits": 4
+      },
+      {
+        "nodeId": "F-1-008",
+        "parentId": "root",
+        "depth": 1,
+        "scope": [
+          ".skilled/skills/system-skilled-bots/SKILL.md",
+          ".skilled/skills/system-skilled-bots/README.md",
+          ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+          ".skilled/skills/system-skilled-bots/runtime/tests/README.md",
+          ".skilled/skills/system-skilled-bots/bots-run",
+          ".skilled/skills/system-skilled-bots/bots-status",
+          ".skilled/skills/system-skilled-bots/bots-schedule",
+          ".skilled/skills/system-skilled-bots/bots-author",
+          ".skilled/skills/system-skilled-bots/feature-catalog",
+          ".skilled/skills/system-skilled-bots/assets/bot-template.txt",
+          ".skilled/skills/system-skilled-bots/manual-testing-playbook"
+        ],
+        "question": "Do the skill docs, the mode references, the feature catalog, the bot template and the manual testing playbook name only verbs, flags, fields and files the built code has?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 8,
+        "coveredDimensions": [
+          "correctness",
+          "security",
+          "traceability",
+          "maintainability"
+        ],
+        "nextDimension": null,
+        "visits": 4
+      },
+      {
+        "nodeId": "F-2-009",
+        "parentId": "F-1-003",
+        "depth": 2,
+        "scope": ".skilled/skills/system-skilled-bots/runtime/lib/channel-terminal.ts, .skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts, .skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts, .skilled/skills/system-skilled-bots/runtime/lib/channel-signal.ts, .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts",
+        "question": "Does every chat adapter pass the sender's own name as the answer actor, so the roster check refuses a non-approver on every channel rather than on the one that names it?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 11,
+        "coveredDimensions": [
+          "correctness",
+          "security",
+          "traceability",
+          "maintainability"
+        ],
+        "nextDimension": null,
+        "visits": 4
+      }
+    ],
+    "stats": {
+      "total": 3,
+      "open": 0,
+      "active": 0,
+      "answered": 3,
+      "blocked": 0,
+      "exhausted": 0,
+      "abstained": 0,
+      "pruned": 0
+    },
+    "budget": {
+      "depth1": {
+        "allotted": 12,
+        "spent": 8
+      },
+      "depth2": {
+        "allotted": 12.4,
+        "spent": 4
+      },
+      "depth3": {
+        "allotted": 12,
+        "spent": 0
+      }
+    },
+    "activeNodeId": null,
+    "activeNextDimension": null
+  },
+  "traceability": {
+    "summary": {
+      "required": 3,
+      "executed": 3,
+      "pass": 3,
+      "partial": 0,
+      "fail": 0,
+      "blocked": 0,
+      "notApplicable": 1,
+      "gatingFailures": 0
+    },
+    "results": [
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts:490"
+        ],
+        "gateClass": "hard",
+        "protocolId": "spec_code",
+        "status": "pass",
+        "summary": "The answer decision lives once in answerFromChat; the adapters duplicate only the call site."
+      },
+      {
+        "applicable": false,
+        "evidence": [],
+        "gateClass": "hard",
+        "protocolId": "checklist_evidence",
+        "status": "notApplicable",
+        "summary": "No checklist row covers adapter structure."
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/bin/bots.cjs:151"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "feature_catalog_code",
+        "status": "pass",
+        "summary": "Configured channels match the CLI's linkable names; the terminal is listen-only."
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/channel-link-and-reply.md:19"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "playbook_capability",
+        "status": "pass",
+        "summary": "BOT-033's numbered-reply claim matches the matrix."
+      }
+    ],
+    "unfinishedCoreProtocols": []
+  },
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": ""
+  },
+  "fieldWarnings": [],
+  "corruptionWarnings": []
+}

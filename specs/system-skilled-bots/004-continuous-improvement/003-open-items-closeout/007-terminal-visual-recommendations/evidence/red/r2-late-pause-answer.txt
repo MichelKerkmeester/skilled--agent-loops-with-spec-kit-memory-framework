@@ -1,0 +1,6 @@
+# Review r2 F2 red: the pause handshake moved into pause_on/resume_on under the old rule (resume only after an answer)
+# cargo test --locked --lib a_late_pause
+test input::tests::a_late_pause_answer_is_still_followed_by_a_resume ... FAILED
+thread 'input::tests::a_late_pause_answer_is_still_followed_by_a_resume' (297540987) panicked at src/input/mod.rs:1070:9:
+assertion `left == right` failed: the copy thread stayed paused after a late answer
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 578 filtered out; finished in 2.07s

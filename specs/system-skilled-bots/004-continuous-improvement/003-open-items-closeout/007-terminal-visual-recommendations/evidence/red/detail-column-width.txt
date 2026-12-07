@@ -1,0 +1,9 @@
+Red: at 99 columns the key logic read the terminal width against the region threshold, so d
+believed the detail column was drawn while the pane split, reading the region two columns
+narrower, drew none.
+cargo test --locked --test render_keys
+thread 'tx_03_d_does_nothing_where_the_column_already_draws' panicked at tests/render_keys.rs:2284:5:
+assertion `left == right` failed
+  left: [Main, List]
+ right: [Detail]
+Fix: State::detail_column reads body_rect(self).width, the same region the pane split reads.

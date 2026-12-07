@@ -1,0 +1,1402 @@
+{
+  "mergedFrom": [
+    "deepseek",
+    "glm",
+    "luna",
+    "swe"
+  ],
+  "lineageExecutors": {
+    "deepseek": {
+      "kind": "cli-pi",
+      "model": "deepseek-v4.1-flash-1017",
+      "reasoningEffort": "max"
+    },
+    "glm": {
+      "kind": "cli-pi",
+      "model": "glm-5.3-flash",
+      "reasoningEffort": "max"
+    },
+    "luna": {
+      "kind": "cli-codex",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh"
+    },
+    "swe": {
+      "kind": "cli-devin",
+      "model": "swe-2-max",
+      "reasoningEffort": null
+    }
+  },
+  "mergedVerdict": "FAIL",
+  "failedRequiredGateIds": [
+    "coverage",
+    "scope"
+  ],
+  "openFindings": [
+    {
+      "findingId": "R1-P1-001--9401db28baa4",
+      "severity": "P1",
+      "title": "A chain step that parks on a needs-you item completes on resume but never advances its chain — the workflow halts silently",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+      "line": 319,
+      "description": "",
+      "findingClass": "state-machine-gap",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "swe"
+      ],
+      "_conflictOf": "R1-P1-001",
+      "_conflict_id": "R1-P1-001--9401db28baa4",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P1-001",
+          "peerId": "R1-P1-001--065340debe1a",
+          "peerLineages": [
+            "deepseek"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    },
+    {
+      "findingId": "R3-P2-001--171992e22d84",
+      "severity": "P2",
+      "title": "A chain-lock wait past CHAIN_LOCK_WAIT_MS drops the step completion — or the whole chain start — silently and forever",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+      "line": 310,
+      "description": "",
+      "findingClass": "documented-gap",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 3,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 3,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "swe"
+      ],
+      "_conflictOf": "R3-P2-001",
+      "_conflict_id": "R3-P2-001--171992e22d84",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R3-P2-001",
+          "peerId": "R3-P2-001--15e19485d183",
+          "peerLineages": [
+            "deepseek"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ],
+      "_untrusted": [
+        {
+          "lineage": "swe",
+          "reason": "unexamined_pass:3:future_stamp"
+        }
+      ]
+    },
+    {
+      "findingId": "R1-P2-001--90917dddd78a",
+      "severity": "P2",
+      "title": "A host with no keychain program is reported as a usage error",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 2507,
+      "description": "",
+      "findingClass": "exit-code-contract",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "deepseek"
+      ],
+      "_conflictOf": "R1-P2-001",
+      "_conflict_id": "R1-P2-001--90917dddd78a",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P2-001",
+          "peerId": "R1-P2-001--1e29e8439275",
+          "peerLineages": [
+            "swe"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    },
+    {
+      "findingId": "R1-P2-002--a8de8cecfa97",
+      "severity": "P2",
+      "title": "A record write that fails after a successful apply silently drops the step's undo provenance; the rerun records it found with undo null",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts",
+      "line": 389,
+      "description": "",
+      "findingClass": "lost-undo",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "swe"
+      ],
+      "_conflictOf": "R1-P2-002",
+      "_conflict_id": "R1-P2-002--a8de8cecfa97",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P2-002",
+          "peerId": "R1-P2-002--0f313b16baea",
+          "peerLineages": [
+            "deepseek"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    },
+    {
+      "findingId": "R1-P1-002",
+      "severity": "P1",
+      "title": "A recycled pid keeps a dead claim alive forever, and a stale sidecar can wedge an inbox entry on permanent lost-claim",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+      "line": 430,
+      "description": "",
+      "findingClass": "liveness",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "swe"
+      ]
+    },
+    {
+      "findingId": "R2-P2-002",
+      "severity": "P2",
+      "title": "activityVerb's module-load failure message names the wrong module set",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 2901,
+      "description": "",
+      "findingClass": "copy-drift",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "swe"
+      ]
+    },
+    {
+      "findingId": "R2-P1-001",
+      "severity": "P1",
+      "title": "bots enqueue --prompt is the only operator free-text path that never runs the secret-literal check — a stored value reaches the queue file and the run prompt",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 831,
+      "description": "",
+      "findingClass": "missed-validation",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "swe"
+      ]
+    },
+    {
+      "findingId": "R1-P2-003",
+      "severity": "P2",
+      "title": "bots secret list, a documented read, creates the identity state tree",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 2472,
+      "description": "",
+      "findingClass": "read-writes",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "swe"
+      ]
+    },
+    {
+      "findingId": "R1-P2-001--1e29e8439275",
+      "severity": "P2",
+      "title": "bots workflow check filters out every FAIL whose id is not workflow*, so a checker exit 1 can become a verb exit 0",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 3091,
+      "description": "",
+      "findingClass": "exit-code-contract",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "swe"
+      ],
+      "_conflictOf": "R1-P2-001",
+      "_conflict_id": "R1-P2-001--1e29e8439275",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P2-001",
+          "peerId": "R1-P2-001--90917dddd78a",
+          "peerLineages": [
+            "deepseek"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    },
+    {
+      "findingId": "LUNA-I2-P1-001",
+      "severity": "P1",
+      "title": "Drain can run a queued request from a different checkout sharing its identity",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+      "line": 388,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "luna"
+      ]
+    },
+    {
+      "findingId": "GLM-I1-P2-002",
+      "severity": "P2",
+      "title": "enqueue refuses extra positionals with a misleading needs-a-bot-id message",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 404,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "glm"
+      ]
+    },
+    {
+      "findingId": "GLM-I3-P2-004",
+      "severity": "P2",
+      "title": "Governing spec packet is an unfilled scaffold, so review outcomes have no acceptance criteria to attach to",
+      "file": "specs/system-skilled-bots/004-continuous-improvement/spec.md",
+      "line": 83,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 3,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 3,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "glm"
+      ]
+    },
+    {
+      "findingId": "GLM-I1-P2-001",
+      "severity": "P2",
+      "title": "Malformed-request drain line keeps the .json suffix in its requestId",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+      "line": 384,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "glm"
+      ]
+    },
+    {
+      "findingId": "R1-P1-001--065340debe1a",
+      "severity": "P1",
+      "title": "Operator enqueue can claim the answer producer dedupe slot and the lost resume is reported as queued",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 407,
+      "description": "",
+      "findingClass": "missed-validation",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "deepseek"
+      ],
+      "_conflictOf": "R1-P1-001",
+      "_conflict_id": "R1-P1-001--065340debe1a",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P1-001",
+          "peerId": "R1-P1-001--9401db28baa4",
+          "peerLineages": [
+            "swe"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    },
+    {
+      "findingId": "R2-P2-001--2ab2926f8d65",
+      "severity": "P2",
+      "title": "readSecretFromPrompt pushes Ctrl+C/Ctrl+D into the secret once any byte is typed, instead of aborting",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 2557,
+      "description": "",
+      "findingClass": "input-handling",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "swe"
+      ],
+      "_conflictOf": "R2-P2-001",
+      "_conflict_id": "R2-P2-001--2ab2926f8d65",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R2-P2-001",
+          "peerId": "R2-P2-001--deab15039715",
+          "peerLineages": [
+            "deepseek"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    },
+    {
+      "findingId": "GLM-I3-P2-003",
+      "severity": "P2",
+      "title": "Setup lock refusal classified by matching another module's error message text",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts",
+      "line": 258,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 3,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 3,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "glm"
+      ]
+    },
+    {
+      "findingId": "LUNA-I2-P2-001",
+      "severity": "P2",
+      "title": "Setup record validation accepts a job undo without its required id",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts",
+      "line": 160,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "luna"
+      ]
+    },
+    {
+      "findingId": "R2-P2-001--deab15039715",
+      "severity": "P2",
+      "title": "The claim owner sidecar is only removed by request name, so a crash can lock a request out of dispatch permanently",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+      "line": 385,
+      "description": "",
+      "findingClass": "claim-token-lifecycle",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "deepseek"
+      ],
+      "_conflictOf": "R2-P2-001",
+      "_conflict_id": "R2-P2-001--deab15039715",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R2-P2-001",
+          "peerId": "R2-P2-001--2ab2926f8d65",
+          "peerLineages": [
+            "swe"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    },
+    {
+      "findingId": "R2-P2-004",
+      "severity": "P2",
+      "title": "The drain verb's light-load module list lives outside LIGHT_VERBS as a literal",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 3359,
+      "description": "",
+      "findingClass": "table-drift",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "swe"
+      ]
+    },
+    {
+      "findingId": "R2-P2-003",
+      "severity": "P2",
+      "title": "The empty-drain fast path keeps a second, unenforced copy of drainQueue's pre-pass reads",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 866,
+      "description": "",
+      "findingClass": "duplicated-surface",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "swe"
+      ]
+    },
+    {
+      "findingId": "R3-P2-001--15e19485d183",
+      "severity": "P2",
+      "title": "The help text promises the runtime dependencies first and the step table runs them seventh",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 127,
+      "description": "",
+      "findingClass": "doc-implementation-drift",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 3,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 3,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "deepseek"
+      ],
+      "_conflictOf": "R3-P2-001",
+      "_conflict_id": "R3-P2-001--15e19485d183",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R3-P2-001",
+          "peerId": "R3-P2-001--171992e22d84",
+          "peerLineages": [
+            "swe"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    },
+    {
+      "findingId": "R1-P2-002--0f313b16baea",
+      "severity": "P2",
+      "title": "The intake port has two different bounds across intake listen and schedule install",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 635,
+      "description": "",
+      "findingClass": "exit-code-contract",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "deepseek"
+      ],
+      "_conflictOf": "R1-P2-002",
+      "_conflict_id": "R1-P2-002--0f313b16baea",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P2-002",
+          "peerId": "R1-P2-002--a8de8cecfa97",
+          "peerLineages": [
+            "swe"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    }
+  ],
+  "resolvedFindings": [],
+  "findingsBySeverity": {
+    "P0": 0,
+    "P1": 5,
+    "P2": 17
+  },
+  "openFindingsCount": 22,
+  "resolvedFindingsCount": 0,
+  "activeP0": 0,
+  "activeP1": 5,
+  "activeP2": 17,
+  "searchDebt": [
+    {
+      "iteration": 3,
+      "id": "SL-012",
+      "dimension": "traceability",
+      "targetRefs": [
+        "specs/system-skilled-bots/004-continuous-improvement/acceptance-criteria.md",
+        "specs/system-skilled-bots/004-continuous-improvement/tasks.md"
+      ],
+      "bugClass": "checklist_evidence",
+      "disposition": "blocked",
+      "rationale": "There is no completed checklist item with observed evidence to evaluate.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/004-continuous-improvement/acceptance-criteria.md:56",
+        "specs/system-skilled-bots/004-continuous-improvement/tasks.md:36",
+        "specs/system-skilled-bots/004-continuous-improvement/tasks.md:47",
+        "specs/system-skilled-bots/004-continuous-improvement/tasks.md:59"
+      ],
+      "reason": "AC-001 and the task checklist entries are unfinished placeholders."
+    },
+    {
+      "iteration": 3,
+      "id": "SL-011",
+      "dimension": "traceability",
+      "targetRefs": [
+        "specs/system-skilled-bots/004-continuous-improvement/spec.md",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts"
+      ],
+      "bugClass": "spec_code_alignment",
+      "disposition": "blocked",
+      "rationale": "The governing source is unfinished; code/spec alignment cannot be determined.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/004-continuous-improvement/spec.md:35",
+        "specs/system-skilled-bots/004-continuous-improvement/spec.md:83",
+        "specs/system-skilled-bots/004-continuous-improvement/spec.md:89",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:388"
+      ],
+      "reason": "Problem/purpose and REQ-001/REQ-002 are template placeholders."
+    }
+  ],
+  "dimensionCoverage": {
+    "correctness": true,
+    "maintainability": true,
+    "security": true,
+    "traceability": true
+  },
+  "traceability": {
+    "summary": {
+      "required": 2,
+      "executed": 2,
+      "pass": 0,
+      "partial": 0,
+      "fail": 0,
+      "blocked": 2,
+      "notApplicable": 0,
+      "gatingFailures": 2
+    },
+    "results": [
+      {
+        "applicable": true,
+        "evidenceRefs": [
+          "specs/system-skilled-bots/004-continuous-improvement/acceptance-criteria.md:56",
+          "specs/system-skilled-bots/004-continuous-improvement/tasks.md:36",
+          "specs/system-skilled-bots/004-continuous-improvement/tasks.md:47",
+          "specs/system-skilled-bots/004-continuous-improvement/tasks.md:59"
+        ],
+        "gateClass": "hard",
+        "protocolId": "checklist_evidence",
+        "status": "blocked",
+        "summary": "AC-001 has placeholder conditions and verification and is Unmet; task setup, implementation, and verification entries remain placeholders."
+      },
+      {
+        "applicable": true,
+        "evidenceRefs": [
+          "specs/system-skilled-bots/004-continuous-improvement/spec.md:35",
+          "specs/system-skilled-bots/004-continuous-improvement/spec.md:83",
+          "specs/system-skilled-bots/004-continuous-improvement/spec.md:89",
+          ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:388"
+        ],
+        "gateClass": "hard",
+        "protocolId": "spec_code",
+        "status": "blocked",
+        "summary": "The problem/purpose and REQ-001/REQ-002 are placeholders; there is no completed behavioral requirement to compare with the scoped code."
+      }
+    ],
+    "unfinishedCoreProtocols": [
+      "checklist_evidence",
+      "spec_code"
+    ]
+  },
+  "searchCoverage": {
+    "requiredBugClasses": [
+      "active_finding_scope",
+      "checklist_evidence",
+      "dimension_coverage",
+      "spec_code_alignment"
+    ],
+    "covered": [
+      "active_finding_scope"
+    ],
+    "ruledOut": [],
+    "deferred": [
+      "maintainability_review"
+    ],
+    "blocked": [
+      "checklist_evidence",
+      "spec_code_alignment"
+    ],
+    "graphCoverageMode": "graphless_fallback"
+  },
+  "candidateCoverage": {
+    "covered": [
+      "active_finding_scope",
+      "request_target_binding",
+      "setup_record_undo_schema"
+    ],
+    "ruledOut": [
+      "checkout_path_confinement",
+      "cli_argument_parsing",
+      "empty_drain_fast_path",
+      "lazy_module_loading",
+      "outcome_exit_mapping",
+      "queue_claim_ownership",
+      "request_claim_transition",
+      "request_record_validation"
+    ],
+    "deferred": [],
+    "blocked": [
+      "checklist_evidence",
+      "spec_code_alignment"
+    ],
+    "byBugClass": {
+      "active_finding_scope": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "checklist_evidence": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": true,
+        "iterations": [
+          3
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "checkout_path_confinement": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "cli_argument_parsing": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "empty_drain_fast_path": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "lazy_module_loading": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "maintainability_review": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "outcome_exit_mapping": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "queue_claim_ownership": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "request_claim_transition": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "request_record_validation": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "request_target_binding": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "setup_record_undo_schema": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "spec_code_alignment": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": true,
+        "iterations": [
+          3
+        ],
+        "lineages": [
+          "luna"
+        ]
+      }
+    }
+  },
+  "divergenceByLineage": {
+    "deepseek": {
+      "started": [],
+      "completed": [],
+      "failed": [],
+      "overrides": [],
+      "saturatedDirections": [],
+      "remainingFrontier": [],
+      "currentFocus": ""
+    },
+    "glm": {
+      "started": [],
+      "completed": [],
+      "failed": [],
+      "overrides": [],
+      "saturatedDirections": [],
+      "remainingFrontier": [],
+      "currentFocus": ""
+    },
+    "luna": {
+      "started": [],
+      "completed": [],
+      "failed": [],
+      "overrides": [],
+      "saturatedDirections": [],
+      "remainingFrontier": [],
+      "currentFocus": ""
+    },
+    "swe": {
+      "started": [],
+      "completed": [],
+      "failed": [],
+      "overrides": [],
+      "saturatedDirections": [],
+      "remainingFrontier": [],
+      "currentFocus": ""
+    }
+  },
+  "ruledOutCandidates": [
+    {
+      "iteration": 1,
+      "id": "SL-001",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/bin/bots.cjs"
+      ],
+      "bugClass": "cli_argument_parsing",
+      "disposition": "ruled_out",
+      "rationale": "The relevant branches validate the malformed-input cases reviewed.",
+      "evidenceRefs": [
+        ".skilled/bin/bots.cjs:549",
+        ".skilled/bin/bots.cjs:667"
+      ],
+      "reason": "No bypass or incorrect parse result was evident in the scoped source review.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 1,
+      "id": "SL-002",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/bin/bots.cjs"
+      ],
+      "bugClass": "lazy_module_loading",
+      "disposition": "ruled_out",
+      "rationale": "The selected modules match the bounded light-verb and drain paths reviewed.",
+      "evidenceRefs": [
+        ".skilled/bin/bots.cjs:692",
+        ".skilled/bin/bots.cjs:741"
+      ],
+      "reason": "No missing dependency or unintended full-runtime load was established.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 1,
+      "id": "SL-003",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts"
+      ],
+      "bugClass": "empty_drain_fast_path",
+      "disposition": "ruled_out",
+      "rationale": "Both request locations that can require processing prevent the fast return.",
+      "evidenceRefs": [
+        ".skilled/bin/bots.cjs:862",
+        ".skilled/bin/bots.cjs:868"
+      ],
+      "reason": "No skipped claimed or queued work was evident in the reviewed branches.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 1,
+      "id": "SL-004",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts"
+      ],
+      "bugClass": "request_claim_transition",
+      "disposition": "ruled_out",
+      "rationale": "The reviewed claim ordering prevents two successful consumers for the same inbox entry.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:385",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:415"
+      ],
+      "reason": "No duplicate-claim path was found in the scoped claim transition.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 1,
+      "id": "SL-005",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts"
+      ],
+      "bugClass": "outcome_exit_mapping",
+      "disposition": "ruled_out",
+      "rationale": "Each reviewed returned outcome has a corresponding route or visible non-zero result where required.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:169",
+        ".skilled/bin/bots.cjs:870"
+      ],
+      "reason": "No incorrect exit mapping was established from the inspected cases.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-008",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts"
+      ],
+      "bugClass": "request_record_validation",
+      "disposition": "ruled_out",
+      "rationale": "The reviewed validators enforce the input shape and render only selected own properties.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:259",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:316"
+      ],
+      "reason": "No concrete additional security bypass was confirmed within the six-file boundary.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-009",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts"
+      ],
+      "bugClass": "queue_claim_ownership",
+      "disposition": "ruled_out",
+      "rationale": "The owner sidecar and claim rename prevent concurrent successful claims for one request.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:385",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:371"
+      ],
+      "reason": "No duplicate dispatch through a concurrent claim was established.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-010",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts"
+      ],
+      "bugClass": "checkout_path_confinement",
+      "disposition": "ruled_out",
+      "rationale": "Recorded file undo paths are confined by the allowed path shapes and symlink checks.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts:234",
+        ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts:1211"
+      ],
+      "reason": "No in-scope path escape was established in the reviewed removal planner.",
+      "lineage": "luna"
+    }
+  ],
+  "untrustedLineages": [
+    {
+      "lineage": "swe",
+      "runnerStatus": "succeeded",
+      "failureClass": null,
+      "unexaminedPasses": [
+        3
+      ]
+    }
+  ]
+}

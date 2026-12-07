@@ -1,0 +1,41 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+ ❯ |process| tests/channel-transports.vitest.ts (80 tests | 4 failed | 76 skipped) 1243ms
+     × telegram: @<alias> stores and queues the message under the bot id 288ms
+     × slack: @<alias> stores and queues the message under the bot id 308ms
+     × signal: @<alias> stores and queues the message under the bot id 275ms
+     × whatsapp: @<alias> stores and queues the message under the bot id 371ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/channel-transports.vitest.ts > channel chats: an alias addresses the bot as its id does > telegram: @<alias> stores and queues the message under the bot id
+ FAIL  |process| tests/channel-transports.vitest.ts > channel chats: an alias addresses the bot as its id does > slack: @<alias> stores and queues the message under the bot id
+ FAIL  |process| tests/channel-transports.vitest.ts > channel chats: an alias addresses the bot as its id does > signal: @<alias> stores and queues the message under the bot id
+ FAIL  |process| tests/channel-transports.vitest.ts > channel chats: an alias addresses the bot as its id does > whatsapp: @<alias> stores and queues the message under the bot id
+AssertionError: expected [] to deeply equal [ 'digest' ]
+
+- Expected
++ Received
+
+- [
+-   "digest",
+- ]
++ []
+
+ ❯ tests/channel-transports.vitest.ts:4360:72
+    4358|       writeBot(world, 'digest', bot('digest', null).replace('isolation…
+    4359|       await chat.send('@dee ALIAS-MSG-1 hello');
+    4360|       expect(chatRequests(world).map((request) => request.workflowId))…
+       |                                                                        ^
+    4361|       const stored = storedMessages(world, chat.conversationId());
+    4362|       expect(stored).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 76 skipped (80)
+   Start at  06:22:51
+   Duration  1.73s (transform 332ms, setup 0ms, import 436ms, tests 1.24s, environment 0ms)
+

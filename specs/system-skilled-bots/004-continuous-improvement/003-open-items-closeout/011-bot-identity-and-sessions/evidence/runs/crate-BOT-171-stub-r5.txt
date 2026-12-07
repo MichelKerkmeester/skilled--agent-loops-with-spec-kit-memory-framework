@@ -1,0 +1,53 @@
+## Verdict: PASS (stub variant, BOT-171)
+
+No child-write refusal, no exit 3, no missing tool. Repository files were not edited by me; everything I wrote is in `$R`.
+
+**Run facts**
+- Server `c011r5-171-stub`, window `run:0` (screen, 140x30 then 140x40) and `run:side` (second shell), clean env, detached.
+- The block's `world: ` line was not readable afterwards: the TUI drew on the alternate screen and the pane scrollback held only the TUI. I recovered the path from the live process line (`bots-ui --repo /private/var/folders/.../T/tmp.CI9QxIyxS1/checkout`) and confirmed it against `checkout/bots/config.json` (`"identity": "local/bots-playbook"`, matching `stateRoot`): `W=/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.CI9QxIyxS1`.
+- Side shell: `bots: pb-chat run 20261206T090906Z-e0ee4c76 completed` / `exit=0`; `bots: pb-ask run 20261206T090926Z-b1fe28b1 is waiting on a decision: item 20261206T090926Z-b1fe28b1. See bots inbox.` / `exit=5`.
+
+**Turn 1, finished run names its alias: seen**
+- While running: `╭─ Activity · 1 working ...` and `❯ ◑ helper   now`, detail head `helper (pb-chat) · working`.
+- Status bar right end, at the first read after exit (poll 6 of the ten second window): `Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit                                                                ✓ helper done`
+- `grep "pb-chat done"` over every capture in `$R`: none.
+
+**Turn 2, Activity row and detail head: seen**
+- `Needs you 1` / `● asker` with `Ship the release now?` beneath it, and `Done 1` / `❯ ✓ helper   34s ago`.
+- Detail head `╭─ helper (pb-chat) ─...`. No row label reads `pb-chat` or `pb-ask` (grepped all captures).
+- Extra, same rule on the other row: selecting the top row gave `╭─ asker (pb-ask) · 1 needs you ...`.
+
+**Turn 3, Inbox item: seen**
+- `╭─ Inbox · 1 needs you ...`, `Permission needed 1`, `❯ ● Ship the release now?    17s ago`, then `asker` on the line under it.
+- Detail head `╭─ asker (pb-ask) · Wants your approval ...`.
+
+**Turn 4, Chat ask row: seen**
+- Resize confirmed: `display-message` reported `140x40 pane=140x40`.
+- Ask row above the message line: `● asker asks: Ship the release now? · Alt+2 → inbox`.
+- Extra evidence from the `b` picker: `❯ asker (pb-ask)`, `helper (pb-chat)`, `hal (pb-hal)`, `pb-plain`.
+- Note: `Alt+4` opened Chat already on asker, so the ask row was drawn before `Esc`/`b` too. I still sent `Esc`, waited one second, `b`, selected `asker (pb-ask)`, `Enter`, and the row was still there after the round trip.
+
+**Turn 5, write confirmation names both: seen**
+- Panel line 38: `confirm  Send bots pause to helper (pb-chat)? Nothing is sent before Enter or y.`
+- After `Esc` twice the menu closed and the list read `Done 1` / `❯ ✓ helper    1m ago`, so no pause was sent.
+
+**External variant:** not run. `VARIANT=stub` only, so I make no claim about a real external reply or run landing.
+
+**Two observations outside the graded signals**
+1. Exit key: single `C-d` presses did not exit the screen (three attempts, each read back with the tab bar still drawn in `exit-1.txt`, `exit-2.txt`, `exit-3.txt`). A burst, `send-keys -t run:0 C-d C-d`, exited, after which `bots-ui` pid 58977 was gone and `pane_current_command` was `bash` pid 58759. The scenario's pass or fail list does not grade the exit key, so this did not move the verdict, but a Ctrl+D that needs a double press may be worth its own look.
+2. The side shell printed `bash: child setpgid (61185 to 61185): Operation not permitted` on the `pb-ask` run before the audit line. The run still parked the decision and returned exit 5.
+
+**Repository state:** `git status --short` shows one modified file, `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs` (mtime 10:10:42, a new test `ui_47_a_quiet_minute_starts_few_cli_calls`). That is not mine, it landed during my run from another worker in this shared worktree; I edited no repository file.
+
+**Cleanup:** `tmux -L c011r5-171-stub kill-server` exited 0 and the socket is gone; world removed with `clean-path.sh` (exit 0, path now absent).
+
+**Files in $R** (`.../.skilled/skills/.state/vibe-runs/c011/171-stub-r5-run`), 34:
+`block.sh`, `final.txt`, `side.txt`, `setup-scrollback.txt`, `setup-scrollback-400.txt`,
+`exit-1.txt`, `exit-2.txt`, `exit-3.txt`,
+`turn-1-before-run.txt`, `turn-1-running.txt`, `turn-1-poll-1.txt`, `turn-1-status-1..6.txt`, `turn-1.txt`,
+`turn-2-before.txt`, `turn-2-poll-1.txt`, `turn-2-down.txt`, `turn-2.txt`,
+`turn-3.txt`, `turn-4-resized.txt`, `turn-4-chat.txt`, `turn-4-esc.txt`, `turn-4-b.txt`, `turn-4.txt`,
+`turn-5-activity.txt`, `turn-5-menu.txt`, `turn-5-filter.txt`, `turn-5.txt`, `turn-5-esc1.txt`, `turn-5-esc2.txt`.
+`final.txt` is blank on purpose: the TUI clears the terminal on exit, and the blank capture plus the dead pid is the exit evidence.
+
+Yours to do: record the PASS row for BOT-171 stub in `010-final-gate-and-merge/evidence/scenario-runs.md`, and decide whether the Ctrl+D double press observation gets a finding.

@@ -1,0 +1,1689 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub tmux -L bp-BOT-071-adapted new-session -d -x 100 -y 30 bash; then: source /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-071-adapted/block.sh
+BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-071-adapted/block.sh  CLEANUP: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-071-adapted/cleanup.sh
+=== CAPTURE: startup: screen open at 100x30, chat at rest (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 0s ago
+ ╭─ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages ─────────╮
+ │   ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo… │
+ │                                                                                                │
+ │ • My recommendations. On the flag: hold at five percent through the weekend, because the       │
+ │   cohort is still small enough that a bump to ten adds signal but also adds blast radius       │
+ │   during hours when the full team is not online, and Monday's hundred percent push is the      │
+ │   right moment for a bigger step. On the deprecation warning: ship it in this release, since   │
+ │   the format removal is two releases out, warning now gives downstream users two full cycles   │
+ │   to migrate, and suppressing it just moves the pain into 2.16 with less runway. On the        │
+ │   metrics review: give it to Dana, who covered support triage this week, sees the ticket side  │
+ │   of the story, and presents Tuesday at 14:00 with the rollup dashboard, the canary timeline,  │
+ │   and the support ticket delta attached.                                                       │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.                 │
+ │   ada → pb-chat · 6d ago                                                                       │
+ │                                                                                                │
+ │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget    │
+ │   number, the rollback rehearsal verdict, and the known-issues publication state, each marked  │
+ │   true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing      │
+ │   standing between us and a quiet freeze, and it closes tonight unless the reviewer raises     │
+ │   the conflict-copy edge case again.                                                           │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn1: one notch up over the transcript (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 8s ago
+ ╭─ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages ─────────╮
+ │   ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo… │
+ │                                                                                                │
+ │   cohort is still small enough that a bump to ten adds signal but also adds blast radius       │
+ │   during hours when the full team is not online, and Monday's hundred percent push is the      │
+ │   right moment for a bigger step. On the deprecation warning: ship it in this release, since   │
+ │   the format removal is two releases out, warning now gives downstream users two full cycles   │
+ │   to migrate, and suppressing it just moves the pain into 2.16 with less runway. On the        │
+ │   metrics review: give it to Dana, who covered support triage this week, sees the ticket side  │
+ │   of the story, and presents Tuesday at 14:00 with the rollup dashboard, the canary timeline,  │
+ │   and the support ticket delta attached.                                                       │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.                 │
+ │   ada → pb-chat · 6d ago                                                                       │
+ │                                                                                                │
+ │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget    │
+ │   number, the rollback rehearsal verdict, and the known-issues publication state, each marked  │
+ │   true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing      │
+ │   standing between us and a quiet freeze, and it closes tonight unless the reviewer raises     │
+ │   the conflict-copy edge case again.                                                           │
+ │                                                                                                │
+ │   ↓ Jump to bottom · End                                                                       │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn1: second notch up (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 3s ago
+ ╭─ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages ─────────╮
+ │   ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo… │
+ │                                                                                                │
+ │ • My recommendations. On the flag: hold at five percent through the weekend, because the       │
+ │   cohort is still small enough that a bump to ten adds signal but also adds blast radius       │
+ │   during hours when the full team is not online, and Monday's hundred percent push is the      │
+ │   right moment for a bigger step. On the deprecation warning: ship it in this release, since   │
+ │   the format removal is two releases out, warning now gives downstream users two full cycles   │
+ │   to migrate, and suppressing it just moves the pain into 2.16 with less runway. On the        │
+ │   metrics review: give it to Dana, who covered support triage this week, sees the ticket side  │
+ │   of the story, and presents Tuesday at 14:00 with the rollup dashboard, the canary timeline,  │
+ │   and the support ticket delta attached.                                                       │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.                 │
+ │   ada → pb-chat · 6d ago                                                                       │
+ │                                                                                                │
+ │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget    │
+ │   number, the rollback rehearsal verdict, and the known-issues publication state, each marked  │
+ │   true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing      │
+ │   standing between us and a quiet freeze, and it closes tonight unless the reviewer raises     │
+ │                                                                                                │
+ │   ↓ Jump to bottom · End                                                                       │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn1: one notch down (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 4s ago
+ ╭─ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages ─────────╮
+ │   ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo… │
+ │                                                                                                │
+ │   cohort is still small enough that a bump to ten adds signal but also adds blast radius       │
+ │   during hours when the full team is not online, and Monday's hundred percent push is the      │
+ │   right moment for a bigger step. On the deprecation warning: ship it in this release, since   │
+ │   the format removal is two releases out, warning now gives downstream users two full cycles   │
+ │   to migrate, and suppressing it just moves the pain into 2.16 with less runway. On the        │
+ │   metrics review: give it to Dana, who covered support triage this week, sees the ticket side  │
+ │   of the story, and presents Tuesday at 14:00 with the rollup dashboard, the canary timeline,  │
+ │   and the support ticket delta attached.                                                       │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.                 │
+ │   ada → pb-chat · 6d ago                                                                       │
+ │                                                                                                │
+ │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget    │
+ │   number, the rollback rehearsal verdict, and the known-issues publication state, each marked  │
+ │   true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing      │
+ │   standing between us and a quiet freeze, and it closes tonight unless the reviewer raises     │
+ │   the conflict-copy edge case again.                                                           │
+ │                                                                                                │
+ │   ↓ Jump to bottom · End                                                                       │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn2: typing, draft line in the composer (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+ ╭─ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages ─────────╮
+ │   ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo… │
+ │                                                                                                │
+ │   cohort is still small enough that a bump to ten adds signal but also adds blast radius       │
+ │   during hours when the full team is not online, and Monday's hundred percent push is the      │
+ │   right moment for a bigger step. On the deprecation warning: ship it in this release, since   │
+ │   the format removal is two releases out, warning now gives downstream users two full cycles   │
+ │   to migrate, and suppressing it just moves the pain into 2.16 with less runway. On the        │
+ │   metrics review: give it to Dana, who covered support triage this week, sees the ticket side  │
+ │   of the story, and presents Tuesday at 14:00 with the rollup dashboard, the canary timeline,  │
+ │   and the support ticket delta attached.                                                       │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.                 │
+ │   ada → pb-chat · 6d ago                                                                       │
+ │                                                                                                │
+ │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget    │
+ │   number, the rollback rehearsal verdict, and the known-issues publication state, each marked  │
+ │   true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing      │
+ │   standing between us and a quiet freeze, and it closes tonight unless the reviewer raises     │
+ │   the conflict-copy edge case again.                                                           │
+ │                                                                                                │
+ │   ↓ Jump to bottom · End                                                                       │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ draft line                                                                                   │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn2: one notch up with the draft typed (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+ ╭─ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages ─────────╮
+ │   ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo… │
+ │                                                                                                │
+ │ • My recommendations. On the flag: hold at five percent through the weekend, because the       │
+ │   cohort is still small enough that a bump to ten adds signal but also adds blast radius       │
+ │   during hours when the full team is not online, and Monday's hundred percent push is the      │
+ │   right moment for a bigger step. On the deprecation warning: ship it in this release, since   │
+ │   the format removal is two releases out, warning now gives downstream users two full cycles   │
+ │   to migrate, and suppressing it just moves the pain into 2.16 with less runway. On the        │
+ │   metrics review: give it to Dana, who covered support triage this week, sees the ticket side  │
+ │   of the story, and presents Tuesday at 14:00 with the rollup dashboard, the canary timeline,  │
+ │   and the support ticket delta attached.                                                       │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.                 │
+ │   ada → pb-chat · 6d ago                                                                       │
+ │                                                                                                │
+ │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget    │
+ │   number, the rollback rehearsal verdict, and the known-issues publication state, each marked  │
+ │   true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing      │
+ │   standing between us and a quiet freeze, and it closes tonight unless the reviewer raises     │
+ │                                                                                                │
+ │   ↓ Jump to bottom · End                                                                       │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ draft line                                                                                   │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn2: Ctrl+U clears the draft (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+ ╭─ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages ─────────╮
+ │   ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo… │
+ │                                                                                                │
+ │ • My recommendations. On the flag: hold at five percent through the weekend, because the       │
+ │   cohort is still small enough that a bump to ten adds signal but also adds blast radius       │
+ │   during hours when the full team is not online, and Monday's hundred percent push is the      │
+ │   right moment for a bigger step. On the deprecation warning: ship it in this release, since   │
+ │   the format removal is two releases out, warning now gives downstream users two full cycles   │
+ │   to migrate, and suppressing it just moves the pain into 2.16 with less runway. On the        │
+ │   metrics review: give it to Dana, who covered support triage this week, sees the ticket side  │
+ │   of the story, and presents Tuesday at 14:00 with the rollup dashboard, the canary timeline,  │
+ │   and the support ticket delta attached.                                                       │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.                 │
+ │   ada → pb-chat · 6d ago                                                                       │
+ │                                                                                                │
+ │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget    │
+ │   number, the rollback rehearsal verdict, and the known-issues publication state, each marked  │
+ │   true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing      │
+ │   standing between us and a quiet freeze, and it closes tonight unless the reviewer raises     │
+ │                                                                                                │
+ │   ↓ Jump to bottom · End                                                                       │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn2: Esc leaves typing (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 3s ago
+ ╭─ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages ─────────╮
+ │   ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo… │
+ │                                                                                                │
+ │ • My recommendations. On the flag: hold at five percent through the weekend, because the       │
+ │   cohort is still small enough that a bump to ten adds signal but also adds blast radius       │
+ │   during hours when the full team is not online, and Monday's hundred percent push is the      │
+ │   right moment for a bigger step. On the deprecation warning: ship it in this release, since   │
+ │   the format removal is two releases out, warning now gives downstream users two full cycles   │
+ │   to migrate, and suppressing it just moves the pain into 2.16 with less runway. On the        │
+ │   metrics review: give it to Dana, who covered support triage this week, sees the ticket side  │
+ │   of the story, and presents Tuesday at 14:00 with the rollup dashboard, the canary timeline,  │
+ │   and the support ticket delta attached.                                                       │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.                 │
+ │   ada → pb-chat · 6d ago                                                                       │
+ │                                                                                                │
+ │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget    │
+ │   number, the rollback rehearsal verdict, and the known-issues publication state, each marked  │
+ │   true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing      │
+ │   standing between us and a quiet freeze, and it closes tonight unless the reviewer raises     │
+ │                                                                                                │
+ │   ↓ Jump to bottom · End                                                                       │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                                │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn3: Alt+1 Activity tab, no row selected (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+ ╭─ Activity · 2 rows ──────────────────────────╮ ╭─ pb-chat ─────────────────────────────────────╮
+ │ Done 2                                       │ │ done · 1m ago · 20:59                         │
+ │ ❯ ✓ pb-chat                           1m ago │ │ by michelkerkmeester                          │
+ │   ✓ pb-chat                           1m ago │ │                                               │
+ │                                              │ │ Activity 1                                    │
+ │                                              │ │   ✓ Done · 1m ago                             │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ ╰──────────────────────────────────────────────╯ ╰───────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn3: one notch down, focus on the lower row (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 7s ago
+ ╭─ Activity · 2 rows ──────────────────────────╮ ╭─ pb-chat ─────────────────────────────────────╮
+ │ Done 2                                       │ │ done · 1m ago · 20:59                         │
+ │   ✓ pb-chat                           1m ago │ │ by michelkerkmeester                          │
+ │ ❯ ✓ pb-chat                           1m ago │ │                                               │
+ │                                              │ │ Activity 1                                    │
+ │                                              │ │   ✓ Done · 1m ago                             │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ ╰──────────────────────────────────────────────╯ ╰───────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn3: one notch up with the pointer over the right pane (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+ ╭─ Activity · 2 rows ──────────────────────────╮ ╭─ pb-chat ─────────────────────────────────────╮
+ │ Done 2                                       │ │ done · 1m ago · 20:59                         │
+ │ ❯ ✓ pb-chat                           1m ago │ │ by michelkerkmeester                          │
+ │   ✓ pb-chat                           1m ago │ │                                               │
+ │                                              │ │ Activity 1                                    │
+ │                                              │ │   ✓ Done · 1m ago                             │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ ╰──────────────────────────────────────────────╯ ╰───────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn4: Alt+4 back to Chat, transcript where turn 1 left it (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ago
+ ╭─ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages ─────────╮
+ │   ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo… │
+ │                                                                                                │
+ │ • My recommendations. On the flag: hold at five percent through the weekend, because the       │
+ │   cohort is still small enough that a bump to ten adds signal but also adds blast radius       │
+ │   during hours when the full team is not online, and Monday's hundred percent push is the      │
+ │   right moment for a bigger step. On the deprecation warning: ship it in this release, since   │
+ │   the format removal is two releases out, warning now gives downstream users two full cycles   │
+ │   to migrate, and suppressing it just moves the pain into 2.16 with less runway. On the        │
+ │   metrics review: give it to Dana, who covered support triage this week, sees the ticket side  │
+ │   of the story, and presents Tuesday at 14:00 with the rollup dashboard, the canary timeline,  │
+ │   and the support ticket delta attached.                                                       │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.                 │
+ │   ada → pb-chat · 6d ago                                                                       │
+ │                                                                                                │
+ │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget    │
+ │   number, the rollback rehearsal verdict, and the known-issues publication state, each marked  │
+ │   true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing      │
+ │   standing between us and a quiet freeze, and it closes tonight unless the reviewer raises     │
+ │                                                                                                │
+ │   ↓ Jump to bottom · End                                                                       │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                                │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn4: help panel opened (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 4s ago
+ ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
+ │Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat                        │
+ │↑↓ scroll               Scroll the text one row up or down                                      │
+ │Enter type              Start typing a message to the bot                                       │
+ │/ commands              Open the command menu for the tab you are on                            │
+ │? help                  Open this list of keys for the tab you are on                           │
+ │b bot                   Choose which bot the chat talks to                                      │
+ │t title                 Rename the conversation on screen                                       │
+ │Ctrl+D exit             Press twice to leave the screen, the second press quits                 │
+ │[ ] cycle               Go to the previous or the next tab                                      │
+ │Ctrl+P commands         Open the command menu for the tab you are on                            │
+ │r refresh               Read the tab's data again now                                           │
+ │PgUp/PgDn page          Move up or down one page                                                │
+ │Ctrl+F search           Search the transcript, then n and N to step                             │
+ │Ctrl+O transcript       Read the whole transcript full screen                                   │
+ │Home End jump           Jump to the first or the newest message                                 │
+ │Ctrl+C exit             Press twice to leave the screen                                         │
+ │Ctrl+L redraw           Clear the terminal and draw the whole screen again                      │
+ │Alt+T theme             Pick a theme from a list that previews each one                         │
+ │Alt+H highlight         Turn code colouring in replies off or back on                           │
+ │d detail                Open the conversation's fields in a panel under the transcript          │
+ │Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back                      │
+ │Alt+N next waiting      Open the next question waiting on you                                   │
+ │Alt+J/K bots            Show the next or the previous bot in the column                         │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                                │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ scroll   Esc/? close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn4: one notch down over the help panel (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 0s ago
+ ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
+ │↑↓ scroll               Scroll the text one row up or down                                      │
+ │Enter type              Start typing a message to the bot                                       │
+ │/ commands              Open the command menu for the tab you are on                            │
+ │? help                  Open this list of keys for the tab you are on                           │
+ │b bot                   Choose which bot the chat talks to                                      │
+ │t title                 Rename the conversation on screen                                       │
+ │Ctrl+D exit             Press twice to leave the screen, the second press quits                 │
+ │[ ] cycle               Go to the previous or the next tab                                      │
+ │Ctrl+P commands         Open the command menu for the tab you are on                            │
+ │r refresh               Read the tab's data again now                                           │
+ │PgUp/PgDn page          Move up or down one page                                                │
+ │Ctrl+F search           Search the transcript, then n and N to step                             │
+ │Ctrl+O transcript       Read the whole transcript full screen                                   │
+ │Home End jump           Jump to the first or the newest message                                 │
+ │Ctrl+C exit             Press twice to leave the screen                                         │
+ │Ctrl+L redraw           Clear the terminal and draw the whole screen again                      │
+ │Alt+T theme             Pick a theme from a list that previews each one                         │
+ │Alt+H highlight         Turn code colouring in replies off or back on                           │
+ │d detail                Open the conversation's fields in a panel under the transcript          │
+ │Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back                      │
+ │Alt+N next waiting      Open the next question waiting on you                                   │
+ │Alt+J/K bots            Show the next or the previous bot in the column                         │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                                │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ scroll   Esc/? close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn4: 30 notches down, looking for the Mouse section (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 3s ago
+ ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
+ │Ctrl+R search history   Search the lines sent before, newest first                              │
+ │Ctrl+O transcript       Read the whole transcript full screen                                   │
+ │type message            Type the message to the bot                                             │
+ │↑↓ history              Recall an older or newer sent line into the draft                       │
+ │Bksp delete             Delete the character before the caret                                   │
+ │Ctrl+U clear            Clear the whole draft and keep it in the history                        │
+ │Ctrl+S stash            Set the draft aside, and press again to bring it back                   │
+ │Ctrl+G editor           Edit the draft in VISUAL or EDITOR and bring it back when the editor    │
+ │                        exits                                                                   │
+ │Shift+Enter new line    Add a new line to the draft without sending it                          │
+ │Alt+Enter new line      Add a new line to the draft without sending it                          │
+ │←→ Home End move        Move the caret by a character, or to the start or end of the line       │
+ │Ctrl+A/E line ends      Move the caret to the start or the end of its line                      │
+ │Ctrl+W delete word      Delete the word before the caret                                        │
+ │Ctrl+K delete to end    Delete from the caret to the end of the line                            │
+ │Ctrl+Y put back         Put back the text the last Ctrl+K or Ctrl+W removed                     │
+ │Alt+B/F word            Move the caret one word back or forward                                 │
+ │Alt+D delete next word  Delete the word after the caret                                         │
+ │Ctrl+C leave            Stop typing and keep the draft                                          │
+ │Alt+N next waiting      Open the next question waiting on you                                   │
+ │Alt+J/K bots            Show the next or the previous bot in the column                         │
+ │                                                                                                │
+ │Choosing a bot                                                                                  │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                                │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ scroll   Esc/? close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn4: 8 more notches down, end of the panel (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 0s ago
+ ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
+ │                        exits                                                                   │
+ │Shift+Enter new line    Add a new line to the draft without sending it                          │
+ │Alt+Enter new line      Add a new line to the draft without sending it                          │
+ │←→ Home End move        Move the caret by a character, or to the start or end of the line       │
+ │Ctrl+A/E line ends      Move the caret to the start or the end of its line                      │
+ │Ctrl+W delete word      Delete the word before the caret                                        │
+ │Ctrl+K delete to end    Delete from the caret to the end of the line                            │
+ │Ctrl+Y put back         Put back the text the last Ctrl+K or Ctrl+W removed                     │
+ │Alt+B/F word            Move the caret one word back or forward                                 │
+ │Alt+D delete next word  Delete the word after the caret                                         │
+ │Ctrl+C leave            Stop typing and keep the draft                                          │
+ │Alt+N next waiting      Open the next question waiting on you                                   │
+ │Alt+J/K bots            Show the next or the previous bot in the column                         │
+ │                                                                                                │
+ │Choosing a bot                                                                                  │
+ │↑↓ select               Select the entry above or below in the menu                             │
+ │Enter choose            Talk to the highlighted bot                                             │
+ │Esc close               Close the open panel or prompt                                          │
+ │Ctrl+C close            Close the open panel or prompt                                          │
+ │Alt+N next waiting      Open the next question waiting on you                                   │
+ │Alt+J/K bots            Show the next or the previous bot in the column                         │
+ │                                                                                                │
+ │Mouse                                                                                           │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                                │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ scroll   Esc/? close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn4: Mouse section rows in view (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+ ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
+ │Ctrl+K delete to end    Delete from the caret to the end of the line                            │
+ │Ctrl+Y put back         Put back the text the last Ctrl+K or Ctrl+W removed                     │
+ │Alt+B/F word            Move the caret one word back or forward                                 │
+ │Alt+D delete next word  Delete the word after the caret                                         │
+ │Ctrl+C leave            Stop typing and keep the draft                                          │
+ │Alt+N next waiting      Open the next question waiting on you                                   │
+ │Alt+J/K bots            Show the next or the previous bot in the column                         │
+ │                                                                                                │
+ │Choosing a bot                                                                                  │
+ │↑↓ select               Select the entry above or below in the menu                             │
+ │Enter choose            Talk to the highlighted bot                                             │
+ │Esc close               Close the open panel or prompt                                          │
+ │Ctrl+C close            Close the open panel or prompt                                          │
+ │Alt+N next waiting      Open the next question waiting on you                                   │
+ │Alt+J/K bots            Show the next or the previous bot in the column                         │
+ │                                                                                                │
+ │Mouse                                                                                           │
+ │wheel scroll            Scroll the open panel, the list or the transcript one step              │
+ │click select            Select the tab or the row under the pointer                             │
+ │drag select + copy      Select text in the transcript or a panel; it is copied when you let go  │
+ │double-click word       Select the word, file path or link under the pointer and copy it        │
+ │triple-click line       Select the whole line and copy it                                       │
+ │Ctrl+Shift+C copy       Copy the current selection again                                        │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                                │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ scroll   Esc/? close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn4: native-select row and Command menu section (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+ ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
+ │Alt+J/K bots            Show the next or the previous bot in the column                         │
+ │                                                                                                │
+ │Choosing a bot                                                                                  │
+ │↑↓ select               Select the entry above or below in the menu                             │
+ │Enter choose            Talk to the highlighted bot                                             │
+ │Esc close               Close the open panel or prompt                                          │
+ │Ctrl+C close            Close the open panel or prompt                                          │
+ │Alt+N next waiting      Open the next question waiting on you                                   │
+ │Alt+J/K bots            Show the next or the previous bot in the column                         │
+ │                                                                                                │
+ │Mouse                                                                                           │
+ │wheel scroll            Scroll the open panel, the list or the transcript one step              │
+ │click select            Select the tab or the row under the pointer                             │
+ │drag select + copy      Select text in the transcript or a panel; it is copied when you let go  │
+ │double-click word       Select the word, file path or link under the pointer and copy it        │
+ │triple-click line       Select the whole line and copy it                                       │
+ │Ctrl+Shift+C copy       Copy the current selection again                                        │
+ │Cmd-click open link     Open the http or https link under the pointer in the browser            │
+ │Shift-drag native selectUse the terminal's own selection while the screen holds the mouse;      │
+ │                        start with --no-mouse to get the terminal's copy-on-select back         │
+ │                                                                                                │
+ │Command menu                                                                                    │
+ │↑↓ select               Select the entry above or below in the menu                             │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                                │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ scroll   Esc/? close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn4: one notch up at the Mouse section (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 5s ago
+ ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
+ │Alt+N next waiting      Open the next question waiting on you                                   │
+ │Alt+J/K bots            Show the next or the previous bot in the column                         │
+ │                                                                                                │
+ │Choosing a bot                                                                                  │
+ │↑↓ select               Select the entry above or below in the menu                             │
+ │Enter choose            Talk to the highlighted bot                                             │
+ │Esc close               Close the open panel or prompt                                          │
+ │Ctrl+C close            Close the open panel or prompt                                          │
+ │Alt+N next waiting      Open the next question waiting on you                                   │
+ │Alt+J/K bots            Show the next or the previous bot in the column                         │
+ │                                                                                                │
+ │Mouse                                                                                           │
+ │wheel scroll            Scroll the open panel, the list or the transcript one step              │
+ │click select            Select the tab or the row under the pointer                             │
+ │drag select + copy      Select text in the transcript or a panel; it is copied when you let go  │
+ │double-click word       Select the word, file path or link under the pointer and copy it        │
+ │triple-click line       Select the whole line and copy it                                       │
+ │Ctrl+Shift+C copy       Copy the current selection again                                        │
+ │Cmd-click open link     Open the http or https link under the pointer in the browser            │
+ │Shift-drag native selectUse the terminal's own selection while the screen holds the mouse;      │
+ │                        start with --no-mouse to get the terminal's copy-on-select back         │
+ │                                                                                                │
+ │Command menu                                                                                    │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                                │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ scroll   Esc/? close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn4: one notch down again (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 7s ago
+ ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
+ │Alt+J/K bots            Show the next or the previous bot in the column                         │
+ │                                                                                                │
+ │Choosing a bot                                                                                  │
+ │↑↓ select               Select the entry above or below in the menu                             │
+ │Enter choose            Talk to the highlighted bot                                             │
+ │Esc close               Close the open panel or prompt                                          │
+ │Ctrl+C close            Close the open panel or prompt                                          │
+ │Alt+N next waiting      Open the next question waiting on you                                   │
+ │Alt+J/K bots            Show the next or the previous bot in the column                         │
+ │                                                                                                │
+ │Mouse                                                                                           │
+ │wheel scroll            Scroll the open panel, the list or the transcript one step              │
+ │click select            Select the tab or the row under the pointer                             │
+ │drag select + copy      Select text in the transcript or a panel; it is copied when you let go  │
+ │double-click word       Select the word, file path or link under the pointer and copy it        │
+ │triple-click line       Select the whole line and copy it                                       │
+ │Ctrl+Shift+C copy       Copy the current selection again                                        │
+ │Cmd-click open link     Open the http or https link under the pointer in the browser            │
+ │Shift-drag native selectUse the terminal's own selection while the screen holds the mouse;      │
+ │                        start with --no-mouse to get the terminal's copy-on-select back         │
+ │                                                                                                │
+ │Command menu                                                                                    │
+ │↑↓ select               Select the entry above or below in the menu                             │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                                │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ scroll   Esc/? close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn4: at the list's first row, one notch up moved nothing (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ago
+ ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
+ │Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat                        │
+ │↑↓ scroll               Scroll the text one row up or down                                      │
+ │Enter type              Start typing a message to the bot                                       │
+ │/ commands              Open the command menu for the tab you are on                            │
+ │? help                  Open this list of keys for the tab you are on                           │
+ │b bot                   Choose which bot the chat talks to                                      │
+ │t title                 Rename the conversation on screen                                       │
+ │Ctrl+D exit             Press twice to leave the screen, the second press quits                 │
+ │[ ] cycle               Go to the previous or the next tab                                      │
+ │Ctrl+P commands         Open the command menu for the tab you are on                            │
+ │r refresh               Read the tab's data again now                                           │
+ │PgUp/PgDn page          Move up or down one page                                                │
+ │Ctrl+F search           Search the transcript, then n and N to step                             │
+ │Ctrl+O transcript       Read the whole transcript full screen                                   │
+ │Home End jump           Jump to the first or the newest message                                 │
+ │Ctrl+C exit             Press twice to leave the screen                                         │
+ │Ctrl+L redraw           Clear the terminal and draw the whole screen again                      │
+ │Alt+T theme             Pick a theme from a list that previews each one                         │
+ │Alt+H highlight         Turn code colouring in replies off or back on                           │
+ │d detail                Open the conversation's fields in a panel under the transcript          │
+ │Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back                      │
+ │Alt+N next waiting      Open the next question waiting on you                                   │
+ │Alt+J/K bots            Show the next or the previous bot in the column                         │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                                │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ scroll   Esc/? close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn4: Esc closes help, transcript untouched by the panel (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 4s ago
+ ╭─ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages ─────────╮
+ │   ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo… │
+ │                                                                                                │
+ │ • My recommendations. On the flag: hold at five percent through the weekend, because the       │
+ │   cohort is still small enough that a bump to ten adds signal but also adds blast radius       │
+ │   during hours when the full team is not online, and Monday's hundred percent push is the      │
+ │   right moment for a bigger step. On the deprecation warning: ship it in this release, since   │
+ │   the format removal is two releases out, warning now gives downstream users two full cycles   │
+ │   to migrate, and suppressing it just moves the pain into 2.16 with less runway. On the        │
+ │   metrics review: give it to Dana, who covered support triage this week, sees the ticket side  │
+ │   of the story, and presents Tuesday at 14:00 with the rollup dashboard, the canary timeline,  │
+ │   and the support ticket delta attached.                                                       │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.                 │
+ │   ada → pb-chat · 6d ago                                                                       │
+ │                                                                                                │
+ │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget    │
+ │   number, the rollback rehearsal verdict, and the known-issues publication state, each marked  │
+ │   true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing      │
+ │   standing between us and a quiet freeze, and it closes tonight unless the reviewer raises     │
+ │                                                                                                │
+ │   ↓ Jump to bottom · End                                                                       │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                                │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn5: command menu opened, first entry selected (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 3s ago
+   ❯ Enter to type
+  ────────────────────────────────────────────────────────────────────────────────────────────────
+  Commands                                                                                 1 of 21
+
+  /
+
+  ❯ run                bots run -- pb-chat
+    stop               bots stop -- pb-chat
+    pause              bots pause -- pb-chat
+    resume             bots resume -- pb-chat
+    enable             bots enable -- pb-chat
+    disable            bots disable -- pb-chat
+    print              write this conversation to the shell on exit
+    bot                go to pb-chat on the Chat tab
+    ? help             Open this list of keys for the tab you are on
+    r refresh          Read the tab's data again now
+    Ctrl+F search      Search the transcript, then n and N to step
+    Ctrl+O transcript  Read the whole transcript full screen
+    Enter type         Start typing a message to the bot
+    b bot              Choose which bot the chat talks to
+    t title            Rename the conversation on screen
+    Ctrl+L redraw      Clear the terminal and draw the whole screen again
+    Alt+T theme        Pick a theme from a list that previews each one
+    Alt+H highlight    Turn code colouring in replies off or back on
+    d detail           Open the conversation's fields in a panel under the transcript
+    Ctrl+Z suspend     Suspend the screen to the shell, fg brings it back
+    Alt+N next waiting Open the next question waiting on you
+
+ ↑↓ select   type to filter   Bksp delete   Enter select   Esc close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn5: one notch down, second entry selected (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+   ❯ Enter to type
+  ────────────────────────────────────────────────────────────────────────────────────────────────
+  Commands                                                                                 2 of 21
+
+  /
+
+    run                bots run -- pb-chat
+  ❯ stop               bots stop -- pb-chat
+    pause              bots pause -- pb-chat
+    resume             bots resume -- pb-chat
+    enable             bots enable -- pb-chat
+    disable            bots disable -- pb-chat
+    print              write this conversation to the shell on exit
+    bot                go to pb-chat on the Chat tab
+    ? help             Open this list of keys for the tab you are on
+    r refresh          Read the tab's data again now
+    Ctrl+F search      Search the transcript, then n and N to step
+    Ctrl+O transcript  Read the whole transcript full screen
+    Enter type         Start typing a message to the bot
+    b bot              Choose which bot the chat talks to
+    t title            Rename the conversation on screen
+    Ctrl+L redraw      Clear the terminal and draw the whole screen again
+    Alt+T theme        Pick a theme from a list that previews each one
+    Alt+H highlight    Turn code colouring in replies off or back on
+    d detail           Open the conversation's fields in a panel under the transcript
+    Ctrl+Z suspend     Suspend the screen to the shell, fg brings it back
+    Alt+N next waiting Open the next question waiting on you
+
+ ↑↓ select   type to filter   Bksp delete   Enter select   Esc close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn5: one notch up, back to the first entry (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 3s ago
+   ❯ Enter to type
+  ────────────────────────────────────────────────────────────────────────────────────────────────
+  Commands                                                                                 1 of 21
+
+  /
+
+  ❯ run                bots run -- pb-chat
+    stop               bots stop -- pb-chat
+    pause              bots pause -- pb-chat
+    resume             bots resume -- pb-chat
+    enable             bots enable -- pb-chat
+    disable            bots disable -- pb-chat
+    print              write this conversation to the shell on exit
+    bot                go to pb-chat on the Chat tab
+    ? help             Open this list of keys for the tab you are on
+    r refresh          Read the tab's data again now
+    Ctrl+F search      Search the transcript, then n and N to step
+    Ctrl+O transcript  Read the whole transcript full screen
+    Enter type         Start typing a message to the bot
+    b bot              Choose which bot the chat talks to
+    t title            Rename the conversation on screen
+    Ctrl+L redraw      Clear the terminal and draw the whole screen again
+    Alt+T theme        Pick a theme from a list that previews each one
+    Alt+H highlight    Turn code colouring in replies off or back on
+    d detail           Open the conversation's fields in a panel under the transcript
+    Ctrl+Z suspend     Suspend the screen to the shell, fg brings it back
+    Alt+N next waiting Open the next question waiting on you
+
+ ↑↓ select   type to filter   Bksp delete   Enter select   Esc close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn5: Esc closes the menu, transcript unchanged (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 4s ago
+ ╭─ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages ─────────╮
+ │   ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo… │
+ │                                                                                                │
+ │ • My recommendations. On the flag: hold at five percent through the weekend, because the       │
+ │   cohort is still small enough that a bump to ten adds signal but also adds blast radius       │
+ │   during hours when the full team is not online, and Monday's hundred percent push is the      │
+ │   right moment for a bigger step. On the deprecation warning: ship it in this release, since   │
+ │   the format removal is two releases out, warning now gives downstream users two full cycles   │
+ │   to migrate, and suppressing it just moves the pain into 2.16 with less runway. On the        │
+ │   metrics review: give it to Dana, who covered support triage this week, sees the ticket side  │
+ │   of the story, and presents Tuesday at 14:00 with the rollup dashboard, the canary timeline,  │
+ │   and the support ticket delta attached.                                                       │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.                 │
+ │   ada → pb-chat · 6d ago                                                                       │
+ │                                                                                                │
+ │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget    │
+ │   number, the rollback rehearsal verdict, and the known-issues publication state, each marked  │
+ │   true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing      │
+ │   standing between us and a quiet freeze, and it closes tonight unless the reviewer raises     │
+ │                                                                                                │
+ │   ↓ Jump to bottom · End                                                                       │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                                │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn6: modifier drag report, release copies (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 4s ago
+ ╭─ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages ─────────╮
+ │   ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo… │
+ │                                                                                                │
+ │ • My recommendations. On the flag: hold at five percent through the weekend, because the       │
+ │   cohort is still small enough that a bump to ten adds signal but also adds blast radius       │
+ │   during hours when the full team is not online, and Monday's hundred percent push is the      │
+ │   right moment for a bigger step. On the deprecation warning: ship it in this release, since   │
+ │   the format removal is two releases out, warning now gives downstream users two full cycles   │
+ │   to migrate, and suppressing it just moves the pain into 2.16 with less runway. On the        │
+ │   metrics review: give it to Dana, who covered support triage this week, sees the ticket side  │
+ │   of the story, and presents Tuesday at 14:00 with the rollup dashboard, the canary timeline,  │
+ │   and the support ticket delta attached.                                                       │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.                 │
+ │   ada → pb-chat · 6d ago                                                                       │
+ │                                                                                                │
+ │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget    │
+ │   number, the rollback rehearsal verdict, and the known-issues publication state, each marked  │
+ │   true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing      │
+ │   standing between us and a quiet freeze, and it closes tonight unless the reviewer raises     │
+ │                                                                                                │
+ │   ↓ Jump to bottom · End                                                                       │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                                │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn6: Shift-modified drag from column 10 to 30 copies 21 characters (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+ ╭─ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages ─────────╮
+ │   ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo… │
+ │                                                                                                │
+ │ • My recommendations. On the flag: hold at five percent through the weekend, because the       │
+ │   cohort is still small enough that a bump to ten adds signal but also adds blast radius       │
+ │   during hours when the full team is not online, and Monday's hundred percent push is the      │
+ │   right moment for a bigger step. On the deprecation warning: ship it in this release, since   │
+ │   the format removal is two releases out, warning now gives downstream users two full cycles   │
+ │   to migrate, and suppressing it just moves the pain into 2.16 with less runway. On the        │
+ │   metrics review: give it to Dana, who covered support triage this week, sees the ticket side  │
+ │   of the story, and presents Tuesday at 14:00 with the rollup dashboard, the canary timeline,  │
+ │   and the support ticket delta attached.                                                       │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.                 │
+ │   ada → pb-chat · 6d ago                                                                       │
+ │                                                                                                │
+ │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget    │
+ │   number, the rollback rehearsal verdict, and the known-issues publication state, each marked  │
+ │   true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing      │
+ │   standing between us and a quiet freeze, and it closes tonight unless the reviewer raises     │
+ │                                                                                                │
+ │   ↓ Jump to bottom · End                                                                       │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                                │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  ? help  Ctrl+D exit         Copied 21 characters with pbcopy
+=== END CAPTURE ===
+=== CAPTURE: turn6: the scenario's exact modifier reports sent one at a time, release copies 35 (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 0s ago
+ ╭─ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages ─────────╮
+ │   ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo… │
+ │                                                                                                │
+ │ • My recommendations. On the flag: hold at five percent through the weekend, because the       │
+ │   cohort is still small enough that a bump to ten adds signal but also adds blast radius       │
+ │   during hours when the full team is not online, and Monday's hundred percent push is the      │
+ │   right moment for a bigger step. On the deprecation warning: ship it in this release, since   │
+ │   the format removal is two releases out, warning now gives downstream users two full cycles   │
+ │   to migrate, and suppressing it just moves the pain into 2.16 with less runway. On the        │
+ │   metrics review: give it to Dana, who covered support triage this week, sees the ticket side  │
+ │   of the story, and presents Tuesday at 14:00 with the rollup dashboard, the canary timeline,  │
+ │   and the support ticket delta attached.                                                       │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.                 │
+ │   ada → pb-chat · 6d ago                                                                       │
+ │                                                                                                │
+ │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget    │
+ │   number, the rollback rehearsal verdict, and the known-issues publication state, each marked  │
+ │   true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing      │
+ │   standing between us and a quiet freeze, and it closes tonight unless the reviewer raises     │
+ │                                                                                                │
+ │   ↓ Jump to bottom · End                                                                       │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                                │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  ? help  Ctrl+D exit         Copied 35 characters with pbcopy
+=== END CAPTURE ===
+=== CAPTURE: turn6: first Ctrl+D draws the exit hint (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 5s ago
+ ╭─ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages ─────────╮
+ │   ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo… │
+ │                                                                                                │
+ │ • My recommendations. On the flag: hold at five percent through the weekend, because the       │
+ │   cohort is still small enough that a bump to ten adds signal but also adds blast radius       │
+ │   during hours when the full team is not online, and Monday's hundred percent push is the      │
+ │   right moment for a bigger step. On the deprecation warning: ship it in this release, since   │
+ │   the format removal is two releases out, warning now gives downstream users two full cycles   │
+ │   to migrate, and suppressing it just moves the pain into 2.16 with less runway. On the        │
+ │   metrics review: give it to Dana, who covered support triage this week, sees the ticket side  │
+ │   of the story, and presents Tuesday at 14:00 with the rollup dashboard, the canary timeline,  │
+ │   and the support ticket delta attached.                                                       │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.                 │
+ │   ada → pb-chat · 6d ago                                                                       │
+ │                                                                                                │
+ │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget    │
+ │   number, the rollback rehearsal verdict, and the known-issues publication state, each marked  │
+ │   true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing      │
+ │   standing between us and a quiet freeze, and it closes tonight unless the reviewer raises     │
+ │                                                                                                │
+ │   ↓ Jump to bottom · End                                                                       │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                                                │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit   Second Ctrl+D quits
+=== END CAPTURE ===
+=== CAPTURE: turn6: second Ctrl+D quits, next launch starts (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ago
+ ╭─ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages ─────────╮
+ │   ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo… │
+ │                                                                                                │
+ │ • My recommendations. On the flag: hold at five percent through the weekend, because the       │
+ │   cohort is still small enough that a bump to ten adds signal but also adds blast radius       │
+ │   during hours when the full team is not online, and Monday's hundred percent push is the      │
+ │   right moment for a bigger step. On the deprecation warning: ship it in this release, since   │
+ │   the format removal is two releases out, warning now gives downstream users two full cycles   │
+ │   to migrate, and suppressing it just moves the pain into 2.16 with less runway. On the        │
+ │   metrics review: give it to Dana, who covered support triage this week, sees the ticket side  │
+ │   of the story, and presents Tuesday at 14:00 with the rollup dashboard, the canary timeline,  │
+ │   and the support ticket delta attached.                                                       │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.                 │
+ │   ada → pb-chat · 6d ago                                                                       │
+ │                                                                                                │
+ │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget    │
+ │   number, the rollback rehearsal verdict, and the known-issues publication state, each marked  │
+ │   true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing      │
+ │   standing between us and a quiet freeze, and it closes tonight unless the reviewer raises     │
+ │   the conflict-copy edge case again.                                                           │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn7: --no-mouse help panel, first rows (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 4s ago
+ ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
+ │Enter send              Send the draft to the bot                                               │
+ │Ctrl+J new line         Add a new line to the draft without sending it                          │
+ │Esc leave               Stop typing and keep the draft                                          │
+ │? every key             Open the list of keys while the message is empty; with text typed, ? is │
+ │                        a letter                                                                │
+ │Ctrl+D exit             Press twice to leave the screen, the second press quits                 │
+ │Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat, keeping the message   │
+ │Ctrl+F search           Search the transcript, then n and N to step                             │
+ │Ctrl+R search history   Search the lines sent before, newest first                              │
+ │Ctrl+O transcript       Read the whole transcript full screen                                   │
+ │@ file                  At a word start, list bot names and files, Enter inserts the chosen one │
+ │type message            Type the message to the bot                                             │
+ │↑↓ history              Recall an older or newer sent line into the draft                       │
+ │Bksp delete             Delete the character before the caret                                   │
+ │Ctrl+U clear            Clear the whole draft and keep it in the history                        │
+ │Ctrl+S stash            Set the draft aside, and press again to bring it back                   │
+ │Ctrl+G editor           Edit the draft in VISUAL or EDITOR and bring it back when the editor    │
+ │                        exits                                                                   │
+ │Shift+Enter new line    Add a new line to the draft without sending it                          │
+ │Alt+Enter new line      Add a new line to the draft without sending it                          │
+ │←→ Home End move        Move the caret by a character, or to the start or end of the line       │
+ │Ctrl+A/E line ends      Move the caret to the start or the end of its line                      │
+ │Ctrl+W delete word      Delete the word before the caret                                        │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ scroll   Esc/? close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn7: --no-mouse help panel, end of the list (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 6s ago
+ ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
+ │Enter send              Send the draft to the bot                                               │
+ │Ctrl+J new line         Add a new line to the draft without sending it                          │
+ │Esc leave               Stop typing and keep the draft                                          │
+ │? every key             Open the list of keys while the message is empty; with text typed, ? is │
+ │                        a letter                                                                │
+ │Ctrl+D exit             Press twice to leave the screen, the second press quits                 │
+ │Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat, keeping the message   │
+ │Ctrl+F search           Search the transcript, then n and N to step                             │
+ │Ctrl+R search history   Search the lines sent before, newest first                              │
+ │Ctrl+O transcript       Read the whole transcript full screen                                   │
+ │@ file                  At a word start, list bot names and files, Enter inserts the chosen one │
+ │type message            Type the message to the bot                                             │
+ │↑↓ history              Recall an older or newer sent line into the draft                       │
+ │Bksp delete             Delete the character before the caret                                   │
+ │Ctrl+U clear            Clear the whole draft and keep it in the history                        │
+ │Ctrl+S stash            Set the draft aside, and press again to bring it back                   │
+ │Ctrl+G editor           Edit the draft in VISUAL or EDITOR and bring it back when the editor    │
+ │                        exits                                                                   │
+ │Shift+Enter new line    Add a new line to the draft without sending it                          │
+ │Alt+Enter new line      Add a new line to the draft without sending it                          │
+ │←→ Home End move        Move the caret by a character, or to the start or end of the line       │
+ │Ctrl+A/E line ends      Move the caret to the start or the end of its line                      │
+ │Ctrl+W delete word      Delete the word before the caret                                        │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ scroll   Esc/? close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn7: three Down presses over the --no-mouse help panel (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 8s ago
+ ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
+ │? every key             Open the list of keys while the message is empty; with text typed, ? is │
+ │                        a letter                                                                │
+ │Ctrl+D exit             Press twice to leave the screen, the second press quits                 │
+ │Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat, keeping the message   │
+ │Ctrl+F search           Search the transcript, then n and N to step                             │
+ │Ctrl+R search history   Search the lines sent before, newest first                              │
+ │Ctrl+O transcript       Read the whole transcript full screen                                   │
+ │@ file                  At a word start, list bot names and files, Enter inserts the chosen one │
+ │type message            Type the message to the bot                                             │
+ │↑↓ history              Recall an older or newer sent line into the draft                       │
+ │Bksp delete             Delete the character before the caret                                   │
+ │Ctrl+U clear            Clear the whole draft and keep it in the history                        │
+ │Ctrl+S stash            Set the draft aside, and press again to bring it back                   │
+ │Ctrl+G editor           Edit the draft in VISUAL or EDITOR and bring it back when the editor    │
+ │                        exits                                                                   │
+ │Shift+Enter new line    Add a new line to the draft without sending it                          │
+ │Alt+Enter new line      Add a new line to the draft without sending it                          │
+ │←→ Home End move        Move the caret by a character, or to the start or end of the line       │
+ │Ctrl+A/E line ends      Move the caret to the start or the end of its line                      │
+ │Ctrl+W delete word      Delete the word before the caret                                        │
+ │Ctrl+K delete to end    Delete from the caret to the end of the line                            │
+ │Ctrl+Y put back         Put back the text the last Ctrl+K or Ctrl+W removed                     │
+ │Alt+B/F word            Move the caret one word back or forward                                 │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ scroll   Esc/? close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn7: --no-mouse help panel scrolled to its end, no Mouse section (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ago
+ ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
+ │Alt+D delete next word  Delete the word after the caret                                         │
+ │Ctrl+C leave            Stop typing and keep the draft                                          │
+ │Alt+N next waiting      Open the next question waiting on you                                   │
+ │Alt+J/K bots            Show the next or the previous bot in the column                         │
+ │                                                                                                │
+ │Choosing a bot                                                                                  │
+ │↑↓ select               Select the entry above or below in the menu                             │
+ │Enter choose            Talk to the highlighted bot                                             │
+ │Esc close               Close the open panel or prompt                                          │
+ │Ctrl+C close            Close the open panel or prompt                                          │
+ │Alt+N next waiting      Open the next question waiting on you                                   │
+ │Alt+J/K bots            Show the next or the previous bot in the column                         │
+ │                                                                                                │
+ │Command menu                                                                                    │
+ │↑↓ select               Select the entry above or below in the menu                             │
+ │type to filter          Type to narrow the menu to matching commands                            │
+ │Bksp delete             Delete the character before the caret                                   │
+ │Enter select            Run the highlighted command                                             │
+ │Esc close               Close the open panel or prompt                                          │
+ │Enter confirm           Run the command the confirm line names                                  │
+ │Esc back                Return to the tab and row the last Enter drilled from                   │
+ │Ctrl+C close            Close the open panel or prompt                                          │
+ │y run                   Run the command the confirm line names                                  │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ scroll   Esc/? close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn7: --no-mouse, panel closed, transcript at rest (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 4s ago
+ ╭─ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages ─────────╮
+ │   ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo… │
+ │                                                                                                │
+ │ • My recommendations. On the flag: hold at five percent through the weekend, because the       │
+ │   cohort is still small enough that a bump to ten adds signal but also adds blast radius       │
+ │   during hours when the full team is not online, and Monday's hundred percent push is the      │
+ │   right moment for a bigger step. On the deprecation warning: ship it in this release, since   │
+ │   the format removal is two releases out, warning now gives downstream users two full cycles   │
+ │   to migrate, and suppressing it just moves the pain into 2.16 with less runway. On the        │
+ │   metrics review: give it to Dana, who covered support triage this week, sees the ticket side  │
+ │   of the story, and presents Tuesday at 14:00 with the rollup dashboard, the canary timeline,  │
+ │   and the support ticket delta attached.                                                       │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.                 │
+ │   ada → pb-chat · 6d ago                                                                       │
+ │                                                                                                │
+ │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget    │
+ │   number, the rollback rehearsal verdict, and the known-issues publication state, each marked  │
+ │   true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing      │
+ │   standing between us and a quiet freeze, and it closes tonight unless the reviewer raises     │
+ │   the conflict-copy edge case again.                                                           │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn7: --no-mouse, one notch up moves nothing (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+ ╭─ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages ─────────╮
+ │   ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo… │
+ │                                                                                                │
+ │ • My recommendations. On the flag: hold at five percent through the weekend, because the       │
+ │   cohort is still small enough that a bump to ten adds signal but also adds blast radius       │
+ │   during hours when the full team is not online, and Monday's hundred percent push is the      │
+ │   right moment for a bigger step. On the deprecation warning: ship it in this release, since   │
+ │   the format removal is two releases out, warning now gives downstream users two full cycles   │
+ │   to migrate, and suppressing it just moves the pain into 2.16 with less runway. On the        │
+ │   metrics review: give it to Dana, who covered support triage this week, sees the ticket side  │
+ │   of the story, and presents Tuesday at 14:00 with the rollup dashboard, the canary timeline,  │
+ │   and the support ticket delta attached.                                                       │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.                 │
+ │   ada → pb-chat · 6d ago                                                                       │
+ │                                                                                                │
+ │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget    │
+ │   number, the rollback rehearsal verdict, and the known-issues publication state, each marked  │
+ │   true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing      │
+ │   standing between us and a quiet freeze, and it closes tonight unless the reviewer raises     │
+ │   the conflict-copy edge case again.                                                           │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn7: --no-mouse, a plain drag draws no screen selection and copies nothing (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 5s ago
+ ╭─ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages ─────────╮
+ │   ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo… │
+ │                                                                                                │
+ │ • My recommendations. On the flag: hold at five percent through the weekend, because the       │
+ │   cohort is still small enough that a bump to ten adds signal but also adds blast radius       │
+ │   during hours when the full team is not online, and Monday's hundred percent push is the      │
+ │   right moment for a bigger step. On the deprecation warning: ship it in this release, since   │
+ │   the format removal is two releases out, warning now gives downstream users two full cycles   │
+ │   to migrate, and suppressing it just moves the pain into 2.16 with less runway. On the        │
+ │   metrics review: give it to Dana, who covered support triage this week, sees the ticket side  │
+ │   of the story, and presents Tuesday at 14:00 with the rollup dashboard, the canary timeline,  │
+ │   and the support ticket delta attached.                                                       │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.                 │
+ │   ada → pb-chat · 6d ago                                                                       │
+ │                                                                                                │
+ │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget    │
+ │   number, the rollback rehearsal verdict, and the known-issues publication state, each marked  │
+ │   true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing      │
+ │   standing between us and a quiet freeze, and it closes tonight unless the reviewer raises     │
+ │   the conflict-copy edge case again.                                                           │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn7: first Ctrl+D, exit hint (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 7s ago
+ ╭─ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages ─────────╮
+ │   ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo… │
+ │                                                                                                │
+ │ • My recommendations. On the flag: hold at five percent through the weekend, because the       │
+ │   cohort is still small enough that a bump to ten adds signal but also adds blast radius       │
+ │   during hours when the full team is not online, and Monday's hundred percent push is the      │
+ │   right moment for a bigger step. On the deprecation warning: ship it in this release, since   │
+ │   the format removal is two releases out, warning now gives downstream users two full cycles   │
+ │   to migrate, and suppressing it just moves the pain into 2.16 with less runway. On the        │
+ │   metrics review: give it to Dana, who covered support triage this week, sees the ticket side  │
+ │   of the story, and presents Tuesday at 14:00 with the rollup dashboard, the canary timeline,  │
+ │   and the support ticket delta attached.                                                       │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.                 │
+ │   ada → pb-chat · 6d ago                                                                       │
+ │                                                                                                │
+ │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget    │
+ │   number, the rollback rehearsal verdict, and the known-issues publication state, each marked  │
+ │   true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing      │
+ │   standing between us and a quiet freeze, and it closes tonight unless the reviewer raises     │
+ │   the conflict-copy edge case again.                                                           │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit           Second Ctrl+D quits
+=== END CAPTURE ===
+=== CAPTURE: turn7: second Ctrl+D quits, --mouse launch starts (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ago
+ ╭─ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages ─────────╮
+ │   ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo… │
+ │                                                                                                │
+ │ • My recommendations. On the flag: hold at five percent through the weekend, because the       │
+ │   cohort is still small enough that a bump to ten adds signal but also adds blast radius       │
+ │   during hours when the full team is not online, and Monday's hundred percent push is the      │
+ │   right moment for a bigger step. On the deprecation warning: ship it in this release, since   │
+ │   the format removal is two releases out, warning now gives downstream users two full cycles   │
+ │   to migrate, and suppressing it just moves the pain into 2.16 with less runway. On the        │
+ │   metrics review: give it to Dana, who covered support triage this week, sees the ticket side  │
+ │   of the story, and presents Tuesday at 14:00 with the rollup dashboard, the canary timeline,  │
+ │   and the support ticket delta attached.                                                       │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.                 │
+ │   ada → pb-chat · 6d ago                                                                       │
+ │                                                                                                │
+ │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget    │
+ │   number, the rollback rehearsal verdict, and the known-issues publication state, each marked  │
+ │   true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing      │
+ │   standing between us and a quiet freeze, and it closes tonight unless the reviewer raises     │
+ │   the conflict-copy edge case again.                                                           │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn8: --mouse help panel opened (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 0s ago
+ ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
+ │Enter send              Send the draft to the bot                                               │
+ │Ctrl+J new line         Add a new line to the draft without sending it                          │
+ │Esc leave               Stop typing and keep the draft                                          │
+ │? every key             Open the list of keys while the message is empty; with text typed, ? is │
+ │                        a letter                                                                │
+ │Ctrl+D exit             Press twice to leave the screen, the second press quits                 │
+ │Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat, keeping the message   │
+ │Ctrl+F search           Search the transcript, then n and N to step                             │
+ │Ctrl+R search history   Search the lines sent before, newest first                              │
+ │Ctrl+O transcript       Read the whole transcript full screen                                   │
+ │@ file                  At a word start, list bot names and files, Enter inserts the chosen one │
+ │type message            Type the message to the bot                                             │
+ │↑↓ history              Recall an older or newer sent line into the draft                       │
+ │Bksp delete             Delete the character before the caret                                   │
+ │Ctrl+U clear            Clear the whole draft and keep it in the history                        │
+ │Ctrl+S stash            Set the draft aside, and press again to bring it back                   │
+ │Ctrl+G editor           Edit the draft in VISUAL or EDITOR and bring it back when the editor    │
+ │                        exits                                                                   │
+ │Shift+Enter new line    Add a new line to the draft without sending it                          │
+ │Alt+Enter new line      Add a new line to the draft without sending it                          │
+ │←→ Home End move        Move the caret by a character, or to the start or end of the line       │
+ │Ctrl+A/E line ends      Move the caret to the start or the end of its line                      │
+ │Ctrl+W delete word      Delete the word before the caret                                        │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ scroll   Esc/? close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn8: --mouse Mouse section in view (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ago
+ ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
+ │Ctrl+C leave            Stop typing and keep the draft                                          │
+ │Alt+N next waiting      Open the next question waiting on you                                   │
+ │Alt+J/K bots            Show the next or the previous bot in the column                         │
+ │                                                                                                │
+ │Choosing a bot                                                                                  │
+ │↑↓ select               Select the entry above or below in the menu                             │
+ │Enter choose            Talk to the highlighted bot                                             │
+ │Esc close               Close the open panel or prompt                                          │
+ │Ctrl+C close            Close the open panel or prompt                                          │
+ │Alt+N next waiting      Open the next question waiting on you                                   │
+ │Alt+J/K bots            Show the next or the previous bot in the column                         │
+ │                                                                                                │
+ │Mouse                                                                                           │
+ │wheel scroll            Scroll the open panel, the list or the transcript one step              │
+ │click select            Select the tab or the row under the pointer                             │
+ │drag select + copy      Select text in the transcript or a panel; it is copied when you let go  │
+ │double-click word       Select the word, file path or link under the pointer and copy it        │
+ │triple-click line       Select the whole line and copy it                                       │
+ │Ctrl+Shift+C copy       Copy the current selection again                                        │
+ │Cmd-click open link     Open the http or https link under the pointer in the browser            │
+ │Shift-drag native selectUse the terminal's own selection while the screen holds the mouse;      │
+ │                        start with --no-mouse to get the terminal's copy-on-select back         │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ scroll   Esc/? close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn8: --mouse, one notch up scrolls the transcript one line (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+ ╭─ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages ─────────╮
+ │   ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo… │
+ │                                                                                                │
+ │   cohort is still small enough that a bump to ten adds signal but also adds blast radius       │
+ │   during hours when the full team is not online, and Monday's hundred percent push is the      │
+ │   right moment for a bigger step. On the deprecation warning: ship it in this release, since   │
+ │   the format removal is two releases out, warning now gives downstream users two full cycles   │
+ │   to migrate, and suppressing it just moves the pain into 2.16 with less runway. On the        │
+ │   metrics review: give it to Dana, who covered support triage this week, sees the ticket side  │
+ │   of the story, and presents Tuesday at 14:00 with the rollup dashboard, the canary timeline,  │
+ │   and the support ticket delta attached.                                                       │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.                 │
+ │   ada → pb-chat · 6d ago                                                                       │
+ │                                                                                                │
+ │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget    │
+ │   number, the rollback rehearsal verdict, and the known-issues publication state, each marked  │
+ │   true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing      │
+ │   standing between us and a quiet freeze, and it closes tonight unless the reviewer raises     │
+ │   the conflict-copy edge case again.                                                           │
+ │                                                                                                │
+ │   ↓ Jump to bottom · End                                                                       │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn8: first Ctrl+D, exit hint (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+ ╭─ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages ─────────╮
+ │   ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo… │
+ │                                                                                                │
+ │   cohort is still small enough that a bump to ten adds signal but also adds blast radius       │
+ │   during hours when the full team is not online, and Monday's hundred percent push is the      │
+ │   right moment for a bigger step. On the deprecation warning: ship it in this release, since   │
+ │   the format removal is two releases out, warning now gives downstream users two full cycles   │
+ │   to migrate, and suppressing it just moves the pain into 2.16 with less runway. On the        │
+ │   metrics review: give it to Dana, who covered support triage this week, sees the ticket side  │
+ │   of the story, and presents Tuesday at 14:00 with the rollup dashboard, the canary timeline,  │
+ │   and the support ticket delta attached.                                                       │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.                 │
+ │   ada → pb-chat · 6d ago                                                                       │
+ │                                                                                                │
+ │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget    │
+ │   number, the rollback rehearsal verdict, and the known-issues publication state, each marked  │
+ │   true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing      │
+ │   standing between us and a quiet freeze, and it closes tonight unless the reviewer raises     │
+ │   the conflict-copy edge case again.                                                           │
+ │                                                                                                │
+ │   ↓ Jump to bottom · End                                                                       │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit           Second Ctrl+D quits
+=== END CAPTURE ===
+=== CAPTURE: turn8: second Ctrl+D quits, TERM=dumb launch starts (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ago
+ ╭─ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages ─────────╮
+ │   ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo… │
+ │                                                                                                │
+ │ • My recommendations. On the flag: hold at five percent through the weekend, because the       │
+ │   cohort is still small enough that a bump to ten adds signal but also adds blast radius       │
+ │   during hours when the full team is not online, and Monday's hundred percent push is the      │
+ │   right moment for a bigger step. On the deprecation warning: ship it in this release, since   │
+ │   the format removal is two releases out, warning now gives downstream users two full cycles   │
+ │   to migrate, and suppressing it just moves the pain into 2.16 with less runway. On the        │
+ │   metrics review: give it to Dana, who covered support triage this week, sees the ticket side  │
+ │   of the story, and presents Tuesday at 14:00 with the rollup dashboard, the canary timeline,  │
+ │   and the support ticket delta attached.                                                       │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.                 │
+ │   ada → pb-chat · 6d ago                                                                       │
+ │                                                                                                │
+ │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget    │
+ │   number, the rollback rehearsal verdict, and the known-issues publication state, each marked  │
+ │   true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing      │
+ │   standing between us and a quiet freeze, and it closes tonight unless the reviewer raises     │
+ │   the conflict-copy edge case again.                                                           │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn9: TERM=dumb help panel opened (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 3s ago
+ ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
+ │Enter send              Send the draft to the bot                                               │
+ │Ctrl+J new line         Add a new line to the draft without sending it                          │
+ │Esc leave               Stop typing and keep the draft                                          │
+ │? every key             Open the list of keys while the message is empty; with text typed, ? is │
+ │                        a letter                                                                │
+ │Ctrl+D exit             Press twice to leave the screen, the second press quits                 │
+ │Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat, keeping the message   │
+ │Ctrl+F search           Search the transcript, then n and N to step                             │
+ │Ctrl+R search history   Search the lines sent before, newest first                              │
+ │Ctrl+O transcript       Read the whole transcript full screen                                   │
+ │@ file                  At a word start, list bot names and files, Enter inserts the chosen one │
+ │type message            Type the message to the bot                                             │
+ │↑↓ history              Recall an older or newer sent line into the draft                       │
+ │Bksp delete             Delete the character before the caret                                   │
+ │Ctrl+U clear            Clear the whole draft and keep it in the history                        │
+ │Ctrl+S stash            Set the draft aside, and press again to bring it back                   │
+ │Ctrl+G editor           Edit the draft in VISUAL or EDITOR and bring it back when the editor    │
+ │                        exits                                                                   │
+ │Shift+Enter new line    Add a new line to the draft without sending it                          │
+ │Alt+Enter new line      Add a new line to the draft without sending it                          │
+ │←→ Home End move        Move the caret by a character, or to the start or end of the line       │
+ │Ctrl+A/E line ends      Move the caret to the start or the end of its line                      │
+ │Ctrl+W delete word      Delete the word before the caret                                        │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ scroll   Esc/? close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn9: TERM=dumb help panel at its end, no Mouse section (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 0s ago
+ ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
+ │Alt+D delete next word  Delete the word after the caret                                         │
+ │Ctrl+C leave            Stop typing and keep the draft                                          │
+ │Alt+N next waiting      Open the next question waiting on you                                   │
+ │Alt+J/K bots            Show the next or the previous bot in the column                         │
+ │                                                                                                │
+ │Choosing a bot                                                                                  │
+ │↑↓ select               Select the entry above or below in the menu                             │
+ │Enter choose            Talk to the highlighted bot                                             │
+ │Esc close               Close the open panel or prompt                                          │
+ │Ctrl+C close            Close the open panel or prompt                                          │
+ │Alt+N next waiting      Open the next question waiting on you                                   │
+ │Alt+J/K bots            Show the next or the previous bot in the column                         │
+ │                                                                                                │
+ │Command menu                                                                                    │
+ │↑↓ select               Select the entry above or below in the menu                             │
+ │type to filter          Type to narrow the menu to matching commands                            │
+ │Bksp delete             Delete the character before the caret                                   │
+ │Enter select            Run the highlighted command                                             │
+ │Esc close               Close the open panel or prompt                                          │
+ │Enter confirm           Run the command the confirm line names                                  │
+ │Esc back                Return to the tab and row the last Enter drilled from                   │
+ │Ctrl+C close            Close the open panel or prompt                                          │
+ │y run                   Run the command the confirm line names                                  │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ ↑↓ scroll   Esc/? close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn9: TERM=dumb, panel closed, screen drawn and keys taken (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 4s ago
+ ╭─ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages ─────────╮
+ │   ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo… │
+ │                                                                                                │
+ │ • My recommendations. On the flag: hold at five percent through the weekend, because the       │
+ │   cohort is still small enough that a bump to ten adds signal but also adds blast radius       │
+ │   during hours when the full team is not online, and Monday's hundred percent push is the      │
+ │   right moment for a bigger step. On the deprecation warning: ship it in this release, since   │
+ │   the format removal is two releases out, warning now gives downstream users two full cycles   │
+ │   to migrate, and suppressing it just moves the pain into 2.16 with less runway. On the        │
+ │   metrics review: give it to Dana, who covered support triage this week, sees the ticket side  │
+ │   of the story, and presents Tuesday at 14:00 with the rollup dashboard, the canary timeline,  │
+ │   and the support ticket delta attached.                                                       │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.                 │
+ │   ada → pb-chat · 6d ago                                                                       │
+ │                                                                                                │
+ │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget    │
+ │   number, the rollback rehearsal verdict, and the known-issues publication state, each marked  │
+ │   true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing      │
+ │   standing between us and a quiet freeze, and it closes tonight unless the reviewer raises     │
+ │   the conflict-copy edge case again.                                                           │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn9: TERM=dumb, one notch up moves nothing, no jump marker (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 6s ago
+ ╭─ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages ─────────╮
+ │   ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo… │
+ │                                                                                                │
+ │ • My recommendations. On the flag: hold at five percent through the weekend, because the       │
+ │   cohort is still small enough that a bump to ten adds signal but also adds blast radius       │
+ │   during hours when the full team is not online, and Monday's hundred percent push is the      │
+ │   right moment for a bigger step. On the deprecation warning: ship it in this release, since   │
+ │   the format removal is two releases out, warning now gives downstream users two full cycles   │
+ │   to migrate, and suppressing it just moves the pain into 2.16 with less runway. On the        │
+ │   metrics review: give it to Dana, who covered support triage this week, sees the ticket side  │
+ │   of the story, and presents Tuesday at 14:00 with the rollup dashboard, the canary timeline,  │
+ │   and the support ticket delta attached.                                                       │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.                 │
+ │   ada → pb-chat · 6d ago                                                                       │
+ │                                                                                                │
+ │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget    │
+ │   number, the rollback rehearsal verdict, and the known-issues publication state, each marked  │
+ │   true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing      │
+ │   standing between us and a quiet freeze, and it closes tonight unless the reviewer raises     │
+ │   the conflict-copy edge case again.                                                           │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn9: first Ctrl+D, exit hint (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 2s ago
+ ╭─ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages ─────────╮
+ │   ↑ 37 earlier messages · PgUp · Three open questions before tomorrow: do we hold the collabo… │
+ │                                                                                                │
+ │ • My recommendations. On the flag: hold at five percent through the weekend, because the       │
+ │   cohort is still small enough that a bump to ten adds signal but also adds blast radius       │
+ │   during hours when the full team is not online, and Monday's hundred percent push is the      │
+ │   right moment for a bigger step. On the deprecation warning: ship it in this release, since   │
+ │   the format removal is two releases out, warning now gives downstream users two full cycles   │
+ │   to migrate, and suppressing it just moves the pain into 2.16 with less runway. On the        │
+ │   metrics review: give it to Dana, who covered support triage this week, sees the ticket side  │
+ │   of the story, and presents Tuesday at 14:00 with the rollup dashboard, the canary timeline,  │
+ │   and the support ticket delta attached.                                                       │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ❯ All sensible. Lock it in, and send me the final checklist at 08:00 tomorrow.                 │
+ │   ada → pb-chat · 6d ago                                                                       │
+ │                                                                                                │
+ │ • Locked. Final checklist lands at 08:00 with the rc4 suite result, the canary error budget    │
+ │   number, the rollback rehearsal verdict, and the known-issues publication state, each marked  │
+ │   true or pending. One watch item for tomorrow: Priya's sync fix review is the only thing      │
+ │   standing between us and a quiet freeze, and it closes tonight unless the reviewer raises     │
+ │   the conflict-copy edge case again.                                                           │
+ │   pb-chat · 6d ago                                                                             │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit           Second Ctrl+D quits
+=== END CAPTURE ===
+=== CAPTURE: turn10: screen gone, block finished in window 0 (window 0) ===
+rkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelker
+kmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmee
+ster/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/b
+in:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/mic
+helkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users
+/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/
+.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-071-adapted,12749,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+    Finished `release` profile [optimized] target(s) in 0.13s
+exit=0
+pi: /Users/michelkerkmeester/.local/bin/pi
+1
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.QQ9dMYAn08
+pi shim: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.QQ9dMYAn08/pibin/pi
+exit=0
+exit=0
+exit=0
+pb-chat 40
+2
+bash-3.2$
+=== END CAPTURE ===
+=== SCROLLBACK window 0 ===
+
+The default interactive shell is now zsh.
+To update your account to use zsh, please run `chsh -s /bin/zsh`.
+For more details, please visit https://support.apple.com/kb/HT208050.
+bash-3.2$ cd '/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate' && echo ENV: &&
+env | sort | sed 's/^\(LLMGATEWAY_API_KEY\)=.*/\1=<redacted>/' && echo --- && source '/Users/michelk
+erkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/wor
+k/bp-BOT-071-adapted/block.sh'
+ENV:
+COLORTERM=truecolor
+EXECUTOR=stub
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:
+/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/c
+om.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex
+.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin
+:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerk
+meester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelke
+rkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelker
+kmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmee
+ster/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/b
+in:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/mic
+helkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users
+/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/
+.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-071-adapted,12749,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+    Finished `release` profile [optimized] target(s) in 0.13s
+exit=0
+pi: /Users/michelkerkmeester/.local/bin/pi
+1
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.QQ9dMYAn08
+pi shim: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.QQ9dMYAn08/pibin/pi
+exit=0
+exit=0
+exit=0
+pb-chat 40
+2
+bash-3.2$ source '/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skil
+ls/.state/vibe-runs/010-runs/work/bp-BOT-071-adapted/cleanup.sh'; echo CLEANUP-DONE
+CLEANUP-DONE
+bash-3.2$
+SCENARIO-DONE

@@ -1,0 +1,98 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.Ct2BWx5mMu
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.13s
+     Running tests/render_keys.rs (.skilled/crates/bots-tui/target/debug/deps/render_keys-f8fa24a0e15f01ce)
+
+running 17 tests
+test palette_esc_closes ... ok
+test palette_enter_runs_the_selected_action ... ok
+test header_draws_bot_count ... ok
+test status_row_strips_control_characters ... ok
+test chat_tab_carries_the_active_mark ... ok
+test header_keeps_the_count_on_error ... ok
+test header_draws_stale_age ... ok
+test status_row_is_blank_without_error ... ok
+test status_row_draws_first_stderr_line ... ok
+test shell_snapshot_80x24 ... ok
+test palette_filters_as_the_operator_types ... ok
+test shell_snapshot_120x40 ... ok
+test footer_names_alt_1_4_brackets_ctrl_p_ctrl_d ... ok
+test chat_footer_draws_the_four_lines ... ok
+test palette_lists_every_binding ... ok
+test too_small_draws_resize_line_only ... ok
+test every_bound_label_is_drawn ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+exit=0
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running tests/panes.rs (.skilled/crates/bots-tui/target/debug/deps/panes-f0429eac747875a7)
+
+running 52 tests
+test budget::two_thousand_rows_draw_under_16ms ... ignored, a timing check the operator runs locally, so a loaded runner cannot fail the gate
+test markers::scheduled_recurring_and_unknown_carry_their_own_glyph ... ok
+test markers::panes_draw_the_ascii_markers ... ok
+test snapshot::activity_empty_80x24 ... ok
+test inbox::unknown_state_draws_dimmed_without_answer_key ... ok
+test reorder::selection_survives_reorder ... ok
+test inbox::expired_item_draws_dimmed_without_answer_key ... ok
+test activity::down_moves_the_mark_and_the_detail ... ok
+test clip::clip_never_splits_a_wide_cell ... ok
+test snapshot::activity_empty_120x40 ... ok
+test activity::activity_groups_draw_in_payload_order ... ok
+test snapshot::activity_error_80x24 ... ok
+test snapshot::activity_loading_80x24 ... ok
+test snapshot::activity_rows_80x24 ... ok
+test routines::routines_empty_line_says_what_a_routine_is ... ok
+test sanitize::control_characters_never_reach_the_buffer ... ok
+test snapshot::activity_loading_120x40 ... ok
+test activity::activity_rows_match_the_frame ... ok
+test snapshot::activity_error_120x40 ... ok
+test inbox::inbox_rows_match_the_frame ... ok
+test snapshot::activity_stale_80x24 ... ok
+test snapshot::activity_rows_120x40 ... ok
+test snapshot::inbox_empty_80x24 ... ok
+test routines::routine_row_draws_bot_id_sentence_and_state ... ok
+test snapshot::activity_stale_120x40 ... ok
+test inbox::answered_row_draws_its_outcome_word ... ok
+test snapshot::inbox_error_80x24 ... ok
+test snapshot::inbox_loading_80x24 ... ok
+test snapshot::inbox_empty_120x40 ... ok
+test snapshot::inbox_rows_80x24 ... ok
+test snapshot::inbox_stale_80x24 ... ok
+test snapshot::inbox_error_120x40 ... ok
+test snapshot::inbox_loading_120x40 ... ok
+test snapshot::routines_empty_80x24 ... ok
+test snapshot::routines_loading_80x24 ... ok
+test snapshot::routines_error_80x24 ... ok
+test snapshot::inbox_rows_120x40 ... ok
+test snapshot::routines_empty_120x40 ... ok
+test snapshot::inbox_stale_120x40 ... ok
+test snapshot::routines_error_120x40 ... ok
+test snapshot::routines_rows_80x24 ... ok
+test snapshot::routines_loading_120x40 ... ok
+test snapshot::routines_rows_120x40 ... ok
+test states::error_keeps_rows_and_sets_stale ... ok
+test snapshot::corrections_name_only_real_frames ... ok
+test snapshot::routines_stale_80x24 ... ok
+test snapshot::routines_stale_120x40 ... ok
+test states::loading_draws_a_named_line ... ok
+test chat::chat_body_draws_the_first_message ... ok
+test wide::detail_draws_as_a_right_column_at_120 ... ok
+test states::every_state_frame_matches ... ok
+test budget::two_thousand_rows_visit_at_most_the_body_height ... ok
+
+test result: ok. 51 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+exit=0
+exit=0
+exit=0
+487:        label: "n deny",
+500:        label: "y approve once",
+926:        label: "y approve once",
+exit=0
+12:    (Tab::Activity, "1 Activity"),
+13:    (Tab::Inbox, "2 Inbox"),
+14:    (Tab::Routines, "3 Routines"),
+15:    (Tab::Chat, "4 Chat"),
+exit=0
+block exit=0

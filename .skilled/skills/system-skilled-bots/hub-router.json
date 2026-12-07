@@ -4,7 +4,7 @@
   "routerPolicy": {
     "defaultMode": null,
     "ambiguityDelta": 1,
-    "tieBreak": ["status", "author", "schedule", "run"],
+    "tieBreak": ["skilled-bot-status", "skilled-bot-creation", "skilled-bot-scheduling", "skilled-bot-execution"],
     "outcomes": {
       "single": "one dominant bot signal routes to one mode",
       "orderedBundle": "clearly separate bot intents route to an ordered mode list in tie-break order",
@@ -24,53 +24,53 @@
     "orderedKeywordBlockers": ["authoring", "building", "creating", "writing"]
   },
   "routerSignals": {
-    "author": {
+    "skilled-bot-creation": {
       "weight": 4,
-      "classes": ["author-aliases", "author-workflow"],
-      "resources": ["bots-author/SKILL.md"]
+      "classes": ["skilled-bot-creation-aliases", "skilled-bot-creation-workflow"],
+      "resources": ["skilled-bot-creation/SKILL.md"]
     },
-    "run": {
+    "skilled-bot-execution": {
       "weight": 4,
-      "classes": ["run-aliases", "run-workflow"],
-      "resources": ["bots-run/SKILL.md"]
+      "classes": ["skilled-bot-execution-aliases", "skilled-bot-execution-workflow"],
+      "resources": ["skilled-bot-execution/SKILL.md"]
     },
-    "schedule": {
+    "skilled-bot-scheduling": {
       "weight": 4,
-      "classes": ["schedule-aliases", "schedule-workflow"],
-      "resources": ["bots-schedule/SKILL.md"]
+      "classes": ["skilled-bot-scheduling-aliases", "skilled-bot-scheduling-workflow"],
+      "resources": ["skilled-bot-scheduling/SKILL.md"]
     },
-    "status": {
+    "skilled-bot-status": {
       "weight": 4,
-      "classes": ["status-aliases", "status-workflow"],
-      "resources": ["bots-status/SKILL.md"]
+      "classes": ["skilled-bot-status-aliases", "skilled-bot-status-workflow"],
+      "resources": ["skilled-bot-status/SKILL.md"]
     }
   },
   "vocabularyClasses": {
     "hub-identity": {
       "keywords": ["system-skilled-bots", "headless bot", "headless bots", "file-defined bot", "bots/config.json"]
     },
-    "author-aliases": {
-      "keywords": ["author a bot", "write a bot", "create a bot", "new bot.md", "bot definition", "edit a bot"]
+    "skilled-bot-creation-aliases": {
+      "keywords": ["author a bot", "write a bot", "create a bot", "new bot.md", "bot definition", "edit a bot", "bot recipe", "a bot from a recipe", "make a bot that triggers when"]
     },
-    "author-workflow": {
-      "keywords": ["bot.md", "new bot", "bots:author", "bot template"]
+    "skilled-bot-creation-workflow": {
+      "keywords": ["bot.md", "new bot", "bots:create", "bot template"]
     },
-    "run-aliases": {
-      "keywords": ["run the bot", "run a bot", "drain the bot queue", "enqueue a bot run", "answer the bot", "bots answer"]
+    "skilled-bot-execution-aliases": {
+      "keywords": ["run the bot", "run a bot", "drain the bot queue", "drain the bot", "enqueue a bot run", "answer the bot", "bots answer", "bot's pending request", "bots chat", "chat with the bot", "chat with my bot", "send a chat message to the bot", "bot conversation", "bots channel", "link the bot to", "link a chat channel to the bot", "bot messaging channel", "bot channel roster", "bot answers on", "bots remember", "make the bot remember", "the bot remember", "bot memory", "fact for this bot", "bots skill propose", "bot skill proposal", "propose a bot skill from the run", "add a skill to my bot", "manage bot channels", "remember for the bot", "propose a bot skill", "bot's memory", "in the bot's memory", "keep the bot thread", "bot once now", "run the bot once", "bot once", "skill from the finished bot run", "skill from the bot run", "~answer needs-you", "~talk bot", "~chat the bot", "~chat bot", "~link chat", "~bot memory", "~bot remember"]
     },
-    "run-workflow": {
+    "skilled-bot-execution-workflow": {
       "keywords": ["bots run", "bots drain", "bots enqueue", "bots:run", "bot run request", "answer a needs-you", "bot's needs-you", "run the nightly-digest bot", "run my nightly bot", "run the nightly bot", "kick off the nightly-digest bot", "queue a bot run", "~drain bot", "~run bot", "~start the bot", "~launch the bot"]
     },
-    "schedule-aliases": {
-      "keywords": ["schedule a bot", "pause the bot", "resume the bot", "enable the bot", "disable the bot"]
+    "skilled-bot-scheduling-aliases": {
+      "keywords": ["schedule a bot", "schedule the bot", "pause the bot", "resume the bot", "enable the bot", "disable the bot", "~schedule bot"]
     },
-    "schedule-workflow": {
+    "skilled-bot-scheduling-workflow": {
       "keywords": ["bots schedule", "bot schedule", "bots:schedule", "launchd bot", "bot on a schedule", "cron bot", "pause the nightly-digest bot", "schedule for the nightly-digest bot", "bot on a launchd", "~bot schedule", "~pause bot", "~resume bot", "~enable bot", "~disable bot"]
     },
-    "status-aliases": {
-      "keywords": ["bot status", "bots status", "last bot run", "which bots are installed", "bot inbox", "bots inbox", "what do the bots need from me"]
+    "skilled-bot-status-aliases": {
+      "keywords": ["bot status", "bots status", "last bot run", "which bots are installed", "installed bots", "bot inbox", "bots inbox", "what do the bots need from me", "open bot needs-you items", "bots activity", "bot activity", "bot activity feed", "what the bot did", "what is every bot doing", "what did the bots do", "bots routines", "bot routines", "routine bots", "which bot routines are enabled", "bot routine failure streak", "bots ui", "bots terminal screen", "bots ui key bindings", "bots ui glyphs", "bots ui too small", "terminal screen for the bots", "what every bot is doing", "routine bots with their failure streak", "where the bot ran", "~bot doing", "~installed bots"]
     },
-    "status-workflow": {
+    "skilled-bot-status-workflow": {
       "keywords": ["bots:status", "bot runs", "bot needs-you", "bot needs me", "status of my bots", "needs-you inbox", "bot's schedule needs"]
     }
   }

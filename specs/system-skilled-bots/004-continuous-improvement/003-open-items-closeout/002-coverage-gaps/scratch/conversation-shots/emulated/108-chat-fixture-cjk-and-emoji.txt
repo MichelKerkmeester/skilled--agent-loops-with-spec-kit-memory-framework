@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
+──────────────────────────────┬────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │ archive · 8 messages
+                              │
+▌ A  archive                  │   ↑ 4 earlier messages · PgUp · 好的，先把仪表盘的渲染问题定位出来。
+▌    Run ended 9d ago         │
+                              │ ❯ ممتاز، شكراً على التوضيح. سأفتح طلب السحب الآن.
+  D  digest            9d ago │   QA also asked whether the event feed survives right-to-left text. Can you check the layout before I
+     ● Which channel?         │   merge?
+                              │   ada → archive · 5d ago
+  H  hello             9d ago │
+     ● Ship the release?      │ • レイアウトは方向に依存しない作りなので、右から左の文章でも崩れません。確認用に、空白を含まない長い行
+                              │   を貼っておきます。
+  N  nightly-report           │
+     ✗ Run failed 9d ago      │   本日確認した範囲では日本語と中国語と韓国語が混在した長い文章が空白なしで続いても折り返し位置は崩れず
+                              │   行の高さも一定に保たれることが分かりましたが幅の狭い端末では単語の途中で改行される可能性が残っていま
+                              │   す
+                              │
+                              │   この行は折り返しの計算が文字単位か単語単位かを見分けるのに使えます。
+                              │   archive · 5d ago
+                              │
+                              │ ❯ Perfect, thanks. Two things before the merge: the changelog entry and the PR description.
+                              │   两者都写日文和英文吗？
+                              │   ada → archive · 5d ago
+                              │
+                              │ • 両方とも二言語で書きます。日本語の見出しのあとに英語の一行要約を置く形です。
+                              │   PR の説明も同じ構成にして、レビュー依頼を出しておきます。承認が出たら 16 時までにマージできます 🚀
+                              │   archive · 5d ago
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │ ─────────────────────────────────────────────────────────────────────────────────────────────── archive ──
+                              │ ❯   Message archive
+                              │ ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ Enter send · Ctrl+J new line · Esc leave · ? every key
+ Ctrl+D exit
+cursor 34 35 1

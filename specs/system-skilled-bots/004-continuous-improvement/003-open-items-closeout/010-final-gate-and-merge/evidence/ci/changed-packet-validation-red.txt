@@ -1,0 +1,66 @@
+Job: Spec packets touched by this PR validate clean (changed-packet-validation.yml), red
+Worktree head: eb98d1ef11e
+Command, once per packet in the job's list of 94 (taken from CI log 146019285424):
+  bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh <packet> --strict --no-recursive
+Packets: 94  RESULT: PASSED: 84  not passed: 10
+
+== 003-terminal-screen/002-architecture-and-contracts
+  x SCAFFOLD_NEVER_TOUCHED: Found 2 scaffold-signature marker(s) in Complete spec folder
+  + AC_CLOSURE: AC_CLOSURE: 18/18 criteria met, waived or superseded; packet is closeable
+  Summary: Errors: 1  Warnings: 0
+  RESULT: FAILED
+  exit=2
+== 003-terminal-screen/003-shell-and-navigation
+  x SCAFFOLD_NEVER_TOUCHED: Found 2 scaffold-signature marker(s) in Complete spec folder
+  + AC_CLOSURE: AC_CLOSURE: 13/13 criteria met, waived or superseded; packet is closeable
+  Summary: Errors: 1  Warnings: 0
+  RESULT: FAILED
+  exit=2
+== 003-terminal-screen/004-panes
+  x SCAFFOLD_NEVER_TOUCHED: Found 2 scaffold-signature marker(s) in Complete spec folder
+  + AC_CLOSURE: AC_CLOSURE: 21/21 criteria met, waived or superseded; packet is closeable
+  Summary: Errors: 1  Warnings: 0
+  RESULT: FAILED
+  exit=2
+== 003-terminal-screen/005-answer-flow
+  x SCAFFOLD_NEVER_TOUCHED: Found 2 scaffold-signature marker(s) in Complete spec folder
+  + AC_CLOSURE: AC_CLOSURE: 22/22 criteria met, waived or superseded; packet is closeable
+  Summary: Errors: 1  Warnings: 0
+  RESULT: FAILED
+  exit=2
+== 003-terminal-screen/006-hardening-and-proof
+  x SCAFFOLD_NEVER_TOUCHED: Found 2 scaffold-signature marker(s) in Complete spec folder
+  + AC_CLOSURE: AC_CLOSURE: 16/16 criteria met, waived or superseded; packet is closeable
+  Summary: Errors: 1  Warnings: 0
+  RESULT: FAILED
+  exit=2
+== 010-conversations/001-chat-ux-and-pane-map
+  x SCAFFOLD_NEVER_TOUCHED: Found 2 scaffold-signature marker(s) in Complete spec folder
+  + AC_CLOSURE: AC_CLOSURE: 10/10 criteria met, waived or superseded; packet is closeable
+  Summary: Errors: 1  Warnings: 0
+  RESULT: FAILED
+  exit=2
+== 011-messaging-channels/001-channel-ux-and-message-map
+  x SCAFFOLD_NEVER_TOUCHED: Found 2 scaffold-signature marker(s) in Complete spec folder
+  + AC_CLOSURE: AC_CLOSURE: 9/9 criteria met, waived or superseded; packet is closeable
+  Summary: Errors: 1  Warnings: 0
+  RESULT: FAILED
+  exit=2
+== 011-messaging-channels/003-link-roster-and-answer-gate
+  x SCAFFOLD_NEVER_TOUCHED: Found 2 scaffold-signature marker(s) in Complete spec folder
+  x AC_CLOSURE: AC_CLOSURE: packet claims completion with 10 unmet criterion(s)
+  Summary: Errors: 2  Warnings: 0
+  RESULT: FAILED
+  exit=2
+== 011-messaging-channels/004-approval-index-and-send-queue
+  x SCAFFOLD_NEVER_TOUCHED: Found 2 scaffold-signature marker(s) in Complete spec folder
+  x AC_CLOSURE: AC_CLOSURE: packet claims completion with 7 unmet criterion(s)
+  Summary: Errors: 2  Warnings: 0
+  RESULT: FAILED
+  exit=2
+== 011-messaging-channels/006-daemon-and-webhook-transports
+  + SCAFFOLD_NEVER_TOUCHED: No scaffold-signature markers found in required docs for Complete spec
+  x AC_CLOSURE: AC_CLOSURE: packet claims completion with 4 unmet criterion(s)
+  Summary: Errors: 1  Warnings: 0
+  RESULT: FAILED
+  exit=2

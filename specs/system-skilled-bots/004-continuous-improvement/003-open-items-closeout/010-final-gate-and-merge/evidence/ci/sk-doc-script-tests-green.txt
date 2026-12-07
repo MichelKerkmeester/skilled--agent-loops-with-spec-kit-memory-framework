@@ -1,0 +1,17 @@
+# From the crate and naming-guard lane
+$ bash .opencode/skills/sk-doc/scripts/tests/run-script-tests.sh
+PASS lines: 57
+FAIL test_frontmatter_fleet.py (exit 1)
+E         .skilled/skills/system-skilled-bots/assets/recipes/artifact-hand-off/BOT.md: frontmatter is not valid YAML at line 3: found unhashable key
+E         .skilled/skills/system-skilled-bots/assets/recipes/ci-queue-worker/BOT.md: frontmatter is not valid YAML at line 3: found unhashable key
+E         .skilled/skills/system-skilled-bots/assets/recipes/clickup-code-review/BOT.md: frontmatter is not valid YAML at line 3: found unhashable key
+E         .skilled/skills/system-skilled-bots/assets/recipes/commit-reviewer/BOT.md: frontmatter is not valid YAML at line 3: found unhashable key
+E         .skilled/skills/system-skilled-bots/assets/recipes/nightly-report/BOT.md: frontmatter is not valid YAML at line 3: found unhashable key
+E         .skilled/skills/system-skilled-bots/assets/recipes/review-then-fix/BOT.md: frontmatter is not valid YAML at line 3: found unhashable key
+E       assert not ['.skilled/skills/system-skilled-bots/assets/recipes/artifact-hand-off/BOT.md: frontmatter is not valid YAML at line 3...tem-skilled-bots/assets/recipes/review-then-fix/BOT.md: frontmatter is not valid YAML at line 3: found unhashable key']
+exit=1 (the one failure is the recipe BOT.md frontmatter, another lane's files; test_no_new_snake_case_guard.py passes)
+
+# From the runtime and skill-docs lane
+$ python3 -m pytest -q -p no:cacheprovider .skilled/skills/sk-doc/scripts/tests/test_frontmatter_fleet.py
+2 passed in 4.00s
+exit=0

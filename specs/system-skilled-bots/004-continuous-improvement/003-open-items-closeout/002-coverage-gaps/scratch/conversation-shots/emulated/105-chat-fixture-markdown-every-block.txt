@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
+──────────────────────────────┬────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │ archive · 6 messages
+                              │
+▌ A  archive                  │   ↑ 4 earlier messages · PgUp · nice. how is the rollout of the new worker queue being tracked?
+▌    Run ended 9d ago         │
+                              │ ❯ any numbers on queue latency from last week?
+  D  digest            9d ago │   ada → archive · 5d ago
+     ● Which channel?         │
+                              │ • Latency held steady while shadow mode ran beside the legacy worker:
+  H  hello             9d ago │
+     ● Ship the release?      │   | Percentile | Legacy worker | Queue v2 |
+                              │   | --- | --- | --- |
+  N  nightly-report           │   | p50 | 120 ms | 96 ms |
+     ✗ Run failed 9d ago      │   | p95 | 410 ms | 350 ms |
+                              │   | p99 | 980 ms | 890 ms |
+                              │
+                              │   ---
+                              │
+                              │   These are staging shadows, so treat the p99 gap as noise until the canary week closes. I will post
+                              │   the canary table here once it fills in.
+                              │   archive · 5d ago
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │ ─────────────────────────────────────────────────────────────────────────────────────────────── archive ──
+                              │ ❯   Message archive
+                              │ ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ Enter send · Ctrl+J new line · Esc leave · ? every key
+ Ctrl+D exit
+cursor 34 35 1

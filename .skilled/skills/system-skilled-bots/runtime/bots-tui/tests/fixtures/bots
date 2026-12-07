@@ -1,0 +1,464 @@
+#!/usr/bin/env bash
+# Fake bots CLI for the crate's tests.
+#
+# Prints canned payloads instead of reading a real index, so a test never
+# needs the runtime, a state folder or a live schedule. The payloads sit in
+# the payloads folder beside this script.
+#
+# A chat send appends to chat-appended.jsonl beside the log, and the transcript
+# reads it back, so a test sees what it sent on the next call.
+#
+# A chat list read prints chat-list.json, the two conversations of the hello bot,
+# newest first.
+#
+# An inbox read that carries --with answers the refresh document: the inbox part
+# first, then one part per named verb, each the answer that verb's own --json
+# call would give.
+#
+# Usage:
+#   bash bots [--fixture-log FILE] [--fixture-scenario NAME] VERB [ARGS...]
+#
+# Scenarios:
+#   ok                answer normally, the default
+#   slow              sleep two seconds then answer normally
+#   run-slow          run sleeps three seconds then prints "bots: run done"
+#   hold-answer       answer logs how its stdout and stderr are open, waits for release-answer, then answers
+#   slow-hold-answer  a read waits while hold-reads exists, answer as in hold-answer
+#   fail-VERB         exit 1 with "bots: index locked" for that one verb
+#   refuse-REASON     exit 4 with "bots: REASON" when the verb is answer
+#   verb-refuse-REASON  exit 4 with "bots: REASON" when the verb is run, pause, resume, enable or disable
+#   empty             the four read verbs print empty payloads
+#   warn              inbox prints its payload plus a did-not-read warning
+#   refresh-garbage   inbox --with prints "not json" instead of the document
+#   refresh-slow      only inbox --with sleeps two seconds, so a plain inbox read answers at once
+#   chat-empty        chat --transcript prints the empty transcript
+#   chat-refuse-REASON  chat --message exits 4 with "bots: REASON"
+#   chat-usage        chat --message exits 2 with an empty-message error
+#   chat-read-refuse-REASON  chat --transcript exits 4 with the JSON refusal object for REASON
+#   chat-sleep        chat --message sleeps a minute then answers
+#   chat-slow         chat --message sleeps two seconds then answers
+#   chat-park         chat --message appends a needs-you reply and exits 5
+#   chat-fail         chat --message appends a failed reply and exits 1
+#   chat-child-stderr  chat --message answers 0 after the executor's own stderr lines
+#   chat-child-stderr-then-cli  the same lines, then one the CLI writes itself
+#   chat-child-stderr-then-fail  the same lines and a CLI line, then exit 1
+#   chat-child-stderr-only-fail  the same lines alone, then exit 1
+#
+# Any other scenario name answers normally.
+
+set -u
+
+# True when the descriptor path names /dev/null. On macOS a stat of /dev/fd/N
+# fails now and then while another process stats the same N, and -ef reads a
+# failed stat as "not the same file". A false null needs the same device and
+# inode, so any one try that matches is enough. Call it on the fd itself, never
+# inside a command substitution, which would make stdout a pipe of its own.
+# The pause after a failed try moves the next one out of the burst of stats that
+# made it fail, at no cost when the first try matches.
+fd_is_null() {
+  local _try
+  for _try in 1 2 3 4 5; do
+    if [ "$1" -ef /dev/null ]; then
+      return 0
+    fi
+    sleep 0.01
+  done
+  return 1
+}
+
+LOG=""
+SCENARIO="ok"
+
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --fixture-log|--fixture-scenario)
+      if [ "$#" -lt 2 ]; then
+        break
+      fi
+      if [ "$1" = "--fixture-log" ]; then
+        LOG="$2"
+      else
+        SCENARIO="$2"
+      fi
+      shift 2
+      ;;
+    *)
+      break
+      ;;
+  esac
+done
+
+VERB="${1-}"
+
+# `--with` takes the argument after it, so that one is read here and never as a verb.
+WITH=""
+WITH_NEXT=0
+for ARG in "$@"; do
+  if [ "$WITH_NEXT" = "1" ]; then
+    WITH="$ARG"
+    WITH_NEXT=0
+    continue
+  fi
+  case "$ARG" in
+    --with)
+      WITH_NEXT=1
+      ;;
+  esac
+done
+
+# Record the call before anything can fail or stall, so a test still sees
+# what was asked for.
+if [ -n "$LOG" ]; then
+  printf '%s\n' "$*" >> "$LOG"
+fi
+
+PAYLOADS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/payloads"
+
+ok_answer() {
+  case "$VERB" in
+    status)
+      cat "$PAYLOADS/status.json"
+      ;;
+    activity)
+      cat "$PAYLOADS/activity.json"
+      ;;
+    inbox)
+      cat "$PAYLOADS/inbox.json"
+      ;;
+    routines)
+      cat "$PAYLOADS/routines.json"
+      ;;
+    run|pause|resume|enable|disable)
+      printf 'bots: %s done\n' "$VERB"
+      ;;
+    answer)
+      printf 'bots: answered\n'
+      ;;
+    *)
+      printf 'bots: unknown verb: %s\n' "$VERB" >&2
+      exit 2
+      ;;
+  esac
+  exit 0
+}
+
+if [ "$SCENARIO" = "hold-answer" ] || [ "$SCENARIO" = "slow-hold-answer" ]; then
+  # The markers sit beside the log, so a test writes one file to hold a call and
+  # another to let it go. A call with no log has no folder to watch, so it answers
+  # at once.
+  HOLD_DIR=""
+  if [ -n "$LOG" ]; then
+    HOLD_DIR="$(dirname "$LOG")"
+  fi
+  if [ "$VERB" = "answer" ]; then
+    # Tested on the fd itself, never inside a command substitution, which would
+    # make stdout a pipe of its own.
+    if fd_is_null /dev/fd/1; then OUT_FD="null"; else OUT_FD="open"; fi
+    if fd_is_null /dev/fd/2; then ERR_FD="null"; else ERR_FD="open"; fi
+    if [ -n "$LOG" ]; then
+      printf 'fixture-fds stdout=%s stderr=%s\n' "$OUT_FD" "$ERR_FD" >> "$LOG"
+      printf 'fixture-answer-started\n' >> "$LOG"
+    fi
+    # The answer waits for the test to write release-answer, so a test that holds
+    # it open costs no fixed sleep. The bound stops a test that never writes it.
+    WAITED=0
+    while [ -n "$HOLD_DIR" ] && [ ! -e "$HOLD_DIR/release-answer" ] && [ "$WAITED" -lt 200 ]; do
+      sleep 0.05
+      WAITED=$((WAITED + 1))
+    done
+    if [ -n "$LOG" ]; then
+      printf 'fixture-answer-done\n' >> "$LOG"
+    fi
+    printf 'bots: answered\n'
+    exit 0
+  fi
+  # A read waits only while the test holds hold-reads, so the reads before it are
+  # answered at once. The bound stops a test that never removes it.
+  if [ "$SCENARIO" = "slow-hold-answer" ] && [ -n "$HOLD_DIR" ] && [ -e "$HOLD_DIR/hold-reads" ]; then
+    printf 'fixture-read-held\n' >> "$LOG"
+    HELD=0
+    while [ -e "$HOLD_DIR/hold-reads" ] && [ "$HELD" -lt 200 ]; do
+      sleep 0.05
+      HELD=$((HELD + 1))
+    done
+  fi
+  SCENARIO="ok"
+fi
+
+if [ "$SCENARIO" = "slow" ]; then
+  sleep 2
+  SCENARIO="ok"
+fi
+
+# Only the refresh call sleeps here, so a plain inbox read still answers at once.
+if [ "$SCENARIO" = "refresh-slow" ] && [ "$VERB" = "inbox" ] && [ -n "$WITH" ]; then
+  sleep 2
+fi
+
+# Only the run verb sleeps here, so every read and every other verb answers at once.
+if [ "$SCENARIO" = "run-slow" ] && [ "$VERB" = "run" ]; then
+  sleep 3
+fi
+
+# One string as a JSON string body, so a payload's quotes and newlines survive
+# inside the document. awk escapes in one pass, where a shell substitution
+# grows with the square of the length on the bash macOS ships.
+json_escape() {
+  printf '%s' "$1" | LC_ALL=C awk 'BEGIN { ORS = "" } { gsub(/\\/, "\\\\"); gsub(/"/, "\\\""); gsub(/\t/, "\\t"); gsub(/\r/, "\\r"); if (NR > 1) print "\\n"; print }'
+}
+
+# An inbox read that names parts answers the refresh document. Each part runs
+# this script again without the log, so the call is logged once, by the line
+# every call writes first. A slow scenario has already slept, so the parts
+# answer at once, and fail-VERB, empty and warn pass through so a part keeps
+# its own behaviour.
+if [ "$VERB" = "inbox" ] && [ -n "$WITH" ]; then
+  if [ "$SCENARIO" = "refresh-garbage" ]; then
+    printf 'not json\n'
+    exit 0
+  fi
+  PART_SCENARIO="ok"
+  case "$SCENARIO" in
+    fail-*|empty|warn)
+      PART_SCENARIO="$SCENARIO"
+      ;;
+  esac
+  printf '{\n  "version": 1,\n  "parts": {\n'
+  PART_FIRST=1
+  for PART_NAME in inbox ${WITH//,/ }; do
+    PART_ERR_FILE="$(mktemp)"
+    PART_OUT="$(bash "${BASH_SOURCE[0]}" --fixture-scenario "$PART_SCENARIO" "$PART_NAME" --json 2>"$PART_ERR_FILE")"
+    PART_CODE=$?
+    PART_ERR="$(cat "$PART_ERR_FILE")"
+    rm -f "$PART_ERR_FILE"
+    if [ "$PART_FIRST" = "1" ]; then
+      PART_FIRST=0
+    else
+      printf ',\n'
+    fi
+    printf '    "%s": {\n      "code": %s,\n      "stdout": "%s",\n      "stderr": "%s"\n    }' \
+      "$PART_NAME" "$PART_CODE" "$(json_escape "$PART_OUT")" "$(json_escape "$PART_ERR")"
+  done
+  printf '\n  }\n}\n'
+  exit 0
+fi
+
+if [ "$SCENARIO" = "fail-$VERB" ]; then
+  printf 'bots: index locked\n' >&2
+  exit 1
+fi
+
+if [ "${SCENARIO#refuse-}" != "$SCENARIO" ] && [ "$VERB" = "answer" ]; then
+  printf 'bots: %s\n' "${SCENARIO#refuse-}" >&2
+  exit 4
+fi
+
+if [ "${SCENARIO#verb-refuse-}" != "$SCENARIO" ]; then
+  case "$VERB" in
+    run|pause|resume|enable|disable)
+      printf 'bots: %s\n' "${SCENARIO#verb-refuse-}" >&2
+      exit 4
+      ;;
+  esac
+fi
+
+if [ "$SCENARIO" = "empty" ]; then
+  case "$VERB" in
+    status)
+      printf '%s\n' '{"version":1,"indexPath":"/tmp/bots-tui-fixture/status.sqlite","builtAt":null,"updatedAt":null,"stale":false,"staleIdentities":[],"rows":[],"duplicateRoots":[],"notes":[]}'
+      exit 0
+      ;;
+    activity)
+      printf '%s\n' '{"version":1,"groups":[]}'
+      exit 0
+      ;;
+    inbox)
+      printf '%s\n' '{"version":1,"items":[]}'
+      exit 0
+      ;;
+    routines)
+      printf '%s\n' '{"version":1,"routines":[]}'
+      exit 0
+      ;;
+  esac
+fi
+
+if [ "$SCENARIO" = "warn" ] && [ "$VERB" = "inbox" ]; then
+  cat "$PAYLOADS/inbox.json"
+  printf 'bots: read failed: item 20261124T090000Z-0badf00d\n' >&2
+  exit 0
+fi
+
+# A chat send appends to chat-appended.jsonl beside the log, and the transcript
+# reads it back, so a test sees what it sent on the next call.
+if [ "$VERB" = "chat" ]; then
+  CHAT_SHAPE=""
+  CHAT_BOT=""
+  CHAT_CONV=""
+  CHAT_CONV_NEXT=0
+  CHAT_AFTER_DASH=0
+  for ARG in "$@"; do
+    # `--conversation` takes the argument after it, so that one is read here and never as a bot.
+    if [ "$CHAT_CONV_NEXT" = "1" ]; then
+      CHAT_CONV="$ARG"
+      CHAT_CONV_NEXT=0
+      continue
+    fi
+    case "$ARG" in
+      --conversation)
+        CHAT_CONV_NEXT=1
+        ;;
+      --transcript|--message|--list)
+        CHAT_SHAPE="$ARG"
+        ;;
+      --)
+        CHAT_AFTER_DASH=1
+        ;;
+      *)
+        if [ "$CHAT_AFTER_DASH" = "1" ] && [ -z "$CHAT_BOT" ]; then
+          CHAT_BOT="$ARG"
+        fi
+        ;;
+    esac
+  done
+  CHAT_STATE=""
+  if [ -n "$LOG" ]; then
+    CHAT_STATE="$(dirname "$LOG")/chat-appended.jsonl"
+  fi
+
+  if [ "$CHAT_SHAPE" = "--list" ]; then
+    cat "$PAYLOADS/chat-list.json"
+    exit 0
+  fi
+
+  if [ "$CHAT_SHAPE" = "--transcript" ]; then
+    if [ "${SCENARIO#chat-read-refuse-}" != "$SCENARIO" ]; then
+      printf '{"version":1,"reason":"%s","class":null,"detail":"%s"}\n' "${SCENARIO#chat-read-refuse-}" "$CHAT_BOT" >&2
+      exit 4
+    fi
+    if [ "$SCENARIO" = "empty" ] || [ "$SCENARIO" = "chat-empty" ]; then
+      cat "$PAYLOADS/chat-empty.json"
+      exit 0
+    fi
+    if [ -n "$CHAT_CONV" ] && [ "$CHAT_CONV" != "$CHAT_BOT" ]; then
+      sed "1,/conversationId/s/\"conversationId\": \"hello\"/\"conversationId\": \"$CHAT_CONV\"/" "$PAYLOADS/chat-transcript.json"
+      exit 0
+    fi
+    # archive, the first bot of the status payload and so the one the screen chooses at start-up,
+    # reads the canned conversation under its own id. Any other bot still reads hello's.
+    if [ "$CHAT_BOT" = "archive" ]; then
+      sed "1,/conversationId/s/\"conversationId\": \"hello\"/\"conversationId\": \"$CHAT_BOT\"/" "$PAYLOADS/chat-transcript.json"
+      exit 0
+    fi
+    if [ -n "$CHAT_STATE" ] && [ -s "$CHAT_STATE" ]; then
+      CHAT_LINES="$(wc -l < "$PAYLOADS/chat-transcript.json")"
+      head -n $((CHAT_LINES - 2)) "$PAYLOADS/chat-transcript.json"
+      while IFS= read -r CHAT_LINE; do
+        printf ',\n    %s' "$CHAT_LINE"
+      done < "$CHAT_STATE"
+      printf '\n  ]\n}\n'
+    else
+      cat "$PAYLOADS/chat-transcript.json"
+    fi
+    exit 0
+  fi
+
+  if [ "$CHAT_SHAPE" = "--message" ]; then
+    if [ -n "$LOG" ]; then
+      CHAT_PGID="$(ps -o pgid= -p $$ | tr -d ' ')"
+      printf 'fixture-chat-pgid %s %s\n' "$CHAT_PGID" "$$" >> "$LOG"
+      # Tested on the fd itself, never inside a command substitution, which would
+      # make stdout a pipe of its own.
+      if fd_is_null /dev/fd/1; then CHAT_OUT="null"; else CHAT_OUT="open"; fi
+      printf 'fixture-chat-fds stdout=%s\n' "$CHAT_OUT" >> "$LOG"
+    fi
+    CHAT_TEXT=""
+    IFS= read -r CHAT_TEXT || true
+    if [ -n "$LOG" ]; then
+      printf 'fixture-chat-stdin %s\n' "$CHAT_TEXT" >> "$LOG"
+    fi
+    # A message of more than one line goes on past the first, so each further line is logged too.
+    while IFS= read -r CHAT_MORE; do
+      if [ -n "$LOG" ]; then
+        printf 'fixture-chat-stdin-more %s\n' "$CHAT_MORE" >> "$LOG"
+      fi
+    done
+
+    case "$SCENARIO" in
+      chat-refuse-*)
+        printf 'bots: %s\n' "${SCENARIO#chat-refuse-}" >&2
+        exit 4
+        ;;
+      chat-usage)
+        printf 'bots: chat: the message is empty\n' >&2
+        exit 2
+        ;;
+      chat-sleep)
+        sleep 60
+        ;;
+      chat-slow)
+        sleep 2
+        ;;
+    esac
+
+    # The real verb prints this once the send is accepted, so a refusal or a
+    # usage exit prints no progress line.
+    printf '· %s · working…\n' "$CHAT_BOT" >&2
+
+    CHAT_REPLY="fixture reply"
+    CHAT_EXIT=0
+    CHAT_STDERR=""
+    case "$SCENARIO" in
+      chat-park)
+        CHAT_REPLY="needs you: Ship the release? (item 20261125T211204Z-7c1e9a40)"
+        CHAT_EXIT=5
+        ;;
+      chat-fail)
+        CHAT_REPLY="failed: executor exited 1"
+        CHAT_EXIT=1
+        CHAT_STDERR='bots: executor exited 1'
+        ;;
+      chat-child-stderr-then-cli)
+        CHAT_STDERR='bots: warning: could not remove lineage folder runs/20261125T211404Z-0f1e2d3c: EBUSY'
+        ;;
+      chat-child-stderr-then-fail)
+        CHAT_REPLY="failed: executor exited 1"
+        CHAT_EXIT=1
+        CHAT_STDERR='bots: warning: could not remove lineage folder runs/20261125T211404Z-0f1e2d3c: EBUSY'
+        ;;
+      chat-child-stderr-only-fail)
+        CHAT_REPLY="failed: executor exited 1"
+        CHAT_EXIT=1
+        ;;
+    esac
+
+    if [ -n "$CHAT_STATE" ]; then
+      CHAT_N=0
+      if [ -f "$CHAT_STATE" ]; then
+        CHAT_N="$(wc -l < "$CHAT_STATE" | tr -d ' ')"
+      fi
+      CHAT_ESCAPED="${CHAT_TEXT//\\/\\\\}"
+      CHAT_ESCAPED="${CHAT_ESCAPED//\"/\\\"}"
+      printf '{"schemaVersion":1,"id":"msg-fixture-h%s","conversationId":"%s","botId":"%s","role":"human","text":"%s","at":"2026-11-25T21:14:04.000Z","runId":null,"by":"ada"}\n' "$CHAT_N" "$CHAT_BOT" "$CHAT_BOT" "$CHAT_ESCAPED" >> "$CHAT_STATE"
+      printf '{"schemaVersion":1,"id":"msg-fixture-b%s","conversationId":"%s","botId":"%s","role":"bot","text":"%s","at":"2026-11-25T21:14:05.000Z","runId":"20261125T211404Z-0f1e2d3c","by":"bot"}\n' "$CHAT_N" "$CHAT_BOT" "$CHAT_BOT" "$CHAT_REPLY" >> "$CHAT_STATE"
+    fi
+
+    # A run's executor writes its own stderr, which the real CLI echoes onto the stream after its
+    # progress line, so these scenarios stand those lines where a send puts them.
+    case "$SCENARIO" in
+      chat-child-stderr*)
+        printf "Warning: No project session found with id 'x'; creating a new session with that id.\n" >&2
+        printf 'Warning: No models match pattern "a/b"\n' >&2
+        ;;
+    esac
+    if [ -n "$CHAT_STDERR" ]; then
+      printf '%s\n' "$CHAT_STDERR" >&2
+    fi
+    if [ "$SCENARIO" = "chat-slow" ] && [ -n "$LOG" ]; then
+      printf 'fixture-chat-done\n' >> "$LOG"
+    fi
+    exit "$CHAT_EXIT"
+  fi
+fi
+
+ok_answer

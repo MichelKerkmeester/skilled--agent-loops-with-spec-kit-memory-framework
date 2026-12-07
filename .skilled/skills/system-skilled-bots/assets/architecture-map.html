@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skilled bots architecture map</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      /* DIAGRAM_PALETTE:BEGIN skin=light */
+      --color-paper:       #f5f5f5;
+      --color-paper-2:     #ececec;
+      --color-ink:         #2d3142;
+      --color-muted:       #4f5d75;
+      --color-soft:        #7a8399;
+      --color-rule:        rgba(45,49,66,0.12);
+      --color-rule-solid:  rgba(79,93,117,0.25);
+      --color-accent:      #eb6c36;
+      --color-accent-tint: rgba(235,108,54,0.08);
+      --color-link:        #2e5aa8;
+      /* DIAGRAM_PALETTE:END */
+      --font-sans:   'Geist', system-ui, sans-serif;
+      --font-serif:  'Instrument Serif', 'Times New Roman', serif;
+      --font-mono:   'Geist Mono', ui-monospace, Menlo, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); min-height: 100vh; padding: 3rem 2rem; color: var(--color-ink); }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .header { margin-bottom: 2rem; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.75rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.75rem, 3vw + 1rem, 2.5rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 0.5rem; }
+    h2 { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 400; letter-spacing: -0.01em; line-height: 1.15; margin-bottom: 0.4rem; }
+    .subtitle, .lede { font-size: 1rem; line-height: 1.55; color: var(--color-muted); max-width: 68ch; }
+    .lede { font-size: 0.9375rem; margin-bottom: 1rem; }
+    a { color: var(--color-link); }
+    code { font-family: var(--font-mono); font-size: 0.92em; }
+    .tag { font-family: var(--font-mono); font-size: 0.78em; color: var(--color-muted); border: 1px solid rgba(45,49,66,0.35); border-radius: 3px; padding: 0.05em 0.35em; white-space: nowrap; }
+    .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1.5rem 0 1rem; }
+    .how div { background: #ffffff; border: 1px solid var(--color-rule); border-radius: 6px; padding: 1rem 1.25rem; font-size: 0.875rem; line-height: 1.55; color: var(--color-muted); }
+    .how strong { display: block; color: var(--color-ink); font-weight: 600; margin-bottom: 0.25rem; }
+    .contents { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.8125rem; margin-bottom: 1rem; }
+    .figure { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--color-rule); }
+    .diagram-container { background: transparent; border: none; padding: 0; overflow-x: auto; }
+    svg { width: 100%; min-width: 900px; display: block; }
+    .key { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .key section { background: #ffffff; border: 1px solid var(--color-rule); border-radius: 6px; padding: 1rem 1.25rem; }
+    .key h3, .card h3 { font-size: 0.8125rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .key ul, .card ul { list-style: none; color: var(--color-muted); font-size: 0.8125rem; line-height: 1.55; }
+    .key li, .card li { margin-bottom: 0.4rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .card { background: #ffffff; border: 1px solid var(--color-rule); border-radius: 6px; padding: 1.25rem; }
+    .card.wide { grid-column: 1 / -1; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; line-height: 1.5; color: var(--color-muted); }
+    th { text-align: left; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.4rem 0.75rem 0.4rem 0; border-bottom: 1px solid var(--color-rule-solid); }
+    td { padding: 0.4rem 0.75rem 0.4rem 0; border-bottom: 1px solid rgba(45,49,66,0.08); vertical-align: top; }
+    td:first-child { color: var(--color-ink); }
+    .footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--color-rule); font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.08em; color: var(--color-soft); display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; justify-content: space-between; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <p class="eyebrow">system-skilled-bots · architecture map</p>
+    <h1>How the skilled bots system connects</h1>
+    <p class="subtitle">Eight figures follow one request from its caller to a file on disk. Each figure shows what is built today, and the lists under it name what later changes added. The written form with a source line for every statement is <a href="../ARCHITECTURE.md">ARCHITECTURE.md</a>.</p>
+  </header>
+  <div class="how">
+    <div><strong>Solid means built</strong>A solid box or arrow is in the code today. The written document cites the file and line for each one.</div>
+    <div><strong>Orange dashes mark the bar</strong>An orange dashed box or arrow is the child-write bar, which is built. A label such as <span class="tag">[built: guide-refresh]</span> names the change that added a part or a connection, and that change is in the code today.</div>
+    <div><strong>One rule runs through all of it</strong>No bot may start, queue, schedule or answer a run of any bot. Figure 6 shows where that is enforced.</div>
+  </div>
+  <ul class="contents">
+    <li><a href="#map-overview">Figure 1. The whole system</a></li>
+    <li><a href="#map-requests">Figure 2. Requests, runs and answers</a></li>
+    <li><a href="#map-records">Figure 3. Memory, skills, the vault and the run record</a></li>
+    <li><a href="#map-launchd">Figure 4. The launchd jobs</a></li>
+    <li><a href="#map-channels">Figure 5. Channels and the network edge</a></li>
+    <li><a href="#map-bar">Figure 6. The child-write bar</a></li>
+    <li><a href="#map-setup">Figure 7. Setup</a></li>
+    <li><a href="#map-hub">Figure 8. The hub, its modes and its commands</a></li>
+  </ul>
+  <section class="figure" id="map-overview">
+    <p class="eyebrow">Figure 1</p>
+    <h2>The whole system</h2>
+    <p class="lede">Four callers share one front door. The CLI loads the library, and the library is the only code that touches the state root, launchd, a bot run or a chat network.</p>
+    <div class="diagram-container">
+<svg viewBox="0 0 1000 496" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="map-overview-title map-overview-desc">
+<title id="map-overview-title">The whole system</title>
+<desc id="map-overview-desc">Callers reach the bots CLI, which loads the runtime library. The library writes the state root, installs launchd jobs, starts one bot run and talks to chat networks. A bot run that calls a write verb is refused.</desc>
+<defs>
+<pattern id="map-overview-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern>
+<marker id="map-overview-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+<marker id="map-overview-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#eb6c36"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="496" fill="#f5f5f5"/>
+<rect x="0" y="0" width="1000" height="496" fill="url(#map-overview-dots)" opacity="0.55"/>
+<path class="connector" d="M 216,96 H 304 Q 312,96 312,104 V 216 Q 312,224 320,224 H 412" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-overview-arrow)"/>
+<path class="connector" d="M 500,128 V 208" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-overview-arrow)"/>
+<path class="connector" d="M 784,96 H 696 Q 688,96 688,104 V 216 Q 688,224 680,224 H 588" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-overview-arrow)"/>
+<path class="connector" d="M 216,256 H 412" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-overview-arrow)"/>
+<path class="connector" d="M 500,272 V 352" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-overview-arrow)"/>
+<path class="connector" d="M 588,384 H 784" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-overview-arrow)"/>
+<path class="connector" d="M 460,352 V 320 Q 460,312 452,312 H 136 Q 128,312 128,304 V 272" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-overview-arrow)"/>
+<path class="connector" d="M 540,352 V 320 Q 540,312 548,312 H 864 Q 872,312 872,304 V 272" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-overview-arrow)"/>
+<path class="connector refused" d="M 784,256 H 588" fill="none" stroke="#eb6c36" stroke-width="1.4" stroke-dasharray="4,4" marker-end="url(#map-overview-arrow-accent)"/>
+<path class="connector" d="M 784,112 H 744 Q 736,112 736,120 V 232 Q 736,240 728,240 H 588" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-overview-arrow)"/>
+<path class="connector" d="M 216,368 H 412" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-overview-arrow)"/>
+<path class="connector" d="M 412,400 H 216" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-overview-arrow)"/>
+<rect x="248" y="76" width="36" height="12" rx="2" fill="#f5f5f5"/>
+<text x="266.0" y="85" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">VERB</text>
+<rect x="508" y="164" width="52" height="12" rx="2" fill="#f5f5f5"/>
+<text x="534.0" y="173" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">COMMAND</text>
+<rect x="704" y="76" width="68" height="12" rx="2" fill="#f5f5f5"/>
+<text x="738.0" y="85" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">JSON READS</text>
+<rect x="296" y="236" width="40" height="12" rx="2" fill="#f5f5f5"/>
+<text x="316.0" y="245" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">FIRES</text>
+<rect x="508" y="284" width="68" height="12" rx="2" fill="#f5f5f5"/>
+<text x="542.0" y="293" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">TSX IMPORT</text>
+<rect x="660" y="364" width="52" height="12" rx="2" fill="#f5f5f5"/>
+<text x="686.0" y="373" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">RECORDS</text>
+<rect x="268" y="292" width="56" height="12" rx="2" fill="#f5f5f5"/>
+<text x="296.0" y="301" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">INSTALLS</text>
+<rect x="680" y="292" width="56" height="12" rx="2" fill="#f5f5f5"/>
+<text x="708.0" y="301" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DISPATCH</text>
+<rect x="660" y="264" width="52" height="12" rx="2" fill="#f5f5f5"/>
+<text x="686.0" y="273" fill="#eb6c36" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">REFUSED</text>
+<rect x="744" y="172" width="68" height="12" rx="2" fill="#f5f5f5"/>
+<text x="778.0" y="181" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">MENU VERBS</text>
+<rect x="288" y="348" width="52" height="12" rx="2" fill="#f5f5f5"/>
+<text x="314.0" y="357" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">INBOUND</text>
+<rect x="296" y="408" width="36" height="12" rx="2" fill="#f5f5f5"/>
+<text x="314.0" y="417" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SEND</text>
+<rect x="40" y="64" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="64" width="176" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#7a8399" stroke-width="1"/>
+<rect x="48" y="72" width="28" height="12" rx="2" fill="transparent" stroke="rgba(122,131,153,0.40)" stroke-width="0.8"/>
+<text x="62.0" y="81" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">YOU</text>
+<text x="128.0" y="102" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Operator shell</text>
+<text x="128.0" y="118" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">bots &lt;verb&gt;</text>
+<rect x="412" y="64" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="412" y="64" width="176" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#7a8399" stroke-width="1"/>
+<rect x="420" y="72" width="28" height="12" rx="2" fill="transparent" stroke="rgba(122,131,153,0.40)" stroke-width="0.8"/>
+<text x="434.0" y="81" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">HUB</text>
+<text x="500.0" y="102" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Skill hub</text>
+<text x="500.0" y="118" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">/bots:* · four modes</text>
+<rect x="784" y="64" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="784" y="64" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="792" y="72" width="40" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="812.0" y="81" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SCREEN</text>
+<text x="872.0" y="102" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Terminal app</text>
+<text x="872.0" y="118" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">bots-ui · Rust crate</text>
+<rect x="40" y="208" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="208" width="176" height="64" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<rect x="48" y="216" width="20" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.22)" stroke-width="0.8"/>
+<text x="58.0" y="225" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">OS</text>
+<text x="128.0" y="246" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">launchd jobs</text>
+<text x="128.0" y="262" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">schedule job · drain job</text>
+<rect x="412" y="208" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="412" y="208" width="176" height="64" rx="6" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
+<rect x="420" y="216" width="60" height="12" rx="2" fill="transparent" stroke="rgba(235,108,54,0.50)" stroke-width="0.8"/>
+<text x="450.0" y="225" fill="#eb6c36" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">FRONT DOOR</text>
+<text x="500.0" y="246" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">bots CLI</text>
+<text x="500.0" y="262" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">.skilled/bin/bots.cjs</text>
+<rect x="784" y="208" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="784" y="208" width="176" height="64" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<rect x="792" y="216" width="36" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.22)" stroke-width="0.8"/>
+<text x="810.0" y="225" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CHILD</text>
+<text x="872.0" y="246" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Bot run</text>
+<text x="872.0" y="262" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">one headless executor</text>
+<rect x="40" y="352" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="352" width="176" height="64" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<rect x="48" y="360" width="48" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.22)" stroke-width="0.8"/>
+<text x="72.0" y="369" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NETWORK</text>
+<text x="128.0" y="390" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Chat networks</text>
+<text x="128.0" y="406" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">four providers</text>
+<rect x="412" y="352" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="412" y="352" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="420" y="360" width="48" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="444.0" y="369" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">LIBRARY</text>
+<text x="500.0" y="390" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Runtime library</text>
+<text x="500.0" y="406" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">runtime/lib · 62 modules</text>
+<rect x="784" y="352" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="784" y="352" width="176" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<rect x="792" y="360" width="36" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.50)" stroke-width="0.8"/>
+<text x="810.0" y="369" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">FILES</text>
+<text x="872.0" y="390" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">State root</text>
+<text x="872.0" y="406" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">outside every checkout</text>
+<line x1="40" y1="440" x2="960" y2="440" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text class="legend" x="40" y="456" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect class="legend-swatch" x="40" y="468" width="16" height="8" rx="2" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
+<text x="64" y="476" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Focal part</text>
+<rect class="legend-swatch" x="128" y="468" width="16" height="8" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="152" y="476" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Code that runs</text>
+<rect class="legend-swatch" x="236" y="468" width="16" height="8" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="260" y="476" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Files on disk</text>
+<rect class="legend-swatch" x="336" y="468" width="16" height="8" rx="2" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<text x="360" y="476" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Outside process</text>
+<rect class="legend-swatch" x="448" y="468" width="16" height="8" rx="2" fill="rgba(79,93,117,0.10)" stroke="#7a8399" stroke-width="1"/>
+<text x="472" y="476" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Caller</text>
+<line class="legend-swatch" x1="516" y1="472" x2="544" y2="472" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-overview-arrow)"/>
+<text x="552" y="476" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Built connection</text>
+<line class="legend-swatch" x1="784" y1="472" x2="812" y2="472" stroke="#eb6c36" stroke-width="1.4" stroke-dasharray="4,4" marker-end="url(#map-overview-arrow-accent)"/>
+<text x="820" y="476" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Refused at the bar</text>
+</svg>
+    </div>
+    <div class="key">
+      <section class="built">
+        <h3>Built today</h3>
+        <ul>
+          <li>A bot run that calls a write verb of the CLI is refused with exit 2. Figure 6 shows where.</li>
+          <li>The terminal app reads four JSON payloads, a conversation list and a transcript. It writes only through <code>bots answer</code>, <code>bots chat</code> and six verbs on one bot.</li>
+          <li>The terminal app answers one refresh with one child. When the inbox and a surface beside it are due, it calls <code>bots inbox --json --with &lt;names&gt;</code>, and the chat tab keeps its own transcript read beside it. A single due surface keeps its plain read.</li>
+          <li>The terminal app's command menu lists <code>filter</code>, the read commands <code>open</code> and <code>bot</code> and the six verbs <code>run</code>, <code>stop</code>, <code>pause</code>, <code>resume</code>, <code>enable</code> and <code>disable</code>. Each verb sends only after a confirm line <span class="tag">[built: screen-commands]</span>.</li>
+          <li><code>bots channel setup &lt;channel&gt;</code> takes one channel from nothing to a linked chat. It is a sub of the <code>channel</code> verb, so the CLI has 24 verbs, the intake and setup verbs among them <span class="tag">[built: channel-setup]</span>.</li>
+        </ul>
+      </section>
+      <section class="built">
+        <h3>Added by later changes</h3>
+        <ul>
+          <li><code>bots setup</code> enters the front door <span class="tag">[built: first-run-setup]</span>. Figure 7 shows it.</li>
+        </ul>
+      </section>
+    </div>
+  </section>
+  <section class="figure" id="map-requests">
+    <p class="eyebrow">Figure 2</p>
+    <h2>Requests, runs and answers</h2>
+    <p class="lede">Every run starts as a file in the request queue or as a direct call of the runner. The loop on the left is how a parked question continues: no process waits for the answer.</p>
+    <div class="diagram-container">
+<svg viewBox="0 800 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="map-requests-title map-requests-desc">
+<title id="map-requests-title">Requests, runs and answers</title>
+<desc id="map-requests-desc">Request sources and the event intake feed the request queue. The drain claims a request and calls the runner, which dispatches one bot child. A parked question becomes a needs-you item, and its answer queues one resume request. The chain planner lets the drain queue the next step of an approved workflow.</desc>
+<defs>
+<pattern id="map-requests-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern>
+<marker id="map-requests-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+</defs>
+<rect x="0" y="800" width="1000" height="560" fill="#f5f5f5"/>
+<rect x="0" y="800" width="1000" height="560" fill="url(#map-requests-dots)" opacity="0.55"/>
+<path class="connector" d="M 216,880 H 412" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-requests-arrow)"/>
+<path class="connector" d="M 784,880 H 588" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-requests-arrow)"/>
+<path class="connector" d="M 500,928 V 1008" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-requests-arrow)"/>
+<path class="connector" d="M 500,1072 V 1152" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-requests-arrow)"/>
+<path class="connector" d="M 588,1184 H 784" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-requests-arrow)"/>
+<path class="connector" d="M 412,1184 H 216" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-requests-arrow)"/>
+<path class="connector" d="M 128,1152 V 1072" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-requests-arrow)"/>
+<path class="connector" d="M 216,1024 H 304 Q 312,1024 312,1016 V 920 Q 312,912 320,912 H 412" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-requests-arrow)"/>
+<path class="connector" d="M 588,1056 H 784" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-requests-arrow)"/>
+<path class="connector" d="M 588,1024 H 680 Q 688,1024 688,1016 V 920 Q 688,912 680,912 H 588" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-requests-arrow)"/>
+<rect x="288" y="860" width="52" height="12" rx="2" fill="#f5f5f5"/>
+<text x="314.0" y="869" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ENQUEUE</text>
+<rect x="648" y="860" width="80" height="12" rx="2" fill="#f5f5f5"/>
+<text x="688.0" y="869" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SIGNED EVENT</text>
+<rect x="508" y="964" width="40" height="12" rx="2" fill="#f5f5f5"/>
+<text x="528.0" y="973" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CLAIM</text>
+<rect x="508" y="1108" width="52" height="12" rx="2" fill="#f5f5f5"/>
+<text x="534.0" y="1117" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">RUN BOT</text>
+<rect x="660" y="1164" width="56" height="12" rx="2" fill="#f5f5f5"/>
+<text x="688.0" y="1173" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DISPATCH</text>
+<rect x="296" y="1164" width="40" height="12" rx="2" fill="#f5f5f5"/>
+<text x="316.0" y="1173" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PARKS</text>
+<rect x="136" y="1108" width="56" height="12" rx="2" fill="#f5f5f5"/>
+<text x="164.0" y="1117" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ANSWERED</text>
+<rect x="320" y="964" width="44" height="12" rx="2" fill="#f5f5f5"/>
+<text x="342.0" y="973" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">RESUME</text>
+<rect x="648" y="1064" width="80" height="12" rx="2" fill="#f5f5f5"/>
+<text x="688.0" y="1073" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ON COMPLETED</text>
+<rect x="696" y="964" width="64" height="12" rx="2" fill="#f5f5f5"/>
+<text x="728.0" y="973" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NEXT STEP</text>
+<rect x="40" y="864" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="864" width="176" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#7a8399" stroke-width="1"/>
+<rect x="48" y="872" width="48" height="12" rx="2" fill="transparent" stroke="rgba(122,131,153,0.40)" stroke-width="0.8"/>
+<text x="72.0" y="881" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CALLERS</text>
+<text x="128.0" y="902" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Request sources</text>
+<text x="128.0" y="918" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">CLI · commit hook · chat</text>
+<rect x="412" y="864" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="412" y="864" width="176" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<rect x="420" y="872" width="36" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.50)" stroke-width="0.8"/>
+<text x="438.0" y="881" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">FILES</text>
+<text x="500.0" y="902" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Request queue</text>
+<text x="500.0" y="918" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">requests/inbox · seen</text>
+<rect x="784" y="864" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="784" y="864" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="792" y="872" width="52" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="818.0" y="881" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">LISTENER</text>
+<text x="872.0" y="902" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Event intake</text>
+<text x="872.0" y="918" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[built: event-intake]</text>
+<rect x="40" y="1008" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="1008" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="48" y="1016" width="52" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="74.0" y="1025" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ONE PATH</text>
+<text x="128.0" y="1046" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">answerItem</text>
+<text x="128.0" y="1062" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">answer.ts</text>
+<rect x="412" y="1008" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="412" y="1008" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="420" y="1016" width="36" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="438.0" y="1025" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DRAIN</text>
+<text x="500.0" y="1046" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Drain pass</text>
+<text x="500.0" y="1062" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">request-drain.ts</text>
+<rect x="784" y="1008" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="784" y="1008" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="792" y="1016" width="36" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="810.0" y="1025" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CHAIN</text>
+<text x="872.0" y="1046" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Chain planner</text>
+<text x="872.0" y="1062" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">chain.ts</text>
+<rect x="40" y="1152" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="1152" width="176" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<rect x="48" y="1160" width="32" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.50)" stroke-width="0.8"/>
+<text x="64.0" y="1169" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ITEM</text>
+<text x="128.0" y="1190" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Needs-you item</text>
+<text x="128.0" y="1206" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">needs-you/&lt;id&gt;.json</text>
+<rect x="412" y="1152" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="412" y="1152" width="176" height="64" rx="6" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
+<rect x="420" y="1160" width="40" height="12" rx="2" fill="transparent" stroke="rgba(235,108,54,0.50)" stroke-width="0.8"/>
+<text x="440.0" y="1169" fill="#eb6c36" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">RUNNER</text>
+<text x="500.0" y="1190" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">runBot</text>
+<text x="500.0" y="1206" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">runner.ts · fixed order</text>
+<rect x="784" y="1152" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="784" y="1152" width="176" height="64" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<rect x="792" y="1160" width="36" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.22)" stroke-width="0.8"/>
+<text x="810.0" y="1169" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CHILD</text>
+<text x="872.0" y="1190" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Bot child</text>
+<text x="872.0" y="1206" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">one headless executor</text>
+<line x1="40" y1="1304" x2="960" y2="1304" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text class="legend" x="40" y="1320" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect class="legend-swatch" x="40" y="1332" width="16" height="8" rx="2" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
+<text x="64" y="1340" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Focal part</text>
+<rect class="legend-swatch" x="128" y="1332" width="16" height="8" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="152" y="1340" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Code that runs</text>
+<rect class="legend-swatch" x="236" y="1332" width="16" height="8" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="260" y="1340" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Files on disk</text>
+<rect class="legend-swatch" x="336" y="1332" width="16" height="8" rx="2" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<text x="360" y="1340" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Outside process</text>
+<rect class="legend-swatch" x="448" y="1332" width="16" height="8" rx="2" fill="rgba(79,93,117,0.10)" stroke="#7a8399" stroke-width="1"/>
+<text x="472" y="1340" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Caller</text>
+<line class="legend-swatch" x1="612" y1="1336" x2="640" y2="1336" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-requests-arrow)"/>
+<text x="648" y="1340" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Built connection</text>
+</svg>
+    </div>
+    <div class="key">
+      <section class="built">
+        <h3>Built today</h3>
+        <ul>
+          <li>A request is written, marked as seen and renamed into the inbox. A second copy of one event is refused by its seen marker.</li>
+          <li>The drain routes each outcome: done, back to the inbox up to three times, or quarantine.</li>
+        </ul>
+      </section>
+      <section class="built">
+        <h3>Added by later changes</h3>
+        <ul>
+          <li>A loopback listener turns a signed clickup event into one request <span class="tag">[built: event-intake]</span>.</li>
+          <li>After a completed run the drain asks the chain planner which workflow steps are ready and queues them itself. The bot child never queues <span class="tag">[built: declared-chain]</span>.</li>
+          <li>A chat may start a run only when the roster allows its actor, and request text is labelled untrusted in the prompt <span class="tag">[built: trust-gates]</span>.</li>
+        </ul>
+      </section>
+    </div>
+  </section>
+  <section class="figure" id="map-records">
+    <p class="eyebrow">Figure 3</p>
+    <h2>Memory, skills, the vault and the run record</h2>
+    <p class="lede">What a run reads and what it leaves behind. Every store here lives under the state root, outside every checkout, except the bots/ folder and the skill bodies, which are read from the Skilled tree.</p>
+    <div class="diagram-container">
+<svg viewBox="0 1600 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="map-records-title map-records-desc">
+<title id="map-records-title">Memory, skills, the vault and the run record</title>
+<desc id="map-records-desc">The runner reads memory files, skill bodies, vault secrets and the bot definition, then writes one run record. A grant store hands the runner the live grant the ladder reads. The bots runs verb lists run records. A workflow file sits beside the bots and the definition checker reads it.</desc>
+<defs>
+<pattern id="map-records-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern>
+<marker id="map-records-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+</defs>
+<rect x="0" y="1600" width="1000" height="560" fill="#f5f5f5"/>
+<rect x="0" y="1600" width="1000" height="560" fill="url(#map-records-dots)" opacity="0.55"/>
+<path class="connector" d="M 500,1728 V 1808" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-records-arrow)"/>
+<path class="connector" d="M 168,1728 V 1760 Q 168,1768 176,1768 H 452 Q 460,1768 460,1776 V 1808" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-records-arrow)"/>
+<path class="connector" d="M 832,1728 V 1760 Q 832,1768 824,1768 H 548 Q 540,1768 540,1776 V 1808" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-records-arrow)"/>
+<path class="connector" d="M 784,1840 H 588" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-records-arrow)"/>
+<path class="connector" d="M 216,1840 H 412" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-records-arrow)"/>
+<path class="connector" d="M 460,1872 V 1904 Q 460,1912 452,1912 H 136 Q 128,1912 128,1920 V 1952" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-records-arrow)"/>
+<path class="connector" d="M 216,1984 H 412" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-records-arrow)"/>
+<path class="connector" d="M 872,1872 V 1952" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-records-arrow)"/>
+<rect x="508" y="1736" width="44" height="12" rx="2" fill="#f5f5f5"/>
+<text x="530.0" y="1745" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PINNED</text>
+<rect x="276" y="1748" width="80" height="12" rx="2" fill="#f5f5f5"/>
+<text x="316.0" y="1757" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">MEMORY BLOCK</text>
+<rect x="660" y="1748" width="52" height="12" rx="2" fill="#f5f5f5"/>
+<text x="686.0" y="1757" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">BY NAME</text>
+<rect x="652" y="1820" width="68" height="12" rx="2" fill="#f5f5f5"/>
+<text x="686.0" y="1829" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DEFINITION</text>
+<rect x="280" y="1820" width="68" height="12" rx="2" fill="#f5f5f5"/>
+<text x="314.0" y="1829" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">LIVE GRANT</text>
+<rect x="260" y="1892" width="68" height="12" rx="2" fill="#f5f5f5"/>
+<text x="294.0" y="1901" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ONE RECORD</text>
+<rect x="288" y="1964" width="56" height="12" rx="2" fill="#f5f5f5"/>
+<text x="316.0" y="1973" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">RUN LIST</text>
+<rect x="880" y="1908" width="72" height="12" rx="2" fill="#f5f5f5"/>
+<text x="916.0" y="1917" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SAME FOLDER</text>
+<rect x="40" y="1664" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="1664" width="176" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<rect x="48" y="1672" width="40" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.50)" stroke-width="0.8"/>
+<text x="68.0" y="1681" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">MEMORY</text>
+<text x="128.0" y="1702" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Memory files</text>
+<text x="128.0" y="1718" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">shared.md · &lt;bot&gt;.md</text>
+<rect x="412" y="1664" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="412" y="1664" width="176" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<rect x="420" y="1672" width="40" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.50)" stroke-width="0.8"/>
+<text x="440.0" y="1681" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SKILLS</text>
+<text x="500.0" y="1702" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Skill bodies</text>
+<text x="500.0" y="1718" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">.skilled/skills/&lt;name&gt;</text>
+<rect x="784" y="1664" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="784" y="1664" width="176" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<rect x="792" y="1672" width="36" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.50)" stroke-width="0.8"/>
+<text x="810.0" y="1681" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">VAULT</text>
+<text x="872.0" y="1702" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Secrets</text>
+<text x="872.0" y="1718" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">keychain or 0600 file</text>
+<rect x="40" y="1808" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="1808" width="176" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<rect x="48" y="1816" width="60" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.50)" stroke-width="0.8"/>
+<text x="78.0" y="1825" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STATE ROOT</text>
+<text x="128.0" y="1846" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Grant store</text>
+<text x="128.0" y="1862" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[built: grants-and-skills]</text>
+<rect x="412" y="1808" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="412" y="1808" width="176" height="64" rx="6" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
+<rect x="420" y="1816" width="40" height="12" rx="2" fill="transparent" stroke="rgba(235,108,54,0.50)" stroke-width="0.8"/>
+<text x="440.0" y="1825" fill="#eb6c36" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">RUNNER</text>
+<text x="500.0" y="1846" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">runBot</text>
+<text x="500.0" y="1862" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">builds one prompt</text>
+<rect x="784" y="1808" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="784" y="1808" width="176" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<rect x="792" y="1816" width="60" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.50)" stroke-width="0.8"/>
+<text x="822.0" y="1825" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">REPOSITORY</text>
+<text x="872.0" y="1846" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">bots/ folder</text>
+<text x="872.0" y="1862" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">BOT.md · config.json</text>
+<rect x="40" y="1952" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="1952" width="176" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<rect x="48" y="1960" width="40" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.50)" stroke-width="0.8"/>
+<text x="68.0" y="1969" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">RECORD</text>
+<text x="128.0" y="1990" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Run record</text>
+<text x="128.0" y="2006" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">records/&lt;run id&gt;.json</text>
+<rect x="412" y="1952" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="412" y="1952" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="420" y="1960" width="40" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="440.0" y="1969" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">VERB</text>
+<text x="500.0" y="1990" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">bots runs</text>
+<text x="500.0" y="2006" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[built: record-provenance]</text>
+<rect x="784" y="1952" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="784" y="1952" width="176" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<rect x="792" y="1960" width="60" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.50)" stroke-width="0.8"/>
+<text x="822.0" y="1969" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">REPOSITORY</text>
+<text x="872.0" y="1990" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Workflow file</text>
+<text x="872.0" y="2006" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[built: declared-workflows]</text>
+<line x1="40" y1="2104" x2="960" y2="2104" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text class="legend" x="40" y="2120" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect class="legend-swatch" x="40" y="2132" width="16" height="8" rx="2" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
+<text x="64" y="2140" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Focal part</text>
+<rect class="legend-swatch" x="128" y="2132" width="16" height="8" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="152" y="2140" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Files on disk</text>
+<rect class="legend-swatch" x="228" y="2132" width="16" height="8" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="252" y="2140" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Code that runs</text>
+<line class="legend-swatch" x1="324" y1="2136" x2="352" y2="2136" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-records-arrow)"/>
+<text x="360" y="2140" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Built connection</text>
+</svg>
+    </div>
+    <div class="key">
+      <section class="built">
+        <h3>Built today</h3>
+        <ul>
+          <li>Memory holds at most 60 entries per file. A bot proposes a fact and an operator confirms it.</li>
+          <li>Only <code>secrets.ts</code> returns a stored value, and a run receives a secret by name.</li>
+          <li>A workflow file <code>bots/&lt;workflow-id&gt;.workflow.yaml</code> sits beside the bots and is checked by the one definition checker <span class="tag">[built: declared-workflows]</span>.</li>
+          <li>A standing answer with an expiry of 1 to 24 hours is stored as a grant, and a live grant answers the bot's next question of that kind before an item asks <span class="tag">[built: grants-and-skills]</span>.</li>
+          <li>A confirmed skill draft lands as <code>.skilled/skills/&lt;name&gt;/SKILL.md</code>, where the runner loads it <span class="tag">[built: grants-and-skills]</span>.</li>
+        </ul>
+      </section>
+      <section class="built">
+        <h3>Added by later changes</h3>
+        <ul>
+          <li><code>bots runs</code> lists run records, newest first, and the record carries the workflow and the event key <span class="tag">[built: record-provenance]</span>.</li>
+        </ul>
+      </section>
+    </div>
+  </section>
+  <section class="figure" id="map-launchd">
+    <p class="eyebrow">Figure 4</p>
+    <h2>The launchd jobs</h2>
+    <p class="lede">One module writes every job file. A schedule job starts on its calendar, and the drain job starts when a request lands in the inbox.</p>
+    <div class="diagram-container">
+<svg viewBox="0 2400 1000 664" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="map-launchd-title map-launchd-desc">
+<title id="map-launchd-title">The launchd jobs</title>
+<desc id="map-launchd-desc">The installer writes six kinds of job: one schedule job per schedule of a bot, one drain job per repository, one kept-alive listener job per channel, a Signal daemon job, a WhatsApp tunnel job and one kept-alive event intake job per provider. The listener, daemon, tunnel and intake jobs are drawn with the process they start.</desc>
+<defs>
+<pattern id="map-launchd-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern>
+<marker id="map-launchd-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+</defs>
+<rect x="0" y="2400" width="1000" height="664" fill="#f5f5f5"/>
+<rect x="0" y="2400" width="1000" height="664" fill="url(#map-launchd-dots)" opacity="0.55"/>
+<rect x="396" y="2432" width="208" height="536" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<rect x="408" y="2424" width="152" height="12" rx="2" fill="#f5f5f5"/>
+<text x="484.0" y="2433" fill="rgba(45,49,66,0.55)" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">LAUNCHD · ONE JOB PER FILE</text>
+<path class="connector" d="M 216,2632 H 256 Q 264,2632 264,2624 V 2488 Q 264,2480 272,2480 H 412" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-launchd-arrow)"/>
+<path class="connector" d="M 216,2644 H 304 Q 312,2644 312,2636 V 2576 Q 312,2568 320,2568 H 412" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-launchd-arrow)"/>
+<path class="connector" d="M 216,2656 H 412" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-launchd-arrow)"/>
+<path class="connector" d="M 216,2668 H 304 Q 312,2668 312,2676 V 2736 Q 312,2744 320,2744 H 412" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-launchd-arrow)"/>
+<path class="connector" d="M 216,2680 H 256 Q 264,2680 264,2688 V 2824 Q 264,2832 272,2832 H 412" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-launchd-arrow)"/>
+<path class="connector" d="M 128,2688 V 2912 Q 128,2920 136,2920 H 412" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-launchd-arrow)"/>
+<path class="connector" d="M 588,2656 H 784" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-launchd-arrow)"/>
+<path class="connector" d="M 588,2744 H 784" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-launchd-arrow)"/>
+<path class="connector" d="M 588,2832 H 784" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-launchd-arrow)"/>
+<path class="connector" d="M 588,2920 H 784" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-launchd-arrow)"/>
+<rect x="312" y="2460" width="56" height="12" rx="2" fill="#f5f5f5"/>
+<text x="340.0" y="2469" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">INSTALLS</text>
+<rect x="336" y="2548" width="56" height="12" rx="2" fill="#f5f5f5"/>
+<text x="364.0" y="2557" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">INSTALLS</text>
+<rect x="652" y="2636" width="72" height="12" rx="2" fill="#f5f5f5"/>
+<text x="688.0" y="2645" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">KEEPS ALIVE</text>
+<rect x="664" y="2724" width="44" height="12" rx="2" fill="#f5f5f5"/>
+<text x="686.0" y="2733" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STARTS</text>
+<rect x="664" y="2812" width="44" height="12" rx="2" fill="#f5f5f5"/>
+<text x="686.0" y="2821" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STARTS</text>
+<rect x="312" y="2900" width="56" height="12" rx="2" fill="#f5f5f5"/>
+<text x="340.0" y="2909" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">INSTALLS</text>
+<rect x="652" y="2900" width="72" height="12" rx="2" fill="#f5f5f5"/>
+<text x="688.0" y="2909" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">KEEPS ALIVE</text>
+<rect x="40" y="2624" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="2624" width="176" height="64" rx="6" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
+<rect x="48" y="2632" width="64" height="12" rx="2" fill="transparent" stroke="rgba(235,108,54,0.50)" stroke-width="0.8"/>
+<text x="80.0" y="2641" fill="#eb6c36" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ONLY WRITER</text>
+<text x="128.0" y="2662" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">installer.ts</text>
+<text x="128.0" y="2678" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">job files · launchctl</text>
+<rect x="412" y="2448" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="412" y="2448" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="420" y="2456" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="434.0" y="2465" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">JOB</text>
+<text x="500.0" y="2486" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Schedule job</text>
+<text x="500.0" y="2502" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">starts bots run &lt;id&gt;</text>
+<rect x="412" y="2536" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="412" y="2536" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="420" y="2544" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="434.0" y="2553" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">JOB</text>
+<text x="500.0" y="2574" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Drain job</text>
+<text x="500.0" y="2590" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">starts bots drain</text>
+<rect x="412" y="2624" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="412" y="2624" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="420" y="2632" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="434.0" y="2641" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">JOB</text>
+<text x="500.0" y="2662" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">listen:&lt;channel&gt;</text>
+<text x="500.0" y="2678" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[built: channel-health]</text>
+<rect x="412" y="2712" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="412" y="2712" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="420" y="2720" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="434.0" y="2729" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">JOB</text>
+<text x="500.0" y="2750" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">daemon:signal</text>
+<text x="500.0" y="2766" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[built: channel-setup]</text>
+<rect x="412" y="2800" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="412" y="2800" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="420" y="2808" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="434.0" y="2817" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">JOB</text>
+<text x="500.0" y="2838" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">tunnel:whatsapp</text>
+<text x="500.0" y="2854" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[built: channel-setup]</text>
+<rect x="784" y="2624" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="784" y="2624" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="792" y="2632" width="48" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="816.0" y="2641" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PROCESS</text>
+<text x="872.0" y="2662" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Channel listener</text>
+<text x="872.0" y="2678" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">bots channel listen</text>
+<rect x="784" y="2712" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="784" y="2712" width="176" height="64" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<rect x="792" y="2720" width="48" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.22)" stroke-width="0.8"/>
+<text x="816.0" y="2729" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PROCESS</text>
+<text x="872.0" y="2750" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">signal-cli daemon</text>
+<text x="872.0" y="2766" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">127.0.0.1:8080</text>
+<rect x="784" y="2800" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="784" y="2800" width="176" height="64" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<rect x="792" y="2808" width="48" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.22)" stroke-width="0.8"/>
+<text x="816.0" y="2817" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PROCESS</text>
+<text x="872.0" y="2838" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">cloudflared</text>
+<text x="872.0" y="2854" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">to 127.0.0.1:8787</text>
+<rect x="412" y="2888" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="412" y="2888" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="420" y="2896" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="434.0" y="2905" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">JOB</text>
+<text x="500.0" y="2926" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">intake:&lt;provider&gt;</text>
+<text x="500.0" y="2942" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[built: event-intake]</text>
+<rect x="784" y="2888" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="784" y="2888" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="792" y="2896" width="48" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="816.0" y="2905" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PROCESS</text>
+<text x="872.0" y="2926" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Event intake</text>
+<text x="872.0" y="2942" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">bots intake listen</text>
+<line x1="40" y1="3008" x2="960" y2="3008" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text class="legend" x="40" y="3024" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect class="legend-swatch" x="40" y="3036" width="16" height="8" rx="2" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
+<text x="64" y="3044" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Focal part</text>
+<rect class="legend-swatch" x="128" y="3036" width="16" height="8" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="152" y="3044" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Code that runs</text>
+<rect class="legend-swatch" x="236" y="3036" width="16" height="8" rx="2" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<text x="260" y="3044" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Outside process</text>
+<line class="legend-swatch" x1="444" y1="3040" x2="472" y2="3040" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-launchd-arrow)"/>
+<text x="480" y="3044" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Built connection</text>
+</svg>
+    </div>
+    <div class="key">
+      <section class="built">
+        <h3>Built today</h3>
+        <ul>
+          <li>A first install is held disabled until <code>bots enable</code>. Every bot install reruns the definition checker first. The drain, listener, intake, daemon and tunnel jobs have no definition, so their preflight skips it.</li>
+          <li>A listener runs in the foreground with <code>bots channel listen</code>.</li>
+          <li><code>bots schedule install listen:&lt;channel&gt;</code> installs a kept-alive job for one listener, and that job starts the same <code>bots channel listen</code> command. A first install is held disabled until <code>bots enable listen:&lt;channel&gt;</code> <span class="tag">[built: channel-health]</span>.</li>
+          <li><code>bots channel setup</code> adds a kept-alive job for the Signal daemon and one for the WhatsApp tunnel, with each binary path pinned at install <span class="tag">[built: channel-setup]</span>.</li>
+        </ul>
+      </section>
+      <section class="built">
+        <h3>Added by later changes</h3>
+        <ul>
+          <li>A kept-alive job keeps the event listener alive: <code>bots schedule install intake:&lt;provider&gt;</code> <span class="tag">[built: event-intake]</span>.</li>
+        </ul>
+      </section>
+    </div>
+  </section>
+  <section class="figure" id="map-channels">
+    <p class="eyebrow">Figure 5</p>
+    <h2>Channels and the network edge</h2>
+    <p class="lede">Three channels dial out and one is called from outside. Nothing in the runtime binds an address other than loopback.</p>
+    <div class="diagram-container">
+<svg viewBox="0 3200 1000 576" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="map-channels-title map-channels-desc">
+<title id="map-channels-title">Channels and the network edge</title>
+<desc id="map-channels-desc">One listener per channel connects outward to Telegram and Slack and to a Signal daemon on loopback. WhatsApp is the only inbound side: Meta reaches the cloudflared tunnel, which forwards to a loopback port. The listener checks the roster, queues a run or records an answer, and drains the send queue.</desc>
+<defs>
+<pattern id="map-channels-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern>
+<marker id="map-channels-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+</defs>
+<rect x="0" y="3200" width="1000" height="576" fill="#f5f5f5"/>
+<rect x="0" y="3200" width="1000" height="576" fill="url(#map-channels-dots)" opacity="0.55"/>
+<rect x="24" y="3600" width="208" height="96" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<rect x="36" y="3592" width="120" height="12" rx="2" fill="#f5f5f5"/>
+<text x="96.0" y="3601" fill="rgba(45,49,66,0.55)" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">THE ONLY PUBLIC SIDE</text>
+<path class="connector" d="M 460,3424 V 3288 Q 460,3280 452,3280 H 216" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-channels-arrow)"/>
+<path class="connector" d="M 412,3440 H 320 Q 312,3440 312,3432 V 3376 Q 312,3368 304,3368 H 216" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-channels-arrow)"/>
+<path class="connector" d="M 412,3456 H 216" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-channels-arrow)"/>
+<path class="connector" d="M 216,3532 H 452 Q 460,3532 460,3524 V 3488" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-channels-arrow)"/>
+<path class="connector" d="M 216,3648 H 256 Q 264,3648 264,3640 V 3564 Q 264,3556 256,3556 H 216" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-channels-arrow)"/>
+<path class="connector" d="M 540,3424 V 3288 Q 540,3280 548,3280 H 784" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-channels-arrow)"/>
+<path class="connector" d="M 588,3456 H 784" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-channels-arrow)"/>
+<path class="connector" d="M 872,3488 V 3600" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-channels-arrow)"/>
+<path class="connector" d="M 784,3632 H 548 Q 540,3632 540,3624 V 3488" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-channels-arrow)"/>
+<rect x="308" y="3260" width="64" height="12" rx="2" fill="#f5f5f5"/>
+<text x="340.0" y="3269" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">LONG POLL</text>
+<rect x="244" y="3348" width="44" height="12" rx="2" fill="#f5f5f5"/>
+<text x="266.0" y="3357" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SOCKET</text>
+<rect x="268" y="3464" width="92" height="12" rx="2" fill="#f5f5f5"/>
+<text x="314.0" y="3473" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">127.0.0.1:8080</text>
+<rect x="292" y="3512" width="92" height="12" rx="2" fill="#f5f5f5"/>
+<text x="338.0" y="3521" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">127.0.0.1:8787</text>
+<rect x="272" y="3596" width="80" height="12" rx="2" fill="#f5f5f5"/>
+<text x="312.0" y="3605" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PUBLIC HTTPS</text>
+<rect x="628" y="3260" width="68" height="12" rx="2" fill="#f5f5f5"/>
+<text x="662.0" y="3269" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">LINK CHECK</text>
+<rect x="644" y="3436" width="84" height="12" rx="2" fill="#f5f5f5"/>
+<text x="686.0" y="3445" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">RUN OR ANSWER</text>
+<rect x="880" y="3540" width="40" height="12" rx="2" fill="#f5f5f5"/>
+<text x="900.0" y="3549" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">REPLY</text>
+<rect x="640" y="3612" width="44" height="12" rx="2" fill="#f5f5f5"/>
+<text x="662.0" y="3621" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DRAINS</text>
+<rect x="40" y="3248" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="3248" width="176" height="64" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<rect x="48" y="3256" width="48" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.22)" stroke-width="0.8"/>
+<text x="72.0" y="3265" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NETWORK</text>
+<text x="128.0" y="3286" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Telegram</text>
+<text x="128.0" y="3302" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">long polling · outbound</text>
+<rect x="40" y="3336" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="3336" width="176" height="64" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<rect x="48" y="3344" width="48" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.22)" stroke-width="0.8"/>
+<text x="72.0" y="3353" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NETWORK</text>
+<text x="128.0" y="3374" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Slack</text>
+<text x="128.0" y="3390" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Socket Mode · outbound</text>
+<rect x="40" y="3424" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="3424" width="176" height="64" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<rect x="48" y="3432" width="52" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.22)" stroke-width="0.8"/>
+<text x="74.0" y="3441" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">LOOPBACK</text>
+<text x="128.0" y="3462" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">signal-cli daemon</text>
+<text x="128.0" y="3478" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">local process</text>
+<rect x="40" y="3512" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="3512" width="176" height="64" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<rect x="48" y="3520" width="48" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.22)" stroke-width="0.8"/>
+<text x="72.0" y="3529" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PROCESS</text>
+<text x="128.0" y="3550" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">cloudflared tunnel</text>
+<text x="128.0" y="3566" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[built: channel-setup]</text>
+<rect x="40" y="3616" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="3616" width="176" height="64" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<rect x="48" y="3624" width="52" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.22)" stroke-width="0.8"/>
+<text x="74.0" y="3633" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">INTERNET</text>
+<text x="128.0" y="3654" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Meta</text>
+<text x="128.0" y="3670" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">WhatsApp Cloud API</text>
+<rect x="412" y="3424" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="412" y="3424" width="176" height="64" rx="6" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
+<rect x="420" y="3432" width="52" height="12" rx="2" fill="transparent" stroke="rgba(235,108,54,0.50)" stroke-width="0.8"/>
+<text x="446.0" y="3441" fill="#eb6c36" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">LISTENER</text>
+<text x="500.0" y="3462" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">bots channel listen</text>
+<text x="500.0" y="3478" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">one transport per channel</text>
+<rect x="784" y="3248" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="784" y="3248" width="176" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<rect x="792" y="3256" width="40" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.50)" stroke-width="0.8"/>
+<text x="812.0" y="3265" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ROSTER</text>
+<text x="872.0" y="3286" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Links and roster</text>
+<text x="872.0" y="3302" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">links.json · operators.json</text>
+<rect x="784" y="3424" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="784" y="3424" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="792" y="3432" width="32" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="808.0" y="3441" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CORE</text>
+<text x="872.0" y="3462" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Queue and answers</text>
+<text x="872.0" y="3478" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">enqueue · answerItem</text>
+<rect x="784" y="3600" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="784" y="3600" width="176" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<rect x="792" y="3608" width="52" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.50)" stroke-width="0.8"/>
+<text x="818.0" y="3617" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">OUTBOUND</text>
+<text x="872.0" y="3638" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Send queue</text>
+<text x="872.0" y="3654" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">channels/queue</text>
+<line x1="40" y1="3720" x2="960" y2="3720" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text class="legend" x="40" y="3736" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect class="legend-swatch" x="40" y="3748" width="16" height="8" rx="2" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
+<text x="64" y="3756" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Focal part</text>
+<rect class="legend-swatch" x="128" y="3748" width="16" height="8" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="152" y="3756" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Code that runs</text>
+<rect class="legend-swatch" x="236" y="3748" width="16" height="8" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="260" y="3756" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Files on disk</text>
+<rect class="legend-swatch" x="336" y="3748" width="16" height="8" rx="2" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<text x="360" y="3756" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Outside process</text>
+<line class="legend-swatch" x1="544" y1="3752" x2="572" y2="3752" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-channels-arrow)"/>
+<text x="580" y="3756" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Built connection</text>
+</svg>
+    </div>
+    <div class="key">
+      <section class="built">
+        <h3>Built today</h3>
+        <ul>
+          <li>A chat is linked by a one-time code. Only an actor the roster names may answer from a chat.</li>
+          <li>The WhatsApp listener binds <code>127.0.0.1:8787</code> today, and the tunnel job forwards a public hostname to it.</li>
+          <li><code>bots channel setup whatsapp</code> installs the cloudflared tunnel job as the route from Meta, unless the operator keeps a tunnel of their own, and <code>bots channel setup signal</code> installs the Signal daemon job <span class="tag">[built: channel-setup]</span>.</li>
+        </ul>
+      </section>
+      <section class="built">
+        <h3>Added by later changes</h3>
+        <ul>
+          <li>A chat may start a run only when the roster allows its actor, and an unlink drops the pending link code <span class="tag">[built: trust-gates]</span>.</li>
+          <li><code>bots channel list</code> shows whether each listener is up, the prompts a chat holds and the actors a chat refused <span class="tag">[built: channel-health]</span>.</li>
+          <li>An answered prompt is edited in place on Slack and Telegram, a Slack run's later messages stay in its thread, and <code>bots channel list</code> shows the WhatsApp window of each linked chat <span class="tag">[built: channel-messages]</span>.</li>
+        </ul>
+      </section>
+    </div>
+  </section>
+  <section class="figure" id="map-bar">
+    <p class="eyebrow">Figure 6</p>
+    <h2>The child-write bar</h2>
+    <p class="lede">No bot may start, queue, schedule or answer a run of any bot. The bar is four checks before the CLI parses its arguments and two groups of checks after, and it reads two markers that only a bot child carries.</p>
+    <div class="diagram-container">
+<svg viewBox="0 4000 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="map-bar-title map-bar-desc">
+<title id="map-bar-title">The child-write bar</title>
+<desc id="map-bar-desc">The dispatcher marks the environment of a bot child. A marked process that calls a write verb is stopped by one of four pre-parse bars, by the per-verb checks in main or by the channel check, before the runtime loads. A commit made inside a bot run is skipped by the commit hook. The four bars run before the arguments are parsed.</desc>
+<defs>
+<pattern id="map-bar-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern>
+<marker id="map-bar-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+</defs>
+<rect x="0" y="4000" width="1000" height="560" fill="#f5f5f5"/>
+<rect x="0" y="4000" width="1000" height="560" fill="url(#map-bar-dots)" opacity="0.55"/>
+<path class="connector" d="M 216,4096 H 412" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-bar-arrow)"/>
+<path class="connector" d="M 588,4096 H 784" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-bar-arrow)"/>
+<path class="connector" d="M 500,4128 V 4208" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-bar-arrow)"/>
+<path class="connector" d="M 540,4128 V 4160 Q 540,4168 548,4168 H 864 Q 872,4168 872,4176 V 4208" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-bar-arrow)"/>
+<path class="connector" d="M 460,4128 V 4160 Q 460,4168 452,4168 H 136 Q 128,4168 128,4176 V 4208" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-bar-arrow)"/>
+<path class="connector" d="M 216,4224 H 412" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-bar-arrow)"/>
+<path class="connector" d="M 216,4384 H 304 Q 312,4384 312,4376 V 4264 Q 312,4256 320,4256 H 412" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-bar-arrow)"/>
+<path class="connector" d="M 500,4272 V 4352" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-bar-arrow)"/>
+<path class="connector" d="M 872,4272 V 4376 Q 872,4384 864,4384 H 588" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-bar-arrow)"/>
+<rect x="284" y="4076" width="64" height="12" rx="2" fill="#f5f5f5"/>
+<text x="316.0" y="4085" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">MARKS ENV</text>
+<rect x="660" y="4076" width="52" height="12" rx="2" fill="#f5f5f5"/>
+<text x="686.0" y="4085" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">COMMITS</text>
+<rect x="508" y="4184" width="68" height="12" rx="2" fill="#f5f5f5"/>
+<text x="542.0" y="4193" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">WRITE VERB</text>
+<rect x="668" y="4148" width="80" height="12" rx="2" fill="#f5f5f5"/>
+<text x="708.0" y="4157" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">BOTS CHANNEL</text>
+<rect x="256" y="4148" width="80" height="12" rx="2" fill="#f5f5f5"/>
+<text x="296.0" y="4157" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">BARRED FORMS</text>
+<rect x="280" y="4204" width="68" height="12" rx="2" fill="#f5f5f5"/>
+<text x="314.0" y="4213" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">THEN PARSE</text>
+<rect x="244" y="4364" width="44" height="12" rx="2" fill="#f5f5f5"/>
+<text x="266.0" y="4373" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PASSES</text>
+<rect x="508" y="4308" width="56" height="12" rx="2" fill="#f5f5f5"/>
+<text x="536.0" y="4317" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">UNMARKED</text>
+<rect x="704" y="4364" width="56" height="12" rx="2" fill="#f5f5f5"/>
+<text x="732.0" y="4373" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">UNMARKED</text>
+<rect x="40" y="4064" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="4064" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="48" y="4072" width="52" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="74.0" y="4081" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DISPATCH</text>
+<text x="128.0" y="4102" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">buildGuardEnv</text>
+<text x="128.0" y="4118" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">sets two run markers</text>
+<rect x="412" y="4064" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="412" y="4064" width="176" height="64" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<rect x="420" y="4072" width="40" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.22)" stroke-width="0.8"/>
+<text x="440.0" y="4081" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">MARKED</text>
+<text x="500.0" y="4102" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Bot child</text>
+<text x="500.0" y="4118" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">AI_SESSION_CHILD=1</text>
+<rect x="784" y="4064" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="784" y="4064" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="792" y="4072" width="52" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="818.0" y="4081" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">GIT HOOK</text>
+<text x="872.0" y="4102" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">post-commit</text>
+<text x="872.0" y="4118" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">skips a bot commit</text>
+<rect x="40" y="4208" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="4208" width="176" height="64" rx="6" fill="rgba(235,108,54,0.05)" stroke="rgba(235,108,54,0.50)" stroke-width="1" stroke-dasharray="4,4"/>
+<rect x="48" y="4216" width="76" height="12" rx="2" fill="transparent" stroke="rgba(235,108,54,0.50)" stroke-width="0.8"/>
+<text x="86.0" y="4225" fill="#eb6c36" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">BAR · POINT 3</text>
+<text x="128.0" y="4246" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Pre-parse bars</text>
+<text x="128.0" y="4262" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">main · four bars</text>
+<rect x="412" y="4208" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="412" y="4208" width="176" height="64" rx="6" fill="rgba(235,108,54,0.05)" stroke="rgba(235,108,54,0.50)" stroke-width="1" stroke-dasharray="4,4"/>
+<rect x="420" y="4216" width="76" height="12" rx="2" fill="transparent" stroke="rgba(235,108,54,0.50)" stroke-width="0.8"/>
+<text x="458.0" y="4225" fill="#eb6c36" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">BAR · POINT 1</text>
+<text x="500.0" y="4246" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Per-verb checks</text>
+<text x="500.0" y="4262" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">main · five checks</text>
+<rect x="784" y="4208" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="784" y="4208" width="176" height="64" rx="6" fill="rgba(235,108,54,0.05)" stroke="rgba(235,108,54,0.50)" stroke-width="1" stroke-dasharray="4,4"/>
+<rect x="792" y="4216" width="76" height="12" rx="2" fill="transparent" stroke="rgba(235,108,54,0.50)" stroke-width="0.8"/>
+<text x="830.0" y="4225" fill="#eb6c36" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">BAR · POINT 2</text>
+<text x="872.0" y="4246" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Channel check</text>
+<text x="872.0" y="4262" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">runChannelVerb</text>
+<rect x="40" y="4352" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="4352" width="176" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#7a8399" stroke-width="1"/>
+<rect x="48" y="4360" width="56" height="12" rx="2" fill="transparent" stroke="rgba(122,131,153,0.40)" stroke-width="0.8"/>
+<text x="76.0" y="4369" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NO MARKER</text>
+<text x="128.0" y="4390" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Operator or launchd</text>
+<text x="128.0" y="4406" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">shell · job · drain</text>
+<rect x="412" y="4352" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="412" y="4352" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="420" y="4360" width="48" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="444.0" y="4369" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">LIBRARY</text>
+<text x="500.0" y="4390" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Runtime library</text>
+<text x="500.0" y="4406" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">loads after the bar</text>
+<line x1="40" y1="4504" x2="960" y2="4504" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text class="legend" x="40" y="4520" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect class="legend-swatch" x="40" y="4532" width="16" height="8" rx="2" fill="rgba(235,108,54,0.05)" stroke="rgba(235,108,54,0.50)" stroke-width="1" stroke-dasharray="4,4"/>
+<text x="64" y="4540" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Child-write bar</text>
+<rect class="legend-swatch" x="152" y="4532" width="16" height="8" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="176" y="4540" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Code that runs</text>
+<rect class="legend-swatch" x="260" y="4532" width="16" height="8" rx="2" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<text x="284" y="4540" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Outside process</text>
+<rect class="legend-swatch" x="372" y="4532" width="16" height="8" rx="2" fill="rgba(79,93,117,0.10)" stroke="#7a8399" stroke-width="1"/>
+<text x="396" y="4540" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Caller</text>
+<line class="legend-swatch" x1="536" y1="4536" x2="564" y2="4536" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-bar-arrow)"/>
+<text x="572" y="4540" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Built connection</text>
+</svg>
+    </div>
+    <div class="key">
+      <section class="built">
+        <h3>Built today</h3>
+        <ul>
+          <li>Point 1 refuses eleven verbs in every form and the write forms of four more. Point 2 refuses every channel form except two reads.</li>
+          <li>Point 3 is the four bars that run before the arguments are parsed, ahead of both checks: setup, intake, workflow approval and grants. The setup bar refuses every form of <code>bots setup</code> and <code>bots channel setup</code> <span class="tag">[built: channel-setup]</span>.</li>
+          <li>It is a bar against the ordinary case and not an authentication. A child that clears its markers is not stopped by it.</li>
+        </ul>
+      </section>
+      <section class="built">
+        <h3>Added by later changes</h3>
+        <ul>
+          <li><code>bots setup</code> uses the same pre-parse check <span class="tag">[built: first-run-setup]</span>.</li>
+          <li><code>bots workflow approve</code> is refused by its own bar before its arguments are parsed <span class="tag">[built: declared-chain]</span>, and <code>bots grants</code> is refused by another in every form <span class="tag">[built: grants-and-skills]</span>.</li>
+          <li><code>bots intake</code> is in the refused set, refused before its arguments are parsed <span class="tag">[built: event-intake]</span>.</li>
+        </ul>
+      </section>
+    </div>
+  </section>
+  <section class="figure" id="map-setup">
+    <p class="eyebrow">Figure 7</p>
+    <h2>Setup</h2>
+    <p class="lede">Both halves of setup are built. <code>bots channel setup</code> takes one channel from nothing to a linked chat, and each step checks, applies and undoes itself, so a rerun resumes and a finished setup changes nothing. The first run, <code>bots setup</code>, is built as well.</p>
+    <div class="diagram-container">
+<svg viewBox="0 4800 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="map-setup-title map-setup-desc">
+<title id="map-setup-title">Setup</title>
+<desc id="map-setup-desc">Both halves of this figure are built. Doctor commands lead to bots setup, and the first-run page of the terminal app names the commands that build the status index and write the first bot. Stage one runs before the runtime loads, stage two runs the setup engine, which writes setup.json, reuses runtime modules and reaches outside tools only after consent.</desc>
+<defs>
+<pattern id="map-setup-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern>
+<marker id="map-setup-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+</defs>
+<rect x="0" y="4800" width="1000" height="560" fill="#f5f5f5"/>
+<rect x="0" y="4800" width="1000" height="560" fill="url(#map-setup-dots)" opacity="0.55"/>
+<path class="connector" d="M 216,4896 H 412" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-setup-arrow)"/>
+<path class="connector" d="M 784,4896 H 588" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-setup-arrow)"/>
+<path class="connector" d="M 460,4928 V 4960 Q 460,4968 452,4968 H 136 Q 128,4968 128,4976 V 5008" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-setup-arrow)"/>
+<path class="connector" d="M 216,5040 H 412" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-setup-arrow)"/>
+<path class="connector" d="M 784,5040 H 588" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-setup-arrow)"/>
+<path class="connector" d="M 540,4928 V 4960 Q 540,4968 548,4968 H 864 Q 872,4968 872,4976 V 5008" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-setup-arrow)"/>
+<path class="connector" d="M 500,5072 V 5152" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-setup-arrow)"/>
+<path class="connector" d="M 460,5072 V 5104 Q 460,5112 452,5112 H 168 Q 160,5112 160,5120 V 5152" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-setup-arrow)"/>
+<path class="connector" d="M 540,5072 V 5104 Q 540,5112 548,5112 H 864 Q 872,5112 872,5120 V 5152" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-setup-arrow)"/>
+<rect x="276" y="4876" width="80" height="12" rx="2" fill="#f5f5f5"/>
+<text x="316.0" y="4885" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CHECK --JSON</text>
+<rect x="660" y="4876" width="56" height="12" rx="2" fill="#f5f5f5"/>
+<text x="688.0" y="4885" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NAMES IT</text>
+<rect x="264" y="4948" width="64" height="12" rx="2" fill="#f5f5f5"/>
+<text x="296.0" y="4957" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STAGE ONE</text>
+<rect x="284" y="5020" width="64" height="12" rx="2" fill="#f5f5f5"/>
+<text x="316.0" y="5029" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STAGE TWO</text>
+<rect x="644" y="5020" width="84" height="12" rx="2" fill="#f5f5f5"/>
+<text x="686.0" y="5029" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CHANNEL STEPS</text>
+<rect x="680" y="4948" width="56" height="12" rx="2" fill="#f5f5f5"/>
+<text x="708.0" y="4957" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ONE STEP</text>
+<rect x="508" y="5128" width="52" height="12" rx="2" fill="#f5f5f5"/>
+<text x="534.0" y="5137" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">RECORDS</text>
+<rect x="268" y="5092" width="84" height="12" rx="2" fill="#f5f5f5"/>
+<text x="310.0" y="5101" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">HOST-TOOLS.TS</text>
+<rect x="684" y="5092" width="44" height="12" rx="2" fill="#f5f5f5"/>
+<text x="706.0" y="5101" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">REUSES</text>
+<rect x="40" y="4864" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="4864" width="176" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#7a8399" stroke-width="1"/>
+<rect x="48" y="4872" width="40" height="12" rx="2" fill="transparent" stroke="rgba(122,131,153,0.40)" stroke-width="0.8"/>
+<text x="68.0" y="4881" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DOCTOR</text>
+<text x="128.0" y="4902" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">/doctor:install</text>
+<text x="128.0" y="4918" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">then /doctor:bots</text>
+<rect x="412" y="4864" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="412" y="4864" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="420" y="4872" width="40" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="440.0" y="4881" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">VERB</text>
+<text x="500.0" y="4902" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">bots setup</text>
+<text x="500.0" y="4918" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[built: first-run-setup]</text>
+<rect x="784" y="4864" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="784" y="4864" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="792" y="4872" width="40" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="812.0" y="4881" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PAGE</text>
+<text x="872.0" y="4902" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">First-run page</text>
+<text x="872.0" y="4918" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[built: screen-commands]</text>
+<rect x="40" y="5008" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="5008" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="48" y="5016" width="56" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="76.0" y="5025" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STAGE ONE</text>
+<text x="128.0" y="5046" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">setup-bootstrap.cjs</text>
+<text x="128.0" y="5062" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[built: first-run-setup]</text>
+<rect x="412" y="5008" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="412" y="5008" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="420" y="5016" width="48" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="444.0" y="5025" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">MODULE</text>
+<text x="500.0" y="5046" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">setup-steps.ts</text>
+<text x="500.0" y="5062" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[built: channel-setup]</text>
+<rect x="784" y="5008" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="784" y="5008" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="792" y="5016" width="40" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="812.0" y="5025" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">FORM</text>
+<text x="872.0" y="5046" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">bots channel setup</text>
+<text x="872.0" y="5062" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[built: channel-setup]</text>
+<rect x="40" y="5152" width="240" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="5152" width="240" height="64" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<rect x="48" y="5160" width="80" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.22)" stroke-width="0.8"/>
+<text x="88.0" y="5169" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">BEHIND CONSENT</text>
+<text x="160.0" y="5190" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Outside tools</text>
+<text x="160.0" y="5206" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">brew npm cargo signal-cli cloudflared</text>
+<rect x="412" y="5152" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="412" y="5152" width="176" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<rect x="420" y="5160" width="60" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.50)" stroke-width="0.8"/>
+<text x="450.0" y="5169" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STATE ROOT</text>
+<text x="500.0" y="5190" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">setup.json</text>
+<text x="500.0" y="5206" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[built: channel-setup]</text>
+<rect x="784" y="5152" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="784" y="5152" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="792" y="5160" width="40" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="812.0" y="5169" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">REUSED</text>
+<text x="872.0" y="5190" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Runtime modules</text>
+<text x="872.0" y="5206" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">secrets · links · installer</text>
+<line x1="40" y1="5304" x2="960" y2="5304" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text class="legend" x="40" y="5320" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect class="legend-swatch" x="40" y="5332" width="16" height="8" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="64" y="5340" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Code that runs</text>
+<rect class="legend-swatch" x="148" y="5332" width="16" height="8" rx="2" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<text x="172" y="5340" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Outside process</text>
+<rect class="legend-swatch" x="260" y="5332" width="16" height="8" rx="2" fill="rgba(79,93,117,0.10)" stroke="#7a8399" stroke-width="1"/>
+<text x="284" y="5340" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Caller</text>
+<rect class="legend-swatch" x="328" y="5332" width="16" height="8" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="352" y="5340" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Files on disk</text>
+<line class="legend-swatch" x1="424" y1="5336" x2="452" y2="5336" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-setup-arrow)"/>
+<text x="460" y="5340" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Built connection</text>
+</svg>
+    </div>
+    <div class="key">
+      <section class="built">
+        <h3>Built today</h3>
+        <ul>
+          <li><code>bots channel setup &lt;channel&gt;</code> runs one channel's step table: the step sheet, the secret, the config, the provider probe, the first roster owner, the jobs and the link <span class="tag">[built: channel-setup]</span>.</li>
+          <li>The engine in <code>setup-steps.ts</code> checks every step again from the top and applies only the first that is not done, and records each step in <code>setup.json</code> <span class="tag">[built: channel-setup]</span>.</li>
+          <li>One consent function stands in front of the brew install of <code>signal-cli</code> and <code>cloudflared</code>, every job and the first roster owner. It accepts only a typed yes <span class="tag">[built: channel-setup]</span>.</li>
+        </ul>
+      </section>
+      <section class="built">
+        <h3>Added by later changes</h3>
+        <ul>
+          <li><code>bots setup</code> starts in two stages: a script with no dependency first, then the runtime <span class="tag">[built: first-run-setup]</span>.</li>
+          <li>The engine in <code>setup-steps.ts</code> takes a second step table, <code>first-run-setup.ts</code>, and records its scope in <code>setup.json</code> <span class="tag">[built: first-run-setup]</span>.</li>
+          <li><code>npm</code> and <code>cargo</code> join the consent function, and <code>brew</code> installs <code>rust</code>, with the first run <span class="tag">[built: first-run-setup]</span>.</li>
+          <li>The doctor chain and the first-run page only read and name the command. An AI session has no tty, so it can check a setup and cannot run one <span class="tag">[built: first-run-setup]</span>.</li>
+          <li>A first bot can come from a ready recipe: <code>/bots:create --recipe</code> copies one <span class="tag">[built: recipe-gallery]</span>.</li>
+        </ul>
+      </section>
+    </div>
+  </section>
+  <section class="figure" id="map-hub">
+    <p class="eyebrow">Figure 8</p>
+    <h2>The hub, its modes and its commands</h2>
+    <p class="lede">One advisor identity over four modes. A mode holds no bot logic: it names CLI commands and limits the tools a session may use.</p>
+    <div class="diagram-container">
+<svg viewBox="0 5600 1000 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="map-hub-title map-hub-desc">
+<title id="map-hub-title">The hub, its modes and its commands</title>
+<desc id="map-hub-desc">The skill advisor picks the hub, and the hub router picks one of four modes. The run, schedule and status modes call the bots CLI within their tool limits. The create mode writes a definition and hands the check to the doctor command.</desc>
+<defs>
+<pattern id="map-hub-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern>
+<marker id="map-hub-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+</defs>
+<rect x="0" y="5600" width="1000" height="512" fill="#f5f5f5"/>
+<rect x="0" y="5600" width="1000" height="512" fill="url(#map-hub-dots)" opacity="0.55"/>
+<path class="connector" d="M 128,5712 V 5776" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-hub-arrow)"/>
+<path class="connector" d="M 216,5784 H 256 Q 264,5784 264,5776 V 5688 Q 264,5680 272,5680 H 412" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-hub-arrow)"/>
+<path class="connector" d="M 216,5796 H 304 Q 312,5796 312,5788 V 5776 Q 312,5768 320,5768 H 412" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-hub-arrow)"/>
+<path class="connector" d="M 216,5820 H 304 Q 312,5820 312,5828 V 5848 Q 312,5856 320,5856 H 412" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-hub-arrow)"/>
+<path class="connector" d="M 216,5832 H 256 Q 264,5832 264,5840 V 5936 Q 264,5944 272,5944 H 412" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-hub-arrow)"/>
+<path class="connector" d="M 588,5680 H 784" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-hub-arrow)"/>
+<path class="connector" d="M 588,5768 H 680 Q 688,5768 688,5776 V 5832 Q 688,5840 696,5840 H 784" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-hub-arrow)"/>
+<path class="connector" d="M 588,5856 H 784" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-hub-arrow)"/>
+<path class="connector" d="M 588,5944 H 680 Q 688,5944 688,5936 V 5880 Q 688,5872 696,5872 H 784" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-hub-arrow)"/>
+<rect x="136" y="5740" width="44" height="12" rx="2" fill="#f5f5f5"/>
+<text x="158.0" y="5749" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ROUTES</text>
+<rect x="300" y="5660" width="80" height="12" rx="2" fill="#f5f5f5"/>
+<text x="340.0" y="5669" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">/BOTS:CREATE</text>
+<rect x="332" y="5748" width="64" height="12" rx="2" fill="#f5f5f5"/>
+<text x="364.0" y="5757" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">/BOTS:RUN</text>
+<rect x="318" y="5836" width="92" height="12" rx="2" fill="#f5f5f5"/>
+<text x="364.0" y="5845" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">/BOTS:SCHEDULE</text>
+<rect x="300" y="5924" width="80" height="12" rx="2" fill="#f5f5f5"/>
+<text x="340.0" y="5933" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">/BOTS:STATUS</text>
+<rect x="652" y="5660" width="72" height="12" rx="2" fill="#f5f5f5"/>
+<text x="688.0" y="5669" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">HANDS CHECK</text>
+<rect x="612" y="5748" width="56" height="12" rx="2" fill="#f5f5f5"/>
+<text x="640.0" y="5757" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ANY VERB</text>
+<rect x="608" y="5836" width="56" height="12" rx="2" fill="#f5f5f5"/>
+<text x="636.0" y="5845" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ANY VERB</text>
+<rect x="604" y="5924" width="68" height="12" rx="2" fill="#f5f5f5"/>
+<text x="638.0" y="5933" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">READS ONLY</text>
+<rect x="40" y="5648" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="5648" width="176" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#7a8399" stroke-width="1"/>
+<rect x="48" y="5656" width="48" height="12" rx="2" fill="transparent" stroke="rgba(122,131,153,0.40)" stroke-width="0.8"/>
+<text x="72.0" y="5665" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ADVISOR</text>
+<text x="128.0" y="5686" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Skill advisor</text>
+<text x="128.0" y="5702" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">prompt to hub</text>
+<rect x="40" y="5776" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="40" y="5776" width="176" height="64" rx="6" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
+<rect x="48" y="5784" width="28" height="12" rx="2" fill="transparent" stroke="rgba(235,108,54,0.50)" stroke-width="0.8"/>
+<text x="62.0" y="5793" fill="#eb6c36" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">HUB</text>
+<text x="128.0" y="5814" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Hub router</text>
+<text x="128.0" y="5830" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">mode-registry.json</text>
+<rect x="412" y="5648" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="412" y="5648" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="420" y="5656" width="32" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="436.0" y="5665" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">MODE</text>
+<text x="500.0" y="5686" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">create mode</text>
+<text x="500.0" y="5702" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[built: create-mode-rename]</text>
+<rect x="412" y="5736" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="412" y="5736" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="420" y="5744" width="32" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="436.0" y="5753" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">MODE</text>
+<text x="500.0" y="5774" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">run mode</text>
+<text x="500.0" y="5790" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">skilled-bot-execution/</text>
+<rect x="412" y="5824" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="412" y="5824" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="420" y="5832" width="32" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="436.0" y="5841" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">MODE</text>
+<text x="500.0" y="5862" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">schedule mode</text>
+<text x="500.0" y="5878" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">skilled-bot-scheduling/</text>
+<rect x="412" y="5912" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="412" y="5912" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="420" y="5920" width="32" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="436.0" y="5929" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">MODE</text>
+<text x="500.0" y="5950" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">status mode</text>
+<text x="500.0" y="5966" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">skilled-bot-status/</text>
+<rect x="784" y="5648" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="784" y="5648" width="176" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#7a8399" stroke-width="1"/>
+<rect x="792" y="5656" width="40" height="12" rx="2" fill="transparent" stroke="rgba(122,131,153,0.40)" stroke-width="0.8"/>
+<text x="812.0" y="5665" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DOCTOR</text>
+<text x="872.0" y="5686" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">/doctor:bots</text>
+<text x="872.0" y="5702" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">bot-check.cjs · reads</text>
+<rect x="784" y="5824" width="176" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="784" y="5824" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="792" y="5832" width="60" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="822.0" y="5841" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">FRONT DOOR</text>
+<text x="872.0" y="5862" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">bots CLI</text>
+<text x="872.0" y="5878" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">.skilled/bin/bots.cjs</text>
+<line x1="40" y1="6056" x2="960" y2="6056" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text class="legend" x="40" y="6072" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+<rect class="legend-swatch" x="40" y="6084" width="16" height="8" rx="2" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
+<text x="64" y="6092" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Focal part</text>
+<rect class="legend-swatch" x="128" y="6084" width="16" height="8" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="152" y="6092" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Code that runs</text>
+<rect class="legend-swatch" x="236" y="6084" width="16" height="8" rx="2" fill="rgba(79,93,117,0.10)" stroke="#7a8399" stroke-width="1"/>
+<text x="260" y="6092" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Caller</text>
+<line class="legend-swatch" x1="304" y1="6088" x2="332" y2="6088" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-hub-arrow)"/>
+<text x="340" y="6092" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Built connection</text>
+</svg>
+    </div>
+    <div class="key">
+      <section class="built">
+        <h3>Built today</h3>
+        <ul>
+          <li>A tie between modes resolves in the order status, create, schedule, run. There is no default mode.</li>
+          <li>The status mode may run only the four read verbs. The create mode may run no shell command at all.</li>
+        </ul>
+      </section>
+      <section class="built">
+        <h3>Added by later changes</h3>
+        <ul>
+          <li>The create mode has its folder <code>skilled-bot-creation/</code> and its command <code>/bots:create</code> <span class="tag">[built: create-mode-rename]</span>.</li>
+          <li><code>/bots:create</code> takes a recipe option, <code>--recipe</code> <span class="tag">[built: recipe-gallery]</span>.</li>
+          <li>Setup adds no mode and no slash command <span class="tag">[built: first-run-setup]</span>.</li>
+        </ul>
+      </section>
+    </div>
+  </section>
+  <section class="figure" id="map-reference">
+    <p class="eyebrow">Reference</p>
+    <h2>Where each part is drawn and written</h2>
+    <p class="lede">The twelve parts of the system, the figure that draws each one and the section of the written document that describes it.</p>
+    <div class="cards">
+      <div class="card wide"><table><thead><tr><th>Part</th><th>Drawn in</th><th>Written in</th></tr></thead><tbody>
+        <tr><td>The CLI and its verbs</td><td>Figures 1 and 6</td><td>Section 1</td></tr>
+        <tr><td>The runtime library and who calls whom</td><td>Figure 1 and the module groups below</td><td>Section 2</td></tr>
+        <tr><td>The state root and its records</td><td>Figure 3 and the record owners below</td><td>Section 2</td></tr>
+        <tr><td>The launchd jobs</td><td>Figure 4</td><td>Section 4</td></tr>
+        <tr><td>The request queue and the drain</td><td>Figure 2</td><td>Sections 3 and 4</td></tr>
+        <tr><td>Runs and the runner</td><td>Figures 2 and 3</td><td>Sections 3 and 4</td></tr>
+        <tr><td>Needs-you, answers and the approval ladder</td><td>Figure 2</td><td>Sections 3 and 4</td></tr>
+        <tr><td>Memory, skills and the vault</td><td>Figure 3</td><td>Section 4</td></tr>
+        <tr><td>Conversations and channels</td><td>Figure 5</td><td>Sections 3 and 4</td></tr>
+        <tr><td>The terminal app and its CLI boundary</td><td>Figure 1</td><td>Section 4</td></tr>
+        <tr><td>The hub, its modes and the advisor routing</td><td>Figure 8</td><td>Section 2</td></tr>
+        <tr><td>The child-write bar</td><td>Figure 6</td><td>Section 6</td></tr>
+      </tbody></table></div>
+      <div class="card"><h3>Runtime library modules by group</h3><ul>
+        <li><strong>Contracts and state.</strong> <code>repo-config.ts</code>, <code>definition.ts</code>, <code>identity.ts</code>, <code>actor.ts</code>, <code>state-root.ts</code>, <code>approval.ts</code>, <code>action-kind.ts</code>, <code>approval-ladder.ts</code>, <code>run-record.ts</code>, <code>switches.ts</code>, <code>needs-you.ts</code>, <code>routine.ts</code>, <code>routine-state.ts</code>, <code>contract.ts</code>, <code>workflow.ts</code></li>
+        <li><strong>Memory, skills and the vault.</strong> <code>memory.ts</code>, <code>skills.ts</code>, <code>skill-proposal.ts</code>, <code>secrets.ts</code>, <code>secret-matcher.ts</code></li>
+        <li><strong>Schedule.</strong> <code>cron-translator.ts</code>, <code>slot-lister.ts</code>, <code>slot-accounting.ts</code></li>
+        <li><strong>Runner and dispatch.</strong> <code>runner.ts</code>, <code>run-context.ts</code>, <code>dispatch.ts</code>, <code>posture.ts</code>, <code>apps.ts</code>, <code>isolation.ts</code>, <code>result-ledger.ts</code>, <code>delivery.ts</code></li>
+        <li><strong>Request pipeline.</strong> <code>request-record.ts</code>, <code>request-queue.ts</code>, <code>request-drain.ts</code>, <code>chain.ts</code>, <code>answer.ts</code>, <code>conversation.ts</code>, <code>event-intake.ts</code>, <code>event-adapters.ts</code>, <code>event-poll-clickup.ts</code></li>
+        <li><strong>Channels.</strong> <code>channel.ts</code>, <code>channel-link.ts</code>, <code>channel-approval.ts</code>, <code>channel-queue.ts</code>, <code>channel-terminal.ts</code>, <code>channel-telegram.ts</code>, <code>channel-slack.ts</code>, <code>channel-signal.ts</code>, <code>channel-whatsapp.ts</code></li>
+        <li><strong>launchd installer.</strong> <code>installer.ts</code>, <code>plist-render.ts</code>, <code>label.ts</code>, <code>launchctl-print.ts</code></li>
+        <li><strong>Setup.</strong> <code>channel-setup.ts</code>, <code>first-run-setup.ts</code>, <code>setup-steps.ts</code>, <code>host-tools.ts</code></li>
+        <li><strong>Status and reads.</strong> <code>status-index.ts</code>, <code>status.ts</code>, <code>activity.ts</code>, <code>run-history.ts</code>, <code>better-sqlite3.d.ts</code></li>
+      </ul></div>
+      <div class="card"><h3>State root records and the module that owns each</h3><table><thead><tr><th>Record</th><th>Owner</th></tr></thead><tbody>
+        <tr><td><code>requests/ and its six folders</code></td><td><code>request-queue.ts</code></td></tr>
+        <tr><td><code>leases/</code></td><td><code>runner.ts</code></td></tr>
+        <tr><td><code>switches/</code></td><td><code>switches.ts</code></td></tr>
+        <tr><td><code>needs-you/</code></td><td><code>needs-you.ts</code>, <code>answer.ts</code></td></tr>
+        <tr><td><code>records/</code></td><td><code>run-record.ts</code></td></tr>
+        <tr><td><code>installs/, drain-backoff.json</code></td><td><code>installer.ts</code></td></tr>
+        <tr><td><code>approvals/</code></td><td><code>approval.ts</code></td></tr>
+        <tr><td><code>approvals/workflows/</code></td><td><code>installer.ts</code>, <code>state-root.ts</code></td></tr>
+        <tr><td><code>chains/</code></td><td><code>chain.ts</code></td></tr>
+        <tr><td><code>slots/</code></td><td><code>slot-accounting.ts</code></td></tr>
+        <tr><td><code>routines/</code></td><td><code>routine-state.ts</code></td></tr>
+        <tr><td><code>grants/</code></td><td><code>state-root.ts</code> <span class="tag">[built: grants-and-skills]</span></td></tr>
+        <tr><td><code>cursors/</code></td><td><code>state-root.ts</code> <span class="tag">[built: trigger-extensions]</span></td></tr>
+        <tr><td><code>memory/</code></td><td><code>memory.ts</code></td></tr>
+        <tr><td><code>secrets/</code></td><td><code>secrets.ts</code></td></tr>
+        <tr><td><code>proposals/</code></td><td><code>skill-proposal.ts</code></td></tr>
+        <tr><td><code>conversations/</code></td><td><code>conversation.ts</code></td></tr>
+        <tr><td><code>channels/config.json, listen leases</code></td><td><code>channel.ts</code></td></tr>
+        <tr><td><code>channels/inbound/whatsapp/</code></td><td><code>channel.ts</code> <span class="tag">[built: channel-messages]</span></td></tr>
+        <tr><td><code>channels/links.json, operators.json</code></td><td><code>channel-link.ts</code></td></tr>
+        <tr><td><code>channels/approvals.json</code></td><td><code>channel-approval.ts</code></td></tr>
+        <tr><td><code>channels/queue/</code></td><td><code>channel-queue.ts</code></td></tr>
+        <tr><td><code>index/status.sqlite</code></td><td><code>status-index.ts</code></td></tr>
+        <tr><td><code>setup.json</code></td><td>setup-steps.ts <span class="tag">[built: channel-setup]</span></td></tr>
+      </tbody></table></div>
+      <div class="card wide"><h3>Every later change and the figures that draw it</h3><table><thead><tr><th>Tag</th><th>What it connects</th><th>Figures</th></tr></thead><tbody>
+        <tr><td><span class="tag">[built: trust-gates]</span></td><td>A roster gate before a chat starts a run, and an untrusted label on request text</td><td>2, 5</td></tr>
+        <tr><td><span class="tag">[built: cli-clarity]</span></td><td>Refusals as one JSON object, failed reads told from empty lists and a Skilled tree key in the repository config</td><td>None</td></tr>
+        <tr><td><span class="tag">[built: screen-fixes]</span></td><td>A payload without its envelope key is an error and a read cancelled at quit is not a timeout. Mono comes from two environment variables. The title and bell bytes join the frame.</td><td>None</td></tr>
+        <tr><td><span class="tag">[built: routine-clock]</span></td><td>Next fire, last run and missed slots on a routine, and a schedule preview</td><td>None</td></tr>
+        <tr><td><span class="tag">[built: recipe-gallery]</span></td><td>Ready bot definitions copied when a bot is created, and the gate that checks every one</td><td>7, 8</td></tr>
+        <tr><td><span class="tag">[built: declared-workflows]</span></td><td>The workflow file, its check through the one definition checker and <code>bots workflow check</code>, and the event start a routine may declare</td><td>3</td></tr>
+        <tr><td><span class="tag">[built: channel-health]</span></td><td>Kept-alive listener jobs and listener state in the reads</td><td>4, 5</td></tr>
+        <tr><td><span class="tag">[built: record-provenance]</span></td><td>The bots runs list and where a run and an answer came from</td><td>3</td></tr>
+        <tr><td><span class="tag">[built: screen-commands]</span></td><td>A command menu, a conversation picker and a first-run page in the terminal app</td><td>1, 7</td></tr>
+        <tr><td><span class="tag">[built: event-intake]</span></td><td>A loopback listener that turns a signed provider event into one request</td><td>2, 4, 6</td></tr>
+        <tr><td><span class="tag">[built: declared-chain]</span></td><td>The chain planner the drain calls after a completed run, and <code>bots workflow approve</code></td><td>2, 6</td></tr>
+        <tr><td><span class="tag">[built: channel-messages]</span></td><td>Edited prompts, Slack threads and the WhatsApp reply window</td><td>5</td></tr>
+        <tr><td><span class="tag">[built: grants-and-skills]</span></td><td>A standing answer with an expiry and a confirmed skill that lands in its folder</td><td>3, 6</td></tr>
+        <tr><td><span class="tag">[built: trigger-extensions]</span></td><td>A stored cursor for a polling bot, several cron starts in one job and a ClickUp poll inside the intake job</td><td>None</td></tr>
+        <tr><td><span class="tag">[built: create-mode-rename]</span></td><td>The mode id and its folder took the name <code>skilled-bot-creation</code>, and its command took the name <code>/bots:create</code></td><td>8</td></tr>
+        <tr><td><span class="tag">[built: guide-refresh]</span></td><td>The two guides take up every change above</td><td>None</td></tr>
+        <tr><td><span class="tag">[built: channel-setup]</span></td><td>Guided setup of one channel, its record, its jobs and the pre-parse bar check</td><td>1, 4, 5, 6, 7</td></tr>
+        <tr><td><span class="tag">[built: first-run-setup]</span></td><td>First-run setup in two stages and the doctor check chain</td><td>1, 6, 7, 8</td></tr>
+      </tbody></table></div>
+    </div>
+  </section>
+  <footer class="footer"><span>system-skilled-bots · architecture map</span><span>Solid is built. Dashed orange is the child-write bar.</span></footer>
+</div>
+</body>
+</html>

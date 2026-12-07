@@ -1,0 +1,18 @@
+All gates pass. The lineage is complete and verified:
+
+- **Iterations:** 2/2 (cap), both `status: complete` with full route proof, each recorded through the append gateway (exit 0 receipts) and reduced.
+- **Terminal stop:** `terminal_gates` row recorded (ledger seq 4) — evidence `pass`, scope `pass`, coverage `fail` (`missing-dimensions`, the honest cost of a 2-iteration cap over 4 dimensions); stopReason `maxIterationsReached`; `synthesis_complete` recorded.
+- **Findings:** P0=0, P1=1 (F1-P1-001 roster `--as` guard untested, bots.cjs:473 — adjudicated twice, confirmed), P2=4. Registry-recomputed verdict: **FAIL** (required coverage gate failing at stop); leaf self-report lines `CONDITIONAL` per the leaf mapping.
+- **Artifacts:** config, gateway-projected state log (6 rows), registry (`COMPLETE`), strategy, dashboard, both iteration narratives + deltas, `review-report.md` (9 sections + Planning Packet), `resource-map.md` — all inside the lineage dir; review targets and reducer-owned files never written directly; phase_save skipped (generate-context.js forbidden by dispatch); `step_stage_artifact_dir` skipped (fan-out lineage).
+
+## Review Iteration 2 Complete (final)
+- Focus: D2 Security + operator review focus
+- Findings: 1 total this iteration (P0=0, P1=0, P2=1); run total 5 (P0=0, P1=1, P2=4)
+- newFindingsRatio: 1.0 (it.1), 0.111 (it.2)
+- Dimensions completed: correctness, security / remaining: traceability, maintainability (coverage gate)
+- Edge cases: flaky-timer deferral resolved; F1 counterevidence closed
+- Recommended next focus: D3/D4 rerun or a remediation plan (`/speckit:plan`, Planning Packet triggered)
+- Files written: iteration-002.md, deltas/iter-002.jsonl, records/*, strategy update, review-report.md — all via gateway/reducer where state
+- Status: `complete`
+
+FANOUT_LINEAGE_COMPLETE:glm

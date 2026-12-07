@@ -1,0 +1,11 @@
+{
+  "action": "update",
+  "type": "Issue",
+  "url": "https://linear.app/acme/issue/ENG-1",
+  "data": {
+    "id": "2174add1-f7c8-44e3-bbf3-2d60b5ea8bc9",
+    "title": "Fix the parser"
+  },
+  "webhookId": "000042e3-d123-4980-b49f-8e140eef9329",
+  "webhookTimestamp": 0
+}

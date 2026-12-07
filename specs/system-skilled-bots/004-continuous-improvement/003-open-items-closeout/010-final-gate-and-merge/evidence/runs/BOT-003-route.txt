@@ -1,0 +1,85 @@
+PROMPT: schedule a bot to run on weekdays at nine
+--- stage one: python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "<prompt>" --threshold 0.5
+[
+  {
+    "skill": "system-skilled-bots",
+    "kind": "skill",
+    "confidence": 0.9144,
+    "uncertainty": 0.12,
+    "passes_threshold": true,
+    "reason": "Matched by native advisor_recommend",
+    "source": "native",
+    "score": 0.697054,
+    "dominant_lane": "explicit_author",
+    "status": "active",
+    "_shadow": {
+      "skillId": "system-skilled-bots",
+      "liveScore": 0.697054,
+      "shadowScore": 0.640879,
+      "delta": -0.056175,
+      "dominantShadowLane": "explicit_author"
+    }
+  },
+  {
+    "skill": "command-bots-schedule",
+    "kind": "command",
+    "confidence": 0.821,
+    "uncertainty": 0.16,
+    "passes_threshold": true,
+    "reason": "Matched by native advisor_recommend",
+    "source": "native",
+    "score": 0.532,
+    "dominant_lane": "explicit_author",
+    "status": "active",
+    "_shadow": {
+      "skillId": "command-bots-schedule",
+      "liveScore": 0.532,
+      "shadowScore": 0.5,
+      "delta": -0.032,
+      "dominantShadowLane": "explicit_author"
+    }
+  },
+  {
+    "skill": "mcp-browser-use",
+    "kind": "skill",
+    "confidence": 0.589,
+    "uncertainty": 0.34,
+    "passes_threshold": true,
+    "reason": "Matched by native advisor_recommend",
+    "source": "native",
+    "score": 0.12201,
+    "dominant_lane": "lexical",
+    "status": "active",
+    "_shadow": {
+      "skillId": "mcp-browser-use",
+      "liveScore": 0.12201,
+      "shadowScore": 0.1154,
+      "delta": -0.00661,
+      "dominantShadowLane": "lexical"
+    }
+  },
+  {
+    "skill": "mcp-code-mode",
+    "kind": "skill",
+    "confidence": 0.569,
+    "uncertainty": 0.34,
+    "passes_threshold": true,
+    "reason": "Matched by native advisor_recommend",
+    "source": "native",
+    "score": 0.086537,
+    "dominant_lane": "lexical",
+    "status": "active",
+    "_shadow": {
+      "skillId": "mcp-code-mode",
+      "liveScore": 0.086537,
+      "shadowScore": 0.091489,
+      "delta": 0.004952,
+      "dominantShadowLane": "lexical"
+    }
+  }
+]
+exit=0
+--- scenario command: node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "schedule a bot to run on weekdays at nine"
+{"hubId":"system-skilled-bots","action":"route","selectionKind":"single","targets":[{"backendKind":"bots-cli","packetId":"skilled-bot-scheduling","packetKind":"workflow","skillId":"system-skilled-bots","workflowMode":"skilled-bot-scheduling"}],"effectivePolicyHash":"2b53492ee1ccad4a38ba05b3f721f5b879dba9d1550f70ed238d39e6bdd885d9","generation":1}
+exit=0
+SCENARIO-DONE

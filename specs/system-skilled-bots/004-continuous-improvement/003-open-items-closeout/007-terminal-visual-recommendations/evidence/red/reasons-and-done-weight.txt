@@ -1,0 +1,25 @@
+test components::routine_row::tests::a_failed_last_run_names_its_reason ... FAILED
+test components::activity_row::tests::a_done_run_not_yet_seen_draws_heavier ... FAILED
+test components::activity_row::tests::a_failed_or_stopped_row_says_why_on_its_second_line ... FAILED
+
+failures:
+
+--
+thread 'components::routine_row::tests::a_failed_last_run_names_its_reason' (289979014) panicked at src/components/routine_row.rs:400:9:
+assertion `left == right` failed
+  left: "    enabled · last run failed"
+ right: "    enabled · last run failed: the model refused"
+--
+thread 'components::activity_row::tests::a_done_run_not_yet_seen_draws_heavier' (289979010) panicked at src/components/activity_row.rs:265:9:
+the glyph is not heavier: Line::from_iter([Span::from("  "), Span::from("✓").dim(), Span::from(" nightly"), Span::from("                    in 20782d").dim()])
+
+---- components::activity_row::tests::a_failed_or_stopped_row_says_why_on_its_second_line stdout ----
+--
+thread 'components::activity_row::tests::a_failed_or_stopped_row_says_why_on_its_second_line' (289979011) panicked at src/components/activity_row.rs:222:13:
+assertion `left == right` failed: Failed
+  left: 1
+ right: 2
+--
+test result: FAILED. 7 passed; 3 failed; 0 ignored; 0 measured; 540 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`

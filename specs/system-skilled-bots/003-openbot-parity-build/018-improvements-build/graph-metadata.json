@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/018-improvements-build",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build",
+  "children_ids": [
+    "system-skilled-bots/003-openbot-parity-build/018-improvements-build/001-trust-gates",
+    "system-skilled-bots/003-openbot-parity-build/018-improvements-build/002-cli-clarity",
+    "system-skilled-bots/003-openbot-parity-build/018-improvements-build/003-screen-fixes",
+    "system-skilled-bots/003-openbot-parity-build/018-improvements-build/004-routine-clock",
+    "system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery",
+    "system-skilled-bots/003-openbot-parity-build/018-improvements-build/006-declared-workflows",
+    "system-skilled-bots/003-openbot-parity-build/018-improvements-build/007-channel-health",
+    "system-skilled-bots/003-openbot-parity-build/018-improvements-build/008-record-provenance",
+    "system-skilled-bots/003-openbot-parity-build/018-improvements-build/009-screen-commands",
+    "system-skilled-bots/003-openbot-parity-build/018-improvements-build/010-event-intake",
+    "system-skilled-bots/003-openbot-parity-build/018-improvements-build/011-declared-chain",
+    "system-skilled-bots/003-openbot-parity-build/018-improvements-build/012-channel-messages",
+    "system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills",
+    "system-skilled-bots/003-openbot-parity-build/018-improvements-build/014-trigger-extensions",
+    "system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename",
+    "system-skilled-bots/003-openbot-parity-build/018-improvements-build/016-guide-refresh",
+    "system-skilled-bots/003-openbot-parity-build/018-improvements-build/017-architecture-map",
+    "system-skilled-bots/003-openbot-parity-build/018-improvements-build/018-channel-setup",
+    "system-skilled-bots/003-openbot-parity-build/018-improvements-build/019-first-run-setup"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "improvements build",
+      "phase 18 improvements build",
+      "ranked improvement rows build",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding"
+    ],
+    "key_topics": [
+      "improvements",
+      "phase",
+      "ranked",
+      "improvement",
+      "rows",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria",
+      "binding"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "goal.md",
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+      ".skilled/bin/bots.cjs",
+      ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts",
+      ".skilled/commands/doctor/bots.md",
+      ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
+      ".skilled/skills/system-skilled-bots/INSTALL-GUIDE.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/scenario-inventory.md",
+      ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh",
+      "runtime/lib/README.md",
+      "001-trust-gates/goal.md",
+      "002-cli-clarity/goal.md",
+      "003-screen-fixes/goal.md",
+      "004-routine-clock/goal.md",
+      "005-recipe-gallery/goal.md",
+      "006-declared-workflows/goal.md",
+      "007-channel-health/goal.md",
+      "008-record-provenance/goal.md",
+      "009-screen-commands/goal.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "setup-steps.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts",
+        "source": "derived"
+      },
+      {
+        "name": "bots.md",
+        "kind": "doc",
+        "path": ".skilled/commands/doctor/bots.md",
+        "source": "derived"
+      },
+      {
+        "name": "bot-check.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "INSTALL-GUIDE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/INSTALL-GUIDE.md",
+        "source": "derived"
+      },
+      {
+        "name": "scenario-inventory.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/scenario-inventory.md",
+        "source": "derived"
+      },
+      {
+        "name": "validate.sh",
+        "kind": "script",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "runtime/lib/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Claude Code",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decisions Frozen",
+        "kind": "proper_noun",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "Vibe",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "a",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "it",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "every Q041",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The 016 research ranked 57 improvement rows across the CLI, the screen, routines, channels, records, approvals, recipes and event-driven workflows, and none of them is built",
+    "created_at": "2026-11-29T18:40:07Z",
+    "last_save_at": "2026-12-03T16:05:08.802Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "goal.md"
+    ],
+    "source_fingerprint": "sha256:6b68babf2a611ccdd805e35f9fcf626ebb61bd55b354465571cf277fb9a6236b",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "881b2dec2d8fe7b93be1699822cd715c8a178791158d846544a295fbe539c9f0"
+    },
+    "last_active_child_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename",
+    "last_active_at": "2026-12-01T12:45:40.578Z"
+  }
+}

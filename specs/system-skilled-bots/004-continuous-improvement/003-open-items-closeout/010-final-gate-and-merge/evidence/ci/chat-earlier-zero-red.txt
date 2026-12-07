@@ -1,0 +1,53 @@
+$ cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test chat tx_26_a_scrolled_window_never
+   Compiling bots-tui v0.1.0 (/Users/michelkerkmeester/worktrees/public/657-openbot-closeout-coverage/.skilled/skills/system-skilled-bots/runtime/bots-tui)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.39s
+     Running tests/chat.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/chat-f2bba2e1178df160)
+
+running 1 test
+test tx_26_a_scrolled_window_never_counts_zero_earlier_messages ... FAILED
+
+failures:
+
+---- tx_26_a_scrolled_window_never_counts_zero_earlier_messages stdout ----
+
+thread 'tx_26_a_scrolled_window_never_counts_zero_earlier_messages' (316455937) panicked at tests/chat.rs:1945:9:
+scroll 19 counts zero earlier messages:
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                  read 0s ago 
+ ╭─ hello · 13 messages ──────────────────────────────────────────────────────────────────────────╮ 
+ │   ↑ 0 earlier messages · PgUp                                                                  │ 
+ │                                                                                                │ 
+ │   ada → hello · now                                                                            │ 
+ │                                                                                                │ 
+ │ • reply number 1                                                                               │ 
+ │   hello · now                                                                                  │ 
+ │                                                                                                │ 
+ │ • reply number 2                                                                               │ 
+ │   hello · now                                                                                  │ 
+ │                                                                                                │ 
+ │ • reply number 3                                                                               │ 
+ │   hello · now                                                                                  │ 
+ │                                                                                                │ 
+ │ • reply number 4                                                                               │ 
+ │   hello · now                                                                                  │ 
+ │                                                                                                │ 
+ │ • reply number 5                                                                               │ 
+ │   hello · now                                                                                  │ 
+ │                                                                                                │ 
+ │ • reply number 6                                                                               │ 
+ │                                                                                                │ 
+ │   ↓ 6 newer messages · Jump to bottom · End                                                    │ 
+ │                                                                                                │ 
+ │ ───────────────────────────────────────────────────────────────────────────────────── hello ── │ 
+ │ ❯ Enter to type                                                                                │ 
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │ 
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯ 
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit       
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tx_26_a_scrolled_window_never_counts_zero_earlier_messages
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 208 filtered out; finished in 0.05s
+
+error: test failed, to rerun pass `--test chat`

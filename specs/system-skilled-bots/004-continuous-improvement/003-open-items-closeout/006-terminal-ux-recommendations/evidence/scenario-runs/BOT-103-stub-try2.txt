@@ -1,0 +1,60 @@
+Run complete, server killed, world cleaned. Here is the report.
+
+## Verdict: FAIL
+
+Variant: `VARIANT=stub` ([block.sh](.skilled/skills/.state/vibe-runs/c006/scen-103-stub-run/block.sh) is byte-identical to source lines 56-92). World: `/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.qTJD7VlMYK` (printed as `world: ...` in the final output, and matched the running `script` process). Screen reached in ~10 s (build was already warm: `Finished release profile [optimized] target(s) in 0.07s`).
+
+### Per-turn expected signals
+
+**Turn 1: screen opens with nothing waiting** (`.skilled/skills/.state/vibe-runs/c006/scen-103-stub-run/turn-1.txt`)
+
+- Composer row: SEEN. Screen line 26 reads ` ❯   Message pb-ask`, tab bar `bots   1 Activity   2 Inbox   3 Routines   4 Chat`, 120x30.
+- No notification posted: SEEN. `screen.bytes` was 7027 bytes at that moment; the recording held `osc9_total=0` and `bel=0`.
+
+**Turn 2: question parks, run fails** (`side.txt`)
+
+- Park exits 5: SEEN. `bots: pb-ask run 20261205T173758Z-0ce8d30b is waiting on a decision: item 20261205T173758Z-0ce8d30b. See bots inbox.` then `exit=5`.
+- Failing run non-zero: SEEN. `bots: pb-fail run 20261205T173800Z-0fd6e466 failed: crash (class environment)` then `exit=1`. It finished well inside its 3 s budget (record: `elapsedMinutes: 0.005`), so the skip clause does not apply.
+- In-screen: the header went to `2 bots`, `Inbox (2)`, and the composer footer `● 2 need you · Alt+2 → inbox`.
+- Notices (bytes are what is checked): PARTIAL. `bots: pb-ask asks: Ship the release notes now?` appeared once, correctly naming the bot and its question. `bots: pb-fail run failed` appeared **twice**, at byte offsets 9622 and 9686, with only the window-title update `ESC ]2;! 2 waiting - bots` between them, so both landed in one short span.
+
+**Turn 3: bytes counted** (`final.txt`)
+
+- Expected `asks=1 failed=1 count=0`; observed line 12: `asks=1 failed=2 count=0`, followed by `exit=0`. The `count` part is right (no old `waiting` wording on OSC 9), the `exit=0` is right, the `failed` part is not.
+
+### Why this is FAIL, not a harness artifact
+
+The world held exactly one `pb-fail` run for one dispatch: one record `records/20261205T173800Z-0fd6e466.json`, one completion receipt of the same id, `exitStatus: 1`, and one failure-notice item `needs-you/20261205T173800Z-0fd6e466.json` with `"kind": "failure-notice"`. Two identical OSC 9 notices came out of that single failure, so `asks=1 failed=1 count=0` is not met and the playbook's Fail rule applies (`failed` differs from 1).
+
+What I could not settle: the mechanism. Reading `app.rs:514-596` after the fact, `ring_on_new` de-duplicates per bot using a call-local `failed_bots` vector (lines 552, 587, 593), so one call should never ring the same bot twice; the item path (549-555) and the `--bell-failed` failed-run path (585-591) would collapse together inside a single call. The two rings therefore imply either two calls, with the failure-notice item created ~3.5 s after the run record (`createdAt 17:38:04.311Z` vs receipt `17:38:01.059Z`) splitting the two surfaces apart, or something in that de-dup not holding. I did not instrument poll ticks, so that attribution is inference and not confirmed. The count line itself is confirmed fact.
+
+Two smaller observations worth carrying:
+
+- The old count wording is not gone, it moved: `ESC ]2;! 2 waiting - bots` is still written, as the window title. The scenario's `count` regex targets OSC 9 only, so it scores 0, but a reader expecting that wording to be fully retired will still see it in the title.
+- Inside tmux each notice is written as the DCS-wrapped form plus a following bare `BEL` (the documented "inside tmux it does both"), so a counter that only matches the bare `ESC ]9;` form would undercount. The scenario's own regex still matches the wrapped form, which is why it found all three.
+
+### Variant and model
+
+Stub variant, so no LLM was in play. For completeness, the world's dispatch receipt named the executor it shielded: `{"command":"codex","args":["exec","--model","gpt-6-luna","-c","model_reasoning_effort=medium",...],"executor":{"kind":"cli-codex",...},"exitStatus":1}`. The stub executor stood in, per `[executor-audit] child stdout 66 bytes, not echoed`.
+
+### Harness notes
+
+- One `bash: child setpgid (42948 to 42948): Operation not permitted` line printed once after `world:` and blocked nothing.
+- Turn 3's `Ctrl+D` twice did not exit: the first press showed `Second Ctrl+D quits`, the second one second later was ignored, and two more presses exited. The scenario as written (two presses) was not sufficient here; that is a note about the confirm window or key coalescing, not a failure signal.
+- `tmux -f /dev/null` gives history-limit 0, so the pane had no scrollback and `world: ` could not be read back from the screen; I recovered `W` from the running `script` process command line and confirmed it against `config.json`, the two `BOT.md` stub bodies, and the printed `world:` line in `final.txt`.
+
+### Cleanup
+
+`tmux -L c006-103-stub kill-server` (no other server touched), then `clean-path.sh /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.qTJD7VlMYK`, exit 0, path gone. I wrote nothing outside the run folder; the 61 modified paths in the worktree are the branch's own working state, not mine (the build only wrote to the gitignored `target/`).
+
+### Files in the run folder
+
+```
+block.sh                        bytes-at-turn-1.bin   bytes-at-turn-2.bin
+bytes-at-turn-2b.bin            final.txt             osc9-timeline.txt
+screen.bytes                    side.txt              turn-1-scrollback.txt
+turn-1.txt                      turn-2.txt            turn-3-after-first-ctrld.txt
+world-path.txt
+```
+
+`screen.bytes` (17394 bytes) is the full recording, and `osc9-timeline.txt` lists the three notices with their offsets. That recording is the artifact a fix should be re-checked against.

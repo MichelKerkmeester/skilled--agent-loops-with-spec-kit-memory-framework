@@ -7,7 +7,7 @@ trigger_phrases:
   - "doctor commands manual testing playbook"
 importance_tier: "important"
 contextType: "general"
-version: 1.1.3.0
+version: 1.1.4.0
 ---
 
 # system-skilled-doctor Manual Testing Playbook
@@ -387,7 +387,7 @@ Ranks the doctor command that fits a described problem, with why, ready to run. 
 
 ### 10.7 `/doctor:install`
 
-Gets the ordered steps that put Skilled into a project repo. One row covers the five ordered steps from `list` and a guided run that checks the two builds and the target, then prints the checklist without writing.
+Gets the ordered steps that put Skilled into a project repo. One row covers the six ordered steps from `list` and a guided run that checks the two builds and the target, then prints the checklist without writing.
 
 | ID | Scenario | Scenario File |
 |---|---|---|

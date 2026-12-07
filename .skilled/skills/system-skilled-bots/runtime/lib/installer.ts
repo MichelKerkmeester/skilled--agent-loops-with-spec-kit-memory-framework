@@ -3,7 +3,8 @@
 // ───────────────────────────────────────────────────────────────────
 //
 // The one module that writes a job file into ~/Library/LaunchAgents or calls
-// launchctl. A schedule is the moment an unattended agent gains a trigger, so
+// launchctl. On Linux the same seam is answered by systemd user units, so a
+// job file there is a property list beside the units it renders to. A schedule is the moment an unattended agent gains a trigger, so
 // every install reruns a preflight (runner, switches, identity, checker,
 // posture) and refuses before it writes anything, and every write goes
 // through one transaction: render to a private temp file, lint it, boot out
@@ -33,6 +34,15 @@
 // place, the install compares what the shell and that environment resolve
 // and refuses when they differ, and every verb resolves under that built
 // environment rather than the shell's.
+//
+// A channel listener's kept-alive job, installed as `listen:<channel>`, goes
+// through the same transaction as the drain job. It has no definition, so
+// the preflight checks only what every job needs, and its install record
+// sits under a key no bot id can take. The Signal daemon and the WhatsApp
+// tunnel go through the same transaction, and each pins the absolute path
+// of the tool it runs. One provider's event intake, installed as
+// `intake:<provider>`, goes through the same transaction as a listener, and
+// its job names the provider and never its signing secret.
 
 import { spawnSync } from 'node:child_process';
 import { accessSync, constants, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -41,16 +51,24 @@ import { delimiter, dirname, isAbsolute, join, relative, resolve, sep } from 'no
 
 import { writeStateAtomic, writeTextAtomic } from '../../../system-deep-loop/runtime/lib/deep-loop/atomic-state.js';
 import { EXECUTOR_ADAPTER_CAPABILITIES } from '../../../system-deep-loop/runtime/lib/deep-loop/executor-config.js';
+import { PINNED_OPERATOR_ENV, resolveActor } from './actor.js';
 import { approveDefinition, digestOf } from './approval.js';
-import { translateCron } from './cron-translator.js';
-import { parseDefinition } from './definition.js';
+import { readWorkflowWithDigest, workflowFilePath } from './chain.js';
+import { translateCron, translateCronStarts } from './cron-translator.js';
+import { BOT_ID_PATTERN, definitionPath, parseDefinition } from './definition.js';
+import { DEFAULT_INTAKE_PORT, pollStartExpressions } from './event-intake.js';
+import { CLICKUP_TEAM_ID_PATTERN } from './event-poll-clickup.js';
+import { findOnPath, HOST_TOOLS } from './host-tools.js';
 import { identityGuard, identityKey, PINNED_IDENTITY_ENV } from './identity.js';
-import { buildBotLabel, buildDrainLabel, LABEL_PREFIX, parseLabel, RESERVED_BOT_IDS } from './label.js';
-import { pinnedFromPlist, renderBotPlist, renderDrainPlist, sameSchedule, scheduleFromPlist, stateHomeFromPlist } from './plist-render.js';
+import { buildBotLabel, buildDaemonLabel, buildDrainLabel, buildIntakeLabel, buildListenLabel, buildTunnelLabel, LABEL_PREFIX, parseLabel, RESERVED_BOT_IDS } from './label.js';
+import { FULL_ACCESS_ENV, pinnedFromPlist, renderBotPlist, renderDaemonPlist, renderDrainPlist, renderIntakePlist, renderListenPlist, renderTunnelPlist, sameSchedule, scheduleFromPlist, SIGNAL_DAEMON_ADDRESS, stateHomeFromPlist, TUNNEL_NAME_PATTERN, WHATSAPP_LISTEN_PORT } from './plist-render.js';
 import { validatePosture } from './posture.js';
 import { readRepoConfig } from './repo-config.js';
-import { drainQueue } from './request-drain.js';
-import { definitionPath } from './runner.js';
+import { listClaimed, listInbox, queueFolders } from './request-queue.js';
+import { checkStartsFloor, cronExpressions } from './routine.js';
+import { resolveBotContext } from './run-context.js';
+import { loadSkills } from './skills.js';
+import { schedulePeriodSeconds } from './slot-accounting.js';
 import {
   agentLogFile,
   checkRunFolder,
@@ -66,12 +84,15 @@ import {
   slotSnapshotFile,
   STATE_DIR_MODE,
   userStateRoot,
+  workflowApprovalFile,
+  writeStateFile,
 } from './state-root.js';
 import { readSwitch } from './switches.js';
+import { runSystemctl, systemdSeams } from './systemd-seams.js';
 
 import type { Translation } from './cron-translator.js';
 import type { BotDefinition } from './definition.js';
-import type { PinnedJobValues } from './plist-render.js';
+import type { PinnedJobValues, TunnelSpec } from './plist-render.js';
 import type { ParsedLabel } from './label.js';
 import type { RepoConfig, Result } from './repo-config.js';
 import type { DrainInput, DrainReport } from './request-drain.js';
@@ -83,11 +104,116 @@ import type { DrainInput, DrainReport } from './request-drain.js';
 /** The id an install, enable or uninstall uses for the repository's queue-drain job. */
 export const DRAIN_ID = RESERVED_BOT_IDS[0] as string;
 
+/** The prefix of the id an install, enable or uninstall uses for one channel listener's kept-alive job, as in `listen:telegram`. */
+export const LISTEN_ID_PREFIX = 'listen:';
+
+/** The prefix of the id an install, enable or uninstall uses for the Signal daemon's kept-alive job, as in `daemon:signal`. */
+export const DAEMON_ID_PREFIX = 'daemon:';
+
+/** The prefix of the id an install, enable or uninstall uses for the WhatsApp tunnel's kept-alive job, as in `tunnel:whatsapp`. */
+export const TUNNEL_ID_PREFIX = 'tunnel:';
+
+/** The prefix of the id an install, enable or uninstall uses for one provider's event intake job, as in `intake:clickup`. */
+export const INTAKE_ID_PREFIX = 'intake:';
+
+/** The lowest port an installed intake job may bind, since a lower one needs a privilege the job does not hold. */
+export const INTAKE_PORT_MIN = 1024;
+
+/** The highest port an installed intake job may bind. */
+export const INTAKE_PORT_MAX = 65535;
+
+/**
+ * The ports the hub's own service jobs bind, each with the job that holds it.
+ * An intake job on one of them would leave whichever starts second restarting every minute.
+ */
+const RESERVED_INTAKE_PORTS: ReadonlyMap<number, string> = new Map([
+  [Number(SIGNAL_DAEMON_ADDRESS.slice(SIGNAL_DAEMON_ADDRESS.lastIndexOf(':') + 1)), 'the Signal daemon'],
+  [WHATSAPP_LISTEN_PORT, 'the WhatsApp listener'],
+]);
+
+/** The channel a `listen:<channel>` id names, or null for any other id. The listener label refuses a channel no listener job runs. */
+export function listenChannel(botId: string): string | null {
+  return botId.startsWith(LISTEN_ID_PREFIX) ? botId.slice(LISTEN_ID_PREFIX.length) : null;
+}
+
+/** The provider an `intake:<provider>` id names, or null for any other id. The intake label refuses a provider the intake does not serve. */
+export function intakeProvider(botId: string): string | null {
+  return botId.startsWith(INTAKE_ID_PREFIX) ? botId.slice(INTAKE_ID_PREFIX.length) : null;
+}
+
+/**
+ * The kind of service job an id names, with the channel it serves, or null
+ * for any other id. `daemon:x` names the Signal daemon's job and `tunnel:x`
+ * the WhatsApp tunnel's.
+ */
+export function serviceJob(botId: string): { kind: 'daemon' | 'tunnel'; channel: string } | null {
+  if (botId.startsWith(DAEMON_ID_PREFIX)) return { kind: 'daemon', channel: botId.slice(DAEMON_ID_PREFIX.length) };
+  if (botId.startsWith(TUNNEL_ID_PREFIX)) return { kind: 'tunnel', channel: botId.slice(TUNNEL_ID_PREFIX.length) };
+  return null;
+}
+
+/** Which tunnel a tunnel job runs: a quick tunnel to the local listener or a named tunnel the operator created. */
+export type { TunnelSpec } from './plist-render.js';
+
+/**
+ * Whether an id names a bot, rather than the drain job, a listener job, a
+ * service job or an event intake job. This is the one rule for which installed
+ * ids are bots, so a new job kind is added here and nowhere else.
+ */
+export function isBotId(botId: string): boolean {
+  return botId !== DRAIN_ID && listenChannel(botId) === null && serviceJob(botId) === null && intakeProvider(botId) === null;
+}
+
+/**
+ * The install record key of an id. A listener, service or intake id's colon
+ * becomes a dot, which no bot id may hold, so the key is a safe file name that
+ * never names a bot.
+ */
+function recordKey(botId: string): string {
+  const channel = listenChannel(botId);
+  if (channel !== null) return `listen.${channel}`;
+  const provider = intakeProvider(botId);
+  if (provider !== null) return `intake.${provider}`;
+  const service = serviceJob(botId);
+  return service === null ? botId : `${service.kind}.${service.channel}`;
+}
+
+/** The id a parsed hub label stands for: a bot id, `drain`, `listen:<channel>`, `daemon:<channel>`, `tunnel:<channel>` or `intake:<provider>`. */
+function idOfLabel(parsed: ParsedLabel): string {
+  if (parsed.kind === 'drain') return DRAIN_ID;
+  if (parsed.kind === 'listen') return `${LISTEN_ID_PREFIX}${parsed.channel}`;
+  if (parsed.kind === 'daemon') return `${DAEMON_ID_PREFIX}${parsed.channel}`;
+  if (parsed.kind === 'tunnel') return `${TUNNEL_ID_PREFIX}${parsed.channel}`;
+  if (parsed.kind === 'intake') return `${INTAKE_ID_PREFIX}${parsed.provider}`;
+  return parsed.botId;
+}
+
+/** The label an id is installed under for one identity: a bot's first schedule, the drain job, a listener job, a service job or an event intake job. */
+function labelFor(identity: string, botId: string): Result<string> {
+  if (botId === DRAIN_ID) return buildDrainLabel(identity);
+  const channel = listenChannel(botId);
+  if (channel !== null) return buildListenLabel(identity, channel);
+  const provider = intakeProvider(botId);
+  if (provider !== null) return buildIntakeLabel(identity, provider);
+  const service = serviceJob(botId);
+  if (service?.kind === 'daemon') return buildDaemonLabel(identity, service.channel);
+  if (service?.kind === 'tunnel') return buildTunnelLabel(identity, service.channel);
+  return buildBotLabel(identity, botId, 0);
+}
+
 /** Least seconds between two starts of the drain job. launchd's own default is 10. */
 export const DRAIN_THROTTLE_SECONDS = 60;
 
+/** Least seconds between two starts of a channel listener's job, so a listener that exits at once is relaunched at most once a minute. */
+export const LISTEN_THROTTLE_SECONDS = 60;
+
+/** Least seconds between two starts of a service job, so a Signal daemon or a WhatsApp tunnel that exits at once is relaunched at most once a minute. */
+export const SERVICE_THROTTLE_SECONDS = 60;
+
 /** A scheduled drain that stopped on a setup fault waits this long, doubling per fault, up to the cap. */
 export const DRAIN_BACKOFF_BASE_SECONDS = 300;
+
+/** The cap on the drain back-off window, in seconds. */
 export const DRAIN_BACKOFF_MAX_SECONDS = 3_600;
 
 /** The next fire time is never computed: no launchd surface reports it. */
@@ -128,6 +254,7 @@ const PREFLIGHT_RUN_ID = 'install-preflight';
 /** How `.skilled` reaches a repository: its own folder, a link to a Skilled checkout, or a vendored copy. */
 export const SKILLED_KINDS = ['checkout', 'symlink', 'vendored'] as const;
 
+/** One of the kinds `.skilled` reaches a repository as. */
 export type SkilledKind = (typeof SKILLED_KINDS)[number];
 
 /**
@@ -139,6 +266,7 @@ export type Hold = 'first-install' | 'definition' | 'operator';
 /** The reasons the read-only check gives for a schedule that needs a reinstall. */
 export const REINSTALL_REASONS = ['runner-missing', 'runner-retargeted', 'kind-changed', 'pin-changed', 'record-missing', 'identity-changed', 'state-root-changed', 'executor-missing'] as const;
 
+/** One of the reasons the read-only check gives for a schedule that needs a reinstall. */
 export type ReinstallReason = (typeof REINSTALL_REASONS)[number];
 
 /** One process call's outcome. */
@@ -178,10 +306,10 @@ export interface SkilledTreeInfo {
   pinCommit: string | null;
 }
 
-/** One install record per bot, and one for the drain job. */
+/** One install record per bot, one for the drain job, one per channel listener job, one per service job and one per event intake job. */
 export interface InstallRecord {
   schemaVersion: 1;
-  agent: 'bot' | 'drain';
+  agent: 'bot' | 'drain' | 'listen' | 'daemon' | 'tunnel' | 'intake';
   botId: string;
   identity: string;
   labels: string[];
@@ -210,10 +338,31 @@ export interface InstallRecord {
    * on a bot's record.
    */
   executors?: ExecutorPin[];
-  schedule: { expression: string; scheduleIndex: number } | null;
+  /** The tunnel a WhatsApp tunnel job runs. Absent on every other record. */
+  tunnel?: TunnelSpec;
+  /**
+   * The port an intake job's listener binds. Absent on every other record, and
+   * an intake record written before the field reads as DEFAULT_INTAKE_PORT.
+   */
+  port?: number;
+  /** The ClickUp team an intake:clickup job polls. Absent on every other record and on an intake that polls nothing. */
+  team?: string;
+  /**
+   * The bot's cron schedule, or null for a job that fires on no calendar.
+   * `expressions` holds every cron start of the bot in start order, which the
+   * job fires on merged. Absent on a record written before the field, which
+   * then reads as the one `expression`.
+   */
+  schedule: { expression: string; expressions?: string[]; scheduleIndex: number } | null;
   hold: Hold | null;
   installedAt: string;
   enabledAt: string | null;
+  /** The installing operator, the actor a scheduled run of this bot records. Absent in a record written before installs named anyone, which reads as null. */
+  operator?: string | null;
+  /** True only when the operator installed the bot with full access. Absent reads as false, so a declared danger-full-access is capped. */
+  fullAccess?: boolean;
+  /** The SHA-256 hex of every skill body the definition names, read at install, keyed by skill name. A run whose body differs refuses skill-changed. Absent on the drain job and on a record written before the field. */
+  skillDigests?: Record<string, string>;
 }
 
 /** An executor kind and the absolute path its binary resolved to at install. */
@@ -229,19 +378,31 @@ export interface StepRecord {
   detail: string | null;
 }
 
+/** The input an install, enable or uninstall takes. */
 export interface InstallInput {
   checkoutRoot: string;
   /** The Skilled tree the job's runs use; never a linked worktree. */
   skilledTree: string;
-  /** A bot id, or `drain` for the repository's queue-drain job. */
+  /** A bot id, `drain` for the repository's queue-drain job, `listen:<channel>` for one channel listener's kept-alive job, `daemon:<channel>` for the Signal daemon's job, `tunnel:<channel>` for the WhatsApp tunnel's job or `intake:<provider>` for one provider's event intake job. */
   botId: string;
   env?: NodeJS.ProcessEnv;
   /** The interpreter written into the job; defaults to this process's own. */
   interpreter?: string;
+  /** The absolute path of the host tool a daemon or tunnel job runs, resolved from the installing shell's PATH and pinned in the job. */
+  toolPath?: string;
+  /** Which tunnel a tunnel job runs. Required for tunnel:whatsapp. */
+  tunnel?: TunnelSpec;
+  /** The port an intake job's listener binds, from bots schedule install intake:<provider> --port. */
+  port?: number;
+  /** The ClickUp team an intake:clickup job polls, from bots schedule install intake:clickup --team. */
+  team?: string;
+  /** The operator's full-access grant, from bots schedule install --full-access. The command line refuses it without a tty. */
+  fullAccess?: boolean;
   seams?: Partial<InstallerSeams>;
   now?: Date;
 }
 
+/** What an install reports: the labels, the steps, the record and the check. */
 export interface InstallReport {
   botId: string;
   labels: string[];
@@ -252,6 +413,8 @@ export interface InstallReport {
   nextFire: typeof NEXT_FIRE_UNKNOWN;
   record: InstallRecord;
   check: InstallCheck;
+  /** Set when only the full-access grant was recorded, for a bot whose trigger is not cron, so no job file was written. */
+  recordedOnly?: { triggerKind: string };
 }
 
 /** The check's verdict for one bot. */
@@ -263,7 +426,7 @@ export interface InstallCheck {
 }
 
 interface Preflight {
-  agent: 'bot' | 'drain';
+  agent: 'bot' | 'drain' | 'listen' | 'daemon' | 'tunnel' | 'intake';
   identity: string;
   stateRoot: string;
   /**
@@ -280,6 +443,8 @@ interface Preflight {
   definition: BotDefinition | null;
   /** The digest of the definition bytes the preflight vetted; null for the drain job. */
   definitionDigest: string | null;
+  /** The digest of each skill body the definition names, read from the Skilled tree at install; null for the drain job. */
+  skillDigests: Record<string, string> | null;
   translation: Translation | null;
   label: string;
 }
@@ -317,9 +482,16 @@ export function accountHome(): string {
   }
 }
 
-/** The real host: the account's agents folder, the GUI domain, `/bin/launchctl` and `/usr/bin/plutil`. */
-export function defaultSeams(): InstallerSeams {
+/**
+ * The real host. On macOS: the account's agents folder, the GUI domain, `/bin/launchctl` and
+ * `/usr/bin/plutil`. On Linux the same seam answers through systemd user units, so every
+ * transaction below stays one piece of code on both systems.
+ */
+export function defaultSeams(platform: NodeJS.Platform = process.platform): InstallerSeams {
   const home = accountHome();
+  if (platform === 'linux') {
+    return { ...systemdSeams({ accountHome: home, configHome: join(home, '.config'), systemctl: runSystemctl }), checker: runChecker };
+  }
   const uid = typeof process.getuid === 'function' ? process.getuid() : 0;
   return {
     agentsDir: join(home, 'Library', 'LaunchAgents'),
@@ -402,7 +574,7 @@ export function detectSkilledTree(checkoutRoot: string): Result<SkilledTreeInfo>
     repoRunnerRealPath = realpathSync(repoRunnerPath);
     repoReal = realpathSync(checkoutRoot);
   } catch {
-    return { ok: false, reason: 'runner-unresolved', detail: repoRunnerPath };
+    return { ok: false, reason: 'runner-unresolved', detail: `${repoRunnerPath} not found; run bots from a checkout that holds .skilled/bin/bots.cjs or pass --repo <checkout>` };
   }
   const treeRoot = dirname(dirname(dirname(repoRunnerRealPath)));
   if (!isWithin(repoReal, repoRunnerRealPath)) {
@@ -415,9 +587,28 @@ export function detectSkilledTree(checkoutRoot: string): Result<SkilledTreeInfo>
   return { ok: true, value: { kind: 'checkout', repoRunnerPath, repoRunnerRealPath, treeRoot, pinCommit: null } };
 }
 
+/**
+ * Resolve the Skilled tree a verb uses: the flag, then the repository's
+ * configured key, then the fallback the caller already resolves.
+ *
+ * @returns The resolved path and which of the three named it.
+ */
+export function resolveSkilledTree(input: { flag?: string | null; configured?: string | null; fallback: string }): { path: string; source: 'flag' | 'config' | 'default' } {
+  const flag = input.flag?.trim() ?? '';
+  if (flag !== '') return { path: resolve(flag), source: 'flag' };
+  const configured = input.configured?.trim() ?? '';
+  if (configured !== '') return { path: resolve(configured), source: 'config' };
+  return { path: resolve(input.fallback), source: 'default' };
+}
+
 // ───────────────────────────────────────────────────────────────────
 // 4. PREFLIGHT
 // ───────────────────────────────────────────────────────────────────
+
+/** Escape a literal for a regular expression, so a bot id never reads as a pattern. */
+function escapeRegExp(literal: string): string {
+  return literal.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
 
 function isExecutableFile(path: string): boolean {
   try {
@@ -434,14 +625,15 @@ function isExecutableFile(path: string): boolean {
  *
  * Order: identity, runner and interpreter, the Skilled tree's run root, the
  * switches, the registered-roots file, then for a bot the checker, the
- * definition's schedule, its label and its posture.
+ * definition's schedule and its fifteen-minute floor, its label and its posture.
  *
  * @returns What the transaction needs, or a refusal naming the failed check.
  */
 function preflight(input: InstallInput, seams: InstallerSeams): Result<Preflight> {
   const env = input.env ?? process.env;
   const checkoutRoot = resolve(input.checkoutRoot);
-  const agent = input.botId === DRAIN_ID ? 'drain' : 'bot';
+  const service = serviceJob(input.botId);
+  const agent: Preflight['agent'] = input.botId === DRAIN_ID ? 'drain' : listenChannel(input.botId) !== null ? 'listen' : intakeProvider(input.botId) !== null ? 'intake' : service !== null ? service.kind : 'bot';
 
   const config = readRepoConfig(checkoutRoot);
   if (!config.ok) return config;
@@ -530,14 +722,13 @@ function preflight(input: InstallInput, seams: InstallerSeams): Result<Preflight
   const stateHome = environmentVariables.XDG_STATE_HOME ?? null;
   const runFolder = checkRunFolder({ skilledTree: input.skilledTree, identity: identity.value.identity, runId: PREFLIGHT_RUN_ID });
   if (!runFolder.ok) {
-    const hint = runFolder.reason === 'skilled-tree-is-worktree' ? ' (pass --skilled-tree naming the primary checkout)' : '';
-    return { ok: false, reason: 'skilled-tree-refused', detail: `${runFolder.reason}${hint}` };
+    return { ok: false, reason: 'skilled-tree-refused', detail: `${runFolder.reason}: ${input.skilledTree}; pass --skilled-tree <primary checkout> or set "skilledTree" in bots/config.json` };
   }
   let skilledTree: string;
   try {
     skilledTree = realpathSync(input.skilledTree);
   } catch {
-    return { ok: false, reason: 'skilled-tree-refused', detail: 'skilled-tree-missing' };
+    return { ok: false, reason: 'skilled-tree-refused', detail: `skilled-tree-missing: ${input.skilledTree}; pass --skilled-tree <primary checkout> or set "skilledTree" in bots/config.json` };
   }
 
   try {
@@ -546,6 +737,7 @@ function preflight(input: InstallInput, seams: InstallerSeams): Result<Preflight
     if (agent === 'bot') {
       readSwitch(stateRoot, identity.value.identity, input.botId, 'disabled');
       readSwitch(stateRoot, identity.value.identity, input.botId, 'paused');
+      readSwitch(stateRoot, identity.value.identity, input.botId, 'completed');
     }
   } catch (error: unknown) {
     return { ok: false, reason: 'switches-unreadable', detail: (error as NodeJS.ErrnoException | null)?.code ?? String(error) };
@@ -563,12 +755,47 @@ function preflight(input: InstallInput, seams: InstallerSeams): Result<Preflight
   if (agent === 'drain') {
     const label = buildDrainLabel(identity.value.identity);
     if (!label.ok) return label;
-    return { ok: true, value: { ...base, definition: null, definitionDigest: null, translation: null, label: label.value } };
+    return { ok: true, value: { ...base, definition: null, definitionDigest: null, skillDigests: null, translation: null, label: label.value } };
+  }
+  if (agent === 'listen') {
+    const label = buildListenLabel(identity.value.identity, listenChannel(input.botId) ?? '');
+    if (!label.ok) return label;
+    return { ok: true, value: { ...base, definition: null, definitionDigest: null, skillDigests: null, translation: null, label: label.value } };
+  }
+  if (agent === 'intake') {
+    const label = buildIntakeLabel(identity.value.identity, intakeProvider(input.botId) ?? '');
+    if (!label.ok) return label;
+    return { ok: true, value: { ...base, definition: null, definitionDigest: null, skillDigests: null, translation: null, label: label.value } };
+  }
+  // A service job has no definition either, so the label is all that is left to vet here.
+  if (agent === 'daemon' || agent === 'tunnel') {
+    const channel = service?.channel ?? '';
+    const label = agent === 'daemon' ? buildDaemonLabel(identity.value.identity, channel) : buildTunnelLabel(identity.value.identity, channel);
+    if (!label.ok) return label;
+    return { ok: true, value: { ...base, definition: null, definitionDigest: null, skillDigests: null, translation: null, label: label.value } };
   }
 
   const checked = seams.checker(checkoutRoot, env);
   if (checked.exitCode !== 0) {
     const failures = checked.lines.filter((line) => line.startsWith('FAIL:'));
+    // This bot's own floor line decides the refusal, so another bot's floor line in the same
+    // checkout does not fold it into checker-failed.
+    const floorName = 'FAIL: routine-floor-15-minutes: ';
+    const ownFloor = `${floorName}bots/${input.botId}/BOT.md: `;
+    const floorLine = failures.find((line) => line.startsWith(ownFloor));
+    if (floorLine !== undefined) {
+      return { ok: false, reason: 'routine-floor-15-minutes', detail: floorLine.slice(floorName.length) };
+    }
+    // One invariant on this bot's own definition, named either way the checker names the bot, is
+    // the refusal, and every line it printed is the detail. Two or more invariants keep the joined list.
+    const botId = escapeRegExp(input.botId);
+    const ownPattern = new RegExp(`^FAIL: ([A-Za-z0-9][A-Za-z0-9_.-]*): (?:bots/${botId}/BOT\\.md|${botId}): `);
+    const own = failures.filter((line) => ownPattern.test(line));
+    const ids = [...new Set(own.map((line) => (ownPattern.exec(line) as RegExpExecArray)[1] as string))];
+    if (ids.length === 1) {
+      const reason = ids[0] as string;
+      return { ok: false, reason, detail: own.map((line) => line.slice(`FAIL: ${reason}: `.length)).join('; ') };
+    }
     return { ok: false, reason: 'checker-failed', detail: failures.join('; ') || `exit ${checked.exitCode}` };
   }
   let bytes: Buffer;
@@ -582,17 +809,33 @@ function preflight(input: InstallInput, seams: InstallerSeams): Result<Preflight
   const definition = parseDefinition(bytes.toString('utf8'));
   if (!definition.ok) return { ok: false, reason: 'definition-malformed', detail: definition.reason };
   if (definition.value.id !== input.botId) return { ok: false, reason: 'definition-malformed', detail: 'id-mismatch' };
-  if (definition.value.trigger.kind !== 'cron') {
-    return { ok: false, reason: 'trigger-not-cron', detail: `${input.botId} has a ${definition.value.trigger.kind} trigger; nothing to schedule` };
+  const trigger = definition.value.trigger;
+  if (trigger.kind !== 'cron' && input.fullAccess !== true) {
+    return { ok: false, reason: 'trigger-not-cron', detail: `${input.botId} has a ${trigger.kind} trigger; nothing to schedule` };
   }
-  const translation = translateCron(definition.value.trigger.expression);
-  if (!translation.ok) return { ok: false, reason: 'schedule-untranslatable', detail: translation.reason };
+  // A bot with no cron trigger has no job file to write, so the grant is the only thing an install
+  // can record. Its label and posture are still vetted, because the grant is what a run reads.
+  let translation: Translation | null = null;
+  if (trigger.kind === 'cron') {
+    // Every cron start of a routine fires this one job, so its schedule is the merged slots of all of them.
+    const expressions = cronExpressions(definition.value.routine, trigger);
+    const translated = expressions.length > 1 ? translateCronStarts(expressions) : translateCron(trigger.expression);
+    if (!translated.ok) return { ok: false, reason: 'schedule-untranslatable', detail: translated.reason };
+    translation = translated.value;
+    // Refused here, before any job file is written, whether or not the bot carries a routine block.
+    const floor = checkStartsFloor(expressions, schedulePeriodSeconds(translation, new Date()));
+    if (!floor.ok) return { ok: false, reason: floor.reason, detail: `bots/${input.botId}/BOT.md: ${floor.detail ?? ''}` };
+  }
   const label = buildBotLabel(identity.value.identity, input.botId, 0);
   if (!label.ok) return label;
   const posture = validatePosture(definition.value, config.value);
   if (!posture.ok) return { ok: false, reason: 'posture-refused', detail: `${posture.reason}${posture.detail !== undefined ? `: ${posture.detail}` : ''}` };
 
-  return { ok: true, value: { ...base, definition: definition.value, definitionDigest, translation: translation.value, label: label.value } };
+  // The digests come from the same tree a scheduled run reads, so the pin and the loaded bytes name one file.
+  const skills = loadSkills({ skilledTree, names: definition.value.skills, pins: null });
+  if (!skills.ok) return { ok: false, reason: skills.reason, detail: skills.detail };
+
+  return { ok: true, value: { ...base, definition: definition.value, definitionDigest, skillDigests: Object.fromEntries(skills.value.map(({ name, digest }) => [name, digest])), translation, label: label.value } };
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -640,7 +883,7 @@ function plistPathFor(seams: InstallerSeams, label: string): string {
 /** Read one install record; null when there is none or it does not read. */
 export function readInstallRecord(stateRoot: string, identity: string, botId: string): InstallRecord | null {
   try {
-    const parsed = JSON.parse(readFileSync(installFile(stateRoot, identity, botId), 'utf8')) as InstallRecord;
+    const parsed = JSON.parse(readFileSync(installFile(stateRoot, identity, recordKey(botId)), 'utf8')) as InstallRecord;
     if (parsed.schemaVersion !== 1) return null;
     // The record is plain JSON on disk, and its labels name the job files that enable bootstraps and
     // uninstall deletes, so a label that is not a hub label would reach outside the agents folder.
@@ -648,6 +891,45 @@ export function readInstallRecord(stateRoot: string, identity: string, botId: st
   } catch {
     return null;
   }
+}
+
+/**
+ * The id of another installed intake job in this state root that binds the
+ * port, as `<identity> <id>`, or null when no other job holds it.
+ *
+ * Every identity is read, because two repositories under one state root share
+ * the machine's ports. A record that does not read is skipped.
+ */
+function intakePortHolder(stateRoot: string, identity: string, botId: string, port: number): string | null {
+  let identities: string[];
+  try {
+    identities = readdirSync(stateRoot, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name);
+  } catch {
+    return null;
+  }
+  for (const name of identities) {
+    const installs = join(stateRoot, name, 'installs');
+    let files: string[];
+    try {
+      files = readdirSync(installs);
+    } catch {
+      continue;
+    }
+    for (const file of files) {
+      if (!file.startsWith('intake.') || !file.endsWith('.json')) continue;
+      let record: InstallRecord | null;
+      try {
+        record = JSON.parse(readFileSync(join(installs, file), 'utf8')) as InstallRecord | null;
+      } catch {
+        continue;
+      }
+      if (record === null || typeof record !== 'object' || record.agent !== 'intake' || typeof record.botId !== 'string' || typeof record.identity !== 'string') continue;
+      if (identityKey(record.identity) === identityKey(identity) && record.botId === botId) continue;
+      const held = typeof record.port === 'number' ? record.port : DEFAULT_INTAKE_PORT;
+      if (held === port) return `${record.identity} ${record.botId}`;
+    }
+  }
+  return null;
 }
 
 /** The checkout a job file runs against: its `--repo` argument. */
@@ -675,7 +957,7 @@ interface CheckoutJob {
   plistPath: string;
   job: Record<string, unknown>;
   parsed: ParsedLabel;
-  /** The bot id, or `drain` for the queue-drain job. */
+  /** The bot id, `drain` for the queue-drain job, `listen:<channel>` for a listener job or a service job's own id. */
   botId: string;
 }
 
@@ -708,7 +990,7 @@ function checkoutJobs(seams: InstallerSeams, checkoutRoot: string): CheckoutJob[
     } catch {
       continue;
     }
-    const botId = parsed.value.kind === 'drain' ? DRAIN_ID : parsed.value.botId;
+    const botId = idOfLabel(parsed.value);
     jobs.push({ label, plistPath, job, parsed: parsed.value, botId });
   }
   return jobs;
@@ -716,9 +998,10 @@ function checkoutJobs(seams: InstallerSeams, checkoutRoot: string): CheckoutJob[
 
 /**
  * The environment a job file gives its fires that bears on resolution: the
- * state home and the pinned state root and identity it carries, under
- * launchd's own. A schedule's fire marker is left out, so a verb resolving
- * under this environment is never taken for a scheduled fire.
+ * state home and the pinned state root, identity, operator and full-access
+ * grant it carries, under launchd's own. A schedule's fire marker is left
+ * out, so a verb resolving under this environment is never taken for a
+ * scheduled fire.
  */
 function jobFileEnv(seams: InstallerSeams, job: Record<string, unknown>): NodeJS.ProcessEnv {
   const stateHome = stateHomeFromPlist(job);
@@ -728,15 +1011,30 @@ function jobFileEnv(seams: InstallerSeams, job: Record<string, unknown>): NodeJS
     environmentVariables: {
       ...(stateHome === null ? {} : { XDG_STATE_HOME: stateHome }),
       ...(pinned === null ? {} : { [PINNED_STATE_ROOT_ENV]: pinned.stateRoot, [PINNED_IDENTITY_ENV]: pinned.identity }),
+      ...(pinned === null || typeof pinned.operator !== 'string' ? {} : { [PINNED_OPERATOR_ENV]: pinned.operator }),
+      ...(pinned === null || pinned.fullAccess !== true ? {} : { [FULL_ACCESS_ENV]: '1' }),
     },
   });
 }
 
-/** The pinned state root and identity an environment carries, as job environment entries; empty when it carries none. */
+/**
+ * The pinned values an environment carries, as job environment entries: the
+ * state root and identity, plus the operator and the full-access grant when
+ * it carries them. Empty unless it carries both the state root and the
+ * identity, since a job pins those two together.
+ */
 function pinsOf(env: NodeJS.ProcessEnv): Record<string, string> {
   const stateRoot = env[PINNED_STATE_ROOT_ENV];
   const identity = env[PINNED_IDENTITY_ENV];
-  return stateRoot !== undefined && identity !== undefined ? { [PINNED_STATE_ROOT_ENV]: stateRoot, [PINNED_IDENTITY_ENV]: identity } : {};
+  if (stateRoot === undefined || identity === undefined) return {};
+  const operator = env[PINNED_OPERATOR_ENV];
+  const fullAccess = env[FULL_ACCESS_ENV];
+  return {
+    [PINNED_STATE_ROOT_ENV]: stateRoot,
+    [PINNED_IDENTITY_ENV]: identity,
+    ...(operator === undefined ? {} : { [PINNED_OPERATOR_ENV]: operator }),
+    ...(fullAccess === undefined ? {} : { [FULL_ACCESS_ENV]: fullAccess }),
+  };
 }
 
 /**
@@ -745,7 +1043,7 @@ function pinsOf(env: NodeJS.ProcessEnv): Record<string, string> {
  * checkout compares under this, since under the pins the job always agrees.
  */
 function withoutPins(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
-  const { [PINNED_STATE_ROOT_ENV]: _root, [PINNED_IDENTITY_ENV]: _identity, ...rest } = env;
+  const { [PINNED_STATE_ROOT_ENV]: _root, [PINNED_IDENTITY_ENV]: _identity, [PINNED_OPERATOR_ENV]: _operator, [FULL_ACCESS_ENV]: _fullAccess, ...rest } = env;
   return rest;
 }
 
@@ -843,15 +1141,18 @@ function holdingClone(seams: InstallerSeams, plistPath: string, checkoutRoot: st
 }
 
 /**
- * Install or reinstall one bot's schedule, or the repository's drain job.
+ * Install or reinstall one bot's schedule, the repository's drain job, one channel listener's kept-alive job or one service job.
  *
  * A refusal before the move leaves the agents folder exactly as it was. A
  * first install is held disabled and nothing fires until `bots enable`. A
  * reinstall keeps the previous hold, and stops on a kill switch.
  *
- * @returns The report, a preflight refusal, `label-kill-switch`,
- *   `label-held-by-clone`, or `install-step-failed` naming the step and the
- *   state it left.
+ * A service job with no tool path takes the one on PATH, and a tunnel with no
+ * spec keeps the kind its last install recorded.
+ *
+ * @returns The report, a preflight refusal, `intake-poll-team-invalid`,
+ *   `label-kill-switch`, `label-held-by-clone`, or `install-step-failed`
+ *   naming the step and the state it left.
  */
 export function installSchedule(input: InstallInput): Result<InstallReport> {
   const seams = seamsFor(input);
@@ -859,11 +1160,123 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
   const checked = preflight(input, seams);
   if (!checked.ok) return checked;
   const pre = checked.value;
+  // Both service jobs run a host tool the job file pins by absolute path: launchd starts a job with
+  // a bare PATH, so a bare name would resolve another version, or nothing at all. A verb that names
+  // no path pins the tool the installing shell finds, and a tunnel that names no spec keeps the kind
+  // its last install recorded, so a plain reinstall changes neither.
+  const service = serviceJob(input.botId);
+  let toolPath = input.toolPath;
+  let tunnel = input.tunnel;
+  if (pre.agent === 'daemon' || pre.agent === 'tunnel') {
+    const tool = HOST_TOOLS[pre.agent === 'daemon' ? 'signal-cli' : 'cloudflared'].name;
+    toolPath = input.toolPath ?? findOnPath(tool, input.env ?? process.env) ?? undefined;
+    if (typeof toolPath !== 'string' || !isAbsolute(toolPath) || !isExecutableFile(toolPath)) {
+      const channel = service?.channel ?? '';
+      return {
+        ok: false,
+        reason: 'tool-path-invalid',
+        detail: `${input.botId} needs its host tool on PATH or an absolute path to it: run bots channel setup ${channel}; nothing changed`,
+      };
+    }
+  }
+  if (pre.agent === 'tunnel') {
+    // The spec can arrive from a caller that read a record, so it is checked as data rather than trusted.
+    tunnel = input.tunnel ?? readInstallRecord(pre.stateRoot, pre.identity, input.botId)?.tunnel;
+    const spec = tunnel as { kind: string; name?: unknown } | undefined;
+    const valid = spec !== undefined && (spec.kind === 'quick' || (spec.kind === 'named' && typeof spec.name === 'string' && TUNNEL_NAME_PATTERN.test(spec.name)));
+    if (!valid) return { ok: false, reason: 'tunnel-kind-invalid', detail: 'expected a quick tunnel or a named tunnel with a valid name: run bots channel setup whatsapp first; nothing changed' };
+  }
+  if (input.port !== undefined && pre.agent !== 'intake') return { ok: false, reason: 'intake-port-invalid', detail: 'only an intake:<provider> id takes a port; nothing changed' };
+  // An intake job binds the port its install names, else the one its record holds, else the default, so a plain reinstall keeps it.
+  let port: number | undefined;
+  if (pre.agent === 'intake') {
+    const recorded = readInstallRecord(pre.stateRoot, pre.identity, input.botId);
+    port = input.port ?? recorded?.port ?? DEFAULT_INTAKE_PORT;
+    // A recorded port is data, so it is checked like a typed one.
+    if (!Number.isInteger(port) || port < INTAKE_PORT_MIN || port > INTAKE_PORT_MAX) return { ok: false, reason: 'intake-port-invalid', detail: `expected a whole number from ${INTAKE_PORT_MIN} to ${INTAKE_PORT_MAX}, got ${port}; nothing changed` };
+    const reserved = RESERVED_INTAKE_PORTS.get(port);
+    if (reserved !== undefined) return { ok: false, reason: 'intake-port-taken', detail: `port ${port} is held by ${reserved}; pick another with --port; nothing changed` };
+    // Two intake jobs on one port would leave the second restarting every minute, so the clash is refused before anything is written.
+    const holder = intakePortHolder(pre.stateRoot, pre.identity, input.botId, port);
+    if (holder !== null) return { ok: false, reason: 'intake-port-taken', detail: `port ${port} is held by ${holder}; pick another with --port; nothing changed` };
+  }
+  if (input.team !== undefined && input.botId !== `${INTAKE_ID_PREFIX}clickup`) {
+    return { ok: false, reason: 'intake-poll-team-invalid', detail: 'only intake:clickup takes a team; nothing changed' };
+  }
+  // A plain reinstall keeps the team the last install recorded, as it keeps the port.
+  let team: string | undefined;
+  if (input.botId === `${INTAKE_ID_PREFIX}clickup`) {
+    team = input.team ?? readInstallRecord(pre.stateRoot, pre.identity, input.botId)?.team;
+    // A recorded team is data, so it is checked like a typed one: only digits may reach the job's argument vector.
+    if (team !== undefined && (typeof team !== 'string' || !CLICKUP_TEAM_ID_PATTERN.test(team))) {
+      return { ok: false, reason: 'intake-poll-team-invalid', detail: 'expected a ClickUp team id of 1 to 20 digits; nothing changed' };
+    }
+    if (team === undefined && pollStartExpressions(pre.checkoutRoot, 'clickup').length > 0) {
+      return { ok: false, reason: 'intake-poll-team-invalid', detail: 'a bot holds a cron start beside its clickup event start, so the intake needs --team <id> to poll; nothing changed' };
+    }
+  }
+  // A bot whose trigger is not cron has no job file to write, so an install with the full-access
+  // grant records the grant and stops: nothing is rendered, linted, moved or handed to the scheduler.
+  if (pre.agent === 'bot' && pre.translation === null) {
+    const installer = resolveActor({ env: input.env ?? process.env, scheduled: false });
+    const operator = installer.ok ? installer.value : null;
+    registerRoot(pre.stateRoot, pre.identity, pre.checkoutRoot);
+    const record: InstallRecord = {
+      schemaVersion: 1,
+      agent: 'bot',
+      botId: input.botId,
+      identity: pre.identity,
+      labels: [],
+      plistPaths: [],
+      checkoutRoot: realpathSync(pre.checkoutRoot),
+      interpreter: pre.interpreter,
+      plistRunnerPath: pre.tree.repoRunnerRealPath,
+      repoRunnerPath: pre.tree.repoRunnerPath,
+      repoRunnerRealPath: pre.tree.repoRunnerRealPath,
+      treeRoot: pre.tree.treeRoot,
+      skilledTree: pre.skilledTree,
+      skilledKind: pre.tree.kind,
+      pinCommit: pre.tree.kind === 'vendored' ? pre.tree.pinCommit : null,
+      executor: pre.definition !== null ? pinExecutor(pre.definition.runtime.kind, input.env ?? process.env) : null,
+      schedule: null,
+      hold: null,
+      installedAt: now.toISOString(),
+      enabledAt: null,
+      operator,
+      fullAccess: true,
+      skillDigests: pre.skillDigests ?? {},
+    };
+    writeStateAtomic(installFile(pre.stateRoot, pre.identity, recordKey(input.botId)), record);
+    if (pre.definitionDigest !== null) {
+      approveDefinition({ stateRoot: pre.stateRoot, identity: pre.identity, checkoutRoot: pre.checkoutRoot, botId: input.botId, definitionDigest: pre.definitionDigest, by: 'install', now });
+    }
+    return {
+      ok: true,
+      value: {
+        botId: input.botId,
+        labels: [],
+        plistPaths: [],
+        hold: null,
+        loaded: false,
+        steps: [],
+        nextFire: NEXT_FIRE_UNKNOWN,
+        record,
+        check: { botId: input.botId, labels: [], status: 'ok', reasons: [] },
+        recordedOnly: { triggerKind: pre.definition?.trigger.kind ?? 'unknown' },
+      },
+    };
+  }
   const steps: StepRecord[] = [];
 
   const logPath = agentLogFile(pre.stateRoot, pre.identity, pre.label);
   const runnerPath = pre.tree.repoRunnerRealPath;
-  const pinned: PinnedJobValues = { stateRoot: pre.stateRoot, identity: pre.identity };
+  const installer = resolveActor({ env: input.env ?? process.env, scheduled: false });
+  const operator = installer.ok ? installer.value : null;
+  const fullAccess = pre.agent === 'bot' && input.fullAccess === true;
+  const pinned: PinnedJobValues = { stateRoot: pre.stateRoot, identity: pre.identity, operator, fullAccess };
+  // A service job runs one host tool, so its record pins that tool and a removed binary then reads executor-missing in the check.
+  const serviceKind = pre.agent === 'daemon' ? 'signal-cli' : pre.agent === 'tunnel' ? 'cloudflared' : null;
+  const serviceExecutor: ExecutorPin | null = serviceKind === null ? null : { kind: serviceKind, path: toolPath as string };
   let rendered: Result<string>;
   if (pre.agent === 'drain') {
     const queue = identityStatePaths(pre.stateRoot, pre.identity).requests;
@@ -881,6 +1294,47 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
       stateHome: pre.stateHome,
       pinned,
     });
+  } else if (pre.agent === 'listen') {
+    rendered = renderListenPlist({
+      label: pre.label,
+      interpreter: pre.interpreter,
+      runnerPath,
+      channel: listenChannel(input.botId) ?? '',
+      checkoutRoot: pre.checkoutRoot,
+      skilledTree: pre.skilledTree,
+      logPath,
+      throttleSeconds: LISTEN_THROTTLE_SECONDS,
+      stateHome: pre.stateHome,
+      pinned,
+    });
+  } else if (pre.agent === 'intake') {
+    // The intake reuses the listener's throttle, since it is the same kept-alive job.
+    rendered = renderIntakePlist({
+      label: pre.label,
+      interpreter: pre.interpreter,
+      runnerPath,
+      provider: intakeProvider(input.botId) ?? '',
+      port: port as number,
+      team: team ?? null,
+      checkoutRoot: pre.checkoutRoot,
+      skilledTree: pre.skilledTree,
+      logPath,
+      throttleSeconds: LISTEN_THROTTLE_SECONDS,
+      stateHome: pre.stateHome,
+      pinned,
+    });
+  } else if (pre.agent === 'daemon' || pre.agent === 'tunnel') {
+    // No interpreter and no runner reach a service job's argument vector: it runs its host tool and nothing else.
+    const shared = {
+      label: pre.label,
+      toolPath: toolPath as string,
+      checkoutRoot: pre.checkoutRoot,
+      logPath,
+      throttleSeconds: SERVICE_THROTTLE_SECONDS,
+      stateHome: pre.stateHome,
+      pinned,
+    };
+    rendered = pre.agent === 'daemon' ? renderDaemonPlist(shared) : renderTunnelPlist({ ...shared, tunnel: tunnel as TunnelSpec });
   } else {
     rendered = renderBotPlist({
       label: pre.label,
@@ -914,10 +1368,12 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
   const disabled = disabledLabels(seams);
   if (!disabled.ok) return disabled;
   const previous = readInstallRecord(pre.stateRoot, pre.identity, input.botId);
+  // A record with no labels is a grant recorded for a bot with no job file, so it answers like no record at all.
+  const previousJob = previous !== null && previous.labels.length > 0 ? previous : null;
   const labelDisabled = disabled.value.get(pre.label) === true;
   // A hold the installer set itself is not a kill switch. With no record there
   // is no reinstall to stop: the label stays disabled under a first-install hold.
-  if (labelDisabled && previous !== null && previous.hold !== 'first-install' && previous.hold !== 'definition') {
+  if (labelDisabled && previousJob !== null && previousJob.hold !== 'first-install' && previousJob.hold !== 'definition') {
     return {
       ok: false,
       reason: 'label-kill-switch',
@@ -931,7 +1387,7 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
     return { ok: false, reason: 'label-held-by-clone', detail: `${pre.label} is installed from ${clone}; uninstall it there first. Nothing changed` };
   }
 
-  let hold: Hold | null = previous === null ? 'first-install' : previous.hold;
+  let hold: Hold | null = previousJob === null ? 'first-install' : previousJob.hold;
   if (hold === null && pre.definition?.enabled === false) hold = 'definition';
 
   // The hold is set before the job file lands, so a login in between still skips it.
@@ -1022,14 +1478,20 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
     skilledTree: pre.skilledTree,
     skilledKind: pre.tree.kind,
     pinCommit: pre.tree.kind === 'vendored' ? pre.tree.pinCommit : null,
-    executor: pre.definition !== null ? pinExecutor(pre.definition.runtime.kind, input.env ?? process.env) : null,
+    executor: serviceExecutor ?? (pre.definition !== null ? pinExecutor(pre.definition.runtime.kind, input.env ?? process.env) : null),
     ...(pre.agent === 'drain' ? { executors: pinAllExecutors(input.env ?? process.env) } : {}),
-    schedule: pre.definition !== null && pre.definition.trigger.kind === 'cron' ? { expression: pre.definition.trigger.expression, scheduleIndex: 0 } : null,
+    ...(pre.agent === 'tunnel' ? { tunnel: tunnel as TunnelSpec } : {}),
+    ...(pre.agent === 'intake' ? { port } : {}),
+    ...(pre.agent === 'intake' && team !== undefined ? { team } : {}),
+    schedule: pre.definition !== null && pre.definition.trigger.kind === 'cron' ? { expression: pre.definition.trigger.expression, expressions: cronExpressions(pre.definition.routine, pre.definition.trigger), scheduleIndex: 0 } : null,
     hold,
     installedAt: now.toISOString(),
     enabledAt: previous?.enabledAt ?? null,
+    operator,
+    fullAccess,
+    ...(pre.agent === 'bot' ? { skillDigests: pre.skillDigests ?? {} } : {}),
   };
-  writeStateAtomic(installFile(pre.stateRoot, pre.identity, input.botId), record);
+  writeStateAtomic(installFile(pre.stateRoot, pre.identity, recordKey(input.botId)), record);
   if (pre.definitionDigest !== null) {
     approveDefinition({ stateRoot: pre.stateRoot, identity: pre.identity, checkoutRoot: pre.checkoutRoot, botId: input.botId, definitionDigest: pre.definitionDigest, by: 'install', now });
   }
@@ -1051,6 +1513,7 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
 // 7. ENABLE & DISABLE
 // ───────────────────────────────────────────────────────────────────
 
+/** What an enable or disable reports: whether a job was installed, the labels and the steps. */
 export interface SwitchReport {
   /**
    * False when no scheduler job was found: no install record, and for a
@@ -1078,9 +1541,10 @@ export function enableSchedule(input: InstallInput): Result<SwitchReport> {
   if (!context.ok) return context;
   const record = readInstallRecord(context.value.stateRoot, context.value.identity, input.botId);
   const approvalTarget = { stateRoot: context.value.stateRoot, identity: context.value.identity, checkoutRoot: input.checkoutRoot, botId: input.botId };
-  if (record === null) {
+  // A record with no labels is a grant recorded for a bot with no job file, so it answers like no record at all.
+  if (record === null || record.labels.length === 0) {
     // Enabling a bot with no schedule still approves its definition, so its queued requests may run.
-    if (input.botId !== DRAIN_ID) {
+    if (isBotId(input.botId)) {
       let bytes: Buffer | null = null;
       try {
         bytes = readFileSync(definitionPath(input.checkoutRoot, input.botId));
@@ -1116,7 +1580,7 @@ export function enableSchedule(input: InstallInput): Result<SwitchReport> {
     const printed = seams.launchctl(['print', `${seams.domain}/${label}`]);
     steps.push({ step: 'print', status: printed.status, detail: label });
   }
-  writeStateAtomic(installFile(context.value.stateRoot, context.value.identity, input.botId), {
+  writeStateAtomic(installFile(context.value.stateRoot, context.value.identity, recordKey(input.botId)), {
     ...record,
     hold: null,
     enabledAt: (input.now ?? new Date()).toISOString(),
@@ -1137,7 +1601,8 @@ export function disableSchedule(input: Omit<InstallInput, 'skilledTree'>): Resul
   // A job of this checkout installed under an identity it no longer resolves is stopped too.
   const found = checkoutJobs(seams, input.checkoutRoot).filter((job) => job.botId === input.botId);
   const record = readInstallRecord(context.value.stateRoot, context.value.identity, input.botId);
-  if (record === null) return disableUnrecorded(seams, context.value.identity, input.botId, found.map((job) => job.label));
+  // A record with no labels is a grant recorded for a bot with no job file, so it answers like no record at all.
+  if (record === null || record.labels.length === 0) return disableUnrecorded(seams, context.value.identity, input.botId, found.map((job) => job.label));
 
   const labels = [...new Set([...record.labels, ...found.map((job) => job.label)])];
   const steps: StepRecord[] = [];
@@ -1145,7 +1610,7 @@ export function disableSchedule(input: Omit<InstallInput, 'skilledTree'>): Resul
     const stopped = stopLabel(seams, label, steps, label);
     if (!stopped.ok) return stopped;
   }
-  writeStateAtomic(installFile(context.value.stateRoot, context.value.identity, input.botId), { ...record, hold: 'operator' } satisfies InstallRecord);
+  writeStateAtomic(installFile(context.value.stateRoot, context.value.identity, recordKey(input.botId)), { ...record, hold: 'operator' } satisfies InstallRecord);
   return { ok: true, value: { installed: true, labels, steps } };
 }
 
@@ -1170,7 +1635,7 @@ function stopLabel(seams: InstallerSeams, label: string, steps: StepRecord[], de
  * checkout for the bot, found by its `--repo`, whatever identity its label names.
  */
 function disableUnrecorded(seams: InstallerSeams, identity: string, botId: string, foundLabels: string[]): Result<SwitchReport> {
-  const built = botId === DRAIN_ID ? buildDrainLabel(identity) : buildBotLabel(identity, botId, 0);
+  const built = labelFor(identity, botId);
   const candidates = [...new Set([...(built.ok ? [built.value] : []), ...foundLabels])];
   let listed: Result<Map<string, boolean>> | null = null;
   let installed = false;
@@ -1197,6 +1662,7 @@ function disableUnrecorded(seams: InstallerSeams, identity: string, botId: strin
 // 8. UNINSTALL
 // ───────────────────────────────────────────────────────────────────
 
+/** What an uninstall reports: the labels removed, the labels swept and the labels left disabled. */
 export interface UninstallReport {
   removed: string[];
   /** Hub bot labels of this identity whose bot has no definition any more. */
@@ -1235,9 +1701,10 @@ function hubJobLabels(agentsDir: string): string[] {
 }
 
 /**
- * Remove one bot's schedule, or the drain job, and sweep this identity's
- * bot labels whose definition is gone. The drain label is never swept: it
- * has no definition by design. Run folders and run records are never touched.
+ * Remove one bot's schedule, the drain job, a listener job or a service job, and sweep this
+ * identity's bot labels whose definition is gone. No drain label, listener label or service
+ * label is ever swept, because none has a definition by design.
+ * Run folders and run records are never touched.
  *
  * @returns The report, `identity-unknown` or a config refusal, or `install-step-failed`.
  */
@@ -1253,7 +1720,7 @@ export function uninstallSchedule(input: Omit<InstallInput, 'skilledTree'>): Res
   const jobs = checkoutJobs(seams, input.checkoutRoot);
 
   const record = readInstallRecord(stateRoot, identity, input.botId);
-  const built = input.botId === DRAIN_ID ? buildDrainLabel(identity) : buildBotLabel(identity, input.botId, 0);
+  const built = labelFor(identity, input.botId);
   if (!built.ok) return built;
   const own = jobs.filter((job) => job.botId === input.botId);
   const labels = [...new Set([...(record?.labels ?? [built.value]), ...own.map((job) => job.label)])];
@@ -1261,13 +1728,13 @@ export function uninstallSchedule(input: Omit<InstallInput, 'skilledTree'>): Res
     const removed = removeLabel(seams, label, steps);
     if (!removed.ok) return removed;
   }
-  rmSync(installFile(stateRoot, identity, input.botId), { force: true });
-  if (input.botId !== DRAIN_ID) rmSync(slotSnapshotFile(stateRoot, identity, input.botId, 0), { force: true });
+  rmSync(installFile(stateRoot, identity, recordKey(input.botId)), { force: true });
+  if (isBotId(input.botId)) rmSync(slotSnapshotFile(stateRoot, identity, input.botId, 0), { force: true });
   // A job found under another identity or root keeps its record where it fired from.
   for (const job of own) {
     const root = jobStateRoot(seams, config.value, job.job);
-    rmSync(installFile(root, job.parsed.identity, input.botId), { force: true });
-    if (input.botId !== DRAIN_ID) rmSync(slotSnapshotFile(root, job.parsed.identity, input.botId, 0), { force: true });
+    rmSync(installFile(root, job.parsed.identity, recordKey(input.botId)), { force: true });
+    if (isBotId(input.botId)) rmSync(slotSnapshotFile(root, job.parsed.identity, input.botId, 0), { force: true });
   }
 
   // Sweep candidates: this identity's bot labels, and this checkout's bot jobs under any identity.
@@ -1295,7 +1762,7 @@ export function uninstallSchedule(input: Omit<InstallInput, 'skilledTree'>): Res
     }
     const removed = removeLabel(seams, label, steps);
     if (!removed.ok) return removed;
-    rmSync(installFile(sweptRoot, candidate.identity, candidate.botId), { force: true });
+    rmSync(installFile(sweptRoot, candidate.identity, recordKey(candidate.botId)), { force: true });
     swept.push(label);
   }
 
@@ -1401,13 +1868,13 @@ export function checkInstalls(input: { stateRoot: string; identity: string; agen
     if (record === null) continue;
     for (const label of record.labels) recorded.add(label);
     const reasons = recordReasons(record);
-    rows.push({ botId, labels: record.labels, status: reasons.length === 0 ? 'ok' : 'needs-reinstall', reasons });
+    rows.push({ botId: record.botId, labels: record.labels, status: reasons.length === 0 ? 'ok' : 'needs-reinstall', reasons });
   }
   for (const label of hubJobLabels(input.agentsDir)) {
     if (recorded.has(label)) continue;
     const parsed = parseLabel(label);
     if (!parsed.ok || identityKey(parsed.value.identity) !== identityKey(input.identity)) continue;
-    const botId = parsed.value.kind === 'drain' ? DRAIN_ID : parsed.value.botId;
+    const botId = idOfLabel(parsed.value);
     rows.push({ botId, labels: [label], status: 'needs-reinstall', reasons: ['record-missing'] });
   }
   return rows;
@@ -1458,6 +1925,7 @@ export interface DrainBackoff {
   reason: string;
 }
 
+/** Reads the back-off file of one identity, or null when there is none or it does not read. */
 export function readDrainBackoff(stateRoot: string, identity: string): DrainBackoff | null {
   try {
     const parsed = JSON.parse(readFileSync(drainBackoffFile(stateRoot, identity), 'utf8')) as Partial<DrainBackoff>;
@@ -1473,6 +1941,7 @@ export function drainBackoffSeconds(failures: number): number {
   return Math.min(DRAIN_BACKOFF_MAX_SECONDS, DRAIN_BACKOFF_BASE_SECONDS * 2 ** Math.max(0, failures - 1));
 }
 
+/** The outcome of one start of the scheduled drain job: a back-off, a drain or a refusal. */
 export type ScheduledDrainResult =
   | { kind: 'backing-off'; until: string; reason: string }
   | { kind: 'drained'; report: DrainReport }
@@ -1496,11 +1965,23 @@ export async function scheduledDrain(input: DrainInput & { now?: Date; drain?: (
     }
   }
 
+  // An empty pass would load the drain and the job environment only to report nothing.
+  if (input.drain === undefined && context.ok) {
+    const resolved = resolveBotContext({ checkoutRoot: input.checkoutRoot, skilledTree: input.skilledTree, env: resolveEnv });
+    if (resolved.ok) {
+      const folders = queueFolders(resolved.value.stateRoot, resolved.value.identity);
+      if (listClaimed(folders).length === 0 && listInbox(folders).length === 0) {
+        rmSync(drainBackoffFile(context.value.stateRoot, context.value.identity), { force: true });
+        return { kind: 'drained', report: { lines: [], claimedAtStart: [], remaining: 0 } };
+      }
+    }
+  }
+
   // launchd starts the drain job with a bare PATH, so the runs it dispatches get the executors pinned at install.
   const record = context.ok ? readInstallRecord(context.value.stateRoot, context.value.identity, DRAIN_ID) : null;
   const pinnedFolders = (record?.executors ?? []).flatMap((pin) => (pin.path !== null ? [dirname(pin.path)] : []));
   const env = record !== null && pinnedFolders.length > 0 ? withPathFirst(input.env ?? process.env, [...pinnedFolders, dirname(record.interpreter)]) : input.env;
-  const result = await (input.drain ?? drainQueue)({ ...input, ...(env !== undefined ? { env } : {}), resolveEnv });
+  const result = await (input.drain ?? (await import('./request-drain.js')).drainQueue)({ ...input, ...(env !== undefined ? { env } : {}), resolveEnv });
   if (!context.ok) {
     // No identity, no state folder to remember a fault in; the throttle alone bounds the starts.
     return result.ok ? { kind: 'drained', report: result.value } : { kind: 'refused', reason: result.reason, detail: result.detail ?? null, backoffUntil: null };
@@ -1516,4 +1997,50 @@ export async function scheduledDrain(input: DrainInput & { now?: Date; drain?: (
   mkdirSync(dirname(path), { recursive: true, mode: STATE_DIR_MODE });
   writeStateAtomic(path, { failures, until, reason } satisfies DrainBackoff);
   return { kind: 'refused', reason: result.reason, detail: result.detail ?? null, backoffUntil: until };
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 11. WORKFLOW APPROVAL
+// ───────────────────────────────────────────────────────────────────
+
+/** What one workflow approval file holds. */
+export interface WorkflowApproval {
+  schemaVersion: 1;
+  workflowId: string;
+  /** `sha256:` and the hex hash of the workflow file's bytes when it was approved. */
+  digest: string;
+  approvedAt: string;
+}
+
+/** What approving one workflow needs. */
+export interface WorkflowApprovalInput {
+  stateRoot: string;
+  identity: string;
+  checkoutRoot: string;
+  workflowId: string;
+  now?: Date;
+}
+
+/**
+ * Approve one workflow file by its sha256 under the state root, where no bot
+ * run writes. The drain follows the workflow's chain only while the file still
+ * hashes to this digest, so an edit after approval stops the chain until the
+ * operator approves again. The file is read once, so the digest is of the very
+ * bytes that parsed, and a link is refused.
+ *
+ * @returns The approval written, or `workflow-id-invalid`, or the workflow
+ *   reader's refusal as `workflow.<reason>`. Nothing is written on a refusal.
+ */
+export function approveWorkflow(input: WorkflowApprovalInput): Result<WorkflowApproval> {
+  if (!BOT_ID_PATTERN.test(input.workflowId)) return { ok: false, reason: 'workflow-id-invalid', detail: input.workflowId };
+  const read = readWorkflowWithDigest(workflowFilePath(input.checkoutRoot, input.workflowId));
+  if (!read.ok) return { ok: false, reason: `workflow.${read.reason}`, ...(read.detail !== undefined ? { detail: read.detail } : {}) };
+  const approval: WorkflowApproval = {
+    schemaVersion: 1,
+    workflowId: input.workflowId,
+    digest: read.value.digest,
+    approvedAt: (input.now ?? new Date()).toISOString(),
+  };
+  writeStateFile(workflowApprovalFile(input.stateRoot, input.identity, input.workflowId), approval);
+  return { ok: true, value: approval };
 }

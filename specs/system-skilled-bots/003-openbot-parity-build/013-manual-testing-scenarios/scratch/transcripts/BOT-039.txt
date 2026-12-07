@@ -1,0 +1,93 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.3EE0vjoy8o
+run 1 exit=1
+run 2 exit=1
+run 3 exit=1
+run 4 exit=1
+run 5 exit=1
+run 6 exit=1
+run 7 exit=1
+run 8 exit=1
+run 9 exit=1
+run 10 exit=1
+20261128T195637Z-12b3f873 | pb-fail | crash | environment | null
+20261128T195637Z-47549f7e | pb-fail | crash | environment | null
+20261128T195638Z-abb7a334 | pb-fail | crash | environment | null
+20261128T195639Z-93dc12c1 | pb-fail | crash | environment | null
+20261128T195639Z-a8bc28a7 | pb-fail | crash | environment | null
+20261128T195640Z-93a8e082 | pb-fail | crash | environment | null
+20261128T195641Z-110e67bd | pb-fail | crash | environment | null
+20261128T195641Z-b28eb468 | pb-fail | crash | environment | null
+20261128T195642Z-358664be | pb-fail | crash | environment | null
+20261128T195643Z-122f7d18 | pb-fail | crash | environment | null
+{
+  "version": 1,
+  "routines": [
+    {
+      "botId": "pb-fail",
+      "what": "Fail every time.",
+      "starts": [
+        {
+          "kind": "manual",
+          "summary": "by hand"
+        }
+      ],
+      "does": "act",
+      "until": null,
+      "untilMetAt": null,
+      "failureStreak": 10,
+      "switch": "fatigued"
+    }
+  ]
+}
+exit=0
+open	20261128T195643Z-122f7d18	pb-fail	other	bot	-	created 2026-11-28T19:56:43.693Z	expires 2026-12-05T19:56:43.693Z
+	This bot failed 10 runs in a row. Enable it again?
+exit=0
+bots: pb-fail refused before dispatch (routine-fatigued)
+exit=4
+bots: warning: no installed schedule found for pb-fail; only the run-layer switch applies. If a schedule should exist, check bots/config.json stateRoot and XDG_STATE_HOME
+bots: pb-fail no longer disabled
+exit=0
+bots: no open or expired needs-you items
+exit=0
+answered	20261128T195643Z-122f7d18	pb-fail	other	bot	once	created 2026-11-28T19:56:43.693Z	expires 2026-12-05T19:56:43.693Z
+	This bot failed 10 runs in a row. Enable it again?
+	answered 2026-11-28T19:56:44.344Z by michelkerkmeester scope once
+exit=0
+{
+  "version": 1,
+  "routines": [
+    {
+      "botId": "pb-fail",
+      "what": "Fail every time.",
+      "starts": [
+        {
+          "kind": "manual",
+          "summary": "by hand"
+        }
+      ],
+      "does": "act",
+      "until": null,
+      "untilMetAt": null,
+      "failureStreak": 0,
+      "switch": "enabled"
+    }
+  ]
+}
+exit=0
+[executor-audit] child stdout 0 bytes, not echoed
+bots: pb-fail run 20261128T195644Z-b940d137 failed: crash (class environment)
+exit=1
+20261128T195637Z-12b3f873 | pb-fail | crash | environment | null
+20261128T195637Z-47549f7e | pb-fail | crash | environment | null
+20261128T195638Z-abb7a334 | pb-fail | crash | environment | null
+20261128T195639Z-93dc12c1 | pb-fail | crash | environment | null
+20261128T195639Z-a8bc28a7 | pb-fail | crash | environment | null
+20261128T195640Z-93a8e082 | pb-fail | crash | environment | null
+20261128T195641Z-110e67bd | pb-fail | crash | environment | null
+20261128T195641Z-b28eb468 | pb-fail | crash | environment | null
+20261128T195642Z-358664be | pb-fail | crash | environment | null
+20261128T195643Z-122f7d18 | pb-fail | crash | environment | null
+20261128T195644Z-1913ed57 | pb-fail | routine-fatigued | null | [object Object]
+20261128T195644Z-b940d137 | pb-fail | crash | environment | null
+block exit=0

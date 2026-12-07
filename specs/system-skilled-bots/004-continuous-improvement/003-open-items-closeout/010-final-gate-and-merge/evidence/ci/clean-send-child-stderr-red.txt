@@ -1,0 +1,54 @@
+$ cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --lib -- chat_send
+   Compiling bots-tui v0.1.0 (/Users/michelkerkmeester/worktrees/public/657-openbot-closeout-coverage/.skilled/skills/system-skilled-bots/runtime/bots-tui)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.53s
+     Running unittests src/lib.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/bots_tui-3fe2326a1898cc03)
+
+running 11 tests
+test cli::tests::chat_send_failure_warning_has_no_progress_line ... ok
+test cli::tests::chat_send_drops_the_progress_line ... ok
+test cli::tests::chat_send_leaves_no_stderr_file ... ok
+test cli::tests::chat_send_failure_names_the_cli_line_after_executor_chatter ... FAILED
+test cli::tests::chat_send_ignores_the_executor_s_own_stderr ... FAILED
+test cli::tests::chat_send_names_the_cli_line_after_executor_chatter ... FAILED
+test cli::tests::chat_send_writes_the_draft_on_stdin ... ok
+test cli::tests::chat_send_routes_each_code ... ok
+test app::tests::tx_07_a_chat_send_sets_the_working_flag_and_its_reply_clears_it ... ok
+test cli::tests::chat_send_outlives_the_read_deadline ... ok
+test app::tests::chat_send_does_not_hold_the_quit ... ok
+
+failures:
+
+---- cli::tests::chat_send_failure_names_the_cli_line_after_executor_chatter stdout ----
+
+thread 'cli::tests::chat_send_failure_names_the_cli_line_after_executor_chatter' (319388123) panicked at src/cli/mod.rs:743:9:
+assertion `left == right` failed
+  left: Some("bots: chat --message exited 1: Warning: No project session found with id 'x'; creating a new session with that id.")
+ right: Some("bots: chat --message exited 1: warning: could not remove lineage folder runs/20261125T211404Z-0f1e2d3c: EBUSY")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- cli::tests::chat_send_ignores_the_executor_s_own_stderr stdout ----
+
+thread 'cli::tests::chat_send_ignores_the_executor_s_own_stderr' (319388125) panicked at src/cli/mod.rs:712:9:
+assertion `left == right` failed
+  left: Some("Warning: No project session found with id 'x'; creating a new session with that id.")
+ right: None
+
+---- cli::tests::chat_send_names_the_cli_line_after_executor_chatter stdout ----
+
+thread 'cli::tests::chat_send_names_the_cli_line_after_executor_chatter' (319388127) panicked at src/cli/mod.rs:724:9:
+assertion `left == right` failed
+  left: Some("Warning: No project session found with id 'x'; creating a new session with that id.")
+ right: Some("bots: warning: could not remove lineage folder runs/20261125T211404Z-0f1e2d3c: EBUSY")
+
+
+failures:
+    cli::tests::chat_send_failure_names_the_cli_line_after_executor_chatter
+    cli::tests::chat_send_ignores_the_executor_s_own_stderr
+    cli::tests::chat_send_names_the_cli_line_after_executor_chatter
+
+test result: FAILED. 8 passed; 3 failed; 0 ignored; 0 measured; 575 filtered out; finished in 2.12s
+
+error: test failed, to rerun pass `--lib`
+
+exit: 101
+

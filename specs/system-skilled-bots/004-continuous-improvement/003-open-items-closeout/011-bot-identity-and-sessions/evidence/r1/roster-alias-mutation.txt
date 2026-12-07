@@ -1,0 +1,35 @@
+# Mutation check: line 588 of lib/channel-telegram.ts changed to 'if (false && start !== "approver") {' so the roster gate never refuses; restored after.
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+ ❯ |process| tests/channel-transports.vitest.ts (84 tests | 1 failed | 83 skipped) 361ms
+     × telegram: an actor the roster does not name sends @<alias> and nothing is queued 361ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/channel-transports.vitest.ts > channel chats: an alias addresses the bot as its id does > telegram: an actor the roster does not name sends @<alias> and nothing is queued
+AssertionError: expected [ { schemaVersion: 1, …(13) } ] to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/channel-transports.vitest.ts:4375:35
+    4373|       if (!added.ok) throw new Error(added.reason);
+    4374|       await chat.send('@dee ROSTER-ALIAS-1 hello');
+    4375|       expect(chatRequests(world)).toHaveLength(0);
+       |                                   ^
+    4376|       expect(queuedTexts(world)).toContain(REPLIES.M24({ actor: 'mallo…
+    4377|       await chat.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 83 skipped (84)
+   Start at  07:04:47
+   Duration  911ms (transform 364ms, setup 0ms, import 491ms, tests 361ms, environment 0ms)
+
+exit=1

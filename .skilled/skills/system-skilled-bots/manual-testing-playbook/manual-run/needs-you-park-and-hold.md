@@ -1,7 +1,7 @@
 ---
 title: "BOT-014 -- A run that asks a question parks and holds the next run"
 description: "This scenario validates the manual runner for `BOT-014`. It focuses on a decision marker parking the run with exit 5, the inbox listing the item and a second run being refused until it is answered."
-version: 1.0.0.0
+version: 1.0.3.0
 ---
 
 # BOT-014 -- A run that asks a question parks and holds the next run
@@ -40,7 +40,7 @@ Operators run the exact prompt and command sequence for `BOT-014` and confirm th
 
 - Prompt: `My bot needs me to decide something. Show me the question and make sure it waits.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. `STUB:decide=` makes it print the decision marker, and each `STUB:option=` adds one choice.
 
@@ -78,9 +78,9 @@ rm -rf "$W" && unset -f pbots records
 ### Expected
 
 - Run one: `bots: pb-ask run <run id> is waiting on a decision: item <item id>. See bots inbox.` and `exit=5`.
-- Inbox: a line `open<TAB><item id><TAB>pb-ask<TAB>created ...<TAB>expires ...`, then the question `Ship the release notes now or wait for review?`, then `- ship now` and `- wait for review`, and `exit=0`.
+- Inbox: a line `open<TAB><item id><TAB>pb-ask<TAB><grant kind><TAB><grant rung><TAB><grant scope><TAB>created ...<TAB>expires ...`, then the question `Ship the release notes now or wait for review?`, then `- ship now` and `- wait for review`, and `exit=0`.
 - Run two: `bots: pb-ask refused before dispatch (awaiting-decision-hold): answer it first: bots inbox lists item <item id>` and `exit=4`.
-- `records` prints two `pb-ask` lines, the parked one with reason `blockedStop`.
+- `records` prints two `pb-ask` lines, the parked one with reason `awaiting-decision` and the refused one with reason `blockedStop`.
 - The stub receipt count is `1`.
 
 ### Evidence
@@ -117,7 +117,7 @@ Both run lines with their exits, the full inbox output and the `records` lines. 
 | `.skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts` | Reads the decision marker |
 | `.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts` | Writes and lists needs-you items |
 | `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Parks the run and holds the next one |
-| `.skilled/skills/system-skilled-bots/bots-status/references/status-and-inbox.md` | The status mode's inbox reference |
+| `.skilled/skills/system-skilled-bots/skilled-bot-status/references/status-and-inbox.md` | The status mode's inbox reference |
 | `.skilled/skills/system-skilled-bots/runtime/tests/needs-you.vitest.ts` | Automated needs-you coverage |
 
 ---

@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/015-deep-review",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/015-deep-review",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "deep review",
+      "phase 15 deep review",
+      "expanded deep review of the parity build",
+      "deep review plan",
+      "phase 15 deep review plan",
+      "deep review tasks",
+      "phase 15 deep review tasks",
+      "deep review acceptance criteria",
+      "phase 15 deep review acceptance criteria",
+      "packet goal",
+      "durable directive",
+      "completion criteria"
+    ],
+    "key_topics": [
+      "deep",
+      "review",
+      "phase",
+      "expanded",
+      "parity",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "packet",
+      "goal",
+      "durable"
+    ],
+    "importance_tier": "important",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      "review/fix-ledger.md",
+      ".skilled/bin/bots.cjs",
+      ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
+      "specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md",
+      "design/records.md",
+      "review/fable-verification.json",
+      ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts",
+      ".github/workflows/bots-runtime.yml",
+      "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/scratch/rebuttals.md",
+      "review/seeded-findings.json",
+      "design/refusals.md",
+      "review/review-report.md",
+      "review/preflight.json"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "fix-ledger.md",
+        "kind": "doc",
+        "path": "review/fix-ledger.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "bot-check.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "refusals.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md",
+        "source": "derived"
+      },
+      {
+        "name": "records.md",
+        "kind": "doc",
+        "path": "design/records.md",
+        "source": "derived"
+      },
+      {
+        "name": "fable-verification.json",
+        "kind": "config",
+        "path": "review/fable-verification.json",
+        "source": "derived"
+      },
+      {
+        "name": "executor-audit.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts",
+        "source": "derived"
+      },
+      {
+        "name": "bots-runtime.yml",
+        "kind": "config",
+        "path": ".github/workflows/bots-runtime.yml",
+        "source": "derived"
+      },
+      {
+        "name": "failures.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md",
+        "source": "derived"
+      },
+      {
+        "name": "rebuttals.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/scratch/rebuttals.md",
+        "source": "derived"
+      },
+      {
+        "name": "seeded-findings.json",
+        "kind": "config",
+        "path": "review/seeded-findings.json",
+        "source": "derived"
+      },
+      {
+        "name": "review-report.md",
+        "kind": "doc",
+        "path": "review/review-report.md",
+        "source": "derived"
+      },
+      {
+        "name": "preflight.json",
+        "kind": "config",
+        "path": "review/preflight.json",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Fourteen phases each wrote their own code, their own docs and their own acceptance criteria, and each was validated alone",
+    "created_at": "2026-11-25T19:32:30Z",
+    "last_save_at": "2026-12-03T16:05:04.543Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:e9e2166c34e7a595884cdbe857b9438606102972b3ead2079dd88798c964ae43",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "569e7d01b69d52319cd735f4c1bec34ffb4251f699cda83ca74aedd754575055",
+      "plan.md": "08a08ce7c5c4d22ffb62a4935da8928ff145eaf646a2b37cb6f437df565df71e",
+      "tasks.md": "148c4f68aaaa30e481543bc26b6766a688e95393ea6bdebe30bbd05faaa49511",
+      "implementation-summary.md": "0d0d173e40dfb997aaedb296a69fa40c105a712a09771f491a66142e8551c47b"
+    },
+    "last_active_at": null
+  }
+}

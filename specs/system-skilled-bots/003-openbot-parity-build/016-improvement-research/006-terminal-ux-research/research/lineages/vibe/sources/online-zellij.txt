@@ -1,0 +1,272 @@
+Skip to content 
+
+ 
+
+ 
+
+
+
+ You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert 
+
+ 
+
+**622** Branches**78** Tags
+
+Open more actions menu
+
+## Latest commit
+
+ImpostorBoy228
+
+and
+
+imsnif
+
+fix(zellij-terminal): cjk block fix (issue #6031) (#6034)
+
+Open commit detailssuccess
+
+Nov 30, 2026
+
+793aa61 · Nov 30, 2026
+
+## History
+
+3,507 Commits
+
+Open commit details
+
+3,507 Commits
+
+## Folders and files
+
+| Name                     | Name                     | Last commit message                                                      | Last commit date |
+| ------------------------ | ------------------------ | ------------------------------------------------------------------------ | ---------------- |
+| .cargo                   | .cargo                   | Interactive configuration, popups, notifications, right-click menu (#…   | Oct 5, 2026      |
+| .config                  | .config                  | HOTFIX: flaky integration tests in CI                                    | Oct 27, 2026     |
+| .github                  | .github                  | fix: add gnu build, error on running terminal in musl build (#5886)      | Nov 13, 2026     |
+| assets                   | assets                   | Serpapi sponsor (#5979)                                                  | Nov 23, 2026     |
+| default-plugins          | default-plugins          | feat: see sessions of remote machine in inbox/session-manager (#6035)    | Nov 30, 2026     |
+| docs                     | docs                     | Rename zellij window to zellij terminal (#5784)                          | Oct 27, 2026     |
+| example                  | example                  | feat: allow disabling the setup screen (#5946)                           | Nov 19, 2026     |
+| src                      | src                      | feat: see sessions of remote machine in inbox/session-manager (#6035)    | Nov 30, 2026     |
+| wix                      | wix                      | Rename zellij window to zellij terminal (#5784)                          | Oct 27, 2026     |
+| xtask                    | xtask                    | fix: add gnu build, error on running terminal in musl build (#5886)      | Nov 13, 2026     |
+| zellij-client            | zellij-client            | feat: see sessions of remote machine in inbox/session-manager (#6035)    | Nov 30, 2026     |
+| zellij-integration-tests | zellij-integration-tests | feat: see sessions of remote machine in inbox/session-manager (#6035)    | Nov 30, 2026     |
+| zellij-server            | zellij-server            | feat: see sessions of remote machine in inbox/session-manager (#6035)    | Nov 30, 2026     |
+| zellij-terminal          | zellij-terminal          | fix(zellij-terminal): cjk block fix (issue #6031) (#6034)                | Nov 30, 2026     |
+| zellij-tile-utils        | zellij-tile-utils        | build(cargo): Update Rust toolchain to 1.90.0 (#4457)                    | Oct 6, 2025      |
+| zellij-tile              | zellij-tile              | feat: see sessions of remote machine in inbox/session-manager (#6035)    | Nov 30, 2026     |
+| zellij-utils             | zellij-utils             | feat: see sessions of remote machine in inbox/session-manager (#6035)    | Nov 30, 2026     |
+| .editorconfig            | .editorconfig            | add: editorconfig (#1156)                                                | Mar 2, 2022      |
+| .gitattributes           | .gitattributes           | Output speed improvements (#5815)                                        | Nov 2, 2026      |
+| .gitignore               | .gitignore               | fix(build): remove manpage, honor CARGO\_TARGET\_DIR, add cargo argumen… | Jul 30, 2026     |
+| .rustfmt.toml            | .rustfmt.toml            | add(style): add trailing comma in match blocks (#1483)                   | Jun 10, 2022     |
+| CHANGELOG.md             | CHANGELOG.md             | fix(zellij-terminal): cjk block fix (issue #6031) (#6034)                | Nov 30, 2026     |
+| CODE\_OF\_CONDUCT.md     | CODE\_OF\_CONDUCT.md     | docs(coc): initial                                                       | Oct 27, 2020     |
+| CONTRIBUTING.md          | CONTRIBUTING.md          | fix: add gnu build, error on running terminal in musl build (#5886)      | Nov 13, 2026     |
+| Cargo.lock               | Cargo.lock               | feat: see sessions of remote machine in inbox/session-manager (#6035)    | Nov 30, 2026     |
+| Cargo.toml               | Cargo.toml               | bump development version                                                 | Nov 24, 2026     |
+| GOVERNANCE.md            | GOVERNANCE.md            | docs(governance): Project Governance Change (#2174)                      | Feb 17, 2023     |
+| LICENSE.md               | LICENSE.md               | Update references of mosaic to Zellij in md files                        | Feb 10, 2021     |
+| README.md                | README.md                | Serpapi sponsor (#5979)                                                  | Nov 23, 2026     |
+| docker-compose.yml       | docker-compose.yml       | test: Tighten network privileges for e2e test container (#4688)          | Feb 7, 2026      |
+| funding.json             | funding.json             | chore(repo): add funding.json (#3838)                                    | Dec 5, 2024      |
+| rust-toolchain.toml      | rust-toolchain.toml      | More dependency upgrades for debian (#5421)                              | Jul 29, 2026     |
+| zellij-ssh-screencast.md | zellij-ssh-screencast.md | feat: see sessions of remote machine in inbox/session-manager (#6035)    | Nov 30, 2026     |
+|                          |                          |                                                                          |                  |
+
+## Repository files navigation
+
+# Zellij
+
+ 
+
+#### \[Installation\] \[Screencasts & Tutorials\] \[Configuration\] \[Layouts\] \[FAQ\]
+
+  
+
+
+      
+
+  
+ SerpApi is the world's leading provider of search data, pioneering APIs that turn search engine results into structured, developer-ready information. 
+
+# What is this?
+
+Zellij is a workspace aimed at developers, ops-oriented people and anyone who loves the terminal. Similar programs are sometimes called "Terminal Multiplexers".
+
+Zellij is designed around the philosophy that one must not sacrifice simplicity for power, taking pride in its great experience out of the box as well as the advanced features it places at its users' fingertips.
+
+Zellij is geared toward beginner and power users alike - allowing deep customizability, personal automation through layouts, true multiplayer collaboration, unique UX features such as floating and stacked panes, and a plugin system allowing one to create plugins in any language that compiles to WebAssembly.
+
+Zellij includes a built-in web-client, making a terminal optional.
+
+You can get started by installing Zellij and checking out the Screencasts & Tutorials.
+
+For more details about our future plans, read about upcoming features in our roadmap.
+
+## How do I install it?
+
+The easiest way to install Zellij is through a package for your OS.
+
+If one is not available for your OS, you could download a prebuilt binary from the latest release and place it in your `$PATH`. If you'd like, we could automatically choose one for you.
+
+You can also install (compile) with `cargo`:
+
+```
+cargo install --locked zellij
+```
+
+ 
+
+#### Try Zellij without installing
+
+bash/zsh:
+
+bash <(curl -L https://zellij.dev/launch)
+
+ 
+
+fish/xonsh:
+
+bash -c 'bash <(curl -L https://zellij.dev/launch)'
+
+ 
+
+#### Installing from `main`
+
+Installing Zellij from the `main` branch is not recommended. This branch represents pre-release code, is constantly being worked on and may contain broken or unusable features. In addition, using it may corrupt the cache for future versions, forcing users to clear it before they can use the officially released version.
+
+That being said - no-one will stop you from using it (and bug reports involving new features are greatly appreciated), but please consider using the latest release instead as detailed at the top of this section.
+
+## How do I start a development environment?
+
+*   Clone the project
+*   In the project folder, for debug builds run: `cargo xtask run`
+*   To run all tests: `cargo xtask test`
+
+For more build commands, see CONTRIBUTING.md.
+
+## Configuration
+
+For configuring Zellij, please see the Configuration Documentation.
+
+## About issues in this repository
+
+Issues in this repository, whether open or closed, do not necessarily indicate a problem or a bug in the software. They only indicate that the reporter wanted to communicate their experiences or thoughts to the maintainers. The Zellij maintainers do their best to go over and reply to all issue reports, but unfortunately cannot promise these will always be dealt with or even read. Your understanding is appreciated.
+
+## Roadmap
+
+Presented here is the project roadmap, divided into three main sections.
+
+These are issues that are either being actively worked on or are planned for the near future.
+
+***If you'll click on the image, you'll be led to an SVG version of it on the website where you can directly click on every issue***
+
+## Origin of the Name
+
+From Wikipedia, the free encyclopedia
+
+Zellij (Arabic: الزليج, romanized: zillīj; also spelled zillij or zellige) is a style of mosaic tilework made from individually hand-chiseled tile pieces. The pieces were typically of different colours and fitted together to form various patterns on the basis of tessellations, most notably elaborate Islamic geometric motifs such as radiating star patterns composed of various polygons. This form of Islamic art is one of the main characteristics of architecture in the western Islamic world. It is found in the architecture of Morocco, the architecture of Algeria, early Islamic sites in Tunisia, and in the historic monuments of al-Andalus (in the Iberian Peninsula).
+
+## License
+
+MIT
+
+## Sponsored by
+
+## About
+
+A terminal workspace with batteries included
+
+zellij.dev
+
+### Topics
+
+multiplexerterminalworkspace
+
+### Resources
+
+Readme
+
+MIT license
+
+### Code of conduct
+
+Code of conduct
+
+### Contributing
+
+Contributing
+
+Activity
+
+Custom properties
+
+### Stars
+
+**36.4k** stars
+
+### Watchers
+
+**112** watching
+
+### Forks
+
+**1.6k** forks
+
+Report repository
+
+## Releases73 (73)
+
+Release v0.46.1Latest
+
+Nov 24, 2026
+
+\+ 72 releases
+
+## Sponsor this project
+
+*   **imsnif**Aram DrevekeninSponsor @imsnif
+
+*   ko-fi.com/imsnif
+*   liberapay.com/imsnif
+
+Learn more about GitHub Sponsors
+
+## Used by180 (180)
+
+\+ 177
+
+## Contributors236 (236)
+
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*   
+
+\+ 222 contributors
+
+## Languages
+
+*   Rust98.8%
+*   JavaScript1.1%
+*   Other0.1%
+
+ 
+
+ 
+
+ You can’t perform that action at this time.

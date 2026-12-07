@@ -1,0 +1,31 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.t0yJ2EArSs
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-two run 20261128T190344Z-d1e070da completed
+exit=0
+20261128T190344Z-d1e070da | pb-two | ["notes","search"] | /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.t0yJ2EArSs/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261128T190344Z-d1e070da
+folder: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.t0yJ2EArSs/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261128T190344Z-d1e070da
+{
+  "version": "1.0",
+  "manual_call_templates": [
+    {
+      "name": "notes",
+      "call_template_type": "cli"
+    },
+    {
+      "name": "search",
+      "call_template_type": "http"
+    }
+  ]
+}
+20261128T190344Z-d1e070da.json UTCP_CONFIG_FILE=/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.t0yJ2EArSs/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261128T190344Z-d1e070da/utcp.json
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-none run 20261128T190345Z-37329e06 completed
+exit=0
+20261128T190344Z-d1e070da | pb-two | ["notes","search"] | /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.t0yJ2EArSs/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261128T190344Z-d1e070da
+20261128T190345Z-37329e06 | pb-none | [] | /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.t0yJ2EArSs/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261128T190345Z-37329e06
+folder: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.t0yJ2EArSs/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261128T190345Z-37329e06
+{
+  "manual_call_templates": []
+}
+{"version": "1.0", "manual_call_templates": [{"name": "notes", "call_template_type": "cli"}, {"name": "search", "call_template_type": "http"}, {"name": "mailer", "call_template_type": "http"}]}
+block exit=0

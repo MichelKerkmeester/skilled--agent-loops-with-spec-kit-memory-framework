@@ -10,15 +10,17 @@
   },
   "entries": [
     {
-      "id": "command-bots-author",
-      "command": "/bots:author",
+      "id": "command-bots-create",
+      "command": "/bots:create",
       "skillId": "system-skilled-bots",
-      "ownerMode": "author",
-      "description": "Write or edit a bot's BOT.md from the template, then hand the check to /doctor:bots. :auto/:confirm.",
+      "ownerMode": "skilled-bot-creation",
+      "description": "Write or edit a bot's BOT.md from the template or a recipe, then hand the check to /doctor:bots. :auto/:confirm.",
       "ownedSignals": [
         "author a bot",
         "write a bot",
-        "new bot.md"
+        "new bot.md",
+        "make a workflow",
+        "bot recipe"
       ],
       "standalone": false,
       "mutating": "mutates",
@@ -26,13 +28,13 @@
       "runtime": {
         "typescript": {
           "enabled": true,
-          "inventoryId": "command-bots-author",
+          "inventoryId": "command-bots-create",
           "order": 41,
-          "id": "command-bots-author",
-          "name": "/bots:author",
+          "id": "command-bots-create",
+          "name": "/bots:create",
           "description": "",
           "keywords": [
-            "/bots:author",
+            "/bots:create",
             "author a bot",
             "write a bot",
             "new bot.md"
@@ -42,7 +44,7 @@
             "command"
           ],
           "intentSignals": [
-            "/bots:author",
+            "/bots:create",
             "author a bot",
             "write a bot",
             "new bot.md"
@@ -50,13 +52,13 @@
         },
         "python": {
           "enabled": true,
-          "inventoryId": "command-bots-author",
+          "inventoryId": "command-bots-create",
           "order": 52,
-          "id": "command-bots-author",
+          "id": "command-bots-create",
           "description": "",
           "slashMarkers": [
-            "/bots:author",
-            "bots:author"
+            "/bots:create",
+            "bots:create"
           ],
           "owningSkill": "system-skilled-bots"
         }
@@ -66,12 +68,16 @@
       "id": "command-bots-run",
       "command": "/bots:run",
       "skillId": "system-skilled-bots",
-      "ownerMode": "run",
-      "description": "Start a bot run, queue or drain bot run requests, or answer a needs-you item. :auto/:confirm.",
+      "ownerMode": "skilled-bot-execution",
+      "description": "Run, queue or drain runs, answer an item, chat, manage channels, remember or propose a skill. :auto/:confirm.",
       "ownedSignals": [
         "run the bot",
         "drain the bot queue",
-        "answer the bot"
+        "answer the bot",
+        "chat with the bot",
+        "manage bot channels",
+        "remember for the bot",
+        "propose a bot skill"
       ],
       "standalone": false,
       "mutating": "mutates",
@@ -123,11 +129,12 @@
       "id": "command-bots-schedule",
       "command": "/bots:schedule",
       "skillId": "system-skilled-bots",
-      "ownerMode": "schedule",
-      "description": "Install or remove a cron bot's launchd schedule, or enable, disable, pause or resume a bot. :auto/:confirm.",
+      "ownerMode": "skilled-bot-scheduling",
+      "description": "Preview, install or remove a cron bot's schedule or a listener, daemon, tunnel, intake or drain job, or enable, disable, pause or resume a bot. :auto/:confirm.",
       "ownedSignals": [
         "schedule a bot",
         "bot schedule",
+        "preview a bot schedule",
         "pause the bot"
       ],
       "standalone": false,
@@ -176,12 +183,14 @@
       "id": "command-bots-status",
       "command": "/bots:status",
       "skillId": "system-skilled-bots",
-      "ownerMode": "status",
-      "description": "Read installed bots, last runs, deliveries and the needs-you inbox. Read-only. :auto/:confirm.",
+      "ownerMode": "skilled-bot-status",
+      "description": "Read installed bots, last runs, deliveries, activity, routines and needs-you items. Read-only. :auto/:confirm.",
       "ownedSignals": [
         "bot status",
         "bot inbox",
-        "which bots are installed"
+        "which bots are installed",
+        "bot activity",
+        "bot routines"
       ],
       "standalone": false,
       "mutating": "read-only",
@@ -2902,7 +2911,7 @@
   ],
   "commandPolicies": [
     {
-      "command": "/bots:author",
+      "command": "/bots:create",
       "route": null,
       "mutating": "mutates",
       "askFirst": [],

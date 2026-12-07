@@ -1,0 +1,14 @@
+$ bots status
+# ran: cbots status
+index built 2026-11-29T18:25:06.375Z (/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.jzMnZO5QUp/xdg/system-skilled-bots/index/status.sqlite)
+ok	example/bots-guide	digest	/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.jzMnZO5QUp/checkout	last 20261129T182521Z-c2c53117 converged	delivery local-only:not-attempted	branch system-skilled-bots
+exit=0
+$ bots activity
+# ran: cbots activity
+done	Done
+	digest	example/bots-guide	2026-11-29T18:25:21.495Z	actor michelkerkmeester	run 20261129T182521Z-c2c53117
+exit=0
+$ bots inbox
+# ran: cbots inbox
+bots: no open or expired needs-you items
+exit=0

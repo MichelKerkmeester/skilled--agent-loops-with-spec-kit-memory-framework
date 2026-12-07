@@ -1,0 +1,7 @@
+     × prints one row per feature: pass only when every listed test passed, else fail or not run 26ms
+     × reads every test as not run when no results are given, and exits 0 since nothing failed 24ms
+     × reads the shipped catalog: every feature gets a row and none passes without results 23ms
+     × refuses a missing catalog and a results file that does not read 22ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  4 failed (4)

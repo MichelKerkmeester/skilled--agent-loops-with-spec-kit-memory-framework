@@ -1,0 +1,31 @@
+$ node .skilled/skills/system-skilled-bots/scripts/recipe-instantiate.cjs nightly-report . --param bot_id=nightly-report
+# ran: recipe nightly-report . --param bot_id=nightly-report
+WROTE: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.k8YqNvCLIZ/checkout/bots/nightly-report/BOT.md
+COMMAND: bots schedule install nightly-report
+COMMAND: bots enable nightly-report
+COMMAND: bots status
+exit=0
+# setup: cat bots/nightly-report/BOT.md
+---
+# Origin: recipe nightly-report 1.0.0.0 from the system-skilled-bots recipe gallery. This file is a copy made when the bot was created, so a later change to the recipe never reaches it.
+id: nightly-report
+trigger: {kind: cron, expression: "0 2 * * *"}
+runtime: {kind: cli-codex}
+budget: {maxIterations: 4, timeoutSeconds: 600}
+isolation: shared
+delivery: local-only
+version: 1.0.0.0
+---
+Write tonight's report to reports/nightly.md, and create its folder if it is missing. Give it three short sections: the commits merged since the last report, the pull requests still open and any check that is failing. Replace the file each night rather than adding to it. Change no other file.
+$ node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs .
+# ran: check
+PASS: config: bots/config.json reads cleanly
+PASS: identity: local/bots-guide (from config)
+PASS: definition: bots/nightly-report/BOT.md parses as nightly-report
+PASS: executor-bounds: bots/nightly-report/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/nightly-report/BOT.md: shared
+PASS: posture: bots/nightly-report/BOT.md: cli-codex honors sandbox workspace-write
+PASS: schedule: bots/nightly-report/BOT.md: "0 2 * * *" translates to 1 calendar dictionaries
+PASS: routine-floor-15-minutes: bots/nightly-report/BOT.md: "0 2 * * *" fires at most every 15 minutes
+PASS: label: bots/nightly-report/BOT.md: com.skilled.bots.local_2fbots-guide.nightly-report.0
+exit=0

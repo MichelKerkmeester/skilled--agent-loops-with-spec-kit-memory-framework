@@ -1,7 +1,7 @@
 ---
 title: "BOT-046 -- The prompt names the working place, its branch and the run folder"
 description: "This scenario proves that `buildBotPrompt` emits one working-place line naming the directory the child starts in, its branch and the run folder, that a worktree run names the tree rather than the checkout, that a detached HEAD drops the branch clause, and that the record's `evidence.branch` agrees with the line."
-version: 1.0.0.0
+version: 1.0.3.0
 ---
 
 # BOT-046 -- The prompt names the working place, its branch and the run folder
@@ -38,7 +38,7 @@ A child that is told it works in the checkout while it actually works in a tree 
 
 - Prompt: `Show me what my bot is told about where it works, for a shared run, a worktree run and a detached checkout.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. The stub writes the whole prompt it received to `$HOME/stub-receipts/<run id>.json`, which is how the line is read without a model.
 
@@ -53,7 +53,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
-mkdir -p "$W/checkout/bots/pb-shared" "$W/checkout/bots/pb-tree" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
+mkdir -p "$W/checkout/bots/pb-shared" "$W/checkout/bots/pb-tree" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/trees"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
 printf '{"identity": "local/bots-playbook", "stateRoot": "%s"}\n' "$W/state" > "$W/checkout/bots/config.json"
@@ -62,6 +62,7 @@ printf -- '---\nid: pb-tree\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}
 # 2. Commit the world and define two helpers.
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook add -A
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook commit -q --no-verify -m "two bots"
+git -C "$W/checkout" config speckit.worktreeBase "$W/trees"
 pbots() { HOME="$W/acct" PATH="$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" "$NODE" "$BOTS_CLI" "$@" --repo "$W/checkout" --skilled-tree "$W/skilled"; }
 lines() { "$NODE" -e 'const fs=require("fs"),p=require("path");for(const d of process.argv.slice(1))for(const f of fs.readdirSync(d)){const r=JSON.parse(fs.readFileSync(p.join(d,f),"utf8"));console.log([r.identity.runId,r.identity.botId,String(r.evidence.branch),String(r.evidence.worktreePath)].join(" | "))}' "$W"/state/*/records; }
 promptline() { "$NODE" -e 'const fs=require("fs"),p=require("path");const d=process.argv[1];for(const f of fs.readdirSync(d)){const r=JSON.parse(fs.readFileSync(p.join(d,f),"utf8"));const l=String(r.prompt||"").split("\n").find(x=>x.startsWith("Your working place is "));console.log(f+" :: "+String(l))}' "$W/acct/stub-receipts"; }
@@ -135,7 +136,7 @@ All three run lines with their exits, the three prompt lines, the three record l
 1. No line starts with `Your working place is `: the line is missing from the prompt builder. Read `buildBotPrompt` and the exported prefix constant.
 2. The shared line names a tree: the runner passes the wrong directory. Read the dispatch call and confirm it passes the checkout for a shared run.
 3. The worktree line names the checkout: the same call passes the root rather than the tree.
-4. The detached line names `HEAD`: `checkoutBranch` does not map the literal to null. Read the four null cases.
+4. The detached line names `HEAD`: `checkoutBranch` does not map the literal to null. Read the three null cases: a failed `git rev-parse`, an empty name and the literal `HEAD`.
 5. The line and the record disagree: the line and `evidence.branch` come from two calls. Read the runner and make them read one value.
 6. A run folder is missing: the line names a folder the runner never created. Read the folder creation and the line builder.
 
@@ -154,9 +155,9 @@ All three run lines with their exits, the three prompt lines, the three record l
 
 | File | Role |
 |---|---|
-| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/prompt.ts` | Owns `workingPlaceLine` and the prefix constant |
+| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts` | Owns `workingPlaceLine` and the prefix constant |
 | `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Passes the directory and the branch it resolved |
-| `.skilled/skills/system-skilled-bots/runtime/lib/isolation.ts` | Owns `checkoutBranch` and its four null cases |
+| `.skilled/skills/system-skilled-bots/runtime/lib/isolation.ts` | Owns `checkoutBranch` and its three null cases |
 | `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor` | Writes the prompt it received to a receipt |
 
 The line and its prefix constant are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/004-computer-exposure/spec.md:143]. The tree-versus-checkout rule is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/004-computer-exposure/spec.md:144]. The resumed-run rule is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/004-computer-exposure/spec.md:149].

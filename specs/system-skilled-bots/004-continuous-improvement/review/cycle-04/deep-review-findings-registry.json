@@ -1,0 +1,1089 @@
+{
+  "mergedFrom": [
+    "deepseek",
+    "glm",
+    "luna"
+  ],
+  "lineageExecutors": {
+    "deepseek": {
+      "kind": "cli-pi",
+      "model": "deepseek-v4.1-flash-1017",
+      "reasoningEffort": "max"
+    },
+    "glm": {
+      "kind": "cli-pi",
+      "model": "glm-5.3-flash",
+      "reasoningEffort": "max"
+    },
+    "luna": {
+      "kind": "cli-codex",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh"
+    }
+  },
+  "mergedVerdict": "FAIL",
+  "failedRequiredGateIds": [
+    "coverage"
+  ],
+  "openFindings": [
+    {
+      "findingId": "R1-P2-004",
+      "severity": "P2",
+      "title": "--port means two different ranges on the two verbs that start an intake listener: 1024-65535 for an installed intake, 1-65535 for intake listen, and only the installed form states a range",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 640,
+      "description": "The same --port idea has two accepted ranges depending on the verb, and the listener verb documents no range while accepting ports an installed intake refuses.",
+      "findingClass": "flag-contract-drift",
+      "deltaStatus": "active",
+      "scopeProof": "The intake listen parser is in scope at bots.cjs:640, the installed-intake parser and its constant at bots.cjs:601 and bots.cjs:212, the help lines at bots.cjs:62-66 and bots.cjs:118-121.",
+      "affectedSurfaceHints": [
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/skilled-bot-execution/references/messaging-channels.md"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "deepseek"
+      ]
+    },
+    {
+      "findingId": "R2-P2-001",
+      "severity": "P2",
+      "title": "A bad --hostname is a failed step named hostname at exit 1 in setup, a refusal at exit 4 under --check, and exit 2 for a bad --tunnel",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts",
+      "line": 1054,
+      "description": "One class of bad flag value produces a failed setup step at exit 1, a refusal at exit 4 and a usage error at exit 2, and the failed-step line names a step no check table contains.",
+      "findingClass": "validation-class",
+      "deltaStatus": "active",
+      "scopeProof": "The refusal and its two consumers are in scope at channel-setup.ts:1026-1035, channel-setup.ts:1051-1055 and channel-setup.ts:1096-1097; the three printed forms at bots.cjs:2132-2134, bots.cjs:2335-2337 and bots.cjs:516.",
+      "affectedSurfaceHints": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts",
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/INSTALL-GUIDE.md"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "deepseek"
+      ]
+    },
+    {
+      "findingId": "R1-P2-003",
+      "severity": "P2",
+      "title": "A well-formed id that names nothing exits three different ways across three verbs: remember --forget 2, grants revoke 4 and secret forget 0",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 1373,
+      "description": "Three verbs answer a well-formed id that names nothing with three different exit codes and three differently shaped lines.",
+      "findingClass": "exit-code-drift",
+      "deltaStatus": "active",
+      "scopeProof": "The three return sites are in scope at bots.cjs:1372-1375, bots.cjs:940-944 and bots.cjs:2522-2528; the grant reasons are read-only context at state-root.ts:517-522.",
+      "affectedSurfaceHints": [
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "deepseek"
+      ]
+    },
+    {
+      "findingId": "glm-i1-2",
+      "severity": "P2",
+      "title": "Bot-child refusal for ten verbs prints a bare child-write-refused line with no verb name or guidance",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 3357,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "glm"
+      ]
+    },
+    {
+      "findingId": "R1-P2-005",
+      "severity": "P2",
+      "title": "bots channel setup|link --secret <name> accepts a vault name the vault refuses, so the operator types the value before the name is rejected, at a different exit code than bots secret set gives",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 250,
+      "description": "A --secret value that breaks the vault grammar parses on the channel verb, is prompted for, and only fails at the store, at exit 1 rather than the exit 2 bots secret set gives the same name.",
+      "findingClass": "validation-order",
+      "deltaStatus": "active",
+      "scopeProof": "The channel option table is in scope at bots.cjs:250, the setup sub-parser without the check at bots.cjs:505-516, the parse-time check on the secret verb at bots.cjs:2459-2462; the prompt-then-store order is in scope at channel-setup.ts:269-277, the grammar is read-only context at secrets.ts:150-160.",
+      "affectedSurfaceHints": [
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "deepseek"
+      ]
+    },
+    {
+      "findingId": "R2-P2-004",
+      "severity": "P2",
+      "title": "bots secret set resolves the keychain program from PATH and hands it the stored value on stdin, with no check that the program is the platform own",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts",
+      "line": 239,
+      "description": "Any executable named security or secret-tool earlier on PATH receives the stored value in plain hex on stdin, because the resolved path is never compared with the system location.",
+      "findingClass": "secret-exposure",
+      "deltaStatus": "active",
+      "scopeProof": "The lookup is in scope at secrets.ts:239-250 and secrets.ts:257-270, the write path at secrets.ts:696-712, and the environment the CLI passes at bots.cjs:2476-2478 and bots.cjs:2408.",
+      "affectedSurfaceHints": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts",
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "deepseek"
+      ]
+    },
+    {
+      "findingId": "R2-P2-002",
+      "severity": "P2",
+      "title": "bots setup --check reports a pending channel as missing with no detail while bots channel setup <channel> --check reports the failing step and its detail",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
+      "line": 1018,
+      "description": "The first-run channel step discards the detail its own channel check produced, so the report an operator runs to decide what to do next says only that the channel is missing.",
+      "findingClass": "diagnostic-loss",
+      "deltaStatus": "active",
+      "scopeProof": "The reduction is in scope at first-run-setup.ts:1015-1018; the discarded rows are produced in scope at channel-setup.ts:1105-1118; the two printed forms at bots.cjs:2335-2337 and bots.cjs:2132-2134.",
+      "affectedSurfaceHints": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts",
+        ".skilled/commands/doctor/bots.md"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "deepseek"
+      ]
+    },
+    {
+      "findingId": "R1-P2-001",
+      "severity": "P2",
+      "title": "bots setup --check reports the commit-trigger step done while the hook it depends on is absent, so the setup check can never see the half-installed state",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
+      "line": 816,
+      "description": "The commit-trigger check reads only bots/config.json, so it reports done for a repository whose post-commit hook is not installed.",
+      "findingClass": "check-coverage",
+      "deltaStatus": "active",
+      "scopeProof": "The check body is in scope at first-run-setup.ts:813-818; the hook surface it omits is read-only context at .skilled/scripts/install-git-hooks.sh:5 and git-setup-check.cjs:420.",
+      "affectedSurfaceHints": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts",
+        ".skilled/commands/doctor/bots.md"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "deepseek"
+      ]
+    },
+    {
+      "findingId": "glm-i1-3",
+      "severity": "P2",
+      "title": "channel roster list on a fresh checkout prints a dead-end no-roster line, breaking the EMPTY_TEACHING convention",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 1620,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "glm"
+      ]
+    },
+    {
+      "findingId": "glm-i1-5",
+      "severity": "P2",
+      "title": "channel setup roster step fails with no operator name resolved and never names the --as recovery",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts",
+      "line": 414,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "glm"
+      ]
+    },
+    {
+      "findingId": "LUNA-CLI-UX-002",
+      "severity": "P2",
+      "title": "First-run setup prints preserved config values before validation",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
+      "line": 570,
+      "description": "The first-run config step serializes the full raw config proposal before parseRepoConfig validates it, so a preserved sensitive value can enter stdout and captured logs.",
+      "findingClass": "security-disclosure",
+      "deltaStatus": "active",
+      "scopeProof": "first-run-setup.ts is in review-scope-files.txt",
+      "affectedSurfaceHints": [
+        "bots setup first-run config preview"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "luna"
+      ]
+    },
+    {
+      "findingId": "LUNA-CLI-UX-003",
+      "severity": "P2",
+      "title": "Invalid secret-name errors echo the rejected operand without naming a recovery step",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 2474,
+      "description": "The secret command prints the rejected name verbatim and exits 2 without explaining the accepted name format or a safe next action.",
+      "findingClass": "operator-guidance",
+      "deltaStatus": "active",
+      "scopeProof": ".skilled/bin/bots.cjs is in review-scope-files.txt",
+      "affectedSurfaceHints": [
+        "bots secret set <name> with a rejected name"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "luna"
+      ]
+    },
+    {
+      "findingId": "glm-i1-1",
+      "severity": "P1",
+      "title": "Not-found drop requests exit three different ways across the drop verbs",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 1372,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "glm"
+      ]
+    },
+    {
+      "findingId": "glm-i1-4",
+      "severity": "P2",
+      "title": "resolveSecret invalid-name refusal advises bots secret set, which would itself refuse that name",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts",
+      "line": 954,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "glm"
+      ]
+    },
+    {
+      "findingId": "LUNA-CLI-UX-001",
+      "severity": "P2",
+      "title": "Setup help is refused in bot-child mode without a recovery step",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 1898,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "luna"
+      ]
+    },
+    {
+      "findingId": "R1-P1-001",
+      "severity": "P1",
+      "title": "The first-run commit-trigger step tells the operator to run /doctor:git setup to install the post-commit hook, and that route is contract-bound to install nothing",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
+      "line": 837,
+      "description": "The first-run commit-trigger step names /doctor:git setup as the installer of the post-commit hook, but that route must write nothing, so an operator who follows the line installs no hook and the git-hook bot is never queued.",
+      "findingClass": "behavior-contract",
+      "deltaStatus": "active",
+      "scopeProof": "The printed line is in scope at first-run-setup.ts:837 (repeated at INSTALL-GUIDE.md:143); the contradicting route contract is read-only context at .skilled/commands/doctor/git.md:89 and doctor-git-setup.yaml:28; the real installer is .skilled/scripts/install-git-hooks.sh:13.",
+      "affectedSurfaceHints": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
+        ".skilled/skills/system-skilled-bots/INSTALL-GUIDE.md",
+        ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "deepseek"
+      ]
+    },
+    {
+      "findingId": "R2-P2-003",
+      "severity": "P2",
+      "title": "The setup waiting line is composed in three places, so a channel wait inside bots setup ends on bots: setup-waiting: channel:telegram: telegram: setup-waiting with no cause",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 2363,
+      "description": "Three layers compose one waiting line and each adds a token rather than information, so the line a log keeps names neither the waiting step nor the next action.",
+      "findingClass": "message-composition",
+      "deltaStatus": "active",
+      "scopeProof": "The generic details are in scope at channel-setup.ts:766, channel-setup.ts:227 and channel-setup.ts:447; the re-wrap at first-run-setup.ts:1026; the two prints at bots.cjs:2160-2166 and bots.cjs:2357-2363.",
+      "affectedSurfaceHints": [
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "deepseek"
+      ]
+    },
+    {
+      "findingId": "R1-P2-002",
+      "severity": "P2",
+      "title": "The standing-grant refusal collapses flag-not-given, not-a-number and zero into the bare reason grant-expiry-required, and the over-cap refusal names no cap",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 906,
+      "description": "bots answer --scope always prints one bare reason code for a missing, non-numeric or zero --expires, and an over-cap refusal that names neither the cap nor the remedy.",
+      "findingClass": "refusal-clarity",
+      "deltaStatus": "active",
+      "scopeProof": "The forwarding line and its comment are in scope at bots.cjs:906-907, the unvalidated scope pairing at bots.cjs:347, the documented range at bots.cjs:82; the runtime reason is read-only context at answer.ts:345-346.",
+      "affectedSurfaceHints": [
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "deepseek"
+      ]
+    }
+  ],
+  "resolvedFindings": [],
+  "findingsBySeverity": {
+    "P0": 0,
+    "P1": 2,
+    "P2": 16
+  },
+  "openFindingsCount": 18,
+  "resolvedFindingsCount": 0,
+  "activeP0": 0,
+  "activeP1": 2,
+  "activeP2": 16,
+  "searchDebt": [
+    {
+      "iteration": 1,
+      "id": "SL-004",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts"
+      ],
+      "bugClass": "cross_verb_flag_consistency",
+      "disposition": "deferred",
+      "rationale": "This iteration focused on the reproduced setup help/refusal path and sampled guided setup commands.",
+      "evidenceRefs": [
+        ".skilled/bin/bots.cjs:35"
+      ],
+      "reason": "Complete cross-verb flag and exit consistency review in a later iteration."
+    }
+  ],
+  "dimensionCoverage": {
+    "correctness": true,
+    "maintainability": true,
+    "security": true,
+    "traceability": true
+  },
+  "traceability": {
+    "summary": {
+      "required": 4,
+      "executed": 4,
+      "pass": 1,
+      "partial": 3,
+      "fail": 0,
+      "blocked": 0,
+      "notApplicable": 1,
+      "gatingFailures": 2
+    },
+    "results": [
+      {
+        "applicable": true,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/tasks.md:127",
+          "specs/system-skilled-bots/004-continuous-improvement/tasks.md:140",
+          ".skilled/bin/bots.cjs:177"
+        ],
+        "gateClass": "hard",
+        "protocolId": "checklist_evidence",
+        "status": "partial",
+        "summary": "CHK-011 and the T015 anchor verified by direct read-only commands; suite-backed items left to their recorded evidence (repo tooling writes outside the lineage); CHK-023's per-refusal evidence does not cover the cross-verb exit-code consistency that glm-i1-1 records"
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md:70",
+          ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:493-497"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "feature_catalog_code",
+        "status": "partial",
+        "summary": "The catalog's exit-code statement matches the code; its claim that setup ends by naming the next commands holds on the done path only (R2-P2-003)."
+      },
+      {
+        "applicable": false,
+        "evidence": [
+          ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md:1"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "playbook_capability",
+        "status": "notApplicable",
+        "summary": "The playbook names CLI capability flows, not the setup verbs' exit codes; recorded notApplicable."
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:935-1005",
+          ".skilled/skills/system-skilled-bots/skilled-bot-execution/references/messaging-channels.md:60-110"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "skill_agent",
+        "status": "pass",
+        "summary": "The channel step tables match the ids the references name, in the reference dependency order."
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:90",
+          ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:1026-1035",
+          ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts:1015-1018"
+        ],
+        "gateClass": "hard",
+        "protocolId": "spec_code",
+        "status": "partial",
+        "summary": "The setup verbs' documented exit table matches SETUP_EXIT and every documented --check form; four claims about that surface drift (R2-P2-001 to R2-P2-004)."
+      }
+    ],
+    "unfinishedCoreProtocols": [
+      "checklist_evidence",
+      "spec_code"
+    ]
+  },
+  "searchCoverage": {
+    "requiredBugClasses": [
+      "first_run_config_preview_disclosure",
+      "secret_error_recovery_guidance",
+      "secret_value_output"
+    ],
+    "covered": [
+      "first_run_config_preview_disclosure",
+      "secret_error_recovery_guidance",
+      "secret_value_output"
+    ],
+    "ruledOut": [
+      "secret_list_value_printing",
+      "secret_store_value_echo",
+      "whatsapp_handshake_token_leak"
+    ],
+    "deferred": [],
+    "blocked": [],
+    "graphCoverageMode": "graph"
+  },
+  "candidateCoverage": {
+    "covered": [
+      "first_run_config_preview_disclosure",
+      "guided_setup_command_validity",
+      "help_parser_exit_code",
+      "help_refusal_control_flow",
+      "secret_error_recovery_guidance",
+      "secret_value_output"
+    ],
+    "ruledOut": [
+      "guided_setup_command_validity",
+      "help_parser_exit_code",
+      "sampled_setup_exit_mapping_mismatch",
+      "secret_list_value_printing",
+      "secret_store_value_echo",
+      "secret_value_output",
+      "unsupported_sampled_setup_commands",
+      "whatsapp_handshake_token_leak"
+    ],
+    "deferred": [
+      "cross_verb_flag_consistency"
+    ],
+    "blocked": [],
+    "byBugClass": {
+      "all_verb_exit_code_consistency": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "cross_verb_flag_consistency": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": true,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "first_run_config_preview_disclosure": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "guided_setup_command_validity": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "help_parser_exit_code": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "help_refusal_control_flow": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "sampled_setup_exit_mapping_mismatch": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "secret_error_recovery_guidance": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "secret_list_value_printing": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "secret_store_value_echo": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "secret_value_output": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "unsupported_sampled_setup_commands": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "whatsapp_handshake_token_leak": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ],
+        "lineages": [
+          "luna"
+        ]
+      }
+    }
+  },
+  "divergenceByLineage": {
+    "deepseek": {
+      "started": [],
+      "completed": [],
+      "failed": [],
+      "overrides": [],
+      "saturatedDirections": [],
+      "remainingFrontier": [],
+      "currentFocus": ""
+    },
+    "glm": {
+      "started": [],
+      "completed": [],
+      "failed": [],
+      "overrides": [],
+      "saturatedDirections": [],
+      "remainingFrontier": [],
+      "currentFocus": ""
+    },
+    "luna": {
+      "started": [],
+      "completed": [],
+      "failed": [],
+      "overrides": [],
+      "saturatedDirections": [],
+      "remainingFrontier": [],
+      "currentFocus": ""
+    }
+  },
+  "ruledOutCandidates": [
+    {
+      "iteration": 1,
+      "id": "SL-002",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts",
+        ".skilled/bin/bots.cjs"
+      ],
+      "bugClass": "guided_setup_command_validity",
+      "disposition": "ruled_out",
+      "rationale": "The sampled setup commands have corresponding parser branches and usage entries.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts:744",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:405",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:531"
+      ],
+      "reason": "Direct comparison with parseArgs, parseChannel, and the command usage text found no unsupported sampled command.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 1,
+      "id": "SL-003",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts",
+        ".skilled/bin/bots.cjs"
+      ],
+      "bugClass": "help_parser_exit_code",
+      "disposition": "ruled_out",
+      "rationale": "The exit values in the inspected help and setup outcome paths match the documented categories.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:89",
+        ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:479",
+        ".skilled/bin/bots.cjs:3315",
+        ".skilled/bin/bots.cjs:3291",
+        ".skilled/bin/bots.cjs:3315"
+      ],
+      "reason": "No exit-code mismatch was found in the tested help/refusal and setup outcome paths.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-007",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts"
+      ],
+      "bugClass": "secret_value_output",
+      "disposition": "ruled_out",
+      "rationale": "Inspected normal secret operations do not emit stored values.",
+      "evidenceRefs": [
+        ".skilled/bin/bots.cjs:2492",
+        ".skilled/bin/bots.cjs:2528",
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts:886",
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts:904"
+      ],
+      "reason": "Direct reads show secret input and listing do not print the value.",
+      "lineage": "luna"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-008",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts"
+      ],
+      "bugClass": "whatsapp_handshake_token_leak",
+      "disposition": "ruled_out",
+      "rationale": "The error path removes the query and scrubs both token spellings.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:623",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:641",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:647"
+      ],
+      "reason": "Direct source inspection shows the handshake error omits the query and redacts token copies.",
+      "lineage": "luna"
+    }
+  ]
+}

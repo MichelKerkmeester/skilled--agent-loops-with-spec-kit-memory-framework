@@ -1,0 +1,100 @@
+$ git rev-parse --short HEAD -> 6e77014ed00; the four transports and the drain are as committed
+$ npx vitest run tests/channel-transports.vitest.ts -t "channel history"
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+ ❯ |process| tests/channel-transports.vitest.ts (58 tests | 4 failed | 54 skipped) 15087ms
+     × telegram 3339ms
+     × slack 3950ms
+     × signal 4491ms
+     × whatsapp 3306ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/channel-transports.vitest.ts > channel history: a second message carries the first and its reply > telegram
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ expectFollowUp tests/channel-transports.vitest.ts:3923:83
+    3921|   const reply = prompt.indexOf('<bot> ANSWER-ONE');
+    3922|   const second = prompt.indexOf('SECOND-MSG-2');
+    3923|   expect(prompt.split('\n').filter((line) => line.startsWith('<human> …
+       |                                                                                   ^
+    3924|   expect(first).toBeGreaterThan(-1);
+    3925|   expect(reply).toBeGreaterThan(first);
+ ❯ tests/channel-transports.vitest.ts:3950:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |process| tests/channel-transports.vitest.ts > channel history: a second message carries the first and its reply > slack
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ expectFollowUp tests/channel-transports.vitest.ts:3923:83
+    3921|   const reply = prompt.indexOf('<bot> ANSWER-ONE');
+    3922|   const second = prompt.indexOf('SECOND-MSG-2');
+    3923|   expect(prompt.split('\n').filter((line) => line.startsWith('<human> …
+       |                                                                                   ^
+    3924|   expect(first).toBeGreaterThan(-1);
+    3925|   expect(reply).toBeGreaterThan(first);
+ ❯ tests/channel-transports.vitest.ts:3971:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |process| tests/channel-transports.vitest.ts > channel history: a second message carries the first and its reply > signal
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ expectFollowUp tests/channel-transports.vitest.ts:3923:83
+    3921|   const reply = prompt.indexOf('<bot> ANSWER-ONE');
+    3922|   const second = prompt.indexOf('SECOND-MSG-2');
+    3923|   expect(prompt.split('\n').filter((line) => line.startsWith('<human> …
+       |                                                                                   ^
+    3924|   expect(first).toBeGreaterThan(-1);
+    3925|   expect(reply).toBeGreaterThan(first);
+ ❯ tests/channel-transports.vitest.ts:3993:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |process| tests/channel-transports.vitest.ts > channel history: a second message carries the first and its reply > whatsapp
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ expectFollowUp tests/channel-transports.vitest.ts:3923:83
+    3921|   const reply = prompt.indexOf('<bot> ANSWER-ONE');
+    3922|   const second = prompt.indexOf('SECOND-MSG-2');
+    3923|   expect(prompt.split('\n').filter((line) => line.startsWith('<human> …
+       |                                                                                   ^
+    3924|   expect(first).toBeGreaterThan(-1);
+    3925|   expect(reply).toBeGreaterThan(first);
+ ❯ tests/channel-transports.vitest.ts:4029:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 54 skipped (58)
+   Start at  18:42:29
+   Duration  18.82s (transform 1.90s, setup 0ms, import 3.65s, tests 15.09s, environment 0ms)
+
+(the run failed: 4 failed above; no exit line kept, the pipe ends in a grep filter)

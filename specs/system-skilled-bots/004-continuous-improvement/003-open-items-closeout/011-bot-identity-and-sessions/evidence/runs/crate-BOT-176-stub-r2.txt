@@ -1,0 +1,37 @@
+## Verdict: PASS (VARIANT=stub, one run)
+
+The screen ran detached in tmux `c011r2-176-stub` (clean env, own socket), the block printed `world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.uFd95JyHqM`, the tab bar line `1 Activity` appeared, and all five turns were played with tmux send-keys plus a capture after each.
+
+### Turn by turn
+
+| Turn | Expected | Seen | Quote from the capture |
+|---|---|---|---|
+| 1 empty title (`Esc`, wait, `t`, `Enter` empty) | `bots: chat --rename needs a title` | yes | `│ │ bots: chat --rename needs a title` on the row above `❯ Enter to type` |
+| 2 81 x characters | `bots: title-too-long: 81 of 80 characters` | yes | `bots: title-too-long: 81 of 80 characters` (the typed line read `title: xxxx…_ · Enter rename`) |
+| 3 `login zq-planted-7781abc` | row starts `bots: title-secret`, pane rule `helper · Plan the release notes for Friday · 2 messages` | yes, both | `bots: title-secret: title holds a literal of key vault:pb-token` (secret not echoed). Pane rule still `╭─ helper · Plan the release notes for Friday · 2 messages ──…` |
+| 4 `b` → `pb-plain` → `Enter`, `t`, `x`, `Enter` | `bots: conversation-missing: pb-plain` | yes | picker showed `❯ pb-plain`, pane became `╭─ pb-plain · 0 messages ──`, then `bots: conversation-missing: pb-plain` |
+| 5 `Ctrl+D` twice, `"$W/pbots" chat pb-chat --list` | `pb-chat` line ends `  Plan the release notes for Friday` | yes | `pb-chat  cli  2026-12-06T08:31:21Z  Plan the release notes for Friday` with `list: exit=0` |
+
+Expected block: four refusal lines in turn order, all present, each in the turn it belonged to. No `Renamed` toast anywhere (`grep -rn "Renamed"` over every capture: no match). Titles never changed: the pane rule held `helper · Plan the release notes for Friday · 2 messages` through turns 1 to 3, and the CLI list still held `Plan the release notes for Friday` after turn 4's `x` rename attempt on `pb-plain`.
+
+### Block and environment
+
+`Finished \`release\` profile [optimized] target(s) in 0.14s` / `exit=0`; `enable pb-chat: exit=0`, `enable pb-hal: exit=0`, `enable pb-plain: exit=0`; `chat: exit=0`; `bots: secret pb-token stored (file)` / `secret: exit=0`. No `child-write-refused` and no `exit=3` in any capture, so no SKIP blocker arose.
+
+### External variant
+
+Not run. This was the stub variant per the task. The stub executor did land a reply in the world: `[executor-audit] child stdout 10 bytes, not echoed`, `helper › stub done`, and the transcript held `• stub done` under `helper · now`, which is why the pane read `2 messages`.
+
+### One observation (not a scenario failure)
+
+`Ctrl+D` did not quit on presses spaced ~2 s apart, three of them; the help text for that row reads `Press twice to leave the screen, the second press quits` (`keys/shell.rs:174`). Two presses 0.25 s apart quit immediately. The scenario only says "press `Ctrl+D` twice", and with two quick presses it behaved as written.
+
+### Harness state
+
+My tmux server was killed (`no server running on /private/tmp/tmux-501/c011r2-176-stub`); the world was removed with `clean-path.sh` (`clean exit=0`, path gone); I did not run the scenario's cleanup block; `git status --short` in the repo is empty, so no repository file was touched.
+
+### Files in `$R` (`.skilled/skills/.state/vibe-runs/c011/176-stub-r2-run`)
+
+`block.sh`, `startup.txt`, `esc-rest.txt`, `turn-1-prompt.txt`, `turn-1.txt`, `turn-2-typed.txt`, `turn-2.txt`, `turn-3-typed.txt`, `turn-3.txt`, `turn-4-picker.txt`, `turn-4-picker-sel.txt`, `turn-4-selected.txt`, `turn-4-typed.txt`, `turn-4.txt`, `exit1.txt`, `exit2.txt`, `exit3.txt`, `after-exit.txt`, `turn-5.txt`, `final.txt`.
+
+Nothing is the operator's to do for this run.

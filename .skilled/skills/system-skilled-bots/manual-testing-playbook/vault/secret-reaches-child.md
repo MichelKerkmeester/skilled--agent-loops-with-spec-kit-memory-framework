@@ -1,7 +1,7 @@
 ---
 title: "BOT-054 -- A named secret reaches the child environment and the record names it"
 description: "This scenario proves that `secrets:` names one store entry, that the runner resolves the name before dispatch, that the value reaches the child environment only under `SKILLED_BOT_SECRET_<NAME>`, that `posture.secretsUsed` records the names and never the values, that a name the store does not hold is refused `secret-unknown` with exit 4, and that a name outside the grammar is refused `secret-name-invalid` at parse time."
-version: 1.0.1.0
+version: 1.0.3.0
 ---
 
 # BOT-054 -- A named secret reaches the child environment and the record names it
@@ -26,7 +26,7 @@ A child started without the value it was promised fails in a way that looks like
 - Real user request: `Give my bot its token, show me it arrived, and show me the record names the token without holding it.`
 - Prompt: `Give my bot its token, show me it arrived, and show me the record names the token without holding it.`
 - Expected execution process: build the world with three bots, store a value, run the bot that names it, read the receipt's environment and the record, run the bot naming an absent secret, then run the bot with a malformed name.
-- Expected signals: the first run exits 0, the receipt carries `SKILLED_BOT_SECRET_PB_TOKEN` with the value, the record's `posture.secretsUsed` reads `["PB_TOKEN"]`, the absent name exits 4 with `secret-unknown` and the malformed name is refused `secret-name-invalid`.
+- Expected signals: the first run exits 0, the receipt carries `SKILLED_BOT_SECRET_PB_TOKEN` with the value, the record's `posture.secretsUsed` reads `["pb-token"]`, the absent name exits 4 with `secret-unknown` and the malformed name is refused `secret-name-invalid`.
 - Desired user-visible outcome: the operator sees the value arrive, the record name it and two refusals that started no child.
 - Pass/fail: PASS if the value arrives under the prefixed key, the record names it without the value, and both refusals fire. FAIL if the value is absent, the record holds the value, an absent name dispatches or a malformed name parses.
 
@@ -38,7 +38,7 @@ A child started without the value it was promised fails in a way that looks like
 
 - Prompt: `Give my bot its token, show me it arrived, and show me the record names the token without holding it.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. The stub writes the environment it received to `$HOME/stub-receipts/<run id>.json`, which is how the prefixed key is read without a model.
 
@@ -55,19 +55,19 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
-mkdir -p "$W/checkout/bots" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
+mkdir -p "$W/checkout/bots/pb-token" "$W/checkout/bots/pb-absent" "$W/checkout/bots/pb-badname" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
 printf '{"identity": "local/bots-playbook", "stateRoot": "%s"}\n' "$W/state" > "$W/checkout/bots/config.json"
-printf -- '---\nid: pb-token\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\nsecrets: [PB_TOKEN]\n---\nUse the token.\n' > "$W/checkout/bots/pb-token/BOT.md"
-printf -- '---\nid: pb-absent\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\nsecrets: [PB_ABSENT]\n---\nUse the token.\n' > "$W/checkout/bots/pb-absent/BOT.md"
-printf -- '---\nid: pb-badname\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\nsecrets: ["PB TOKEN"]\n---\nUse the token.\n' > "$W/checkout/bots/pb-badname/BOT.md"
+printf -- '---\nid: pb-token\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\nsecrets: pb-token\n---\nUse the token.\n' > "$W/checkout/bots/pb-token/BOT.md"
+printf -- '---\nid: pb-absent\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\nsecrets: pb-absent\n---\nUse the token.\n' > "$W/checkout/bots/pb-absent/BOT.md"
+printf -- '---\nid: pb-badname\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\nsecrets: PB TOKEN\n---\nUse the token.\n' > "$W/checkout/bots/pb-badname/BOT.md"
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook add -A
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook commit -q --no-verify -m "three bots"
 pbots() { HOME="$W/acct" PATH="$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" "$NODE" "$BOTS_CLI" "$@" --repo "$W/checkout" --skilled-tree "$W/skilled"; }
-secrets() { "$NODE" -e 'const fs=require("fs"),p=require("path");for(const d of process.argv.slice(1))for(const f of fs.readdirSync(d)){const r=JSON.parse(fs.readFileSync(p.join(d,f),"utf8"));console.log([r.identity.runId,r.identity.botId,JSON.stringify(r.posture&&r.posture.secretsUsed??null)].join(" | "))}' "$W"/state/*/records; }
+secrets() { "$NODE" -e 'const fs=require("fs"),p=require("path");for(const d of process.argv.slice(1))for(const f of fs.readdirSync(d)){const r=JSON.parse(fs.readFileSync(p.join(d,f),"utf8"));console.log([r.identity.runId,r.identity.botId,JSON.stringify((r.posture&&r.posture.secretsUsed)??null)].join(" | "))}' "$W"/state/*/records; }
 # 2. Turn 1: store the value.
-printf 'tok-9f2c41ab\n' | pbots secret set PB_TOKEN --store file; echo "exit=$?"
+printf 'tok-9f2c41ab\n' | pbots secret set pb-token --store file; echo "exit=$?"
 # 3. Turn 2: run the bot that names it.
 pbots run pb-token; echo "exit=$?"
 # 4. Turn 3: read the environment the child received.
@@ -79,14 +79,14 @@ grep -c 'tok-9f2c41ab' "$W"/state/*/records/*.json
 pbots run pb-absent; echo "exit=$?"
 # 7. Turn 6: a name outside the grammar is refused at parse time.
 pbots run pb-badname; echo "exit=$?"
-pbots check | grep -c 'secret-name-invalid'
+"$NODE" "$REPO_ROOT/.skilled/skills/system-skilled-bots/scripts/bot-check.cjs" "$W/checkout" | grep -c 'secret-name-invalid'
 # Last. Remove the throwaway world.
 rm -rf "$W" && unset -f pbots secrets
 ```
 
 ### Turn 1 -- the value is stored
 
-- Expected: a line naming `PB_TOKEN` and its backend, then `exit=0`.
+- Expected: `bots: secret pb-token stored (file)`, then `exit=0`.
 
 ### Turn 2 -- the run completes
 
@@ -98,24 +98,24 @@ rm -rf "$W" && unset -f pbots secrets
 
 ### Turn 4 -- the record names the secret and holds no value
 
-- Expected: one record line whose `posture.secretsUsed` reads `["PB_TOKEN"]`.
+- Expected: one record line whose `posture.secretsUsed` reads `["pb-token"]`.
 - Expected: `grep -c 'tok-9f2c41ab'` over the records prints `0`.
 
 ### Turn 5 -- an absent name is refused before dispatch
 
-- Expected: `bots: pb-absent refused before dispatch (secret-unknown): PB_ABSENT is not stored, run bots secret set PB_ABSENT` and `exit=4`, with no receipt written for `pb-absent`.
+- Expected: `bots: pb-absent refused before dispatch (secret-unknown): pb-absent is not stored, run bots secret set pb-absent` and `exit=4`, with no receipt written for `pb-absent`.
 
 ### Turn 6 -- a malformed name is refused at parse time
 
-- Expected: `bots: secret-name-invalid` and `exit=4` on the run, and `grep -c 'secret-name-invalid'` over the checker printing `1`.
+- Expected: `bots: pb-badname refused before dispatch (definition-malformed): secret-name-invalid` and `exit=4` on the run, and `grep -c 'secret-name-invalid'` over the checker printing `1`.
 
 ### Expected
 
 - `exit=0` on the store and on the run.
 - One prefixed key in the child environment and no other.
-- `["PB_TOKEN"]` on the record and no value anywhere in the records.
-- `secret-unknown` with the detail `PB_ABSENT is not stored, run bots secret set PB_ABSENT` and `exit=4` on the absent name.
-- `bots: secret-name-invalid` and one checker line on the malformed name.
+- `["pb-token"]` on the record and no value anywhere in the records.
+- `secret-unknown` with the detail `pb-absent is not stored, run bots secret set pb-absent` and `exit=4` on the absent name.
+- `bots: pb-badname refused before dispatch (definition-malformed): secret-name-invalid` and one checker line on the malformed name.
 
 ### Evidence
 
@@ -157,7 +157,7 @@ The store line, the run line with its exit, the receipt environment line, the re
 | `.skilled/skills/system-skilled-bots/runtime/lib/run-record.ts` | Writes `posture.secretsUsed` |
 | `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor` | Writes the environment it received to a receipt |
 
-The `secrets:` key is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md:150]. The resolution and its refusal are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md:151]. The prefixed key is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md:152]. The record field is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md:153].
+The `secrets:` key is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md:153]. The resolution and its refusal are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md:154]. The prefixed key is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md:155]. The record field is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md:156].
 
 ---
 

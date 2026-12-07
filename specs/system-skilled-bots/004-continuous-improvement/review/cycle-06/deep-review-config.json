@@ -1,0 +1,176 @@
+{
+  "topic": "Review: system-skilled-bots runtime logic under failure: state-root locking and atomic writes, the request queue, drain and answer paths, run and result records, routines and the cron translator in .skilled/skills/system-skilled-bots/runtime/lib and .skilled/bin/bots.cjs",
+  "sessionId": "2026-12-04T05:10:00Z",
+  "parentSessionId": null,
+  "lineageMode": "new",
+  "generation": 1,
+  "continuedFromRun": null,
+  "migrationWindowEndsAt": "",
+  "maxIterations": 1,
+  "convergenceThreshold": 0.1,
+  "antiConvergence": {
+    "minIterations": 1,
+    "convergenceMode": "default",
+    "depthMode": "default",
+    "stopPolicy": "fail-closed",
+    "divergent": {}
+  },
+  "expansiveDepth": {
+    "maxDepth": 3,
+    "maxChildrenPerNode": 6,
+    "budgetSplit": {
+      "depth1": 0.5,
+      "depth2": 0.35,
+      "depth3": 0.15
+    },
+    "maxFrontierNodes": null
+  },
+  "stuckThreshold": 2,
+  "maxDurationMinutes": 120,
+  "maxToolCallsPerIteration": 24,
+  "maxMinutesPerIteration": 10,
+  "progressiveSynthesis": false,
+  "specFolder": "specs/system-skilled-bots/004-continuous-improvement",
+  "createdAt": "2026-12-04T05:10:00Z",
+  "status": "initialized",
+  "releaseReadinessState": "in-progress",
+  "executionMode": "auto",
+  "executor": {
+    "kind": "native",
+    "model": null,
+    "reasoningEffort": null,
+    "serviceTier": null,
+    "sandboxMode": null,
+    "timeoutSeconds": 900
+  },
+  "mode": "review",
+  "reviewTarget": "system-skilled-bots runtime logic under failure: state-root locking and atomic writes, the request queue, drain and answer paths, run and result records, routines and the cron translator in .skilled/skills/system-skilled-bots/runtime/lib and .skilled/bin/bots.cjs",
+  "reviewTargetType": "files",
+  "reviewDimensions": [
+    "correctness",
+    "security",
+    "traceability",
+    "maintainability"
+  ],
+  "reviewFocus": "Correctness under failure only. Find: state-root lock races (read-modify-write by two processes, a lock not released on an exception path, check-then-act gaps); crash recovery (a run killed mid-write leaving a half file, a torn last JSONL line that makes a reader throw or drop all rows, writes without temp-then-rename, a stale lock from a dead pid that blocks forever or is stolen from a live owner); idempotency of enqueue, drain and answer (same key enqueued twice, an item claimed twice or lost if killed between claim and record, an answer applied twice); clock and timezone edges in schedules and routines (DST gap or repeat, UTC versus local day, clock going backwards, cron that never fires or fires twice). Already fixed in cycle 01, do not repeat: producer-owned enqueue sources, malformed drained id, cross-checkout drain, resume key namespace, recycled pid sidecar, chain-lock timeout. The Rust crate is out of scope. Report only defects with file, line and the failing sequence.",
+  "severityThreshold": "P2",
+  "crossReference": {
+    "core": [
+      "spec_code",
+      "checklist_evidence"
+    ],
+    "overlay": [
+      "skill_agent",
+      "agent_cross_runtime",
+      "feature_catalog_code",
+      "playbook_capability"
+    ]
+  },
+  "qualityGateThreshold": true,
+  "runtimeCapabilityResolver": ".skilled/skills/system-deep-loop/deep-review/scripts/runtime-capabilities.cjs",
+  "reducerScriptPath": ".skilled/skills/system-deep-loop/runtime/scripts/reduce-state.cjs",
+  "fileProtection": {
+    "deep-review-config.json": "immutable",
+    "deep-review-state.jsonl": "append-only",
+    "deep-review-findings-registry.json": "auto-generated",
+    "deep-review-strategy.md": "mutable",
+    "deep-review-dashboard.md": "auto-generated",
+    ".deep-review-pause": "operator-controlled",
+    "review-report.md": "mutable",
+    "review-report-v*.md": "write-once",
+    "iteration-*.md": "write-once"
+  },
+  "reducer": {
+    "enabled": true,
+    "inputs": [
+      "latestJSONLDelta",
+      "newIterationFile",
+      "priorReducedState"
+    ],
+    "outputs": [
+      "findingsRegistry",
+      "dashboardMetrics",
+      "strategyUpdates"
+    ],
+    "metrics": [
+      "dimensionsCovered",
+      "findingsBySeverity",
+      "openFindings",
+      "resolvedFindings",
+      "convergenceScore"
+    ]
+  },
+  "_optimizerManaged": {
+    "description": "Fields managed by the offline loop optimizer (042.004). See optimizer-manifest.json for the canonical tunable/locked field registry.",
+    "manifestPath": ".skilled/skills/system-spec-kit/runtime/cli/optimizer/optimizer-manifest.json",
+    "tunableFields": [
+      "convergenceThreshold",
+      "stuckThreshold",
+      "maxIterations"
+    ],
+    "lockedFields": [
+      "lineageMode",
+      "reducer",
+      "fileProtection",
+      "sessionId",
+      "mode",
+      "reviewDimensions",
+      "antiConvergence.convergenceMode",
+      "antiConvergence.depthMode",
+      "antiConvergence.stopPolicy"
+    ],
+    "promotionMode": "advisory-only"
+  },
+  "resource_map_present": false,
+  "reviewScopeFiles": [
+    ".skilled/bin/bots.cjs",
+    ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
+    ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+    ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+    ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts",
+    ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
+    ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts",
+    ".skilled/skills/system-skilled-bots/runtime/lib/result-ledger.ts",
+    ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts",
+    ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts",
+    ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts",
+    ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts",
+    ".skilled/skills/system-skilled-bots/runtime/lib/chain.ts",
+    ".skilled/skills/system-skilled-bots/runtime/lib/activity.ts",
+    ".skilled/skills/system-skilled-bots/runtime/lib/run-history.ts"
+  ],
+  "stopPolicy": "max-iterations",
+  "fanout": {
+    "executors": [
+      {
+        "kind": "cli-pi",
+        "model": "deepseek-v4.1-flash-1017",
+        "reasoningEffort": "max",
+        "label": "deepseek",
+        "count": 1,
+        "iterations": 1
+      },
+      {
+        "kind": "cli-pi",
+        "model": "glm-5.3-flash",
+        "reasoningEffort": "max",
+        "label": "glm",
+        "count": 1,
+        "iterations": 1
+      },
+      {
+        "kind": "cli-codex",
+        "model": "gpt-6-luna",
+        "reasoningEffort": "xhigh",
+        "serviceTier": "fast",
+        "label": "luna",
+        "count": 1,
+        "iterations": 1
+      }
+    ],
+    "concurrency": 3
+  },
+  "resource_map": {
+    "emit": true
+  }
+}

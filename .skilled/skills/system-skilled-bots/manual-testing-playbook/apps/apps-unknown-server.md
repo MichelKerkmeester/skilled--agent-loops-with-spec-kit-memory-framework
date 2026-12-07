@@ -1,7 +1,7 @@
 ---
 title: "BOT-052 -- An unknown app name is refused by name and the checker fails on it"
 description: "This scenario proves that a declared name which is not a `manual_call_templates[].name` is refused `apps-unknown-server` with every unknown name in the detail, that the checker reports it as a hard invariant with one `FAIL:` line and exit 1, that a non-list or an empty-string entry is refused `apps-invalid`, and that a run with no worktree declaring apps is refused `apps-unenforceable`."
-version: 1.0.0.0
+version: 1.0.2.0
 ---
 
 # BOT-052 -- An unknown app name is refused by name and the checker fails on it
@@ -38,7 +38,7 @@ A name the config does not hold is a typo the operator will not find by reading 
 
 - Prompt: `I typed the server names wrong. Show me every name you cannot find, and show me the checker catches it before the bot runs.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. Every bot here is refused before dispatch, so no executor starts at all.
 
@@ -53,7 +53,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
-mkdir -p "$W/checkout/bots" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
+mkdir -p "$W/checkout/bots/pb-typo" "$W/checkout/bots/pb-scalar" "$W/checkout/bots/pb-blank" "$W/checkout/bots/pb-shared" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
 printf '{"identity": "local/bots-playbook", "stateRoot": "%s"}\n' "$W/state" > "$W/checkout/bots/config.json"
@@ -68,62 +68,64 @@ pbots() { HOME="$W/acct" PATH="$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" "$NOD
 # 2. Turn 1: run the bot with two unknown names.
 pbots run pb-typo; echo "exit=$?"
 # 3. Turn 2: run the checker, which reports the same problem without a run.
-pbots check; echo "exit=$?"
-pbots check | grep -c '^FAIL:'
+"$NODE" "$REPO_ROOT/.skilled/skills/system-skilled-bots/scripts/bot-check.cjs" "$W/checkout"; echo "exit=$?"
+"$NODE" "$REPO_ROOT/.skilled/skills/system-skilled-bots/scripts/bot-check.cjs" "$W/checkout" | grep -c '^FAIL: apps-unknown-server'
 # 4. Turn 3: run the bot whose apps is a scalar.
 pbots run pb-scalar; echo "exit=$?"
 # 5. Turn 4: run the bot whose apps holds an empty string.
 pbots run pb-blank; echo "exit=$?"
 # 6. Turn 5: run the shared bot that declares apps.
 pbots run pb-shared; echo "exit=$?"
-# 7. Turn 6: no run record was written for any of the four.
-ls "$W"/state/*/records 2>&1
+# 7. Turn 6: each refusal wrote a record naming its cause, and no child started.
+"$NODE" -e 'const fs=require("fs"),p=require("path");for(const d of process.argv.slice(1))for(const f of fs.readdirSync(d)){const r=JSON.parse(fs.readFileSync(p.join(d,f),"utf8"));console.log([r.identity.botId,String(r.exit.reason),String(r.exit.refusal&&r.exit.refusal.cause)].join(" | "))}' "$W"/state/*/records
+ls "$W/acct/stub-receipts" 2>&1
 # Last. Remove the throwaway world.
 rm -rf "$W" && unset -f pbots
 ```
 
 ### Turn 1 -- both unknown names are reported
 
-- Expected: `bots: apps-unknown-server` and `exit=4`, with the detail naming both `notse` and `serach`.
+- Expected: `bots: pb-typo refused before dispatch (apps-refused): apps-unknown-server: notse, serach` and `exit=4`.
 
 ### Turn 2 -- the checker fails on the same problem
 
-- Expected: `exit=1` and one `FAIL:` line naming `apps-unknown-server`.
-- Expected: `grep -c '^FAIL:'` prints `1`.
+- Expected: `exit=1` and one `FAIL: apps-unknown-server` line naming `notse` and `serach`.
+- Expected: `grep -c '^FAIL: apps-unknown-server'` prints `1`.
 
 ### Turn 3 -- a scalar is refused
 
-- Expected: `bots: apps-invalid` and `exit=4`.
+- Expected: `bots: pb-scalar refused before dispatch (definition-malformed): apps-invalid` and `exit=4`.
 
 ### Turn 4 -- an empty string entry is refused
 
-- Expected: `bots: apps-invalid` and `exit=4`.
+- Expected: `bots: pb-blank refused before dispatch (definition-malformed): apps-invalid` and `exit=4`.
 
 ### Turn 5 -- a shared run declaring apps is refused
 
-- Expected: `bots: apps-unenforceable` and `exit=4`.
+- Expected: `bots: pb-shared refused before dispatch (apps-unenforceable): apps is declared and isolation is shared, so a filtered config needs a worktree` and `exit=4`.
 
-### Turn 6 -- nothing was dispatched
+### Turn 6 -- no child started
 
-- Expected: `ls` reporting no such file, because every bot was refused before dispatch.
+- Expected: four record lines, one per bot, each naming its refusal cause: `apps-refused` for `pb-typo`, `definition-malformed` for `pb-scalar` and `pb-blank`, and `apps-unenforceable` for `pb-shared`.
+- Expected: `ls` reporting no such file for the receipt folder, because no child started.
 
 ### Expected
 
 - Both unknown names in one refusal with exit 4.
-- One `FAIL:` line and exit 1 from the checker.
+- One `FAIL: apps-unknown-server` line and exit 1 from the checker.
 - `apps-invalid` on the scalar and on the empty string.
 - `apps-unenforceable` on the shared run.
-- No run record for any of the four.
+- Four run records naming their causes, and no child started.
 
 ### Evidence
 
-The unknown-name refusal with its exit, the checker output with its exit and its `FAIL:` count, both `apps-invalid` refusals, the `apps-unenforceable` refusal and the empty records listing.
+The unknown-name refusal with its exit, the checker output with its exit and its `FAIL:` count, both `apps-invalid` refusals, the `apps-unenforceable` refusal and the four record lines with the empty receipt listing.
 
 ### Pass / Fail
 
 - **Pass**: both names appear in the refusal, the checker exits 1 with one `FAIL:` line, both malformed values are refused and the shared run is refused.
-- **Fail**: one name is reported, the checker exits 0, a malformed value runs, the shared run dispatches or a record is written.
-- **Skip**: only when `node` or `git` is unavailable, or when the `check` verb is missing from the CLI's verb table, naming the missing verb and phase 007 as the blocker.
+- **Fail**: one name is reported, the checker exits 0, a malformed value runs, the shared run dispatches or a child starts.
+- **Skip**: only when `node` or `git` is unavailable, or when the checker script is missing, naming the missing script and phase 007 as the blocker.
 
 ### Failure Triage
 
@@ -150,10 +152,10 @@ The unknown-name refusal with its exit, the checker output with its exit and its
 
 | File | Role |
 |---|---|
-| `.skilled/bin/bots.cjs` | Owns the run and check verbs |
+| `.skilled/bin/bots.cjs` | Owns the run verb |
 | `.skilled/skills/system-skilled-bots/runtime/lib/definition.ts` | Parses `apps` and refuses `apps-invalid` |
-| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/utcp.ts` | Resolves the names against the repository config |
-| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/checker.ts` | Reports `apps-unknown-server` as a hard invariant |
+| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/apps.ts` | Resolves the names against the repository config |
+| `$REPO_ROOT/.skilled/skills/system-skilled-bots/scripts/bot-check.cjs` | Reports `apps-unknown-server` as a hard invariant |
 
 The unknown-name refusal is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/spec.md:162]. The checker invariant is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/spec.md:166]. The two dispatch refusals are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/spec.md:172].
 

@@ -1,0 +1,11 @@
+# setup: pbots run digest
+[executor-audit] child stdout 10 bytes, not echoed
+bots: digest run 20261129T183005Z-c30635bf completed
+$ bots skill propose <run-id>
+# ran: pbots skill propose 20261129T183005Z-c30635bf
+bots: proposal for skill digest written at proposals/20261129T183005Z-c30635bf
+exit=0
+$ bots answer <item-id> confirm
+# ran: pbots answer 20261129T183005Z-c30635bf confirm
+bots: item 20261129T183005Z-c30635bf answered; skill-proposal review recorded
+exit=0

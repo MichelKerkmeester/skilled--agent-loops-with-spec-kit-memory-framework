@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "botId": "hello",
+  "conversations": [
+    {"conversationId": "standup", "lastMessageAt": "2026-11-25T21:10:00.000Z"},
+    {"conversationId": "hello", "lastMessageAt": "2026-11-25T21:04:00.000Z"}
+  ]
+}

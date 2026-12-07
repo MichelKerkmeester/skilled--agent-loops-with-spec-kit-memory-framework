@@ -1,0 +1,60 @@
+# setup: a three-line stand-in executor prints one [REMEMBER] line, because the shipped stub prints none
+# setup: cat > "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.xZOR21rR9H/fakebin/codex" <<'SH'
+#!/bin/sh
+cat > /dev/null
+printf "[REMEMBER] reference The release notes ship on Friday.\n"
+SH
+# setup: chmod 755 "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.xZOR21rR9H/fakebin/codex"
+# setup: mkdir -p bots/writer
+# setup: cat > bots/writer/BOT.md <<'BOT'
+---
+id: writer
+trigger: {kind: manual}
+runtime: {kind: cli-codex}
+isolation: shared
+delivery: local-only
+memory: true
+---
+Draft the text you are asked for. When you learn a lasting fact about the team, print it on one line as [REMEMBER] <type> <fact>, where the type is user, general, feedback or reference.
+BOT
+$ bots enable writer
+# ran: pbots enable writer
+bots: warning: no installed schedule found for writer; only the run-layer switch applies. If a schedule should exist, check bots/config.json stateRoot and XDG_STATE_HOME
+bots: writer no longer disabled
+exit=0
+$ bots chat writer --message "Draft the Friday update."
+# ran: pbots chat writer --message "Draft the Friday update."
+· writer · working…
+[executor-audit] child stdout 55 bytes, not echoed
+writer › [REMEMBER] reference The release notes ship on Friday.
+exit=0
+$ bots chat writer --message "Make it shorter."
+# ran: pbots chat writer --message "Make it shorter."
+· writer · working…
+[executor-audit] child stdout 55 bytes, not echoed
+writer › [REMEMBER] reference The release notes ship on Friday.
+exit=0
+$ bots remember "The Friday update goes to the whole team." --bot writer
+# ran: pbots remember "The Friday update goes to the whole team." --bot writer
+bots: entry 1 in /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.xZOR21rR9H/state/local%2Fbots-guide/memory/writer.md (1 of 60 entries, 103 of 3600 bytes)
+exit=0
+$ bots remember --list --bot writer
+# ran: pbots remember --list --bot writer
+bots: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.xZOR21rR9H/state/local%2Fbots-guide/memory/writer.md (1 of 60 entries, 103 of 3600 bytes)
+	044c0b57	general	2026-12-02	michelkerkmeester	bots remember	The Friday update goes to the whole team.
+exit=0
+$ bots inbox
+# ran: pbots inbox
+open	20261202T191914Z-53d44dc9	memory-proposals	post	kind	-	created 2026-12-02T19:19:15.461Z	expires 2026-12-09T19:19:15.461Z
+	Remember this fact for writer: The release notes ship on Friday.
+	- confirm
+	- reject
+open	20261202T191915Z-e570415f	memory-proposals	post	kind	-	created 2026-12-02T19:19:16.220Z	expires 2026-12-09T19:19:16.220Z
+	Remember this fact for writer: The release notes ship on Friday.
+	- confirm
+	- reject
+exit=0
+$ bots answer <item-id> confirm
+# ran: pbots answer 20261202T191914Z-53d44dc9 confirm
+bots: item 20261202T191914Z-53d44dc9 answered; memory-proposal review recorded
+exit=0

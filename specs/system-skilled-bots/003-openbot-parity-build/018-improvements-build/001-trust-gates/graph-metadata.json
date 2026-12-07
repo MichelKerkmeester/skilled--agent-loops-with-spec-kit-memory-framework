@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/001-trust-gates",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/001-trust-gates",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "trust gates",
+      "phase 1 trust gates",
+      "roster gate and untrusted prompts",
+      "trust gates plan",
+      "trust gates tasks",
+      "trust gates acceptance criteria",
+      "trust gates goal",
+      "trust gates implementation summary"
+    ],
+    "key_topics": [
+      "trust",
+      "gates",
+      "phase",
+      "roster",
+      "gate",
+      "untrusted",
+      "prompts",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/channel-link.vitest.ts",
+      ".skilled/crates/bots-tui/tests/answer_flow.rs",
+      "specs/system-skilled-bots/003-openbot-parity-build/contracts/prompt-sections.md",
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+      "evidence/review.md",
+      "runtime/lib/README.md",
+      "tests/README.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-signal.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "channel-link.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts",
+        "source": "derived"
+      },
+      {
+        "name": "dispatch.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts",
+        "source": "derived"
+      },
+      {
+        "name": "channel-link.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/channel-link.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "answer_flow.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/tests/answer_flow.rs",
+        "source": "derived"
+      },
+      {
+        "name": "prompt-sections.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/contracts/prompt-sections.md",
+        "source": "derived"
+      },
+      {
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "runtime/lib/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "channel-telegram.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts",
+        "source": "derived"
+      },
+      {
+        "name": "channel-slack.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts",
+        "source": "derived"
+      },
+      {
+        "name": "channel-whatsapp.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts",
+        "source": "derived"
+      },
+      {
+        "name": "channel-signal.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/channel-signal.ts",
+        "source": "derived"
+      },
+      {
+        "name": "request-record.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Three paths let someone other than the operator shape a run, or let an operator approve unread",
+    "created_at": "2026-11-29T18:40:55Z",
+    "last_save_at": "2026-12-03T16:05:10.794Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:f2d86a7cd781a1496ee5f5d58e6eec3353b8b62547231252ee10d25918bd4809",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "0fd09fe9dc4185910fab2ad2be5a5c1dfd76605ecdc9616fa0d31eb227675b92",
+      "plan.md": "238a254bf61729cffdf364481703be05ddc77b453a7f7e72898af5b1fa3f32cc",
+      "tasks.md": "d9eddaa57927c9e5bc8149b67aaaecbca3cfe240dfb78bac959d6243d019e2b9",
+      "implementation-summary.md": "0152741d0ecf9f1eadadbe5eb845e4b2b29963be5611498f1048a8f9083d07fd"
+    },
+    "last_active_at": null
+  }
+}

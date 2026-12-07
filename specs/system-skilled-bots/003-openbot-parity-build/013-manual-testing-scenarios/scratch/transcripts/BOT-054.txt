@@ -1,0 +1,15 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.qtEomRea7W
+bots: secret pb-token stored (file)
+exit=0
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-token run 20261128T195746Z-ecc020b7 completed
+exit=0
+20261128T195746Z-ecc020b7.json :: SKILLED_BOT_SECRET_PB_TOKEN=tok-9f2c41ab
+20261128T195746Z-ecc020b7 | pb-token | ["pb-token"]
+0
+bots: pb-absent refused before dispatch (secret-unknown): pb-absent is not stored, run bots secret set pb-absent
+exit=4
+bots: pb-badname refused before dispatch (definition-malformed): secret-name-invalid
+exit=4
+1
+block exit=0

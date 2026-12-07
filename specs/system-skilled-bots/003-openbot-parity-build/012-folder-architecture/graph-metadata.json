@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/012-folder-architecture",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/012-folder-architecture",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "folder architecture",
+      "phase 12 folder architecture",
+      "bots skill folder structure",
+      "less unneeded nesting",
+      "folder architecture plan",
+      "move map plan",
+      "folder architecture tasks",
+      "folder architecture acceptance criteria",
+      "folder architecture goal",
+      "folder architecture implementation summary"
+    ],
+    "key_topics": [
+      "folder",
+      "architecture",
+      "phase",
+      "bots",
+      "skill",
+      "structure",
+      "less",
+      "unneeded",
+      "nesting",
+      "plan",
+      "move",
+      "map"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/crates/README.md",
+      ".skilled/skills/system-skilled-bots/runtime/tests/fixtures/osascript-stub.sh",
+      ".skilled/skills/system-skilled-bots/runtime/tests/delivery.vitest.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/fixtures/README.md",
+      ".skilled/crates/bots-tui/README.md",
+      ".github/workflows/bots-runtime.yml",
+      "specs/system-skilled-bots/003-openbot-parity-build/012-folder-architecture/scratch/tree-baseline.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/012-folder-architecture/scratch/gate-baseline.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/012-folder-architecture/scratch/move-map.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/012-folder-architecture/scratch/tree-after.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/decision-record.md",
+      "scratch/move-map.md",
+      "scratch/tree-baseline.md",
+      "scratch/tree-after.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/crates/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "osascript-stub.sh",
+        "kind": "script",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/fixtures/osascript-stub.sh",
+        "source": "derived"
+      },
+      {
+        "name": "delivery.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/delivery.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "bots-runtime.yml",
+        "kind": "config",
+        "path": ".github/workflows/bots-runtime.yml",
+        "source": "derived"
+      },
+      {
+        "name": "tree-baseline.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/012-folder-architecture/scratch/tree-baseline.md",
+        "source": "derived"
+      },
+      {
+        "name": "gate-baseline.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/012-folder-architecture/scratch/gate-baseline.md",
+        "source": "derived"
+      },
+      {
+        "name": "move-map.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/012-folder-architecture/scratch/move-map.md",
+        "source": "derived"
+      },
+      {
+        "name": "tree-after.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/012-folder-architecture/scratch/tree-after.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement Eleven",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Test Files",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Eleven phases each added files where their own plan put them, so the bots skill grew by accretion rather than by a layout",
+    "created_at": "2026-11-28T11:26:16Z",
+    "last_save_at": "2026-11-28T15:57:29.357Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:14b61ef5a122cfc096107103a20857282ef3fe63d1193c4c491d1d7ceb82435d",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "4551a7af64950659b352e376698127b27e482333558475fdd0456718949a0f52",
+      "plan.md": "fff8556fbd066af0e0830837d686a1617f729c9180e91caeed2386d30917f95b",
+      "tasks.md": "1c5e95da13279636f1580b955d7a196fcd8d2ad94014e041bcfdb30d0abacbef",
+      "implementation-summary.md": "0aeaf1f07364c88307832923c0fe50f4ed1ba8ef30bb92057d4eb2fe72be1de2"
+    },
+    "last_active_at": null
+  }
+}

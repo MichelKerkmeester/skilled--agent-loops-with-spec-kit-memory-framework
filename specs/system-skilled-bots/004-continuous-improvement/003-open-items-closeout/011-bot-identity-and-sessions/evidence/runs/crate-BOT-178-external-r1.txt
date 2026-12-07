@@ -1,0 +1,100 @@
+## Verdict: FAIL (turn 4's documented command, as written)
+
+Turns 1 to 3 pass on the screen. Turn 4's expected signal does not hold with the command the scenario prints: that command is a usage error and prints `0`. The underlying claim (the replies are stored under `pb-hal`) does hold when the same CLI is invoked with the id before the flags (4 matches). So the product behaviour is intact and the playbook's turn 4 command line is defective. On the playbook's own rule ("Fail: ... or the count is under 2") this run is a FAIL.
+
+## How it ran
+
+- Detached tmux, own socket `c011-178-external`, `env -i` plus HOME, PATH, TERM, `LLMGATEWAY_API_KEY` (verified inside the pane: `KEY_PRESENT len=48`, no AI variables in the environment).
+- `VARIANT=external`, block copied unchanged into `$R/block.sh` (35 lines, first line `VARIANT="${VARIANT:-stub}"`, last line `cd "$W/checkout" && "$W/pui"`).
+- Block output: `Finished \`release\` profile [optimized] target(s) in 0.11s`, `exit=0`, `world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.UqhSeJq5LR`, `enable pb-chat: exit=0`, `enable pb-hal: exit=0`, `enable pb-plain: exit=0`, then `helper › Hello! How can I help you today?` and `chat: exit=0`.
+- Screen up on `1 Activity`; tab bar `bots   1 Activity   2 Inbox   3 Routines   4 Chat`. No exit 3, no `child-write-refusal` at any point.
+
+## Turn 1: alias address (PASS)
+
+Screen after the reply (`turn-1.txt`):
+
+```
+ ❯ @hal Reply with one short sentence: what is an alias?
+   michelkerkmeester → hal · now
+
+ • An alias is a shortcut name that stands in for another command, value, or identity.
+   hal · now
+```
+
+- Pane rule quoted: ` Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit`
+- Human line reads the text exactly as typed, `@hal` included: yes, `❯ @hal Reply with one short sentence: what is an alias?`
+- Facts line ends `→ hal`: yes, `michelkerkmeester → hal · now` (and while running, the row read `⠸ hal is working… 1s`, bot list `H  hal ◑ … ◑ Working`).
+- Reply facts line starts `hal ·`: yes, `hal · now`.
+- Note: the action's "press Enter" produced no visible change beyond the clock (capture identical to the freshly opened screen apart from `read 0s ago` and `Run ended 8s ago`).
+
+## Turn 2: id address (PASS)
+
+(`turn-2.txt`)
+
+```
+ ❯ @pb-hal Reply with one short sentence: what is an id?
+   michelkerkmeester → hal · now
+
+ • An id is a unique identifier that distinguishes one entity from all others.
+   hal · now
+```
+
+- Facts line ends `→ hal`: yes.
+- Reply facts line starts `hal ·`: yes.
+- Neither reads `pb-hal`: yes. The only `pb-hal` on screen is the text I typed, `❯ @pb-hal Reply with one short sentence: what is an id?`, which is what the draft must be.
+
+## Turn 3: unknown address (PASS)
+
+(`turn-3.txt`)
+
+```
+ ✗ bots: bot-unknown: nobody · Enter send again
+ ❯ @nobody hello
+```
+
+- Notice row reads `bots: bot-unknown: nobody`: yes, the full row is `✗ bots: bot-unknown: nobody · Enter send again`.
+- The draft holds `@nobody hello` again: yes, `❯ @nobody hello`.
+- No new turn lands: yes. The title stayed `helper · Hello · 6 messages` (6 before the turn, 6 after) and the pane still held 3 reply bullets.
+
+## Turn 4: records keep the id (FAIL as written, PASS under the corrected invocation)
+
+Press `Esc`: the footer changed to the normal-mode rule, `Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit`, and the input became `❯ Enter to type`.
+
+The documented command, typed verbatim:
+
+```
+"$W/pbots" chat --transcript --json -- pb-chat | grep -oE '"botId": ?"pb-hal"' | wc -l
+       0
+```
+
+Its output is the bots CLI usage text, not a transcript. The usage line that names the shape, from `turn-4-scrollback.txt` line 35:
+
+```
+  chat <id> [--message <text> | --transcript [--json] | --list [--json]] [--conversation <name>]
+```
+
+and the final line of that output is `       0` (line 149). Re-running it for the exit code: `documented-exit=2` (`turn-4-exitcode.txt`). So the `0` is a usage rejection, not a read of the records, and the expected "count of at least 2" did not appear.
+
+Diagnosis, with two diagnostic commands I ran after the graded step:
+
+- `"$W/pbots" chat pb-chat --transcript --json` exits 0 and writes the transcript; the scenario's own grep against it gives 4 (`"botId": "pb-hal"` four times, file `transcript.json`). The document is `version 1`, `conversationId: "pb-chat"`, 6 messages (3 `role: human`, 3 `role: bot`), and every turn of both addressed lines carries `"botId": "pb-hal"`.
+- Direct CLI with the repo flag before the separator, `node .../bots.cjs chat --transcript --json --repo "$W/checkout" -- pb-chat`, exits 0. So the CLI accepts a `--` followed by the id; what breaks it is the launcher. Block line 83 appends the repo flag after the caller's arguments: `exec env %s "%s" "%s" "$@" --repo "%s"`. With a `--` in the caller's arguments, `--repo` and its value fall after the separator and are parsed as positionals.
+
+Two candidate fixes, neither applied by me (I edited no file): write the turn's command as `chat --transcript --json pb-chat` (no `--`, or id first), or make the launcher put `--repo "$W/checkout"` before `"$@"`.
+
+## External variant: real replies landed
+
+Three real model turns landed, none of them `stub done`: `Hello! How can I help you today?`, `An alias is a shortcut name that stands in for another command, value, or identity.`, `An id is a unique identifier that distinguishes one entity from all others.`. Each run showed the working state (`◑ Working`, `⠸ hal is working… 1s`) and finished at `✓ hal done`; the longest wait to a reply was about 4 seconds of polling, well inside the 120 second allowance.
+
+## Operator notes from this run
+
+- `Ctrl+D` has a short confirm window. Two presses about two seconds apart left the screen open with only clocks changed (`turn-4b` and `turn-4c` are `turn-4a` apart from `Run ended …` and `read …`). The first press drew the hint `Ctrl+D exit     Second Ctrl+D quits and drops the unsent draft to pb-chat` (inline `capture-pane` read, not saved to a file), and a second press 0.2 seconds later exited to `bash-3.2$`. An operator who pauses between presses needs a third press, as I did.
+- The screen warns that exiting drops the unsent `@nobody hello` draft to `pb-chat`; it was dropped, and the transcript shows no such message, so the dumped draft did not land as a turn.
+
+## Files in `$R` (`/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/c011/178-external-run`)
+
+`block.sh`, `screen-open.txt`, `turn-1a-enter.txt`, `turn-1b-draft.txt`, `turn-1.txt`, `turn-2a-draft.txt`, `turn-2b-sent.txt`, `turn-2.txt`, `turn-3a-draft.txt`, `turn-3.txt`, `turn-4a-esc.txt`, `turn-4b-ctrld1.txt`, `turn-4c-ctrld2.txt`, `turn-4d-ctrld-literal.txt`, `turn-4e-exit.txt`, `turn-4-transcript.txt`, `turn-4-scrollback.txt`, `turn-4-exitcode.txt`, `transcript.json`, `final.txt`.
+
+Cleanup: `tmux -L c011-178-external kill-server` (exit 0, no server left), then `clean-path.sh /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.UqhSeJq5LR` (exit 0, path gone). I did not run the scenario's own cleanup block. `git status --porcelain` in the repository returns 0 lines, so nothing outside `$R` was written.
+
+The one thing that is yours: decide whether to correct the playbook's turn 4 line (and/or the `$W/pbots` launcher's flag placement), since that is the only thing standing between this scenario and a PASS.

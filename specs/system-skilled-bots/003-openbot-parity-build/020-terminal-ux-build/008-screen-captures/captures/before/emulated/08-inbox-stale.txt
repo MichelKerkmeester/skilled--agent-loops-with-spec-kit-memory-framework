@@ -1,0 +1,41 @@
+bots · 4 bots · index 6d ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Inbox · stale 0s                                                                            │Detail
+                                                                                            │
+  › ! hello            open     6d ago   Ship the release?                                  │id        20261125T211204Z-7c1e9a40
+    ! digest           open     6d ago   Which channel?                                     │botId     hello
+      archive          expired  7d ago   Delete the old runs?                               │kind      decision
+                                                                                            │state     open
+Expired items stay listed and cannot be answered.                                           │at        2026-11-25T21:12:04Z
+                                                                                            │expiresAt 2026-11-26T21:12:04Z
+                                                                                            │options   none
+                                                                                            │
+                                                                                            │Enter opens the overlay.
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+! 2 pending approvals · Alt+2 → inbox
+bots: inbox --json exited 1: index locked
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+cursor 140 37 0

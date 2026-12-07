@@ -1,0 +1,17 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.VObKSJPIRw
+entryCount: 52 byteCount: 3579
+before: e1ecb5ae9a663314666707d1b18926a4754d3262c47329619ab5fb30b1a227db
+bots: memory-full: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.VObKSJPIRw/state/memory/shared.md (52 entries, 3579 bytes), free a line with bots remember --forget <entry-id>
+exit=4
+after: e1ecb5ae9a663314666707d1b18926a4754d3262c47329619ab5fb30b1a227db
+unchanged
+bots: memory-entry-too-long: 401
+exit=2
+700 /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.VObKSJPIRw/state/memory
+600 /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.VObKSJPIRw/state/memory/shared.md
+bots: bot-id-invalid: ../escape
+exit=2
+bots: bot-id-invalid: pb ask
+exit=2
+entryCount: 52
+block exit=0

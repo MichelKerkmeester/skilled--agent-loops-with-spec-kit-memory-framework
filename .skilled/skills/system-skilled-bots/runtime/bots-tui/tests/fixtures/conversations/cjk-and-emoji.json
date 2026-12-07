@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "conversationId": "pb-chat",
+  "messages": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261130T091204Z-a3f19c2d",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "human",
+      "text": "おはようございます。今日はリリース判定の日なので、まず朝会のメモを共有します 🇯🇵\n어제 머지된 PR 은 세 개였고, 스테이징 확인까지 끝난 것은 두 개입니다.\n残りはダッシュボードの描画崩れだけで、QA からは今日中に直してほしいと言われています。",
+      "at": "2026-11-30T09:12:04.000Z",
+      "runId": null,
+      "by": "ada"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261130T091241Z-7b04e8a1",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "bot",
+      "text": "整理しました 👨‍👩‍👧‍👦\n朝会のメモは三件です。1️⃣ リリース候補の切り出し、2️⃣ ダッシュボードの描画崩れ、3️⃣ 監視アラートのしきい値の見直し。\n今日は 2️⃣ を先に片付けましょう。担当は二人なので、レビュー待ちを減らすほうが早いです 👍🏽",
+      "at": "2026-11-30T09:12:41.000Z",
+      "runId": "20261130T091241Z-7b04e8a1",
+      "by": "bot"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261130T091402Z-c58d2f06",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "human",
+      "text": "好的，先把仪表盘的渲染问题定位出来。\n我改过缓存那边的配置，文件名里带重音符号：café，部署脚本按字节比较文件名，所以要留意 NFC 和 NFD 的差别。\n用 git log 看昨天的提交，分页大小被写成了字符串。",
+      "at": "2026-11-30T09:14:02.000Z",
+      "runId": null,
+      "by": "ada"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261130T091438Z-41b7a9e3",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "bot",
+      "text": "分页参数的问题确认了。类型断言把字符串放了过去，所以它一路流到了查询构造层。\n\n```typescript\n// ページサイズは数値であること\nexport function normalizePageSize(raw: unknown, fallback = 20): number {\n  const parsed = Number(raw);\n  // 未設定や NaN のときは既定値に戻す\n  if (!Number.isFinite(parsed) || parsed <= 0) return fallback;\n  return Math.min(Math.trunc(parsed), 100); // 上限は API の制約に合わせる\n}\n```\n\n呼び出し側でこの関数を通せば直ります。キャッシュのキーは変えていないので、再ビルドだけで反映されます。",
+      "at": "2026-11-30T09:14:38.000Z",
+      "runId": "20261130T091438Z-41b7a9e3",
+      "by": "bot"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261130T091620Z-9e26d4b5",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "human",
+      "text": "ممتاز، شكراً على التوضيح. سأفتح طلب السحب الآن.\nQA also asked whether the event feed survives right-to-left text. Can you check the layout before I merge?",
+      "at": "2026-11-30T09:16:20.000Z",
+      "runId": null,
+      "by": "ada"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261130T091705Z-08c3f17a",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "bot",
+      "text": "レイアウトは方向に依存しない作りなので、右から左の文章でも崩れません。確認用に、空白を含まない長い行を貼っておきます。\n\n本日確認した範囲では日本語と中国語と韓国語が混在した長い文章が空白なしで続いても折り返し位置は崩れず行の高さも一定に保たれることが分かりましたが幅の狭い端末では単語の途中で改行される可能性が残っています\n\nこの行は折り返しの計算が文字単位か単語単位かを見分けるのに使えます。",
+      "at": "2026-11-30T09:17:05.000Z",
+      "runId": "20261130T091705Z-08c3f17a",
+      "by": "bot"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261130T091912Z-d6713e0c",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "human",
+      "text": "Perfect, thanks. Two things before the merge: the changelog entry and the PR description. 两者都写日文和英文吗？",
+      "at": "2026-11-30T09:19:12.000Z",
+      "runId": null,
+      "by": "ada"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261130T091958Z-5a9b02df",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "bot",
+      "text": "両方とも二言語で書きます。日本語の見出しのあとに英語の一行要約を置く形です。\nPR の説明も同じ構成にして、レビュー依頼を出しておきます。承認が出たら 16 時までにマージできます 🚀",
+      "at": "2026-11-30T09:19:58.000Z",
+      "runId": "20261130T091958Z-5a9b02df",
+      "by": "bot"
+    }
+  ]
+}

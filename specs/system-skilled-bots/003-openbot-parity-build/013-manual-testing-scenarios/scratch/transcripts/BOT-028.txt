@@ -1,0 +1,59 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.aRlYzHiMf3
+· pb-ask · working…
+[executor-audit] child stdout 62 bytes, not echoed
+pb-ask › needs you: Keep the parked edit? (item 20261128T190259Z-2cc52ce2)
+bots: answer it with: bots answer 20261128T190259Z-2cc52ce2 <text>
+exit=5
+open	20261128T190259Z-2cc52ce2	pb-ask	other	bot	-	created 2026-11-28T19:02:59.922Z	expires 2026-12-05T19:02:59.922Z
+	Keep the parked edit?
+exit=0
+20261128T190259Z-2cc52ce2 | pb-ask | decision | null | {"kind":"other","action":"Keep the parked edit?","rung":"bot","scope":null,"grantedBy":null,"grantedAt":null} | pb-ask
+bots: item 20261128T190259Z-2cc52ce2 answered; resume request rq-a6c6736ea517ee04c3cc77fce1ee918f enqueued
+exit=0
+20261128T190259Z-2cc52ce2 | pb-ask | decision | {"text":"keep it","answeredAt":"2026-11-28T19:03:00.573Z","by":"michelkerkmeester","scope":"once"} | {"kind":"other","action":"Keep the parked edit?","rung":"bot","scope":"once","grantedBy":"michelkerkmeester","grantedAt":"2026-11-28T19:03:00.573Z"} | pb-ask
+[executor-audit] child stdout 36 bytes, not echoed
+rq-a6c6736ea517ee04c3cc77fce1ee918f ran
+exit=0
+{
+  "version": 1,
+  "conversationId": "pb-ask",
+  "messages": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261128T190259Z-c8cc70c0",
+      "conversationId": "pb-ask",
+      "botId": "pb-ask",
+      "role": "human",
+      "text": "Prepare the release notes.",
+      "at": "2026-11-28T19:02:59.720Z",
+      "runId": null,
+      "by": "michelkerkmeester"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261128T190259Z-2cc52ce2",
+      "conversationId": "pb-ask",
+      "botId": "pb-ask",
+      "role": "bot",
+      "text": "needs you: Keep the parked edit? (item 20261128T190259Z-2cc52ce2)",
+      "at": "2026-11-28T19:03:00.267Z",
+      "runId": "20261128T190259Z-2cc52ce2",
+      "by": "bot"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261128T190300Z-14b0d096",
+      "conversationId": "pb-ask",
+      "botId": "pb-ask",
+      "role": "bot",
+      "text": "continued parked-note.txt\nstub done",
+      "at": "2026-11-28T19:03:01.284Z",
+      "runId": "20261128T190300Z-14b0d096",
+      "by": "bot"
+    }
+  ]
+}
+exit=0
+20261128T190259Z-2cc52ce2 | pb-ask | awaiting-decision | operator | [{"channel":"local-only","target":"local","state":"not-attempted","evidence":null}] | null | null
+20261128T190300Z-14b0d096 | pb-ask | converged | null | [{"channel":"local-only","target":"local","state":"not-attempted","evidence":null}] | null | null
+block exit=0

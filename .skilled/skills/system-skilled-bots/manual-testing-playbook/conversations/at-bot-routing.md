@@ -1,7 +1,7 @@
 ---
 title: "BOT-027 -- An at-bot address routes the message and an unknown bot is refused"
 description: "This scenario proves that `@<bot-id>` at the start of a message routes it to that bot, and that a message naming a bot with no BOT.md is refused `bot-unknown` with nothing appended."
-version: 1.0.0.0
+version: 1.0.3.0
 ---
 
 # BOT-027 -- An at-bot address routes the message and an unknown bot is refused
@@ -26,7 +26,7 @@ A conversation that ignores the address sends every message to one bot, and the 
 - Real user request: `Send this to my other bot, and tell me when I name a bot that does not exist.`
 - Prompt: `Send this to my other bot, and tell me when I name a bot that does not exist.`
 - Expected execution process: build the world with two bots, send an addressed message, send a message naming a missing bot, read the transcript, count the lines, then remove the world.
-- Expected signals: the first send prints `bots: pb-other run <run id> completed` with `exit=0`, the second prints `bots: bot-unknown: pb-missing` with `exit=4`, the transcript holds one message whose `botId` is `pb-other`, and the line count is `2`.
+- Expected signals: the first send prints `pb-other › stub done` with `exit=0`, the second prints `bots: bot-unknown: pb-missing` with `exit=4`, the transcript holds two messages whose `botId` is `pb-other` and the line count is `2`.
 - Desired user-visible outcome: the operator sees which bot answered and sees the refusal by name for the bot that does not exist.
 - Pass/fail: PASS if the addressed message reaches `pb-other`, the missing name is refused by name and the file holds two lines. FAIL if the message reaches the conversation's own bot, the refusal names nothing or a third line appears.
 
@@ -38,7 +38,7 @@ A conversation that ignores the address sends every message to one bot, and the 
 
 - Prompt: `Send this to my other bot, and tell me when I name a bot that does not exist.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model.
 
@@ -64,6 +64,7 @@ git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playboo
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook commit -q --no-verify -m "bot world"
 pbots() { HOME="$W/acct" PATH="$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" "$NODE" "$BOTS_CLI" "$@" --repo "$W/checkout" --skilled-tree "$W/skilled"; }
 records() { "$NODE" -e 'const fs=require("fs"),p=require("path");for(const d of process.argv.slice(1))for(const f of fs.readdirSync(d)){const r=JSON.parse(fs.readFileSync(p.join(d,f),"utf8"));console.log([r.identity.runId,r.identity.botId,r.exit.reason,String(r.exit.class),JSON.stringify(r.delivery),String(r.evidence.worktreePath),JSON.stringify(r.evidence.worktree??null)].join(" | "))}' "$W"/state/*/records; }
+pbots enable pb-other >/dev/null 2>&1
 # 3. Turn 1: address another bot from this conversation.
 pbots chat pb-chat --message "@pb-other summarize the open pull requests"; echo "exit=$?"
 # 4. Turn 2: name a bot that has no BOT.md.
@@ -79,7 +80,7 @@ rm -rf "$W" && unset -f pbots records
 
 ### Turn 1 -- the addressed bot runs
 
-- Expected: `bots: pb-other run <run id> completed` and `exit=0`.
+- Expected: `pb-other › stub done` and `exit=0`.
 - Expected: the record's second field is `pb-other`, not `pb-chat`.
 
 ### Turn 2 -- the missing bot is refused by name
@@ -98,7 +99,7 @@ rm -rf "$W" && unset -f pbots records
 
 ### Expected
 
-- `bots: pb-other run <run id> completed` and `exit=0` on turn 1.
+- `pb-other › stub done` and `exit=0` on turn 1.
 - `bots: bot-unknown: pb-missing` and `exit=4` on turn 2.
 - A transcript whose two entries both name `pb-other`.
 - `2` from the line count.
@@ -140,7 +141,7 @@ Both send lines with their exits, the whole transcript object, the `records` lin
 | `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Dispatches the run the addressed message asks for |
 | `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor` | The stand-in executor, so no model is called |
 
-The requirement this scenario proves is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/spec.md:155]. The refusal row is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md:170].
+The requirement this scenario proves is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:155]. The refusal row is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md:201].
 
 ---
 

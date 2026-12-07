@@ -1,0 +1,46 @@
+{
+  "record": {
+    "status": "complete",
+    "focus": "Frontier node F-1-005 (depth 1, scope .skilled/skills/system-skilled-bots/runtime/lib/conversation.ts, .skilled/skills/system-skilled-bots/runtime/lib/channel.ts, .skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts, .skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts, .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts, web search on chat bot frameworks): How do OpenBot conversations and comparable chat bot frameworks for Slack, Telegram and WhatsApp handle threading, delivery receipts, rate limits, linking and offline replies, and which conversation and messaging channel improvements matter most for skilled bots?",
+    "newInfoRatio": 0.78,
+    "noveltyJustification": "6 of 9 findings are new gaps (no edit, no threading, no receipt, no kept-alive listener, no WhatsApp window state, no conversation list); 2 are parity confirmations and 1 is a doc-drift note, counted as partially new.",
+    "keyQuestions": ["How do OpenBot conversations and comparable chat bot frameworks for Slack, Telegram and WhatsApp handle threading, delivery receipts, rate limits, linking and offline replies, and which conversation and messaging channel improvements matter most for skilled bots?"],
+    "answeredQuestions": ["How do OpenBot conversations and comparable chat bot frameworks for Slack, Telegram and WhatsApp handle threading, delivery receipts, rate limits, linking and offline replies, and which conversation and messaging channel improvements matter most for skilled bots?"],
+    "ruledOut": ["group-chat approvals and bots posting to shared channels", "file and image sending as a near-term gap"],
+    "focusTrack": "channels",
+    "edgeCase": "contradictory-evidence",
+    "toolsUsed": ["Read", "Bash", "Grep", "WebSearch", "Write"],
+    "sourcesQueried": [
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-approval.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts",
+      ".skilled/bin/bots.cjs",
+      ".skilled/crates/bots-tui/README.md",
+      "https://docs.slack.dev/reference/methods/chat.postMessage/",
+      "https://docs.slack.dev/reference/methods/chat.update/",
+      "https://docs.slack.dev/apis/web-api/rate-limits",
+      "https://docs.bird.com/applications/channels/whatsapp/whatsapps-customer-care-window",
+      "https://developers.secure.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages"
+    ]
+  },
+  "findings": [
+    {"label": "Every transport declares edit, react and file false, so an answered approval prompt keeps its live-looking buttons and the outcome arrives as a new message; Slack chat.update can rewrite the prompt in place.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/channel.ts", "https://docs.slack.dev/reference/methods/chat.update/"]},
+    {"label": "Slack replies are not threaded: channel-slack.ts never sets thread_ts and the capability matrix has no threading key, so several bots' prompts and outcomes interleave in one chat (absence partly inferred).", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/channel.ts", ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts", "https://docs.slack.dev/reference/methods/chat.postMessage/"]},
+    {"label": "A typed chat message gets no receipt or typing sign until the run ends, though each message is one run that can last minutes; the Telegram transport already answers button presses on receipt.", "sources": [".skilled/bin/bots.cjs", ".skilled/crates/bots-tui/README.md", ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts"]},
+    {"label": "Nothing keeps a channel listener running: channel listen runs one transport until stopped, the installer covers cron schedules and the drain job only, and channel list shows no listener health, so chat stops silently after a reboot.", "sources": [".skilled/bin/bots.cjs", ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts", ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts"]},
+    {"label": "The WhatsApp transport has no notion of the 24 hour customer service window, so a daily tell or an overnight approval prompt to a person who last wrote over a day ago is rejected by the platform with no named cause (absence inferred from grep).", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts", "https://docs.bird.com/applications/channels/whatsapp/whatsapps-customer-care-window", "https://developers.secure.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages"]},
+    {"label": "Rate limits, retries and duplicate protection are at parity with platform rules across Slack, Telegram and WhatsApp, and an uncertain send is never retried.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts", ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts", ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts", ".skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts", "https://docs.slack.dev/apis/web-api/rate-limits"]},
+    {"label": "Chat linking is sound: a five minute one-time code, a 300 second lock after five wrong codes, a roster that alone decides who may answer and no approvals in group chats.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/channel.ts", ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts"]},
+    {"label": "Conversations cannot be listed or searched: chat takes --conversation <name> but no verb lists a bot's conversations and the TUI chat tab picks a bot, not a conversation.", "sources": [".skilled/bin/bots.cjs", ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts", ".skilled/crates/bots-tui/README.md"]},
+    {"label": "A comment in channel-whatsapp.ts says the build sends nothing while the same file holds the chunk send path; the two disagree and should be reconciled before WhatsApp work is planned.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts"]}
+  ],
+  "ruledOut": [
+    {"direction": "Group-chat approvals and bots posting to shared channels", "reason": "Refused by design (reply M16) and outside the charter where another bot would be the reader."},
+    {"direction": "File and image sending as a near-term gap", "reason": "No friction evidence in the 013 run or the 015 review."}
+  ]
+}

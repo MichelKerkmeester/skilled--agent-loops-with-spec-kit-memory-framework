@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
+──────────────────────────────┬───━━━━━━━━━━━━──────────────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │ stale 0s                                            D   digest  every 6h
+                              │
+  A  archive                  │ ❯ ✓ digest                              every 6h   the morning digest
+     Run ended 7d ago         │     tell · until the digest is sent
+                              │     due 2d ago · 1 Dec 01:15                       last run completed 3d ago · 30 Nov 19:15
+▌ D  digest            7d ago │     enabled · last run completed                   last fire 30 Nov 19:15 · on time
+▌    ● Which channel?         │
+                              │   ✗ nightly-report                   daily 02:00
+  H  hello             7d ago │     act · until the report is filed
+     ● Ship the release?      │     due 2d ago · 1 Dec 03:00
+                              │     enabled · last run failed · 1 slot missed
+  N  nightly-report           │
+     ✗ Run failed 7d ago      │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+ ✗ bots: routines --json exited 1: index locked
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
+cursor 47 37 0

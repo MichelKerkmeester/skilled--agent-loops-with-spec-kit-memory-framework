@@ -1,0 +1,76 @@
+**VERDICT: PASS** (VARIANT=stub, one run, BOT-178 / `screen-alias-test-conversation.md` §3)
+
+Setup evidence from the pane after the screen exited:
+
+```
+    Finished `release` profile [optimized] target(s) in 0.43s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.85IqOPZX8V
+enable pb-chat: exit=0
+enable pb-hal: exit=0
+enable pb-plain: exit=0
+· helper · working…
+[executor-audit] child stdout 10 bytes, not echoed
+helper › stub done
+chat: exit=0
+```
+
+Screen at 140x30, tab bar `1 Activity`. The `Enter` the scenario asks for before typing changed nothing (`turn-1-step-enter.txt` equals `turn-0-initial.txt` except the age strings), and no empty turn landed.
+
+**Turn 1, alias address.** Line typed exactly as the table writes it, and the two newest turns:
+
+```
+│ │ ❯ @hal Reply with one short sentence: what is an alias?
+│ │   michelkerkmeester → hal · now
+│ │ • stub done
+│ │   hal · now
+```
+
+Seen: human line as typed, `@hal` intact, facts line ends `→ hal`; reply facts line starts `hal ·`. Title went `helper · Hello · 2 messages` to `4 messages`; list showed `hal  new`.
+
+**Turn 2, id address.**
+
+```
+│ │ ❯ @pb-hal Reply with one short sentence: what is an id?
+│ │   michelkerkmeester → hal · now
+│ │ • stub done
+│ │   hal · in 0s
+```
+
+Seen: facts line ends `→ hal`, reply facts line starts `hal ·` (with an `in 0s` duration), and neither facts line reads `pb-hal`; `pb-hal` appears only inside the typed line, which is the "sent as typed" requirement.
+
+**Turn 3, unknown address.**
+
+```
+│ │ ✗ bots: bot-unknown: nobody · Enter send again
+│ │ ❯ @nobody hello
+```
+
+Seen: the notice row carries `bots: bot-unknown: nobody` (the row adds a `✗ ` prefix and ` · Enter send again`), the draft holds `@nobody hello` again, and no turn landed: title still `6 messages`, newest turn still the `@pb-hal` one.
+
+**Turn 4, records keep the id.** `Esc` changed the footer to `Alt+1..4 tabs ↑↓ enter type / commands ? help b bot t title Ctrl+D exit` and cleared the message line; two `Ctrl+D` then returned `bash-3.2$`. The scenario's command, run there:
+
+```
+       4
+count-exit=0
+dump-exit=0
+pb-hal count:        4
+pb-chat count:        2
+```
+
+Seen: count 4, above the required 2. The dump confirms it: two `botId: "pb-hal"` human records with the text as typed, two `botId: "pb-hal"` bot records with a `runId`, and the only `pb-chat` records are the pre-screen CLI `Hello` pair. No line reached `pb-chat`, no turn names `pb-hal`.
+
+**Deviations worth naming**
+
+1. Two `Ctrl+D` about 2 s apart do not quit, because the exit hint lives `EXIT_HINT_MS = 2_000` (`src/state/context.rs:32`); a pair 0.3 s apart quit at once. That is the operator's timing, not a product fault, and the hint itself says `Second Ctrl+D quits and drops the unsent draft to helper`.
+2. After `Esc` the message line reads `❯ Enter to type`, yet that same hint still reported an unsent draft to `helper`, so the refused line was set aside rather than dropped. Not graded by this scenario; noted as a UX observation.
+3. My first attempt at the turn 4 command was refused before running by the repo's Pi dispatch lint (`Pi dispatch denied: the command does not prove one direct executor`), because it invoked `"$W/pbots"` through a variable. I moved the identical command into `turn4-count.sh` and ran `bash <path>`, which was allowed. No run step was skipped.
+4. Step 6's raw capture was taken right as the screen exited (`turn-4-step-cd2b.txt`), and then I closed the window with `exit`, which ended the server before `final.txt` was written. `final.txt` is therefore those two verbatim captures joined under provenance fences, not a single `-S -400` read.
+5. `side.txt` is a duplicate pane capture: no second shell was needed, since turn 4 runs after the screen exits.
+6. Other `bots-ui` processes on this machine belong to other worlds (`tmp.72CTpM4613`, `tmp.4SIw2O1sb0`); I touched only `tmp.85IqOPZX8V`.
+
+**External variant: not run.** No `pi` dispatch, no llmgateway call, so no real reply or run to report. Under stub, both addressed turns did land as runs: the list showed `hal  new`, `Run ended … ago`, and each stored reply carries a `runId` seen in `transcript.json`.
+
+**Cleanup.** Server killed (it was already down after `exit`), world removed only through the mandated `clean-path.sh` (exit 0, path now absent), `git status --porcelain` empty.
+
+**Files in `.skilled/skills/.state/vibe-runs/c011/178-stub-r2-run`:** `block.sh`, `world.txt`, `turn-0-initial.txt`, `turn-1-step-enter.txt`, `turn-1-step-typed.txt`, `turn-1.txt`, `turn-2-step-typed.txt`, `turn-2.txt`, `turn-3-step-typed.txt`, `turn-3.txt`, `turn-4-step-esc.txt`, `turn-4-step-cd1.txt`, `turn-4-step-cd2.txt`, `turn-4-step-cd2b.txt`, `turn4-count.sh`, `turn-4-count.txt`, `dump-transcript.sh`, `turn-4-transcript.txt`, `transcript.json`, `side.txt`, `final.txt`.

@@ -1,0 +1,56 @@
+Verdict, run in the detached tmux session on socket `c011r3-171-stub`, `VARIANT=stub`, screen at 140x30 then 140x40.
+
+## Verdict: FAIL
+
+Not a Pass: Turn 1's expected status bar line ` helper done` never drew in either attempt. The other three turns' signals all held, and nothing ever named `pb-chat` or `pb-ask` alone, so the Fail bullet's wrong-name cases did not occur either. The Playbook's Pass bullet ("every expected line above holds") is not met; the cause is named below.
+
+The world came up cleanly: `Finished 'release' profile [optimized] target(s) in 0.36s`, `exit=0`, `world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.120ET7AYss`, and `enable pb-ask: exit=0`, `enable pb-chat: exit=0`, `enable pb-hal: exit=0`, `enable pb-plain: exit=0`.
+
+## Per-turn signals
+
+Turn 1, expected ` helper done` at the status bar's right end, never `pb-chat done`: NOT SEEN.
+Runs landed: `bots: pb-chat run 20261206T083951Z-99ea085c completed`, `exit=0`.
+The first read after the run completed shows the row and head, but the bar end is bare (`turn-1.txt`, header `read 1s ago`):
+```
+ Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
+```
+I repeated this turn once, capturing `run:0` every 0.25 s from before the second `pb-chat` run until 6 s past its exit (29 frames, `rep1-log.txt`). That run landed too (`bots: pb-chat run 20261206T084219Z-ac0f713b completed`, `exit=0`), and every frame's footer is identical to the line above. No frame contains `helper done` or `pb-chat done`.
+
+Cause, with the evidence I have: the screen re-reads every 5 s (`src/update/reads.rs`: `state.next_poll_at = state.now + if state.quiet { 10_000 } else { 5_000 };`), observed as the header's read age cycling `read 0s ago` to `read 4s ago` across the captures. The stub run finishes in about a second (start 09:42:19, exit 09:42:19, the read before it at 09:42:18 and the read after it at about 09:42:27), so no read ever saw the run at work, and the finished-run notice is only set by a read that sees Working then Done. My captures cannot separate "the notice never draws for a CLI-started run" from "the poll missed a one-second run"; both attempts missed the poll.
+
+Turn 2, rows `helper` and `asker`, no `pb-chat` or `pb-ask` row, head `helper (pb-chat)`: SEEN (`turn-2.txt`).
+```
+╭─ Activity · 1 needs you ─────────────────────────╮ ╭─ helper (pb-chat) ─────────────────────────────────╮
+│   ● asker                                 1m ago │ │ done · 1m ago · 09:39                              │
+│     Ship the release now?                        │ │ by michelkerkmeester                               │
+│ Done 1                                           │ │                                                    │
+│ ❯ ✓ helper                                1m ago │ │                                                    │
+```
+`Up` also showed the other row's head, `╭─ asker (pb-ask) · 1 needs you ─────────────────────╮` (`turn-2-up.txt`). The `pb-ask` run exited `5`: `bots: pb-ask run 20261206T084040Z-a9afcd80 is waiting on a decision: item 20261206T084040Z-a9afcd80. See bots inbox.`
+
+Turn 3, item `Ship the release now?` with `asker` indented under it, head `asker (pb-ask)`: SEEN (`turn-3.txt`).
+```
+╭─ Inbox · 1 needs you ────────────────────────────╮ ╭─ asker (pb-ask) · Wants your approval ─────────────╮
+│ Permission needed 1                              │ │ Ship the release now?                              │
+│ ❯ ● Ship the release now?                 1m ago │ │                                                    │
+│     asker                                        │ │ asked 1m ago · 09:40                               │
+```
+
+Turn 4, ask row `asker asks: Ship the release now?` followed by its key: SEEN (`turn-4.txt`), after the 140x40 resize, `Alt+4`, `Esc` (the footer then named `b bot` and `t title`), `b`, the picker row `❯ asker (pb-ask)`, `Enter`:
+```
+│ ● asker asks: Ship the release now? · Alt+2 → inbox
+```
+
+## Other requested items
+
+- External variant: not run (VARIANT=stub), so no real reply question applies. The stub runs did land: `exit=0` for both `pb-chat` runs and `exit=5` for the `pb-ask` park.
+- No Inbox item was answered and no bot outside the turns was run.
+- The screen exited with `Ctrl+D` twice (first press drew `Second Ctrl+D quits`), `final.txt` holds the block output.
+- Cleanup: `tmux -L c011r3-171-stub kill-server` (`no server running` after), and the world removed only at the printed path via `clean-path.sh`; the directory is now absent.
+- No repository file was written and nothing was committed. Note: five files under `specs/.../011-bot-identity-and-sessions/` (`acceptance-criteria.md`, `goal.md`, `tasks.md`, `implementation-summary.md`, `evidence/crate-gates.txt`) carry mtimes inside my run window (09:41:53 to 09:43:06) and show in `git status`; that is not my doing, my writes went only to the run folder.
+
+## Files in `$R` (57)
+
+`block.sh`, `block-output.txt`, `repeat-turn1.sh`, `rep1-pre.txt`, `rep1-side.txt`, `rep1-log.txt`, `rep1-frame-1.txt` through `rep1-frame-29.txt`, `turn-0.txt`, `turn-1.txt`, `turn-1a.txt`, `turn-1b.txt`, `side-1.txt`, `frames-2.txt`, `turn-2-pre.txt`, `turn-2a.txt`, `turn-2-down.txt`, `turn-2-up.txt`, `turn-2.txt`, `side-2.txt`, `turn-3.txt`, `turn-4-resize.txt`, `turn-4-chat.txt`, `turn-4-esc.txt`, `turn-4-picker.txt`, `turn-4-picker-select.txt`, `turn-4.txt`, `exit-1.txt`, `exit-2.txt`, `final.txt`.
+
+The one thing for the operator: the Turn 1 line needs a rerun decision, either because the stub run is faster than the 5 s read on this machine or because the notice does not fire for a CLI-started run, and the two are indistinguishable from these captures.

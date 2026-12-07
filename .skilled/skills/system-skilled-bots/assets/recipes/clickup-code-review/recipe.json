@@ -1,0 +1,30 @@
+{
+  "name": "clickup-code-review",
+  "version": "1.0.0.0",
+  "summary": "An event bot the ClickUp intake feeds, writing one review file when a task moves to code review.",
+  "parameters": [
+    {
+      "name": "bot_id",
+      "prompt": "Bot id: lowercase letters, digits and hyphens",
+      "required": true
+    },
+    {
+      "name": "review_status",
+      "prompt": "The ClickUp status that starts a review, as ClickUp names it",
+      "required": false
+    }
+  ],
+  "defaults": {
+    "review_status": "code review"
+  },
+  "samples": {
+    "bot_id": "clickup-code-review",
+    "review_status": "code review"
+  },
+  "commands": [
+    "bots secret set clickup-webhook",
+    "bots enable {{bot_id}}",
+    "bots schedule install intake:clickup",
+    "bots schedule install drain"
+  ]
+}

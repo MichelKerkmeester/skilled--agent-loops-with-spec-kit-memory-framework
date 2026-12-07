@@ -1,0 +1,12 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.2yKW5LfL36
+bots: ui-unavailable: no .skilled/crates/bots-tui in /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.2yKW5LfL36/tree. The screen ships only in a source checkout, so build it with cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml
+exit=4
+bots: ui-not-built: no bots-ui binary at /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.2yKW5LfL36/tree/.skilled/crates/bots-tui/target/release/bots-ui. Build it with cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml
+exit=4
+stub argv: --repo /Users/michelkerkmeester/worktrees/public/583-openbot-013-manual-testing-scenarios --skilled-tree /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.2yKW5LfL36/tree
+exit=7
+6:license = "MIT"
+exit=0
+exit=1
+exit=1
+block exit=0

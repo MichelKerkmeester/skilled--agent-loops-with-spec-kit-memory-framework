@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
+──────────────────────────────┬────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │ archive · 4 messages
+                              │
+▌ A  archive                  │ ❯ what changed on main since yesterday?
+▌    Run ended 9d ago         │   ada → hello · 9d ago
+                              │
+  D  digest            9d ago │ • Three merges: the lint fix, the changelog and the CI cache bump.
+     ● Which channel?         │   hello · 9d ago
+                              │
+  H  hello             9d ago │ ❯ @digest summarize the open review threads
+     ● Ship the release?      │   ada → digest · 9d ago
+                              │
+  N  nightly-report           │ • Two threads wait on you: the release notes and the cache key.
+     ✗ Run failed 9d ago      │   digest · 9d ago
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │ ─────────────────────────────────────────────────────────────────────────────────────────────── archive ──
+                              │ ❯   Message archive
+                              │ ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ Enter send · Ctrl+J new line · Esc leave · ? every key
+ Ctrl+D exit
+cursor 34 35 1

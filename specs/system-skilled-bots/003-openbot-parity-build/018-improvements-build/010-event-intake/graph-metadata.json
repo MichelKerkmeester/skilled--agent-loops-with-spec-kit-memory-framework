@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/010-event-intake",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/010-event-intake",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "event intake",
+      "phase 10 event intake",
+      "loopback event intake listener",
+      "event intake plan",
+      "event intake tasks",
+      "event intake acceptance criteria",
+      "event intake goal",
+      "event intake decision record",
+      "intake adapter table",
+      "event intake implementation summary"
+    ],
+    "key_topics": [
+      "event",
+      "intake",
+      "phase",
+      "loopback",
+      "listener",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal",
+      "decision",
+      "record"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts",
+      ".skilled/bin/bots.cjs",
+      ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      ".skilled/skills/system-skilled-bots/runtime/tests/request-queue.vitest.ts",
+      "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
+      "lib/README.md",
+      "evidence/review.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/event-intake.vitest.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "event-intake.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts",
+        "source": "derived"
+      },
+      {
+        "name": "request-record.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "request-queue.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/request-queue.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "records.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
+        "name": "event-adapters.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts",
+        "source": "derived"
+      },
+      {
+        "name": "event-intake.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/event-intake.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "request-queue.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+        "source": "derived"
+      },
+      {
+        "name": "repo-config.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts",
+        "source": "derived"
+      },
+      {
+        "name": "plist-render.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Decisions",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Critical Dependencies",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "An operator has no way to turn a ClickUp, GitHub or Linear event into a bot run",
+    "created_at": "2026-11-29T18:41:04Z",
+    "last_save_at": "2026-12-03T16:05:17.396Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:18b86dbea45ffdd0b2de2fee9da2d54f9991968e38a946449e1ca43ae12e8dc5",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "0244a010edb5e879c805000c48744a3832fc11f0be7c1014e4216f51c51ab217",
+      "plan.md": "fe1bcdcd820d277c966c6acce8a0c31c02b77eab8743f771720275d62210f3ab",
+      "tasks.md": "7de023a96c1c02b5fc314f9f1b49983747b79d0c5820d0d91dfe4266751f937f",
+      "decision-record.md": "62f7894fba33c8343dcf14499fc2a110832db8dfacfabdde6ec96168f8c2f002",
+      "implementation-summary.md": "dfbd5e463950d9b802e340616abe09f650472f125d84d09dd45045c95345b8c7"
+    },
+    "last_active_at": null
+  }
+}

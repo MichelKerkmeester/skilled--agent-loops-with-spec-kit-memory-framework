@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
+──────────────────────────────┬────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │ archive · 6 messages
+                              │
+▌ A  archive                  │ ❯ how did the release branch hold up overnight?
+▌    Run ended 9d ago         │   ada → archive · 5d ago
+                              │
+  D  digest            9d ago │ • Green. Two fixes merged, the flaky auth suite passed three runs straight, and staging deployed at
+     ● Which channel?         │   08:52.
+                              │   archive · 5d ago
+  H  hello             9d ago │
+     ● Ship the release?      │ ❯ which pull requests still need a reviewer?
+                              │   ada → archive · 5d ago
+  N  nightly-report           │
+     ✗ Run failed 9d ago      │ • (empty reply)
+                              │   archive · 5d ago
+                              │
+                              │ ❯ any flaky tests left in the last CI run?
+                              │   ada → archive · 5d ago
+                              │
+                              │ • (empty reply)
+                              │
+                              │
+                              │   archive · 5d ago
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │ ─────────────────────────────────────────────────────────────────────────────────────────────── archive ──
+                              │ ❯   Message archive
+                              │ ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ Enter send · Ctrl+J new line · Esc leave · ? every key
+ Ctrl+D exit
+cursor 34 35 1

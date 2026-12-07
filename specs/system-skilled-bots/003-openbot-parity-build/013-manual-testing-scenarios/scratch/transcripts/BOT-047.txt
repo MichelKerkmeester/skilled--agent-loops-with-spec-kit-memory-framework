@@ -1,0 +1,136 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.9mjQJB6PE8
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-shared run 20261128T190257Z-c7745cf5 completed
+exit=0
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-tree run 20261128T190258Z-9a91e4c2 completed
+exit=0
+bots: pb-idle refused before dispatch (disabled)
+exit=4
+index built 2026-11-28T19:02:59.836Z (/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.9mjQJB6PE8/state/index/status.sqlite)
+ok	local/bots-playbook	pb-idle	/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.9mjQJB6PE8/checkout	last 20261128T190259Z-0047793e disabled	delivery local-only:not-attempted
+ok	local/bots-playbook	pb-shared	/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.9mjQJB6PE8/checkout	last 20261128T190257Z-c7745cf5 converged	delivery local-only:not-attempted	branch main
+ok	local/bots-playbook	pb-tree	/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.9mjQJB6PE8/checkout	last 20261128T190258Z-9a91e4c2 converged	delivery local-only:not-attempted	branch worktrees/001-bot-pb-tree	worktree /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.9mjQJB6PE8/trees/001-bot-pb-tree
+exit=0
+ok	local/bots-playbook	pb-shared	/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.9mjQJB6PE8/checkout	last 20261128T190257Z-c7745cf5 converged	delivery local-only:not-attempted	branch main
+ok	local/bots-playbook	pb-tree	/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.9mjQJB6PE8/checkout	last 20261128T190258Z-9a91e4c2 converged	delivery local-only:not-attempted	branch worktrees/001-bot-pb-tree	worktree /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.9mjQJB6PE8/trees/001-bot-pb-tree
+{
+  "version": 1,
+  "indexPath": "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.9mjQJB6PE8/state/index/status.sqlite",
+  "builtAt": "2026-11-28T19:02:59.836Z",
+  "updatedAt": "2026-11-28T19:02:59.836Z",
+  "stale": false,
+  "staleIdentities": [],
+  "rows": [
+    {
+      "kind": "bot",
+      "identity": "local/bots-playbook",
+      "botId": "pb-idle",
+      "state": "ok",
+      "flags": [
+        "ok"
+      ],
+      "path": "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.9mjQJB6PE8/checkout",
+      "pathState": "present",
+      "previousPath": null,
+      "installed": false,
+      "labels": [],
+      "launchd": [],
+      "reinstall": [],
+      "fix": null,
+      "heldBy": null,
+      "lastRun": {
+        "runId": "20261128T190259Z-0047793e",
+        "dispatchedAt": "2026-11-28T19:02:59.674Z",
+        "exitReason": "disabled",
+        "exitClass": null,
+        "needsYouItemId": null,
+        "delivery": [
+          {
+            "channel": "local-only",
+            "state": "not-attempted"
+          }
+        ],
+        "branch": null,
+        "worktreePath": null
+      }
+    },
+    {
+      "kind": "bot",
+      "identity": "local/bots-playbook",
+      "botId": "pb-shared",
+      "state": "ok",
+      "flags": [
+        "ok"
+      ],
+      "path": "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.9mjQJB6PE8/checkout",
+      "pathState": "present",
+      "previousPath": null,
+      "installed": false,
+      "labels": [],
+      "launchd": [],
+      "reinstall": [],
+      "fix": null,
+      "heldBy": null,
+      "lastRun": {
+        "runId": "20261128T190257Z-c7745cf5",
+        "dispatchedAt": "2026-11-28T19:02:57.862Z",
+        "exitReason": "converged",
+        "exitClass": null,
+        "needsYouItemId": null,
+        "delivery": [
+          {
+            "channel": "local-only",
+            "state": "not-attempted"
+          }
+        ],
+        "branch": "main",
+        "worktreePath": null
+      }
+    },
+    {
+      "kind": "bot",
+      "identity": "local/bots-playbook",
+      "botId": "pb-tree",
+      "state": "ok",
+      "flags": [
+        "ok"
+      ],
+      "path": "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.9mjQJB6PE8/checkout",
+      "pathState": "present",
+      "previousPath": null,
+      "installed": false,
+      "labels": [],
+      "launchd": [],
+      "reinstall": [],
+      "fix": null,
+      "heldBy": null,
+      "lastRun": {
+        "runId": "20261128T190258Z-9a91e4c2",
+        "dispatchedAt": "2026-11-28T19:02:58.784Z",
+        "exitReason": "converged",
+        "exitClass": null,
+        "needsYouItemId": null,
+        "delivery": [
+          {
+            "channel": "local-only",
+            "state": "not-attempted"
+          }
+        ],
+        "branch": "worktrees/001-bot-pb-tree",
+        "worktreePath": "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.9mjQJB6PE8/trees/001-bot-pb-tree"
+      }
+    }
+  ],
+  "duplicateRoots": [],
+  "notes": []
+}
+exit=0
+pb-idle | null | null
+pb-shared | "main" | null
+pb-tree | "worktrees/001-bot-pb-tree" | "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.9mjQJB6PE8/trees/001-bot-pb-tree"
+ok	local/bots-playbook	pb-idle	/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.9mjQJB6PE8/checkout	last 20261128T190259Z-0047793e disabled	delivery local-only:not-attempted
+schemaVersion=2
+builtAt=2026-11-28T19:02:59.836Z
+updatedAt=2026-11-28T19:02:59.836Z
+block exit=0

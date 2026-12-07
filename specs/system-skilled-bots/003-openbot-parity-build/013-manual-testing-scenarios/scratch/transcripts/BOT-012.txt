@@ -1,0 +1,8 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.xIqViIW18e
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-ok run 20261128T190258Z-70bdc984 completed
+exit=0
+20261128T190258Z-70bdc984 | pb-ok | converged | null | [{"channel":"local-only","target":"local","state":"not-attempted","evidence":null}] | null | null
+20261128T190258Z-70bdc984.json
+20261128T190258Z-70bdc984
+block exit=0

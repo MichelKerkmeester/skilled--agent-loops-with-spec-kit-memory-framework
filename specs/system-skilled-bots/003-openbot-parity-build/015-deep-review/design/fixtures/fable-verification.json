@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "createdAt": "2026-11-25T21:14:04Z",
+  "rows": [
+    {
+      "findingId": "F000",
+      "severityBefore": "P1",
+      "verdict": "refuted",
+      "severityAfter": null,
+      "evidence": "specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md:153 names no exit code for a non-confirm text, and contracts/refusals.md already fixes exit 4 for every answer refusal.",
+      "verifiedAt": "2026-11-25T21:14:04Z"
+    },
+    {
+      "findingId": "F001",
+      "severityBefore": "P0",
+      "verdict": "confirmed",
+      "severityAfter": "P0",
+      "evidence": ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts:96 writes the grant before the scope is derived, so a reject stores the scope once and reads as an approval.",
+      "verifiedAt": "2026-11-25T21:14:04Z"
+    },
+    {
+      "findingId": "F002",
+      "severityBefore": "P1",
+      "verdict": "confirmed",
+      "severityAfter": "P1",
+      "evidence": ".skilled/bin/bots.cjs:418 prints the transcript as a bare array with no version key.",
+      "verifiedAt": "2026-11-25T21:14:04Z"
+    },
+    {
+      "findingId": "F003",
+      "severityBefore": "P1",
+      "verdict": "confirmed",
+      "severityAfter": "P1",
+      "evidence": ".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:229 lists every .json file in the folder, not only item files.",
+      "verifiedAt": "2026-11-25T21:14:04Z"
+    }
+  ]
+}

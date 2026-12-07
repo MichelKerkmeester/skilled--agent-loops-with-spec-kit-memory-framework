@@ -1,7 +1,7 @@
 ---
 title: "BOT-051 -- A bot's apps filter the run's utcp config and reach the child"
 description: "This scenario proves that `apps:` parses into `Posture.apps`, that every run writes `<runFolder>/utcp.json` holding the repository config with `manual_call_templates` filtered to the honored names, that the run record carries `posture.apps`, and that the child environment carries `UTCP_CONFIG_FILE` naming that file."
-version: 1.0.0.0
+version: 1.0.2.0
 ---
 
 # BOT-051 -- A bot's apps filter the run's utcp config and reach the child
@@ -38,7 +38,7 @@ A bot that can call every server in the repository can call the one that sends m
 
 - Prompt: `Show me my bot only gets the two servers it asked for, and show me the file it actually reads.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. The stub writes the environment it received to `$HOME/stub-receipts/<run id>.json`, which is how `UTCP_CONFIG_FILE` is read without a model.
 
@@ -62,8 +62,9 @@ printf -- '---\nid: pb-two\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\
 printf -- '---\nid: pb-none\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: worktree\ndelivery: local-only\n---\nUse no servers.\n' > "$W/checkout/bots/pb-none/BOT.md"
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook add -A
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook commit -q --no-verify -m "two bots"
+mkdir -p "$W/wt" && export SPECKIT_WORKTREE_BASE="$W/wt"
 pbots() { HOME="$W/acct" PATH="$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" "$NODE" "$BOTS_CLI" "$@" --repo "$W/checkout" --skilled-tree "$W/skilled"; }
-apps() { "$NODE" -e 'const fs=require("fs"),p=require("path");for(const d of process.argv.slice(1))for(const f of fs.readdirSync(d)){const r=JSON.parse(fs.readFileSync(p.join(d,f),"utf8"));console.log([r.identity.runId,r.identity.botId,JSON.stringify(r.posture&&r.posture.apps??null),String(r.evidence.runFolder)].join(" | "))}' "$W"/state/*/records; }
+apps() { "$NODE" -e 'const fs=require("fs"),p=require("path");for(const d of process.argv.slice(1))for(const f of fs.readdirSync(d)){const r=JSON.parse(fs.readFileSync(p.join(d,f),"utf8"));console.log([r.identity.runId,r.identity.botId,JSON.stringify((r.posture&&r.posture.apps)??null),String(r.evidence.runFolder)].join(" | "))}' "$W"/state/*/records; }
 # 2. Turn 1: run the bot that declares two servers.
 pbots run pb-two; echo "exit=$?"
 apps
@@ -78,8 +79,10 @@ apps
 # 6. Turn 5: read the second filtered config, which holds no template.
 FOLDER2="$(apps | tail -1 | sed 's/.* | //')" && echo "folder: $FOLDER2"
 cat "$FOLDER2/utcp.json"
-# 7. Turn 6: the worktree copy is the file the child reads.
+# 7. Turn 6: the tree's own config is back, so the operator commits the repository config.
+cat "$W/checkout/.utcp_config.json"
 find "$W" -name '.utcp_config.json' -newer "$W/checkout/.utcp_config.json" | sort
+unset SPECKIT_WORKTREE_BASE
 # Last. Remove the throwaway world.
 rm -rf "$W" && unset -f pbots apps
 ```
@@ -106,25 +109,26 @@ rm -rf "$W" && unset -f pbots apps
 
 - Expected: a JSON object whose `manual_call_templates` array is empty.
 
-### Turn 6 -- the worktree copy exists
+### Turn 6 -- the tree's own config is back
 
-- Expected: at least one `.utcp_config.json` path under the world, newer than the repository config, inside the run's worktree.
+- Expected: the checkout's `.utcp_config.json` still holds three templates, named `notes`, `search` and `mailer`.
+- Expected: `find` prints nothing, because the runner restored the tree's own file and removed the clean tree.
 
 ### Expected
 
 - `["notes","search"]` on the first record and `[]` on the second.
 - Two templates in the first filtered config and none in the second.
 - `UTCP_CONFIG_FILE` naming the run's own file.
-- A worktree copy newer than the repository config.
+- The checkout's own config still holding all three templates, with no worktree copy left behind.
 
 ### Evidence
 
-Both run lines with their exits, both record lines, both filtered configs, the receipt line and the worktree copy path.
+Both run lines with their exits, both record lines, both filtered configs, the receipt line and the checkout's own config.
 
 ### Pass / Fail
 
 - **Pass**: the filter holds the honored names, the record agrees and the environment names the filtered file.
-- **Fail**: the filtered config holds every template, the record disagrees, the environment names the repository config or no worktree copy exists.
+- **Fail**: the filtered config holds every template, the record disagrees, the environment names the repository config or the checkout's own config is left filtered.
 - **Skip**: only when `node` or `git` is unavailable, or when the `apps` key is missing from the definition parser, naming the missing key and phase 007 as the blocker.
 
 ### Failure Triage
@@ -135,6 +139,7 @@ Both run lines with their exits, both record lines, both filtered configs, the r
 4. `UTCP_CONFIG_FILE` names the repository config: the environment key is missing or points at the wrong path. Read the dispatch environment and the one key the runner passes.
 5. The child reads the repository config anyway: the worktree copy is missing. Read the worktree branch of the writer.
 6. `posture.apps` reads `[]` for a bot that declares two: the record reads the wrong field. Read the record builder.
+7. The checkout's own config is left filtered: the restore after the child exits is missing. Read the restore and put the tree's own file back.
 
 ---
 
@@ -152,7 +157,7 @@ Both run lines with their exits, both record lines, both filtered configs, the r
 | File | Role |
 |---|---|
 | `.skilled/skills/system-skilled-bots/runtime/lib/definition.ts` | Parses `apps` into `Posture.apps` |
-| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/utcp.ts` | Writes the filtered config and the worktree copy |
+| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/apps.ts` | Writes the filtered config and the worktree copy |
 | `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Passes `UTCP_CONFIG_FILE` to the child |
 | `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor` | Writes the environment it received to a receipt |
 

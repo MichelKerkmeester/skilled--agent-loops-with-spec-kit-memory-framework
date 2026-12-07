@@ -83,8 +83,21 @@ export interface RunSummary {
   refusalCause: string | null;
   runFolder: string;
   requestId: string | null;
+  /** Who the run was recorded as. Null for a record written before records named anyone. */
+  actor: string | null;
+  /** The tree the run worked in. Null for a run in the shared checkout, and absent on a summary written before the field existed. */
+  worktreePath?: string | null;
+  /** The branch the run worked on. Null on a detached HEAD or a failed read, and absent on an older summary. */
+  branch?: string | null;
+  /** The run's measured elapsed minutes. Null when none was measured, and absent on a summary written before the field. */
+  durationMinutes?: number | null;
+  /** What the exit reason alone does not say: the exit's own detail or the refusal's. Absent when there is none. */
+  exitDetail?: string;
+  /** True for a completed run that found nothing worth telling. Absent on any other run. */
+  noUpdate?: boolean;
 }
 
+/** One run row as the index stores it. */
 export interface RunRow {
   identityKey: string;
   runId: string;
@@ -96,6 +109,7 @@ export interface RunRow {
   summary: string;
 }
 
+/** One delivery attempt of a run, by position, channel and state. */
 export interface DeliveryRow {
   identityKey: string;
   runId: string;
@@ -104,6 +118,7 @@ export interface DeliveryRow {
   state: string;
 }
 
+/** One needs-you item row, with its ids and times but no question text. */
 export interface ItemRow {
   identityKey: string;
   itemId: string;
@@ -116,6 +131,7 @@ export interface ItemRow {
   resumeRequestId: string | null;
 }
 
+/** One retired identity and the time it was retired. */
 export interface RetiredRow {
   identityKey: string;
   identity: string;
@@ -125,6 +141,8 @@ export interface RetiredRow {
 /** Everything the index holds, in a stable order. */
 export interface IndexSnapshot {
   builtAt: string | null;
+  /** When the index was last brought up to date. Null for an index built before this row existed, until its first refresh. */
+  updatedAt: string | null;
   generations: Record<string, number>;
   runs: RunRow[];
   deliveries: DeliveryRow[];
@@ -132,6 +150,7 @@ export interface IndexSnapshot {
   retired: RetiredRow[];
 }
 
+/** What one build wrote and what it left out. */
 export interface BuildReport {
   path: string;
   builtAt: string;
@@ -145,6 +164,7 @@ export interface BuildReport {
   retentionSkipped: string[];
 }
 
+/** What one retention pass deleted and what it refused to delete. */
 export interface RetentionReport {
   rowsDeleted: number;
   runFoldersDeleted: string[];
@@ -153,6 +173,7 @@ export interface RetentionReport {
   itemsDeleted: string[];
 }
 
+/** The binding loader and the clock a build or an open may take. */
 export interface IndexOptions {
   /** Loads the SQLite binding; a test passes a failing one. */
   loader?: () => DatabaseCtor;
@@ -291,7 +312,19 @@ export function summarizeRecord(record: RunRecord, skippedSlotsPerSummary: numbe
     refusalCause: record.exit.refusal?.cause ?? null,
     runFolder: record.evidence.runFolder,
     requestId: record.request.requestId,
+    actor: record.actor ?? null,
+    worktreePath: record.evidence.worktreePath ?? null,
+    branch: record.evidence.branch ?? null,
+    durationMinutes: record.budget.measured.elapsedMinutes,
+    ...(exitDetailOf(record) !== null ? { exitDetail: exitDetailOf(record) as string } : {}),
+    ...(record.noUpdate === true ? { noUpdate: true } : {}),
   };
+}
+
+/** The exit's own detail, else the refusal's, else null. */
+function exitDetailOf(record: RunRecord): string | null {
+  const detail = record.exit.detail ?? record.exit.refusal?.detail ?? null;
+  return typeof detail === 'string' && detail !== '' ? detail : null;
 }
 
 /**
@@ -350,6 +383,11 @@ export function recordGeneration(index: Pick<StatusIndex, 'db'>, key: string, ge
   index.db.prepare('INSERT OR REPLACE INTO generations (identity_key, generation) VALUES (?, ?)').run(key, generation);
 }
 
+/** Record when the index was last brought up to date. A refresh calls it inside the transaction that indexed the new rows. */
+export function recordUpdatedAt(index: Pick<StatusIndex, 'db'>, at: string): void {
+  index.db.prepare('INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)').run('updatedAt', at);
+}
+
 /**
  * Mirror one retirement from the registered-roots file into an index already
  * in place, with the file's own time, so the row matches what a rebuild
@@ -361,10 +399,26 @@ export function retireIdentity(index: Pick<StatusIndex, 'db'>, identity: string,
     .run(identityKey(identity), identity, retiredAt);
 }
 
+/**
+ * How many status rows one identity shows: one per bot that ran or is installed and one per
+ * unanswered item, or 0 for an identity already retired. The caller passes the installed
+ * non-drain bot ids, because install state is not in the index. It writes nothing.
+ *
+ * @returns The number of rows, or 0 when a retirement already hides them.
+ */
+export function identityRowCount(index: Pick<StatusIndex, 'db'>, identity: string, installedBotIds: readonly string[] = []): number {
+  const key = identityKey(identity);
+  if (index.db.prepare('SELECT 1 FROM retired WHERE identity_key = ?').get(key) !== undefined) return 0;
+  const ran = (index.db.prepare('SELECT DISTINCT bot_id FROM runs WHERE identity_key = ?').all(key) as Array<{ bot_id: string }>).map((row) => row.bot_id);
+  const items = index.db.prepare('SELECT COUNT(*) AS n FROM items WHERE identity_key = ? AND answered_at IS NULL').get(key) as { n: number };
+  return new Set([...ran, ...installedBotIds]).size + items.n;
+}
+
 /** Read the whole index in a stable order. */
 export function readIndex(index: Pick<StatusIndex, 'db'>): IndexSnapshot {
   const { db } = index;
   const built = db.prepare("SELECT value FROM meta WHERE key = 'builtAt'").get() as { value: string } | undefined;
+  const updated = db.prepare("SELECT value FROM meta WHERE key = 'updatedAt'").get() as { value: string } | undefined;
   const generations: Record<string, number> = {};
   for (const row of db.prepare('SELECT identity_key, generation FROM generations ORDER BY identity_key').all() as Array<{ identity_key: string; generation: number }>) {
     generations[row.identity_key] = row.generation;
@@ -402,7 +456,7 @@ export function readIndex(index: Pick<StatusIndex, 'db'>): IndexSnapshot {
     identity: row.identity as string,
     retiredAt: row.retired_at as string,
   }));
-  return { builtAt: built?.value ?? null, generations, runs, deliveries, items, retired };
+  return { builtAt: built?.value ?? null, updatedAt: updated?.value ?? null, generations, runs, deliveries, items, retired };
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -601,7 +655,7 @@ export function readGeneration(stateRoot: string, key: string): number | null {
 }
 
 /** Every run record of one identity that reads and validates, and the paths of the ones that do not. */
-function readRecords(stateRoot: string, key: string): { records: RunRecord[]; skipped: string[] } {
+export function readRecords(stateRoot: string, key: string): { records: RunRecord[]; skipped: string[] } {
   const folder = identityStatePaths(stateRoot, decodeURIComponent(key)).records;
   let names: string[];
   try {
@@ -676,6 +730,7 @@ export function rebuildIndex(stateRoot: string, options: IndexOptions = {}): Res
     const build = db.transaction(() => {
       handle.db.prepare('INSERT INTO meta (key, value) VALUES (?, ?)').run('schemaVersion', SCHEMA_VERSION);
       handle.db.prepare('INSERT INTO meta (key, value) VALUES (?, ?)').run('builtAt', report.builtAt);
+      handle.db.prepare('INSERT INTO meta (key, value) VALUES (?, ?)').run('updatedAt', report.builtAt);
       for (const row of retired) handle.db.prepare('INSERT INTO retired (identity_key, identity, retired_at) VALUES (?, ?, ?)').run(row.identityKey, row.identity, row.retiredAt);
       for (const key of keys) {
         const generation = readGeneration(stateRoot, key);

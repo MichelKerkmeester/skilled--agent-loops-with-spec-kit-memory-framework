@@ -1,0 +1,13 @@
+$ bots channel setup telegram --check
+# ran: pbots channel setup telegram --check
+secret:telegram missing
+config missing
+probe missing
+roster missing
+job:listen:telegram missing
+link missing
+exit=1
+$ bots channel setup telegram --check --json
+# ran: pbots channel setup telegram --check --json
+{"version":1,"scope":"channel:telegram","steps":[{"id":"secret:telegram","state":"missing","by":null,"detail":null},{"id":"config","state":"missing","by":null,"detail":null},{"id":"probe","state":"missing","by":null,"detail":null},{"id":"roster","state":"missing","by":null,"detail":null},{"id":"job:listen:telegram","state":"missing","by":null,"detail":null},{"id":"link","state":"missing","by":null,"detail":null}],"next":"bots channel setup telegram"}
+exit=1

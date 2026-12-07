@@ -1,0 +1,28 @@
+# setup: pbots channel roster add "$(id -un)" --role owner
+# setup: mkdir -p bots/reviewer
+# setup: cat > bots/reviewer/BOT.md <<'BOT'
+---
+id: reviewer
+trigger: {kind: manual}
+runtime: {kind: cli-codex}
+isolation: shared
+delivery: local-only
+---
+Check the release notes in notes/release.md.
+Before you send them, ask me with a [NEEDS-DECISION] line and wait for my answer.
+STUB:decide=Publish the release notes?
+BOT
+# setup: pbots run reviewer
+[executor-audit] child stdout 65 bytes, not echoed
+bots: reviewer run 20261202T172542Z-043e4921 is waiting on a decision: item 20261202T172542Z-043e4921. See bots inbox.
+$ printf '1\n' | bots channel listen terminal
+# ran: printf '1\n' | pbots channel listen terminal
+Skilled bot reviewer
+Run 20261202T172542Z-043e4921: needs your decision
+Reason: awaiting-decision
+Needs-you item 20261202T172542Z-043e4921: Publish the release notes?
+Record: <bots state>/local%2Fbots-guide/records/20261202T172542Z-043e4921.json
+
+Reply YES or NO.
+Answer YES recorded for item 20261202T172542Z-043e4921 by michelkerkmeester. The run resumes.
+exit=0

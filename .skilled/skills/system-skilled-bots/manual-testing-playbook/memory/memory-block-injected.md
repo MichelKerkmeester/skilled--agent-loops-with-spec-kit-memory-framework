@@ -1,7 +1,7 @@
 ---
 title: "BOT-049 -- The memory block reaches the prompt and a false flag keeps it out"
-description: "This scenario proves that `buildBotPrompt` inserts the shared file's block and then the bot's file's block at the memory position, each inside one `<memory file=\"<path>\">` block, that a bot with `memory: false` receives neither, that any other value is refused `memory-invalid`, and that a bot with no memory files receives a prompt carrying no memory block."
-version: 1.0.0.0
+description: "This scenario proves that `buildBotPrompt` inserts the shared file's block and then the bot's file's block at the memory position, each inside one `<memory file=\"<path>\">` block, that a bot with `memory: false` receives neither, that any other value is refused `memory-invalid`, and that a bot with no memory file of its own receives the shared block alone because a block is omitted for an empty file."
+version: 1.0.3.0
 ---
 
 # BOT-049 -- The memory block reaches the prompt and a false flag keeps it out
@@ -12,7 +12,7 @@ This document is the execution contract for `BOT-049`. It names the verbs, the r
 
 ## 1. OVERVIEW
 
-The operator appends one shared fact and one bot fact, then runs the bot and reads the prompt the executor received. The prompt carries two memory blocks, the shared one first, each labelled with its file path. A second bot with `memory: false` receives neither block. A third bot with a value that is not a boolean is refused. A fourth bot with no memory files receives a prompt with no memory block at all.
+The operator appends one shared fact and one bot fact, then runs the bot and reads the prompt the executor received. The prompt carries two memory blocks, the shared one first, each labelled with its file path. A second bot with `memory: false` receives neither block. A third bot with a value that is not a boolean is refused. A fourth bot with no memory file of its own receives the shared block alone, because a block is omitted for an empty file.
 
 ### Why This Matters
 
@@ -22,13 +22,13 @@ A fact the operator recorded and the bot never sees is a fact they will record a
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Prove the two blocks and their order, the false flag, the invalid value and the empty case.
+- Objective: Prove the two blocks and their order, the false flag, the invalid value and the omitted block for an empty file.
 - Real user request: `Show me my notes reaching my bot, then show me a bot that is told to ignore them.`
 - Prompt: `Show me my notes reaching my bot, then show me a bot that is told to ignore them.`
 - Expected execution process: build the world with four bots, append two facts, run the first bot and read its receipt, run the second and read its receipt, run the third, then run the fourth.
-- Expected signals: the first prompt carries two `<memory file="...">` blocks with the shared one first, the second carries none, the third exits 4 with `memory-invalid`, and the fourth carries no memory block.
+- Expected signals: the first prompt carries two `<memory file="...">` blocks with the shared one first, the second carries none, the third exits 4 with `memory-invalid`, and the fourth carries the shared block alone.
 - Desired user-visible outcome: the operator sees their notes in one prompt, absent from another and refused on a third.
-- Pass/fail: PASS if both blocks appear in order, the false flag removes them, the invalid value is refused and the empty case carries none. FAIL if a block is missing, the order is reversed, the false flag is ignored or the invalid value runs.
+- Pass/fail: PASS if both blocks appear in order, the false flag removes them, the invalid value is refused and the empty file's block is omitted. FAIL if a block is missing, the order is reversed, the false flag is ignored or the invalid value runs.
 
 ---
 
@@ -38,7 +38,7 @@ A fact the operator recorded and the bot never sees is a fact they will record a
 
 - Prompt: `Show me my notes reaching my bot, then show me a bot that is told to ignore them.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. The stub writes the whole prompt it received to `$HOME/stub-receipts/<run id>.json`, which is how the block is read without a model.
 
@@ -61,8 +61,8 @@ for id in pb-ask pb-nomem pb-bad pb-empty; do
   mkdir -p "$W/checkout/bots/$id"
   printf -- '---\nid: %s\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\n---\nReport what you remember.\n' "$id" > "$W/checkout/bots/$id/BOT.md"
 done
-printf 'memory: false\n' >> "$W/checkout/bots/pb-nomem/BOT.md"
-printf 'memory: "yes"\n' >> "$W/checkout/bots/pb-bad/BOT.md"
+printf -- '---\nid: pb-nomem\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\nmemory: false\n---\nReport what you remember.\n' > "$W/checkout/bots/pb-nomem/BOT.md"
+printf -- '---\nid: pb-bad\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\nmemory: "yes"\n---\nReport what you remember.\n' > "$W/checkout/bots/pb-bad/BOT.md"
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook add -A
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook commit -q --no-verify -m "four bots"
 pbots() { HOME="$W/acct" PATH="$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" "$NODE" "$BOTS_CLI" "$@" --repo "$W/checkout" --skilled-tree "$W/skilled"; }
@@ -83,7 +83,7 @@ pbots run pb-bad; echo "exit=$?"
 # 7. Turn 6: run the bot with no memory files of its own.
 pbots run pb-empty; echo "exit=$?"
 blocks
-# 8. Turn 7: the empty bot's prompt carries no memory block.
+# 8. Turn 7: the memory flag reads on every receipt.
 "$NODE" -e 'const fs=require("fs"),p=require("path");const d=process.argv[1];for(const f of fs.readdirSync(d)){const r=JSON.parse(fs.readFileSync(p.join(d,f),"utf8"));console.log(f+" :: memory="+String(r.prompt||"").includes("<memory file="))}' "$W/acct/stub-receipts"
 # Last. Remove the throwaway world.
 rm -rf "$W" && unset -f pbots blocks
@@ -107,31 +107,31 @@ rm -rf "$W" && unset -f pbots blocks
 
 ### Turn 5 -- a non-boolean value is refused
 
-- Expected: `bots: memory-invalid` and `exit=4`, with no receipt written for `pb-bad`.
+- Expected: `bots: pb-bad refused before dispatch (definition-malformed): memory-invalid` and `exit=4`, with no receipt written for `pb-bad`.
 
 ### Turn 6 -- a bot with no files of its own still reads the shared one
 
 - Expected: `exit=0` and a `blocks` line for `pb-empty` naming one tag, the shared path.
 
-### Turn 7 -- the empty case carries no block
+### Turn 7 -- the flag reads on every receipt
 
-- Expected: `memory=false` for `pb-nomem` and `pb-bad`, and `memory=true` for `pb-ask` and `pb-empty`.
+- Expected: `memory=true` for `pb-ask` and `pb-empty`, `memory=false` for `pb-nomem`, and no line at all for `pb-bad`, because its run was refused before a receipt was written.
 
 ### Expected
 
 - Two blocks on the first prompt, shared first.
 - No block on the `memory: false` prompt.
-- `bots: memory-invalid` and `exit=4` on the string value.
-- One block on the bot with no file of its own.
-- A prompt with no block when both files are empty.
+- `bots: pb-bad refused before dispatch (definition-malformed): memory-invalid` and `exit=4` on the string value.
+- One block on the bot with no file of its own, the shared one.
+- Three receipts, because the refused run writes none.
 
 ### Evidence
 
-Both append lines, the `blocks` output for each run, the three index lines, the refusal line with its exit and the four `memory=` lines.
+Both append lines, the `blocks` output for each run, the index line, the refusal line with its exit and the three `memory=` lines.
 
 ### Pass / Fail
 
-- **Pass**: both blocks appear in order, the false flag removes them, the invalid value is refused and the empty case carries none.
+- **Pass**: both blocks appear in order, the false flag removes them, the invalid value is refused and the empty file's block is omitted.
 - **Fail**: a block is missing, the order is reversed, the false flag is ignored, the invalid value runs or the block sits outside the prompt.
 - **Skip**: only when `node` or `git` is unavailable, or when the `memory` key is missing from the definition parser, naming the missing key and phase 005 as the blocker.
 
@@ -160,12 +160,12 @@ Both append lines, the `blocks` output for each run, the three index lines, the 
 
 | File | Role |
 |---|---|
-| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/prompt.ts` | Inserts the two blocks at the memory position |
+| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts` | Owns `buildBotPrompt` and inserts the two blocks at the memory position |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/memory.ts` | Renders one file's block |
 | `.skilled/skills/system-skilled-bots/runtime/lib/definition.ts` | Parses the `memory` boolean |
 | `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor` | Writes the prompt it received to a receipt |
 
-The block and its position are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md:151]. The boolean and its refusal are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md:160]. The prompt bound is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md:165].
+The block and its position are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md:153]. The boolean and its refusal are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md:162]. The prompt bound is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md:167].
 
 ---
 

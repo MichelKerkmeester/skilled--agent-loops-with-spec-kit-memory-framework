@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build/019-performance-audit",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "performance synthesis",
+      "phase 19 synthesis",
+      "performance ranking",
+      "performance synthesis plan",
+      "performance synthesis tasks",
+      "synthesis acceptance criteria",
+      "synthesis goal",
+      "019-002 synthesis operator decisions",
+      "synthesis implementation summary"
+    ],
+    "key_topics": [
+      "performance",
+      "synthesis",
+      "phase",
+      "ranking",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal",
+      "operator",
+      "decisions",
+      "implementation"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "research/research.md",
+      "scratch/remeasure.jsonl",
+      "scratch/remeasure.md",
+      "scratch/remeasure-cli-status-json.json",
+      "research/peer-review.md",
+      ".skilled/crates/bots-tui/src/app.rs",
+      ".skilled/skills/system-skilled-bots/runtime/vitest.config.ts",
+      "runtime/package.json",
+      ".skilled/bin/bots.cjs",
+      "runtime/tsconfig.json",
+      ".skilled/skills/system-skilled-bots/runtime/tests/runner.vitest.ts",
+      ".skilled/crates/bots-tui/src/state.rs",
+      ".skilled/crates/bots-tui/src/event.rs"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "remeasure.jsonl",
+        "kind": "file",
+        "path": "scratch/remeasure.jsonl",
+        "source": "derived"
+      },
+      {
+        "name": "remeasure.md",
+        "kind": "doc",
+        "path": "scratch/remeasure.md",
+        "source": "derived"
+      },
+      {
+        "name": "remeasure-cli-status-json.json",
+        "kind": "config",
+        "path": "scratch/remeasure-cli-status-json.json",
+        "source": "derived"
+      },
+      {
+        "name": "peer-review.md",
+        "kind": "doc",
+        "path": "research/peer-review.md",
+        "source": "derived"
+      },
+      {
+        "name": "app.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/app.rs",
+        "source": "derived"
+      },
+      {
+        "name": "vitest.config.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/vitest.config.ts",
+        "source": "derived"
+      },
+      {
+        "name": "package.json",
+        "kind": "config",
+        "path": "runtime/package.json",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "tsconfig.json",
+        "kind": "config",
+        "path": "runtime/tsconfig.json",
+        "source": "derived"
+      },
+      {
+        "name": "runner.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/runner.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "state.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/state.rs",
+        "source": "derived"
+      },
+      {
+        "name": "event.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/event.rs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "001 measures on the head of 2026-12-01, while 018's last code units still change the runtime and the screen",
+    "created_at": "2026-12-01T13:38:57Z",
+    "last_save_at": "2026-12-02T22:08:49.807Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:309d685dd271d4cfd9d8d8b0440da0dbf20a23c4b9156352b721dbcf33399a00",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "793cae9b2bb169a22ce677a979f3f7479135fd31a50a8d1420c2f9801c0ab67a",
+      "plan.md": "cce0636193fa46100cc9e02ff7d64d30b05887e08b002a3e2b43c368970cb686",
+      "tasks.md": "ea0bee37a9af7d73a1e6f0a1aa4fe40b03d81c6a0c46b48399d6d674fee613f7",
+      "decision-record.md": "0cddf83e135ff6771d6bfbef4f1d3fd438c697b72b735480afb66ff2084efbce",
+      "implementation-summary.md": "870c73eef9664659a96b4d16e584cd8b9f94362e2db2600221155c56ec9e57f1",
+      "research/research.md": "e98c070c2ca5688008e343e42a1c21b7b85b22998841f047cd3aa99b2f310779"
+    },
+    "last_active_at": null
+  }
+}

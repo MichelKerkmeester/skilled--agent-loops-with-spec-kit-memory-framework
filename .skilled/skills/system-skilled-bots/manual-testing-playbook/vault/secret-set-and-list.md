@@ -1,7 +1,7 @@
 ---
 title: "BOT-053 -- Secret set reads stdin, list prints no value and forget is idempotent"
 description: "This scenario proves that `bots secret set` reads the value from stdin and never from an argument, that `bots secret list` prints names and metadata only, that an empty value is refused `secret-empty` with exit 2, that a closed stdin is refused `secret-no-input`, and that `bots secret forget` is idempotent."
-version: 1.0.1.0
+version: 1.0.3.0
 ---
 
 # BOT-053 -- Secret set reads stdin, list prints no value and forget is idempotent
@@ -62,31 +62,31 @@ git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playboo
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook commit -q --no-verify -m "one bot"
 pbots() { HOME="$W/acct" PATH="$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" "$NODE" "$BOTS_CLI" "$@" --repo "$W/checkout" --skilled-tree "$W/skilled"; }
 # 2. Turn 1: store a value from a pipe.
-printf 'tok-9f2c41ab\n' | pbots secret set PB_TOKEN --store file; echo "exit=$?"
+printf 'tok-9f2c41ab\n' | pbots secret set pb-token --store file; echo "exit=$?"
 # 3. Turn 2: list the store and prove no value prints.
 pbots secret list; echo "exit=$?"
 pbots secret list | grep -c 'tok-9f2c41ab'
 # 4. Turn 3: the value as an argument is an unknown option.
-pbots secret set PB_TOKEN --value tok-9f2c41ab --store file; echo "exit=$?"
+pbots secret set pb-token --value tok-9f2c41ab --store file; echo "exit=$?"
 # 5. Turn 4: an empty value is refused.
-printf '\n' | pbots secret set PB_EMPTY --store file; echo "exit=$?"
+printf '\n' | pbots secret set pb-empty --store file; echo "exit=$?"
 # 6. Turn 5: forget twice, which is idempotent.
-pbots secret forget PB_TOKEN --store file; echo "exit=$?"
-pbots secret forget PB_TOKEN --store file; echo "exit=$?"
+pbots secret forget pb-token; echo "exit=$?"
+pbots secret forget pb-token; echo "exit=$?"
 pbots secret list; echo "exit=$?"
 # 7. Turn 6: a closed stdin is refused.
-pbots secret set PB_CLOSED --store file < /dev/null; echo "exit=$?"
+pbots secret set pb-closed --store file < /dev/null; echo "exit=$?"
 # Last. Remove the throwaway world.
 rm -rf "$W" && unset -f pbots
 ```
 
 ### Turn 1 -- the value is stored from the pipe
 
-- Expected: a line naming `PB_TOKEN` and its backend, then `exit=0`.
+- Expected: `bots: secret pb-token stored (file)`, then `exit=0`.
 
 ### Turn 2 -- the list prints no value
 
-- Expected: one line naming `PB_TOKEN` with its metadata, and `grep -c 'tok-9f2c41ab'` printing `0`.
+- Expected: one line reading `pb-token file <createdAt> <updatedAt>`, and `grep -c 'tok-9f2c41ab'` printing `0`.
 
 ### Turn 3 -- the argument form is refused
 
@@ -94,23 +94,23 @@ rm -rf "$W" && unset -f pbots
 
 ### Turn 4 -- an empty value is refused
 
-- Expected: `bots: secret-empty` and `exit=2`.
+- Expected: `bots: secret-empty: pb-empty` and `exit=2`.
 
 ### Turn 5 -- both forgets succeed
 
-- Expected: `exit=0` on both, then a list holding no entry and `exit=0`.
+- Expected: `bots: secret pb-token forgotten` then `bots: secret pb-token was not held`, both `exit=0`, then `bots: no secrets stored` and `exit=0`.
 
 ### Turn 6 -- a closed stdin is refused
 
-- Expected: `bots: secret-no-input` and `exit=2`.
+- Expected: `bots: secret-no-input: pb-closed` and `exit=2`.
 
 ### Expected
 
 - `exit=0` on the store and on both forgets.
 - No value in any output, proven by a count of `0`.
 - `bots: unknown option: --value` and `exit=2`.
-- `bots: secret-empty` and `exit=2`.
-- `bots: secret-no-input` and `exit=2`.
+- `bots: secret-empty: pb-empty` and `exit=2`.
+- `bots: secret-no-input: pb-closed` and `exit=2`.
 
 ### Evidence
 
@@ -146,11 +146,11 @@ The store line with its exit, the list output with its value count, the unknown-
 
 | File | Role |
 |---|---|
-| `.skilled/bin/bots.cjs` | Owns the secret verb and its four subcommands |
+| `.skilled/bin/bots.cjs` | Owns the secret verb and its three subcommands |
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/secrets.ts` | Owns the reader, the two backends and the index |
 | `.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts` | Names the secrets folder under the identity |
 
-The stdin reader is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md:146]. The value-free list is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md:148]. The idempotent forget is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md:149]. The empty-value refusal is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-010]. No placeholder list is checked, because a stored placeholder fails loudly at first use.
+The stdin reader is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md:149]. The value-free list is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md:151]. The idempotent forget is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md:152]. The empty-value refusal is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-010]. No placeholder list is checked, because a stored placeholder fails loudly at first use.
 
 ---
 

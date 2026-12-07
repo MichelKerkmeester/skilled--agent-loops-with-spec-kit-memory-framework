@@ -1,7 +1,7 @@
 ---
 title: "BOT-010 -- Definition checker fails each defect by name, a folder mismatch included"
 description: "This scenario validates bot authoring for `BOT-010`. It focuses on the checker failing two field defects and a folder mismatch by name, with `--strict` changing nothing."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-010 -- Definition checker fails each defect by name, a folder mismatch included
@@ -12,7 +12,7 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-A throwaway checkout holds three bots. One declares no isolation, one asks for a timeout past the executor's bound, and one sits in a folder that does not match its id. The checker must fail all three by invariant id. A folder that differs from its id is a failure, not a warning, because the runner and the installer refuse that definition. `--strict` must change nothing, because no advisory invariant is left.
+A throwaway checkout holds three bots. One declares no isolation, one asks for a timeout past the executor's bound, and one sits in a folder that does not match its id. The checker must fail all three by invariant id. A folder that differs from its id is a failure, not a warning, because the runner and the installer refuse that definition. `--strict` must change nothing, because the two advisory findings read the event queue and the seen markers, and the world's fresh state root holds neither.
 
 ### Why This Matters
 

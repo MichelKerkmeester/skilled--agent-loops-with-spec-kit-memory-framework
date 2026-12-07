@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/001-deferred-review-findings",
+  "spec_folder": "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/001-deferred-review-findings",
+  "parent_id": "system-skilled-bots/004-continuous-improvement/003-open-items-closeout",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "deferred review findings",
+      "phase 1 deferred review findings",
+      "osc 8 link bytes per row",
+      "failed send conversation draft",
+      "pub crate narrowing q143",
+      "deferred review findings plan",
+      "deferred review findings tasks",
+      "deferred review findings acceptance",
+      "osc 8 link bytes acceptance",
+      "packet goal",
+      "durable directive",
+      "completion criteria"
+    ],
+    "key_topics": [
+      "deferred",
+      "review",
+      "findings",
+      "phase",
+      "osc",
+      "link",
+      "bytes",
+      "per",
+      "row",
+      "failed",
+      "send",
+      "conversation"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      "evidence/scenario-runs.md",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_frame.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/lib.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/messages.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs",
+      ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+      ".skilled/skills/sk-doc/sk-create-skill/scripts/package_skill.py",
+      ".skilled/skills/sk-doc/scripts/tests/test_package_skill_regressions.py",
+      ".skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/design/ui-architecture.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "scenario-runs.md",
+        "kind": "doc",
+        "path": "evidence/scenario-runs.md",
+        "source": "derived"
+      },
+      {
+        "name": "pane_frame.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_frame.rs",
+        "source": "derived"
+      },
+      {
+        "name": "lib.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/lib.rs",
+        "source": "derived"
+      },
+      {
+        "name": "messages.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/messages.rs",
+        "source": "derived"
+      },
+      {
+        "name": "chat.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs",
+        "source": "derived"
+      },
+      {
+        "name": "USER-GUIDE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+        "source": "derived"
+      },
+      {
+        "name": "package_skill.py",
+        "kind": "file",
+        "path": ".skilled/skills/sk-doc/sk-create-skill/scripts/package_skill.py",
+        "source": "derived"
+      },
+      {
+        "name": "test_package_skill_regressions.py",
+        "kind": "file",
+        "path": ".skilled/skills/sk-doc/scripts/tests/test_package_skill_regressions.py",
+        "source": "derived"
+      },
+      {
+        "name": "cite-drift-redirects.json",
+        "kind": "config",
+        "path": ".skilled/skills/sk-doc/shared/scripts/cite-drift-redirects.json",
+        "source": "derived"
+      },
+      {
+        "name": "ui-architecture.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/design/ui-architecture.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Progress",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "A chat reply with long links costs hundreds of kilobytes on every full redraw, because each link cell carries the whole OSC 8 pair",
+    "created_at": "2026-12-05T14:20:16Z",
+    "last_save_at": "2026-12-06T17:25:19.556Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:4d8972c0f9f5f8f917eae23ee91e33262fd30b61591647bb1acb78622f42a07f",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "538e3be588c897f1018ac2726586f1c31969bdd0095668ba9052b825b4c54d88",
+      "plan.md": "db9e5f966bc804ac9b1dbecb06bdd6f65520e6e3d0bec9765cfe192f021e3300",
+      "tasks.md": "ce04e03076f8f02b5ea4efd7798556e9cc53b0a70f19a38a1c519b1ea1be3195",
+      "implementation-summary.md": "163be04d3970bb7df43194b0bbb6a1a7f82a30fc9f60839226268b24eb7992ae"
+    },
+    "last_active_at": null
+  }
+}

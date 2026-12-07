@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/019-performance-audit/003-improvements-build",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/019-performance-audit/003-improvements-build",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build/019-performance-audit",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "performance improvements build",
+      "phase 19 improvements build",
+      "approved performance rows",
+      "performance improvements plan",
+      "performance improvements tasks",
+      "improvements-build acceptance criteria",
+      "improvements build goal",
+      "019-003 improvements build decisions",
+      "improvements build implementation summary"
+    ],
+    "key_topics": [
+      "performance",
+      "improvements",
+      "phase",
+      "approved",
+      "rows",
+      "plan",
+      "tasks",
+      "improvements-build",
+      "acceptance",
+      "criteria",
+      "goal",
+      "decisions"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "scratch/settle-files.md",
+      ".skilled/bin/bots.cjs",
+      "runtime/vitest.config.ts",
+      "evidence/review.md",
+      "scratch/after.md",
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+      "scratch/after.jsonl",
+      ".skilled/crates/bots-tui/src/terminal.rs",
+      "tests/README.md",
+      "runtime/README.md",
+      "runtime/tests/README.md",
+      "runtime/lib/README.md",
+      "scratch/harness/measure.mjs"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "settle-files.md",
+        "kind": "doc",
+        "path": "scratch/settle-files.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "vitest.config.ts",
+        "kind": "code",
+        "path": "runtime/vitest.config.ts",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
+        "name": "after.md",
+        "kind": "doc",
+        "path": "scratch/after.md",
+        "source": "derived"
+      },
+      {
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+        "source": "derived"
+      },
+      {
+        "name": "after.jsonl",
+        "kind": "file",
+        "path": "scratch/after.jsonl",
+        "source": "derived"
+      },
+      {
+        "name": "terminal.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/terminal.rs",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "tests/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "measure.mjs",
+        "kind": "file",
+        "path": "scratch/harness/measure.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The 002 ranking names RAM and CPU costs with a measured baseline and a plan seed each, and none is built",
+    "created_at": "2026-12-01T13:38:58Z",
+    "last_save_at": "2026-12-03T16:05:36.754Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:bc517be03423957e1e1b2aae795ba6751e71afbf22ee696569fefc573f8b575a",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "fff51bc5d2040243e9c91cd0ec78d5e4424a6ae625d75a59b696f8cf1aa6748e",
+      "plan.md": "29a02970006488456a269f5765e8db0d943dad63b8d5a3f4c5860ef3d81e4b6e",
+      "tasks.md": "65d2714502c2d8106f75b24bd9f337c256d5234b4a0b2d46cbf5c377aa690123",
+      "decision-record.md": "22094028921c3f4a4313b1e28bde1174334337de5c125b10f9338d76974a8b70",
+      "implementation-summary.md": "1205b6943ea33080c889eb80009a790c52568930e17cecf619c12e1a55f8fff0"
+    },
+    "last_active_at": null
+  }
+}

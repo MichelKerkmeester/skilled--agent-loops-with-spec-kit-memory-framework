@@ -1,7 +1,7 @@
 ---
 title: "BOT-017 -- A desktop delivery target sends one notice and records it"
 description: "This scenario validates delivery for `BOT-017`. It focuses on a completed run sending one macOS desktop notice and recording that send as attempted."
-version: 1.0.0.0
+version: 1.0.2.0
 ---
 
 # BOT-017 -- A desktop delivery target sends one notice and records it
@@ -16,7 +16,7 @@ A bot that names the `desktop` target must show one macOS notification after its
 
 ### Why This Matters
 
-An unattended run is silent unless it tells someone. The record must keep the run's outcome and the delivery's outcome apart, and must not claim a delivery nothing confirmed.
+An unattended run is silent unless it tells someone. A failed run tells its delivery targets only on the first failure in a row, and a later failure of the same streak sends nothing and records the no-send entry with evidence `failure-streak` until a success or `bots enable` starts a new streak. A refusal never counts toward the streak, and a classed refusal is never quiet. If the first notice failed to send, the next failure sends again. The record must keep the run's outcome and the delivery's outcome apart, and must not claim a delivery nothing confirmed.
 
 ---
 
@@ -40,7 +40,7 @@ Operators run the exact prompt and command sequence for `BOT-017` and confirm th
 
 - Prompt: `Have my bot pop up a desktop notice when it finishes, and show me it was sent.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. The notice itself is real: it goes through `osascript`.
 

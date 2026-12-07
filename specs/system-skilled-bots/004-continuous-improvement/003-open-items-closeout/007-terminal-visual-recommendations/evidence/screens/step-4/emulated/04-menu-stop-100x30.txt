@@ -1,0 +1,31 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                          2 waiting elsewhere
+ ╭─ Activity · 2 need you · 1 working · 1 fai… ─╮ ╭─ hello · 1 needs you ─────────────────────────╮
+ │ Needs you 2                                  │ │ Ship the release?                             │
+ │   ● hello                            10d ago │ │ Wants your approval · Alt+2 → inbox           │
+ │     Ship the release?                        │ │                                               │
+ │   ● digest                           10d ago │ │ asked 10d ago · 25 Nov 22:12                  │
+ ╰──────────────────────────────────────────────╯ ╰───────────────────────────────────────────────╯
+  ────────────────────────────────────────────────────────────────────────────────────────────────
+  Commands                                                                                 1 of 16
+
+  /
+
+  ❯ run                bots run -- hello
+    stop               bots stop -- hello
+    pause              bots pause -- hello
+    resume             bots resume -- hello
+    enable             bots enable -- hello
+    disable            bots disable -- hello
+    bot                go to hello on the Chat tab
+    filter             rows whose bot id contains <text>
+    ? help             Open this list of keys for the tab you are on
+    r refresh          Read the tab's data again now
+    Ctrl+L redraw      Clear the terminal and draw the whole screen again
+    Alt+T theme        Pick a theme from a list that previews each one
+    Ctrl+Z suspend     Suspend the screen to the shell, fg brings it back
+    Alt+N next waiting Open the next question waiting on you
+    Enter answer       Open the question the selected row waits on
+    Enter open         Open the selected row
+
+ ↑↓ select   type to filter   Bksp delete   Enter select   Esc close   Ctrl+D exit
+cursor 82 29 0

@@ -1,0 +1,49 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub bash /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/BOT-162-stub-r13/block.sh (tmux -L bp-BOT-162-stub-r13, detached)
+ENV:
+COLORTERM=truecolor
+EXECUTOR=stub
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-162-stub-r13,39886,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+variant: stub
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.B1aSWpPQEj
+enable: exit=0
+· pb-chat · working…
+[executor-audit] child stdout 10 bytes, not echoed
+pb-chat › stub done
+chat: exit=0
+· pb-chat · working…
+[executor-audit] child stdout 10 bytes, not echoed
+pb-chat › stub done
+chat: exit=0
+bots: secret pb-token stored (file)
+secret: exit=0
+list: exit=0
+pb-secret  cli  2026-12-07T07:18:22Z
+pb-chat  cli  2026-12-07T07:18:22Z  Please draft the release checklist for the Friday launch…
+pb-secret title=none length=0
+pb-chat title="Please draft the release checklist for the Friday launch…" length=57
+bots: title-secret: title holds a literal of key vault:pb-token
+rename: exit=4
+title files holding it: done
+bots: chat pb-chat · conversation pb-chat "Please draft the release checklist for the Friday launch…" · 2 messages · /help lists the commands
+opening: done
+bots: chat pb-chat · conversation pb-secret · 2 messages · /help lists the commands
+opening secret: done
+bots: titles withheld: the secret vault could not be read (secret-store-unreadable: index-invalid: not JSON: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.B1aSWpPQEj/state/local%2Fbots-playbook/secrets/index.json)
+pb-secret  cli  2026-12-07T07:18:22Z
+pb-chat  cli  2026-12-07T07:18:22Z
+withheld list: exit=0
+SCENARIO-DONE exit=0

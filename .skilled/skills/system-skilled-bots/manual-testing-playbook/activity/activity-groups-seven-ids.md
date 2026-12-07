@@ -1,7 +1,7 @@
 ---
 title: "BOT-040 -- Activity prints its rows under the seven ids in one fixed order"
-description: "This scenario proves that `bots activity` prints its run and item rows under the seven ids `needs_you`, `working`, `scheduled`, `done`, `stopped`, `failed` and `recurring` in that order, leaves out a group with no rows, and that `bots activity --json` prints the same groups with their titles and six-field rows."
-version: 1.0.0.0
+description: "This scenario proves that `bots activity` prints its run and item rows under the seven ids `needs_you`, `working`, `scheduled`, `done`, `stopped`, `failed` and `recurring` in that order, leaves out a group with no rows, and that `bots activity --json` prints the same groups with their titles and their ten-field rows."
+version: 1.0.4.0
 ---
 
 # BOT-040 -- Activity prints its rows under the seven ids in one fixed order
@@ -12,7 +12,7 @@ This document is the execution contract for `BOT-040`. It names the verbs, the r
 
 ## 1. OVERVIEW
 
-The operator builds five bots that reach five different states: one parks a question, one completes, one fails, one is paused and one carries a routine. The activity verb prints four groups in the fixed order and leaves out the three with no rows. The JSON verb prints the same groups with their titles and their six-field rows.
+The operator builds five bots that reach five different states: one parks a question, one completes, one fails, one is paused and one carries a routine. The activity verb prints four groups in the fixed order and leaves out the three with no rows. The JSON verb prints the same groups with their titles and their ten-field rows.
 
 ### Why This Matters
 
@@ -26,9 +26,9 @@ A screen that reorders its groups between runs is a screen the operator has to r
 - Real user request: `Show me everything my bots are doing, grouped, and in the same order every time.`
 - Prompt: `Show me everything my bots are doing, grouped, and in the same order every time.`
 - Expected execution process: build five bots, drive each into its state, read the plain activity output, read the JSON output, then compare the group order against the seven ids.
-- Expected signals: the plain output carries the groups `needs_you`, `done`, `stopped` and `failed` in that order with no `working`, `scheduled` or `recurring` heading, and the JSON output carries the same four groups with `id`, `title` and `rows`, each row carrying `botId`, `identity`, `state`, `at`, `actor` and `runId`.
+- Expected signals: the plain output carries the groups `needs_you`, `done`, `stopped` and `failed` in that order with no `working`, `scheduled` or `recurring` heading, and the JSON output carries the same four groups with `id`, `title` and `rows`, each row carrying `botId`, `identity`, `state`, `at`, `actor`, `runId`, `schedule`, `reason`, `detail` and `progress`.
 - Desired user-visible outcome: the operator sees one grouped view whose order never changes and whose empty groups are absent.
-- Pass/fail: PASS if the four groups appear in the fixed order, the three empty ones are absent and every JSON row carries six fields. FAIL if a group is out of order, an empty group appears or a row is missing a field.
+- Pass/fail: PASS if the four groups appear in the fixed order, the three empty ones are absent and every JSON row carries ten fields. FAIL if a group is out of order, an empty group appears or a row is missing a field.
 
 ---
 
@@ -38,7 +38,7 @@ A screen that reorders its groups between runs is a screen the operator has to r
 
 - Prompt: `Show me everything my bots are doing, grouped, and in the same order every time.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. `STUB:decide=` makes it print the decision marker, and `STUB:exit=1` makes it exit non-zero.
 
@@ -53,7 +53,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
-mkdir -p "$W/checkout/bots" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
+mkdir -p "$W/checkout/bots/pb-ask" "$W/checkout/bots/pb-done" "$W/checkout/bots/pb-fail" "$W/checkout/bots/pb-paused" "$W/checkout/bots/pb-routine" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
 printf '{"identity": "local/bots-playbook", "stateRoot": "%s"}\n' "$W/state" > "$W/checkout/bots/config.json"
@@ -66,6 +66,7 @@ printf -- '---\nid: pb-routine\nruntime: {kind: cli-codex}\nisolation: shared\nd
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook add -A
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook commit -q --no-verify -m "five bots"
 pbots() { HOME="$W/acct" PATH="$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" "$NODE" "$BOTS_CLI" "$@" --repo "$W/checkout" --skilled-tree "$W/skilled"; }
+pbots enable pb-ask >/dev/null 2>&1
 # 3. Turn 1: read activity before any run, which must print no group.
 pbots activity; echo "exit=$?"
 # 4. Turn 2: drive four bots into four states.
@@ -73,10 +74,11 @@ pbots chat pb-ask --message "Ask a question."; echo "exit=$?"
 pbots run pb-done; echo "exit=$?"
 pbots run pb-fail; echo "exit=$?"
 pbots pause pb-paused; echo "exit=$?"
+pbots run pb-paused; echo "exit=$?"
 # 5. Turn 3: read the grouped plain output.
 pbots activity; echo "exit=$?"
 # 6. Turn 4: read the group ids in the order they printed.
-pbots activity | grep -oE '^(needs_you|working|scheduled|done|stopped|failed|recurring)$'
+pbots activity | cut -f1 | grep -v '^$'
 # 7. Turn 5: read the JSON output.
 pbots activity --json; echo "exit=$?"
 # 8. Turn 6: read the group ids and row keys from the JSON.
@@ -87,15 +89,15 @@ rm -rf "$W" && unset -f pbots
 
 ### Turn 1 -- an empty state prints no group
 
-- Expected: `exit=0` and no group heading, because every group is empty.
+- Expected: `bots: no activity` and `exit=0`, because every group is empty.
 
 ### Turn 2 -- four bots reach four states
 
-- Expected: `exit=5` on the chat, because the run parks, and `exit=0` on the completed run, `exit=1` on the failed run and `exit=0` on the pause.
+- Expected: `exit=5` on the chat, because the run parks, and `exit=0` on the completed run, `exit=1` on the failed run, `exit=0` on the pause and `exit=4` on the paused run, which is refused before dispatch.
 
 ### Turn 3 -- four groups print in the fixed order
 
-- Expected: a `needs_you` group holding the parked item, then `done`, then `stopped`, then `failed`.
+- Expected: a `needs_you` group holding the parked item and the failure notice the failed run raised, then `done`, then `stopped`, then `failed`.
 - Expected: no `working`, `scheduled` or `recurring` heading, because no row belongs to them.
 
 ### Turn 4 -- the ids print in the documented order
@@ -106,25 +108,25 @@ rm -rf "$W" && unset -f pbots
 
 - Expected: `exit=0` and an object whose `groups` array holds four entries in the same order.
 
-### Turn 6 -- every row carries six fields
+### Turn 6 -- every row carries ten fields
 
-- Expected: four lines, each naming the group id, its title and the row keys `botId,identity,state,at,actor,runId`.
+- Expected: four lines, each naming the group id, its title and the row keys `botId,identity,state,at,actor,runId,schedule,reason,detail,progress`.
 - Expected: each row's `state` equals its group's `id`.
 
 ### Expected
 
-- No group on an empty state.
+- `bots: no activity` on an empty state.
 - Four groups in the order `needs_you`, `done`, `stopped`, `failed`.
 - The same four groups in the JSON, in the same order.
-- Six keys on every row, with `state` equal to the group id.
+- Ten keys on every row, `botId`, `identity`, `state`, `at`, `actor`, `runId`, `schedule`, `reason`, `detail` and `progress`, with `state` equal to the group id.
 
 ### Evidence
 
-The empty activity output, the four state-driving lines with their exits, the plain grouped output, the four printed ids, the JSON output and the four key lines.
+The empty activity output, the five state-driving lines with their exits, the plain grouped output, the four printed ids, the JSON output and the four key lines.
 
 ### Pass / Fail
 
-- **Pass**: the four groups appear in the fixed order, the three empty ones are absent and every JSON row carries six fields.
+- **Pass**: the four groups appear in the fixed order, the three empty ones are absent and every JSON row carries ten fields.
 - **Fail**: a group is out of order, an empty group appears, the JSON order differs or a row is missing a field.
 - **Skip**: only when `node` or `git` is unavailable, or when the `activity` verb is missing from the CLI's verb table, naming the missing verb and phase 001 as the blocker.
 
@@ -134,7 +136,7 @@ The empty activity output, the four state-driving lines with their exits, the pl
 2. An empty group prints: the renderer does not skip empty groups. Read the group loop.
 3. `failed` prints before `stopped`: the order is read from a map rather than the fixed list. Read the seven-id constant.
 4. A row's `state` differs from its group: the row is filed under the wrong group. Read the state mapping.
-5. A row carries five keys: `actor` is missing from the status index summary. Read the index write and the row reader.
+5. A row carries nine keys: `actor` is missing from the status index summary. Read the index write and the row reader.
 6. The JSON order differs from the plain order: the two renderers sort separately. Read both and make them read one list.
 
 ---
@@ -157,7 +159,7 @@ The empty activity output, the four state-driving lines with their exits, the pl
 | `.skilled/skills/system-skilled-bots/runtime/lib/status-index.ts` | Writes the rows the verb reads |
 | `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor` | The stand-in executor, so no model is called |
 
-The seven ids and their order are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md:151]. The JSON shape and the six row fields are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md:152].
+The seven ids and their order are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md:166]. The JSON shape and the first seven row fields are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md:167].
 
 ---
 

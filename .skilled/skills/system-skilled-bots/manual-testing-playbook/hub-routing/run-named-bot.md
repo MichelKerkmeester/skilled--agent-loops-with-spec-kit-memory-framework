@@ -3,14 +3,14 @@ title: "BOT-002 -- Run request for a named bot routes to run"
 description: "This scenario validates hub routing for `BOT-002`. It focuses on a bot request landing on run."
 stage: routing
 id: BOT-002
-expected_intent: run
+expected_intent: skilled-bot-execution
 expected_resources:
-  - bots-run/references/run-queue-and-answer.md
-expected_workflow_mode: run
+  - skilled-bot-execution/references/run-queue-and-answer.md
+expected_workflow_mode: skilled-bot-execution
 expected_leaf_resources:
-  - workflow_mode: run
+  - workflow_mode: skilled-bot-execution
     leaf_resource_id: references/run-queue-and-answer.md
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-002 -- Run request for a named bot routes to run
@@ -21,7 +21,7 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-The prompt asks to run one bot by name right away, so the hub routes to `run`.
+The prompt asks to run one bot by name right away, so the hub routes to `skilled-bot-execution`.
 
 ### Why This Matters
 
@@ -37,9 +37,9 @@ Operators run the exact prompt and command sequence for `BOT-002` and confirm th
 - Real user request: `run the bot nightly-digest now`
 - Prompt: `run the bot nightly-digest now`
 - Expected execution process: run the command in section 3 from the repository root, read the JSON the router prints and its exit status, then judge them against the pass/fail criteria.
-- Expected signals: the router prints `action: "route"` with one target whose `workflowMode` is `run` under `skillId: "system-skilled-bots"`
-- Desired user-visible outcome: The request lands on `run`.
-- Pass/fail: PASS if the router routes to `run`. FAIL if it defers or routes elsewhere. SKIP only when the router cannot start, naming the failure.
+- Expected signals: the router prints `action: "route"` with one target whose `workflowMode` is `skilled-bot-execution` under `skillId: "system-skilled-bots"`
+- Desired user-visible outcome: The request lands on `skilled-bot-execution`.
+- Pass/fail: PASS if the router routes to `skilled-bot-execution`. FAIL if it defers or routes elsewhere. SKIP only when the router cannot start, naming the failure.
 
 ---
 
@@ -55,12 +55,12 @@ Operators run the exact prompt and command sequence for `BOT-002` and confirm th
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| BOT-002 | Hub Routing | Run request for a named bot routes to run | `run the bot nightly-digest now` | 1. `node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "run the bot nightly-digest now"` | the router prints `action: "route"` with one target whose `workflowMode` is `run` under `skillId: "system-skilled-bots"` | The exact command, its exit status and the full JSON. | PASS if the router routes to `run`. FAIL if it defers or routes elsewhere. SKIP only when the router cannot start, naming the failure. | Check the phrases this prompt carries against the classes in `hub-router.json` and the aliases in `mode-registry.json`. A miss is a routing finding for the routing owner. Never reword the prompt or the gold to make it pass. |
+| BOT-002 | Hub Routing | Run request for a named bot routes to run | `run the bot nightly-digest now` | 1. `node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "run the bot nightly-digest now"` | the router prints `action: "route"` with one target whose `workflowMode` is `skilled-bot-execution` under `skillId: "system-skilled-bots"` | The exact command, its exit status and the full JSON. | PASS if the router routes to `skilled-bot-execution`. FAIL if it defers or routes elsewhere. SKIP only when the router cannot start, naming the failure. | Check the phrases this prompt carries against the classes in `hub-router.json` and the aliases in `mode-registry.json`. A miss is a routing finding for the routing owner. Never reword the prompt or the gold to make it pass. |
 
 ### Expected
 
 - `"action":"route"`
-- `"workflowMode":"run"`
+- `"workflowMode":"skilled-bot-execution"`
 - Exit 0
 
 ### Evidence
@@ -69,7 +69,7 @@ The exact command, its exit status and the full JSON.
 
 ### Pass / Fail
 
-- **Pass**: the router routes to `run`.
+- **Pass**: the router routes to `skilled-bot-execution`.
 - **Fail**: it defers or routes elsewhere. SKIP only when the router cannot start, naming the failure.
 
 ### Failure Triage

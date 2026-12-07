@@ -1,0 +1,200 @@
+PROMPT: author a bot that summarizes open pull requests every morning
+--- stage one: python3 .skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py "<prompt>" --threshold 0.5
+[
+  {
+    "skill": "system-skilled-bots",
+    "kind": "skill",
+    "confidence": 0.8974,
+    "uncertainty": 0.12,
+    "passes_threshold": true,
+    "reason": "Matched by native advisor_recommend",
+    "source": "native",
+    "score": 0.667099,
+    "dominant_lane": "explicit_author",
+    "status": "active",
+    "_shadow": {
+      "skillId": "system-skilled-bots",
+      "liveScore": 0.667099,
+      "shadowScore": 0.615187,
+      "delta": -0.051912,
+      "dominantShadowLane": "explicit_author"
+    }
+  },
+  {
+    "skill": "command-bots-create",
+    "kind": "command",
+    "confidence": 0.82,
+    "uncertainty": 0.16,
+    "passes_threshold": true,
+    "reason": "Matched by native advisor_recommend",
+    "source": "native",
+    "confidenceFloored": true,
+    "score": 0.49,
+    "dominant_lane": "explicit_author",
+    "status": "active",
+    "_shadow": {
+      "skillId": "command-bots-create",
+      "liveScore": 0.49,
+      "shadowScore": 0.4625,
+      "delta": -0.0275,
+      "dominantShadowLane": "explicit_author"
+    }
+  },
+  {
+    "skill": "sk-git",
+    "kind": "skill",
+    "confidence": 0.6759,
+    "uncertainty": 0.34,
+    "passes_threshold": true,
+    "reason": "Matched by native advisor_recommend",
+    "source": "native",
+    "score": 0.27559,
+    "dominant_lane": "explicit_author",
+    "status": "active",
+    "_shadow": {
+      "skillId": "sk-git",
+      "liveScore": 0.27559,
+      "shadowScore": 0.260954,
+      "delta": -0.014636,
+      "dominantShadowLane": "explicit_author"
+    }
+  },
+  {
+    "skill": "sk-code",
+    "kind": "skill",
+    "confidence": 0.659,
+    "uncertainty": 0.26,
+    "passes_threshold": true,
+    "reason": "Matched by native advisor_recommend",
+    "source": "native",
+    "score": 0.245596,
+    "dominant_lane": "explicit_author",
+    "status": "active",
+    "_shadow": {
+      "skillId": "sk-code",
+      "liveScore": 0.245596,
+      "shadowScore": 0.244475,
+      "delta": -0.001121,
+      "dominantShadowLane": "explicit_author"
+    }
+  },
+  {
+    "skill": "mcp-browser-use",
+    "kind": "skill",
+    "confidence": 0.5845,
+    "uncertainty": 0.34,
+    "passes_threshold": true,
+    "reason": "Matched by native advisor_recommend",
+    "source": "native",
+    "score": 0.114072,
+    "dominant_lane": "lexical",
+    "status": "active",
+    "_shadow": {
+      "skillId": "mcp-browser-use",
+      "liveScore": 0.114072,
+      "shadowScore": 0.107706,
+      "delta": -0.006366,
+      "dominantShadowLane": "lexical"
+    }
+  },
+  {
+    "skill": "sk-doc",
+    "kind": "skill",
+    "confidence": 0.5642,
+    "uncertainty": 0.34,
+    "passes_threshold": true,
+    "reason": "Matched by native advisor_recommend",
+    "source": "native",
+    "score": 0.07819,
+    "dominant_lane": "lexical",
+    "status": "active",
+    "_shadow": {
+      "skillId": "sk-doc",
+      "liveScore": 0.07819,
+      "shadowScore": 0.0751,
+      "delta": -0.00309,
+      "dominantShadowLane": "lexical"
+    }
+  },
+  {
+    "skill": "system-skilled-advisor",
+    "kind": "skill",
+    "confidence": 0.5557,
+    "uncertainty": 0.34,
+    "passes_threshold": true,
+    "reason": "Matched by native advisor_recommend",
+    "source": "native",
+    "score": 0.063035,
+    "dominant_lane": "lexical",
+    "status": "active",
+    "_shadow": {
+      "skillId": "system-skilled-advisor",
+      "liveScore": 0.063035,
+      "shadowScore": 0.064213,
+      "delta": 0.001178,
+      "dominantShadowLane": "lexical"
+    }
+  },
+  {
+    "skill": "system-deep-loop",
+    "kind": "skill",
+    "confidence": 0.5549,
+    "uncertainty": 0.34,
+    "passes_threshold": true,
+    "reason": "Matched by native advisor_recommend",
+    "source": "native",
+    "score": 0.06164,
+    "dominant_lane": "graph_causal",
+    "status": "active",
+    "_shadow": {
+      "skillId": "system-deep-loop",
+      "liveScore": 0.06164,
+      "shadowScore": 0.084663,
+      "delta": 0.023023,
+      "dominantShadowLane": "graph_causal"
+    }
+  },
+  {
+    "skill": "cli-external-orchestration",
+    "kind": "skill",
+    "confidence": 0.5387,
+    "uncertainty": 0.34,
+    "passes_threshold": true,
+    "reason": "Matched by native advisor_recommend",
+    "source": "native",
+    "score": 0.033012,
+    "dominant_lane": "graph_causal",
+    "status": "active",
+    "_shadow": {
+      "skillId": "cli-external-orchestration",
+      "liveScore": 0.033012,
+      "shadowScore": 0.040619,
+      "delta": 0.007607,
+      "dominantShadowLane": "graph_causal"
+    }
+  },
+  {
+    "skill": "system-spec-kit",
+    "kind": "skill",
+    "confidence": 0.534,
+    "uncertainty": 0.34,
+    "passes_threshold": true,
+    "reason": "Matched by native advisor_recommend",
+    "source": "native",
+    "score": 0.024688,
+    "dominant_lane": "lexical",
+    "status": "active",
+    "_shadow": {
+      "skillId": "system-spec-kit",
+      "liveScore": 0.024688,
+      "shadowScore": 0.027813,
+      "delta": 0.003125,
+      "dominantShadowLane": "lexical"
+    }
+  }
+]
+exit=0
+--- scenario command: node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "author a bot that summarizes open pull requests every morning"
+{"hubId":"system-skilled-bots","action":"route","selectionKind":"single","targets":[{"backendKind":"template-scaffold","packetId":"skilled-bot-creation","packetKind":"workflow","skillId":"system-skilled-bots","workflowMode":"skilled-bot-creation"}],"effectivePolicyHash":"2b53492ee1ccad4a38ba05b3f721f5b879dba9d1550f70ed238d39e6bdd885d9","generation":1}
+exit=0
+SCENARIO-DONE

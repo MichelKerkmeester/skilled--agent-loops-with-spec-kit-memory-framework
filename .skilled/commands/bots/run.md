@@ -1,6 +1,6 @@
 ---
-description: Start a bot run, queue or drain bot run requests, or answer a needs-you item. :auto/:confirm.
-argument-hint: "<bot-id|drain|enqueue <bot-id> --source <name> --key <key>|answer <item-id> <text>> [--repo <path>] [:auto|:confirm]"
+description: Run, queue or drain runs, answer an item, chat, manage channels, remember or propose a skill. :auto/:confirm.
+argument-hint: "<bot-id|drain|enqueue <bot-id> --source <name> --key <key>|answer|chat|channel|remember|skill propose> [--as <name>] [--repo <path>] [:auto|:confirm]"
 allowed-tools: Read, Bash, Grep, Glob
 ---
 
@@ -10,15 +10,17 @@ This command is a thin router. It separates execution routing from user-facing p
 
 ## 0. REQUIRED INPUT
 
-`/bots:run` needs a verb and its arguments. When `$ARGUMENTS` does not carry them, stop and ask for them. Never infer a bot id or an item id from context or conversation history.
+`/bots:run` needs a verb and its arguments. The verb is one of `run`, `enqueue`, `drain`, `answer`, `chat`, `channel`, `remember` or `skill propose`. When `$ARGUMENTS` does not carry them, stop and ask for them. Never infer a bot id or an item id from context or conversation history.
+
+The `channel` verb takes its own action: `setup`, `link`, `unlink`, `roster`, `list`, `send`, `drain` or `listen`. `channel setup <channel>` is the one that takes a channel from nothing to a linked chat, and it asks for one typed yes before it installs a tool or a job.
 
 ---
 
 ## 1. ROUTER CONTRACT
 
-Route /bots:run to its presentation contract and workflow YAML. Start one bots CLI verb that starts or continues a run, then report its exit code with its meaning.
+Route /bots:run to its presentation contract and workflow YAML. Start one bots CLI verb, then report its exit code with its meaning.
 
-Do not run any bots CLI verb from this document. The `bots-run` packet of `system-skilled-bots` owns the run workflow, and the workflow YAML owns setup, execution mode and every command it runs.
+Do not run any bots CLI verb from this document. The `skilled-bot-execution` packet of `system-skilled-bots` owns the run workflow, and the workflow YAML owns setup, execution mode and every command it runs.
 
 ---
 
@@ -29,7 +31,7 @@ Do not run any bots CLI verb from this document. The `bots-run` packet of `syste
 | Presentation source of truth | `.skilled/commands/bots/assets/bots-run-presentation.txt` |
 | Auto workflow | `.skilled/commands/bots/assets/bots-run-auto.yaml` |
 | Confirm workflow | `.skilled/commands/bots/assets/bots-run-confirm.yaml` |
-| Mode contract | `.skilled/skills/system-skilled-bots/bots-run/SKILL.md` |
+| Mode contract | `.skilled/skills/system-skilled-bots/skilled-bot-execution/SKILL.md` |
 
 ---
 
@@ -66,7 +68,7 @@ The router must not invent visible wording for those surfaces. It selects the wo
 
 ## 6. WORKFLOW SUMMARY
 
-The bound workflow YAML (`bots-run-auto.yaml` for `:auto`, `bots-run-confirm.yaml` for `:confirm` or an omitted mode) loads the `bots-run` mode contract and runs exactly one verb step by step.
+The bound workflow YAML (`bots-run-auto.yaml` for `:auto`, `bots-run-confirm.yaml` for `:confirm` or an omitted mode) loads the `skilled-bot-execution` mode contract and runs exactly one verb step by step.
 `:auto` executes autonomously.
 `:confirm` runs the same steps and stops once, after the verb and its arguments are resolved and before the verb runs.
 All prompts, displays and result wording come from the presentation contract, not this router.

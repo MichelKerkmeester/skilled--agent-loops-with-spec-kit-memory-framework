@@ -1,0 +1,41 @@
+bots · 4 bots · index 7d ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+
+
+
+
+
+                    ┌ Approval ────────────────────────────────────────────────────────────────────────────────────────┐
+                    │ hello · open · 7d ago                                                                            │
+                    │                                                                                                  │
+                    │ Ship the release?                                                                                │
+                    │                                                                                                  │
+                    │   1. Approve once                                                                                │
+                    │ ❯ 2. Approve and stop asking for post from hello until 12:20 UTC                                 │
+                    │   3. Deny                                                                                        │
+                    │   4. Type an answer…                                                                             │
+                    │                                                                                                  │
+                    │ grant    kind post · rung kind                                                                   │
+                    │                                                                                                  │
+                    │ confirm  Approve this and stop asking for post from hello until 12:20 UTC?                       │
+                    │                                                                                                  │
+                    │                                                                                                  │
+                    │ status   waiting for Enter · nothing is written yet                                              │
+                    └──────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+
+
+
+
+Enter confirm · Esc back
+PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+cursor 56 39 0

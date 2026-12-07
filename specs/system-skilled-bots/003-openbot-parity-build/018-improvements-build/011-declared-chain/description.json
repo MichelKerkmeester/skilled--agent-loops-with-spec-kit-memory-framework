@@ -1,0 +1,19 @@
+{
+  "specFolder": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/011-declared-chain",
+  "description": "Phase 11: declared-chain",
+  "keywords": [
+    "phase",
+    "declared-chain"
+  ],
+  "lastUpdated": "2026-11-29T18:41:06.388Z",
+  "specId": "011",
+  "folderSlug": "declared-chain",
+  "parentChain": [
+    "system-skilled-bots",
+    "003-openbot-parity-build",
+    "018-improvements-build"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "3"
+}

@@ -1,0 +1,55 @@
+
+ RUN  v4.1.12 ~/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+ ❯ |process| tests/queued-run.vitest.ts (20 tests | 2 failed | 18 skipped) 3527ms
+     × holds a later chat line behind a resume of the same conversation that is retried in the pass 1944ms
+     × holds a later chat line behind an earlier line of the same conversation another drain claimed first 1583ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/queued-run.vitest.ts > a request that leaves the pass early still holds its conversation > holds a later chat line behind a resume of the same conversation that is retried in the pass
+AssertionError: expected [ 'resume', 'queued' ] to deeply equal [ 'resume' ]
+
+- Expected
++ Received
+
+  [
+    "resume",
++   "queued",
+  ]
+
+ ❯ tests/queued-run.vitest.ts:544:19
+    542|     if (!drained.ok) throw new Error(drained.reason);
+    543|
+    544|     expect(kinds).toEqual(['resume']);
+       |                   ^
+    545|     expect(entries(queueOf(world).inbox)).toContain(`${later}.json`);
+    546|   }, 120_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |process| tests/queued-run.vitest.ts > a request that leaves the pass early still holds its conversation > holds a later chat line behind an earlier line of the same conversation another drain claimed first
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/queued-run.vitest.ts:565:69
+    563|     if (!drained.ok) throw new Error(drained.reason);
+    564|
+    565|     expect(prompts.some((prompt) => prompt.includes('LATER-LINE'))).to…
+       |                                                                     ^
+    566|     expect(entries(queueOf(world).inbox)).toContain(`${later}.json`);
+    567|   }, 120_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 18 skipped (20)
+   Start at  20:29:38
+   Duration  4.79s (transform 1.08s, setup 0ms, import 1.20s, tests 3.53s, environment 0ms)
+

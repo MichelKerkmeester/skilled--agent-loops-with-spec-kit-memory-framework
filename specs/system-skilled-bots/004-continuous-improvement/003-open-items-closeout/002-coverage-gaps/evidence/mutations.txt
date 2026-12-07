@@ -1,0 +1,72 @@
+Mutation check for tests/conversations.rs long_wrapped_wraps_every_long_paragraph_inside_the_pane
+Run 2026-12-05 in WT 657 with CARGO_TARGET_DIR in a session scratch folder. Each mutation was applied by hand,
+the one test was run, and the two source files were restored byte for byte (git diff --stat src printed nothing).
+
+=== Mutation 1: every wrap keeps only its first row (human lines through text::wrap_joined, replies through markdown wrap_glyphs)
+diff --git a/.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/markdown.rs b/.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/markdown.rs
+index 7080ae98f04..7d65e030a36 100644
+--- a/.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/markdown.rs
++++ b/.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/markdown.rs
+@@ -491,6 +491,7 @@ fn wrap_glyphs(glyphs: &[Glyph], first: usize, rest: usize) -> Vec<(Row, Join)>
+         used = used.saturating_add(step);
+     }
+     rows.push((row, join));
++    rows.truncate(1);
+     rows
+ }
+ 
+diff --git a/.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/mod.rs b/.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/mod.rs
+index 4c4df85d09f..8eed6273748 100644
+--- a/.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/mod.rs
++++ b/.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/mod.rs
+@@ -192,6 +192,7 @@ pub(crate) fn wrap_joined(text: &str, width: usize) -> Vec<(String, crate::text:
+         used += step;
+     }
+     lines.push((line, join));
++    lines.truncate(1);
+     lines
+ }
+ 
+
+--- cargo test -q --locked --test conversations long_wrapped_wraps (RED)
+
+running 1 test
+long_wrapped_wraps_every_long_paragraph_inside_the_pane --- FAILED
+
+failures:
+
+---- long_wrapped_wraps_every_long_paragraph_inside_the_pane stdout ----
+
+thread 'long_wrapped_wraps_every_long_paragraph_inside_the_pane' (276951251) panicked at tests/conversations.rs:202:9:
+"queue, docs, and everything still blocking sign-off." should wrap onto the row under "❯ Morning. Release week for 2.14.0 starts today", got Some("     Run ended 1h ago         │   ada → pb-chat · in 4d                                                                                     ")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    long_wrapped_wraps_every_long_paragraph_inside_the_pane
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `--test conversations`
+
+=== Mutation 2: only markdown wrap_glyphs keeps its first row, so the bot reply case is the one that fails
+diff --git a/.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/markdown.rs b/.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/markdown.rs
+index 7080ae98f04..7d65e030a36 100644
+--- a/.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/markdown.rs
++++ b/.skilled/skills/system-skilled-bots/runtime/bots-tui/src/text/markdown.rs
+@@ -491,6 +491,7 @@ fn wrap_glyphs(glyphs: &[Glyph], first: usize, rest: usize) -> Vec<(Row, Join)>
+         used = used.saturating_add(step);
+     }
+     rows.push((row, join));
++    rows.truncate(1);
+     rows
+ }
+ 
+
+--- cargo test -q --locked --test conversations long_wrapped_wraps (RED)
+thread 'long_wrapped_wraps_every_long_paragraph_inside_the_pane' (276952621) panicked at tests/conversations.rs:202:9:
+"full regression suite now, with the smoke tier already green." should wrap onto the row under "• Here is the Monday picture. Release candidate 2.14.0-rc3", got Some("                              │   pb-chat · in 4d                                                                                           ")
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.02s
+
+=== Restored source, full target (GREEN)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out

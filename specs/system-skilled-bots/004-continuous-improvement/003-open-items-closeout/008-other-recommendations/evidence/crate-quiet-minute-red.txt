@@ -1,0 +1,9 @@
+# The quiet-minute PTY test, shown red by mutating the poll pace in src/update/reads.rs to 250 ms for both the quiet and the busy case, then restored.
+# Green at the real pace: 9 bots calls in the minute (7 merged polls, the start's status read, one title list read), budget 15.
+# 2026-12-06T09:13:55Z. command: cargo test --locked --test pty_smoke a_quiet_minute
+test a_quiet_minute_starts_few_cli_calls has been running for over 60 seconds
+test a_quiet_minute_starts_few_cli_calls ... FAILED
+thread 'a_quiet_minute_starts_few_cli_calls' (302390389) panicked at tests/pty_smoke.rs:3602:5:
+a quiet minute started 62 bots calls, over the budget of 15:
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 36 filtered out; finished in 60.72s
+exit=101

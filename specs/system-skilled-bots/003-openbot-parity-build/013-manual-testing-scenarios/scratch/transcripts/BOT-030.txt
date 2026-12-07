@@ -1,0 +1,98 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.KglNtPArzM
+· pb-ask · working…
+[executor-audit] child stdout 128 bytes, not echoed
+pb-ask › needs you: Ship the release notes now or wait for review? (item 20261128T190311Z-5dbd5f17)
+bots: answer it with: bots answer 20261128T190311Z-5dbd5f17 <text>
+exit=5
+item: 20261128T190311Z-5dbd5f17
+open	20261128T190311Z-5dbd5f17	pb-ask	post	kind	-	created 2026-11-28T19:03:12.175Z	expires 2026-12-05T19:03:12.175Z
+	Ship the release notes now or wait for review?
+	- ship now
+	- wait for review
+exit=0
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "20261128T190311Z-5dbd5f17",
+      "botId": "pb-ask",
+      "kind": null,
+      "question": "Ship the release notes now or wait for review?",
+      "state": "open",
+      "at": "2026-11-28T19:03:12.175Z",
+      "options": [
+        "ship now",
+        "wait for review"
+      ],
+      "createdAt": "2026-11-28T19:03:12.175Z",
+      "expiresAt": "2026-12-05T19:03:12.175Z",
+      "answer": null,
+      "grants": {
+        "kind": "post",
+        "action": "Ship the release notes now or wait for review?",
+        "rung": "kind",
+        "scope": null,
+        "grantedBy": null,
+        "grantedAt": null
+      }
+    }
+  ]
+}
+exit=0
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "20261128T190311Z-5dbd5f17",
+      "botId": "pb-ask",
+      "kind": null,
+      "question": "Ship the release notes now or wait for review?",
+      "state": "open",
+      "at": "2026-11-28T19:03:12.175Z",
+      "options": [
+        "ship now",
+        "wait for review"
+      ],
+      "createdAt": "2026-11-28T19:03:12.175Z",
+      "expiresAt": "2026-12-05T19:03:12.175Z",
+      "answer": null,
+      "grants": {
+        "kind": "post",
+        "action": "Ship the release notes now or wait for review?",
+        "rung": "kind",
+        "scope": null,
+        "grantedBy": null,
+        "grantedAt": null
+      }
+    },
+    {
+      "id": "20261128T190311Z-5dbd5f17-legacy",
+      "botId": "pb-ask",
+      "kind": null,
+      "question": "Ship the release notes now or wait for review?",
+      "state": "expired",
+      "at": "2026-11-28T19:03:12.175Z",
+      "options": [
+        "ship now",
+        "wait for review"
+      ],
+      "createdAt": "2026-11-28T19:03:12.175Z",
+      "expiresAt": "2026-11-28T19:02:12.813Z",
+      "answer": null,
+      "grants": null
+    }
+  ]
+}
+exit=0
+20261128T190311Z-5dbd5f17-legacy | expired | null
+20261128T190311Z-5dbd5f17 | open | {"kind":"post","action":"Ship the release notes now or wait for review?","rung":"kind","scope":null,"grantedBy":null,"grantedAt":null}
+bots: item 20261128T190311Z-5dbd5f17 answered; resume request rq-dfe74a0f47f9bbf27e7061ceda061036 enqueued
+exit=0
+20261128T190311Z-5dbd5f17-legacy | expired | null
+20261128T190311Z-5dbd5f17 | answered | {"kind":"post","action":"Ship the release notes now or wait for review?","rung":"kind","scope":"once","grantedBy":"michelkerkmeester","grantedAt":"2026-11-28T19:03:13.096Z"}
+[executor-audit] child stdout 128 bytes, not echoed
+rq-dfe74a0f47f9bbf27e7061ceda061036 ran
+exit=0
+20261128T190311Z-5dbd5f17 | pb-ask | awaiting-decision | null
+20261128T190313Z-1f4e6ca0 | pb-ask | awaiting-decision | {"itemId":"20261128T190311Z-5dbd5f17","kind":"post","scope":"once","by":"michelkerkmeester"}
+block exit=0

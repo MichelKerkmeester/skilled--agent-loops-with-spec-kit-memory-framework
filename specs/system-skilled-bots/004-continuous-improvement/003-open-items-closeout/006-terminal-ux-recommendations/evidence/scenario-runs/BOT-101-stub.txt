@@ -1,0 +1,74 @@
+## Verdict: **PASS** (variant `VARIANT=stub`)
+
+Run folder: `.skilled/skills/.state/vibe-runs/c006/scen-101-stub-run`. `block.sh` is byte-identical to the scenario's Commands block (`diff` against lines 56 to 92: identical). Ran in detached tmux on socket `c006-101-stub`, 140x40, `env -i` clean start.
+
+### Turn 1: column lists the waiting bot first. SEEN.
+
+`turn-1b.txt` (rows 1 to 9, separators trimmed):
+
+```
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                                             2 bots
+ Bots 2                       │ pb-alpha · 0 messages
+  P  pb-zed           13s ago │
+     ● Ship the zed notes?    │
+▌ P  pb-alpha                 │
+▌    Run ended 15s ago        │
+```
+
+`Bots 2` is there, `pb-zed` stands above `pb-alpha`, and its question `● Ship the zed notes?` is on the line under it.
+
+### Turn 2: `Alt+J` and `Alt+K` alternate the caption. SEEN, three presses, three changes.
+
+- Start (`turn-1b.txt`): `pb-alpha · 0 messages`
+- `Alt+J` #1 (`turn-2a-after-first-alt-j.txt`): `pb-zed · 0 messages`, marker `▌` now on the `pb-zed` lines, and the composer label reads `pb-zed`
+- `Alt+J` #2 (`turn-2b-after-second-alt-j.txt`): `pb-alpha · 0 messages`, marker back on `pb-alpha`
+- `Alt+K` (`turn-2c-after-alt-k.txt`): `pb-zed · 0 messages`, marker on `pb-zed`, plus `● pb-zed asks: Ship the zed notes? · Alt+2 → inbox` above the composer
+
+Wrapping works: from `pb-alpha`, the first `Alt+J` went to `pb-zed` at the top of the column.
+
+### Turn 3: click on the `pb-alpha` line switches. SEEN.
+
+Caption was `pb-zed` going in (`turn-2c`). The spelled-out click bytes on column 7, row 8 gave (`turn-3a-click-7-8.txt`):
+
+```
+ Bots 2                       │ pb-alpha · 0 messages
+  P  pb-zed           23s ago │
+     ● Ship the zed notes?    │
+▌ P  pb-alpha                 │
+▌    Run ended 25s ago        │
+```
+
+The caption became `pb-alpha`, the `▌` marker moved to the `pb-alpha` lines, and the composer label reads `pb-alpha`.
+
+### Exit signals. SEEN.
+
+`final.txt` lines 7 to 15:
+
+```
+    Finished `release` profile [optimized] target(s) in 0.06s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.cx2AsMg70f
+bots: pb-alpha run 20261205T174450Z-f4ea1141 completed
+exit=0
+bots: pb-zed run 20261205T174451Z-48a9ef27 is waiting on a decision: item 20261205T174451Z-48a9ef27. See bots inbox.
+exit=5
+```
+
+So `exit=0` for the `pb-alpha` run and `exit=5` for the park.
+
+### Model
+
+Not applicable to this variant, it is the stub run. For the record, the dispatch receipt (`.../receipts/20261205T174450Z-f4ea1141/*.intent.json`) says `"command":"codex"`, `"executor":{"kind":"cli-codex","model":null`, with stand-in args `["exec","--model","gpt-6-luna",...]`. The receipt names `gpt-6-luna` in the argv the stub intercepts, but no model was called.
+
+### Observations (not pass signals)
+
+1. The question lands a beat after the run ends. My first capture, taken the instant the TUI drew (`screen-up.txt`), read `P  pb-zed` / `Run ended 1s ago` and the tab bar showed `Inbox` with no count. Within a few seconds the line became `● Ship the zed notes?` and the tab bar `Inbox (1)`. Turn 1 says wait for the first reads to land, so this is timing, not a miss.
+2. Leaving with `Ctrl+D` twice was fussy. Two presses one second apart left the screen completely unchanged and never showed the `Second Ctrl+D quits` hint that the earlier attempt captured. Two presses sent back to back exited cleanly (`turn-4c-quick-double-ctrl-d.txt` is the empty post-exit pane). Worth a look in the packet, but the four expected lines are unaffected.
+
+### Files in `$R`
+
+`block.sh`, `poll-up.sh`, `screen-up.txt`, `last-poll.txt`, `scrollback-start.txt`, `turn-1.txt`, `turn-1b.txt`, `turn-2a-after-first-alt-j.txt`, `turn-2b-after-second-alt-j.txt`, `turn-2c-after-alt-k.txt`, `turn-3a-click-7-8.txt`, `turn-4a-after-first-ctrl-d.txt`, `turn-4b-after-second-ctrl-d.txt`, `turn-4c-quick-double-ctrl-d.txt`, `final.txt` (15 files).
+
+### Cleanup
+
+`tmux -L c006-101-stub kill-server` done, socket reports no server, and no other tmux server was touched. World removed with `clean-path.sh /private/var/folders/.../tmp.cx2AsMg70f`, exit 0, path confirmed gone. No repository file was edited: the only repo writes from this run are cargo build artifacts under `bots-tui/target/` (gitignored), and the spec docs with recent mtimes predate my first write at 18:44 (18:32 to 18:41, another worker).

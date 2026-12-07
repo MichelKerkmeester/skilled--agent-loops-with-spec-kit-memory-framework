@@ -12,8 +12,8 @@ For `:auto`, resolve the inputs from `$ARGUMENTS` and defaults. Ask only for a r
 
 | Field | Required | Resolution |
 |-------|----------|------------|
-| `view` | No | Optional. status (the default) or inbox. |
-| `flags` | No | Optional. --json and --all for status. Rebuild and unregister flags are not accepted by this route. |
+| `view` | No | Optional. status (the default), activity, inbox or routines. |
+| `flags` | No | Optional. --json and --all for status, --json and --all for inbox, --json or --explain <bot> for activity, and only --json for routines. Rebuild and unregister flags are not accepted by this route. |
 | `repo` | No | Optional consumer checkout, passed as --repo <path>. Defaults to the current working directory. |
 
 ### Consolidated Prompt Template
@@ -31,7 +31,7 @@ Reply with the missing value, or "go" to proceed.
 
 ```text
 /bots:status needs a valid input: [field].
-Usage: /bots:status [status|inbox] [--json] [--all] [--repo <path>] [:auto|:confirm]
+Usage: /bots:status [status|inbox] [--json] [--all] | [activity|routines] [--json] [--repo <path>] [:auto|:confirm]
 
 STATUS=FAIL ERROR="Invalid input: [field]"
 ```
@@ -76,6 +76,7 @@ STATUS=FAIL ERROR="[named cause]"
 |-----------|-------------------|--------|
 | An open needs-you item is listed | `/bots:run answer <item-id> <text>` | Answer it so the run continues |
 | A row needs a reinstall | `/bots:schedule install <bot-id>` | Install the schedule again |
-| The index looks stale | `bots status --rebuild` | Operator step: this rewrites the status index |
+| The index looks stale | `bots status --rebuild` | Operator step: this rewrites the status index and applies retention, which can delete old run folders and closed needs-you items |
+| The reader wants the live screen | `bots ui` | Operator step: the screen needs a terminal, so this command never runs it |
 
 End interactive presentations with a single next-step prompt.

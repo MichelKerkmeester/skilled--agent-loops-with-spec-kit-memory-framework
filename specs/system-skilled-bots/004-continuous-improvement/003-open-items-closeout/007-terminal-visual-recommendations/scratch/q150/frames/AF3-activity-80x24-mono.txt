@@ -1,0 +1,25 @@
+ bots   1 Activity   2 Inbox (2)  3 Routines   4 Chat         ● 3 ◑ 2 ✗ 2
+ ╭─ Activity ─────────────────────────────────────────────────────────────────╮
+ │ Needs you 3                                                                │
+ │ ❯ ● hello                                                           9d ago │
+ │     Ship the release?                                                      │
+ │   ● digest                                                          9d ago │
+ │     Which channel?                                                         │
+ │   ● inbox-triage                                                    9d ago │
+ │                                                                            │
+ │ Working 2                                                                  │
+ │   ◑ nightly-report                                                     now │
+ │   ◑ backup                                                             now │
+ │                                                                            │
+ │ ▸ Scheduled 4                                                              │
+ │ ▸ Done 4                                                                   │
+ │ ▸ Stopped 1                                                                │
+ │                                                                            │
+ │ Failed 2                                                                   │
+ │   ✗ nightly-report                                                  9d ago │
+ │   ✗ deps-audit                                                      9d ago │
+ │                                                                            │
+ │ ▸ Recurring 5                                                              │
+ ╰────────────────────────────────────────────────────────────── read 0s ago ─╯
+ Enter answer  ↑↓ select  Alt+1..4 tabs  / commands  ? help  Ctrl+D exit
+cursor 0 0 0

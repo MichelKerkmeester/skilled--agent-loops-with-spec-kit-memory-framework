@@ -1,0 +1,13 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                               4 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────────────────
+   ● Ship the release?                                                               7d ago
+ ──────────────────────────────────────────────────────────────────────────────────────────
+ Ship the release?  hello · 7d ago
+
+   1. Approve once
+   2. Deny
+   3. Type an answer…
+
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+cursor 57 11 0

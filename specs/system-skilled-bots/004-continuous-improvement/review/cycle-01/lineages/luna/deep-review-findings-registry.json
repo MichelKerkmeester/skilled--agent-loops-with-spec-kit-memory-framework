@@ -1,0 +1,756 @@
+{
+  "sessionId": "fanout-luna-1796339596530-y6lz3k",
+  "parentSessionId": null,
+  "generation": 1,
+  "lineageMode": "new",
+  "continuedFromRun": null,
+  "terminalStop": null,
+  "status": "INITIALIZED",
+  "openFindings": [
+    {
+      "findingId": "LUNA-I2-P1-001",
+      "severity": "P1",
+      "title": "Drain can run a queued request from a different checkout sharing its identity",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+      "line": 388,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "LUNA-I2-P2-001",
+      "severity": "P2",
+      "title": "Setup record validation accepts a job undo without its required id",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts",
+      "line": 160,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    }
+  ],
+  "resolvedFindings": [],
+  "blockedStopHistory": [],
+  "terminalGates": {
+    "run": 3,
+    "stopReason": "maxIterationsReached",
+    "failedRequiredGateIds": [
+      "coverage"
+    ]
+  },
+  "persistentSameSeverity": [
+    {
+      "findingId": "LUNA-I2-P1-001",
+      "severity": "P1",
+      "title": "Drain can run a queued request from a different checkout sharing its identity",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+      "line": 388,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "LUNA-I2-P2-001",
+      "severity": "P2",
+      "title": "Setup record validation accepts a job undo without its required id",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts",
+      "line": 160,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    }
+  ],
+  "severityChanged": [],
+  "repeatedFindings": [
+    {
+      "findingId": "LUNA-I2-P1-001",
+      "severity": "P1",
+      "title": "Drain can run a queued request from a different checkout sharing its identity",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+      "line": 388,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "LUNA-I2-P2-001",
+      "severity": "P2",
+      "title": "Setup record validation accepts a job undo without its required id",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts",
+      "line": 160,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    }
+  ],
+  "dimensionCoverage": {
+    "correctness": true,
+    "security": true,
+    "traceability": true,
+    "maintainability": false
+  },
+  "findingsBySeverity": {
+    "P0": 0,
+    "P1": 1,
+    "P2": 1
+  },
+  "openFindingsCount": 2,
+  "resolvedFindingsCount": 0,
+  "convergenceScore": 1,
+  "graphConvergenceScore": 0,
+  "graphDecision": null,
+  "graphBlockers": [],
+  "graphSignals": {},
+  "candidateCoverage": {
+    "covered": [
+      "active_finding_scope",
+      "request_target_binding",
+      "setup_record_undo_schema"
+    ],
+    "ruledOut": [
+      "checkout_path_confinement",
+      "cli_argument_parsing",
+      "empty_drain_fast_path",
+      "lazy_module_loading",
+      "outcome_exit_mapping",
+      "queue_claim_ownership",
+      "request_claim_transition",
+      "request_record_validation"
+    ],
+    "deferred": [],
+    "blocked": [
+      "checklist_evidence",
+      "spec_code_alignment"
+    ],
+    "byBugClass": {
+      "cli_argument_parsing": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "lazy_module_loading": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "empty_drain_fast_path": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "request_claim_transition": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "outcome_exit_mapping": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "request_target_binding": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "setup_record_undo_schema": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "request_record_validation": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "queue_claim_ownership": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "checkout_path_confinement": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "active_finding_scope": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3
+        ]
+      },
+      "maintainability_review": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3
+        ]
+      },
+      "spec_code_alignment": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": true,
+        "iterations": [
+          3
+        ]
+      },
+      "checklist_evidence": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": true,
+        "iterations": [
+          3
+        ]
+      }
+    }
+  },
+  "searchDebt": [
+    {
+      "iteration": 3,
+      "id": "SL-011",
+      "dimension": "traceability",
+      "targetRefs": [
+        "specs/system-skilled-bots/004-continuous-improvement/spec.md",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts"
+      ],
+      "bugClass": "spec_code_alignment",
+      "disposition": "blocked",
+      "rationale": "The governing source is unfinished; code/spec alignment cannot be determined.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/004-continuous-improvement/spec.md:35",
+        "specs/system-skilled-bots/004-continuous-improvement/spec.md:83",
+        "specs/system-skilled-bots/004-continuous-improvement/spec.md:89",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:388"
+      ],
+      "reason": "Problem/purpose and REQ-001/REQ-002 are template placeholders."
+    },
+    {
+      "iteration": 3,
+      "id": "SL-012",
+      "dimension": "traceability",
+      "targetRefs": [
+        "specs/system-skilled-bots/004-continuous-improvement/acceptance-criteria.md",
+        "specs/system-skilled-bots/004-continuous-improvement/tasks.md"
+      ],
+      "bugClass": "checklist_evidence",
+      "disposition": "blocked",
+      "rationale": "There is no completed checklist item with observed evidence to evaluate.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/004-continuous-improvement/acceptance-criteria.md:56",
+        "specs/system-skilled-bots/004-continuous-improvement/tasks.md:36",
+        "specs/system-skilled-bots/004-continuous-improvement/tasks.md:47",
+        "specs/system-skilled-bots/004-continuous-improvement/tasks.md:59"
+      ],
+      "reason": "AC-001 and the task checklist entries are unfinished placeholders."
+    }
+  ],
+  "ruledOutCandidates": [
+    {
+      "iteration": 1,
+      "id": "SL-001",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/bin/bots.cjs"
+      ],
+      "bugClass": "cli_argument_parsing",
+      "disposition": "ruled_out",
+      "rationale": "The relevant branches validate the malformed-input cases reviewed.",
+      "evidenceRefs": [
+        ".skilled/bin/bots.cjs:549",
+        ".skilled/bin/bots.cjs:667"
+      ],
+      "reason": "No bypass or incorrect parse result was evident in the scoped source review."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-002",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/bin/bots.cjs"
+      ],
+      "bugClass": "lazy_module_loading",
+      "disposition": "ruled_out",
+      "rationale": "The selected modules match the bounded light-verb and drain paths reviewed.",
+      "evidenceRefs": [
+        ".skilled/bin/bots.cjs:692",
+        ".skilled/bin/bots.cjs:741"
+      ],
+      "reason": "No missing dependency or unintended full-runtime load was established."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-003",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts"
+      ],
+      "bugClass": "empty_drain_fast_path",
+      "disposition": "ruled_out",
+      "rationale": "Both request locations that can require processing prevent the fast return.",
+      "evidenceRefs": [
+        ".skilled/bin/bots.cjs:862",
+        ".skilled/bin/bots.cjs:868"
+      ],
+      "reason": "No skipped claimed or queued work was evident in the reviewed branches."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-004",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts"
+      ],
+      "bugClass": "request_claim_transition",
+      "disposition": "ruled_out",
+      "rationale": "The reviewed claim ordering prevents two successful consumers for the same inbox entry.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:385",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:415"
+      ],
+      "reason": "No duplicate-claim path was found in the scoped claim transition."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-005",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts"
+      ],
+      "bugClass": "outcome_exit_mapping",
+      "disposition": "ruled_out",
+      "rationale": "Each reviewed returned outcome has a corresponding route or visible non-zero result where required.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:169",
+        ".skilled/bin/bots.cjs:870"
+      ],
+      "reason": "No incorrect exit mapping was established from the inspected cases."
+    },
+    {
+      "iteration": 2,
+      "id": "SL-008",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts"
+      ],
+      "bugClass": "request_record_validation",
+      "disposition": "ruled_out",
+      "rationale": "The reviewed validators enforce the input shape and render only selected own properties.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:259",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:316"
+      ],
+      "reason": "No concrete additional security bypass was confirmed within the six-file boundary."
+    },
+    {
+      "iteration": 2,
+      "id": "SL-009",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts"
+      ],
+      "bugClass": "queue_claim_ownership",
+      "disposition": "ruled_out",
+      "rationale": "The owner sidecar and claim rename prevent concurrent successful claims for one request.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:385",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:371"
+      ],
+      "reason": "No duplicate dispatch through a concurrent claim was established."
+    },
+    {
+      "iteration": 2,
+      "id": "SL-010",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts"
+      ],
+      "bugClass": "checkout_path_confinement",
+      "disposition": "ruled_out",
+      "rationale": "Recorded file undo paths are confined by the allowed path shapes and symlink checks.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts:234",
+        ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts:1211"
+      ],
+      "reason": "No in-scope path escape was established in the reviewed removal planner."
+    }
+  ],
+  "cleanSearchProof": [
+    {
+      "iteration": 1,
+      "id": "SL-001",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/bin/bots.cjs"
+      ],
+      "bugClass": "cli_argument_parsing",
+      "disposition": "ruled_out",
+      "rationale": "The relevant branches validate the malformed-input cases reviewed.",
+      "evidenceRefs": [
+        ".skilled/bin/bots.cjs:549",
+        ".skilled/bin/bots.cjs:667"
+      ],
+      "proof": "No bypass or incorrect parse result was evident in the scoped source review."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-002",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/bin/bots.cjs"
+      ],
+      "bugClass": "lazy_module_loading",
+      "disposition": "ruled_out",
+      "rationale": "The selected modules match the bounded light-verb and drain paths reviewed.",
+      "evidenceRefs": [
+        ".skilled/bin/bots.cjs:692",
+        ".skilled/bin/bots.cjs:741"
+      ],
+      "proof": "No missing dependency or unintended full-runtime load was established."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-003",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts"
+      ],
+      "bugClass": "empty_drain_fast_path",
+      "disposition": "ruled_out",
+      "rationale": "Both request locations that can require processing prevent the fast return.",
+      "evidenceRefs": [
+        ".skilled/bin/bots.cjs:862",
+        ".skilled/bin/bots.cjs:868"
+      ],
+      "proof": "No skipped claimed or queued work was evident in the reviewed branches."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-004",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts"
+      ],
+      "bugClass": "request_claim_transition",
+      "disposition": "ruled_out",
+      "rationale": "The reviewed claim ordering prevents two successful consumers for the same inbox entry.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:385",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:415"
+      ],
+      "proof": "No duplicate-claim path was found in the scoped claim transition."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-005",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts"
+      ],
+      "bugClass": "outcome_exit_mapping",
+      "disposition": "ruled_out",
+      "rationale": "Each reviewed returned outcome has a corresponding route or visible non-zero result where required.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:169",
+        ".skilled/bin/bots.cjs:870"
+      ],
+      "proof": "No incorrect exit mapping was established from the inspected cases."
+    },
+    {
+      "iteration": 2,
+      "id": "SL-008",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts"
+      ],
+      "bugClass": "request_record_validation",
+      "disposition": "ruled_out",
+      "rationale": "The reviewed validators enforce the input shape and render only selected own properties.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:259",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:316"
+      ],
+      "proof": "No concrete additional security bypass was confirmed within the six-file boundary."
+    },
+    {
+      "iteration": 2,
+      "id": "SL-009",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts"
+      ],
+      "bugClass": "queue_claim_ownership",
+      "disposition": "ruled_out",
+      "rationale": "The owner sidecar and claim rename prevent concurrent successful claims for one request.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:385",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:371"
+      ],
+      "proof": "No duplicate dispatch through a concurrent claim was established."
+    },
+    {
+      "iteration": 2,
+      "id": "SL-010",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts"
+      ],
+      "bugClass": "checkout_path_confinement",
+      "disposition": "ruled_out",
+      "rationale": "Recorded file undo paths are confined by the allowed path shapes and symlink checks.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts:234",
+        ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts:1211"
+      ],
+      "proof": "No in-scope path escape was established in the reviewed removal planner."
+    }
+  ],
+  "searchCoverage": {
+    "requiredBugClasses": [
+      "spec_code_alignment",
+      "checklist_evidence",
+      "active_finding_scope",
+      "dimension_coverage"
+    ],
+    "covered": [
+      "active_finding_scope"
+    ],
+    "ruledOut": [],
+    "deferred": [
+      "maintainability_review"
+    ],
+    "blocked": [
+      "spec_code_alignment",
+      "checklist_evidence"
+    ],
+    "graphCoverageMode": "graphless_fallback"
+  },
+  "traceability": {
+    "summary": {
+      "required": 2,
+      "executed": 2,
+      "pass": 0,
+      "partial": 0,
+      "fail": 0,
+      "blocked": 2,
+      "notApplicable": 0,
+      "gatingFailures": 2
+    },
+    "results": [
+      {
+        "applicable": true,
+        "evidenceRefs": [
+          "specs/system-skilled-bots/004-continuous-improvement/spec.md:35",
+          "specs/system-skilled-bots/004-continuous-improvement/spec.md:83",
+          "specs/system-skilled-bots/004-continuous-improvement/spec.md:89",
+          ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:388"
+        ],
+        "gateClass": "hard",
+        "protocolId": "spec_code",
+        "status": "blocked",
+        "summary": "The problem/purpose and REQ-001/REQ-002 are placeholders; there is no completed behavioral requirement to compare with the scoped code."
+      },
+      {
+        "applicable": true,
+        "evidenceRefs": [
+          "specs/system-skilled-bots/004-continuous-improvement/acceptance-criteria.md:56",
+          "specs/system-skilled-bots/004-continuous-improvement/tasks.md:36",
+          "specs/system-skilled-bots/004-continuous-improvement/tasks.md:47",
+          "specs/system-skilled-bots/004-continuous-improvement/tasks.md:59"
+        ],
+        "gateClass": "hard",
+        "protocolId": "checklist_evidence",
+        "status": "blocked",
+        "summary": "AC-001 has placeholder conditions and verification and is Unmet; task setup, implementation, and verification entries remain placeholders."
+      }
+    ],
+    "unfinishedCoreProtocols": [
+      "spec_code",
+      "checklist_evidence"
+    ]
+  },
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": ""
+  },
+  "fieldWarnings": [],
+  "corruptionWarnings": []
+}

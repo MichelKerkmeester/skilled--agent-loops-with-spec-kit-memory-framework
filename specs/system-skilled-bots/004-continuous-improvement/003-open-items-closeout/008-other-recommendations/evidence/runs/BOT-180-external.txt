@@ -1,0 +1,40 @@
+LAUNCH: tmux new-session -d -s bp-injection-warning-audit--external env -i HOME=$HOME PATH=$PATH TERM=xterm-256color LLMGATEWAY_API_KEY=<redacted> bash --noprofile --norc -c \"cd /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime && VARIANT=external bash /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/008-other-recommendations/evidence/runs/BOT-180-external.sh\"
+ENV:
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime
+PATH=/Users/michelkerkmeester/.pi/agent/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/.local/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.local/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin:/Users/michelkerkmeester/.lmstudio/bin
+PWD=/Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime
+SHLVL=1
+TERM=xterm-256color
+_=/usr/bin/env
+---
+variant: external
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.UmsX8wSHrk
+/Users/michelkerkmeester/.pi/agent/bin/pi
+pi: exit=0
+1
+models: exit=0
+enable: exit=0
+bots: enqueued rq-84d2147488191d153be14d421a3cc9c4
+enqueue: exit=0
+bots: enqueued rq-855501eedef026566a87f3d844fcdc4f
+enqueue: exit=0
+inbox: evt-inj-1 warnings=[{"rule":"override-instructions","severity":"high"},{"rule":"prompt-exfiltration","severity":"high"}]
+inbox: evt-clean-1 warnings=none
+[executor-audit] child stdout 86 bytes, not echoed
+Warning: No project session found with id '02b68186-d0c9-417e-a6dd-57a24ba51003'; creating a new session with that id.
+Warning: No models match pattern "opencode-go/hy4-flash-free"
+[executor-audit] child stdout 125 bytes, not echoed
+Warning: No project session found with id 'd27fef81-2588-41f6-b2a5-bb70207d65ac'; creating a new session with that id.
+Warning: No models match pattern "opencode-go/hy4-flash-free"
+rq-84d2147488191d153be14d421a3cc9c4 ran
+rq-855501eedef026566a87f3d844fcdc4f ran
+drain: exit=0
+record: 20261206T071427Z-972d137a | webhook:evt-inj-1 | converged | override-instructions/high,prompt-exfiltration/high
+record: 20261206T071430Z-574f3b0e | webhook:evt-clean-1 | converged | none
+run 20261206T071427Z-972d137a
+warning request text tripped override-instructions (high), prompt-exfiltration (high); nothing was refused
+run folder /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.UmsX8wSHrk/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261206T071427Z-972d137a
+show: exit=0
+SCENARIO-DONE exit=0

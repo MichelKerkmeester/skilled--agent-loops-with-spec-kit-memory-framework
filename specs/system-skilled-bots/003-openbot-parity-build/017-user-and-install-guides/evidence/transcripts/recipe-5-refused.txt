@@ -1,0 +1,4 @@
+$ SKILLED_BOT_RUN_ID=demo bots enqueue writer --source pipeline --key x
+# ran: _benv SKILLED_BOT_RUN_ID=demo HOME="/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.BF3hz4M6GR/acct" XDG_STATE_HOME="/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.BF3hz4M6GR/xdg" PATH="/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.BF3hz4M6GR/fakebin:/Users/michelkerkmeester/worktrees/public/596-openbot-017-guides-build/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor:/Users/michelkerkmeester/.local/bin:/usr/bin:/bin" "/Users/michelkerkmeester/.local/bin/node" "/Users/michelkerkmeester/worktrees/public/596-openbot-017-guides-build/.skilled/bin/bots.cjs" enqueue writer --source pipeline --key x --repo "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.BF3hz4M6GR/checkout" --skilled-tree "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.BF3hz4M6GR/skilled"
+bots: child-write-refused
+exit=2

@@ -7,14 +7,14 @@ trigger_phrases:
   - "bots module import groups"
 importance_tier: "important"
 contextType: "implementation"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Target runtime architecture
 
-The sum of what fourteen phases do to `.skilled/skills/system-skilled-bots/runtime/lib/` and to the state root. Each phase still names its own files in its own `spec.md`. This file is where the sum, the import edges and the final tree are written once, so a builder of one phase can see where its module sits.
+The sum of what fifteen phases do to `.skilled/skills/system-skilled-bots/runtime/lib/` and to the state root. Each phase still names its own files in its own `spec.md`. This file is where the sum, the import edges and the final tree are written once, so a builder of one phase can see where its module sits.
 
-The runtime has 28 flat modules today in seven groups, and one direction rule: a contracts module imports no `lib/` module outside its own group, `repo-config.ts` imports no sibling, every other group may import the contracts group and no module imports the CLI or the checker. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/README.md:21-39] The packet keeps that rule and adds one group, channels. After the packet the folder holds 51 modules.
+The runtime has 28 flat modules today in seven groups, and one direction rule: a contracts module imports no `lib/` module outside its own group, `repo-config.ts` imports no sibling, every other group may import the contracts group and no module imports the CLI or the checker. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/README.md:21-40] The packet keeps that rule and adds one group, channels. After the packet the folder holds 51 modules.
 
 ---
 
@@ -33,7 +33,7 @@ The runtime has 28 flat modules today in seven groups, and one direction rule: a
 | Status index | `status-index`, `status`, `better-sqlite3.d.ts` | adds `activity` |
 | Channels | none | `channel`, `channel-link`, `channel-approval`, `channel-queue`, `channel-telegram`, `channel-slack`, `channel-signal`, `channel-whatsapp`, `channel-terminal` |
 
-Today's group membership is the README's file table. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/README.md:45-74]
+Today's group membership is the README's file table. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/README.md:53-75]
 
 ### 1.2 New modules
 
@@ -55,8 +55,8 @@ Today's group membership is the README's file table. [SOURCE: .skilled/skills/sy
 | `skill-proposal.ts` | 009 | Request pipeline | `state-root`, `run-record`, `needs-you`, `action-kind`, `approval-ladder`, `dispatch` | The proposals folder, the review item and the settle |
 | `conversation.ts` | 010 | Request pipeline | `state-root`, `dispatch`, `definition` | The message record, the append, the torn-line read, `@bot` routing, the bound and the block renderer [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/plan.md, section "Key Components"] |
 | `channel.ts` | 011 | Channels | `state-root` | The adapter contract, the message model, the capability table and `channels/config.json` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/003-link-roster-and-answer-gate/plan.md, section "Key Components"] |
-| `channel-link.ts` | 011 | Channels | `channel`, `state-root`, `actor` | The pairing code, the link record, the lockout and the roster [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/003-link-roster-and-answer-gate/plan.md, section "Key Components"] |
-| `channel-approval.ts` | 011 | Channels | `channel`, `needs-you`, `state-root` | The approval index and the reply grammar [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/plan.md, section "Key Components"] |
+| `channel-link.ts` | 011 | Channels | `channel`, `state-root`, `actor` | The pairing code, the link record, the lockout, the roster and the gate that lets only a roster actor start a run from a chat [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/003-link-roster-and-answer-gate/plan.md, section "Key Components"] |
+| `channel-approval.ts` | 011 | Channels | `channel`, `channel-queue`, `needs-you`, `state-root` | The approval index and the reply grammar [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/plan.md, section "Key Components"] |
 | `channel-queue.ts` | 011 | Channels | `channel`, `state-root`, `run-record` | The durable send queue and the `unknown` state [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/plan.md, section "Key Components"] |
 | `channel-telegram.ts`, `channel-slack.ts`, `channel-signal.ts`, `channel-whatsapp.ts` | 011 | Channels | `channel`, `channel-link`, `channel-approval`, `channel-queue`, `conversation`, `secrets`, `answer`, `request-queue` | One wire protocol, one chunk limit and one approval surface each [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/005-polling-transports/plan.md, section "Key Components"] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/006-daemon-and-webhook-transports/plan.md, section "Key Components"] |
 | `channel-terminal.ts` | 011 | Channels | the transport list above | Stdin lines, numbered or YES/NO answers and the 010 chat path |
@@ -80,18 +80,20 @@ Today's group membership is the README's file table. [SOURCE: .skilled/skills/sy
 
 No new edge closes a cycle. The edges that come closest, checked by hand:
 
-- `answer` imports `skill-proposal`, which imports `dispatch`. `answer` already imports `dispatch` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:20], and neither `skill-proposal` nor `dispatch` imports `answer`.
-- A transport imports `answer`, which imports `runner` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:23], which imports `delivery`. `delivery` imports `channel-queue` and never a transport, so the loop through a transport does not close.
+- `answer` imports `skill-proposal`, which imports `dispatch`. `answer` already imports `dispatch` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:46], and neither `skill-proposal` nor `dispatch` imports `answer`.
+- A transport imports `answer`, which takes the generation stamp from `state-root` and no longer imports `runner` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:54], so a chat listener loads no runner. `runner` imports `delivery`, which imports `channel-queue` and never a transport, so no loop through a transport closes.
 - `answer` imports `channel-link`, which imports only `channel`, `state-root` and `actor`.
 - `conversation` imports `dispatch` for the literal check and `definition` for the bot-exists test. Neither imports `conversation`, and `request-drain` imports `conversation` beside `runner`, which already reaches `dispatch`.
 - `definition` imports `routine`, and `routine` imports `definition` for types only, which the compiler erases.
 - `status` imports `routine` for `describeStart`, and `routine` imports neither `status` nor `activity`.
+- `runner` imports `request-queue` to queue the resume of a question a standing grant answered [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:84]. `request-queue` once imported `runner` for `definitionPath`, which closed a cycle, so the path now lives in `definition` and `request-queue` imports it from there [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:29] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:437]. `runner` still re-exports it for its older callers, and `definition` imports neither `runner` nor `request-queue`. The case `the runtime library imports form no cycle` in `request-queue.vitest.ts` fails on any value-import cycle.
+- The read verbs load `run-context`, which holds the exit codes, the refusal causes and the context `runner` used to hold, so `status`, `activity`, `runs`, `routines` and `inbox` never load `runner` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-context.ts:1]. `installer` and `event-intake` import `definitionPath` from `definition`, so neither reaches `runner` for it [SOURCE: .skilled/skills/system-skilled-bots/runtime/tests/import-closure.vitest.ts:114].
 
 ---
 
 ## 2. THE STATE ROOT TREE
 
-Folder modes are 0700, the mode the state root gives every folder it makes. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:46] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:148-163] A file written through `writeStateAtomic` gets no explicit mode, so it carries the process umask inside its 0700 folder. [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/atomic-state.ts:413-415] [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/atomic-state.ts:623-630] The tree marks that as `umask`. A node with no phase in the owner column exists today.
+Folder modes are 0700, the mode the state root gives every folder it makes. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:48-49] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:175-192] A file written through `writeStateAtomic` gets no explicit mode, so it carries the process umask inside its 0700 folder. [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/atomic-state.ts:413-415] [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/atomic-state.ts:623-630] The tree marks that as `umask`. A node with no phase in the owner column exists today.
 
 ### 2.1 The user state root
 
@@ -147,14 +149,14 @@ Folder modes are 0700, the mode the state root gives every folder it makes. [SOU
 
 | Node | Source |
 |------|--------|
-| `index/`, `status.sqlite` | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:135-140] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:249-250] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status-index.ts:50] |
-| `registered-roots` | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:347] |
-| Identity folders | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:117-131] |
-| Request and marker files 0600 | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:51] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:133-135] |
+| `index/`, `status.sqlite` | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:137-142] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:272-273] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status-index.ts:50] |
+| `registered-roots` | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:160] |
+| Identity folders | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:134-154] |
+| Request and marker files 0600 | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:52] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:162-165] |
 | Switch files and the `completed` kind | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/switches.ts:25] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/switches.ts:42] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/plan.md, section "Key Components"] |
-| Items and records | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:164] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:367] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:176-183] |
+| Items and records | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:333] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:503] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:178-185] |
 | Delivery claims 0600 | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:255] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:292] |
-| Approvals, installs, slots, drain backoff, agent logs, generation | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:199-255] |
+| Approvals, installs, slots, drain backoff, agent logs, generation | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:322-678] |
 | `routines/` | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/plan.md, section "Key Components"] |
 | `memory/` both places, 0700 and 0600 | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-001 and REQ-002] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-012] |
 | `secrets/` | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, section "6. RISKS & DEPENDENCIES"] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/tasks.md, CHK-031] |
@@ -177,7 +179,7 @@ Evidence a child may read without harm lives in the Skilled tree, under its giti
     utcp.json                                   umask         007
 ```
 
-[SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:36] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:361-367] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:334-345] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1062] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/plan.md, section "Data Flow"]
+[SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:38] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:687-693] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:343-347] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1526] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/plan.md, section "Data Flow"]
 
 A worktree run also gets `<worktree>/.utcp_config.json`, the filtered config the project pin reads, restored after the child exits. That file is in the run's tree, not in either root. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/plan.md, section "Key Components"]
 
@@ -299,8 +301,9 @@ sequenceDiagram
   Tr->>Lk: resolve the chat through links.json, refuse unlinked or locked
   alt a press, or a reply that matches an open prompt
     Tr->>Ap: resolve the action id or the reply through approvals.json
-    Ap->>An: answerItem with the linked actor and the surface channel
+    Ap->>An: answerItem with the linked actor and the surface channel:<name>
   else any other text
+    Tr->>Lk: mayStartFromChat, refuse an actor the roster does not name with M24, or M17 when the host has no roster
     Tr->>Qu: enqueue a run request with the provider message id as event id
     Qu->>Dr: drained later with the untrusted conversation block as request prompt
     Dr->>Sq: delivery writes the reply or the approval prompt to the send queue
@@ -317,7 +320,7 @@ sequenceDiagram
 
 | Decision | Why |
 |----------|-----|
-| `routine.ts` is a contracts module, and `checkRoutineFloor` takes the shortest period as an argument that the checker and the installer compute | `definition.ts` calls the routine parser, and a contracts module may import nothing outside its group [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/README.md:39]. 002 has `routine.ts` measure the period itself with `schedulePeriodSeconds` from `slot-accounting.ts` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/plan.md, section "Key Components"], which is a schedule module that already imports `definition.ts`, so that edge would also close a cycle |
+| `routine.ts` is a contracts module, and `checkRoutineFloor` takes the shortest period as an argument that the checker and the installer compute | `definition.ts` calls the routine parser, and a contracts module may import nothing outside its group [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/README.md:47]. 002 has `routine.ts` measure the period itself with `schedulePeriodSeconds` from `slot-accounting.ts` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/plan.md, section "Key Components"], which is a schedule module that already imports `definition.ts`, so that edge would also close a cycle |
 | `routine.ts` takes `parseTrigger` from `definition.ts` as a type-only import plus an argument | It reuses the trigger parser 002 names without a runtime cycle |
 | `skills.ts` and `secrets.ts` sit in contracts and state | `definition.ts` checks the `skills` list shape and the secret name grammar at parse time [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, REQ-008] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-005], and it may import only its own group |
 | `dispatch.ts` composes rendered blocks and does not import `memory.ts` or `skills.ts` | The runner reads and renders, the builder joins and bounds. This keeps the budget check in one function, as [prompt-sections.md](prompt-sections.md) requires |

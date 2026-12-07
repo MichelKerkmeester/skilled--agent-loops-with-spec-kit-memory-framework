@@ -1,0 +1,25 @@
+# setup: a three-line stand-in executor prints one [REMEMBER] line, because the shipped stub prints none
+# setup: cat > "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.wO0BS8xMVw/fakebin/codex" <<'SH'
+#!/bin/sh
+cat > /dev/null
+printf "[REMEMBER] reference The release notes ship on Friday.\n"
+SH
+# setup: chmod 755 "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.wO0BS8xMVw/fakebin/codex"
+# setup: mkdir -p bots/writer
+# setup: cat > bots/writer/BOT.md <<'BOT'
+---
+id: writer
+trigger: {kind: manual}
+runtime: {kind: cli-codex}
+isolation: shared
+delivery: local-only
+memory: true
+---
+Draft the text you are asked for. When you learn a lasting fact about the team, print it on one line as [REMEMBER] <type> <fact>, where the type is user, general, feedback or reference.
+BOT
+# setup: the definition is never approved, because a chat message queues a run and a queued run uses only an approved definition
+$ bots chat writer --message "Draft the Friday update."
+# ran: pbots chat writer --message "Draft the Friday update."
+· writer · working…
+writer › failed: definition-unapproved
+exit=1

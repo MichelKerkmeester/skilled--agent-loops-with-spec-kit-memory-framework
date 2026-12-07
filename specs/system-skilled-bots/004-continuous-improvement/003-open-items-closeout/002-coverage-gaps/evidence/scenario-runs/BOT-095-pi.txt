@@ -1,0 +1,134 @@
+=== BOT-095 headless run started; EXECUTOR=pi; pwd=/Users/michelkerkmeester/worktrees/public/657-openbot-closeout-coverage ===
+=== STEP 1: build, world, helpers, pi preconditions ===
+    Finished `release` profile [optimized] target(s) in 0.10s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.4NQ0zK2soj
+/Users/michelkerkmeester/.local/bin/pi
+exit=0
+ready
+exit=0
+1
+exit=0
+=== STEP 2: park one needs-you item, send hello to the chat bot ===
+exit=0
+exit=0
+[executor-audit] child stdout 85 bytes, not echoed
+bots: pb-ask run 20261205T162428Z-785a1c8d is waiting on a decision: item 20261205T162428Z-785a1c8d. See bots inbox.
+exit=5
+· pb-chat · working…
+[executor-audit] child stdout 291 bytes, not echoed
+Warning: No models match pattern "opencode-go/hy4-flash-free"
+pb-chat › Hello! I'm a coding bot running in your checkout at `/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.4NQ0zK2soj/checkout` on branch `main`.
+    
+    What would you like me to do? I can inspect files, search the codebase, modify code, and help with development tasks in this repository.
+exit=0
+=== STEP 3: seven headless frames at 140x40 and their greps ===
+shots: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.4NQ0zK2soj/shots
+/opt/homebrew/bin/tmux
+exit=0
+=== STEP 3b: frame sizes (columns x rows of each saved text file) ===
+      40 /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.4NQ0zK2soj/shots/05-activity-rows.txt
+      40 /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.4NQ0zK2soj/shots/10-inbox-rows.txt
+      40 /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.4NQ0zK2soj/shots/15-routines-rows.txt
+      40 /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.4NQ0zK2soj/shots/16-first-run.txt
+      40 /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.4NQ0zK2soj/shots/27-chat-rows.txt
+      40 /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.4NQ0zK2soj/shots/40-overlay-approval.txt
+      40 /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.4NQ0zK2soj/shots/42-overlay-typing.txt
+     280 total
+=== STEP 4: the seven greps, in the order the sheet lists the screens ===
+1
+exit=0
+1
+exit=0
+1
+exit=0
+1
+exit=0
+1
+exit=0
+1
+exit=0
+1
+exit=0
+05-activity-rows     pui        Alt+1
+10-inbox-rows        pui        Alt+2
+15-routines-rows     pui        Alt+3
+16-first-run         pui_empty  Alt+1
+27-chat-rows         pui        no key, the screen opens on the chat
+40-overlay-approval   pui        Alt+2, Enter
+42-overlay-typing     pui        Alt+2, Enter, t then type ship it
+=== STEP 5: evidence kept out of the world before it is removed (extra, log only) ===
+frames kept: /tmp/pb095-frames-pi
+05-activity-rows.txt
+10-inbox-rows.txt
+15-routines-rows.txt
+16-first-run.txt
+27-chat-rows.txt
+40-overlay-approval.txt
+42-overlay-typing.txt
+--- frame 05-activity-rows ---
+5:▌ P  pb-ask            4s ago │ Needs you 1                                        Ship the release notes now or wait for review?
+--- frame 10-inbox-rows ---
+5:▌ P  pb-ask            5s ago │ Permission needed 1                                Ship the release notes now or wait for review?
+--- frame 15-routines-rows ---
+3: Bots 2                       │ No routine yet
+--- frame 16-first-run ---
+4: No bot in this repository yet.
+--- frame 27-chat-rows ---
+3: Bots 2                       │ pb-chat · 2 messages
+5:  P  pb-ask                   │ ❯ hello
+--- frame 40-overlay-approval ---
+5:▌ P  pb-ask            8s ago │ Permission needed 1                                Ship the release notes now or wait for review?
+27:                              │  Permission needed  pb-ask · 8s ago
+29:                              │  Ship the release notes now or wait for review?
+31:                              │    1. Approve once
+--- frame 42-overlay-typing ---
+5:▌ P  pb-ask           10s ago │ Permission needed 1                                Ship the release notes now or wait for review?
+24:                              │  Permission needed  pb-ask · 10s ago
+26:                              │  Ship the release notes now or wait for review?
+28:                              │    1. Approve once
+34:                              │  typing · single-key shortcuts paused
+36:                              │  > ship it
+=== STEP 6: the chat frame whole, so the reply under pi is readable ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                                   2 bots
+──────────────────────────────┬────────────━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────────
+ Bots 2                       │ pb-chat · 2 messages
+                              │
+  P  pb-ask                   │ ❯ hello
+     Run ended 8s ago         │   michelkerkmeester → pb-chat · now
+                              │
+▌ P  pb-chat                  │ • Hello! I'm a coding bot running in your checkout at
+▌    Run ended 7s ago         │   /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.4NQ0zK2soj/checkout on branch main.
+                              │
+                              │   What would you like me to do? I can inspect files, search the codebase, modify code, and help with
+                              │   development tasks in this repository.
+                              │   pb-chat · now
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │ ─────────────────────────────────────────────────────────────────────────────────────────────── pb-chat ──
+                              │ ❯   Message pb-chat
+                              │ ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ Enter send · Ctrl+J new line · Esc leave · ? every key
+ Ctrl+D exit
+=== STEP 7: last, remove the throwaway world ===
+=== BOT-095 headless run finished; EXECUTOR=pi ===

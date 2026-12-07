@@ -1,0 +1,1 @@
+{ "status": 200, "body": { "ok": true, "url": "wss://wss.example.invalid/link" } }

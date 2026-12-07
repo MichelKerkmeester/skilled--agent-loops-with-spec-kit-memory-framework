@@ -1,3 +1,11 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Runner Kill Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// A run killed mid-dispatch holds its lease while it is alive, and so does the
+// executor child it left working. Once both are gone the next run reclaims the
+// lease and closes the killed run as unknown.
+
 import { readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -23,7 +31,7 @@ afterEach(() => {
 });
 
 describe('a run killed mid-dispatch', () => {
-  it('holds its lease while alive, then is reclaimed and closed as unknown once its owner is gone', async () => {
+  it('holds its lease while it or its child is alive, then is reclaimed and closed as unknown once both are gone', async () => {
     const world = botWorld();
     const leases = identityStatePaths(world.stateRoot, IDENTITY).leases;
     const receipts = join(world.home, 'stub-receipts');
@@ -53,7 +61,26 @@ describe('a run killed mid-dispatch', () => {
     expect(readdirSync(leases).filter((name) => name.endsWith('.lock'))).toHaveLength(1);
     expect(readRunRecord(world.stateRoot, IDENTITY, firstRunId)).toEqual({ ok: false, reason: 'record-missing' });
 
-    // The orphaned child is not the owner; the owner pid is gone, so the next run reclaims.
+    // The owner is gone but its executor child still works in a group of its own, so the bot
+    // stays busy rather than run beside it.
+    const whileChildWorks = await runBot(world.input('slow'));
+    expect(whileChildWorks).toMatchObject({ kind: 'refused', cause: 'lease-held' });
+    if (stubPid === undefined) throw new Error('the stub wrote no pid');
+    try {
+      process.kill(-stubPid, 'SIGKILL');
+    } catch {
+      // Already gone.
+    }
+    await waitFor(() => {
+      try {
+        process.kill(-stubPid, 0);
+        return false;
+      } catch {
+        return true;
+      }
+    });
+
+    // With the child gone too, the next run reclaims the lease and closes the killed run.
     writeFileSync(join(world.home, 'fast-flag'), '');
     const next = await runBot(world.input('slow'));
     expect(next.kind).toBe('completed');

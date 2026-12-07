@@ -39,7 +39,7 @@
       "layer"
     ],
     "importance_tier": "important",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -47,10 +47,12 @@
       "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md",
+      "design/architecture.md",
       ".skilled/bin/bots.cjs",
+      ".skilled/skills/system-skilled-bots/runtime/lib/contract.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts",
       ".github/workflows/bots-runtime.yml",
       "design/contracts.md",
-      "design/architecture.md",
       "design/payloads/activity.json"
     ],
     "entities": [
@@ -91,9 +93,27 @@
         "source": "derived"
       },
       {
+        "name": "architecture.md",
+        "kind": "doc",
+        "path": "design/architecture.md",
+        "source": "derived"
+      },
+      {
         "name": "bots.cjs",
         "kind": "file",
         "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "contract.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/contract.ts",
+        "source": "derived"
+      },
+      {
+        "name": "cli-ui.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts",
         "source": "derived"
       },
       {
@@ -106,12 +126,6 @@
         "name": "contracts.md",
         "kind": "doc",
         "path": "design/contracts.md",
-        "source": "derived"
-      },
-      {
-        "name": "architecture.md",
-        "kind": "doc",
-        "path": "design/architecture.md",
         "source": "derived"
       },
       {
@@ -185,23 +199,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "An Esc",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "Every later child of this phase draws into a crate that does not exist, and the one verb that would start it does not exist either",
     "created_at": "2026-11-25T20:22:32Z",
-    "last_save_at": "2026-11-27T15:42:09.637Z",
+    "last_save_at": "2026-12-06T10:16:26.330Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -212,13 +214,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:5f570211158bbb240994f4d720e0c8ec2a96ca13666432cd2a3cb07e5095bc67",
+    "source_fingerprint": "sha256:73480524e035fd905bd5d9d992a48d6e642f815fdefc2032b3bb0ce953b2af72",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "bf62ef3dcae44a59010f1e5400b4d1545a5a75da4b41d34cf40d2946a1166140",
-      "plan.md": "318b8c741264cf16ca0efb39cb978bc89a3f3c7c1e2c47ec6e4d9db12a5c25d7",
-      "tasks.md": "9f7a72655134fd9c6dad1eeb59527a96d379f587eae4fc1307b205bec941eb1e",
-      "implementation-summary.md": "2058e2a0fb782d37979d917cde552ccd305df68192c80061e4e81607dce5b3f1"
+      "spec.md": "424fe46ab5a83340b6152c6239ff7506ac5eb362637fad9f26bc38df4da92d20",
+      "plan.md": "8126cddf275d0932c6e3dc742c8c06e7e7c5be0904268eb2489737691b5712e7",
+      "tasks.md": "726a38a4bec10578315f371a48a5ce8be8d38c839ce227bc6e7bdce85bfe840b",
+      "implementation-summary.md": "cb3ecd845a039f08f2c85800410c10ea39897e5bd9be40e8a9d12fca728f7e72"
     },
     "last_active_at": null
   }

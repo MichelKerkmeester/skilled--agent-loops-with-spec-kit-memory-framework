@@ -1,0 +1,48 @@
+{
+  "record": {
+    "status": "complete",
+    "focus": "Frontier node F-1-003 (depth 1, scope .skilled/skills/system-skilled-bots/runtime/lib/routine.ts, .skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts, specs/system-skilled-bots/context/OpenBot-main/docs/routines.md, web search on agent schedulers): How do OpenBot routines and comparable agent schedulers and job runners handle schedule authoring, run history, retries, pause and resume and missed-run catch-up, and what routine logic improvements does skilled bots still lack?",
+    "newInfoRatio": 0.75,
+    "noveltyJustification": "4 of 8 findings are new gaps (payload time and history, single start, first-failure notice, schedule preview); 4 are parity confirmations or already-fixed friction, counted as partially new.",
+    "keyQuestions": ["How do OpenBot routines and comparable agent schedulers and job runners handle schedule authoring, run history, retries, pause and resume and missed-run catch-up, and what routine logic improvements does skilled bots still lack?"],
+    "answeredQuestions": ["How do OpenBot routines and comparable agent schedulers and job runners handle schedule authoring, run history, retries, pause and resume and missed-run catch-up, and what routine logic improvements does skilled bots still lack?"],
+    "ruledOut": ["retry policy for routine runs", "automatic backfill of missed slots", "bot-authored routines and event-woken goals", "the 20-enabled cap"],
+    "focusTrack": "routines",
+    "edgeCase": "ambiguous-input",
+    "toolsUsed": ["Read", "Bash", "Grep", "WebSearch", "Write"],
+    "sourcesQueried": [
+      "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/status.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
+      ".skilled/bin/bots.cjs",
+      ".skilled/crates/bots-tui/src/model.rs",
+      "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md",
+      "https://docs.temporal.io/evaluate/features/schedules",
+      "https://docs.temporal.io/cli/schedule/",
+      "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/"
+    ]
+  },
+  "findings": [
+    {"label": "The routines payload carries no next fire, last run, last outcome or missed-slot summary, though status.ts computes a next fire and a lastRun and slot accounting names each fire's slot and lateness; Temporal and Kubernetes show schedule time and history per schedule.", "sources": [".skilled/crates/bots-tui/src/model.rs", ".skilled/skills/system-skilled-bots/runtime/lib/status.ts", ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts", "https://docs.temporal.io/cli/schedule/", "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/"]},
+    {"label": "A routine supports one start: several cron starts are refused as routine-starts-multiple-cron and only the first start renders into the trigger, so two schedules for one job need two bot folders.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/routine.ts", "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md", ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts"]},
+    {"label": "Missed slots are summarized and never replayed, with a grace window capped at 7200 seconds, matching OpenBot's stamp-not-queue rule; no backfill should be added and the only gap is that the missed-slot summary is not shown.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts", "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md", "https://docs.temporal.io/evaluate/features/schedules"]},
+    {"label": "OpenBot posts one message on the first failure after a success; skilled bots routine state defines only the ten-failure fatigue notice, so failures one to nine show only as a failureStreak number (first-failure notice absence is partly inferred).", "sources": ["specs/system-skilled-bots/context/OpenBot-main/docs/routines.md", ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts", ".skilled/crates/bots-tui/src/model.rs"]},
+    {"label": "No retry policy exists and none is needed: the drain re-tries transient causes and OpenBot rejects a routine retry policy by design.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts", "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md"]},
+    {"label": "Schedule authoring has no preview: cron is translated or refused, describeStart returns null for unphraseable cron, phrases are in unnamed local time and the schedule verb is install and uninstall only.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts", ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts", ".skilled/bin/bots.cjs", "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/"]},
+    {"label": "Overlap is at parity: a fire that finds the lease held is skipped and not counted as failed, equal to Temporal's Skip policy and Kubernetes Forbid.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts", ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts", "https://docs.temporal.io/evaluate/features/schedules"]},
+    {"label": "The floor refusal hidden behind checker-failed (BOT-036, BOT-038) was fixed in 015; the friction class is a specific refusal hidden behind a generic wrapper name, also met as skilled-tree-is-worktree and runner-unresolved on installs from a worktree.", "sources": ["specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md", "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/fix-ledger.md"]}
+  ],
+  "ruledOut": [
+    {"direction": "Retry policy for routine runs", "reason": "OpenBot rejects it by design and the drain already re-tries transient causes."},
+    {"direction": "Automatic backfill of missed slots", "reason": "Contradicts the stated rule of both products."},
+    {"direction": "Bot-authored routines and event-woken goals", "reason": "A bot would schedule or wake work, which the charter forbids."},
+    {"direction": "OpenBot's 20-enabled cap", "reason": "Left out by a recorded decision in the 002 spec."}
+  ]
+}

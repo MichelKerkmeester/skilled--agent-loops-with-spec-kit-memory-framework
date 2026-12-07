@@ -1,0 +1,95 @@
+**VERDICT: PASS** (scenario BOT-101, `VARIANT=external`)
+
+Run mechanics: block copied unchanged from `.skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/bots-column-attention-order.md` lines 56 to 92 into `$R/block.sh` (37 lines, md5 `e89fd37a662b676d9796ebdb5e030d2f`), sourced in a detached tmux session on socket `c006r1-101-external` started with `env -i` (HOME, fixed PATH, TERM, LLMGATEWAY_API_KEY), pane 140x40. Build was cached: `    Finished \`release\` profile [optimized] target(s) in 0.08s`, `exit=0`. World printed: `world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.GoiWem864u`.
+
+**Turn 1: the column lists the waiting bot first. Saw it.**
+```
+ Bots 2                       │ pb-alpha · 0 messages
+  P  pb-zed           31s ago │
+     ● Ship the zed notes?    │
+▌ P  pb-alpha                 │
+▌    Run ended 35s ago        │
+```
+`Bots 2` is present, the `pb-zed` line stands above the `pb-alpha` line, and the parked question `● Ship the zed notes?` sits under `pb-zed`.
+
+**Turn 2: `Alt+J` and `Alt+K` alternate the caption. Saw it on every press.**
+- before, caption ` pb-alpha · 0 messages`, composer border `──────────── pb-alpha ───` and `❯   Message pb-alpha`
+- after `Alt+J`: ` pb-zed · 0 messages`, composer `──────────── pb-zed ───`, and the column moves the mark: `▌ P  pb-zed` / `▌    ● Ship the zed notes?`
+- after second `Alt+J`: ` pb-alpha · 0 messages`, composer `──────────── pb-alpha ───`
+- after `Alt+K`: ` pb-zed · 0 messages`, composer `──────────── pb-zed ───`
+
+The caption alternates in column order and wraps from the last bot to the first.
+
+**Turn 3: the click switches the conversation. Saw it.**
+Before the click the caption read `pb-zed` (no extra `Alt+J` needed). I sent the click exactly as the turn spells it: `send-keys -H 1b 5b 3c 30 3b 37 3b 38 4d 1b 5b 3c 30 3b 37 3b 38 6d`. After it:
+```
+ Bots 2                       │ pb-alpha · 0 messages
+  P  pb-zed           52s ago │
+     ● Ship the zed notes?    │
+▌ P  pb-alpha                 │
+▌    Run ended 56s ago        │
+```
+Caption ` pb-alpha · 0 messages`, composer `──────────── pb-alpha ───`, and the column marks the `pb-alpha` lines.
+
+**Expected list, all held**
+- `exit=0` for the run: `bots: pb-alpha run 20261205T183736Z-b2dc42a8 completed` then `exit=0`.
+- `exit=5` for the park: `bots: pb-zed run 20261205T183740Z-1b67de98 is waiting on a decision: item 20261205T183740Z-1b67de98. See bots inbox.` then `exit=5`.
+- Column order `pb-zed` above `pb-alpha`: quoted above.
+- Keys alternate the caption: quoted above.
+- Click on `pb-alpha` makes it the shown bot: quoted above.
+No fail line from the playbook's fail rule occurred: `pb-alpha` never stood above a waiting `pb-zed`, no key left the caption unchanged, the click switched it.
+
+**Model for the external variant.** The dispatch receipt for the `pb-alpha` run (`state/local%2Fbots-playbook/receipts/20261205T183736Z-b2dc42a8/...intent.json`) records `"command":"pi"`, args `-p --offline --model llmgateway/glm-5.3-flash ...`, and `"executor":{"kind":"cli-pi","model":"glm-5.3-flash",...}`. The runtime's own `observability.jsonl` `dispatching` event for each run says `"model":"glm-5.3-flash"`. So the receipt names `glm-5.3-flash` via `llmgateway`. Both completions show `childPid` 69535 and 70099 with `"exitStatus":0`, and the runtime measured 2075 ms and 1106 ms; I did not observe the provider call itself, only the receipt and the child's stdout.
+
+**Observations, none of them graded by this scenario**
+- Each dispatch printed `Warning: No models match pattern "opencode-go/hy4-flash-free"` after `[executor-audit] child stdout N bytes, not echoed`. It comes from the host pi model settings, appeared once per run, and did not change an exit code or the park.
+- The `pb-alpha` child's stdout (90 bytes, in the run folder) is a generic greeting saying it was not given a task, not a chat line, and the caption stayed `pb-alpha · 0 messages`. No BOT-101 expected signal depends on a chat reply.
+- Leaving took `Ctrl+D` handled this way: one press changed the footer to `Second Ctrl+D quits`, a second press about 2 seconds later did not quit and the footer reverted, and a quick pair did quit, returning the pane to `bash-3.2$`. The block has no command after `"$W/pui"`.
+- `git status --porcelain` in the repository has 0 entries; nothing in the repo was edited. Cleanup used exactly the prescribed tools: `tmux -L c006r1-101-external kill-server` (no server left), then `bash .../openbot-build/clean-path.sh /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.GoiWem864u` (exit 0; the path no longer exists). Other `bots-ui` processes and worlds visible during `ps` belonged to other concurrent sessions and were left alone.
+
+**Files in `$R` (41)**
+```
+after-cd1.txt
+after-cd2.txt
+block.sh
+early1.txt
+final-before-exit.txt
+final.txt
+pane-after.txt
+pane-info.txt
+procs.txt
+turn-1.txt
+turn-2-before.txt
+turn-2-j1.txt
+turn-2-j2.txt
+turn-2-k1.txt
+turn-3-before.txt
+turn-3-click.txt
+turn-4-prompt.txt
+world-path.txt
+world-needs-you/20261205T183740Z-1b67de98.json
+world-receipts/20261205T183736Z-b2dc42a8/dispatch-20261205T183736Z-b2dc42a8.completion.json
+world-receipts/20261205T183736Z-b2dc42a8/dispatch-20261205T183736Z-b2dc42a8.intent.json
+world-receipts/20261205T183740Z-1b67de98/dispatch-20261205T183740Z-1b67de98.completion.json
+world-receipts/20261205T183740Z-1b67de98/dispatch-20261205T183740Z-1b67de98.intent.json
+world-records/20261205T183736Z-b2dc42a8.json
+world-records/20261205T183740Z-1b67de98.json
+world-runfolders/20261205T183736Z-b2dc42a8/stdout.log
+world-runfolders/20261205T183736Z-b2dc42a8/observability.jsonl
+world-runfolders/20261205T183736Z-b2dc42a8/utcp.json
+world-runfolders/20261205T183736Z-b2dc42a8/ledger/state.jsonl
+world-runfolders/20261205T183736Z-b2dc42a8/ledger/locks-and-fencing-v1/9f161ae1332874ed026e1ba3f3e234413f197434d44fa0619298f52c4113411e/coordinator-state.json
+world-runfolders/20261205T183736Z-b2dc42a8/ledger/locks-and-fencing-v1/9f161ae1332874ed026e1ba3f3e234413f197434d44fa0619298f52c4113411e/grant-journal.jsonl
+world-runfolders/20261205T183736Z-b2dc42a8/ledger/system-skilled-bots-audit-ledger/frames/0000000000000001.frame
+world-runfolders/20261205T183736Z-b2dc42a8/ledger/system-skilled-bots-ledger/frames/0000000000000001.frame
+world-runfolders/20261205T183740Z-1b67de98/stdout.log
+world-runfolders/20261205T183740Z-1b67de98/observability.jsonl
+world-runfolders/20261205T183740Z-1b67de98/utcp.json
+world-runfolders/20261205T183740Z-1b67de98/ledger/state.jsonl
+world-runfolders/20261205T183740Z-1b67de98/ledger/locks-and-fencing-v1/9f161ae1332874ed026e1ba3f3e234413f197434d44fa0619298f52c4113411e/coordinator-state.json
+world-runfolders/20261205T183740Z-1b67de98/ledger/locks-and-fencing-v1/9f161ae1332874ed026e1ba3f3e234413f197434d44fa0619298f52c4113411e/grant-journal.jsonl
+world-runfolders/20261205T183740Z-1b67de98/ledger/system-skilled-bots-audit-ledger/frames/0000000000000001.frame
+world-runfolders/20261205T183740Z-1b67de98/ledger/system-skilled-bots-ledger/frames/0000000000000001.frame
+```
+
+Nothing is left for you to do; the session is cleaned up.

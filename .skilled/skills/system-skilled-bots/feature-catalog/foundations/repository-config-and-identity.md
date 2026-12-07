@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots config.json"
   - "bot repository identity"
   - "identity-unknown refusal"
-version: 1.0.0.0
+version: 1.0.4.0
 ---
 
 # Repository config and identity (bots/config.json)
@@ -23,11 +23,11 @@ Every other module takes its policy and its identity from these two readers, so 
 
 ### Config Reading
 
-A consumer repository keeps its bot policy in `bots/config.json`. A missing file is a valid state and yields the defaults. An unreadable or malformed file is a refusal with a named reason, never a silent fall back to defaults, because a typo in a policy file must not quietly widen what an unattended run may do. The file can restrict which executor kinds a bot may use, move the user-level state root, set a default isolation, declare an `owner/name` identity, opt in to git-hook triggers, set the needs-you expiry and bound retention. It can also replace the list of paths a bot worktree links from the main checkout.
+A consumer repository keeps its bot policy in `bots/config.json`. A missing file is a valid state and yields the defaults. An unreadable or malformed file is a refusal with a named reason, never a silent fall back to defaults, because a typo in a policy file must not quietly widen what an unattended run may do. The file can restrict which executor kinds a bot may use, move the user-level state root, set a default isolation, declare an `owner/name` identity, opt in to git-hook triggers, set the needs-you expiry, set the fatigue threshold and bound retention. It can also replace the list of paths a bot worktree links from the main checkout, and set `drainLanes`, how many bots one drain pass runs side by side, a whole number from 1 to 8 that is refused `drainLanes-invalid` otherwise. It can name the Skilled tree in `skilledTree`, a non-empty string the CLI reads after the `--skilled-tree` flag and before its default, resolved against the checkout, so a linked worktree need not pass the flag on every call.
 
 ### Defaults
 
-Git-hook triggers stay off unless the file opts in. A needs-you item expires after seven days by default. Retention bounds the status index rows per identity, the run folders kept per bot, the skipped slots listed per summary and the closed needs-you items kept per identity, each with a fixed default.
+Git-hook triggers stay off unless the file opts in. A needs-you item expires after seven days by default. A routine bot stops after ten failed runs in a row unless the file sets `fatigueThreshold`, a positive integer whose other values are refused `fatigueThreshold-invalid`. Retention bounds the status index rows per identity, the run folders kept per bot, the skipped slots listed per summary, the closed needs-you items kept per identity and the days a seen marker of a source that signs a timestamp is kept, each with a fixed default. `retention.seenMarkerDays` is a positive whole number and null by default, which keeps every marker, and any other value is refused `retention.seenMarkerDays-invalid`.
 
 ### Identity Resolution
 

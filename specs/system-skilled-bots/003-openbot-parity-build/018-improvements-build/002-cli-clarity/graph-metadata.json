@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/002-cli-clarity",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/002-cli-clarity",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "cli clarity",
+      "phase 2 cli clarity",
+      "named refusals and remembered tree",
+      "cli clarity plan",
+      "cli clarity tasks",
+      "cli clarity acceptance criteria",
+      "cli clarity goal",
+      "cli clarity implementation summary"
+    ],
+    "key_topics": [
+      "cli",
+      "clarity",
+      "phase",
+      "named",
+      "refusals",
+      "remembered",
+      "tree",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/bin/bots.cjs",
+      ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/installer.vitest.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/cli-json-error.vitest.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/README.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/contracts/versioning.md",
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+      "evidence/review.md",
+      ".skilled/crates/bots-tui/src/view/panes.rs",
+      "runtime/tests/README.md",
+      ".skilled/skills/system-skilled-bots/runtime/tests/repo-config.vitest.ts"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "installer.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
+        "source": "derived"
+      },
+      {
+        "name": "repo-config.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts",
+        "source": "derived"
+      },
+      {
+        "name": "runner.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
+        "source": "derived"
+      },
+      {
+        "name": "installer.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/installer.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "cli-json-error.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/cli-json-error.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "cli-json.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md",
+        "source": "derived"
+      },
+      {
+        "name": "versioning.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/contracts/versioning.md",
+        "source": "derived"
+      },
+      {
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
+        "name": "panes.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/view/panes.rs",
+        "source": "derived"
+      },
+      {
+        "name": "repo-config.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/repo-config.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Decisions",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Critical Dependencies",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "An operator whose bot fails the checker gets `checker-failed`, which names no invariant, so the refusal does not say what to fix",
+    "created_at": "2026-11-29T18:40:56Z",
+    "last_save_at": "2026-11-30T11:55:16.888Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:708a5dbb1eb130806e0e2e6265ed885f4a5596af2029a6c80c6528539b85be14",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "bebe726df3b7b4503be54a4af58a2c3504f041067f3eda8a8d6d947226d355ac",
+      "plan.md": "769000210deab2a4d16e22699b13e350e5c80f82999c48bc8fde493c1ca0b54e",
+      "tasks.md": "b3c80c3d4aed368f6cc98fa7c71c1d08253f33a8e422f2fd2b0d1afc1d094351",
+      "implementation-summary.md": "bc9ce4caff32235a07b7869d6bac9d55e0f845c631b527db4526cd1b3f04546a"
+    },
+    "last_active_at": null
+  }
+}

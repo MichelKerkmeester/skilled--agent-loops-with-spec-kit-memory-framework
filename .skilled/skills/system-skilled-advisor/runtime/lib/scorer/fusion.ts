@@ -624,7 +624,29 @@ export function boundGraphSupportBySeedWithHolders(
   return { scores: bounded, heldBelow, heldBy };
 }
 
-export function readOnlyRouteAllowed(promptLower: string, skill: SkillProjection): boolean {
+// A command whose route only reads (a report, a status check) is the answer to a
+// list or show question, so its own trigger phrase lifts it off the floor. A
+// mutating command never carries the flag and stays gated.
+function readOnlyBridgeAnswersPrompt(promptLower: string, skill: SkillProjection): boolean {
+  return skill.kind === 'command' && 'readOnly' in skill && skill.readOnly === true
+    && skill.keywords.some((phrase) => matchesPhraseBoundary(promptLower, phrase.toLowerCase()));
+}
+
+// The last segment of a skill id is the noun that names it, and a segment
+// shorter than four letters is an ordinary word that names nothing. A plural
+// noun also matches its singular form.
+function intentSignalNamesIdNoun(phraseLower: string, skillId: string): boolean {
+  const noun = skillId.split('-').at(-1) ?? '';
+  if (noun.length < 4) return false;
+  return matchesPhraseBoundary(phraseLower, noun)
+    || matchesPhraseBoundary(phraseLower, noun.replace(/s$/, ''));
+}
+
+export function readOnlyRouteAllowed(
+  promptLower: string,
+  skill: SkillProjection,
+  readOnlyBridgeLifts = false,
+): boolean {
   const skillId = skill.id;
   if (isNoEditRequest(promptLower)) {
     return false;
@@ -637,11 +659,22 @@ export function readOnlyRouteAllowed(promptLower: string, skill: SkillProjection
   if (promptMentionsSkill(promptLower, skill)) {
     return true;
   }
-  // A command whose route only reads (a report, a status check) is the answer
-  // to a list or show question, so its own trigger phrase lifts it off the
-  // floor. A mutating command never carries the flag and stays gated.
-  if (skill.kind === 'command' && 'readOnly' in skill && skill.readOnly === true
-    && skill.keywords.some((phrase) => matchesPhraseBoundary(promptLower, phrase.toLowerCase()))) {
+  if (readOnlyBridgeAnswersPrompt(promptLower, skill)) {
+    return true;
+  }
+  // A skill whose own multi-word intent signal sits in a list or show question
+  // answers that question, so the floor would abstain on the one prompt the
+  // skill exists for. A single word is what an unrelated question also carries,
+  // and a CI workflow inventory is the doctor's ci-report, so neither lifts. A
+  // generic two-word signal such as "task list" or "decision tree" is what many
+  // prompts carry, so the signal must also name the noun the skill's id ends in.
+  // A read-only command bridge that already lifts on the same prompt is the
+  // route that answers the question, so the skill steps aside for it.
+  if (!readOnlyBridgeLifts && skill.kind === 'skill' && /^\s*(list|show)\b/.test(promptLower)
+    && !/\b(ci workflow|github actions|workflow switch)/.test(promptLower)
+    && skill.intentSignals.some((phrase) => /\s/.test(phrase.trim())
+      && matchesPhraseBoundary(promptLower, phrase.toLowerCase())
+      && intentSignalNamesIdNoun(phrase.toLowerCase(), skillId))) {
     return true;
   }
   if (skillId === 'sk-code' && /\b(compare|audit|review)\b/.test(promptLower)
@@ -1286,6 +1319,11 @@ export function scoreAdvisorPrompt(rawPrompt: string, options: AdvisorScoringOpt
       const weightedScore = contributions.reduce((total, contribution) => total + contribution.weightedScore, 0);
       return { skill, contributions, weightedScore };
     });
+  // A read-only command bridge that lifts on this prompt is the route that
+  // answers a list or show question, so the skill hub rule steps aside for it.
+  const readOnlyBridgeLifts = candidates.some(({ skill }) => (
+    readOnlyBridgeAnswersPrompt(promptLower, skill)
+  ));
   // Rank fusion scores by lane position, so a lent-support amount has no
   // meaning there; the bound applies to the weighted sum only.
   const graphLaneLive = isLiveScorerLane('graph_causal')
@@ -1338,7 +1376,7 @@ export function scoreAdvisorPrompt(rawPrompt: string, options: AdvisorScoringOpt
       hasNamedAnchor,
       readOnlyExplainer,
       hasTaskIntent,
-      readOnlyRouteAllowed: readOnlyRouteAllowed(promptLower, skill),
+      readOnlyRouteAllowed: readOnlyRouteAllowed(promptLower, skill, readOnlyBridgeLifts),
       derivedDominant,
       skillId: skill.id,
     });

@@ -15,12 +15,17 @@
 // also carries a marker that tells the CLI a run came from the installed
 // schedule, never from a hand-typed command, because only a real fire may
 // account a schedule slot.
+// A channel listener's job is kept alive, so launchd starts it again after
+// any exit rather than on a schedule.
+// The Signal daemon and the WhatsApp tunnel jobs are kept alive the same way
+// and run the host tool directly, on loopback only.
 // The runner applies its own allowlist to everything else. The renderer only
 // builds text. It reads and writes nothing, so the module that installs a job
 // stays the one place that touches the scheduler.
 
 import { isAbsolute } from 'node:path';
 
+import { PINNED_OPERATOR_ENV } from './actor.js';
 import { PINNED_IDENTITY_ENV } from './identity.js';
 import { PINNED_STATE_ROOT_ENV } from './state-root.js';
 
@@ -34,6 +39,24 @@ import type { Result } from './repo-config.js';
 /** Set in a bot schedule's job alone: the CLI accepts `--schedule-index` only under it. */
 export const SCHEDULED_FIRE_ENV = 'SKILLED_BOTS_SCHEDULED_FIRE';
 
+/** The marker a bot's job file carries when the operator installed it with full access. */
+export const FULL_ACCESS_ENV = 'SKILLED_BOTS_FULL_ACCESS';
+
+/** The loopback address the Signal daemon job serves its HTTP API on. The Signal transport reads the same address. */
+export const SIGNAL_DAEMON_ADDRESS = '127.0.0.1:8080';
+
+/** The loopback URL the WhatsApp listener serves, the one a quick tunnel forwards to. */
+export const WHATSAPP_LOCAL_URL = 'http://127.0.0.1:8787';
+
+/** The port the listener binds when its caller names none. */
+export const WHATSAPP_LISTEN_PORT = 8787;
+
+/** A named tunnel's name: a letter or digit, then up to 62 letters, digits, underscores or hyphens. */
+export const TUNNEL_NAME_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]{0,62}$/;
+
+/** Which tunnel a WhatsApp tunnel job runs: a quick tunnel to the local listener or a named tunnel the operator created. */
+export type TunnelSpec = { kind: 'quick' } | { kind: 'named'; name: string };
+
 /** The calendar keys a job may carry, in the order they are written. */
 const CALENDAR_KEYS = ['Month', 'Day', 'Weekday', 'Hour', 'Minute'] as const;
 
@@ -42,8 +65,13 @@ export interface PinnedJobValues {
   /** Absolute. */
   stateRoot: string;
   identity: string;
+  /** The installing operator, pinned so a scheduled run records that name rather than the launchd user. Absent or null when none resolved. */
+  operator?: string | null;
+  /** True only for a bot installed with full access. */
+  fullAccess?: boolean;
 }
 
+/** The fields one bot schedule's job is rendered from. */
 export interface BotPlistInput {
   label: string;
   /** Absolute interpreter, resolved at install time. */
@@ -65,6 +93,7 @@ export interface BotPlistInput {
   pinned?: PinnedJobValues | null;
 }
 
+/** The fields the queue-drain job is rendered from. */
 export interface DrainPlistInput {
   label: string;
   interpreter: string;
@@ -78,6 +107,65 @@ export interface DrainPlistInput {
   throttleSeconds: number;
   stateHome?: string | null;
   pinned?: PinnedJobValues | null;
+}
+
+/** The fields one channel listener's kept-alive job is rendered from. */
+export interface ListenPlistInput {
+  label: string;
+  interpreter: string;
+  runnerPath: string;
+  /** The chat channel the listener serves, one of the configured channel names. */
+  channel: string;
+  checkoutRoot: string;
+  skilledTree: string;
+  logPath: string;
+  /** Least seconds between two starts of the job, so a listener that exits at once is not relaunched in a tight loop. */
+  throttleSeconds: number;
+  stateHome?: string | null;
+  pinned?: PinnedJobValues | null;
+}
+
+/** The fields one provider's kept-alive event intake job is rendered from. */
+export interface IntakePlistInput {
+  label: string;
+  interpreter: string;
+  runnerPath: string;
+  /** The provider the intake serves, such as clickup. */
+  provider: string;
+  /** The port the listener binds, from the install record. */
+  port: number;
+  /** The ClickUp team the intake polls, from the install record. Absent or null when the intake polls nothing. */
+  team?: string | null;
+  checkoutRoot: string;
+  skilledTree: string;
+  logPath: string;
+  /** Least seconds between two starts of the job. */
+  throttleSeconds: number;
+  stateHome?: string | null;
+  pinned?: PinnedJobValues | null;
+}
+
+/** The fields a kept-alive Signal daemon job is rendered from. */
+export interface DaemonPlistInput {
+  label: string;
+  /** Absolute host tool path, resolved at install time. */
+  toolPath: string;
+  /** Absolute checkout that holds `bots/`, the folder the job runs in. */
+  checkoutRoot: string;
+  /** Absolute file the job's own stdout and stderr go to. */
+  logPath: string;
+  /** Least seconds between two starts of the job, so a daemon that exits at once is not relaunched in a tight loop. */
+  throttleSeconds: number;
+  /** Absolute XDG state home to carry into the job. Null or absent carries none. */
+  stateHome?: string | null;
+  /** The values the install resolved. Null or absent pins nothing. */
+  pinned?: PinnedJobValues | null;
+}
+
+/** The fields a kept-alive WhatsApp tunnel job is rendered from. */
+export interface TunnelPlistInput extends DaemonPlistInput {
+  /** Which tunnel this job runs. */
+  tunnel: TunnelSpec;
 }
 
 /** A value a rendered job can hold. */
@@ -120,6 +208,66 @@ export function drainProgramArguments(input: Pick<DrainPlistInput, 'interpreter'
     '--skilled-tree',
     input.skilledTree,
   ];
+}
+
+/** The argument vector of a channel listener's job. The listener runs until it is stopped, so the job carries no schedule. */
+export function listenProgramArguments(input: Pick<ListenPlistInput, 'interpreter' | 'runnerPath' | 'channel' | 'checkoutRoot' | 'skilledTree'>): string[] {
+  return [
+    input.interpreter,
+    input.runnerPath,
+    'channel',
+    'listen',
+    input.channel,
+    '--repo',
+    input.checkoutRoot,
+    '--skilled-tree',
+    input.skilledTree,
+  ];
+}
+
+/**
+ * The argument vector of an event intake job. It names the provider and never
+ * a secret: the listener reads its signing secret from the vault by name when
+ * it starts. It names the port the install recorded, so each installed intake
+ * binds its own. The team pair comes last and only when the install names a
+ * team, so the token never reaches the vector.
+ */
+export function intakeProgramArguments(input: Pick<IntakePlistInput, 'interpreter' | 'runnerPath' | 'provider' | 'port' | 'team' | 'checkoutRoot' | 'skilledTree'>): string[] {
+  return [
+    input.interpreter,
+    input.runnerPath,
+    'intake',
+    'listen',
+    input.provider,
+    '--port',
+    String(input.port),
+    '--repo',
+    input.checkoutRoot,
+    '--skilled-tree',
+    input.skilledTree,
+    ...(typeof input.team === 'string' ? ['--team', input.team] : []),
+  ];
+}
+
+/**
+ * The argument vector of the Signal daemon job. The daemon runs in
+ * multi-account mode with no account argument, so the number never enters
+ * argv.
+ */
+export function daemonProgramArguments(input: Pick<DaemonPlistInput, 'toolPath'>): string[] {
+  return [input.toolPath, 'daemon', '--http', SIGNAL_DAEMON_ADDRESS];
+}
+
+/**
+ * The argument vector of the WhatsApp tunnel job. A quick tunnel forwards an
+ * unauthenticated hostname to the local listener. A named tunnel runs the one
+ * the operator created. The tunnel never takes a token argument, so no
+ * credential enters argv either.
+ */
+export function tunnelProgramArguments(input: Pick<TunnelPlistInput, 'toolPath' | 'tunnel'>): string[] {
+  return input.tunnel.kind === 'named'
+    ? [input.toolPath, 'tunnel', 'run', input.tunnel.name]
+    : [input.toolPath, 'tunnel', '--url', WHATSAPP_LOCAL_URL];
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -173,13 +321,19 @@ function checkPaths(paths: Record<string, string>): Result<null> {
   return { ok: true, value: null };
 }
 
-/** The job's environment: the state home and the pinned values when the installer set them, and a schedule's fire marker. */
+/**
+ * The job's environment: the state home and the pinned state root, identity
+ * and operator when the installer set them, the full-access marker on a bot
+ * job that was granted it, and a schedule's fire marker.
+ */
 function environmentValue(stateHome: string | null | undefined, pinned: PinnedJobValues | null | undefined, scheduledFire: boolean): Record<string, PlistValue> | null {
   const environment: Record<string, PlistValue> = {};
   if (stateHome !== null && stateHome !== undefined) environment.XDG_STATE_HOME = stateHome;
   if (pinned !== null && pinned !== undefined) {
     environment[PINNED_STATE_ROOT_ENV] = pinned.stateRoot;
     environment[PINNED_IDENTITY_ENV] = pinned.identity;
+    if (typeof pinned.operator === 'string') environment[PINNED_OPERATOR_ENV] = pinned.operator;
+    if (scheduledFire && pinned.fullAccess === true) environment[FULL_ACCESS_ENV] = '1';
   }
   if (scheduledFire) environment[SCHEDULED_FIRE_ENV] = '1';
   return Object.keys(environment).length === 0 ? null : environment;
@@ -283,13 +437,183 @@ export function renderDrainPlist(input: DrainPlistInput): Result<string> {
   return { ok: true, value: renderDocument(top) };
 }
 
-/** The state root and identity a job file pins, read from its JSON form; null unless it carries both. */
+/**
+ * Render the kept-alive job of one channel listener. RunAtLoad starts it
+ * whenever the job loads, at login among others, and KeepAlive starts it
+ * again after any exit, so a listener outlives a crash and a reboot. The
+ * installer still holds a first install disabled, so nothing starts until
+ * the operator enables it.
+ *
+ * @returns The property-list text, or `path-not-absolute` naming the field or `throttle-invalid`.
+ */
+export function renderListenPlist(input: ListenPlistInput): Result<string> {
+  const checked = checkPaths(
+    withStateHome(
+      {
+        interpreter: input.interpreter,
+        runnerPath: input.runnerPath,
+        checkoutRoot: input.checkoutRoot,
+        skilledTree: input.skilledTree,
+        logPath: input.logPath,
+      },
+      input.stateHome,
+      input.pinned,
+    ),
+  );
+  if (!checked.ok) return checked;
+  if (!Number.isSafeInteger(input.throttleSeconds) || input.throttleSeconds < 1) return { ok: false, reason: 'throttle-invalid' };
+  const top: Record<string, PlistValue> = {
+    Label: input.label,
+    ProgramArguments: listenProgramArguments(input),
+    WorkingDirectory: input.checkoutRoot,
+    RunAtLoad: true,
+    KeepAlive: true,
+  };
+  const environment = environmentValue(input.stateHome, input.pinned, false);
+  if (environment !== null) top.EnvironmentVariables = environment;
+  top.ThrottleInterval = input.throttleSeconds;
+  top.StandardOutPath = input.logPath;
+  top.StandardErrorPath = input.logPath;
+  return { ok: true, value: renderDocument(top) };
+}
+
+/**
+ * Render the kept-alive job of one provider's event intake. It is the same
+ * kept-alive job as a channel listener's, RunAtLoad and KeepAlive with no
+ * schedule, so the intake outlives a crash and a reboot. The job names the
+ * provider and never a secret.
+ *
+ * @returns The property-list text, or `path-not-absolute` naming the field,
+ * `throttle-invalid` or `intake-poll-team-invalid`.
+ */
+export function renderIntakePlist(input: IntakePlistInput): Result<string> {
+  const checked = checkPaths(
+    withStateHome(
+      {
+        interpreter: input.interpreter,
+        runnerPath: input.runnerPath,
+        checkoutRoot: input.checkoutRoot,
+        skilledTree: input.skilledTree,
+        logPath: input.logPath,
+      },
+      input.stateHome,
+      input.pinned,
+    ),
+  );
+  if (!checked.ok) return checked;
+  if (!Number.isSafeInteger(input.throttleSeconds) || input.throttleSeconds < 1) return { ok: false, reason: 'throttle-invalid' };
+  // A team id lands in the job's argument vector, so only the digits a ClickUp team id is made of may reach it.
+  if (input.team !== undefined && input.team !== null && !/^[0-9]{1,20}$/.test(input.team)) return { ok: false, reason: 'intake-poll-team-invalid' };
+  const top: Record<string, PlistValue> = {
+    Label: input.label,
+    ProgramArguments: intakeProgramArguments(input),
+    WorkingDirectory: input.checkoutRoot,
+    RunAtLoad: true,
+    KeepAlive: true,
+  };
+  const environment = environmentValue(input.stateHome, input.pinned, false);
+  if (environment !== null) top.EnvironmentVariables = environment;
+  top.ThrottleInterval = input.throttleSeconds;
+  top.StandardOutPath = input.logPath;
+  top.StandardErrorPath = input.logPath;
+  return { ok: true, value: renderDocument(top) };
+}
+
+/**
+ * Render the kept-alive job of the Signal daemon. RunAtLoad starts it whenever
+ * the job loads, at login among others, and KeepAlive starts it again after any
+ * exit, so the daemon outlives a crash and a reboot. The installer still holds
+ * a first install disabled, so nothing starts until the operator enables it.
+ *
+ * @returns The property-list text, or `path-not-absolute` naming the field or `throttle-invalid`.
+ */
+export function renderDaemonPlist(input: DaemonPlistInput): Result<string> {
+  const checked = checkPaths(
+    withStateHome(
+      {
+        toolPath: input.toolPath,
+        checkoutRoot: input.checkoutRoot,
+        logPath: input.logPath,
+      },
+      input.stateHome,
+      input.pinned,
+    ),
+  );
+  if (!checked.ok) return checked;
+  if (!Number.isSafeInteger(input.throttleSeconds) || input.throttleSeconds < 1) return { ok: false, reason: 'throttle-invalid' };
+  const top: Record<string, PlistValue> = {
+    Label: input.label,
+    ProgramArguments: daemonProgramArguments(input),
+    WorkingDirectory: input.checkoutRoot,
+    RunAtLoad: true,
+    KeepAlive: true,
+  };
+  const environment = environmentValue(input.stateHome, input.pinned, false);
+  if (environment !== null) top.EnvironmentVariables = environment;
+  top.ThrottleInterval = input.throttleSeconds;
+  top.StandardOutPath = input.logPath;
+  top.StandardErrorPath = input.logPath;
+  return { ok: true, value: renderDocument(top) };
+}
+
+/**
+ * Render the kept-alive job of the WhatsApp tunnel, kept alive the same way as
+ * the daemon's. Both the kind and a named tunnel's name are checked here,
+ * because the spec can arrive from an install record rather than from code.
+ *
+ * @returns The property-list text, or `path-not-absolute` naming the field,
+ * `throttle-invalid`, `tunnel-kind-invalid` or `tunnel-name-invalid`.
+ */
+export function renderTunnelPlist(input: TunnelPlistInput): Result<string> {
+  const spec: { kind: string; name?: unknown } = input.tunnel;
+  if (spec.kind !== 'quick' && spec.kind !== 'named') return { ok: false, reason: 'tunnel-kind-invalid' };
+  if (spec.kind === 'named' && (typeof spec.name !== 'string' || !TUNNEL_NAME_PATTERN.test(spec.name))) return { ok: false, reason: 'tunnel-name-invalid' };
+  const checked = checkPaths(
+    withStateHome(
+      {
+        toolPath: input.toolPath,
+        checkoutRoot: input.checkoutRoot,
+        logPath: input.logPath,
+      },
+      input.stateHome,
+      input.pinned,
+    ),
+  );
+  if (!checked.ok) return checked;
+  if (!Number.isSafeInteger(input.throttleSeconds) || input.throttleSeconds < 1) return { ok: false, reason: 'throttle-invalid' };
+  const top: Record<string, PlistValue> = {
+    Label: input.label,
+    ProgramArguments: tunnelProgramArguments(input),
+    WorkingDirectory: input.checkoutRoot,
+    RunAtLoad: true,
+    KeepAlive: true,
+  };
+  const environment = environmentValue(input.stateHome, input.pinned, false);
+  if (environment !== null) top.EnvironmentVariables = environment;
+  top.ThrottleInterval = input.throttleSeconds;
+  top.StandardOutPath = input.logPath;
+  top.StandardErrorPath = input.logPath;
+  return { ok: true, value: renderDocument(top) };
+}
+
+/**
+ * The state root, identity, operator and full-access grant a job file pins,
+ * read from its JSON form. Null unless it carries both the state root and the
+ * identity. The operator and the grant are added only when the job carries
+ * them, so a job file written before either existed reads back unchanged.
+ */
 export function pinnedFromPlist(parsed: Record<string, unknown>): PinnedJobValues | null {
   const environment = parsed.EnvironmentVariables;
   if (environment === null || typeof environment !== 'object') return null;
-  const stateRoot = (environment as Record<string, unknown>)[PINNED_STATE_ROOT_ENV];
-  const identity = (environment as Record<string, unknown>)[PINNED_IDENTITY_ENV];
-  return typeof stateRoot === 'string' && typeof identity === 'string' ? { stateRoot, identity } : null;
+  const values = environment as Record<string, unknown>;
+  const stateRoot = values[PINNED_STATE_ROOT_ENV];
+  const identity = values[PINNED_IDENTITY_ENV];
+  if (typeof stateRoot !== 'string' || typeof identity !== 'string') return null;
+  const pinned: PinnedJobValues = { stateRoot, identity };
+  const operator = values[PINNED_OPERATOR_ENV];
+  if (typeof operator === 'string') pinned.operator = operator;
+  if (values[FULL_ACCESS_ENV] === '1') pinned.fullAccess = true;
+  return pinned;
 }
 
 /** The XDG state home a job file carries, read from its JSON form; null when it carries none. */

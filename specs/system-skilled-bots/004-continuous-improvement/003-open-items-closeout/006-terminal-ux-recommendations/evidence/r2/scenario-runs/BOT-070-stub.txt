@@ -1,0 +1,122 @@
+## Verdict: **PASS** (BOT-070, `VARIANT=stub`, one run)
+
+The screen ran inside a detached tmux server (`-L c006r2-070-stub`, clean `env -i`, 80x24), the world was `tmp.3OpN5zOPcs`, every named signal drew its words and held its window, the ask exited 5, the bell answered the new item once and never again, and the old title came back on exit.
+
+### Provenance (step 0, saved to `$R/provenance.txt`)
+
+```
+=== git -C <repo> rev-parse HEAD ===
+5ffd6c9cdcf02ed3e0c7be8338cdcceab7aa3e26
+=== git -C <repo> status --short -- .skilled/skills/system-skilled-bots/runtime/bots-tui ===
+(no output: that path is clean)
+=== ls -l .../bots-tui/target/release/bots-ui ===
+-rwxr-xr-x@ 1 michelkerkmeester  staff  2591312 Dec  5 20:01 .../target/release/bots-ui
+```
+
+The block's own build line printed `Finished `release` profile [optimized] target(s) in 0.04s` and `exit=0` (final.txt lines 9 and 10), so the binary I tested was the one above.
+
+### Signals, turn by turn
+
+**Turn 1, title `bots`, Chat tab, composer names pb-chat.** Seen. `tmux display -p '#{pane_title}'` (the tmux record of the title) returned `bots`, and the launch frame in `turn-1.txt` holds:
+
+```
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+ ❯   Message pb-chat
+ Activity read 1s ago
+ Enter send · Ctrl+J new line · Esc leave · ? every key
+```
+
+The title stayed `bots` through every capture until the ask parked (the thirty seven metas before it, `t4-01..t4-37`, all read `bots`). Caveat on strength: my first title read came about 4s after launch, so "from the first frame" rests on that reading plus the later ones, not on a byte record, because the raw output pipe only started at Turn 4.
+
+**Turn 2, `✓ pb-chat done` for about five seconds, then the read age.** Seen, both halves. The status row read, quoting `t2-02.txt`:
+
+```
+ ✓ pb-chat done
+```
+
+The reply landed above it (`• stub done`, `pb-chat · now`), and `t2-14.txt` shows the fallback line:
+
+```
+ Activity read 0s ago
+```
+
+Timing: Enter at 20:02:26.676. The line was present in twelve consecutive captures (`t2-02` at about +0.8s through `t2-13` at about +5.4s, captures about 0.42s apart) and gone at `t2-14` (about +5.8s). The transcript record puts the reply at `2026-12-05T19:02:26.833Z` (message) and `19:02:27.366Z` (bot), so the drawn window was between 4.9s and 5.3s: about five seconds. `pb-chat done` appears in no capture outside `t2-02..t2-13`, so minutes later it was still the age, never the finish line.
+
+**Turn 3, copy toast `Copied <n> characters with <tool>` for about three seconds.** Seen, with a good count and tool. I double-clicked the word `done` (screen cells col 10, row 16, sent as SGR mouse bytes with `send-keys -H`), and `t3-01.txt` holds:
+
+```
+ Copied 4 characters with pbcopy
+```
+
+4 characters is `done`, and `pbcopy` is the macOS tool. Timing: the first copy drew the toast in `t3-01..t3-11` and `t3-12` shows `Activity read 9s ago` in its place. I repeated the same double click with per-capture timestamps (`t3b-*`): click at 1796497427.219, toast present at +0.30s (1796497427.515) and still present at +2.93s (1796497430.148), gone at +3.15s (1796497430.368). `TOAST_MS = 3_000` in `src/state/status.rs:61`. The composer, transcript and checkout were unchanged across the toast, so the copy was screen news alone.
+
+**Turn 4, the ask, the notice, the tab count, the waiting title, one bell.** All seen.
+
+Second shell (`side.txt`, full text in `side-full.txt`):
+
+```
+bash-3.2$ "$W/pbots" chat pb-release --message "Ask a question."; echo "exit=$?"
+· pb-release · working…
+[executor-audit] child stdout 128 bytes, not echoed
+pb-release › needs you: Ship the release notes now or wait for review? (item 202
+61205T190424Z-06132420)
+bots: answer it with: bots answer 20261205T190424Z-06132420 <text>
+exit=5
+```
+
+That line is written to stderr (`process.stderr.write` at `.skilled/bin/bots.cjs:1310`); the terminal capture does not separate the streams, so I confirm the words, the item id and `exit=5`, not the stream. No exit 3, no refusal.
+
+The screen, first frame that carries the parked item (`t4-38.txt`, tab bar and status row; the cut at line 42 of `final.txt` is the same terminal width wrap):
+
+```
+ bots   1 Activity (1)   2 Inbox (1)   3 Routines   4 Chat               2 bots
+ Activity read 0s ago                             ● 1 needs you · Alt+2 → inbox
+```
+
+So `2 Inbox (1)` and the singular `● 1 needs you · Alt+2 → inbox` at the row's right, with the age kept on the left. Title: `tmux display -p '#{pane_title}'` returned `! 1 waiting - bots`, and the raw stream holds `\e]2;! 1 waiting - bots` written in the same burst.
+
+Bell: the app wrote, in one burst, `\ePtmux;\e\e]9;bots: pb-release asks: Ship the release notes now or wait for review?\a\e\` and then a bare `\a` (the plain bell), per `src/notify_osc.rs` (`passes_through_tmux` rings the bell after the wrapped sequence). What the operator's terminal took, named as such: **the plain bell**. tmux recorded it (`window_bell_flag` `1`, `window_flags` `!*`), and default tmux drops the passthrough OSC 9. It rang once: after a further 14 seconds, covering another 10s read, the stream still held exactly one OSC 9 body and two BEL bytes (one being the OSC terminator, one the bell), and the title and notice were unchanged.
+
+Latency: the item was created `2026-12-05T19:04:24.243Z`; the notice drew between the captures at 20:04:32.38 and 20:04:32.61, about 8.4s later, inside the screen's one read poll (the row itself read `10s ago` at that instant, in the stream as `\e[22;16H10s ago`, which dates the previous read to 10s earlier). That is the playbook's "within one poll, up to ten seconds", at the slow end.
+
+**Turn 5, `Second Ctrl+C quits` alone for one to two seconds.** Seen, with one honest note about how. The composer at that point still showed `❯   Message pb-chat`, that is still in typing mode, so my first `Ctrl+C` was taken as the turn's own documented case ("`Ctrl+C` while typing only stops typing"): it drew no hint and only changed the composer to `❯ Enter to type` (`t5-01.txt`). I then pressed `Ctrl+C` once with the composer in that state, which is the state the turn asks for, and `t5b-01.txt` holds:
+
+```
+ Second Ctrl+C quits
+```
+
+alone on row 22, with the screen still open. It stood for captures `t5b-01` (+0.17s) to `t5b-06` (+0.99s) and `t5b-07` (+1.16s) shows `Activity read 4s ago                             ● 1 needs you · Alt+2 → inbox`. About 1.0s observed, the low end of one to two, which matches the turn's "counted from the tick before the press" and `EXIT_HINT_MS = 2_000`. The words appear in no other capture.
+
+**Turn 6, first `Ctrl+D` hints, second closes, old title back, both reads.** Seen. `t6-hint.txt`, 0.25s after the first press:
+
+```
+ Second Ctrl+D quits
+```
+
+The second press came 0.30s later. By the next capture the shell prompt was back (`bash-3.2$`), and the title was `M633Zg24.local`, the same default an idle bash pane in this server carries (`run:side` reported `M633Zg24.local`), not `bots` and not `! 1 waiting - bots`. The raw stream holds the app's restore write `\e[23;0t` (title pop) on exit.
+
+Closing reads (final.txt lines 42 to 47), both `exit=0`:
+
+```
+open	20261205T190424Z-06132420	pb-release	post	kind	-	created 2026-12-05T19:04:24.243Z	expires 2026-12-12T19:04:24.243Z
+	Ship the release notes now or wait for review?
+	- ship now
+	- wait for review
+exit=0
+```
+
+and the transcript (final.txt lines 23 and 34) holds the sent `"text": "hello"` and the reply `"text": "stub done"`, exit=0.
+
+### Model
+
+Not applicable: this was `VARIANT=stub`. The stub `BOT.md` files declare `runtime: {kind: cli-codex}` with the stand-in executor first on PATH, and neither the terminal output nor the transcript JSON names a model. I did not open the `dispatch-*.intent.json` / `.completion.json` receipts under the world's state before cleanup; I only listed them (`receipts/20261205T190226Z-8064eb5f` for the chat run, `receipts/20261205T190424Z-06132420` for the ask).
+
+### Files in `$R` (473, full listing in `$R/file-list.txt`)
+
+`block.sh` (the Commands block, 39 lines, byte copy of lines 56 to 94), `provenance.txt`, `final.txt`, `file-list.txt`, `turn-1.txt`, `turn-1-title.txt`, `scrollback-pre-turn4.txt`, `side.txt`, `side-full.txt`, `raw-stream.bin`, `raw-stream.closed.bin`, `raw-stream.visible.txt`, `raw-stream.escaped.txt`, `raw-stream.escaped-after-poll.txt`, `raw-stream.escaped-final.txt`, and the numbered capture families: `t2-01..30.txt`; `t3-before.txt`, `t3-preclick.txt`, `t3-01..25.txt`; `t3b-click.time` with `t3b-01..20.txt` and `.time`; `t4-ask.time` with `t4-01..40.txt`, `.time` and `.meta`, plus `t4-after-second-poll.txt`; `t5-before.txt`, `t5-press.time`, `t5-01..25.txt` and `.time`; `t5b-press.time`, `t5b-01..30.txt` and `.time`; `t6-title-before.txt`, `t6-first-press.time`, `t6-hint.txt`, `t6-hint-title.txt`, `t6-second-press.time`, `t6-01..40.txt` with `.time` and `.title`.
+
+### Cleanup and scope
+
+`tmux -L c006r2-070-stub kill-server` exited 0 (`no server running on /private/tmp/tmux-501/c006r2-070-stub`), my `bots-ui` process for `tmp.3OpN5zOPcs` is gone, and `bash .../clean-path.sh /private/var/folders/.../tmp.3OpN5zOPcs` exited 0 with the path now absent. I did not run the scenario's `rm -rf`, I did not dispatch any CLI or agent, I did not edit any repository file, and every write I made went into `$R`.
+
+One thing that is not mine and needs your eyes: `git status --short` now shows five modified files under `specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/006-terminal-ux-recommendations/` (`acceptance-criteria.md`, `evidence/r1/scenario-runs.md`, `goal.md`, `implementation-summary.md`, `spec.md`), all stamped 20:02:23, inside this run's window. I never wrote to them; another process in this workspace was active (a second `bots-ui` on `tmp.7qqQo4ocGf` is still running) and the parent session is the likely writer. HEAD is unchanged at `5ffd6c9cdcf02ed3e0c7be8338cdcceab7aa3e26`.

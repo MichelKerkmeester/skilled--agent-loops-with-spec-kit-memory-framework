@@ -1,0 +1,15 @@
+# setup: printf '{\n  "identity": "example/bots-guide",\n  "defaultIsolation": "shared"\n}\n' > bots/config.json
+# setup: cat bots/config.json
+{
+  "identity": "example/bots-guide",
+  "defaultIsolation": "shared"
+}
+$ node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs .
+# ran: _benv node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs .
+PASS: config: bots/config.json reads cleanly
+PASS: identity: example/bots-guide (from config)
+PASS: definition: bots/digest/BOT.md parses as digest
+PASS: executor-bounds: bots/digest/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/digest/BOT.md: shared
+PASS: posture: bots/digest/BOT.md: cli-codex honors sandbox workspace-write
+exit=0

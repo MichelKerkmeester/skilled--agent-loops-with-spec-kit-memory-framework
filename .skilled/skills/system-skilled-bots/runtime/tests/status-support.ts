@@ -39,8 +39,10 @@ export interface StatusWorld {
   seams: Partial<InstallerSeams>;
 }
 
+/** Holds the launchd domain the status suites use. */
 export const DOMAIN = 'gui/501';
 
+/** Builds a status world with a temp state root, a temp agents folder and a launchctl stand-in. */
 export function statusWorld(): StatusWorld {
   const stateRoot = join(tempDir('bots-state-'), 'system-skilled-bots');
   mkdirSync(stateRoot, { recursive: true, mode: 0o700 });
@@ -88,6 +90,7 @@ export function linkedCheckout(world: StatusWorld, identity: string): { checkout
   return { checkout, tree };
 }
 
+/** Makes a temp Skilled tree with a runner stand-in and returns its root. */
 export function skilledTreeWithRunner(): string {
   const tree = tempDir('bots-tree-');
   mkdirSync(join(tree, '.skilled', 'bin'), { recursive: true });
@@ -149,6 +152,7 @@ export function fakeInstall(world: StatusWorld, identity: string, botId: string,
   return label.value;
 }
 
+/** Holds the fields a run record is written from. */
 export interface RecordOptions {
   identity: string;
   botId: string;
@@ -187,7 +191,7 @@ export function writeRecord(stateRoot: string, options: RecordOptions): RunRecor
       declared: { maxIterations: 1, maxDurationMinutes: 5, timeoutSeconds: 60 },
       measured: { iterations: 1, elapsedMinutes: 0.1, costUsd: null, costSource: null },
     },
-    posture: { isolation: 'shared', sandbox: 'read-only', executorKind: 'cli-codex', model: null },
+    posture: { isolation: 'shared', sandbox: 'read-only', executorKind: 'cli-codex', model: null, apps: [] },
     exit: options.exit ?? { reason: 'converged', class: null, needsYouItemId: null },
     evidence: { runFolder, ledgerDir: null, receiptDir: null, observabilityStream: null, worktreePath: null, branch: null },
     delivery: options.delivery ?? [{ channel: 'desktop', target: 'https://hooks.example.invalid/T0KEN', state: 'delivered', evidence: null }],

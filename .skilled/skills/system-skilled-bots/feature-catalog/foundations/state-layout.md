@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots state root"
   - "user-level state root"
   - "bot run folder"
-version: 1.0.0.0
+version: 1.0.2.0
 ---
 
 # State layout
@@ -21,7 +21,9 @@ A bot run may write its checkout, so a stop switch or a needs-you item kept in t
 
 ## 2. HOW IT WORKS
 
-The user-level state root is `${XDG_STATE_HOME:-$HOME/.local/state}/system-skilled-bots`, or the absolute `stateRoot` the repository config names. An installed job pins the root it was installed under in `SKILLED_BOTS_STATE_ROOT`, and that absolute path outranks the config, so a run that edits `bots/config.json` cannot point the next fire's switches, holds and leases somewhere empty. Under the root each repository identity gets its own folders for requests, leases, switches, needs-you items, run records, install records, definition approvals under `approvals/`, dispatch receipts, per-schedule fire records and the drain backoff. The status index and the registered-roots file sit at the top of the state root and span every identity. Folders are created owner-only, the same rule the environment-secret guard applies to its own state. Dispatch receipts live here too, one folder per run, because a receipt records the command line and for some executor kinds that line is the whole prompt.
+The user-level state root is `${XDG_STATE_HOME:-$HOME/.local/state}/system-skilled-bots`, or the absolute `stateRoot` the repository config names. An installed job pins the root it was installed under in `SKILLED_BOTS_STATE_ROOT`, and that absolute path outranks the config, so a run that edits `bots/config.json` cannot point the next fire's switches, holds and leases somewhere empty. Under the root each repository identity gets its own folders for requests, leases, switches, needs-you items, run records, install records, definition approvals under `approvals/`, dispatch receipts, per-schedule fire records under `slots/`, delivery entries under `deliveries/`, routine state under `routines/`, memory under `memory/`, the vault under `secrets/`, skill proposals under `proposals/`, conversations under `conversations/`, agent logs under `agent-logs/`, channel config under `channels/` and the drain backoff. Requests, leases, switches, needs-you items, run records, install records, dispatch receipts, the vault and conversations are made with the identity, and the rest appear on their first write. The status index, the registered-roots file, the result ledger's authority root and the shared memory file at `memory/shared.md` sit at the top of the state root and span every identity. Folders are created owner-only, the same rule the environment-secret guard applies to its own state. Dispatch receipts live here too, one folder per run, because a receipt records the command line and for some executor kinds that line is the whole prompt.
+
+The routine state file at `<identity>/routines/<bot>.json` records `untilMetAt`, the fatigue stop and its notice, when the operator last enabled the bot and the last run's `lastRunId`, `lastRunAt` and `lastRunOutcome`, written after every run. A refusal with no failure class never becomes the last run.
 
 Only run evidence a child may read without harm (ledgers, logs and transcripts) lives in the Skilled tree, under the gitignored `.state` folder beside the skill. It sits next to the code that produced it and never reaches `git status`. The request queue uses sibling folders under one directory (inbox, tmp, claimed, done, quarantine and seen), so every state change is a rename on one filesystem.
 

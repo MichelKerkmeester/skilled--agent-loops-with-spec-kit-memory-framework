@@ -1,7 +1,7 @@
 ---
 title: "BOT-009 -- New bot from the template passes the definition checker"
 description: "This scenario validates bot authoring for `BOT-009`. It focuses on the shipped template failing the checker as written and passing once its id and isolation are filled in."
-version: 1.0.1.0
+version: 1.0.3.0
 ---
 
 # BOT-009 -- New bot from the template passes the definition checker
@@ -106,7 +106,7 @@ The full output of both checker runs with their `exit=` lines, and the two lines
 | `.skilled/skills/system-skilled-bots/assets/bot-template.txt` | The shipped template under test |
 | `.skilled/skills/system-skilled-bots/scripts/bot-check.cjs` | The definition checker |
 | `.skilled/skills/system-skilled-bots/runtime/lib/definition.ts` | The parser the checker imports |
-| `.skilled/skills/system-skilled-bots/bots-author/references/bot-definition.md` | The author mode's field and checker reference |
+| `.skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md` | The create mode's field and checker reference |
 | `.skilled/skills/system-skilled-bots/runtime/tests/bot-check.vitest.ts` | Automated checker coverage |
 
 ---

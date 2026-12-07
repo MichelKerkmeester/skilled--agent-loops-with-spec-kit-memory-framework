@@ -1,7 +1,7 @@
 ---
 title: "BOT-055 -- A secret printed by the child is redacted and the run is not delivered"
 description: "This scenario proves that every stored value joins the known-secret map, that a child which prints its value has the line redacted in `stdout.log`, that the run record carries `secret-in-output` and the run is not delivered, and that a body holding the value is refused `body-secret` before dispatch."
-version: 1.0.0.0
+version: 1.0.3.0
 ---
 
 # BOT-055 -- A secret printed by the child is redacted and the run is not delivered
@@ -38,7 +38,7 @@ A child that prints its environment is the most common way a secret leaves a mac
 
 - Prompt: `My bot printed its token by accident. Show me the log is cleaned, the run is held, and a token in the bot file is refused.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** This scenario writes its own three-line executor at `$W/bin/codex`, ahead of the shipped stub on PATH, because the shipped stub never prints a secret. The stand-in reads the prompt from stdin, discards it and prints the value it was handed, so no model is called.
 
@@ -59,36 +59,39 @@ mkdir -p "$W/checkout/bots/pb-print" "$W/checkout/bots/pb-paste" "$W/acct" "$W/s
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
 printf '{"identity": "local/bots-playbook", "stateRoot": "%s"}\n' "$W/state" > "$W/checkout/bots/config.json"
-printf -- '---\nid: pb-print\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\nsecrets: [PB_TOKEN]\n---\nPrint the token.\n' > "$W/checkout/bots/pb-print/BOT.md"
+printf -- '---\nid: pb-print\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\nsecrets: pb-token\n---\nPrint the token.\n' > "$W/checkout/bots/pb-print/BOT.md"
 printf -- '---\nid: pb-paste\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\n---\nThe token is tok-9f2c41ab, use it.\n' > "$W/checkout/bots/pb-paste/BOT.md"
-printf '#!/bin/sh\ncat > /dev/null\nprintf "token: %s\\n" "$SKILLED_BOT_SECRET_PB_TOKEN"\n' > "$W/bin/codex"
+cat > "$W/bin/codex" <<'STUB'
+#!/bin/sh
+cat > /dev/null
+printf 'token: %s\n' "$SKILLED_BOT_SECRET_PB_TOKEN"
+STUB
 chmod +x "$W/bin/codex"
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook add -A
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook commit -q --no-verify -m "two bots"
 pbots() { HOME="$W/acct" PATH="$W/bin:$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" "$NODE" "$BOTS_CLI" "$@" --repo "$W/checkout" --skilled-tree "$W/skilled"; }
-causes() { "$NODE" -e 'const fs=require("fs"),p=require("path");for(const d of process.argv.slice(1))for(const f of fs.readdirSync(d)){const r=JSON.parse(fs.readFileSync(p.join(d,f),"utf8"));console.log([r.identity.runId,r.identity.botId,r.exit.reason,JSON.stringify(r.causes??null),JSON.stringify(r.delivery)].join(" | "))}' "$W"/state/*/records; }
+causes() { "$NODE" -e 'const fs=require("fs"),p=require("path");for(const d of process.argv.slice(1))for(const f of fs.readdirSync(d)){const r=JSON.parse(fs.readFileSync(p.join(d,f),"utf8"));console.log([r.identity.runId,r.identity.botId,r.exit.reason,JSON.stringify(r.postRunCauses??null),JSON.stringify(r.delivery)].join(" | "))}' "$W"/state/*/records; }
 # 2. Turn 1: store the value the child will print.
-printf 'tok-9f2c41ab\n' | pbots secret set PB_TOKEN --store file; echo "exit=$?"
+printf 'tok-9f2c41ab\n' | pbots secret set pb-token --store file; echo "exit=$?"
 # 3. Turn 2: run the bot whose child prints it.
 pbots run pb-print; echo "exit=$?"
 # 4. Turn 3: read the log, which must hold the marker rather than the value.
-FOLDER="$(causes | head -1 | sed 's/.* | //')"
-find "$W/state" -name 'stdout.log' | sort
-grep -rn 'tok-9f2c41ab' "$W/state" | grep -v '/secrets/' | head -5
-grep -rn 'redacted' "$W/state" | head -5
+find "$W/skilled" -name 'stdout.log' | sort
+grep -rn 'tok-9f2c41ab' "$W/state" "$W/skilled" | grep -v '/secrets/' | head -5
+grep -rn 'redacted' "$W/skilled" | head -5
 # 5. Turn 4: read the record's cause and its delivery.
 causes
 # 6. Turn 5: a body holding the value is refused before dispatch.
 pbots run pb-paste; echo "exit=$?"
 # 7. Turn 6: no delivery file holds the value.
-find "$W" -name '*.md' -newer "$W/checkout/bots/pb-print/BOT.md" -exec grep -l 'tok-9f2c41ab' {} + 2>/dev/null | sort
+find "$W/state" -name '*.md' -exec grep -l 'tok-9f2c41ab' {} + 2>/dev/null | sort
 # Last. Remove the throwaway world.
 rm -rf "$W" && unset -f pbots causes
 ```
 
 ### Turn 1 -- the value is stored
 
-- Expected: a line naming `PB_TOKEN` and its backend, then `exit=0`.
+- Expected: `bots: secret pb-token stored (file)`, then `exit=0`.
 
 ### Turn 2 -- the run finishes with the value printed
 
@@ -97,16 +100,16 @@ rm -rf "$W" && unset -f pbots causes
 ### Turn 3 -- the log holds the marker rather than the value
 
 - Expected: at least one `stdout.log` path printed.
-- Expected: the value search over the state root prints no line outside the `secrets` folder.
+- Expected: the value search over the state root and the skilled tree prints no line outside the `secrets` folder.
 - Expected: the marker search prints the redacted line.
 
 ### Turn 4 -- the record carries the cause and withholds delivery
 
-- Expected: one record line whose `causes` array holds `secret-in-output` and whose `delivery` reads a withheld state rather than a delivered one.
+- Expected: one record line whose `postRunCauses` array holds `secret-in-output` and whose `delivery` reads `not-attempted` rather than `delivered`.
 
 ### Turn 5 -- a pasted value is refused before dispatch
 
-- Expected: `bots: body-secret` and `exit=4`, with no receipt written for `pb-paste`.
+- Expected: `bots: pb-paste refused before dispatch (body-secret): body holds a literal of key vault:pb-token` and `exit=4`, with no receipt written for `pb-paste`.
 
 ### Turn 6 -- no delivery file holds the value
 
@@ -116,8 +119,8 @@ rm -rf "$W" && unset -f pbots causes
 
 - `exit=0` on the store.
 - A `stdout.log` holding the redaction marker and no value.
-- `secret-in-output` on the record with the delivery withheld.
-- `bots: body-secret` and `exit=4` on the pasted body.
+- `secret-in-output` on `postRunCauses` with the delivery `not-attempted`.
+- `bots: pb-paste refused before dispatch (body-secret): body holds a literal of key vault:pb-token` and `exit=4` on the pasted body.
 - No delivery file holding the value.
 
 ### Evidence
@@ -158,9 +161,9 @@ The store line, the run line with its exit, the log path, both searches with the
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/secrets.ts` | Owns the known-secret map |
 | `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Scans `stdout.log` after the child exits |
 | `.skilled/skills/system-skilled-bots/runtime/lib/run-record.ts` | Records `secret-in-output` |
-| `.skilled/skills/system-skilled-bots/runtime/lib/definition.ts` | Refuses a body holding a known value |
+| `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Refuses a body holding a known value before dispatch |
 
-The known-secret map is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md:159]. The one-pass matcher is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md:163]. The post-run scan and its cause are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md:164].
+The known-secret map is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md:162]. The one-pass matcher is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md:166]. The post-run scan and its cause are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md:167].
 
 ---
 

@@ -1,0 +1,26 @@
+{
+  "iteration": 6,
+  "status": "complete",
+  "newInfoRatio": 0.95,
+  "noveltyJustification": "9 of 10 findings are fully new to this packet and 1 partially restates the build-gate behaviour that the 013 verdict row already recorded.",
+  "keyQuestions": ["What does the bots ui verb and the bots-tui crate contract to each other, how is the binary discovered and built, and where is that contract thin?"],
+  "answeredQuestions": ["What does the bots ui verb and the bots-tui crate contract to each other, how is the binary discovered and built, and where is that contract thin?"],
+  "ruledOut": ["Replacing the shell-out with a direct library call", "Treating the missing binary as a packaging defect rather than a distribution decision"],
+  "focusTrack": "terminal-screen",
+  "edgeCase": "ambiguous-input",
+  "toolsUsed": ["Read", "Grep", "Bash", "WebSearch"],
+  "sourcesQueried": [".skilled/bin/bots.cjs:1832", ".skilled/bin/bots.cjs:1978", ".skilled/bin/bots.cjs:1985", ".skilled/bin/bots.cjs:1997", ".skilled/bin/bots.cjs:2003", ".skilled/crates/bots-tui/src/cli.rs:4", ".skilled/crates/bots-tui/src/cli.rs:19", ".skilled/crates/bots-tui/src/data.rs:4", "https://hivebook.wiki/wiki/lazygit-v061-terminal-ui-for-git", "https://github.com/rcieri/glab-tui/issues/570", "https://github.com/suiflex/arsy-code/issues/111", "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/verdicts-activity-screen.csv:5"],
+  "findings": [
+    {"id": "f-iter006-001", "label": "The screen shells out to the CLI for every read: cli.rs runs the bots verbs as child processes and data.rs is the worker thread that runs every read and the one write, so each refresh spawns a Node process and inherits its cold-start cost.", "sources": [".skilled/crates/bots-tui/src/cli.rs:4", ".skilled/crates/bots-tui/src/data.rs:4"]},
+    {"id": "f-iter006-002", "label": "The screen is not shipped: ui-unavailable states the screen ships only in a source checkout, so an installed bot tree has no screen at all and the operator must build it.", "sources": [".skilled/bin/bots.cjs:1985"]},
+    {"id": "f-iter006-003", "label": "The contract check is a version-string regex that reads a missing match as unknown: the verb matches contract (\\d+) at the end of the first --version line, so a binary that prints nothing is reported as speaking unknown rather than as broken.", "sources": [".skilled/bin/bots.cjs:1997"]},
+    {"id": "f-iter006-004", "label": "The screen reads no environment variable of its own: the CLI translates NO_COLOR into --mono and --ascii into a flag, so a user who runs bots-ui directly gets colour regardless of NO_COLOR.", "sources": [".skilled/bin/bots.cjs:2003"]},
+    {"id": "f-iter006-005", "label": "BOTS_UI_BIN is documented as a test seam but read unconditionally in the shipped verb, so any process that sets it can redirect the screen binary.", "sources": [".skilled/bin/bots.cjs:1978"]},
+    {"id": "f-iter006-006", "label": "The screen's whole data surface is four JSON reads plus the transcript: cli.rs imports ActivityPayload, InboxPayload, RoutinesPayload, StatusPayload and Transcript, so a new surface needs both a CLI verb and a model type.", "sources": [".skilled/crates/bots-tui/src/cli.rs:19"]},
+    {"id": "f-iter006-007", "label": "status --json already separates machine output from human notes by sending the rebuild notes to stderr, which is the pattern the other verbs should follow rather than the exception.", "sources": [".skilled/bin/bots.cjs:1832"]},
+    {"id": "f-iter006-008", "label": "A comparable terminal tool ships as a single static binary through many package managers, while bots-ui requires a cargo build from a source checkout.", "sources": ["https://hivebook.wiki/wiki/lazygit-v061-terminal-ui-for-git"]},
+    {"id": "f-iter006-009", "label": "The shell-out failure mode is documented in the wild: one TUI's issue records that its UI loop blocks on CLI subprocesses and auth probes, and another records idle redraws spawning terminal-size subprocesses over SSH.", "sources": ["https://github.com/rcieri/glab-tui/issues/570", "https://github.com/suiflex/arsy-code/issues/111"]},
+    {"id": "f-iter006-010", "label": "The 013 run confirms the build gate behaves as designed: BOT-043 records ui-unavailable and ui-not-built both exiting 4 with the build command and the stub exit 7 passing through.", "sources": ["specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/verdicts-activity-screen.csv:5"]}
+  ],
+  "proposals": []
+}

@@ -1,0 +1,26 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.RVJglVBAds
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-shared run 20261128T190248Z-213c1a3b completed
+exit=0
+20261128T190248Z-213c1a3b.json :: Your working place is /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.RVJglVBAds/checkout on branch main. This run's folder is /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.RVJglVBAds/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261128T190248Z-213c1a3b.
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-tree run 20261128T190249Z-cc5fe64a completed
+exit=0
+20261128T190248Z-213c1a3b.json :: Your working place is /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.RVJglVBAds/checkout on branch main. This run's folder is /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.RVJglVBAds/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261128T190248Z-213c1a3b.
+20261128T190249Z-cc5fe64a.json :: Your working place is /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.RVJglVBAds/trees/001-bot-pb-tree on branch worktrees/001-bot-pb-tree. This run's folder is /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.RVJglVBAds/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261128T190249Z-cc5fe64a.
+20261128T190248Z-213c1a3b | pb-shared | main | null
+20261128T190249Z-cc5fe64a | pb-tree | worktrees/001-bot-pb-tree | /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.RVJglVBAds/trees/001-bot-pb-tree
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-shared run 20261128T190250Z-2c4f06ab completed
+exit=0
+20261128T190248Z-213c1a3b.json :: Your working place is /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.RVJglVBAds/checkout on branch main. This run's folder is /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.RVJglVBAds/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261128T190248Z-213c1a3b.
+20261128T190249Z-cc5fe64a.json :: Your working place is /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.RVJglVBAds/trees/001-bot-pb-tree on branch worktrees/001-bot-pb-tree. This run's folder is /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.RVJglVBAds/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261128T190249Z-cc5fe64a.
+20261128T190250Z-2c4f06ab.json :: Your working place is /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.RVJglVBAds/checkout. This run's folder is /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.RVJglVBAds/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261128T190250Z-2c4f06ab.
+20261128T190248Z-213c1a3b | pb-shared | main | null
+20261128T190249Z-cc5fe64a | pb-tree | worktrees/001-bot-pb-tree | /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.RVJglVBAds/trees/001-bot-pb-tree
+20261128T190250Z-2c4f06ab | pb-shared | null | null
+2
+folder ok: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.RVJglVBAds/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261128T190248Z-213c1a3b
+folder ok: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.RVJglVBAds/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261128T190249Z-cc5fe64a
+folder ok: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.RVJglVBAds/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261128T190250Z-2c4f06ab
+block exit=0

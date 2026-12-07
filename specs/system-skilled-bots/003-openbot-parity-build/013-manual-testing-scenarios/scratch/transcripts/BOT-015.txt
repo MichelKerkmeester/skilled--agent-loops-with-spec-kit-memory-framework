@@ -1,0 +1,18 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.d7jv4LKveO
+[executor-audit] child stdout 62 bytes, not echoed
+bots: pb-park run 20261128T194741Z-a4064166 is waiting on a decision: item 20261128T194741Z-a4064166. See bots inbox. exit=5
+item: 20261128T194741Z-a4064166
+bots: item 20261128T194741Z-a4064166 answered; resume request rq-6034fa2296c94589e11a4a47ea1cf730 enqueued
+exit=0
+bots: item 20261128T194741Z-a4064166 answered; resume request rq-6034fa2296c94589e11a4a47ea1cf730 duplicate: already queued
+exit=0
+[executor-audit] child stdout 36 bytes, not echoed
+rq-6034fa2296c94589e11a4a47ea1cf730 ran
+exit=0
+/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.d7jv4LKveO/checkout/parked-note.txt
+/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.d7jv4LKveO/checkout/parked-note.txt.resumed
+bots: no open or expired needs-you items
+exit=0
+20261128T194741Z-a4064166 | pb-park | awaiting-decision | operator | [{"channel":"local-only","target":"local","state":"not-attempted","evidence":null}] | null | null
+20261128T194742Z-8728dc9f | pb-park | converged | null | [{"channel":"local-only","target":"local","state":"not-attempted","evidence":null}] | null | null
+block exit=0

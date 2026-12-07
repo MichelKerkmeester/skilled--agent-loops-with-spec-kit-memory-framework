@@ -1,0 +1,15 @@
+# setup: pbots channel roster add "$(id -un)" --role owner
+# setup: pbots run reviewer
+[executor-audit] child stdout 65 bytes, not echoed
+bots: reviewer run 20261129T182249Z-ee244ffa is waiting on a decision: item 20261129T182249Z-ee244ffa. See bots inbox.
+$ printf '1\n' | bots channel listen terminal
+# ran: printf '1\n' | pbots channel listen terminal
+Skilled bot reviewer
+Run 20261129T182249Z-ee244ffa: needs your decision
+Reason: awaiting-decision
+Needs-you item 20261129T182249Z-ee244ffa: Publish the release notes?
+Record: <bots state>/local%2Fbots-guide/records/20261129T182249Z-ee244ffa.json
+
+Reply YES or NO.
+Answer YES recorded for item 20261129T182249Z-ee244ffa by michelkerkmeester. The run resumes.
+exit=0

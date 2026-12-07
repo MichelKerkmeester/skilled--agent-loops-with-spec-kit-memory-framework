@@ -1,0 +1,133 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub bash /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/BOT-039-stub/block.sh (tmux -L bp-BOT-039-stub, detached)
+ENV:
+COLORTERM=truecolor
+EXECUTOR=stub
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.pi/agent/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/.local/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.local/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin:/Users/michelkerkmeester/.lmstudio/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-039-stub,23063,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.rg8oeLEESo
+run 1 exit=1
+run 2 exit=1
+run 3 exit=1
+run 4 exit=1
+run 5 exit=1
+run 6 exit=1
+run 7 exit=1
+run 8 exit=1
+run 9 exit=1
+run 10 exit=1
+20261206T113008Z-bf8bb03c | pb-fail | crash | environment | null
+20261206T113009Z-4273fdc4 | pb-fail | crash | environment | null
+20261206T113010Z-d2a44ae7 | pb-fail | crash | environment | null
+20261206T113011Z-98ec5cc7 | pb-fail | crash | environment | null
+20261206T113011Z-bb66c472 | pb-fail | crash | environment | null
+20261206T113012Z-98477319 | pb-fail | crash | environment | null
+20261206T113013Z-a2dd23f9 | pb-fail | crash | environment | null
+20261206T113013Z-e3c3a866 | pb-fail | crash | environment | null
+20261206T113014Z-55318cdd | pb-fail | crash | environment | null
+20261206T113015Z-137e1a48 | pb-fail | crash | environment | null
+{
+  "version": 1,
+  "routines": [
+    {
+      "botId": "pb-fail",
+      "what": "Fail every time.",
+      "starts": [
+        {
+          "kind": "manual",
+          "summary": "by hand"
+        }
+      ],
+      "does": "act",
+      "until": null,
+      "untilMetAt": null,
+      "failureStreak": 10,
+      "nextFireAt": null,
+      "lastRun": {
+        "runId": "20261206T113015Z-137e1a48",
+        "at": "2026-12-06T11:30:15.440Z",
+        "outcome": "failed"
+      },
+      "lastFire": null,
+      "missed": null,
+      "switch": "fatigued"
+    }
+  ]
+}
+exit=0
+open	20261206T113008Z-bf8bb03c	pb-fail	send	kind	-	created 2026-12-06T11:30:09.600Z	expires 2026-12-13T11:30:09.600Z
+	Bot pb-fail failed with crash in run 20261206T113008Z-bf8bb03c. Reply dismiss once you have looked.
+open	20261206T113015Z-137e1a48	pb-fail	other	bot	-	created 2026-12-06T11:30:15.810Z	expires 2026-12-13T11:30:15.810Z
+	This bot failed 10 runs in a row, most often crash. Enable it again?
+exit=0
+bots: pb-fail refused before dispatch (routine-fatigued)
+exit=4
+bots: warning: no installed schedule found for pb-fail; only the run-layer switch applies. If a schedule should exist, check bots/config.json stateRoot and XDG_STATE_HOME
+bots: pb-fail no longer disabled
+exit=0
+open	20261206T113008Z-bf8bb03c	pb-fail	send	kind	-	created 2026-12-06T11:30:09.600Z	expires 2026-12-13T11:30:09.600Z
+	Bot pb-fail failed with crash in run 20261206T113008Z-bf8bb03c. Reply dismiss once you have looked.
+exit=0
+open	20261206T113008Z-bf8bb03c	pb-fail	send	kind	-	created 2026-12-06T11:30:09.600Z	expires 2026-12-13T11:30:09.600Z
+	Bot pb-fail failed with crash in run 20261206T113008Z-bf8bb03c. Reply dismiss once you have looked.
+answered	20261206T113015Z-137e1a48	pb-fail	other	bot	once	created 2026-12-06T11:30:15.810Z	expires 2026-12-13T11:30:15.810Z
+	This bot failed 10 runs in a row, most often crash. Enable it again?
+	answered 2026-12-06T11:30:16.479Z by michelkerkmeester scope once
+exit=0
+{
+  "version": 1,
+  "routines": [
+    {
+      "botId": "pb-fail",
+      "what": "Fail every time.",
+      "starts": [
+        {
+          "kind": "manual",
+          "summary": "by hand"
+        }
+      ],
+      "does": "act",
+      "until": null,
+      "untilMetAt": null,
+      "failureStreak": 0,
+      "nextFireAt": null,
+      "lastRun": {
+        "runId": "20261206T113015Z-137e1a48",
+        "at": "2026-12-06T11:30:15.440Z",
+        "outcome": "failed"
+      },
+      "lastFire": null,
+      "missed": null,
+      "switch": "enabled"
+    }
+  ]
+}
+exit=0
+[executor-audit] child stdout 0 bytes, not echoed
+bots: pb-fail run 20261206T113017Z-2984e32d failed: crash (class environment)
+exit=1
+20261206T113008Z-bf8bb03c | pb-fail | crash | environment | null
+20261206T113009Z-4273fdc4 | pb-fail | crash | environment | null
+20261206T113010Z-d2a44ae7 | pb-fail | crash | environment | null
+20261206T113011Z-98ec5cc7 | pb-fail | crash | environment | null
+20261206T113011Z-bb66c472 | pb-fail | crash | environment | null
+20261206T113012Z-98477319 | pb-fail | crash | environment | null
+20261206T113013Z-a2dd23f9 | pb-fail | crash | environment | null
+20261206T113013Z-e3c3a866 | pb-fail | crash | environment | null
+20261206T113014Z-55318cdd | pb-fail | crash | environment | null
+20261206T113015Z-137e1a48 | pb-fail | crash | environment | null
+20261206T113016Z-5d85ecea | pb-fail | routine-fatigued | null | [object Object]
+20261206T113017Z-2984e32d | pb-fail | crash | environment | null
+SCENARIO-DONE exit=0

@@ -1,0 +1,21 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit",
+  "description": "Phase 1: measure-and-audit",
+  "keywords": [
+    "phase",
+    "measure-and-audit"
+  ],
+  "lastUpdated": "2026-12-02T03:57:59.318Z",
+  "specId": "001",
+  "folderSlug": "measure-and-audit",
+  "parentChain": [
+    "system-skilled-bots",
+    "003-openbot-parity-build",
+    "019-performance-audit"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "02-12-26_04-57__phase-19-1-closed-the-ram-and-cpu-baseline-covers.md"
+  ]
+}

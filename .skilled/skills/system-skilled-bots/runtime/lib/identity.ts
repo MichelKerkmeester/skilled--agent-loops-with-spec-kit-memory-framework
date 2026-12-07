@@ -18,6 +18,7 @@ import type { RepoConfig, Result } from './repo-config.js';
 // 1. TYPES
 // ───────────────────────────────────────────────────────────────────
 
+/** Names the source an identity was resolved from. */
 export type IdentitySource = 'job' | 'config' | 'env' | 'origin';
 
 /**
@@ -27,11 +28,13 @@ export type IdentitySource = 'job' | 'config' | 'env' | 'origin';
  */
 export const PINNED_IDENTITY_ENV = 'SKILLED_BOTS_IDENTITY';
 
+/** Holds an identity and the source it came from. */
 export interface ResolvedIdentity {
   identity: string;
   source: IdentitySource;
 }
 
+/** Holds the checkout, its config and the environment an identity is resolved from. */
 export interface IdentityInput {
   /** The repository checkout to resolve. */
   checkoutRoot: string;

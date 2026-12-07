@@ -1,0 +1,56 @@
+
+ RUN  v4.1.12 ~/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+[executor-audit] child stdout 88 bytes, not echoed
+ ❯ |process| tests/delivery.vitest.ts (25 tests | 2 failed | 23 skipped) 1112ms
+     × sends a chat run its reply alone, and a failed chat run also to the failure targets, which carry no chat text 3ms
+     × answers the chat that asked, and appends nothing to a conversation reset while it was parked 1108ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/delivery.vitest.ts > IO-03 one failure notice per streak > sends a chat run its reply alone, and a failed chat run also to the failure targets, which carry no chat text
+AssertionError: expected [ 'telegram:42' ] to deeply equal [ 'telegram:42', 'desktop:oncall' ]
+
+- Expected
++ Received
+
+  [
+    "telegram:42",
+-   "desktop:oncall",
+  ]
+
+ ❯ tests/delivery.vitest.ts:123:104
+    121|     const delivery = { mode: 'targets' as const, targets: ['desktop:te…
+    122|     expect(resolveDeliveryEntries(delivery, completed, 'telegram:42', …
+    123|     expect(resolveDeliveryEntries(delivery, failed, 'telegram:42', nul…
+       |                                                                                                        ^
+    124|     const noOverride = { mode: 'targets' as const, targets: ['desktop:…
+    125|     expect(resolveDeliveryEntries(noOverride, failed, 'telegram:42', n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |process| tests/delivery.vitest.ts > a resumed chat run > answers the chat that asked, and appends nothing to a conversation reset while it was parked
+AssertionError: expected null to be 'telegram:42' // Object.is equality
+
+- Expected:
+"telegram:42"
+
++ Received:
+null
+
+ ❯ tests/delivery.vitest.ts:507:29
+    505|     if (!answered.ok) throw new Error(answered.reason);
+    506|     const resume = JSON.parse(readFileSync(join(queuePaths(world.state…
+    507|     expect(resume.delivery).toBe('telegram:42');
+       |                             ^
+    508|
+    509|     const removed = removeConversation(world.stateRoot, IDENTITY, 'cha…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 23 skipped (25)
+   Start at  20:06:08
+   Duration  1.61s (transform 336ms, setup 0ms, import 443ms, tests 1.11s, environment 0ms)
+

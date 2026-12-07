@@ -9,19 +9,21 @@
 // rebuild named, never answered from the run folders. Every case runs in
 // temp folders.
 
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { identityKey } from '../lib/identity.js';
+import { writeRunRecord } from '../lib/run-record.js';
 import { identityStatePaths, runRoot, statusIndexFile, writeGenerationStamp } from '../lib/state-root.js';
 import { formatStatus, statusReport } from '../lib/status.js';
-import { applyRetention, indexRunRecord, openIndex, readIndex, rebuildIndex } from '../lib/status-index.js';
+import { applyRetention, identityRowCount, indexRunRecord, openIndex, readIndex, rebuildIndex, recordUpdatedAt, retireIdentity, summarizeRecord } from '../lib/status-index.js';
 import { statusCheckout, statusWorld, writeRecord, writeStatusItem } from './status-support.js';
 import { cleanupTemp, tempDir } from './support.js';
 
-import type { IndexSnapshot } from '../lib/status-index.js';
+import type { BotStatusRow, StatusReport } from '../lib/status.js';
+import type { IndexSnapshot, RunSummary } from '../lib/status-index.js';
 
 afterEach(cleanupTemp);
 
@@ -35,8 +37,9 @@ function runId(n: number): string {
   return `r${String(n).padStart(3, '0')}`;
 }
 
-function withoutBuiltAt(snapshot: IndexSnapshot): Omit<IndexSnapshot, 'builtAt'> {
-  const { builtAt: _builtAt, ...rest } = snapshot;
+/** The snapshot without its two build times, which differ between two builds. */
+function withoutBuiltAt(snapshot: IndexSnapshot): Omit<IndexSnapshot, 'builtAt' | 'updatedAt'> {
+  const { builtAt: _builtAt, updatedAt: _updatedAt, ...rest } = snapshot;
   return rest;
 }
 
@@ -98,6 +101,41 @@ describe('opening the index', () => {
     expect(noBinding).toMatchObject({ ok: false, reason: 'index-binding-failed' });
     if (!noBinding.ok) expect(noBinding.detail).toContain('--rebuild');
   });
+
+  it('accepts a write into an index built by the old DDL', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, IDENTITY);
+    writeRecord(world.stateRoot, { identity: IDENTITY, botId: 'nightly', runId: runId(1), dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+    rebuildOrThrow(world.stateRoot, new Date('2026-11-21T00:00:00Z'));
+
+    // An index built before the row existed carries a schema version and a builtAt and no updatedAt.
+    const opened = openIndex(world.stateRoot);
+    if (!opened.ok) throw new Error(opened.reason);
+    try {
+      opened.value.db.prepare("DELETE FROM meta WHERE key = 'updatedAt'").run();
+    } finally {
+      opened.value.close();
+    }
+
+    const reopened = openIndex(world.stateRoot);
+    if (!reopened.ok) throw new Error(`${reopened.reason} ${reopened.detail ?? ''}`);
+    try {
+      expect(readIndex(reopened.value).updatedAt).toBeNull();
+      const columns = reopened.value.db.prepare('PRAGMA table_info(runs)').all();
+      const second = writeRecord(world.stateRoot, { identity: IDENTITY, botId: 'nightly', runId: runId(2), dispatchedAt: at(2), repositoryPath: checkout, skilledTree: world.skilledTree });
+      indexRunRecord(reopened.value, { ...second, actor: 'ada' }, { skippedSlotsPerSummary: 10 });
+      recordUpdatedAt(reopened.value, '2026-11-23T12:00:00.000Z');
+      const snapshot = readIndex(reopened.value);
+      const row = snapshot.runs.find((candidate) => candidate.runId === runId(2));
+      expect(JSON.parse(row?.summary ?? '{}')).toMatchObject({ actor: 'ada' });
+      expect(snapshot.updatedAt).toBe('2026-11-23T12:00:00.000Z');
+      expect(snapshot.builtAt).toBe('2026-11-21T00:00:00.000Z');
+      // The row lives in the meta table, so the runs table keeps the columns it was built with.
+      expect(reopened.value.db.prepare('PRAGMA table_info(runs)').all()).toEqual(columns);
+    } finally {
+      reopened.value.close();
+    }
+  });
 });
 
 describe('building and rebuilding', () => {
@@ -132,13 +170,42 @@ describe('building and rebuilding', () => {
     expect(fresh).toMatchObject({ ok: true, value: { stale: false } });
 
     writeGenerationStamp(world.stateRoot, IDENTITY);
-    const stale = statusReport({ stateRoot: world.stateRoot, seams: world.seams });
-    if (!stale.ok) throw new Error(stale.reason);
-    expect(stale.value.stale).toBe(true);
-    expect(stale.value.staleIdentities).toEqual([IDENTITY]);
-    const text = formatStatus(stale.value).join('\n');
-    expect(text).toContain('stale');
-    expect(text).toContain('2026-11-21T00:00:00.000Z');
+    // A read brings a stale identity up to date, so a moved stamp alone no longer leaves the index stale.
+    const moved = statusReport({ stateRoot: world.stateRoot, seams: world.seams });
+    expect(moved).toMatchObject({ ok: true, value: { stale: false } });
+
+    // Stale now means a refresh that could not complete, so the stamp moves again and the item folder stops listing.
+    writeGenerationStamp(world.stateRoot, IDENTITY);
+    const needsYou = identityStatePaths(world.stateRoot, IDENTITY).needsYou;
+    mkdirSync(needsYou, { recursive: true });
+    chmodSync(needsYou, 0o000);
+    try {
+      const stale = statusReport({ stateRoot: world.stateRoot, seams: world.seams });
+      if (!stale.ok) throw new Error(stale.reason);
+      expect(stale.value.stale).toBe(true);
+      expect(stale.value.staleIdentities).toEqual([IDENTITY]);
+      const text = formatStatus(stale.value).join('\n');
+      expect(text).toContain('stale');
+      expect(text).toContain('2026-11-21T00:00:00.000Z');
+    } finally {
+      chmodSync(needsYou, 0o700);
+    }
+  });
+
+  it('carries the actor in the run summary', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, IDENTITY);
+    writeRecord(world.stateRoot, { identity: IDENTITY, botId: 'nightly', runId: runId(2), dispatchedAt: at(2), repositoryPath: checkout, skilledTree: world.skilledTree });
+    const first = writeRecord(world.stateRoot, { identity: IDENTITY, botId: 'nightly', runId: runId(1), dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+    const named = writeRunRecord(world.stateRoot, { ...first, actor: 'ada' });
+    if (!named.ok) throw new Error(named.reason);
+
+    rebuildOrThrow(world.stateRoot, new Date('2026-11-21T00:00:00Z'));
+    const snapshot = snapshotOf(world.stateRoot);
+    const summaries = snapshot.runs.map((row) => JSON.parse(row.summary) as RunSummary);
+    expect(summaries.map((summary) => summary.actor)).toEqual(['ada', null]);
+    // A build stamps both times with the same instant.
+    expect(snapshot.updatedAt).toBe(snapshot.builtAt);
   });
 });
 
@@ -323,5 +390,201 @@ describe('an empty state root', () => {
     expect(report.value.rows).toEqual([]);
     expect(report.value.builtAt).not.toBeNull();
     expect(report.value.stale).toBe(false);
+  });
+});
+
+const FIXTURES = 'specs/system-skilled-bots/003-openbot-parity-build/004-computer-exposure/design/fixtures';
+
+/** A repository-relative path from a fixture, resolved from this file. */
+function repoPath(path: string): string {
+  return resolve(import.meta.dirname, '..', '..', '..', '..', '..', path);
+}
+
+describe('working place', () => {
+  it('summary fields', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, IDENTITY);
+    const worktreeRun = runId(2);
+    const goldens = [
+      { file: 'evidence.shared-branch.json', runId: runId(1) },
+      { file: 'evidence.worktree-branch.json', runId: worktreeRun },
+      { file: 'evidence.detached.json', runId: runId(3) },
+    ];
+    for (const [index, golden] of goldens.entries()) {
+      const evidence = JSON.parse(readFileSync(repoPath(`${FIXTURES}/${golden.file}`), 'utf8')) as { worktreePath: string | null; branch: string | null };
+      const written = writeRecord(world.stateRoot, {
+        identity: IDENTITY,
+        botId: 'nightly',
+        runId: golden.runId,
+        dispatchedAt: at(index + 1),
+        repositoryPath: checkout,
+        skilledTree: world.skilledTree,
+      });
+      const placed = { ...written, evidence: { ...written.evidence, worktreePath: evidence.worktreePath, branch: evidence.branch } };
+      const saved = writeRunRecord(world.stateRoot, placed);
+      if (!saved.ok) throw new Error(saved.reason);
+      const summary = summarizeRecord(placed, 10);
+      expect(summary.worktreePath).toBe(evidence.worktreePath);
+      expect(summary.branch).toBe(evidence.branch);
+    }
+
+    rebuildOrThrow(world.stateRoot, new Date('2026-11-21T00:00:00Z'));
+    const stored = snapshotOf(world.stateRoot).runs.find((row) => row.runId === worktreeRun);
+    const withFields = JSON.parse(readFileSync(repoPath(`${FIXTURES}/run-summary.with-fields.json`), 'utf8')) as { worktreePath: string; branch: string };
+    const storedSummary = JSON.parse(stored?.summary ?? '{}') as RunSummary;
+    // The stored summary carries more keys than the golden, so only the two fields are compared.
+    expect(storedSummary.worktreePath).toBe(withFields.worktreePath);
+    expect(storedSummary.branch).toBe(withFields.branch);
+
+    const withoutFields = JSON.parse(readFileSync(repoPath(`${FIXTURES}/run-summary.without-fields.json`), 'utf8')) as Record<string, unknown>;
+    // An index built before the fields existed holds a summary with neither key.
+    expect('worktreePath' in withoutFields).toBe(false);
+    expect('branch' in withoutFields).toBe(false);
+  });
+});
+
+describe('IO-34 the rows an identity shows are counted', () => {
+  it('counts one row per bot with a run, and another identity does not change it', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, IDENTITY);
+    const otherCheckout = statusCheckout(world, 'other/repo');
+    writeRecord(world.stateRoot, { identity: IDENTITY, botId: 'nightly', runId: runId(1), dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+    writeRecord(world.stateRoot, { identity: IDENTITY, botId: 'nightly', runId: runId(2), dispatchedAt: at(2), repositoryPath: checkout, skilledTree: world.skilledTree });
+    writeRecord(world.stateRoot, { identity: IDENTITY, botId: 'weekly', runId: runId(3), dispatchedAt: at(3), repositoryPath: checkout, skilledTree: world.skilledTree });
+    writeRecord(world.stateRoot, { identity: 'other/repo', botId: 'nightly', runId: runId(4), dispatchedAt: at(4), repositoryPath: otherCheckout, skilledTree: world.skilledTree });
+    rebuildOrThrow(world.stateRoot);
+
+    const opened = openIndex(world.stateRoot);
+    if (!opened.ok) throw new Error(`${opened.reason} ${opened.detail ?? ''}`);
+    try {
+      expect(identityRowCount(opened.value, IDENTITY)).toBe(2);
+      expect(identityRowCount(opened.value, 'other/repo')).toBe(1);
+    } finally {
+      opened.value.close();
+    }
+  });
+
+  it('adds one row for an unanswered item and none for an answered one', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, IDENTITY);
+    writeRecord(world.stateRoot, { identity: IDENTITY, botId: 'nightly', runId: runId(1), dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+    writeRecord(world.stateRoot, { identity: IDENTITY, botId: 'nightly', runId: runId(2), dispatchedAt: at(2), repositoryPath: checkout, skilledTree: world.skilledTree });
+    writeRecord(world.stateRoot, { identity: IDENTITY, botId: 'weekly', runId: runId(3), dispatchedAt: at(3), repositoryPath: checkout, skilledTree: world.skilledTree });
+    writeStatusItem(world.stateRoot, { identity: IDENTITY, botId: 'nightly', id: 'i1', createdAt: at(4), expiresAt: '2026-12-30T00:00:00.000Z' });
+    writeStatusItem(world.stateRoot, { identity: IDENTITY, botId: 'nightly', id: 'i2', createdAt: at(5), expiresAt: '2026-11-21T09:05:00.000Z', answer: 'merge' });
+    rebuildOrThrow(world.stateRoot, new Date('2026-11-23T12:00:00Z'));
+
+    const opened = openIndex(world.stateRoot);
+    if (!opened.ok) throw new Error(`${opened.reason} ${opened.detail ?? ''}`);
+    try {
+      expect(identityRowCount(opened.value, IDENTITY)).toBe(3);
+    } finally {
+      opened.value.close();
+    }
+  });
+
+  it('counts nothing for an identity with nothing indexed', () => {
+    const world = statusWorld();
+    statusCheckout(world, IDENTITY);
+    rebuildOrThrow(world.stateRoot);
+
+    const opened = openIndex(world.stateRoot);
+    if (!opened.ok) throw new Error(`${opened.reason} ${opened.detail ?? ''}`);
+    try {
+      expect(identityRowCount(opened.value, IDENTITY)).toBe(0);
+    } finally {
+      opened.value.close();
+    }
+  });
+
+  it('counts an installed bot that never ran once', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, IDENTITY);
+    writeRecord(world.stateRoot, { identity: IDENTITY, botId: 'nightly', runId: runId(1), dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+    rebuildOrThrow(world.stateRoot);
+
+    const opened = openIndex(world.stateRoot);
+    if (!opened.ok) throw new Error(`${opened.reason} ${opened.detail ?? ''}`);
+    try {
+      expect(identityRowCount(opened.value, IDENTITY, ['weekly'])).toBe(2);
+      // A bot both installed and run is still one row.
+      expect(identityRowCount(opened.value, IDENTITY, ['nightly', 'weekly'])).toBe(2);
+    } finally {
+      opened.value.close();
+    }
+  });
+
+  it('counts 0 for an identity already retired', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, IDENTITY);
+    writeRecord(world.stateRoot, { identity: IDENTITY, botId: 'nightly', runId: runId(1), dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+    writeRecord(world.stateRoot, { identity: IDENTITY, botId: 'weekly', runId: runId(2), dispatchedAt: at(2), repositoryPath: checkout, skilledTree: world.skilledTree });
+    rebuildOrThrow(world.stateRoot);
+
+    const opened = openIndex(world.stateRoot);
+    if (!opened.ok) throw new Error(`${opened.reason} ${opened.detail ?? ''}`);
+    try {
+      retireIdentity(opened.value, IDENTITY, at(10));
+      expect(identityRowCount(opened.value, IDENTITY)).toBe(0);
+      expect(identityRowCount(opened.value, IDENTITY, ['nightly'])).toBe(0);
+    } finally {
+      opened.value.close();
+    }
+  });
+});
+
+/** The report without its two build times, which differ between two builds. */
+function withoutReportTimes(report: StatusReport): Omit<StatusReport, 'builtAt' | 'updatedAt'> {
+  const { builtAt: _builtAt, updatedAt: _updatedAt, ...rest } = report;
+  return rest;
+}
+
+describe('PF-07 the status read names the newest run of each bot', () => {
+  it('names the newest run of each bot by dispatch time, keeps every run and reads the same after a rebuild', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, IDENTITY);
+
+    // Forty records over two bots, each taking a time from a scrambled walk of the hour, so the write
+    // order is neither the dispatch order nor its reverse.
+    const written: Array<{ botId: string; runId: string; dispatchedAt: string }> = [];
+    for (let n = 1; n <= 40; n += 1) {
+      const botId = n % 2 === 0 ? 'weekly' : 'nightly';
+      const dispatchedAt = at((((n - 1) * 7) % 40) + 1);
+      writeRecord(world.stateRoot, { identity: IDENTITY, botId, runId: runId(n), dispatchedAt, repositoryPath: checkout, skilledTree: world.skilledTree });
+      written.push({ botId, runId: runId(n), dispatchedAt });
+    }
+
+    const newest = new Map<string, { runId: string; dispatchedAt: string }>();
+    for (const record of written) {
+      const held = newest.get(record.botId);
+      if (held === undefined || Date.parse(record.dispatchedAt) > Date.parse(held.dispatchedAt)) newest.set(record.botId, record);
+    }
+    // The last record written is the newest of neither bot, so a row cannot name it by write order alone.
+    expect(newest.size).toBe(2);
+    expect([...newest.values()].map((record) => record.runId)).not.toContain(runId(40));
+
+    const first = statusReport({ stateRoot: world.stateRoot, seams: world.seams });
+    if (!first.ok) throw new Error(`${first.reason} ${first.detail ?? ''}`);
+    const rows = first.value.rows.filter((row): row is BotStatusRow => row.kind === 'bot');
+    expect(first.value.rows).toHaveLength(2);
+    expect(rows.map((row) => row.botId).sort()).toEqual(['nightly', 'weekly']);
+    for (const row of rows) {
+      const expected = newest.get(row.botId);
+      if (expected === undefined) throw new Error(`no record for ${row.botId}`);
+      expect(row.lastRun).toMatchObject({ runId: expected.runId, dispatchedAt: expected.dispatchedAt });
+    }
+
+    const opened = openIndex(world.stateRoot);
+    if (!opened.ok) throw new Error(`${opened.reason} ${opened.detail ?? ''}`);
+    try {
+      expect(readIndex(opened.value).runs).toHaveLength(40);
+    } finally {
+      opened.value.close();
+    }
+
+    rebuildOrThrow(world.stateRoot);
+    const second = statusReport({ stateRoot: world.stateRoot, seams: world.seams });
+    if (!second.ok) throw new Error(`${second.reason} ${second.detail ?? ''}`);
+    expect(withoutReportTimes(second.value)).toEqual(withoutReportTimes(first.value));
   });
 });

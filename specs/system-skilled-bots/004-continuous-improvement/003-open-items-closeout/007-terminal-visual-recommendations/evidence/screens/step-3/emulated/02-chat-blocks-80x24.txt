@@ -1,0 +1,25 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ ╭─ archive · 2 messages ─────────────────────────────────────────────────────╮
+ │   ↑ 1 earlier message · PgUp · how did the shadow week go?                 │
+ │                                                                            │
+ │ • Latency held steady while shadow mode ran:                               │
+ │                                                                            │
+ │   Percentile  Legacy worker  Queue v2                                      │
+ │   ───────────────────────────────────                                      │
+ │   p50         120 ms         96 ms                                         │
+ │   p99         980 ms         890 ms                                        │
+ │                                                                            │
+ │   ▎ Retro theme: fewer handoffs, smaller diffs.                            │
+ │                                                                            │
+ │   ✓ Shadow mode enabled in staging                                         │
+ │   ○ Production canary tenants selected                                     │
+ │                                                                            │
+ │   ──────────────────────────────────────────────────────────────────────── │
+ │                                                                            │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── archive ── │
+ │ ❯   Message archive                                                        │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+cursor 5 20 1

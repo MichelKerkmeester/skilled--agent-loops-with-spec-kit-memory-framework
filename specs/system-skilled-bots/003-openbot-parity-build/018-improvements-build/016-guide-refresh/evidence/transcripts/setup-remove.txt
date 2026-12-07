@@ -1,0 +1,10 @@
+$ bots setup --remove
+# ran: pbots setup --remove < /dev/null
+bots: setup-needs-tty: nothing changed
+exit=4
+# setup: the same command under a pty, where the removal runs
+$ bots setup --remove
+# ran: ttybots setup --remove
+bots: nothing to remove for this repository
+bots: setup removed
+exit=0

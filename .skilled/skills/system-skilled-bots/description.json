@@ -1,6 +1,6 @@
 {
   "name": "system-skilled-bots",
-  "description": "Parent hub for four modes over file-defined headless bots: author writes or edits a BOT.md from the shipped template, run starts a bot, queues or drains run requests and answers a needs-you item (bots answer), schedule installs or removes a cron bot's launchd schedule and enables, disables, pauses or resumes a bot, and status reads installed bots, last runs, deliveries and the needs-you inbox (bots inbox). workflowMode selects the packet through mode-registry.json and hub-router.json. The advisor identity input is graph-metadata.json.",
+  "description": "Parent hub for four modes over file-defined headless bots: create writes or edits a BOT.md from the shipped template or a recipe. Run starts a bot, queues or drains run requests, answers a needs-you item (bots answer), talks to a bot in a conversation (bots chat), links a chat channel to a roster member (bots channel), records a fact in shared or per-bot memory (bots remember) and drafts a skill from a finished run (bots skill propose). Schedule installs or removes a cron bot's launchd schedule and enables, disables, pauses or resumes a bot. Status reads installed bots, last runs, deliveries and the needs-you inbox (bots inbox), groups what every bot is doing (bots activity), lists each routine bot (bots routines) and opens the terminal screen (bots ui). workflowMode selects the packet through mode-registry.json and hub-router.json. The advisor identity input is graph-metadata.json.",
   "version": "1.0.0.0",
   "importance_tier": "high",
   "keywords": [
@@ -9,14 +9,10 @@
     "hub-router",
     "workflowMode",
     "packetKind",
-    "bots-author",
-    "bots-run",
-    "bots-schedule",
-    "bots-status",
-    "author",
-    "run",
-    "schedule",
-    "status",
+    "skilled-bot-creation",
+    "skilled-bot-execution",
+    "skilled-bot-scheduling",
+    "skilled-bot-status",
     "headless bot",
     "bot.md",
     "bot schedule",
@@ -31,5 +27,5 @@
     "show bot status and the last bot run",
     "what do the bots need from me"
   ],
-  "lastUpdated": "2026-11-23T00:00:00.000Z"
+  "lastUpdated": "2026-11-28T00:00:00.000Z"
 }

@@ -1,0 +1,24 @@
+$ cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test chat tx_26_page_up_and_down
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running tests/chat.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/chat-f2bba2e1178df160)
+
+running 1 test
+test tx_26_page_up_and_down_leave_no_line_undrawn ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 211 filtered out; finished in 0.00s
+
+
+exit: 0
+
+$ cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test chat tx_26_the_first_up
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running tests/chat.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/chat-f2bba2e1178df160)
+
+running 1 test
+test tx_26_the_first_up_on_a_tall_reply_stays_on_the_lines_in_view ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 211 filtered out; finished in 0.00s
+
+
+exit: 0
+

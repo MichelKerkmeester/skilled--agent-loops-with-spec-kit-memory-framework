@@ -1,0 +1,41 @@
+bots · 4 bots · index 6d ago
+ [1 Activity]  2 Inbox   3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Activity · stale 0s                                                                         │Detail
+                                                                                            │
+Needs you                                                                                   │bot       hello
+› ! hello            needs_you   6d ago                                                     │identity  skilled-scratch/hello
+  ! digest           needs_you   6d ago                                                     │state     needs_you
+Working                                                                                     │at        2026-11-25T21:12:04Z
+  · nightly-report   working     now                                                        │actor     ada
+Scheduled                                                                                   │runId     20261125T211204Z-7c1e9a40
+  ○ digest           scheduled   6d ago                                                     │
+  ○ nightly-report   scheduled   6d ago                                                     │
+Done                                                                                        │
+  ✓ hello            done        6d ago                                                     │
+Stopped                                                                                     │
+  – archive          stopped     7d ago                                                     │
+Failed                                                                                      │
+  ✗ nightly-report   failed      6d ago                                                     │
+Recurring                                                                                   │
+  ↻ digest           recurring   every 6h                                                   │
+  ↻ nightly-report   recurring   daily 02:00                                                │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+! 2 pending approvals · Alt+2 → inbox
+bots: activity --json exited 1: index locked
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+cursor 140 37 0

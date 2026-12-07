@@ -36,7 +36,7 @@
       "tasks"
     ],
     "importance_tier": "important",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -44,10 +44,15 @@
       "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/runtime/tests/channel-support.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/channel-conformance.vitest.ts",
+      ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
-      ".skilled/skills/system-skilled-bots/bots-run/SKILL.md",
       ".skilled/skills/system-skilled-bots/SKILL.md",
+      ".skilled/skills/system-skilled-bots/feature-catalog/operator-loop/messaging-channels.md",
       ".skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md",
+      ".skilled/skills/system-skilled-bots/leaf-manifest.json",
+      "runtime/lib/README.md",
       "specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/002-adapter-and-record-contracts/design/conformance-rules.md"
     ],
     "entities": [
@@ -88,6 +93,24 @@
         "source": "derived"
       },
       {
+        "name": "channel-support.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/channel-support.ts",
+        "source": "derived"
+      },
+      {
+        "name": "channel-conformance.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/channel-conformance.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "THIRD_PARTY_NOTICES.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
+        "source": "derived"
+      },
+      {
         "name": "README.md",
         "kind": "doc",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
@@ -96,13 +119,25 @@
       {
         "name": "SKILL.md",
         "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/bots-run/SKILL.md",
+        "path": ".skilled/skills/system-skilled-bots/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "messaging-channels.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/feature-catalog/operator-loop/messaging-channels.md",
         "source": "derived"
       },
       {
         "name": "feature-catalog.md",
         "kind": "doc",
         "path": ".skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md",
+        "source": "derived"
+      },
+      {
+        "name": "leaf-manifest.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-skilled-bots/leaf-manifest.json",
         "source": "derived"
       },
       {
@@ -164,41 +199,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Test Files",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Pattern Table",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Key Components",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Notation",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "Each transport child proves its own transport",
     "created_at": "2026-11-26T00:00:21Z",
-    "last_save_at": "2026-11-27T15:42:10.833Z",
+    "last_save_at": "2026-12-03T16:04:59.439Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -209,13 +214,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:565f22255ef633092c1baa8bf60f9ba5be1876261dabf6fc24bd3672dd1ac294",
+    "source_fingerprint": "sha256:8fdc68c974e72a34ed6a99d7ea5cdc6585801530fb7a396850042ad4b661e5bc",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "8886844e8c4d11cbfe6237beae4304d357e7f98e3cf05aed5af95434bb3ee4de",
-      "plan.md": "88d8fb6a3c540fa0365cbb10f4a174726c8abee3dedc9599bf6de46101b2fac8",
-      "tasks.md": "634a7c3d8973eec8846ee1b4d4585d99a7d7b43a44a0c40078c0ffb10be4215a",
-      "implementation-summary.md": "4662bb621a4a6a19e092cd8351be32eb81838685ad3d06da676f63093b2073d3"
+      "spec.md": "9654012ee0d25c1784515a720ef7420679e476dc93caa4e664016b31f03df9df",
+      "plan.md": "8ee4341c17a7e1177e038a39ec9f187f5a925773ed1d031b1ceee6f6544d41fc",
+      "tasks.md": "fdb86b92117eec87ec4017cdf5624a34e8ddf866b05fe28dbed200dbb8e4dc26",
+      "implementation-summary.md": "43832ba6bb78261dcc0e8e78307908a2a18014c373bfdb8cde45296186b79a91"
     },
     "last_active_at": null
   }

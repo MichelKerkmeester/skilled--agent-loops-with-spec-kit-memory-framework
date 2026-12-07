@@ -1,0 +1,27 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.UL4rJhRyZV
+bots: entry 1 in /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.UL4rJhRyZV/state/memory/shared.md (1 of 60 entries, 95 of 3600 bytes)
+exit=0
+bots: entry 1 in /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.UL4rJhRyZV/state/local%2Fbots-playbook/memory/pb-ask.md (1 of 60 entries, 99 of 3600 bytes)
+exit=0
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-ask run 20261128T190320Z-1869cc87 completed
+exit=0
+20261128T190320Z-1869cc87.json :: <memory file="/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.UL4rJhRyZV/state/memory/shared.md"> <memory file="/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.UL4rJhRyZV/state/local%2Fbots-playbook/memory/pb-ask.md">
+20261128T190320Z-1869cc87.json :: index 548
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-nomem run 20261128T190321Z-83f27900 completed
+exit=0
+20261128T190320Z-1869cc87.json :: <memory file="/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.UL4rJhRyZV/state/memory/shared.md"> <memory file="/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.UL4rJhRyZV/state/local%2Fbots-playbook/memory/pb-ask.md">
+20261128T190321Z-83f27900.json :: 
+bots: pb-bad refused before dispatch (definition-malformed): memory-invalid
+exit=4
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-empty run 20261128T190322Z-7d0de3a5 completed
+exit=0
+20261128T190320Z-1869cc87.json :: <memory file="/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.UL4rJhRyZV/state/memory/shared.md"> <memory file="/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.UL4rJhRyZV/state/local%2Fbots-playbook/memory/pb-ask.md">
+20261128T190321Z-83f27900.json :: 
+20261128T190322Z-7d0de3a5.json :: <memory file="/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.UL4rJhRyZV/state/memory/shared.md">
+20261128T190320Z-1869cc87.json :: memory=true
+20261128T190321Z-83f27900.json :: memory=false
+20261128T190322Z-7d0de3a5.json :: memory=true
+block exit=0

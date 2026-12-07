@@ -1,0 +1,13 @@
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                   4 bots 
+───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────────────────
+ No items yet                                                                               
+ When a bot takes on something for you, it shows up here                                    
+ with what it is doing and what it needs from you.                                          
+                                                                                            
+                                                                                            
+                                                                                            
+                                                                                            
+ Activity read 0s ago                                                                       
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page                                  
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit                                            
+cursor 0 0 0

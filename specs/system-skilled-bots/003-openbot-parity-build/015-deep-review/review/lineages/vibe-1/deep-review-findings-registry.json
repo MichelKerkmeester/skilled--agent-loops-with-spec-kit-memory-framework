@@ -1,0 +1,855 @@
+{
+  "sessionId": "fanout-vibe-1-1795942815799-kltu0c",
+  "parentSessionId": null,
+  "generation": 1,
+  "lineageMode": "new",
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "converged",
+    "totalIterations": 10,
+    "timestamp": "2026-11-29T09:13:02.138Z"
+  },
+  "status": "COMPLETE",
+  "openFindings": [
+    {
+      "findingId": "V1-P1-001",
+      "severity": "P1",
+      "title": "Install refusal for a sub-floor cron is reported as checker-failed, not the documented routine-floor-15-minutes",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
+      "line": 594,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V1-P1-002",
+      "severity": "P1",
+      "title": "The definition checker passes a bot that declares apps when .utcp_config.json does not parse, so bots install accepts a definition that cannot run",
+      "file": ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
+      "line": 260,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V1-P1-003",
+      "severity": "P1",
+      "title": "bots run exits 3 for any non-zero audited-runner exit, not only for the recursion guard the exit table names",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
+      "line": 1673,
+      "description": "",
+      "findingClass": "contract-mismatch",
+      "deltaStatus": null,
+      "scopeProof": "runner.ts and dispatch.ts are inside the declared review target; bots.cjs is named in frontier node F-1-006 scope and the exit code is the CLI surface that node covers",
+      "affectedSurfaceHints": [
+        "bots run",
+        "contracts/refusals.md exit table row 3",
+        "runtime/lib/runner.ts exitCodeFor",
+        "runtime/lib/dispatch.ts dispatchHeadless",
+        "runtime/tests/runner.vitest.ts"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 4,
+      "lastSeen": 4,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 4,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V1-P1-004",
+      "severity": "P1",
+      "title": "The lib README module count and FILES table are stale: it says 32 modules, the folder holds 50, and the table omits apps.ts and contract.ts",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      "line": 15,
+      "description": "",
+      "findingClass": "doc-drift",
+      "deltaStatus": null,
+      "scopeProof": "runtime/lib/README.md is the per-module inventory of the folder frontier node F-1-001 scopes, and the module each row describes is named in that node scope list",
+      "affectedSurfaceHints": [
+        "runtime/lib/README.md section 1",
+        "runtime/lib/README.md section 3",
+        "runtime/lib/apps.ts",
+        "runtime/lib/contract.ts",
+        "seeded F003",
+        "seeded F004",
+        "seeded F007",
+        "seeded F008"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 5,
+      "lastSeen": 5,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 5,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V1-P1-005",
+      "severity": "P1",
+      "title": "The delivery.ts row says the one channel is desktop, but the module declares five",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      "line": 74,
+      "description": "",
+      "findingClass": "doc-drift",
+      "deltaStatus": null,
+      "scopeProof": "runtime/lib/README.md is the per-module inventory of the folder frontier node F-1-001 scopes, and the module each row describes is named in that node scope list",
+      "affectedSurfaceHints": [
+        "runtime/lib/README.md delivery.ts row",
+        "runtime/lib/delivery.ts",
+        "seeded F005",
+        "seeded F010"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 5,
+      "lastSeen": 5,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 5,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V1-P1-006",
+      "severity": "P1",
+      "title": "The runner.ts row drops two steps from the fixed order it claims to state",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      "line": 69,
+      "description": "",
+      "findingClass": "doc-drift",
+      "deltaStatus": null,
+      "scopeProof": "runtime/lib/README.md is the per-module inventory of the folder frontier node F-1-001 scopes, and the module each row describes is named in that node scope list",
+      "affectedSurfaceHints": [
+        "runtime/lib/README.md runner.ts row",
+        "runtime/lib/runner.ts runSeeded",
+        "seeded F009"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 5,
+      "lastSeen": 5,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 5,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V1-P1-007",
+      "severity": "P1",
+      "title": "No scenario covers bots schedule install --full-access, the only way a definition danger-full-access sandbox is honored",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 2094,
+      "description": "",
+      "findingClass": "coverage-gap",
+      "deltaStatus": null,
+      "scopeProof": "bots.cjs and the manual-testing playbook are the surfaces frontier node F-1-006 scopes; each finding names a verb that file ships and a playbook that never names it",
+      "affectedSurfaceHints": [
+        "bots schedule install --full-access",
+        "manual-testing-playbook.md scenario index",
+        "seeded F021"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 6,
+      "lastSeen": 6,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 6,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V1-P1-008",
+      "severity": "P1",
+      "title": "No scenario covers the bots channel unlink verb",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 91,
+      "description": "",
+      "findingClass": "coverage-gap",
+      "deltaStatus": null,
+      "scopeProof": "bots.cjs and the manual-testing playbook are the surfaces frontier node F-1-006 scopes; each finding names a verb that file ships and a playbook that never names it",
+      "affectedSurfaceHints": [
+        "bots channel unlink",
+        "manual-testing-playbook.md scenario index",
+        "seeded F022"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 6,
+      "lastSeen": 6,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 6,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V1-P1-009",
+      "severity": "P1",
+      "title": "No scenario covers bots chat --conversation, the named-conversation capability the help text and the run reference both describe",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 74,
+      "description": "",
+      "findingClass": "coverage-gap",
+      "deltaStatus": null,
+      "scopeProof": "bots.cjs and the manual-testing playbook are the surfaces frontier node F-1-006 scopes; each finding names a verb that file ships and a playbook that never names it",
+      "affectedSurfaceHints": [
+        "bots chat --conversation",
+        "manual-testing-playbook.md scenario index",
+        "seeded F023"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 6,
+      "lastSeen": 6,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 6,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V1-P1-010",
+      "severity": "P1",
+      "title": "No scenario drives the terminal screen display surface, so the four read verbs payloads are never proven to render",
+      "file": ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/banner-and-overlay.md",
+      "line": 1,
+      "description": "",
+      "findingClass": "coverage-gap",
+      "deltaStatus": null,
+      "scopeProof": "bots.cjs and the manual-testing playbook are the surfaces frontier node F-1-006 scopes; each finding names a verb that file ships and a playbook that never names it",
+      "affectedSurfaceHints": [
+        "bots ui",
+        "manual-testing-playbook/terminal-screen/",
+        "runtime/lib/contract.ts payload contract",
+        "seeded F024"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 6,
+      "lastSeen": 6,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 6,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V1-P1-011",
+      "severity": "P1",
+      "title": "The hub router keyword lists are literal phrases, so the natural phrasings the three probes used match nothing",
+      "file": ".skilled/skills/system-skilled-bots/hub-router.json",
+      "line": 59,
+      "description": "",
+      "findingClass": "routing-gap",
+      "deltaStatus": null,
+      "scopeProof": "hub-router.json and graph-metadata.json are the routing surfaces the seeded rows name and both are inside the review target scope file list",
+      "affectedSurfaceHints": [
+        "hub-router.json run-aliases",
+        "hub-router.json run-workflow",
+        "graph-metadata.json intent_signals",
+        "seeded F015",
+        "seeded F016",
+        "seeded F017",
+        "seeded F018",
+        "seeded F019"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 9,
+      "lastSeen": 9,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 9,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V1-P1-012",
+      "severity": "P1",
+      "title": "The terminal-screen mockup still draws the chat pane as a placeholder for a phase the build shipped",
+      "file": ".skilled/crates/bots-tui/design/mockups.md",
+      "line": 50,
+      "description": "",
+      "findingClass": "doc-drift",
+      "deltaStatus": null,
+      "scopeProof": "crates/bots-tui/design/mockups.md is the design document the seeded row names and is inside the review target scope file list",
+      "affectedSurfaceHints": [
+        "crates/bots-tui/design/mockups.md state index row 4",
+        "crates/bots-tui/design/mockups.md frame section",
+        "seeded F006"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 9,
+      "lastSeen": 9,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 9,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V1-P2-001",
+      "severity": "P2",
+      "title": "contracts/records.md cites definition.ts:88 for the secret name grammar, but that line is LOCAL_ONLY",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
+      "line": 441,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V1-P2-002",
+      "severity": "P2",
+      "title": "contracts/records.md state-root citations point at folder-creation and roster lines, not the writers they claim",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
+      "line": 33,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V1-P2-003",
+      "severity": "P2",
+      "title": "validateRunRecord does not check posture.apps, which the contract declares a non-null string array",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts",
+      "line": 314,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V1-P2-004",
+      "severity": "P2",
+      "title": "readSecretsIndex accepts and re-persists a value key on an index entry, which contracts/records.md section 8 forbids",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts",
+      "line": 329,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 3,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 3,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V1-P2-005",
+      "severity": "P2",
+      "title": "The leak-check design verification table quotes three line numbers and one call-site count that no longer match the code",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/008-vault/design/leak-checks.md",
+      "line": 117,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 3,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 3,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V1-P2-006",
+      "severity": "P2",
+      "title": "Three records.md section headers name a backticked lowercase filename instead of an ALL-CAPS section name",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
+      "line": 316,
+      "description": "",
+      "findingClass": "style-inconsistency",
+      "deltaStatus": null,
+      "scopeProof": "contracts/records.md is named in frontier node F-1-001 scope as the record contract the scoped modules write against",
+      "affectedSurfaceHints": [
+        "contracts/records.md section 9",
+        "contracts/records.md section 11",
+        "contracts/records.md section 16"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "maintainability",
+      "firstSeen": 7,
+      "lastSeen": 7,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 7,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "maintainability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V1-P2-007",
+      "severity": "P2",
+      "title": "Two module headers carry a parenthetical description inside the module name",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts",
+      "line": 2,
+      "description": "",
+      "findingClass": "style-inconsistency",
+      "deltaStatus": null,
+      "scopeProof": "both files are named in frontier node F-1-001 scope",
+      "affectedSurfaceHints": [
+        "runtime/lib/secrets.ts:2",
+        "runtime/lib/state-root.ts:2",
+        "typescript-checklist.md header rule"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "maintainability",
+      "firstSeen": 7,
+      "lastSeen": 7,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 7,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "maintainability"
+      ],
+      "mergedFindingIds": []
+    }
+  ],
+  "resolvedFindings": [],
+  "blockedStopHistory": [],
+  "terminalGates": {
+    "run": 10,
+    "stopReason": "converged",
+    "failedRequiredGateIds": []
+  },
+  "persistentSameSeverity": [],
+  "severityChanged": [],
+  "repeatedFindings": [],
+  "dimensionCoverage": {
+    "correctness": true,
+    "security": true,
+    "traceability": true,
+    "maintainability": true
+  },
+  "findingsBySeverity": {
+    "P0": 0,
+    "P1": 12,
+    "P2": 7
+  },
+  "openFindingsCount": 19,
+  "resolvedFindingsCount": 0,
+  "convergenceScore": 1,
+  "graphConvergenceScore": 0,
+  "graphDecision": null,
+  "graphBlockers": [],
+  "graphSignals": {},
+  "candidateCoverage": {
+    "covered": [
+      "frontier:F-1-001",
+      "frontier:F-1-006"
+    ],
+    "ruledOut": [],
+    "deferred": [],
+    "blocked": [],
+    "byBugClass": {
+      "frontier:F-1-001": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          0
+        ]
+      },
+      "frontier:F-1-006": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          0
+        ]
+      }
+    }
+  },
+  "searchDebt": [],
+  "ruledOutCandidates": [],
+  "cleanSearchProof": [],
+  "searchCoverage": {
+    "requiredBugClasses": [],
+    "covered": [],
+    "ruledOut": [],
+    "deferred": [],
+    "blocked": [],
+    "graphCoverageMode": null
+  },
+  "frontier": {
+    "nodes": [
+      {
+        "nodeId": "F-1-001",
+        "parentId": "root",
+        "depth": 1,
+        "scope": [
+          ".skilled/skills/system-skilled-bots/runtime/lib/actor.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/memory.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/action-kind.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/secret-matcher.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/skills.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/label.ts",
+          "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md"
+        ],
+        "question": "Do the contracts-and-state modules the build added or changed (actor, routine, routine-state, memory, action-kind, approval-ladder, secrets, secret-matcher, skills, definition, state-root, run-record, needs-you, label) hold their invariants, agree with contracts/records.md and refusals.md, and have suites that assert the shapes they now have?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 0,
+        "coveredDimensions": [
+          "correctness",
+          "security",
+          "traceability",
+          "maintainability"
+        ],
+        "nextDimension": null,
+        "visits": 4
+      },
+      {
+        "nodeId": "F-1-006",
+        "parentId": "root",
+        "depth": 1,
+        "scope": [
+          ".skilled/bin/bots.cjs",
+          ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
+          ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts",
+          ".skilled/skills/system-skilled-bots/runtime/tests/cli-chat.vitest.ts",
+          ".skilled/skills/system-skilled-bots/runtime/tests/cli-channel.vitest.ts",
+          ".skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts",
+          ".github/workflows/bots-runtime.yml",
+          "specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md"
+        ],
+        "question": "Does the CLI front door bots.cjs, with the definition checker bot-check.cjs and the CI workflow, expose every verb and flag the docs name, print the --json envelope contracts/cli-json.md fixes, and refuse child writes?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 0,
+        "coveredDimensions": [
+          "correctness",
+          "security",
+          "traceability",
+          "maintainability"
+        ],
+        "nextDimension": null,
+        "visits": 4
+      }
+    ],
+    "stats": {
+      "total": 2,
+      "open": 0,
+      "active": 0,
+      "answered": 2,
+      "blocked": 0,
+      "exhausted": 0,
+      "abstained": 0,
+      "pruned": 0
+    },
+    "budget": {
+      "depth1": {
+        "allotted": 12,
+        "spent": 8
+      },
+      "depth2": {
+        "allotted": 12.4,
+        "spent": 0
+      },
+      "depth3": {
+        "allotted": 16,
+        "spent": 0
+      }
+    },
+    "activeNodeId": null,
+    "activeNextDimension": null
+  },
+  "traceability": {
+    "summary": {
+      "required": 1,
+      "executed": 1,
+      "pass": 1,
+      "partial": 0,
+      "fail": 0,
+      "blocked": 0,
+      "notApplicable": 1,
+      "gatingFailures": 0
+    },
+    "results": [
+      {
+        "applicable": true,
+        "evidence": [
+          "specs/system-skilled-bots/003-openbot-parity-build/contracts/versioning.md:22",
+          ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:174",
+          ".skilled/skills/system-skilled-bots/runtime/lib/channel.ts:288",
+          ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:133"
+        ],
+        "gateClass": "hard",
+        "protocolId": "spec_code",
+        "status": "pass",
+        "summary": "contracts/versioning.md rule 3 names ten state files that must carry schemaVersion 1; all ten carry it, and the two files the contract exempts carry none. The check is complete over the rule own enumeration, not a sample."
+      },
+      {
+        "applicable": false,
+        "evidence": [
+          "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/acceptance-criteria.md:1"
+        ],
+        "gateClass": "hard",
+        "protocolId": "checklist_evidence",
+        "status": "notApplicable",
+        "summary": "iteration 10 reviewed a contract rule against the code, not a phase checklist"
+      }
+    ],
+    "unfinishedCoreProtocols": []
+  },
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": ""
+  },
+  "fieldWarnings": [],
+  "corruptionWarnings": []
+}

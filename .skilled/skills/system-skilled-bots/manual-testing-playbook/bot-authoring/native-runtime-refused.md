@@ -1,7 +1,7 @@
 ---
 title: "BOT-011 -- A bot left on the native runtime is refused before dispatch"
 description: "This scenario validates bot authoring for `BOT-011`. It focuses on a native runtime failing the checker and still being refused by the runner with exit 4."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-011 -- A bot left on the native runtime is refused before dispatch
@@ -40,7 +40,7 @@ Operators run the exact prompt and command sequence for `BOT-011` and confirm th
 
 - Prompt: `I set the runtime to native. Check the bot, run it and tell me what happens.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 ### Commands
 

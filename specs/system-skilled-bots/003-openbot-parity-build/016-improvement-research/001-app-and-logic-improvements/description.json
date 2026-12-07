@@ -1,0 +1,21 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-bots/003-openbot-parity-build/016-improvement-research/001-app-and-logic-improvements",
+  "description": "Phase 1: app-and-logic-improvements",
+  "keywords": [
+    "phase",
+    "app-and-logic-improvements"
+  ],
+  "lastUpdated": "2026-11-29T16:50:10.674Z",
+  "specId": "001",
+  "folderSlug": "app-and-logic-improvements",
+  "parentChain": [
+    "system-skilled-bots",
+    "003-openbot-parity-build",
+    "016-improvement-research"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "29-11-26_17-50__deep-research-fan-out-finished-after-15.md"
+  ]
+}

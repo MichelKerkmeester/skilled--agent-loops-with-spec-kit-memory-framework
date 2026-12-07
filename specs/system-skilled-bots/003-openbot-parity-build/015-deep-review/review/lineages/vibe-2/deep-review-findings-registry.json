@@ -1,0 +1,2368 @@
+{
+  "sessionId": "fanout-vibe-2-1795942815799-kltu0c",
+  "parentSessionId": null,
+  "generation": 1,
+  "lineageMode": "new",
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "converged",
+    "totalIterations": 13,
+    "timestamp": "2026-11-29T09:51:47.411Z"
+  },
+  "status": "COMPLETE",
+  "openFindings": [
+    {
+      "findingId": "V2-R1-P1-001",
+      "severity": "P1",
+      "title": "The delivery.ts row states one channel where the module declares five",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      "line": 74,
+      "description": "",
+      "findingClass": "docs-truth",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V2-R1-P1-002",
+      "severity": "P1",
+      "title": "The runner.ts row drops two steps from the fixed order it claims to state",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      "line": 73,
+      "description": "",
+      "findingClass": "docs-truth",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V2-R1-P1-003",
+      "severity": "P1",
+      "title": "The FILES table omits three modules, apps.ts among them",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      "line": 87,
+      "description": "",
+      "findingClass": "docs-truth",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V2-R12-P1-001",
+      "severity": "P1",
+      "title": "The playbook's 58 scenarios never exercise five shipped operator surfaces",
+      "file": ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
+      "line": 26,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 12,
+      "lastSeen": 12,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 12,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V2-R2-P1-001",
+      "severity": "P1",
+      "title": "The checker passes an apps declaration the runner will refuse",
+      "file": ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
+      "line": 265,
+      "description": "",
+      "findingClass": "cross-phase-consistency",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V2-R5-P1-001",
+      "severity": "P1",
+      "title": "The design state index still documents the Chat tab as a phase 010 placeholder",
+      "file": ".skilled/crates/bots-tui/design/mockups.md",
+      "line": 50,
+      "description": "",
+      "findingClass": "traceability",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 5,
+      "lastSeen": 5,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 5,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V2-R8-P1-001",
+      "severity": "P1",
+      "title": "The install refusal names checker-failed where the contract names the invariant",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
+      "line": 595,
+      "description": "",
+      "findingClass": "traceability",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 8,
+      "lastSeen": 8,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 8,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V2-R1-P2-001",
+      "severity": "P2",
+      "title": "The stale module count in the overview",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      "line": 15,
+      "description": "",
+      "findingClass": "docs-truth",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V2-R1-P2-002",
+      "severity": "P2",
+      "title": "The chat pre-check measures a prompt without the blocks the real dispatch adds",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/conversation.ts",
+      "line": 581,
+      "description": "",
+      "findingClass": "correctness",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V2-R2-P2-001",
+      "severity": "P2",
+      "title": "A restored tree config loses the mode it had",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/apps.ts",
+      "line": 84,
+      "description": "",
+      "findingClass": "security",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V2-R3-P2-001",
+      "severity": "P2",
+      "title": "A read cancelled at quit is classified as a timeout",
+      "file": ".skilled/crates/bots-tui/src/cli.rs",
+      "line": 277,
+      "description": "",
+      "findingClass": "correctness",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 3,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 3,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V2-R4-P2-001",
+      "severity": "P2",
+      "title": "A chat send's stderr file is world-readable in the shared temp directory",
+      "file": ".skilled/crates/bots-tui/src/cli.rs",
+      "line": 476,
+      "description": "",
+      "findingClass": "security",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 4,
+      "lastSeen": 4,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 4,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V2-R5-P2-001",
+      "severity": "P2",
+      "title": "A state-root-relative path in the runtime README is read as a repository path",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      "line": 84,
+      "description": "",
+      "findingClass": "traceability",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 5,
+      "lastSeen": 5,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 5,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V2-R6-P2-001",
+      "severity": "P2",
+      "title": "The FLAGS section lists two of the five flags the binary parses",
+      "file": ".skilled/crates/bots-tui/README.md",
+      "line": 105,
+      "description": "",
+      "findingClass": "traceability",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 6,
+      "lastSeen": 6,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 6,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V2-R7-P2-001",
+      "severity": "P2",
+      "title": "Neither crate root declares the safety attribute the style guide requires",
+      "file": ".skilled/crates/bots-tui/src/lib.rs",
+      "line": 1,
+      "description": "",
+      "findingClass": "maintainability",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "maintainability",
+      "firstSeen": 7,
+      "lastSeen": 7,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 7,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "maintainability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V2-R9-P2-001",
+      "severity": "P2",
+      "title": "The hub pins the literal word order run the bot <id>",
+      "file": ".skilled/skills/system-skilled-bots/hub-router.json",
+      "line": 59,
+      "description": "",
+      "findingClass": "maintainability",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 9,
+      "lastSeen": 9,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 9,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V2-R9-P2-003",
+      "severity": "P2",
+      "title": "The hub's stage-one vocabulary is a closed list of exact phrases",
+      "file": ".skilled/skills/system-skilled-bots/graph-metadata.json",
+      "line": 44,
+      "description": "",
+      "findingClass": "maintainability",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 9,
+      "lastSeen": 9,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 9,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    }
+  ],
+  "resolvedFindings": [
+    {
+      "findingId": "V2-R9-P1-001",
+      "severity": "P1",
+      "title": "Four capabilities the build added have no operator scenario",
+      "file": ".skilled/skills/system-skilled-bots/manual-testing-playbook/",
+      "line": null,
+      "description": "",
+      "findingClass": "traceability",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 9,
+      "lastSeen": 9,
+      "status": "resolved",
+      "transitions": [
+        {
+          "iteration": 9,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "V2-R9-P2-002",
+      "severity": "P2",
+      "title": "The shipped trigger index does not carry the crate's bots-ui trigger phrase",
+      "file": ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json",
+      "line": 1,
+      "description": "",
+      "findingClass": "maintainability",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 9,
+      "lastSeen": 9,
+      "status": "resolved",
+      "transitions": [
+        {
+          "iteration": 9,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    }
+  ],
+  "blockedStopHistory": [],
+  "terminalGates": {
+    "run": 13,
+    "stopReason": "converged",
+    "failedRequiredGateIds": []
+  },
+  "persistentSameSeverity": [],
+  "severityChanged": [],
+  "repeatedFindings": [],
+  "dimensionCoverage": {
+    "correctness": true,
+    "security": true,
+    "traceability": true,
+    "maintainability": true
+  },
+  "findingsBySeverity": {
+    "P0": 0,
+    "P1": 7,
+    "P2": 10
+  },
+  "openFindingsCount": 17,
+  "resolvedFindingsCount": 2,
+  "convergenceScore": 1,
+  "graphConvergenceScore": 0,
+  "graphDecision": null,
+  "graphBlockers": [],
+  "graphSignals": {},
+  "candidateCoverage": {
+    "covered": [
+      "argv_injection",
+      "checker_id_lost",
+      "closed_vocabulary",
+      "cross_phase_copy_drift",
+      "cross_surface_disagreement",
+      "doc_code_drift",
+      "doc_names_absent_code",
+      "doc_omits_code",
+      "docs_truth",
+      "env_allowlist",
+      "frontier:F-1-002",
+      "frontier:F-1-007",
+      "inconsistent_structure",
+      "misclassified_error",
+      "missing_crate_attribute",
+      "missing_module_header",
+      "missing_scenario",
+      "omitted_import_claim",
+      "out_of_scope_finding",
+      "path_escape",
+      "pinned_word_order",
+      "prompt_composition",
+      "refusal_reason_mismatch",
+      "second_install_path",
+      "secret_exposure",
+      "seeded_input_integrity",
+      "signal_handler_safety",
+      "stale_design_record",
+      "stale_exit_table",
+      "stale_import_claim",
+      "stale_key_table",
+      "stale_payload_shape",
+      "stale_test_shape",
+      "stale_trigger_index",
+      "temp_file_exposure",
+      "terminal_escape_injection",
+      "undocumented_unsafe",
+      "unresolved_doc_reference"
+    ],
+    "ruledOut": [
+      "argv_injection",
+      "checker_id_lost",
+      "cross_phase_copy_drift",
+      "doc_code_drift",
+      "doc_names_absent_code",
+      "doc_omits_code",
+      "env_allowlist",
+      "inconsistent_structure",
+      "misclassified_error",
+      "missing_module_header",
+      "missing_scenario",
+      "omitted_import_claim",
+      "out_of_scope_finding",
+      "path_escape",
+      "prompt_composition",
+      "second_install_path",
+      "secret_exposure",
+      "seeded_input_integrity",
+      "signal_handler_safety",
+      "stale_exit_table",
+      "stale_import_claim",
+      "stale_key_table",
+      "stale_payload_shape",
+      "stale_test_shape",
+      "terminal_escape_injection",
+      "undocumented_unsafe"
+    ],
+    "deferred": [],
+    "blocked": [],
+    "byBugClass": {
+      "docs_truth": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "prompt_composition": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "env_allowlist": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "secret_scan_path": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "worktree_keep_remove": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "secret_exposure": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "path_escape": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "cross_surface_disagreement": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "vault_backend_handling": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "misclassified_error": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3
+        ]
+      },
+      "doc_code_drift": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3
+        ]
+      },
+      "stale_payload_shape": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3
+        ]
+      },
+      "cross_phase_copy_drift": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3,
+          5
+        ]
+      },
+      "pty_smoke_release_run": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3,
+          4
+        ]
+      },
+      "argv_injection": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          4
+        ]
+      },
+      "terminal_escape_injection": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          4
+        ]
+      },
+      "temp_file_exposure": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          4
+        ]
+      },
+      "signal_handler_safety": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          4
+        ]
+      },
+      "stale_design_record": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5
+        ]
+      },
+      "unresolved_doc_reference": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5
+        ]
+      },
+      "stale_test_shape": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5
+        ]
+      },
+      "F001": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5,
+          6,
+          7
+        ]
+      },
+      "F002": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5,
+          6,
+          7
+        ]
+      },
+      "F014": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5,
+          6
+        ]
+      },
+      "F015": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "F016": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "F017": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "F018": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "F019": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "F020": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "F021": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "F022": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "F023": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "F024": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "doc_omits_code": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          6,
+          12,
+          13
+        ]
+      },
+      "doc_names_absent_code": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          6
+        ]
+      },
+      "stale_key_table": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          6
+        ]
+      },
+      "stale_exit_table": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          6
+        ]
+      },
+      "missing_crate_attribute": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          7
+        ]
+      },
+      "missing_module_header": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          7
+        ]
+      },
+      "undocumented_unsafe": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          7
+        ]
+      },
+      "refusal_reason_mismatch": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          8
+        ]
+      },
+      "checker_id_lost": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          8
+        ]
+      },
+      "second_install_path": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          8
+        ]
+      },
+      "missing_scenario": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          9,
+          12,
+          13
+        ]
+      },
+      "pinned_word_order": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          9
+        ]
+      },
+      "stale_trigger_index": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          9
+        ]
+      },
+      "closed_vocabulary": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          9
+        ]
+      },
+      "seeded_input_integrity": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          10
+        ]
+      },
+      "stale_import_claim": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          11,
+          12,
+          13
+        ]
+      },
+      "omitted_import_claim": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          11,
+          12,
+          13
+        ]
+      },
+      "inconsistent_structure": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          11,
+          12,
+          13
+        ]
+      },
+      "out_of_scope_finding": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          13
+        ]
+      },
+      "frontier:F-1-002": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          0
+        ]
+      },
+      "frontier:F-1-007": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          0
+        ]
+      }
+    }
+  },
+  "searchDebt": [],
+  "ruledOutCandidates": [
+    {
+      "iteration": 1,
+      "id": "SL-001",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts"
+      ],
+      "bugClass": "prompt_composition",
+      "disposition": "ruled_out",
+      "rationale": "The builder matches the contract on order, labels, escape and bound.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:463-508"
+      ],
+      "reason": "verified by direct read of both sides"
+    },
+    {
+      "iteration": 1,
+      "id": "SL-002",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts"
+      ],
+      "bugClass": "env_allowlist",
+      "disposition": "ruled_out",
+      "rationale": "The caller namespace is bounded to UTCP_CONFIG_FILE and SKILLED_BOT_SECRET_ keys.",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts:1515",
+        ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts:1520-1534"
+      ],
+      "reason": "verified by direct read"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-005",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/delivery.ts"
+      ],
+      "bugClass": "secret_exposure",
+      "disposition": "ruled_out",
+      "rationale": "Every path that would send checks the text form first and withholds on a hit.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:338",
+        ".skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:447-460"
+      ],
+      "reason": "verified by direct read"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-006",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/isolation.ts"
+      ],
+      "bugClass": "path_escape",
+      "disposition": "ruled_out",
+      "rationale": "Both the link path and the removal path refuse rather than proceed.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/isolation.ts:437",
+        ".skilled/skills/system-skilled-bots/runtime/lib/isolation.ts:688"
+      ],
+      "reason": "verified by direct read"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-008",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/apps.ts"
+      ],
+      "bugClass": "secret_exposure",
+      "disposition": "ruled_out",
+      "rationale": "The copy carries a path, not a value.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/apps.ts:100-106"
+      ],
+      "reason": "verified by direct read"
+    },
+    {
+      "iteration": 3,
+      "id": "SL-010",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/src/README.md",
+        ".skilled/crates/bots-tui/src/view/README.md",
+        ".skilled/crates/bots-tui/tests/README.md"
+      ],
+      "bugClass": "doc_code_drift",
+      "disposition": "ruled_out",
+      "rationale": "Every documented symbol exists in the module it is listed against.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/src/README.md:75-85",
+        ".skilled/crates/bots-tui/src/keys.rs:45"
+      ],
+      "reason": "verified by mechanical extraction and direct read"
+    },
+    {
+      "iteration": 3,
+      "id": "SL-011",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/README.md",
+        ".skilled/crates/bots-tui/src/lib.rs"
+      ],
+      "bugClass": "doc_code_drift",
+      "disposition": "ruled_out",
+      "rationale": "Every documented flag and exit code is implemented as described.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/src/lib.rs:108-114",
+        ".skilled/crates/bots-tui/src/lib.rs:178-197"
+      ],
+      "reason": "verified by direct read"
+    },
+    {
+      "iteration": 3,
+      "id": "SL-012",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/tests/fixtures/payloads",
+        ".skilled/crates/bots-tui/design"
+      ],
+      "bugClass": "cross_phase_copy_drift",
+      "disposition": "ruled_out",
+      "rationale": "The shipped copies are byte-equal to the packet sources the CI job compares.",
+      "evidenceRefs": [
+        ".github/workflows/bots-runtime.yml:186-190"
+      ],
+      "reason": "verified by diff"
+    },
+    {
+      "iteration": 3,
+      "id": "SL-013",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/src/cli.rs",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts"
+      ],
+      "bugClass": "misclassified_error",
+      "disposition": "ruled_out",
+      "rationale": "A send that parks on a decision is a successful send, and a refusal is an error.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/src/cli.rs:521-524",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:134-141"
+      ],
+      "reason": "verified by direct read"
+    },
+    {
+      "iteration": 4,
+      "id": "SL-014",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/src/cli.rs",
+        ".skilled/bin/bots.cjs"
+      ],
+      "bugClass": "argv_injection",
+      "disposition": "ruled_out",
+      "rationale": "Neither side can turn a value into a flag.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/src/cli.rs:100",
+        ".skilled/crates/bots-tui/src/cli.rs:127",
+        ".skilled/bin/bots.cjs:227"
+      ],
+      "reason": "verified by direct read of both parsers"
+    },
+    {
+      "iteration": 4,
+      "id": "SL-015",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/src/theme.rs",
+        ".skilled/crates/bots-tui/src/view"
+      ],
+      "bugClass": "terminal_escape_injection",
+      "disposition": "ruled_out",
+      "rationale": "Control characters and both bidi override ranges are replaced before any Span is built.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/src/theme.rs:257-267",
+        ".skilled/crates/bots-tui/src/view/footer.rs:78"
+      ],
+      "reason": "verified by call-site sweep"
+    },
+    {
+      "iteration": 4,
+      "id": "SL-017",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/src/terminal.rs"
+      ],
+      "bugClass": "signal_handler_safety",
+      "disposition": "ruled_out",
+      "rationale": "The handler is safe and the terminal cannot be left raw behind a stopped process.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/src/terminal.rs:194-196",
+        ".skilled/crates/bots-tui/src/terminal.rs:204"
+      ],
+      "reason": "verified by direct read"
+    },
+    {
+      "iteration": 5,
+      "id": "SL-020",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/design/mockups.md",
+        ".skilled/crates/bots-tui/design/chat-mockups.md"
+      ],
+      "bugClass": "cross_phase_copy_drift",
+      "disposition": "ruled_out",
+      "rationale": "The copies are faithful; the defect is in the source the diff propagates.",
+      "evidenceRefs": [
+        ".github/workflows/bots-runtime.yml:186-187"
+      ],
+      "reason": "verified by diff"
+    },
+    {
+      "iteration": 5,
+      "id": "SL-021",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/tests/panes/chat.rs"
+      ],
+      "bugClass": "stale_test_shape",
+      "disposition": "ruled_out",
+      "rationale": "The test encodes the current shape; the design doc is the stale side.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/tests/panes/chat.rs:32"
+      ],
+      "reason": "verified by direct read"
+    },
+    {
+      "iteration": 6,
+      "id": "SL-023",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/README.md",
+        ".skilled/crates/bots-tui/src/keys.rs"
+      ],
+      "bugClass": "stale_key_table",
+      "disposition": "ruled_out",
+      "rationale": "The key table matches the key table in the code.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/src/keys.rs:244",
+        ".skilled/crates/bots-tui/src/keys.rs:1312"
+      ],
+      "reason": "verified by direct read"
+    },
+    {
+      "iteration": 6,
+      "id": "SL-024",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/src/view/overlay.rs",
+        ".skilled/crates/bots-tui/src/keys.rs"
+      ],
+      "bugClass": "doc_names_absent_code",
+      "disposition": "ruled_out",
+      "rationale": "The nine-option cap and the digit binding agree.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/src/view/overlay.rs:145-152",
+        ".skilled/crates/bots-tui/src/keys.rs:335"
+      ],
+      "reason": "verified by direct read"
+    },
+    {
+      "iteration": 6,
+      "id": "SL-025",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/README.md",
+        ".skilled/crates/bots-tui/src/lib.rs"
+      ],
+      "bugClass": "stale_exit_table",
+      "disposition": "ruled_out",
+      "rationale": "Every documented code is one the binary returns.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/src/lib.rs:178-197",
+        ".skilled/crates/bots-tui/src/main.rs:9"
+      ],
+      "reason": "verified by direct read"
+    },
+    {
+      "iteration": 7,
+      "id": "SL-027",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/src"
+      ],
+      "bugClass": "missing_module_header",
+      "disposition": "ruled_out",
+      "rationale": "The header rule is met across the crate; the style pass fixed this half of the seeded row.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/src/lib.rs:2",
+        ".skilled/crates/bots-tui/src/main.rs:2"
+      ],
+      "reason": "verified by exact search"
+    },
+    {
+      "iteration": 7,
+      "id": "SL-028",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/src/terminal.rs",
+        ".skilled/crates/bots-tui/src/cli.rs"
+      ],
+      "bugClass": "undocumented_unsafe",
+      "disposition": "ruled_out",
+      "rationale": "Every block documents its invariant, which is the other half of the style guide rule.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/src/terminal.rs:207",
+        ".skilled/crates/bots-tui/src/cli.rs:198"
+      ],
+      "reason": "verified by direct read"
+    },
+    {
+      "iteration": 8,
+      "id": "SL-030",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs"
+      ],
+      "bugClass": "checker_id_lost",
+      "disposition": "ruled_out",
+      "rationale": "The checker side of the contract is correct.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs:300-301"
+      ],
+      "reason": "verified by direct read"
+    },
+    {
+      "iteration": 8,
+      "id": "SL-031",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/bin/bots.cjs"
+      ],
+      "bugClass": "second_install_path",
+      "disposition": "ruled_out",
+      "rationale": "There is one install path and no rewrite.",
+      "evidenceRefs": [
+        ".skilled/bin/bots.cjs:1780"
+      ],
+      "reason": "verified by exact search"
+    },
+    {
+      "iteration": 10,
+      "id": "SL-036",
+      "dimension": "traceability",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/seeded-findings.json"
+      ],
+      "bugClass": "seeded_input_integrity",
+      "disposition": "ruled_out",
+      "rationale": "The seeded input is internally consistent and every row is answerable.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/seeded-findings.json:1"
+      ],
+      "reason": "verified by direct read and count"
+    },
+    {
+      "iteration": 11,
+      "id": "SL-037",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/README.md"
+      ],
+      "bugClass": "stale_import_claim",
+      "disposition": "ruled_out",
+      "rationale": "Every claimed import exists in the module.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/README.md:45-120"
+      ],
+      "reason": "verified by mechanical extraction"
+    },
+    {
+      "iteration": 11,
+      "id": "SL-038",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib"
+      ],
+      "bugClass": "omitted_import_claim",
+      "disposition": "ruled_out",
+      "rationale": "The reverse direction is clean too.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/README.md:45-120"
+      ],
+      "reason": "verified by mechanical extraction"
+    },
+    {
+      "iteration": 11,
+      "id": "SL-039",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib"
+      ],
+      "bugClass": "inconsistent_structure",
+      "disposition": "ruled_out",
+      "rationale": "The six seams share one structure.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/isolation.ts:138-141"
+      ],
+      "reason": "verified by exact search"
+    },
+    {
+      "iteration": 12,
+      "id": "SL-041",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/bin/bots.cjs"
+      ],
+      "bugClass": "doc_omits_code",
+      "disposition": "ruled_out",
+      "rationale": "No scenario in the owning sections exercises the surface.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md:26"
+      ],
+      "reason": "verified by exact search"
+    },
+    {
+      "iteration": 12,
+      "id": "SL-042",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel.ts"
+      ],
+      "bugClass": "missing_scenario",
+      "disposition": "ruled_out",
+      "rationale": "The verb ships; the filesystem call is a different thing.",
+      "evidenceRefs": [
+        ".skilled/bin/bots.cjs:91"
+      ],
+      "reason": "verified by exact search"
+    },
+    {
+      "iteration": 12,
+      "id": "SL-043",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/bin/bots.cjs"
+      ],
+      "bugClass": "doc_omits_code",
+      "disposition": "ruled_out",
+      "rationale": "It is a first-class documented flag, not a debug surface.",
+      "evidenceRefs": [
+        ".skilled/bin/bots.cjs:140",
+        ".skilled/bin/bots.cjs:184"
+      ],
+      "reason": "verified by exact search"
+    },
+    {
+      "iteration": 13,
+      "id": "SL-045",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json"
+      ],
+      "bugClass": "out_of_scope_finding",
+      "disposition": "ruled_out",
+      "rationale": "The file is outside both scope entries, so the finding is out of scope.",
+      "evidenceRefs": [
+        "deep-review-config.json:1"
+      ],
+      "reason": "verified by exact search"
+    },
+    {
+      "iteration": 13,
+      "id": "SL-046",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/graph-metadata.json"
+      ],
+      "bugClass": "doc_omits_code",
+      "disposition": "ruled_out",
+      "rationale": "The declaration is missing, not stale, which is a different owner from the index the finding cited.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/graph-metadata.json:1"
+      ],
+      "reason": "verified by exact search"
+    },
+    {
+      "iteration": 13,
+      "id": "SL-047",
+      "dimension": "traceability",
+      "targetRefs": [
+        "deep-review-findings-registry.json"
+      ],
+      "bugClass": "out_of_scope_finding",
+      "disposition": "ruled_out",
+      "rationale": "The other 12 files are all in scope.",
+      "evidenceRefs": [
+        "deep-review-findings-registry.json:1"
+      ],
+      "reason": "verified by exact search"
+    }
+  ],
+  "cleanSearchProof": [
+    {
+      "iteration": 1,
+      "id": "SL-001",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts"
+      ],
+      "bugClass": "prompt_composition",
+      "disposition": "ruled_out",
+      "rationale": "The builder matches the contract on order, labels, escape and bound.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:463-508"
+      ],
+      "proof": "verified by direct read of both sides"
+    },
+    {
+      "iteration": 1,
+      "id": "SL-002",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts"
+      ],
+      "bugClass": "env_allowlist",
+      "disposition": "ruled_out",
+      "rationale": "The caller namespace is bounded to UTCP_CONFIG_FILE and SKILLED_BOT_SECRET_ keys.",
+      "evidenceRefs": [
+        ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts:1515",
+        ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts:1520-1534"
+      ],
+      "proof": "verified by direct read"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-005",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/delivery.ts"
+      ],
+      "bugClass": "secret_exposure",
+      "disposition": "ruled_out",
+      "rationale": "Every path that would send checks the text form first and withholds on a hit.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:338",
+        ".skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:447-460"
+      ],
+      "proof": "verified by direct read"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-006",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/isolation.ts"
+      ],
+      "bugClass": "path_escape",
+      "disposition": "ruled_out",
+      "rationale": "Both the link path and the removal path refuse rather than proceed.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/isolation.ts:437",
+        ".skilled/skills/system-skilled-bots/runtime/lib/isolation.ts:688"
+      ],
+      "proof": "verified by direct read"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-008",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/apps.ts"
+      ],
+      "bugClass": "secret_exposure",
+      "disposition": "ruled_out",
+      "rationale": "The copy carries a path, not a value.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/apps.ts:100-106"
+      ],
+      "proof": "verified by direct read"
+    },
+    {
+      "iteration": 3,
+      "id": "SL-010",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/src/README.md",
+        ".skilled/crates/bots-tui/src/view/README.md",
+        ".skilled/crates/bots-tui/tests/README.md"
+      ],
+      "bugClass": "doc_code_drift",
+      "disposition": "ruled_out",
+      "rationale": "Every documented symbol exists in the module it is listed against.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/src/README.md:75-85",
+        ".skilled/crates/bots-tui/src/keys.rs:45"
+      ],
+      "proof": "verified by mechanical extraction and direct read"
+    },
+    {
+      "iteration": 3,
+      "id": "SL-011",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/README.md",
+        ".skilled/crates/bots-tui/src/lib.rs"
+      ],
+      "bugClass": "doc_code_drift",
+      "disposition": "ruled_out",
+      "rationale": "Every documented flag and exit code is implemented as described.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/src/lib.rs:108-114",
+        ".skilled/crates/bots-tui/src/lib.rs:178-197"
+      ],
+      "proof": "verified by direct read"
+    },
+    {
+      "iteration": 3,
+      "id": "SL-012",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/tests/fixtures/payloads",
+        ".skilled/crates/bots-tui/design"
+      ],
+      "bugClass": "cross_phase_copy_drift",
+      "disposition": "ruled_out",
+      "rationale": "The shipped copies are byte-equal to the packet sources the CI job compares.",
+      "evidenceRefs": [
+        ".github/workflows/bots-runtime.yml:186-190"
+      ],
+      "proof": "verified by diff"
+    },
+    {
+      "iteration": 3,
+      "id": "SL-013",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/src/cli.rs",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts"
+      ],
+      "bugClass": "misclassified_error",
+      "disposition": "ruled_out",
+      "rationale": "A send that parks on a decision is a successful send, and a refusal is an error.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/src/cli.rs:521-524",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:134-141"
+      ],
+      "proof": "verified by direct read"
+    },
+    {
+      "iteration": 4,
+      "id": "SL-014",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/src/cli.rs",
+        ".skilled/bin/bots.cjs"
+      ],
+      "bugClass": "argv_injection",
+      "disposition": "ruled_out",
+      "rationale": "Neither side can turn a value into a flag.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/src/cli.rs:100",
+        ".skilled/crates/bots-tui/src/cli.rs:127",
+        ".skilled/bin/bots.cjs:227"
+      ],
+      "proof": "verified by direct read of both parsers"
+    },
+    {
+      "iteration": 4,
+      "id": "SL-015",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/src/theme.rs",
+        ".skilled/crates/bots-tui/src/view"
+      ],
+      "bugClass": "terminal_escape_injection",
+      "disposition": "ruled_out",
+      "rationale": "Control characters and both bidi override ranges are replaced before any Span is built.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/src/theme.rs:257-267",
+        ".skilled/crates/bots-tui/src/view/footer.rs:78"
+      ],
+      "proof": "verified by call-site sweep"
+    },
+    {
+      "iteration": 4,
+      "id": "SL-017",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/src/terminal.rs"
+      ],
+      "bugClass": "signal_handler_safety",
+      "disposition": "ruled_out",
+      "rationale": "The handler is safe and the terminal cannot be left raw behind a stopped process.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/src/terminal.rs:194-196",
+        ".skilled/crates/bots-tui/src/terminal.rs:204"
+      ],
+      "proof": "verified by direct read"
+    },
+    {
+      "iteration": 5,
+      "id": "SL-020",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/design/mockups.md",
+        ".skilled/crates/bots-tui/design/chat-mockups.md"
+      ],
+      "bugClass": "cross_phase_copy_drift",
+      "disposition": "ruled_out",
+      "rationale": "The copies are faithful; the defect is in the source the diff propagates.",
+      "evidenceRefs": [
+        ".github/workflows/bots-runtime.yml:186-187"
+      ],
+      "proof": "verified by diff"
+    },
+    {
+      "iteration": 5,
+      "id": "SL-021",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/tests/panes/chat.rs"
+      ],
+      "bugClass": "stale_test_shape",
+      "disposition": "ruled_out",
+      "rationale": "The test encodes the current shape; the design doc is the stale side.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/tests/panes/chat.rs:32"
+      ],
+      "proof": "verified by direct read"
+    },
+    {
+      "iteration": 6,
+      "id": "SL-023",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/README.md",
+        ".skilled/crates/bots-tui/src/keys.rs"
+      ],
+      "bugClass": "stale_key_table",
+      "disposition": "ruled_out",
+      "rationale": "The key table matches the key table in the code.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/src/keys.rs:244",
+        ".skilled/crates/bots-tui/src/keys.rs:1312"
+      ],
+      "proof": "verified by direct read"
+    },
+    {
+      "iteration": 6,
+      "id": "SL-024",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/src/view/overlay.rs",
+        ".skilled/crates/bots-tui/src/keys.rs"
+      ],
+      "bugClass": "doc_names_absent_code",
+      "disposition": "ruled_out",
+      "rationale": "The nine-option cap and the digit binding agree.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/src/view/overlay.rs:145-152",
+        ".skilled/crates/bots-tui/src/keys.rs:335"
+      ],
+      "proof": "verified by direct read"
+    },
+    {
+      "iteration": 6,
+      "id": "SL-025",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/README.md",
+        ".skilled/crates/bots-tui/src/lib.rs"
+      ],
+      "bugClass": "stale_exit_table",
+      "disposition": "ruled_out",
+      "rationale": "Every documented code is one the binary returns.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/src/lib.rs:178-197",
+        ".skilled/crates/bots-tui/src/main.rs:9"
+      ],
+      "proof": "verified by direct read"
+    },
+    {
+      "iteration": 7,
+      "id": "SL-027",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/src"
+      ],
+      "bugClass": "missing_module_header",
+      "disposition": "ruled_out",
+      "rationale": "The header rule is met across the crate; the style pass fixed this half of the seeded row.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/src/lib.rs:2",
+        ".skilled/crates/bots-tui/src/main.rs:2"
+      ],
+      "proof": "verified by exact search"
+    },
+    {
+      "iteration": 7,
+      "id": "SL-028",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/src/terminal.rs",
+        ".skilled/crates/bots-tui/src/cli.rs"
+      ],
+      "bugClass": "undocumented_unsafe",
+      "disposition": "ruled_out",
+      "rationale": "Every block documents its invariant, which is the other half of the style guide rule.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/src/terminal.rs:207",
+        ".skilled/crates/bots-tui/src/cli.rs:198"
+      ],
+      "proof": "verified by direct read"
+    },
+    {
+      "iteration": 8,
+      "id": "SL-030",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs"
+      ],
+      "bugClass": "checker_id_lost",
+      "disposition": "ruled_out",
+      "rationale": "The checker side of the contract is correct.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs:300-301"
+      ],
+      "proof": "verified by direct read"
+    },
+    {
+      "iteration": 8,
+      "id": "SL-031",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/bin/bots.cjs"
+      ],
+      "bugClass": "second_install_path",
+      "disposition": "ruled_out",
+      "rationale": "There is one install path and no rewrite.",
+      "evidenceRefs": [
+        ".skilled/bin/bots.cjs:1780"
+      ],
+      "proof": "verified by exact search"
+    },
+    {
+      "iteration": 10,
+      "id": "SL-036",
+      "dimension": "traceability",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/seeded-findings.json"
+      ],
+      "bugClass": "seeded_input_integrity",
+      "disposition": "ruled_out",
+      "rationale": "The seeded input is internally consistent and every row is answerable.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/seeded-findings.json:1"
+      ],
+      "proof": "verified by direct read and count"
+    },
+    {
+      "iteration": 11,
+      "id": "SL-037",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/README.md"
+      ],
+      "bugClass": "stale_import_claim",
+      "disposition": "ruled_out",
+      "rationale": "Every claimed import exists in the module.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/README.md:45-120"
+      ],
+      "proof": "verified by mechanical extraction"
+    },
+    {
+      "iteration": 11,
+      "id": "SL-038",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib"
+      ],
+      "bugClass": "omitted_import_claim",
+      "disposition": "ruled_out",
+      "rationale": "The reverse direction is clean too.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/README.md:45-120"
+      ],
+      "proof": "verified by mechanical extraction"
+    },
+    {
+      "iteration": 11,
+      "id": "SL-039",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib"
+      ],
+      "bugClass": "inconsistent_structure",
+      "disposition": "ruled_out",
+      "rationale": "The six seams share one structure.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/isolation.ts:138-141"
+      ],
+      "proof": "verified by exact search"
+    },
+    {
+      "iteration": 12,
+      "id": "SL-041",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/bin/bots.cjs"
+      ],
+      "bugClass": "doc_omits_code",
+      "disposition": "ruled_out",
+      "rationale": "No scenario in the owning sections exercises the surface.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md:26"
+      ],
+      "proof": "verified by exact search"
+    },
+    {
+      "iteration": 12,
+      "id": "SL-042",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel.ts"
+      ],
+      "bugClass": "missing_scenario",
+      "disposition": "ruled_out",
+      "rationale": "The verb ships; the filesystem call is a different thing.",
+      "evidenceRefs": [
+        ".skilled/bin/bots.cjs:91"
+      ],
+      "proof": "verified by exact search"
+    },
+    {
+      "iteration": 12,
+      "id": "SL-043",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/bin/bots.cjs"
+      ],
+      "bugClass": "doc_omits_code",
+      "disposition": "ruled_out",
+      "rationale": "It is a first-class documented flag, not a debug surface.",
+      "evidenceRefs": [
+        ".skilled/bin/bots.cjs:140",
+        ".skilled/bin/bots.cjs:184"
+      ],
+      "proof": "verified by exact search"
+    },
+    {
+      "iteration": 13,
+      "id": "SL-045",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json"
+      ],
+      "bugClass": "out_of_scope_finding",
+      "disposition": "ruled_out",
+      "rationale": "The file is outside both scope entries, so the finding is out of scope.",
+      "evidenceRefs": [
+        "deep-review-config.json:1"
+      ],
+      "proof": "verified by exact search"
+    },
+    {
+      "iteration": 13,
+      "id": "SL-046",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/graph-metadata.json"
+      ],
+      "bugClass": "doc_omits_code",
+      "disposition": "ruled_out",
+      "rationale": "The declaration is missing, not stale, which is a different owner from the index the finding cited.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/graph-metadata.json:1"
+      ],
+      "proof": "verified by exact search"
+    },
+    {
+      "iteration": 13,
+      "id": "SL-047",
+      "dimension": "traceability",
+      "targetRefs": [
+        "deep-review-findings-registry.json"
+      ],
+      "bugClass": "out_of_scope_finding",
+      "disposition": "ruled_out",
+      "rationale": "The other 12 files are all in scope.",
+      "evidenceRefs": [
+        "deep-review-findings-registry.json:1"
+      ],
+      "proof": "verified by exact search"
+    }
+  ],
+  "searchCoverage": {
+    "requiredBugClasses": [
+      "stale_import_claim",
+      "omitted_import_claim",
+      "inconsistent_structure"
+    ],
+    "covered": [
+      "stale_import_claim",
+      "omitted_import_claim",
+      "inconsistent_structure",
+      "missing_scenario",
+      "doc_omits_code",
+      "out_of_scope_finding"
+    ],
+    "ruledOut": [
+      "stale_import_claim",
+      "omitted_import_claim",
+      "inconsistent_structure"
+    ],
+    "deferred": [],
+    "blocked": [],
+    "graphCoverageMode": "graphless_fallback"
+  },
+  "frontier": {
+    "nodes": [
+      {
+        "nodeId": "F-1-002",
+        "parentId": "root",
+        "depth": 1,
+        "scope": [
+          ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/apps.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/posture.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/isolation.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/delivery.ts",
+          ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts",
+          "specs/system-skilled-bots/003-openbot-parity-build/contracts/prompt-sections.md"
+        ],
+        "question": "Do the runner, dispatch, apps, posture, isolation and delivery seams compose the per-phase blocks in the order contracts/prompt-sections.md fixes, keep secrets out of output and the checkout, and pass keys through the deep-loop executor audit gate safely?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 0,
+        "coveredDimensions": [
+          "correctness",
+          "security",
+          "traceability",
+          "maintainability"
+        ],
+        "nextDimension": null,
+        "visits": 4
+      },
+      {
+        "nodeId": "F-1-007",
+        "parentId": "root",
+        "depth": 1,
+        "scope": [
+          ".skilled/crates/bots-tui"
+        ],
+        "question": "Does the terminal screen crate bots-tui read the CLI contracts it consumes correctly, handle a closed stdout and a dead child safely, and keep its tests asserting the shapes the CLI now prints?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 0,
+        "coveredDimensions": [
+          "correctness",
+          "security",
+          "traceability",
+          "maintainability"
+        ],
+        "nextDimension": null,
+        "visits": 4
+      }
+    ],
+    "stats": {
+      "total": 2,
+      "open": 0,
+      "active": 0,
+      "answered": 2,
+      "blocked": 0,
+      "exhausted": 0,
+      "abstained": 0,
+      "pruned": 0
+    },
+    "budget": {
+      "depth1": {
+        "allotted": 12,
+        "spent": 8
+      },
+      "depth2": {
+        "allotted": 12.4,
+        "spent": 0
+      },
+      "depth3": {
+        "allotted": 16,
+        "spent": 0
+      }
+    },
+    "activeNodeId": null,
+    "activeNextDimension": null
+  },
+  "traceability": {
+    "summary": {
+      "required": 2,
+      "executed": 2,
+      "pass": 2,
+      "partial": 0,
+      "fail": 0,
+      "blocked": 0,
+      "notApplicable": 0,
+      "gatingFailures": 0
+    },
+    "results": [
+      {
+        "applicable": true,
+        "evidence": [
+          "deep-review-config.json:1",
+          "deep-review-findings-registry.json:1"
+        ],
+        "gateClass": "hard",
+        "protocolId": "spec_code",
+        "status": "pass",
+        "summary": "Every active finding's cited file resolves inside the declared scope after V2-R9-P2-002 is resolved: 17 rows across 12 files, all under reviewScopeFiles or the review target."
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          "specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/seeded-findings.json:1"
+        ],
+        "gateClass": "hard",
+        "protocolId": "checklist_evidence",
+        "status": "pass",
+        "summary": "All 24 seeded rows remain answered. This iteration adds no seeded row and reverses none."
+      }
+    ],
+    "unfinishedCoreProtocols": []
+  },
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": ""
+  },
+  "fieldWarnings": [],
+  "corruptionWarnings": []
+}

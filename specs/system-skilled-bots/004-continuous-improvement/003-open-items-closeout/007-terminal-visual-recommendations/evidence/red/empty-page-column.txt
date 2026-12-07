@@ -1,0 +1,5 @@
+thread 'vr_08_empty_panes_start_where_the_first_row_would' (286731042) panicked at tests/panes.rs:1068:5:
+assertion `left == right` failed: Activity, empty starts "No items yet" away from the pane's first text column: " │  No items yet                                                              │ "
+  left: 4
+ right: 3
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

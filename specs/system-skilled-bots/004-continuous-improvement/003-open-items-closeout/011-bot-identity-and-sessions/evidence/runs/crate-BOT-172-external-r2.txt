@@ -1,0 +1,50 @@
+## Verdict: **PASS** (BOT-172, one run, `VARIANT=external`)
+
+Method: detached tmux on socket `c011r2-172-external`, clean env (`env -i`), screen at 140x30. The block ran to the screen prompt, then all three turns were driven with `send-keys` and captured.
+
+Setup facts from `final.txt`:
+- `    Finished \`release\` profile [optimized] target(s) in 0.08s` / `exit=0`
+- `world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.Lng50SXWQs`
+- `enable pb-chat: exit=0`, `enable pb-hal: exit=0`, `enable pb-plain: exit=0`
+- `chat: exit=0`
+- World removed with `clean-path.sh` (exit 0, path gone), tmux server gone, scenario cleanup block not run.
+
+### Turn 1, pane title: SEEN (`turn-1c.txt` line 2)
+```
+╭─ Bots 3 ───────────────────╮ ╭─ helper · Plan the release notes for Friday · 2 messages ───────────────────────────────────────────────╮
+```
+Observation, not a graded failure: the very first frame (`poll.txt`, the frame that held `1 Activity`) read `helper · 2 messages` with no conversation title; the next read cycle filled it and it stayed full for every later capture. This is not the triage symptom ("the list read never landed"), the list read did land, one read cycle later.
+
+### Turn 2, turns and composer: SEEN (`turn-2.txt`)
+```
+ │     Run ended 11s ago      │ │   michelkerkmeester → helper · now                                                                      │
+ │                            │ │   helper · now                                                                                          │
+ │                            │ │ ───────────────────────────────────────────────────────────────────────────────────────────── helper ── │
+ │                            │ │ ❯   Message helper                                                                                      │
+```
+Human facts line ends `→ helper`, bot facts line starts `helper ·`, composer top rule names `helper`. `grep -c pb-chat turn-2.txt` returned `0`.
+
+### Turn 3, fields: SEEN (`turn-3.txt`, after `Esc`, 1s, `d`)
+```
+ │                            │  conversation  pb-chat
+ │                            │  title         Plan the release notes for Friday
+ │                            │  default bot   helper (pb-chat)
+ │                            │  messages      2
+ │                            │  last reply    helper · 08:15
+ │                            │  run           20261206T081530Z-07cd7cb5
+```
+
+### External variant: a real run and reply landed
+From `final.txt`: `· helper · working…`, `[executor-audit] child stdout 149 bytes, not echoed`, then
+`helper › I'd draft Friday's release notes from your merged changes` (the model then used a dash character, which I do not reproduce), `…share the changelog or PR list and I'll outline highlights, fixes, and breaking changes.` The screen independently shows the run landed: `Run ended …`, `run 20261206T081530Z-07cd7cb5`, `last reply helper · 08:15` (08:15Z, 09:15 local). Not the stub: the external launcher puts no stub dir on PATH and the bot ran `cli-pi`.
+
+### Other observations
+1. Exit path: single `Ctrl+D` did not exit from list mode, from typing mode, or as a raw `0x04`; two `Ctrl+D` presses 0.3 s apart exited the TUI, and the next `Ctrl+D` ended the shell. Evidence: `list-panes` showed `0 6048 bash` after the pair, and `capture-pane` went blank.
+2. pi printed `Warning: No models match pattern "opencode-go/hy4-flash-free"` and a `No project session found … creating a new session` warning before answering. Not a blocker (variant wording is not graded), but it names a mismatch in the inherited pi config.
+3. The reply ran well past "one short sentence"; wording is not graded.
+4. I edited no repository file. The `M` entries in `git status` predate this run (mtimes 09:13:02, run started 09:15:23); the scenario diff is the pre-existing addition of the `Esc` step in Turn 3, which I followed.
+
+### Files in `/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/c011/172-external-r2-run`
+`block.sh`, `poll.txt`, `turn-1.txt`, `turn-1b.txt`, `turn-1c.txt`, `turn-2.txt`, `turn-3a-esc.txt`, `turn-3.txt`, `final-1.txt`, `final-2.txt`, `final-3.txt`, `final-4.txt`, `final-5.txt`, `final.txt`
+
+Nothing is blocked on the operator. If useful, the packet could carry two observations forward: the one-read-cycle title fill on open, and the double `Ctrl+D` needed to leave the screen.

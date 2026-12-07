@@ -1,0 +1,17 @@
+test column::below_107_columns_no_column_draws ... ok
+test column::from_107_columns_the_compact_column_draws ... FAILED
+test column::every_defined_bot_is_listed_and_a_new_one_stands_last ... FAILED
+
+failures:
+--
+thread 'column::from_107_columns_the_compact_column_draws' (289126613) panicked at tests/panes/column.rs:46:9:
+assertion `left == right` failed: 107: [
+    " bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                         read 0s ago ",
+--
+thread 'column::every_defined_bot_is_listed_and_a_new_one_stands_last' (289126612) panicked at tests/panes/column.rs:78:5:
+[
+    " bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                          read 0s ago ",
+--
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 135 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `--test panes`

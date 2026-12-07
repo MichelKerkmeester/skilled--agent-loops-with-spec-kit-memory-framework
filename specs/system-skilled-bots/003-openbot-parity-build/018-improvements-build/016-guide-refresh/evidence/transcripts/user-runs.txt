@@ -1,0 +1,9 @@
+# setup: mkdir -p bots/digest
+# setup: printf -- '---\nid: digest\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\n---\nSummarize the commits merged since the last run.\n' > bots/digest/BOT.md
+# setup: pbots run digest
+[executor-audit] child stdout 10 bytes, not echoed
+bots: digest run 20261202T172120Z-a47861b1 completed
+$ bots runs
+# ran: pbots runs
+2026-12-02T17:21:20.313Z	local/bots-guide	digest	20261202T172120Z-a47861b1	converged	duration 0m	cost -
+exit=0

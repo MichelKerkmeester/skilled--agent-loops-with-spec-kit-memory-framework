@@ -1,0 +1,36 @@
+{
+  "name": "artifact-hand-off",
+  "version": "1.0.0.0",
+  "summary": "A queue bot gated by a precheck on a file another bot or script writes, so one bot's output starts the next bot's work.",
+  "parameters": [
+    {
+      "name": "bot_id",
+      "prompt": "Bot id: lowercase letters, digits and hyphens",
+      "required": true
+    },
+    {
+      "name": "artifact_path",
+      "prompt": "The file the earlier step writes, relative to the repository root",
+      "required": false
+    },
+    {
+      "name": "output_path",
+      "prompt": "The file this bot writes, relative to the repository root",
+      "required": false
+    }
+  ],
+  "defaults": {
+    "artifact_path": "notes/collected.md",
+    "output_path": "notes/weekly-update.md"
+  },
+  "samples": {
+    "bot_id": "artifact-hand-off",
+    "artifact_path": "notes/collected.md",
+    "output_path": "notes/weekly-update.md"
+  },
+  "commands": [
+    "bots run {{bot_id}}",
+    "bots enqueue {{bot_id}} --source hand-off --key \"$(date +%F)\"",
+    "bots drain"
+  ]
+}

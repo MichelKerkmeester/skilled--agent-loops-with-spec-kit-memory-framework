@@ -1,0 +1,116 @@
+
+ RUN  v4.1.12 /Users/michelkerkmeester/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/system-skilled-bots/runtime
+
+ ❯ |process| tests/systemd-backend.vitest.ts (13 tests | 4 failed) 527ms
+     × maps every launchd calendar key, with Sunday as 0 or 7 and an absent key as every value 2ms
+     × fires on either day field when a cron schedule restricts both, as cron and launchd do 1ms
+     × keeps Persistent=true for a calendar timer only, since systemd ignores it on an interval timer 1ms
+     × refuses a control character in any value it would write into a unit 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |process| tests/systemd-backend.vitest.ts > systemd unit rendering > maps every launchd calendar key, with Sunday as 0 or 7 and an absent key as every value
+AssertionError: expected '*-*-* *:05:00' to deeply equal [ '*-*-* *:05:00' ]
+
+- Expected:
+[
+  "*-*-* *:05:00",
+]
+
++ Received:
+"*-*-* *:05:00"
+
+ ❯ tests/systemd-backend.vitest.ts:93:46
+     91|
+     92|   it('maps every launchd calendar key, with Sunday as 0 or 7 and an ab…
+     93|     expect(systemdOnCalendar({ Minute: 5 })).toEqual(['*-*-* *:05:00']…
+       |                                              ^
+     94|     expect(systemdOnCalendar({ Weekday: 0, Hour: 7, Minute: 0 })).toEq…
+     95|     expect(systemdOnCalendar({ Weekday: 7, Hour: 7, Minute: 0 })).toEq…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |process| tests/systemd-backend.vitest.ts > systemd unit rendering > fires on either day field when a cron schedule restricts both, as cron and launchd do
+AssertionError: expected [ 'Mon *-*-01 09:00:00' ] to deeply equal [ 'Mon *-*-* 09:00:00', …(1) ]
+
+- Expected
++ Received
+
+  [
+-   "Mon *-*-* 09:00:00",
+-   "*-*-01 09:00:00",
++   "Mon *-*-01 09:00:00",
+  ]
+
+ ❯ tests/systemd-backend.vitest.ts:109:36
+    107|       return timer.split('\n').filter((line) => line.startsWith('OnCal…
+    108|     };
+    109|     expect(calendars('0 9 1 * 1')).toEqual(['Mon *-*-* 09:00:00', '*-*…
+       |                                    ^
+    110|     expect(calendars('0 0 13 * 5')).toEqual(['Fri *-*-* 00:00:00', '*-…
+    111|     expect(calendars('30 6 1,15 * 1')).toEqual(['Mon *-*-* 06:30:00', …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |process| tests/systemd-backend.vitest.ts > systemd unit rendering > keeps Persistent=true for a calendar timer only, since systemd ignores it on an interval timer
+AssertionError: expected '# Rendered by skilled bots from com.s…' not to contain 'Persistent='
+
+- Expected
++ Received
+
+- Persistent=
++ # Rendered by skilled bots from com.skilled.bots.acme-tool.digest.0.plist. Change it with bots schedule install, never by hand.
++ [Unit]
++ Description=skilled bots schedule com.skilled.bots.acme-tool.digest.0
++
++ [Timer]
++ OnActiveSec=900s
++ OnUnitActiveSec=900s
++ Persistent=true
++ Unit=com.skilled.bots.acme-tool.digest.0.service
++
++ [Install]
++ WantedBy=timers.target
++
+
+ ❯ tests/systemd-backend.vitest.ts:119:76
+    117|   it('keeps Persistent=true for a calendar timer only, since systemd i…
+    118|     const plist = must(renderBotPlist({ ...FIXED, label: LABEL, botId:…
+    119|     expect(must(renderSystemdUnits(must(parsePlistXml(plist)))).timer)…
+       |                                                                            ^
+    120|     expect(golden('bot.timer')).toContain('Persistent=true');
+    121|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |process| tests/systemd-backend.vitest.ts > systemd unit rendering > refuses a control character in any value it would write into a unit
+AssertionError: expected { ok: true, value: { …(4) } } to match object { ok: false, …(2) }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "detail": "WorkingDirectory",
+-   "ok": false,
+-   "reason": "systemd-job-invalid",
++   "ok": true,
+  }
+
+ ❯ tests/systemd-backend.vitest.ts:125:92
+    123|   it('refuses a control character in any value it would write into a u…
+    124|     const base = { Label: LABEL, ProgramArguments: ['/usr/bin/node', '…
+    125|     expect(renderSystemdUnits({ ...base, WorkingDirectory: '/home/ada/…
+       |                                                                                            ^
+    126|     expect(renderSystemdUnits({ ...base, ProgramArguments: ['/usr/bin/…
+    127|     expect(renderSystemdUnits({ ...base, EnvironmentVariables: { HOME:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 9 passed (13)
+   Start at  08:45:05
+   Duration  775ms (transform 132ms, setup 0ms, import 194ms, tests 527ms, environment 0ms)
+
+exit=1

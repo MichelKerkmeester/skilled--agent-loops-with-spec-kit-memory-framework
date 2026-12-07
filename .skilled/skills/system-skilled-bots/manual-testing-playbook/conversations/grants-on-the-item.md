@@ -1,7 +1,7 @@
 ---
 title: "BOT-030 -- The grant rides on the item, on the inbox line and on the resumed run"
 description: "This scenario proves that a parked item carries a `grants` object with its action kind, its rung and a null scope, that `bots inbox` prints that grant on the item's own line, that `bots inbox --json` carries the same object, and that an item written before the grant existed reads with `grants: null`."
-version: 1.0.0.0
+version: 1.0.2.0
 ---
 
 # BOT-030 -- The grant rides on the item, on the inbox line and on the resumed run
@@ -12,7 +12,7 @@ This document is the execution contract for `BOT-030`. It names the verbs, the r
 
 ## 1. OVERVIEW
 
-The operator parks one question and reads it three ways: the plain inbox line, the JSON inbox and the item file. The grant is present in all three and its scope is null while the item is open. The operator then copies the item without its `grants` key to stand in for an item written before this phase, and the inbox still lists it. The answer closes the loop, and the resumed run's record carries the same grant.
+The operator parks one question and reads it three ways: the plain inbox line, the JSON inbox and the item file. The grant is present in all three and its scope is null while the item is open. The operator then copies the item without its `grants` key, and past its expiry so it holds no bot, to stand in for an item written before this phase, and the inbox still lists it. The answer closes the loop, and the resumed run's record carries the same grant.
 
 ### Why This Matters
 
@@ -38,7 +38,7 @@ A grant that lives only in the run record cannot be read before the run happens,
 
 - Prompt: `Before I answer my bot, show me what kind of action it is asking about. Then show me the same thing after I answer.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. `STUB:decide=` makes it print the decision marker, and each `STUB:option=` adds one choice.
 
@@ -63,7 +63,8 @@ git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playboo
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook commit -q --no-verify -m "bot world"
 pbots() { HOME="$W/acct" PATH="$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" "$NODE" "$BOTS_CLI" "$@" --repo "$W/checkout" --skilled-tree "$W/skilled"; }
 records() { "$NODE" -e 'const fs=require("fs"),p=require("path");for(const d of process.argv.slice(1))for(const f of fs.readdirSync(d)){const r=JSON.parse(fs.readFileSync(p.join(d,f),"utf8"));console.log([r.identity.runId,r.identity.botId,r.exit.reason,JSON.stringify(r.request&&r.request.grant||null)].join(" | "))}' "$W"/state/*/records; }
-grants() { "$NODE" -e 'const fs=require("fs"),p=require("path");const d=process.argv[1];for(const f of fs.readdirSync(d)){if(!f.endsWith(".json"))continue;const i=JSON.parse(fs.readFileSync(p.join(d,f),"utf8"));console.log([i.id,String(i.state),JSON.stringify(i.grants??null)].join(" | "))}' "$W"/state/*/needs-you; }
+grants() { "$NODE" -e 'const fs=require("fs"),p=require("path");const d=process.argv[1];for(const f of fs.readdirSync(d)){if(!f.endsWith(".json"))continue;const i=JSON.parse(fs.readFileSync(p.join(d,f),"utf8"));const s=i.answer!==null?"answered":(Date.now()>=Date.parse(i.expiresAt)?"expired":"open");console.log([i.id,s,JSON.stringify(i.grants??null)].join(" | "))}' "$W"/state/*/needs-you; }
+pbots enable pb-ask >/dev/null 2>&1
 # 3. Turn 1: park the question.
 pbots chat pb-ask --message "Prepare the release notes."; echo "exit=$?"
 ITEM="$(ls -tr "$W"/state/*/needs-you | tail -1 | sed 's/\.json$//')" && echo "item: $ITEM"
@@ -72,7 +73,7 @@ pbots inbox; echo "exit=$?"
 # 5. Turn 3: read the JSON inbox row.
 pbots inbox --json; echo "exit=$?"
 # 6. Turn 4: stand in for an item written before the grant existed.
-"$NODE" -e 'const fs=require("fs");const [src,dst]=process.argv.slice(1);const i=JSON.parse(fs.readFileSync(src,"utf8"));delete i.grants;i.id=i.id+"-legacy";fs.writeFileSync(dst,JSON.stringify(i,null,2)+"\n")' "$ITEM.json" "$W/state/local%2Fbots-playbook/needs-you/legacy-item.json"
+"$NODE" -e 'const fs=require("fs"),p=require("path");const [src,dir]=process.argv.slice(1);const i=JSON.parse(fs.readFileSync(src,"utf8"));delete i.grants;i.id=i.id+"-legacy";i.runId=i.id;i.expiresAt=new Date(Date.now()-60000).toISOString();fs.writeFileSync(p.join(dir,i.id+".json"),JSON.stringify(i,null,2)+"\n")' "$W"/state/*/needs-you/"$ITEM.json" "$W"/state/*/needs-you
 pbots inbox --json; echo "exit=$?"
 grants
 # 7. Turn 5: answer the open item.
@@ -88,11 +89,11 @@ rm -rf "$W" && unset -f pbots records grants
 
 ### Turn 1 -- the question parks
 
-- Expected: `bots: pb-ask run <run id> is waiting on a decision: item <item id>. See bots inbox.` and `exit=5`.
+- Expected: `pb-ask › needs you: <question> (item <item id>)` and then `bots: answer it with: bots answer <item id> <text>`, with `exit=5`.
 
 ### Turn 2 -- the plain line carries the grant
 
-- Expected: one `open` line naming `pb-ask`, the question and both options, and on that same line the action kind, the rung and `-` where the scope would sit.
+- Expected: one `open` line whose fields are the state, the item id, `pb-ask`, the action kind, the rung and `-` where the scope would sit, with the question and both options on the tab-indented lines below it.
 - Expected: `exit=0`.
 
 ### Turn 3 -- the JSON row carries the same grant
@@ -103,12 +104,12 @@ rm -rf "$W" && unset -f pbots records grants
 ### Turn 4 -- an item without the key still lists
 
 - Expected: the JSON inbox now holds two rows, and the row whose id ends `-legacy` carries `grants` reading `null`.
-- Expected: the `grants` helper prints two lines, the second ending in `null`, and neither command fails.
+- Expected: the `grants` helper prints two lines, the one whose id ends `-legacy` reading `expired` and ending in `null`, and neither command fails.
 
 ### Turn 5 -- the answer fills the grant
 
 - Expected: `bots: item <item id> answered; resume request <request id> enqueued` and `exit=0`.
-- Expected: the `grants` helper now prints `"scope":"once"` with a `grantedBy` naming the operator and a `grantedAt` timestamp for the open item, and `null` for the legacy item.
+- Expected: the `grants` helper now prints `"scope":"once"` with a `grantedBy` naming the operator and a `grantedAt` timestamp for the answered item, and `null` for the legacy item.
 
 ### Turn 6 -- the resume runs
 
@@ -116,19 +117,19 @@ rm -rf "$W" && unset -f pbots records grants
 
 ### Turn 7 -- the run record agrees with the item
 
-- Expected: one record line ending in a `request.grant` object whose `itemId` is the parked item's id, whose `kind` equals the item's `grants.kind`, whose `scope` is `once` and whose `by` names the operator.
+- Expected: two record lines, the resumed one ending in a `request.grant` object whose `itemId` is the parked item's id, whose `kind` equals the item's `grants.kind`, whose `scope` is `once` and whose `by` names the operator, and the parked one ending in `null`.
 
 ### Expected
 
 - One plain inbox line carrying the kind, the rung and `-`.
 - One JSON row with a six-key `grants` object whose scope is `null`.
-- Two JSON rows after the legacy copy, the second with `grants` reading `null`.
+- Two JSON rows after the legacy copy, the one whose id ends `-legacy` carrying `grants` reading `null`.
 - `"scope":"once"` on the item after the answer.
-- One `request.grant` on the run record naming the same item id and kind.
+- One `request.grant` on the resumed run's record naming the same item id and kind.
 
 ### Evidence
 
-The park line with its exit, the plain inbox output, both JSON inbox outputs, both `grants` helper outputs and the record line. The item id must match across the park line, the `item` echo, the JSON row and the `request.grant` object.
+The park line with its exit, the plain inbox output, both JSON inbox outputs, both `grants` helper outputs and the two record lines. The item id must match across the park line, the `item` echo, the JSON row and the `request.grant` object.
 
 ### Pass / Fail
 
@@ -164,7 +165,7 @@ The park line with its exit, the plain inbox output, both JSON inbox outputs, bo
 | `.skilled/skills/system-skilled-bots/runtime/lib/answer.ts` | Writes the grant and stamps it on the resume request |
 | `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor` | The stand-in executor, so no model is called |
 
-The item's grant field table is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md:159]. The inbox line and JSON rule is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md:170]. The pre-phase item rule is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md:171].
+The item's grant field table is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md:158]. The inbox line and JSON rule is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md:169]. The pre-phase item rule is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md:170].
 
 ---
 

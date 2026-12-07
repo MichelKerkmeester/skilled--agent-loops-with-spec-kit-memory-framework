@@ -1,0 +1,62 @@
+# ─────────────────────────────────────────────────────────────────
+# BOTS: CREATE WORKFLOW (CONFIRM MODE)
+# ─────────────────────────────────────────────────────────────────
+# Same steps as the auto workflow. This variant adds one checkpoint
+# after the BOT.md draft is written and before the handoff.
+role: "Bots create operator for the system-skilled-bots hub"
+purpose: "Write or edit one bots/<id>/BOT.md from the shipped template, or create one from a recipe in the gallery, with one checkpoint before the handoff to /doctor:bots"
+action: "Resolve the inputs, load the skilled-bot-creation mode contract, run its workflow with one checkpoint and render the result through the presentation contract"
+skill_owner: ".skilled/skills/system-skilled-bots/skilled-bot-creation/"
+
+operating_mode:
+  workflow: sequential_create
+  workflow_compliance: MANDATORY
+  workflow_execution: interactive
+  approvals: one_checkpoint
+  validation: continuous_self_validation
+
+mutation_boundaries:
+  read_only: false
+  mutates_workspace: true
+  allowed_targets:
+    - "<repo>/bots/<bot-id>/BOT.md"
+  invariant: "This route runs no shell command and no bots CLI verb. It writes only the BOT.md the skilled-bot-creation contract names. When a recipe is used it prints the recipe's operator commands and runs none of them. The definition check is the read-only run of /doctor:bots, never of this route."
+
+upstream_assets:
+  mode_contract: ".skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md"
+  template: ".skilled/skills/system-skilled-bots/assets/bot-template.txt"
+  recipes: ".skilled/skills/system-skilled-bots/assets/recipes/"
+  presentation: ".skilled/commands/bots/assets/bots-create-presentation.txt"
+
+inputs:
+  execution_mode: "INTERACTIVE"
+  bot_id: "Required. Lowercase letters, digits and hyphens. Ask until it is given."
+  repo: "Optional consumer checkout, passed as --repo <path>. Defaults to the current working directory."
+  recipe: "Optional recipe name from .skilled/skills/system-skilled-bots/assets/recipes/, passed as --recipe <name>. Omit it to start from the template."
+  edits: "The fields and standing instructions the request names, taken from the request text."
+
+execution:
+  steps:
+    - "Check that .skilled/skills/system-skilled-bots/assets/bot-template.txt and .skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md exist. If one is missing, report its path and stop with STATUS=FAIL."
+    - "Load .skilled/skills/system-skilled-bots/skilled-bot-creation/SKILL.md and follow its workflow."
+    - "When {recipe} is given, check that .skilled/skills/system-skilled-bots/assets/recipes/{recipe}/bot.txt and recipe.json exist. If one is missing, report its path and stop with STATUS=FAIL. If {repo}/bots/{bot_id}/BOT.md already exists, stop with STATUS=FAIL, because a recipe only creates a new bot."
+    - "When {recipe} is given, read its recipe.json. The bot_id parameter takes {bot_id}. For every other parameter in the order listed, use the value the request names, or else ask with the parameter's prompt and offer its value in defaults when it has one. Ask until a required parameter has a value."
+    - "When {recipe} is given, check every value before the copy. Stop with STATUS=FAIL when {recipe} or {bot_id} holds anything but lowercase letters, digits and hyphens, or when a parameter value holds a line break, a double brace or a character outside letters, digits, space and . _ / * , @ + -. Name the value."
+    - "When {recipe} is given, copy the recipe's bot.txt to {repo}/bots/{bot_id}/BOT.md and replace every {{name}} token with its parameter value. Keep the origin comment line as written. The new file names the recipe nowhere else, so it never points back at the recipe."
+    - "When no {recipe} is given and {repo}/bots/{bot_id}/BOT.md is absent, copy the template there and replace the <your-bot-id> placeholder with {bot_id}. When it exists, read it first and edit only the fields the request names."
+    - "Write the standing instructions in the body. An empty body fails the check. A recipe's body is already written, so change it only where the request asks."
+    - checkpoint:
+        id: draft_written
+        when: "After the BOT.md draft is written and before the handoff"
+        show: "Bot id, file path, the fields set and the recipe when one was used"
+        options: ["Proceed to the handoff", "Change the fields", "Cancel, keeping the draft on disk"]
+        wait: true
+    - "Do not run the checker from this route. Name the next step: /doctor:bots on {repo} runs the definition checker read-only over the bots/ folder."
+    - "When {recipe} is given, print the recipe's commands with every {{name}} token filled, under the heading 'Operator commands (this route runs none of them, so run each yourself):'. Run none of them: this route grants no Bash."
+    - "End with STATUS=OK, quoting the file path, the fields set and the recipe when one was used."
+    - "If a required path is missing, the placeholder cannot be replaced or a recipe step stops, end with STATUS=FAIL and quote the step that stopped."
+
+output: |
+  STATUS=OK when every step above completes. Render the success template from the presentation contract.
+  STATUS=FAIL when a step ends the run. Quote the step and render the failure template.
+  STATUS=CANCELLED when the operator cancels at the checkpoint. The draft is already written by then and stays at {repo}/bots/{bot_id}/BOT.md, so the result names that path for the operator to keep or delete.

@@ -1,0 +1,117 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.sTryH903JF
+· pb-ask · working…
+[executor-audit] child stdout 128 bytes, not echoed
+pb-ask › needs you: Ship the release notes now or wait for review? (item 20261128T190256Z-a145627a)
+bots: answer it with: bots answer 20261128T190256Z-a145627a <text>
+exit=5
+item: 20261128T190256Z-a145627a
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "20261128T190256Z-a145627a",
+      "botId": "pb-ask",
+      "kind": null,
+      "question": "Ship the release notes now or wait for review?",
+      "state": "open",
+      "at": "2026-11-28T19:02:56.728Z",
+      "options": [
+        "ship now",
+        "wait for review"
+      ],
+      "createdAt": "2026-11-28T19:02:56.728Z",
+      "expiresAt": "2026-12-05T19:02:56.728Z",
+      "answer": null,
+      "grants": {
+        "kind": "post",
+        "action": "Ship the release notes now or wait for review?",
+        "rung": "kind",
+        "scope": null,
+        "grantedBy": null,
+        "grantedAt": null
+      }
+    }
+  ]
+}
+exit=0
+version: 1
+keys: id,botId,kind,question,state,at,options,createdAt,expiresAt,answer,grants
+state: open
+bots: item 20261128T190256Z-a145627a answered; resume request rq-14729a43efc01c358e80637d51a63dab enqueued
+exit=0
+{
+  "version": 1,
+  "items": []
+}
+exit=0
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "20261128T190256Z-a145627a",
+      "botId": "pb-ask",
+      "kind": null,
+      "question": "Ship the release notes now or wait for review?",
+      "state": "answered",
+      "at": "2026-11-28T19:02:56.728Z",
+      "options": [
+        "ship now",
+        "wait for review"
+      ],
+      "createdAt": "2026-11-28T19:02:56.728Z",
+      "expiresAt": "2026-12-05T19:02:56.728Z",
+      "answer": {
+        "text": "ship now",
+        "answeredAt": "2026-11-28T19:02:57.491Z",
+        "by": "michelkerkmeester",
+        "scope": "once"
+      },
+      "grants": {
+        "kind": "post",
+        "action": "Ship the release notes now or wait for review?",
+        "rung": "kind",
+        "scope": "once",
+        "grantedBy": "michelkerkmeester",
+        "grantedAt": "2026-11-28T19:02:57.491Z"
+      }
+    }
+  ]
+}
+exit=0
+20261128T190256Z-a145627a | answered | {"text":"ship now","answeredAt":"2026-11-28T19:02:57.491Z","by":"michelkerkmeester","scope":"once"}
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "20261128T190256Z-a145627a-old",
+      "botId": "pb-ask",
+      "kind": null,
+      "question": "Ship the release notes now or wait for review?",
+      "state": "expired",
+      "at": "2026-11-28T19:02:56.728Z",
+      "options": [
+        "ship now",
+        "wait for review"
+      ],
+      "createdAt": "2026-11-28T19:02:56.728Z",
+      "expiresAt": "1970-01-01T00:00:00.000Z",
+      "answer": null,
+      "grants": {
+        "kind": "post",
+        "action": "Ship the release notes now or wait for review?",
+        "rung": "kind",
+        "scope": null,
+        "grantedBy": null,
+        "grantedAt": null
+      }
+    }
+  ]
+}
+exit=0
+20261128T190256Z-a145627a-old | expired | 1970-01-01T00:00:00.000Z
+expired	20261128T190256Z-a145627a-old	pb-ask	post	kind	-	created 2026-11-28T19:02:56.728Z	expires 1970-01-01T00:00:00.000Z
+	Ship the release notes now or wait for review?
+	- ship now
+	- wait for review
+exit=0
+block exit=0

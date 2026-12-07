@@ -1,0 +1,29 @@
+# setup: mkdir -p bots/triage
+# setup: printf -- '---\nid: triage\ntrigger: {kind: queue, name: events}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\n---\nRead the event in the prompt and write a one-line triage note.\n' > bots/triage/BOT.md
+# setup: cat bots/triage/BOT.md
+---
+id: triage
+trigger: {kind: queue, name: events}
+runtime: {kind: cli-codex}
+isolation: shared
+delivery: local-only
+---
+Read the event in the prompt and write a one-line triage note.
+$ bots run triage
+# ran: pbots run triage
+[executor-audit] child stdout 10 bytes, not echoed
+bots: triage run 20261129T182558Z-18e946cf completed
+exit=0
+$ bots enqueue triage --source ci --event-id build-4812 --prompt "Build 4812 failed on main."
+# ran: pbots enqueue triage --source ci --event-id build-4812 --prompt "Build 4812 failed on main."
+bots: enqueued rq-643477fcb367c399c98a6c417ec21315
+exit=0
+$ bots enqueue triage --source ci --event-id build-4812 --prompt "Build 4812 failed on main."
+# ran: pbots enqueue triage --source ci --event-id build-4812 --prompt "Build 4812 failed on main."
+bots: duplicate rq-643477fcb367c399c98a6c417ec21315
+exit=0
+$ bots drain
+# ran: pbots drain
+[executor-audit] child stdout 10 bytes, not echoed
+rq-643477fcb367c399c98a6c417ec21315 ran
+exit=0

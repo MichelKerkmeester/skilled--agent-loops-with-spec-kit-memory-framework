@@ -11,21 +11,36 @@
 
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { chmodSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { chmodSync, mkdirSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname, join, resolve } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { listenLeaseFile, writeChannelConfig } from '../lib/channel.js';
+import { recordLastChat } from '../lib/conversation.js';
+import { previewCronStarts } from '../lib/cron-translator.js';
 import { identityKey } from '../lib/identity.js';
+import { detectSkilledTree } from '../lib/installer.js';
+import { buildDaemonLabel, buildIntakeLabel, buildListenLabel, buildTunnelLabel } from '../lib/label.js';
 import { parseLaunchctlPrint, printLabel } from '../lib/launchctl-print.js';
-import { identityStatePaths, needsYouFile, registerRoot, runRoot, statusIndexFile, writeGenerationStamp } from '../lib/state-root.js';
-import { checkPath, formatStatus, statusReport, unregisterIdentity } from '../lib/status.js';
+import { enqueueFromCheckout, queuePaths } from '../lib/request-queue.js';
+import { writeRunRecord } from '../lib/run-record.js';
+import { identityStatePaths, installFile, needsYouFile, registerRoot, runRoot, statusIndexFile, writeGenerationStamp } from '../lib/state-root.js';
+import { checkPath, formatStatus, routineNextFire, statusReport, unregisterIdentity } from '../lib/status.js';
 import { rebuildIndex } from '../lib/status-index.js';
-import { BOTS_CLI, filesUnder } from './runner-support.js';
+import { setSwitch } from '../lib/switches.js';
+import { writeStateAtomic } from '../../../system-deep-loop/runtime/lib/deep-loop/atomic-state.js';
+import { drain } from './queue-support.js';
+import { BOTS_CLI, botWorld, filesUnder, IDENTITY } from './runner-support.js';
 import { fakeInstall, linkedCheckout, printOutput, skilledTreeWithRunner, statusCheckout, statusWorld, writeRecord, writeStatusItem } from './status-support.js';
 import { cleanupTemp, tempDir } from './support.js';
 
-import type { BotStatusRow, ItemStatusRow, StatusReport } from '../lib/status.js';
+import type BetterSqlite3 from 'better-sqlite3';
+
+import type { InstallRecord } from '../lib/installer.js';
+import type { RunRecord } from '../lib/run-record.js';
+import type { BotStatusRow, ItemStatusRow, LastRun, StatusReport } from '../lib/status.js';
 import type { StatusWorld } from './status-support.js';
 
 const INTERCEPT = resolve(import.meta.dirname, 'fixtures', 'launchctl-intercept.cjs');
@@ -220,6 +235,19 @@ describe('row states', () => {
     expect(bots(value).map((row) => row.botId)).toEqual(['kept', 'lost']);
     expect(bot(value, 'acme/tool', 'kept').flags).toEqual(['ok']);
   });
+
+  it('reports the completed switch', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/done');
+    fakeInstall(world, 'acme/done', 'tick', checkout);
+    rebuild(world);
+    expect(bot(report(world), 'acme/done', 'tick').state).not.toBe('completed');
+    expect(setSwitch(world.stateRoot, 'acme/done', 'tick', 'completed')).toMatchObject({ ok: true });
+    rebuild(world);
+    const row = bot(report(world), 'acme/done', 'tick');
+    expect(row.state).toBe('completed');
+    expect(row.flags).toContain('completed');
+  });
 });
 
 // ───────────────────────────────────────────────────────────────────
@@ -273,8 +301,8 @@ describe('needs-you rows', () => {
     expect(bot(cleared, 'acme/tool', 'alpha').flags).not.toContain('held');
     expect(bot(cleared, 'acme/tool', 'alpha').heldBy).toBeNull();
     expect(bot(cleared, 'acme/tool', 'beta').flags).not.toContain('held');
-    // The runs were not re-read, so the index still says it is stale.
-    expect(cleared.staleIdentities).toEqual(['acme/tool']);
+    // The read re-read the runs and the items, so nothing is left stale.
+    expect(cleared.staleIdentities).toEqual([]);
   });
 });
 
@@ -319,7 +347,7 @@ describe('unregister', () => {
     rebuild(world);
     expect(bots(report(world))).toHaveLength(1);
     const filesBefore = filesUnder(world.stateRoot).sort();
-    expect(unregisterIdentity({ stateRoot: world.stateRoot, identity: 'acme/tool' })).toEqual({ ok: true, value: { identity: 'acme/tool', createdFile: false } });
+    expect(unregisterIdentity({ stateRoot: world.stateRoot, identity: 'acme/tool', seams: world.seams })).toEqual({ ok: true, value: { identity: 'acme/tool', createdFile: false, hidden: 1 } });
     expect(report(world).rows).toEqual([]);
     expect(bot(report(world, { includeRetired: true }), 'acme/tool', 'nightly')).toMatchObject({ state: 'retired' });
     expect(filesUnder(world.stateRoot).sort()).toEqual(filesBefore);
@@ -346,6 +374,38 @@ describe('bots status', () => {
     expect(value.indexPath).toBe(statusIndexFile(world.stateRoot));
   });
 
+  it('names the checkout identity and its defined bots, never another repository rows', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    const foreign = statusCheckout(world, 'other/scratch');
+    writeRecord(world.stateRoot, { identity: 'other/scratch', botId: 'hello', runId: 'f1', dispatchedAt: at(1), repositoryPath: foreign, skilledTree: world.skilledTree });
+    const value = cliJson(world, checkout);
+    expect(value.checkout).toEqual({ identity: 'acme/tool', bots: [], lastBot: null, aliases: {}, waitingElsewhere: [] });
+    expect(bot(value, 'other/scratch', 'hello').identity).toBe('other/scratch');
+
+    mkdirSync(join(checkout, 'bots', 'digest'), { recursive: true });
+    writeFileSync(join(checkout, 'bots', 'digest', 'BOT.md'), '---\nid: digest\n---\n');
+    mkdirSync(join(checkout, 'bots', 'empty'), { recursive: true });
+    expect(cliJson(world, checkout).checkout).toEqual({ identity: 'acme/tool', bots: ['digest'], lastBot: null, aliases: {}, waitingElsewhere: [] });
+  });
+
+  it('names the bot last chatted with while the checkout still defines it', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    for (const id of ['alpha', 'digest']) {
+      mkdirSync(join(checkout, 'bots', id), { recursive: true });
+      writeFileSync(join(checkout, 'bots', id, 'BOT.md'), `---\nid: ${id}\n---\n`);
+    }
+    recordLastChat(world.stateRoot, 'acme/tool', 'digest');
+    expect(cliJson(world, checkout).checkout).toEqual({ identity: 'acme/tool', bots: ['alpha', 'digest'], lastBot: 'digest', aliases: {}, waitingElsewhere: [] });
+    // Another repository's record never names this checkout's bot.
+    recordLastChat(world.stateRoot, 'other/scratch', 'alpha');
+    expect(cliJson(world, checkout).checkout?.lastBot).toBe('digest');
+    // A bot the checkout no longer defines is not offered.
+    recordLastChat(world.stateRoot, 'acme/tool', 'gone');
+    expect(cliJson(world, checkout).checkout?.lastBot).toBeNull();
+  });
+
   it('prints the same rows before deleting the index and after --rebuild, then says stale with builtAt', () => {
     const world = statusWorld();
     const checkout = statusCheckout(world, 'acme/tool');
@@ -357,15 +417,58 @@ describe('bots status', () => {
     expect(bots(before)).toHaveLength(3);
     rmSync(statusIndexFile(world.stateRoot));
     const after = cliJson(world, checkout, ['--rebuild']);
-    const { builtAt: _before, ...beforeRest } = before;
-    const { builtAt: _after, ...afterRest } = after;
+    // Two builds stamp their own times, so both are left out of the comparison.
+    const { builtAt: _beforeBuiltAt, updatedAt: _beforeUpdatedAt, ...beforeRest } = before;
+    const { builtAt: _afterBuiltAt, updatedAt: _afterUpdatedAt, ...afterRest } = after;
     expect(afterRest).toEqual(beforeRest);
 
+    // A refresh that cannot list the needs-you folder leaves the identity stale.
     writeGenerationStamp(world.stateRoot, 'acme/tool');
-    const text = cli(world, checkout, []);
+    const needsYou = identityStatePaths(world.stateRoot, 'acme/tool').needsYou;
+    mkdirSync(needsYou, { recursive: true });
+    chmodSync(needsYou, 0o000);
+    let text: ReturnType<typeof cli>;
+    try {
+      text = cli(world, checkout, []);
+    } finally {
+      chmodSync(needsYou, 0o700);
+    }
     expect(text.status).toBe(0);
     expect(text.stdout).toContain('stale');
     expect(text.stdout).toContain(after.builtAt ?? 'missing builtAt');
+  });
+
+  it('reports stale only after a refresh that could not complete', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    writeRecord(world.stateRoot, { identity: 'acme/tool', botId: 'nightly', runId: 'f1', dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+    rebuild(world);
+    writeRecord(world.stateRoot, { identity: 'acme/tool', botId: 'nightly', runId: 'f2', dispatchedAt: at(2), repositoryPath: checkout, skilledTree: world.skilledTree });
+    writeGenerationStamp(world.stateRoot, 'acme/tool');
+
+    // A read brings the new run in with no rebuild, so nothing is left stale.
+    const refreshed = report(world);
+    expect(refreshed.stale).toBe(false);
+    expect(refreshed.staleIdentities).toEqual([]);
+    expect(refreshed.version).toBe(1);
+    expect(typeof refreshed.updatedAt).toBe('string');
+    expect(bot(refreshed, 'acme/tool', 'nightly').lastRun).toMatchObject({ runId: 'f2' });
+
+    // A refresh that cannot list the needs-you folder leaves the identity stale, and the read still answers.
+    writeGenerationStamp(world.stateRoot, 'acme/tool');
+    const needsYou = identityStatePaths(world.stateRoot, 'acme/tool').needsYou;
+    mkdirSync(needsYou, { recursive: true });
+    chmodSync(needsYou, 0o000);
+    let blocked: ReturnType<typeof statusReport>;
+    try {
+      blocked = statusReport({ stateRoot: world.stateRoot, seams: world.seams, env: { PATH: process.env.PATH, HOME: world.home } });
+    } finally {
+      chmodSync(needsYou, 0o700);
+    }
+    expect(blocked.ok).toBe(true);
+    if (!blocked.ok) throw new Error(`${blocked.reason} ${blocked.detail ?? ''}`);
+    expect(blocked.value.stale).toBe(true);
+    expect(blocked.value.staleIdentities).toEqual(['acme/tool']);
   });
 
   it('shows run-folder-gone, needs-you, needs-reinstall and held from one state root, and exits 0', () => {
@@ -462,5 +565,637 @@ describe('bots status', () => {
     expect(broken.stderr).toContain('--rebuild');
     expect(bots(cliJson(world, checkout, ['--rebuild']))).toHaveLength(1);
     expect(readdirSync(join(world.stateRoot, 'index'))).toEqual(['status.sqlite']);
+  });
+});
+
+// ───────────────────────────────────────────────────────────────────
+// Working place
+// ───────────────────────────────────────────────────────────────────
+
+describe('working place', () => {
+  const FIXTURES = 'specs/system-skilled-bots/003-openbot-parity-build/004-computer-exposure/design/fixtures';
+
+  /** A repository-relative path from a fixture, resolved from this file. */
+  function repoPath(path: string): string {
+    return resolve(import.meta.dirname, '..', '..', '..', '..', '..', path);
+  }
+
+  function golden<T>(name: string): T {
+    return JSON.parse(readFileSync(repoPath(`${FIXTURES}/${name}`), 'utf8')) as T;
+  }
+
+  /** A last-run golden's two new keys, with the rest of its keys left open so the key set is compared whole. */
+  interface LastRunGolden {
+    branch: string | null;
+    worktreePath: string | null;
+    [key: string]: unknown;
+  }
+
+  function runOf(overrides: Partial<LastRun> = {}): LastRun {
+    return {
+      runId: '20261125T211204Z-7c1e9a40',
+      dispatchedAt: '2026-11-25T21:12:04.000Z',
+      exitReason: 'completed',
+      exitClass: null,
+      needsYouItemId: null,
+      delivery: [],
+      branch: null,
+      worktreePath: null,
+      durationMinutes: null,
+      ...overrides,
+    };
+  }
+
+  function rowOf(overrides: Partial<BotStatusRow> = {}): BotStatusRow {
+    return {
+      kind: 'bot',
+      identity: 'skilled-scratch/hello',
+      botId: 'hello',
+      alias: null,
+      state: 'ok',
+      flags: ['ok'],
+      path: '/Users/ada/code/hello',
+      pathState: 'present',
+      previousPath: null,
+      installed: false,
+      labels: [],
+      launchd: [],
+      reinstall: [],
+      fix: null,
+      heldBy: null,
+      lastRun: runOf(),
+      ...overrides,
+    };
+  }
+
+  function itemOf(): ItemStatusRow {
+    return {
+      kind: 'needs-you',
+      identity: 'skilled-scratch/hello',
+      itemId: '20261125T211204Z-7c1e9a40',
+      botId: 'hello',
+      runId: '20261125T211204Z-7c1e9a40',
+      state: 'needs-you',
+      createdAt: '2026-11-25T21:12:04.000Z',
+      expiresAt: '2026-11-26T21:12:04.000Z',
+    };
+  }
+
+  /** The tab-separated parts of the one line formatStatus printed for a bot. */
+  function partsOf(value: StatusReport, identity: string, botId: string): string[] {
+    const line = formatStatus(value).find((candidate) => candidate.includes(`\t${identity}\t${botId}\t`));
+    if (line === undefined) throw new Error(`no line for ${identity} ${botId}`);
+    return line.split('\t');
+  }
+
+  /** Rewrite a run record's working place, the way a dispatch records it. */
+  function place(stateRoot: string, record: RunRecord, evidence: { branch: string | null; worktreePath: string | null }): void {
+    const written = writeRunRecord(stateRoot, { ...record, evidence: { ...record.evidence, ...evidence } });
+    if (!written.ok) throw new Error(`${written.reason} ${written.detail ?? ''}`);
+  }
+
+  function lastRunIn(value: StatusReport, identity: string, botId: string): LastRun {
+    const found = bot(value, identity, botId).lastRun;
+    if (found === null) throw new Error(`no last run for ${identity} ${botId}`);
+    return found;
+  }
+
+  it('row parts', () => {
+    const goldenRows = readFileSync(repoPath(`${FIXTURES}/status-rows.txt`), 'utf8').split('\n').filter((line) => line !== '');
+    expect(goldenRows).toHaveLength(7);
+
+    // The golden's item row names the inbox's own state word, so the row is built with it rather than the status row's narrower pair.
+    const item = { ...itemOf(), state: 'open' as string } as ItemStatusRow;
+    const value: StatusReport = {
+      version: 1,
+      indexPath: '/Users/ada/.local/state/system-skilled-bots/index/status.sqlite',
+      builtAt: '2026-11-25T21:14:04.000Z',
+      updatedAt: '2026-11-25T21:14:04.000Z',
+      stale: false,
+      staleIdentities: [],
+      rows: [
+        rowOf(),
+        rowOf({ lastRun: runOf({ branch: 'main' }) }),
+        rowOf({ lastRun: runOf({ branch: 'worktrees/004-bot-hello', worktreePath: '/Users/ada/worktrees/004-bot-hello' }) }),
+        rowOf(),
+        rowOf({ botId: 'digest', lastRun: null }),
+        rowOf({
+          state: 'needs-reinstall',
+          flags: ['needs-reinstall', 'held'],
+          previousPath: '/Users/ada/code/hello-old',
+          lastRun: runOf({
+            branch: 'worktrees/004-bot-hello',
+            worktreePath: '/Users/ada/worktrees/004-bot-hello',
+            delivery: [{ channel: 'local-only', state: 'not-attempted' }],
+          }),
+          heldBy: 'hello',
+          reinstall: ['com.skilled.bots.skilled-scratch_2fhello.hello.0'],
+          fix: 'the definition changed',
+        }),
+        item,
+      ],
+      duplicateRoots: [],
+      notes: [],
+      listeners: [],
+      quarantined: [],
+    };
+    // The header names the index, so the seven row lines are what the golden holds.
+    expect(formatStatus(value).slice(1)).toEqual(goldenRows);
+
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    const shared = writeRecord(world.stateRoot, { identity: 'acme/tool', botId: 'shared', runId: 'w1', dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+    place(world.stateRoot, shared, { branch: 'main', worktreePath: null });
+    const tree = writeRecord(world.stateRoot, { identity: 'acme/tool', botId: 'tree', runId: 'w2', dispatchedAt: at(2), repositoryPath: checkout, skilledTree: world.skilledTree });
+    place(world.stateRoot, tree, { branch: 'worktrees/004-bot-hello', worktreePath: '/Users/ada/worktrees/004-bot-hello' });
+    const plain = writeRecord(world.stateRoot, { identity: 'acme/tool', botId: 'plain', runId: 'w3', dispatchedAt: at(3), repositoryPath: checkout, skilledTree: world.skilledTree });
+    place(world.stateRoot, plain, { branch: null, worktreePath: null });
+    rebuild(world);
+
+    const real = report(world);
+    expect(partsOf(real, 'acme/tool', 'shared').slice(-2)).toEqual(['branch main', 'duration 0.1m']);
+    expect(partsOf(real, 'acme/tool', 'tree').slice(-3)).toEqual(['branch worktrees/004-bot-hello', 'worktree /Users/ada/worktrees/004-bot-hello', 'duration 0.1m']);
+    const neither = partsOf(real, 'acme/tool', 'plain');
+    expect(neither.some((part) => part.startsWith('branch '))).toBe(false);
+    expect(neither.some((part) => part.startsWith('worktree '))).toBe(false);
+  });
+
+  it('json keys', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    const shared = writeRecord(world.stateRoot, { identity: 'acme/tool', botId: 'shared', runId: 'j1', dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+    place(world.stateRoot, shared, { branch: 'main', worktreePath: null });
+    const tree = writeRecord(world.stateRoot, { identity: 'acme/tool', botId: 'tree', runId: 'j2', dispatchedAt: at(2), repositoryPath: checkout, skilledTree: world.skilledTree });
+    place(world.stateRoot, tree, { branch: 'worktrees/004-bot-hello', worktreePath: '/Users/ada/worktrees/004-bot-hello' });
+    rebuild(world);
+
+    const value = report(world);
+    const sharedGolden = golden<LastRunGolden>('lastrun.shared.json');
+    const treeGolden = golden<LastRunGolden>('lastrun.worktree.json');
+    const sharedRun = lastRunIn(value, 'acme/tool', 'shared');
+    const treeRun = lastRunIn(value, 'acme/tool', 'tree');
+    // The golden fixes the key set of a last run, and the row adds one key for the measured duration.
+    expect(Object.keys(sharedRun).sort()).toEqual([...Object.keys(sharedGolden).sort(), 'durationMinutes'].sort());
+    expect(sharedRun.branch).toBe(sharedGolden.branch);
+    expect(sharedRun.worktreePath).toBe(sharedGolden.worktreePath);
+    expect(sharedRun.durationMinutes).toBe(0.1);
+    expect(Object.keys(treeRun).sort()).toEqual([...Object.keys(treeGolden).sort(), 'durationMinutes'].sort());
+    expect(treeRun.branch).toBe(treeGolden.branch);
+    expect(treeRun.worktreePath).toBe(treeGolden.worktreePath);
+    expect(treeRun.durationMinutes).toBe(0.1);
+  });
+
+  it('old index', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    const record = writeRecord(world.stateRoot, { identity: 'acme/tool', botId: 'hello', runId: 'o1', dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+    place(world.stateRoot, record, { branch: 'main', worktreePath: null });
+    rebuild(world);
+
+    // An index built before these fields existed holds a summary without them.
+    const Database = createRequire(import.meta.url)('better-sqlite3') as typeof BetterSqlite3;
+    const db = new Database(statusIndexFile(world.stateRoot));
+    try {
+      const row = db.prepare('SELECT summary FROM runs').get() as { summary: string };
+      const summary = JSON.parse(row.summary) as Record<string, unknown>;
+      delete summary.branch;
+      delete summary.worktreePath;
+      db.prepare('UPDATE runs SET summary = ?').run(JSON.stringify(summary));
+    } finally {
+      db.close();
+    }
+
+    const value = report(world);
+    const found = lastRunIn(value, 'acme/tool', 'hello');
+    const oldGolden = golden<LastRunGolden>('lastrun.old-index.json');
+    expect(Object.keys(found).sort()).toEqual([...Object.keys(oldGolden).sort(), 'durationMinutes'].sort());
+    expect(found.branch).toBeNull();
+    expect(found.worktreePath).toBeNull();
+    const parts = partsOf(value, 'acme/tool', 'hello');
+    expect(parts.some((part) => part.startsWith('branch '))).toBe(false);
+    expect(parts.some((part) => part.startsWith('worktree '))).toBe(false);
+  });
+});
+
+// ───────────────────────────────────────────────────────────────────
+// Routine next fire
+// ───────────────────────────────────────────────────────────────────
+
+describe('IO-11 routine next fire', () => {
+  function writeHold(world: StatusWorld, identity: string, botId: string, hold: string | null): void {
+    const file = installFile(world.stateRoot, identity, botId);
+    const record = JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>;
+    record.hold = hold;
+    writeFileSync(file, JSON.stringify(record));
+  }
+
+  it('names the next 9am fire of an installed bot with no hold', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    fakeInstall(world, 'acme/tool', 'tick', checkout);
+    writeHold(world, 'acme/tool', 'tick', null);
+    const now = new Date(2026, 10, 20, 10, 30);
+    const next = routineNextFire(world.stateRoot, 'acme/tool', 'tick', now);
+    if (next === null) throw new Error('expected a next fire');
+    expect(next.getTime()).toBeGreaterThan(now.getTime());
+    expect(next.getHours()).toBe(9);
+    expect(next.getMinutes()).toBe(0);
+  });
+
+  it('names the earliest merged fire of a bot with two cron starts', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    fakeInstall(world, 'acme/tool', 'tick', checkout);
+    const file = installFile(world.stateRoot, 'acme/tool', 'tick');
+    const record = JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>;
+    record.hold = null;
+    record.schedule = { expression: '0 9 * * *', expressions: ['0 9 * * *', '0 18 * * *'], scheduleIndex: 0 };
+    writeFileSync(file, JSON.stringify(record));
+    const now = new Date(2026, 10, 20, 12, 0);
+    const next = routineNextFire(world.stateRoot, 'acme/tool', 'tick', now);
+    if (next === null) throw new Error('expected a next fire');
+    const preview = previewCronStarts(['0 9 * * *', '0 18 * * *'], now, 1);
+    if (!preview.ok) throw new Error(preview.reason);
+    const [first] = preview.value.slots;
+    if (first === undefined) throw new Error('expected a preview slot');
+    expect(next.getTime()).toBe(first.getTime());
+    expect(next.getHours()).toBe(18);
+  });
+
+  it('names the 9am of the next day for a record with no expressions', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    fakeInstall(world, 'acme/tool', 'tick', checkout);
+    const file = installFile(world.stateRoot, 'acme/tool', 'tick');
+    const record = JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>;
+    record.hold = null;
+    record.schedule = { expression: '0 9 * * *', scheduleIndex: 0 };
+    writeFileSync(file, JSON.stringify(record));
+    const now = new Date(2026, 10, 20, 12, 0);
+    const next = routineNextFire(world.stateRoot, 'acme/tool', 'tick', now);
+    if (next === null) throw new Error('expected a next fire');
+    expect(next.getHours()).toBe(9);
+    expect(next.getDate()).toBe(21);
+  });
+
+  it('reads null for a bot with no install record', () => {
+    const world = statusWorld();
+    statusCheckout(world, 'acme/tool');
+    expect(routineNextFire(world.stateRoot, 'acme/tool', 'tick', new Date(2026, 10, 20, 10, 30))).toBeNull();
+  });
+
+  it('reads null for an install held by the operator', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    fakeInstall(world, 'acme/tool', 'tick', checkout);
+    writeHold(world, 'acme/tool', 'tick', 'operator');
+    expect(routineNextFire(world.stateRoot, 'acme/tool', 'tick', new Date(2026, 10, 20, 10, 30))).toBeNull();
+  });
+});
+
+// ───────────────────────────────────────────────────────────────────
+// Listeners
+// ───────────────────────────────────────────────────────────────────
+
+describe('IO-13 status shows each listener and no bot row for it', () => {
+  it('draws no bot row for an installed listener job', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    fakeInstall(world, 'acme/tool', 'tick', checkout);
+    const tree = detectSkilledTree(checkout);
+    if (!tree.ok) throw new Error(tree.reason);
+    const label = buildListenLabel('acme/tool', 'telegram');
+    if (!label.ok) throw new Error(label.reason);
+    // A listener job is recorded like a bot job, so status must not draw a bot row for it.
+    const record: InstallRecord = {
+      schemaVersion: 1,
+      agent: 'listen',
+      botId: 'listen:telegram',
+      identity: 'acme/tool',
+      labels: [label.value],
+      plistPaths: [],
+      checkoutRoot: realpathSync(checkout),
+      interpreter: process.execPath,
+      plistRunnerPath: tree.value.repoRunnerRealPath,
+      repoRunnerPath: tree.value.repoRunnerPath,
+      repoRunnerRealPath: tree.value.repoRunnerRealPath,
+      treeRoot: tree.value.treeRoot,
+      skilledTree: world.skilledTree,
+      skilledKind: tree.value.kind,
+      pinCommit: tree.value.pinCommit,
+      schedule: null,
+      hold: 'first-install',
+      installedAt: '2026-11-20T09:00:00.000Z',
+      enabledAt: null,
+    };
+    writeStateAtomic(installFile(world.stateRoot, 'acme/tool', 'listen.telegram'), record);
+    rebuild(world);
+    expect(bots(report(world)).map((row) => row.botId)).toEqual(['tick']);
+  });
+
+  it('lists each configured channel listener as down with no lease, and up since its lease start', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    fakeInstall(world, 'acme/tool', 'tick', checkout);
+    writeChannelConfig(world.stateRoot, 'acme/tool', {
+      schemaVersion: 1,
+      channels: { telegram: { secret: 'telegram', enabled: true }, slack: { secret: 'slack-app-token', enabled: false } },
+    });
+    rebuild(world);
+    const before = report(world);
+    expect(before.listeners).toEqual([
+      { identity: 'acme/tool', channel: 'telegram', state: 'down', since: null },
+      { identity: 'acme/tool', channel: 'slack', state: 'down', since: null },
+    ]);
+
+    const startedAt = new Date().toISOString();
+    const leaseFile = listenLeaseFile(world.stateRoot, 'acme/tool', 'telegram');
+    mkdirSync(dirname(leaseFile), { recursive: true });
+    writeFileSync(leaseFile, `${JSON.stringify({ schemaVersion: 1, pid: process.pid, nonce: 'planted0', startedAt })}\n`);
+    const value = report(world);
+    expect(value.listeners).toEqual([
+      { identity: 'acme/tool', channel: 'telegram', state: 'up', since: startedAt },
+      { identity: 'acme/tool', channel: 'slack', state: 'down', since: null },
+    ]);
+    expect(formatStatus(value)).toContain(`listener acme/tool telegram up since ${startedAt}`);
+    expect(formatStatus(value)).toContain('listener acme/tool slack down');
+  });
+});
+
+// ───────────────────────────────────────────────────────────────────
+// Intake jobs
+// ───────────────────────────────────────────────────────────────────
+
+describe('WF-09 status draws no bot row for an installed intake job', () => {
+  it('draws no bot row for an installed intake:clickup job', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    fakeInstall(world, 'acme/tool', 'tick', checkout);
+    const tree = detectSkilledTree(checkout);
+    if (!tree.ok) throw new Error(tree.reason);
+    const label = buildIntakeLabel('acme/tool', 'clickup');
+    if (!label.ok) throw new Error(label.reason);
+    // An intake job is recorded like a bot job, so status must not draw a bot row for it.
+    const record: InstallRecord = {
+      schemaVersion: 1,
+      agent: 'intake',
+      botId: 'intake:clickup',
+      identity: 'acme/tool',
+      labels: [label.value],
+      plistPaths: [],
+      checkoutRoot: realpathSync(checkout),
+      interpreter: process.execPath,
+      plistRunnerPath: tree.value.repoRunnerRealPath,
+      repoRunnerPath: tree.value.repoRunnerPath,
+      repoRunnerRealPath: tree.value.repoRunnerRealPath,
+      treeRoot: tree.value.treeRoot,
+      skilledTree: world.skilledTree,
+      skilledKind: tree.value.kind,
+      pinCommit: tree.value.pinCommit,
+      schedule: null,
+      hold: 'first-install',
+      installedAt: '2026-11-20T09:00:00.000Z',
+      enabledAt: null,
+    };
+    writeStateAtomic(installFile(world.stateRoot, 'acme/tool', 'intake.clickup'), record);
+    rebuild(world);
+    expect(bots(report(world)).map((row) => row.botId)).toEqual(['tick']);
+  });
+});
+
+// ───────────────────────────────────────────────────────────────────
+// Service jobs
+// ───────────────────────────────────────────────────────────────────
+
+describe('service jobs are not bots', () => {
+  // A service job is recorded like a bot job, so status must read the installer's own rule for which ids are bots.
+  function writeServiceRecord(world: StatusWorld, checkout: string, agent: 'daemon' | 'tunnel', botId: string, label: string, key: string): void {
+    const tree = detectSkilledTree(checkout);
+    if (!tree.ok) throw new Error(tree.reason);
+    const record: InstallRecord = {
+      schemaVersion: 1,
+      agent,
+      botId,
+      identity: 'acme/tool',
+      labels: [label],
+      plistPaths: [],
+      checkoutRoot: realpathSync(checkout),
+      interpreter: process.execPath,
+      plistRunnerPath: tree.value.repoRunnerRealPath,
+      repoRunnerPath: tree.value.repoRunnerPath,
+      repoRunnerRealPath: tree.value.repoRunnerRealPath,
+      treeRoot: tree.value.treeRoot,
+      skilledTree: world.skilledTree,
+      skilledKind: tree.value.kind,
+      pinCommit: tree.value.pinCommit,
+      ...(agent === 'tunnel' ? { tunnel: { kind: 'quick' as const } } : {}),
+      schedule: null,
+      hold: 'first-install',
+      installedAt: '2026-11-20T09:00:00.000Z',
+      enabledAt: null,
+    };
+    writeStateAtomic(installFile(world.stateRoot, 'acme/tool', key), record);
+  }
+
+  it('draws no bot row for an installed daemon or tunnel job', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    fakeInstall(world, 'acme/tool', 'tick', checkout);
+    const daemon = buildDaemonLabel('acme/tool', 'signal');
+    if (!daemon.ok) throw new Error(daemon.reason);
+    writeServiceRecord(world, checkout, 'daemon', 'daemon:signal', daemon.value, 'daemon.signal');
+    const tunnel = buildTunnelLabel('acme/tool', 'whatsapp');
+    if (!tunnel.ok) throw new Error(tunnel.reason);
+    writeServiceRecord(world, checkout, 'tunnel', 'tunnel:whatsapp', tunnel.value, 'tunnel.whatsapp');
+    rebuild(world);
+    expect(bots(report(world)).map((row) => row.botId)).toEqual(['tick']);
+  });
+
+  it('does not count a daemon or tunnel job among a retirement\'s hidden rows', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    writeRecord(world.stateRoot, { identity: 'acme/tool', botId: 'nightly', runId: 'h1', dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+    fakeInstall(world, 'acme/tool', 'tick', checkout);
+    const daemon = buildDaemonLabel('acme/tool', 'signal');
+    if (!daemon.ok) throw new Error(daemon.reason);
+    writeServiceRecord(world, checkout, 'daemon', 'daemon:signal', daemon.value, 'daemon.signal');
+    const tunnel = buildTunnelLabel('acme/tool', 'whatsapp');
+    if (!tunnel.ok) throw new Error(tunnel.reason);
+    writeServiceRecord(world, checkout, 'tunnel', 'tunnel:whatsapp', tunnel.value, 'tunnel.whatsapp');
+    rebuild(world);
+
+    const result = unregisterIdentity({ stateRoot: world.stateRoot, identity: 'acme/tool', seams: world.seams });
+    if (!result.ok) throw new Error(`${result.reason} ${result.detail ?? ''}`);
+    expect(result.value.hidden).toBe(2);
+  });
+});
+
+// ───────────────────────────────────────────────────────────────────
+// Duration
+// ───────────────────────────────────────────────────────────────────
+
+describe('IO-23 a status row prints its duration', () => {
+  it('carries the measured elapsed minutes and prints them as a duration part', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    writeRecord(world.stateRoot, { identity: 'acme/tool', botId: 'nightly', runId: 'd1', dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+    rebuild(world);
+
+    const value = report(world);
+    expect(bot(value, 'acme/tool', 'nightly').lastRun?.durationMinutes).toBe(0.1);
+    const line = formatStatus(value).find((candidate) => candidate.includes('\tacme/tool\tnightly\t'));
+    if (line === undefined) throw new Error('no line for acme/tool nightly');
+    expect(line.endsWith('\tduration 0.1m')).toBe(true);
+  });
+
+  it('reads null and prints no duration part when the record measured none', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    const record = writeRecord(world.stateRoot, { identity: 'acme/tool', botId: 'nightly', runId: 'd1', dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+    // A run that measured nothing rewrites its record with every measured value absent.
+    const cleared = writeRunRecord(world.stateRoot, {
+      ...record,
+      budget: { ...record.budget, measured: { iterations: null, elapsedMinutes: null, costUsd: null, costSource: null } },
+    });
+    if (!cleared.ok) throw new Error(`${cleared.reason} ${cleared.detail ?? ''}`);
+    rebuild(world);
+
+    const value = report(world);
+    expect(bot(value, 'acme/tool', 'nightly').lastRun?.durationMinutes).toBeNull();
+    expect(formatStatus(value).some((line) => line.includes('duration'))).toBe(false);
+  });
+});
+
+// ───────────────────────────────────────────────────────────────────
+// Quarantine rows
+// ───────────────────────────────────────────────────────────────────
+
+describe('WF-11 status lists quarantined requests by reason', () => {
+  it('lists the paused request under its reason and prints one line for it', async () => {
+    const world = botWorld();
+    setSwitch(world.stateRoot, IDENTITY, 'manual-ok', 'paused');
+    const enqueued = enqueueFromCheckout(world.checkoutRoot, { workflowId: 'manual-ok', source: 'webhook', eventId: 'evt-paused' }, world.env);
+    if (!enqueued.ok) throw new Error(`${enqueued.reason} ${enqueued.detail ?? ''}`);
+    const requestId = enqueued.value.requestId;
+    await drain(world);
+
+    const result = statusReport({ stateRoot: world.stateRoot, seams: { agentsDir: tempDir() } });
+    if (!result.ok) throw new Error(`${result.reason} ${result.detail ?? ''}`);
+    expect(result.value.quarantined).toEqual([{ identity: IDENTITY, reason: 'paused', count: 1, requestIds: [requestId] }]);
+    expect(formatStatus(result.value)).toContain(`quarantined\t${IDENTITY}\tpaused\t1\t${requestId}`);
+  }, 120_000);
+
+  it('turns an unreadable quarantine folder into a note', async () => {
+    const world = botWorld();
+    setSwitch(world.stateRoot, IDENTITY, 'manual-ok', 'paused');
+    const enqueued = enqueueFromCheckout(world.checkoutRoot, { workflowId: 'manual-ok', source: 'webhook', eventId: 'evt-locked-quarantine' }, world.env);
+    if (!enqueued.ok) throw new Error(`${enqueued.reason} ${enqueued.detail ?? ''}`);
+    await drain(world);
+
+    const folder = queuePaths(world.stateRoot, IDENTITY).quarantine;
+    // A recursive create leaves the folder the drain already made alone, so the locked case holds either way.
+    mkdirSync(folder, { recursive: true });
+    try {
+      chmodSync(folder, 0o000);
+      const result = statusReport({ stateRoot: world.stateRoot, seams: { agentsDir: tempDir() } });
+      if (!result.ok) throw new Error(`${result.reason} ${result.detail ?? ''}`);
+      expect(result.value.quarantined).toEqual([]);
+      expect(result.value.notes).toHaveLength(1);
+      expect(result.value.notes[0]).toContain(`quarantine for ${IDENTITY}`);
+    } finally {
+      chmodSync(folder, 0o700);
+    }
+  }, 120_000);
+});
+
+// ───────────────────────────────────────────────────────────────────
+// Retirement count
+// ───────────────────────────────────────────────────────────────────
+
+describe('IO-34 unregister reports the rows it hid', () => {
+  it('counts the rows a retirement hid and reads 0 for an identity already retired', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    writeRecord(world.stateRoot, { identity: 'acme/tool', botId: 'nightly', runId: 'h1', dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+    fakeInstall(world, 'acme/tool', 'tick', checkout);
+    const tree = detectSkilledTree(checkout);
+    if (!tree.ok) throw new Error(tree.reason);
+    const label = buildListenLabel('acme/tool', 'telegram');
+    if (!label.ok) throw new Error(label.reason);
+    // A listener job is recorded like a bot job, so a retirement must not count its record as a hidden row.
+    const record: InstallRecord = {
+      schemaVersion: 1,
+      agent: 'listen',
+      botId: 'listen:telegram',
+      identity: 'acme/tool',
+      labels: [label.value],
+      plistPaths: [],
+      checkoutRoot: realpathSync(checkout),
+      interpreter: process.execPath,
+      plistRunnerPath: tree.value.repoRunnerRealPath,
+      repoRunnerPath: tree.value.repoRunnerPath,
+      repoRunnerRealPath: tree.value.repoRunnerRealPath,
+      treeRoot: tree.value.treeRoot,
+      skilledTree: world.skilledTree,
+      skilledKind: tree.value.kind,
+      pinCommit: tree.value.pinCommit,
+      schedule: null,
+      hold: 'first-install',
+      installedAt: '2026-11-20T09:00:00.000Z',
+      enabledAt: null,
+    };
+    writeStateAtomic(installFile(world.stateRoot, 'acme/tool', 'listen.telegram'), record);
+    rebuild(world);
+
+    const first = unregisterIdentity({ stateRoot: world.stateRoot, identity: 'acme/tool', seams: world.seams });
+    if (!first.ok) throw new Error(`${first.reason} ${first.detail ?? ''}`);
+    expect(first.value.hidden).toBe(2);
+
+    const second = unregisterIdentity({ stateRoot: world.stateRoot, identity: 'acme/tool', seams: world.seams });
+    if (!second.ok) throw new Error(`${second.reason} ${second.detail ?? ''}`);
+    expect(second.value.hidden).toBe(0);
+  });
+
+  it('counts a run that landed after the index was built', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    writeRecord(world.stateRoot, { identity: 'acme/tool', botId: 'nightly', runId: 's1', dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+    rebuild(world);
+
+    // The count brings a stale identity up to date first, from the same rows a status read
+    // draws, so a run written after the build is one of the rows the retirement hides.
+    writeRecord(world.stateRoot, { identity: 'acme/tool', botId: 'weekly', runId: 's2', dispatchedAt: at(2), repositoryPath: checkout, skilledTree: world.skilledTree });
+    writeGenerationStamp(world.stateRoot, 'acme/tool');
+
+    const result = unregisterIdentity({ stateRoot: world.stateRoot, identity: 'acme/tool', seams: world.seams });
+    if (!result.ok) throw new Error(`${result.reason} ${result.detail ?? ''}`);
+    expect(result.value.hidden).toBe(2);
+  });
+
+  it('reads null when no index exists to count from', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    writeRecord(world.stateRoot, { identity: 'acme/tool', botId: 'nightly', runId: 'h1', dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+
+    const result = unregisterIdentity({ stateRoot: world.stateRoot, identity: 'acme/tool', seams: world.seams });
+    if (!result.ok) throw new Error(`${result.reason} ${result.detail ?? ''}`);
+    expect(result.value.hidden).toBeNull();
+  });
+
+  it('bots status --unregister prints the count', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    writeRecord(world.stateRoot, { identity: 'acme/tool', botId: 'nightly', runId: 'c1', dispatchedAt: at(1), repositoryPath: checkout, skilledTree: world.skilledTree });
+    writeRecord(world.stateRoot, { identity: 'acme/tool', botId: 'weekly', runId: 'c2', dispatchedAt: at(2), repositoryPath: checkout, skilledTree: world.skilledTree });
+    rebuild(world);
+
+    const first = cli(world, checkout, ['--unregister', 'acme/tool']);
+    expect(first.status).toBe(0);
+    expect(first.stdout).toContain('bots: acme/tool unregistered: 2 row(s) hidden from status; nothing was deleted');
+
+    // The identity is already retired, so the second run hid nothing and still deleted nothing.
+    const second = cli(world, checkout, ['--unregister', 'acme/tool']);
+    expect(second.status).toBe(0);
+    expect(second.stdout).toContain('bots: acme/tool unregistered: 0 row(s) hidden from status; nothing was deleted');
   });
 });

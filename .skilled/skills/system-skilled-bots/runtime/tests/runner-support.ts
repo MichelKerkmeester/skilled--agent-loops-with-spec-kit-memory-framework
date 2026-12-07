@@ -18,11 +18,16 @@ import { isolatedEnv, tempDir, tempRepo, tempSkilledTree, writeConfig } from './
 
 import type { RunBotInput } from '../lib/runner.js';
 
+/** The identity written into a world's config and approvals. */
 export const IDENTITY = 'acme/tool';
+/** The path to the fixture bots folder. */
 export const FIXTURE_BOTS = resolve(import.meta.dirname, 'fixtures', 'bots');
+/** The path to the stub executor folder. */
 export const STUB_DIR = resolve(import.meta.dirname, 'fixtures', 'stub-executor');
+/** The path to the bots CLI entry point. */
 export const BOTS_CLI = resolve(import.meta.dirname, '..', '..', '..', '..', 'bin', 'bots.cjs');
 
+/** A temp checkout, a temp Skilled tree and an isolated environment for one test. */
 export interface BotWorld {
   checkoutRoot: string;
   skilledTree: string;

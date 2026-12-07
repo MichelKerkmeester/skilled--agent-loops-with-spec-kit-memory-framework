@@ -1,0 +1,32 @@
+Verdict: **FAIL**, with the cause named, because one required signal never appeared and I cannot claim PASS without it. Every naming signal the external variant grades did hold. The missing one is turn 1's status bar line, and the reason is timing, not a wrong name: each real model run lived about 4 seconds while the screen re-read its data every 10 seconds, so no read ever saw a run working, and the finished-run line only draws when one read sees the row `Working` and the next sees it done.
+
+I ran scenario BOT-171 once with `VARIANT=external` in a detached tmux session with a clean environment. No repository file changed (`git status --porcelain` printed nothing). The world is removed, my tmux server is killed.
+
+**Turn 1, a finished run names its alias: signal NOT observed.**
+Pressed `Alt+1` (Activity showed `No items yet`), ran `"$W/pbots" run pb-chat` from the second shell. Run `20261206T090921Z-e6550b88` completed, `exit=0`, real reply 2701 bytes. The first Activity read after it landed, at 10:09:30, read `read 0s ago` with `Activity · 1 row`, `Done 1`, `❯ ✓ helper   8s ago` and head `helper (pb-chat)`. The status bar right end never read `helper done`, and never `pb-chat done`. I repeated the turn once, as the playbook's triage 3 allows: run `20261206T091315Z-4a8187b0`, `exit=0`, reply 2750 bytes, again missed, because at 10:13:19 the screen still showed `read 3s ago` and `done · 3m ago · 10:09` while the side window printed `bots: pb-chat run 20261206T091315Z-4a8187b0 completed`. A grep for `Working` over all 205 captures found nothing. The screen reads every 10 seconds, not the 5 the scenario states: the counter went 0s, 1s through 9s, 10s, then 0s again at 10:11:05, repeating that way for the whole run.
+
+**Turn 2, the Activity row and its detail head: observed.**
+Ran `"$W/pbots" run pb-ask` (run `20261206T091327Z-293eafb6`, `exit=0`, reply 6 bytes), waited, then selected with `Up`. List held `✓ asker   14s ago`, `❯ ✓ helper   26s ago`, `✓ helper   4m ago`, no row named `pb-chat` or `pb-ask`, and the detail head read `helper (pb-chat)`.
+
+**Turn 3, the Inbox item: not applicable in this variant, and recorded.**
+`Alt+2` showed `Nothing needs you` and `A bot that needs an answer appears here.` The file grades this turn in the stub variant only, and pb-ask answered instead of parking, as its note predicts.
+
+**Turn 4, the Chat ask row: not applicable in this variant, and recorded.**
+Resized to 140 by 40, `Alt+4`, `Esc`, one second, `b`, chose the first row `❯ asker (pb-ask)`, `Enter`. The rows above the message line read `asker · 4 bots ready` and `✓ Last run ended 27s ago`. No `asker asks: Ship the release now?` row, as expected with nothing parked.
+
+**Turn 5, a write confirmation names both: observed.**
+`Alt+1` with `❯ ✓ helper` selected, `/`, typed `pause`, `Enter` once. The line read exactly `confirm  Send bots pause to helper (pb-chat)? Nothing is sent before Enter or y.` `Esc` twice closed it, and the Activity still held `Done 3` with `❯ ✓ helper   54s ago`, so nothing was paused or sent.
+
+**External variant: a real model answered every time.** Three cli-pi runs on `glm-5.3-flash`, each recorded `exit.reason: converged` with `elapsedMinutes` 0.073, 0.07 and 0.025. The pb-chat reply was a real numbered list starting `1. A terminal emulator displays text and accepts keyboard input.`, and pb-ask's was 6 bytes, the one word it was told to reply.
+
+Two notes for the owner. First, the scenario text says the screen reads every 5 seconds and my captures show 10, which is what makes the external variant unable to produce the turn 1 line with a 4 second answer. Second, a pair of `Ctrl+D` presses 2 seconds apart does not exit: the hint stands 2000 ms, so the second press re-armed it; 0.5 seconds apart it exited cleanly.
+
+Files in "$R" (`/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/c011/171-external-r5-run`):
+- Setup: `block.sh`, `world.txt`, `setup-scrollback.txt`, `final.txt`, `exit-attempt.txt`
+- Turn captures: `turn-1a-activity.txt`, `turn-2a-after-ask.txt`, `turn-2b-selected.txt`, `turn-3-inbox.txt`, `turn-4a-chat.txt`
+- More turn captures: `turn-4b-esc.txt`, `turn-4c-menu.txt`, `turn-4d-picked.txt`, `turn-5a-activity.txt`, `turn-5b-menu.txt`
+- Last turn captures: `turn-5c-filtered.txt`, `turn-5d-confirm.txt`, `turn-5e-esc1.txt`, `turn-5f-esc2.txt`
+- Polls: `polls/` with 205 one-second captures, `polls2/` with 2 captures from the repeat
+- `side-observed.txt`, the second-shell lines transcribed after the fact because the pane buffer died with the server and I did not write `side.txt` at the time; it says so at the top
+
+Your call to make: decide whether the missing finished-run line should be treated as a scenario gap for fast external models, a screen read cadence that should be 5 seconds, or a real defect, and I will rerun it whichever way you pick.

@@ -8,18 +8,39 @@
 import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, symlinkSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { createDesktopSender, deliverRecord, NO_SEND_ENTRY, resolveDeliveryEntries } from '../lib/delivery.js';
+import { answerItem } from '../lib/answer.js';
+import { noticeKey, readQueueEntry } from '../lib/channel-queue.js';
+import { appendMessage, CHAT_SOURCE, conversationFile, humanMessage, removeConversation } from '../lib/conversation.js';
+import { createDesktopSender, deliverRecord, NO_SEND_ENTRY, QUIET_FAILURE_EVIDENCE, resolveDeliveryEntries } from '../lib/delivery.js';
+import { holdForBot, listNeedsYouItems } from '../lib/needs-you.js';
 import { readRunRecord, writeRunRecord } from '../lib/run-record.js';
+import { failureNoticeQuestion, readRoutineState } from '../lib/routine-state.js';
+import { enqueueFromCheckout, queuePaths } from '../lib/request-queue.js';
 import { runBot } from '../lib/runner.js';
-import { deliveryClaimFolder, generationStampFile, recordFile } from '../lib/state-root.js';
+import { deliveryClaimFolder, generationStampFile, identityStatePaths, recordFile } from '../lib/state-root.js';
+import { readSwitch, setSwitch } from '../lib/switches.js';
 import { cleanupTemp, tempDir, writeConfig } from './support.js';
-import { botWorld, IDENTITY, writeBot } from './runner-support.js';
+import { approveBots, botWorld, IDENTITY, writeBot } from './runner-support.js';
+import { drain } from './queue-support.js';
 
 import type { DeliveryMessage, DeliverySenders, SendResult } from '../lib/delivery.js';
 import type { RunExit, RunRecord } from '../lib/run-record.js';
 import type { BotWorld } from './runner-support.js';
+
+// A pass-through wrapper: the real readdirSync still runs, and the spy only
+// counts how often a folder was listed.
+vi.mock('node:fs', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('node:fs')>();
+  return { ...actual, readdirSync: vi.fn(actual.readdirSync) };
+});
+
+/** How many times the records folder of the world's identity was listed since the last clear. */
+function recordListings(world: BotWorld): number {
+  const folder = identityStatePaths(world.stateRoot, IDENTITY).records;
+  return vi.mocked(readdirSync).mock.calls.filter((call) => call[0] === folder).length;
+}
 
 afterEach(cleanupTemp);
 
@@ -63,15 +84,170 @@ describe('target resolution', () => {
     const delivery = { mode: 'targets' as const, targets: ['desktop:team'], onFailure: ['desktop:oncall', 'desktop:oncall'] };
     expect(resolveDeliveryEntries(delivery, failed)).toEqual([{ channel: 'desktop', target: 'desktop:oncall', state: 'queued', evidence: null }]);
     expect(resolveDeliveryEntries(delivery, completed)).toEqual([{ channel: 'desktop', target: 'desktop:team', state: 'queued', evidence: null }]);
-    expect(resolveDeliveryEntries({ mode: 'targets', targets: ['slack:ops'], onFailure: null }, completed)).toEqual([
-      { channel: 'slack', target: 'slack:ops', state: 'not-attempted', evidence: 'channel-unsupported' },
+    expect(resolveDeliveryEntries({ mode: 'targets', targets: ['email:ops'], onFailure: null }, completed)).toEqual([
+      { channel: 'email', target: 'email:ops', state: 'not-attempted', evidence: 'channel-unsupported' },
     ]);
   });
 });
 
+describe('IO-03 one failure notice per streak', () => {
+  it('queues one failure entry over three failed runs with an onFailure target', () => {
+    const delivery = { mode: 'targets' as const, targets: ['desktop:team'], onFailure: ['desktop:oncall'] };
+    const runs = [1, 2, 3].map((streak) => resolveDeliveryEntries(delivery, failed, null, streak));
+    const queued = runs.flat().filter((entry) => entry.state === 'queued');
+    expect(queued).toHaveLength(1);
+    expect(queued[0]?.target).toBe('desktop:oncall');
+    expect(runs[1]).toEqual([{ ...NO_SEND_ENTRY, evidence: QUIET_FAILURE_EVIDENCE }]);
+    expect(runs[2]).toEqual([{ ...NO_SEND_ENTRY, evidence: QUIET_FAILURE_EVIDENCE }]);
+  });
+
+  it('never quiets a refusal that carries a class', () => {
+    const refusedExit: RunExit = { reason: 'posture-refused', class: 'author', needsYouItemId: null, refusal: { cause: 'posture-refused', itemId: null, detail: null } };
+    expect(resolveDeliveryEntries({ mode: 'targets', targets: ['desktop:team'], onFailure: ['desktop:oncall'] }, refusedExit, null, 3)).toEqual([
+      { channel: 'desktop', target: 'desktop:oncall', state: 'queued', evidence: null },
+    ]);
+  });
+
+  it('keeps the asking chat, every success send and a null streak', () => {
+    const delivery = { mode: 'targets' as const, targets: ['desktop:team'], onFailure: ['desktop:oncall'] };
+    const asked = resolveDeliveryEntries(delivery, failed, 'telegram:42', 3);
+    expect(asked).toHaveLength(1);
+    expect(asked[0]).toMatchObject({ channel: 'telegram', state: 'queued' });
+    expect(resolveDeliveryEntries(delivery, completed, null, 3)).toEqual([{ channel: 'desktop', target: 'desktop:team', state: 'queued', evidence: null }]);
+    expect(resolveDeliveryEntries(delivery, failed, null, null)).toEqual([{ channel: 'desktop', target: 'desktop:oncall', state: 'queued', evidence: null }]);
+  });
+
+  it('sends a chat run its reply alone, and a failed chat run also to the failure targets, which carry no chat text', () => {
+    const delivery = { mode: 'targets' as const, targets: ['desktop:team'], onFailure: ['desktop:oncall'] };
+    expect(resolveDeliveryEntries(delivery, completed, 'telegram:42', null).map((entry) => entry.target)).toEqual(['telegram:42']);
+    expect(resolveDeliveryEntries(delivery, failed, 'telegram:42', null).map((entry) => entry.target)).toEqual(['telegram:42', 'desktop:oncall']);
+    const noOverride = { mode: 'targets' as const, targets: ['desktop:team'], onFailure: null };
+    expect(resolveDeliveryEntries(noOverride, failed, 'telegram:42', null).map((entry) => entry.target)).toEqual(['telegram:42']);
+  });
+
+  it('sends one failure notice over three failed runs of one bot and records each as the last run', async () => {
+    const world = botWorld();
+    writeBot(world, 'notify-crash', bot('notify-crash', '{targets: [desktop:team], onFailure: [desktop:oncall]}', 'STUB:exit=4\n'));
+    const { messages, senders } = stubSender(() => ({ outcome: 'attempted', evidence: null }));
+    const first = await runBot(world.input('notify-crash', { senders }));
+    const second = await runBot(world.input('notify-crash', { senders }));
+    const third = await runBot(world.input('notify-crash', { senders }));
+    for (const outcome of [first, second, third]) expect(outcome.kind).toBe('failed');
+    expect(messages).toHaveLength(1);
+    expect(messages[0]?.target).toBe('desktop:oncall');
+    expect(recordOf(world, second.runId).delivery).toEqual([{ ...NO_SEND_ENTRY, evidence: QUIET_FAILURE_EVIDENCE }]);
+    expect(recordOf(world, third.runId).delivery).toEqual([{ ...NO_SEND_ENTRY, evidence: QUIET_FAILURE_EVIDENCE }]);
+    const state = readRoutineState(world.stateRoot, IDENTITY, 'notify-crash').state;
+    expect(state.lastRunId).toBe(third.runId);
+    expect(state.lastRunOutcome).toBe('failed');
+  }, 60_000);
+
+  it('lists the records folder zero times for a completed run and a paused refusal', async () => {
+    const world = botWorld();
+    writeBot(world, 'notify-ok', bot('notify-ok', '{targets: [desktop]}'));
+    const { senders } = stubSender(() => ({ outcome: 'attempted', evidence: null }));
+    vi.mocked(readdirSync).mockClear();
+    const done = await runBot(world.input('notify-ok', { senders }));
+    expect(done.kind).toBe('completed');
+    expect(recordListings(world)).toBe(0);
+
+    // A paused run is refused before dispatch, so no streak is read for it either.
+    setSwitch(world.stateRoot, IDENTITY, 'notify-ok', 'paused');
+    vi.mocked(readdirSync).mockClear();
+    const paused = await runBot(world.input('notify-ok', { senders }));
+    expect(paused.kind).toBe('refused');
+    expect(recordListings(world)).toBe(0);
+  }, 60_000);
+
+  it('tells the second failure when the first notice failed to send', async () => {
+    const world = botWorld();
+    writeBot(world, 'notify-crash', bot('notify-crash', '{targets: [desktop:team], onFailure: [desktop:oncall]}', 'STUB:exit=4\n'));
+    let calls = 0;
+    const { messages, senders } = stubSender(() => {
+      calls += 1;
+      return calls === 1 ? { outcome: 'failed', evidence: 'stub down' } : { outcome: 'attempted', evidence: null };
+    });
+    const first = await runBot(world.input('notify-crash', { senders }));
+    const second = await runBot(world.input('notify-crash', { senders }));
+    const third = await runBot(world.input('notify-crash', { senders }));
+    for (const outcome of [first, second, third]) expect(outcome.kind).toBe('failed');
+
+    // The first notice never reached anyone, so the streak counts as untold and the second failure tells again.
+    expect(messages).toHaveLength(2);
+    expect(recordOf(world, second.runId).delivery).toEqual([{ channel: 'desktop', target: 'desktop:oncall', state: 'attempted', evidence: null }]);
+    expect(recordOf(world, third.runId).delivery).toEqual([{ ...NO_SEND_ENTRY, evidence: QUIET_FAILURE_EVIDENCE }]);
+  }, 60_000);
+
+  it('queues one chat notice over three failed runs before any drain', async () => {
+    const world = botWorld();
+    writeBot(world, 'chat-crash', bot('chat-crash', '{targets: [telegram:42]}', 'STUB:exit=4\n'));
+    const first = await runBot(world.input('chat-crash'));
+    const second = await runBot(world.input('chat-crash'));
+    const third = await runBot(world.input('chat-crash'));
+    for (const outcome of [first, second, third]) expect(outcome.kind).toBe('failed');
+    // No drain runs, so the first notice still reads queued, and it already counts as told.
+    expect(recordOf(world, first.runId).delivery).toHaveLength(1);
+    expect(recordOf(world, first.runId).delivery[0]).toMatchObject({ channel: 'telegram', state: 'queued' });
+    expect(recordOf(world, second.runId).delivery).toEqual([{ ...NO_SEND_ENTRY, evidence: QUIET_FAILURE_EVIDENCE }]);
+    expect(recordOf(world, third.runId).delivery).toEqual([{ ...NO_SEND_ENTRY, evidence: QUIET_FAILURE_EVIDENCE }]);
+  }, 60_000);
+
+  it('never sends again after an uncertain first notice', async () => {
+    const world = botWorld();
+    writeBot(world, 'notify-crash', bot('notify-crash', '{targets: [desktop:team], onFailure: [desktop:oncall]}', 'STUB:exit=4\n'));
+    let calls = 0;
+    const { messages, senders } = stubSender(() => {
+      calls += 1;
+      return calls === 1 ? { outcome: 'uncertain', evidence: 'osascript ended by SIGTERM' } : { outcome: 'attempted', evidence: null };
+    });
+    const first = await runBot(world.input('notify-crash', { senders }));
+    const second = await runBot(world.input('notify-crash', { senders }));
+    const third = await runBot(world.input('notify-crash', { senders }));
+    for (const outcome of [first, second, third]) expect(outcome.kind).toBe('failed');
+    // An uncertain send may have reached the operator, so the streak counts as told.
+    expect(messages).toHaveLength(1);
+  }, 60_000);
+
+  it('raises one inbox notice for a local-only bot and keeps it running', async () => {
+    const world = botWorld();
+    writeBot(world, 'local-crash', bot('local-crash', 'local-only', 'STUB:exit=4\n'));
+    const first = await runBot(world.input('local-crash'));
+    const second = await runBot(world.input('local-crash'));
+    expect(first.kind).toBe('failed');
+    expect(second.kind).toBe('failed');
+
+    const firstRunId = first.runId as string;
+    const items = listNeedsYouItems(world.stateRoot, IDENTITY).items;
+    expect(items).toHaveLength(1);
+    const notice = items[0]?.item;
+    expect(notice?.kind).toBe('failure-notice');
+    expect(notice?.id).toBe(firstRunId);
+    expect(notice?.question).toBe(failureNoticeQuestion('local-crash', recordOf(world, firstRunId).exit.reason, firstRunId));
+    // A failure notice asks for a look and never for an answer, so it holds no bot.
+    expect(holdForBot(world.stateRoot, IDENTITY, 'local-crash')).toBeNull();
+  }, 60_000);
+});
+
+describe('IO-21 fatigue threshold through the runner', () => {
+  it('switches a bot off at the repository threshold', async () => {
+    const world = botWorld();
+    writeConfig(world.checkoutRoot, { identity: IDENTITY, fatigueThreshold: 2 });
+    writeBot(world, 'notify-crash', bot('notify-crash', '{targets: [desktop:team], onFailure: [desktop:oncall]}', 'STUB:exit=4\n'));
+    const { senders } = stubSender(() => ({ outcome: 'attempted', evidence: null }));
+    const first = await runBot(world.input('notify-crash', { senders }));
+    const second = await runBot(world.input('notify-crash', { senders }));
+    for (const outcome of [first, second]) expect(outcome.kind).toBe('failed');
+
+    expect(readSwitch(world.stateRoot, IDENTITY, 'notify-crash', 'disabled')).not.toBeNull();
+    const open = listNeedsYouItems(world.stateRoot, IDENTITY).items.filter((listing) => listing.state === 'open');
+    expect(open).toHaveLength(1);
+    expect(open[0]?.item.question.startsWith('This bot failed 2 runs')).toBe(true);
+  }, 60_000);
+});
+
 describe('desktop channel', () => {
   // An absolute stub path, so no test can resolve the real osascript.
-  const STUB = resolve(import.meta.dirname, 'fixtures', 'osascript-stub', 'osascript');
+  const STUB = resolve(import.meta.dirname, 'fixtures', 'osascript-stub.sh');
 
   it('hands title and body over as separate arguments and claims only attempted', () => {
     const log = `${tempDir('bots-osa-')}/argv.log`;
@@ -219,6 +395,24 @@ describe('delivery through the runner', () => {
     expect(messages).toHaveLength(2);
   });
 
+  it('tells only the chat that asked, never the declared targets of the bot', async () => {
+    const world = botWorld();
+    writeBot(world, 'notify-chat', bot('notify-chat', '{targets: [telegram:declared, desktop:team]}'));
+    // A queued run uses only approved bytes, so the definition is approved before it runs.
+    approveBots(world);
+    const outcome = await runBot(
+      world.input('notify-chat', {
+        request: { kind: 'queued', requestId: 'rq-asked', source: 'telegram', firedSlot: null, prompt: '', delivery: 'telegram:asked' },
+      }),
+    );
+    expect(outcome.kind).toBe('completed');
+    const key = noticeKey(outcome.runId as string, 'telegram');
+    expect(recordOf(world, outcome.runId).delivery).toEqual([
+      { channel: 'telegram', target: 'telegram:asked', state: 'queued', evidence: key },
+    ]);
+    expect(readQueueEntry(world.stateRoot, IDENTITY, key)).toMatchObject({ ok: true, value: { conversationId: 'asked', state: 'queued' } });
+  });
+
   it('puts no environment value, secret or command line in any delivery body', async () => {
     const world = botWorld({
       PLANTED_API_KEY: 'sk-planted-value-9xq7w2',
@@ -292,3 +486,32 @@ describe('delivery through the runner', () => {
   });
 });
 
+describe('a resumed chat run', () => {
+  it('answers the chat that asked, and appends nothing to a conversation reset while it was parked', async () => {
+    const world = botWorld();
+    writeBot(world, 'chat-ask', bot('chat-ask', '{targets: [desktop:team]}', 'STUB:decide=Merge the fix branch or open a PR?\nSTUB:option=merge\n'));
+    const file = conversationFile(world.stateRoot, IDENTITY, 'chat-parked');
+    if (!file.ok) throw new Error(file.reason);
+    const asked = appendMessage(file.value, humanMessage({ id: 'telegram:update:500', conversationId: 'chat-parked', botId: 'chat-ask', text: '@chat-ask ship it?', by: 'ada' }));
+    if (!asked.ok) throw new Error(asked.reason);
+    const queued = enqueueFromCheckout(world.checkoutRoot, { workflowId: 'chat-ask', source: CHAT_SOURCE, eventId: 'telegram:update:500', prompt: 'SEND-TIME', delivery: 'telegram:42', conversationId: 'chat-parked' }, world.env);
+    if (!queued.ok) throw new Error(queued.reason);
+    const parked = await drain(world);
+    if (!parked.ok) throw new Error(parked.reason);
+    const item = listNeedsYouItems(world.stateRoot, IDENTITY).items[0]?.item;
+    if (item === undefined) throw new Error('the chat run did not park');
+
+    const answered = answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'merge', env: world.env, surface: 'terminal' });
+    if (!answered.ok) throw new Error(answered.reason);
+    const resume = JSON.parse(readFileSync(join(queuePaths(world.stateRoot, IDENTITY).inbox, `${answered.value.requestId}.json`), 'utf8')) as Record<string, unknown>;
+    expect(resume.delivery).toBe('telegram:42');
+
+    const removed = removeConversation(world.stateRoot, IDENTITY, 'chat-parked');
+    if (!removed.ok) throw new Error(removed.reason);
+    const resumed = await drain(world);
+    if (!resumed.ok) throw new Error(resumed.reason);
+    expect(existsSync(file.value)).toBe(false);
+    const runId = resumed.value.lines[0]?.runId ?? null;
+    expect(recordOf(world, runId).delivery.map((entry) => entry.target)).toEqual(['telegram:42']);
+  }, 120_000);
+});

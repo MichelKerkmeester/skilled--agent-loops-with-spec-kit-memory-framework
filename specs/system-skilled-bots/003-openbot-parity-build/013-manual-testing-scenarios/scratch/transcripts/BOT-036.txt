@@ -1,0 +1,74 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.k5inDLjUKw
+slot: 21:13  cron: 13 21 * * *
+{
+  "version": 1,
+  "routines": [
+    {
+      "botId": "pb-slot",
+      "what": "Summarize the commits merged since the last run.",
+      "starts": [
+        {
+          "kind": "cron",
+          "expression": "13 21 * * *",
+          "summary": "daily 21:13"
+        }
+      ],
+      "does": "act",
+      "until": null,
+      "untilMetAt": null,
+      "failureStreak": 0,
+      "switch": "enabled"
+    }
+  ]
+}
+exit=0
+  render	0
+  lint	0
+  disable	0	first-install
+  bootout	-	not loaded; nothing to boot out
+  move	0	/Users/michelkerkmeester/Library/LaunchAgents/com.skilled.bots.local_2fbots-playbook.pb-slot.0.plist
+  bootstrap	5	held (first-install): Bootstrap failed: 5: Input/output error
+Try re-running the command as root for richer errors.
+  print	1	not loaded: held disabled
+  read-back	0
+bots: installed com.skilled.bots.local_2fbots-playbook.pb-slot.0 at /Users/michelkerkmeester/Library/LaunchAgents/com.skilled.bots.local_2fbots-playbook.pb-slot.0.plist
+bots: held disabled (first-install); nothing fires until: bots enable pb-slot
+bots: next fire: UNKNOWN
+bots: check: ok
+exit=0
+label: com.skilled.bots.local_2fbots-playbook.pb-slot.0
+  enable	0	com.skilled.bots.local_2fbots-playbook.pb-slot.0
+  bootstrap	0	com.skilled.bots.local_2fbots-playbook.pb-slot.0
+  print	0	com.skilled.bots.local_2fbots-playbook.pb-slot.0
+bots: pb-slot no longer disabled
+exit=0
+waiting 107s for the slot
+20261128T201305Z-3437c56c | pb-slot | converged | null | 2026-11-28T20:13:05.109Z
+PASS: config: bots/config.json reads cleanly
+PASS: identity: local/bots-playbook (from config)
+PASS: definition: bots/pb-fast/BOT.md parses as pb-fast
+PASS: executor-bounds: bots/pb-fast/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/pb-fast/BOT.md: shared
+PASS: posture: bots/pb-fast/BOT.md: cli-codex honors sandbox workspace-write
+PASS: schedule: bots/pb-fast/BOT.md: "* * * * *" translates to StartInterval 60
+FAIL: routine-floor-15-minutes: bots/pb-fast/BOT.md: "* * * * *" is under the 900-second floor
+PASS: label: bots/pb-fast/BOT.md: com.skilled.bots.local_2fbots-playbook.pb-fast.0
+PASS: definition: bots/pb-slot/BOT.md parses as pb-slot
+PASS: executor-bounds: bots/pb-slot/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/pb-slot/BOT.md: shared
+PASS: posture: bots/pb-slot/BOT.md: cli-codex honors sandbox workspace-write
+PASS: schedule: bots/pb-slot/BOT.md: "13 21 * * *" translates to 1 calendar dictionaries
+PASS: routine-floor-15-minutes: bots/pb-slot/BOT.md: "13 21 * * *" fires at most every 15 minutes
+PASS: label: bots/pb-slot/BOT.md: com.skilled.bots.local_2fbots-playbook.pb-slot.0
+exit=1
+bots: checker-failed: FAIL: routine-floor-15-minutes: bots/pb-fast/BOT.md: "* * * * *" is under the 900-second floor
+exit=4
+  bootout	0	com.skilled.bots.local_2fbots-playbook.pb-slot.0
+  delete	0	com.skilled.bots.local_2fbots-playbook.pb-slot.0
+bots: removed com.skilled.bots.local_2fbots-playbook.pb-slot.0
+bots: run folders and run records were left in place
+exit=0
+ls: /Users/michelkerkmeester/Library/LaunchAgents/com.skilled.bots.local_2fbots-playbook.pb-slot.0.plist: No such file or directory
+print exit=113
+0
+block exit=0

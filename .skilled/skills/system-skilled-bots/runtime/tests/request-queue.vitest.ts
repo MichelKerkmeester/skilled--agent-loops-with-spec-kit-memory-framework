@@ -1,23 +1,34 @@
-// Request queue: every move is one rename between sibling folders on one filesystem.
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Request Queue Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// Request queue: every move is one rename between sibling folders on one
+// filesystem.
 
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { chmodSync, existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { buildRequest } from '../lib/request-record.js';
+import { routeOutcome } from '../lib/request-drain.js';
+import { buildRequest, eventDigest } from '../lib/request-record.js';
 import {
   claimRequest,
   enqueueRequest,
   finishRequest,
+  pruneSeenMarkers,
   queueFolders,
+  quarantineByReason,
   quarantineRequest,
+  queuePaths,
   readClaimed,
   readQuarantineReasons,
   retryRequest,
 } from '../lib/request-queue.js';
 import { REQUEST_FOLDERS } from '../lib/state-root.js';
 import { cleanupTemp, tempDir } from './support.js';
+import type { RunOutcome } from '../lib/runner.js';
 
 afterEach(cleanupTemp);
 
@@ -57,6 +68,20 @@ describe('request queue', () => {
     expect(readdirSync(folders.tmp)).toHaveLength(0);
   });
 
+  it('returns a refusal, not a throw, when the request cannot be written to tmp', () => {
+    const stateRoot = tempDir();
+    const folders = queueFolders(stateRoot, IDENTITY);
+    chmodSync(folders.tmp, 0o500);
+    try {
+      const sent = enqueueRequest(stateRoot, request('evt-1'));
+      expect(sent).toMatchObject({ ok: false, reason: 'enqueue-write-failed', detail: 'EACCES' });
+    } finally {
+      chmodSync(folders.tmp, 0o700);
+    }
+    expect(readdirSync(folders.seen)).toHaveLength(0);
+    expect(readdirSync(folders.inbox)).toHaveLength(0);
+  });
+
   it('lets only one claim win and keeps a request in exactly one folder after each move', () => {
     const stateRoot = tempDir();
     const sent = request('evt-1');
@@ -85,5 +110,191 @@ describe('request queue', () => {
     writeFileSync(join(folders.claimed, 'junk.json'), '{not json');
     expect(readClaimed(folders, 'junk.json')).toMatchObject({ ok: false, reason: 'request-invalid' });
     expect(readFileSync(join(folders.claimed, 'junk.json'), 'utf8')).toBe('{not json');
+  });
+});
+
+describe('WF-11 quarantined requests are grouped by reason', () => {
+  /** The suffix a reason file carries, beside the quarantined entry of the same name. */
+  const REASON_SUFFIX = '.reason.json';
+
+  /** Enqueue one request, claim it, then quarantine it under one reason. */
+  function quarantineOne(stateRoot: string, eventId: string, reason: string): string {
+    const folders = queueFolders(stateRoot, IDENTITY);
+    const sent = request(eventId);
+    enqueueRequest(stateRoot, sent);
+    const name = `${sent.id}.json`;
+    claimRequest(folders, name);
+    quarantineRequest(folders, name, sent.id, reason, null);
+    return sent.id;
+  }
+
+  it('groups the requests by reason and sorts each group', () => {
+    const stateRoot = tempDir();
+    const pausedA = quarantineOne(stateRoot, 'evt-paused-a', 'paused');
+    const pausedB = quarantineOne(stateRoot, 'evt-paused-b', 'paused');
+    const disabled = quarantineOne(stateRoot, 'evt-disabled', 'disabled');
+    const folders = queueFolders(stateRoot, IDENTITY);
+    expect(quarantineByReason(folders)).toEqual([
+      { reason: 'disabled', count: 1, requestIds: [disabled] },
+      { reason: 'paused', count: 2, requestIds: [pausedA, pausedB].sort() },
+    ]);
+  });
+
+  it('sorts the groups by reason, not by file order', () => {
+    const stateRoot = tempDir();
+    const folders = queueFolders(stateRoot, IDENTITY);
+    const entries = [
+      { name: 'rq-a.json', requestId: 'rq-a', reason: 'paused' },
+      { name: 'rq-b.json', requestId: 'rq-b', reason: 'disabled' },
+      { name: 'rq-c.json', requestId: 'rq-c', reason: 'held-needs-you' },
+    ];
+    for (const { name, requestId, reason } of entries) {
+      const record = { name, requestId, reason, detail: null, quarantinedAt: '2026-11-30T00:00:00.000Z' };
+      writeFileSync(join(folders.quarantine, `${name}${REASON_SUFFIX}`), JSON.stringify(record));
+    }
+    expect(quarantineByReason(folders)).toEqual([
+      { reason: 'disabled', count: 1, requestIds: ['rq-b'] },
+      { reason: 'held-needs-you', count: 1, requestIds: ['rq-c'] },
+      { reason: 'paused', count: 1, requestIds: ['rq-a'] },
+    ]);
+  });
+
+  it('counts a reason file that does not parse under the unreadable reason, without throwing', () => {
+    const stateRoot = tempDir();
+    const folders = queueFolders(stateRoot, IDENTITY);
+    writeFileSync(join(folders.quarantine, `rq-torn.json${REASON_SUFFIX}`), 'torn');
+    expect(quarantineByReason(folders)).toEqual([{ reason: 'reason-unreadable', count: 1, requestIds: ['rq-torn'] }]);
+  });
+
+  it('reads a quarantine folder that does not exist as empty and leaves it absent', () => {
+    const stateRoot = tempDir();
+    const folders = queuePaths(stateRoot, IDENTITY);
+    expect(quarantineByReason(folders)).toEqual([]);
+    expect(existsSync(folders.quarantine)).toBe(false);
+  });
+});
+
+describe('WF-18 seen marker prune', () => {
+  const NOW = new Date('2026-12-01T00:00:00.000Z');
+
+  /** A clock reading a whole number of days before NOW. */
+  function at(daysAgo: number): Date {
+    return new Date(NOW.getTime() - daysAgo * 86_400_000);
+  }
+
+  /** One request from a named source, so its source and its clock are known. */
+  function sourced(source: string, eventId: string, now: Date) {
+    const built = buildRequest({ workflowId: 'review', source, eventId, prompt: 'p', target: { identity: IDENTITY, path: '/tmp/x' }, now });
+    if (!built.ok) throw new Error(built.reason);
+    return built.value;
+  }
+
+  it('keeps an old ClickUp marker as a duplicate and removes an old Linear marker', () => {
+    const stateRoot = tempDir();
+    const clickup = sourced('clickup', 'wh-1:hist-1', at(40));
+    const linear = sourced('linear', 'dlv-1', at(40));
+    expect(enqueueRequest(stateRoot, clickup)).toMatchObject({ ok: true, value: { status: 'enqueued' } });
+    expect(enqueueRequest(stateRoot, linear)).toMatchObject({ ok: true, value: { status: 'enqueued' } });
+    const folders = queueFolders(stateRoot, IDENTITY);
+    const linearMarker = eventDigest('review', linear.idempotencyKey);
+
+    expect(pruneSeenMarkers(folders, { sources: ['linear'], maxAgeDays: 30, now: NOW })).toEqual({
+      ok: true,
+      value: { removed: [linearMarker], kept: 1 },
+    });
+    expect(enqueueRequest(stateRoot, clickup)).toMatchObject({ ok: true, value: { status: 'duplicate' } });
+    expect(existsSync(join(folders.seen, linearMarker))).toBe(false);
+  });
+
+  it('keeps a Linear marker younger than the retention age', () => {
+    const stateRoot = tempDir();
+    enqueueRequest(stateRoot, sourced('linear', 'dlv-young', at(10)));
+    const folders = queueFolders(stateRoot, IDENTITY);
+    expect(pruneSeenMarkers(folders, { sources: ['linear'], maxAgeDays: 30, now: NOW })).toEqual({
+      ok: true,
+      value: { removed: [], kept: 1 },
+    });
+  });
+
+  it('keeps a marker in the older one-line form', () => {
+    const stateRoot = tempDir();
+    const sent = request('evt-1');
+    enqueueRequest(stateRoot, sent);
+    const folders = queueFolders(stateRoot, IDENTITY);
+    const marker = join(folders.seen, eventDigest('review', sent.idempotencyKey));
+    writeFileSync(marker, `${sent.id}\n`);
+
+    expect(pruneSeenMarkers(folders, { sources: ['webhook'], maxAgeDays: 1, now: NOW })).toEqual({
+      ok: true,
+      value: { removed: [], kept: 1 },
+    });
+    expect(existsSync(marker)).toBe(true);
+  });
+
+  it('writes the marker as one JSON object naming the request, its source and when it was seen', () => {
+    const stateRoot = tempDir();
+    const sent = sourced('linear', 'dlv-2', at(1));
+    enqueueRequest(stateRoot, sent);
+    const folders = queueFolders(stateRoot, IDENTITY);
+    const text = readFileSync(join(folders.seen, eventDigest('review', sent.idempotencyKey)), 'utf8');
+
+    expect(JSON.parse(text)).toEqual({ requestId: sent.id, source: 'linear', seenAt: sent.enqueuedAt });
+  });
+
+  it('refuses a retention age that is not a positive whole number', () => {
+    const stateRoot = tempDir();
+    const folders = queueFolders(stateRoot, IDENTITY);
+
+    expect(pruneSeenMarkers(folders, { sources: ['linear'], maxAgeDays: 0, now: NOW })).toEqual({
+      ok: false,
+      reason: 'seen-prune-age-invalid',
+    });
+    expect(pruneSeenMarkers(folders, { sources: ['linear'], maxAgeDays: 1.5, now: NOW })).toEqual({
+      ok: false,
+      reason: 'seen-prune-age-invalid',
+    });
+  });
+});
+
+describe('the runtime library imports form no cycle', () => {
+  it('reaches no module again from itself through value imports', () => {
+    // A type-only import is erased by the compiler, so only an import that loads a module can close a cycle.
+    const lib = join(dirname(fileURLToPath(import.meta.url)), '..', 'lib');
+    const edges = new Map<string, string[]>();
+    for (const file of readdirSync(lib).filter((name) => name.endsWith('.ts'))) {
+      const text = readFileSync(join(lib, file), 'utf8');
+      const loaded = [...text.matchAll(/^(?:import|export)\s+(?!type\b)[^;]*?from\s+'\.\/([\w-]+)\.js';/gms)].map((match) => match[1] as string);
+      edges.set(file.replace(/\.ts$/, ''), [...new Set(loaded)]);
+    }
+    expect(edges.get('request-queue')).toContain('definition');
+
+    const cycles: string[] = [];
+    const done = new Set<string>();
+    const walk = (module: string, path: string[]): void => {
+      if (path.includes(module)) {
+        cycles.push([...path.slice(path.indexOf(module)), module].join(' -> '));
+        return;
+      }
+      if (done.has(module)) return;
+      for (const next of edges.get(module) ?? []) walk(next, [...path, module]);
+      done.add(module);
+    };
+    for (const module of [...edges.keys()].sort()) walk(module, []);
+    expect(cycles).toEqual([]);
+  });
+});
+
+describe('routeOutcome', () => {
+  /** One refusal the runner closed, carrying the id of the run it opened, or null when it opened none. */
+  function refusal(runId: string | null): RunOutcome {
+    return { kind: 'refused', cause: 'identity-unknown', detail: 'no identity', runId, recordPath: null, itemId: null };
+  }
+
+  it('stops the pass on an environment refusal only when no run was recorded, and quarantines the same refusal once a run exists', () => {
+    // A refusal that carries a run id happened after that run was dispatched, so
+    // stopping the pass would put its request back and dispatch it a second time;
+    // only a refusal from before any run exists is a setup fault worth stopping for.
+    expect(routeOutcome(refusal(null))).toEqual({ kind: 'stop', detail: 'identity-unknown: no identity' });
+    expect(routeOutcome(refusal('run-1'))).toEqual({ kind: 'quarantine', reason: 'identity-unknown', detail: 'no identity' });
   });
 });

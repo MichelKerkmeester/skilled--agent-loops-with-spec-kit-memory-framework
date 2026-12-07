@@ -1,0 +1,47 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.EE10jHOIZ7
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-ask run 20261128T190324Z-a7b3a92b completed
+exit=0
+run: 20261128T190324Z-a7b3a92b
+bots: proposal for skill pb-notes written at proposals/20261128T190324Z-a7b3a92b
+exit=0
+/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.EE10jHOIZ7/state/local%2Fbots-playbook/proposals/20261128T190324Z-a7b3a92b/proposal.json
+/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.EE10jHOIZ7/state/local%2Fbots-playbook/proposals/20261128T190324Z-a7b3a92b/SKILL.md
+{
+  "schemaVersion": 1,
+  "targetPath": ".skilled/skills/pb-notes/SKILL.md",
+  "revisionRead": null,
+  "runId": "20261128T190324Z-a7b3a92b",
+  "botId": "pb-ask",
+  "createdAt": "2026-11-28T19:03:25.522Z"
+}
+---
+name: pb-notes
+description: "Proposed from run 20261128T190324Z-a7b3a92b of bot pb-ask. Rewrite this line before the skill goes live."
+allowed-tools: ["Read"]
+version: 1.0.0.0
+---
+
+# pb-notes
+
+## WHEN TO USE
+
+Use this skill when a run has to repeat what run 20261128T190324Z-a7b3a92b did.
+open	20261128T190324Z-a7b3a92b	skill-proposals	other	bot	-	created 2026-11-28T19:03:25.522Z	expires 2026-12-05T19:03:25.522Z
+	Propose skill pb-notes?
+	- confirm
+	- reject
+exit=0
+20261128T190324Z-a7b3a92b | skill-proposals | skill-proposal | open | ["confirm","reject"] | {"kind":"other","action":"Propose skill pb-notes?","rung":"bot","scope":null,"grantedBy":null,"grantedAt":null}
+bots: run-record-missing: no-such-run
+exit=4
+bots: proposal-stale: pb-notes
+exit=4
+20261128T190324Z-a7b3a92b | skill-proposals | skill-proposal | open | ["confirm","reject"] | {"kind":"other","action":"Propose skill pb-notes?","rung":"bot","scope":null,"grantedBy":null,"grantedAt":null}
+---
+name: pb-notes
+description: "Hand written after the proposal was read."
+---
+
+# pb-notes
+block exit=0

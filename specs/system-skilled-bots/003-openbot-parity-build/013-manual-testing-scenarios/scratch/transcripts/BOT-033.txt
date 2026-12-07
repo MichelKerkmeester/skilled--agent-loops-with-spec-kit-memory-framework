@@ -1,0 +1,43 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.dh86kxupEo
+bots: channel-unlinked: telegram:terminal-x
+exit=4
+bots: channel-roster-missing: add an owner first
+exit=4
+exit=0
+bots: telegram link code 798501, valid for 5 minutes
+exit=0
+telegram | 798501 | michelkerkmeester | 2026-11-28T19:08:29.734Z
+[executor-audit] child stdout 128 bytes, not echoed
+pb-ask › needs you: Ship the release notes now or wait for review? (item 20261128T190329Z-42560969)
+Skilled bot pb-ask
+Run 20261128T190329Z-42560969: needs your decision
+Reason: awaiting-decision
+Needs-you item 20261128T190329Z-42560969: Ship the release notes now or wait for review?
+Record: <bots state>/local%2Fbots-playbook/records/20261128T190329Z-42560969.json
+
+Reply with a number:
+1  ship now
+2  wait for review
+exit=0
+Skilled bot pb-ask
+Run 20261128T190329Z-42560969: needs your decision
+Reason: awaiting-decision
+Needs-you item 20261128T190329Z-42560969: Ship the release notes now or wait for review?
+Record: <bots state>/local%2Fbots-playbook/records/20261128T190329Z-42560969.json
+
+Reply with a number:
+1  ship now
+2  wait for review
+Answer 1 recorded for item 20261128T190329Z-42560969 by michelkerkmeester. The run resumes.
+exit=0
+20261128T190329Z-42560969 | decision | answered | {"text":"ship now","answeredAt":"2026-11-28T19:03:30.618Z","by":"michelkerkmeester","scope":"once"} | {"kind":"post","action":"Ship the release notes now or wait for review?","rung":"kind","scope":"once","grantedBy":"michelkerkmeester","grantedAt":"2026-11-28T19:03:30.618Z"}
+answered	20261128T190329Z-42560969	pb-ask	post	kind	once	created 2026-11-28T19:03:30.111Z	expires 2026-12-05T19:03:30.111Z
+	Ship the release notes now or wait for review?
+	- ship now
+	- wait for review
+	answered 2026-11-28T19:03:30.618Z by michelkerkmeester scope once
+exit=0
+[executor-audit] child stdout 128 bytes, not echoed
+rq-3b5bcdfa5f0f089626621398d8e8b518 ran
+exit=0
+block exit=0

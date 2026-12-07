@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build/016-improvement-research",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "claude code ui parity",
+      "phase 4 claude code ui parity",
+      "claude code ui parity research",
+      "terminal app key map parity",
+      "claude code ui parity plan",
+      "claude code ui parity tasks",
+      "claude code ui parity acceptance criteria",
+      "claude code ui parity goal",
+      "claude code ui parity implementation summary"
+    ],
+    "key_topics": [
+      "claude",
+      "code",
+      "parity",
+      "phase",
+      "research",
+      "terminal",
+      "app",
+      "key",
+      "map",
+      "plan",
+      "tasks",
+      "acceptance"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md",
+      "design/interaction-spec.md",
+      "design/key-map.md",
+      "design/review.md",
+      "research/findings-registry.json",
+      ".skilled/skills/system-skilled-bots/bots-status/references/terminal-screen.md",
+      ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+      "research/deep-research-config.json",
+      "research/deep-research-strategy.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/key-map.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/010-conversations/001-chat-ux-and-pane-map/design/key-map-delta.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "interaction-spec.md",
+        "kind": "doc",
+        "path": "design/interaction-spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "key-map.md",
+        "kind": "doc",
+        "path": "design/key-map.md",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "design/review.md",
+        "source": "derived"
+      },
+      {
+        "name": "findings-registry.json",
+        "kind": "config",
+        "path": "research/findings-registry.json",
+        "source": "derived"
+      },
+      {
+        "name": "terminal-screen.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/bots-status/references/terminal-screen.md",
+        "source": "derived"
+      },
+      {
+        "name": "USER-GUIDE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+        "source": "derived"
+      },
+      {
+        "name": "deep-research-config.json",
+        "kind": "config",
+        "path": "research/deep-research-config.json",
+        "source": "derived"
+      },
+      {
+        "name": "deep-research-strategy.md",
+        "kind": "doc",
+        "path": "research/deep-research-strategy.md",
+        "source": "derived"
+      },
+      {
+        "name": "key-map-delta.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/010-conversations/001-chat-ux-and-pane-map/design/key-map-delta.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Claude Code",
+        "kind": "proper_noun",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The skilled bots terminal app (`bots ui`, the bots-tui crate) has its own key map and frames, written from openhuman-tui and OpenGhost",
+    "created_at": "2026-11-29T20:47:35Z",
+    "last_save_at": "2026-11-30T00:37:57.178Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:10fbd960c33c374e81368a4f259af0d10f02cc40e4f544f150d8af92f080ebcc",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "185feba4b96f894ad8e279ae36ac1977ccae6e3fd25faac173561ab9e540534f",
+      "plan.md": "7021c6e46fa2a6b7f72efa11e6b8979dd847ea6b2ffc58fb3782c04b81de1148",
+      "tasks.md": "95028ac403a3777b057b5ed2ca4453812b634dce834eba60f81a2da0cbcd757d",
+      "implementation-summary.md": "ede68dcff22f2a72dc138021ee3c41c571530c6da88dd92228dbca94a90b9497",
+      "research/research.md": "fa5ea24faa38e0e62712e552130d6066caf6110773cb6b9373bc392016191447"
+    },
+    "last_active_at": null
+  }
+}

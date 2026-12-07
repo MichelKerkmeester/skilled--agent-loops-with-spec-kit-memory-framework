@@ -1,9 +1,19 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Repository Config Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// These tests prove that `readRepoConfig` yields the defaults when
+// `bots/config.json` is missing and reads a full file. They also prove that
+// it names each bad value it rejects and reports an unreadable file as
+// unreadable rather than as missing.
+
 import { chmodSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { readRepoConfig } from '../lib/repo-config.js';
+import { DEFAULT_FATIGUE_THRESHOLD, readRepoConfig } from '../lib/repo-config.js';
+import { FATIGUE_THRESHOLD } from '../lib/routine-state.js';
 import { cleanupTemp, tempDir, writeConfig } from './support.js';
 
 afterEach(cleanupTemp);
@@ -32,7 +42,9 @@ describe('readRepoConfig', () => {
           runFoldersPerBot: 200,
           skippedSlotsPerSummary: 100,
           closedNeedsYouPerIdentity: 200,
+          seenMarkerDays: null,
         },
+        fatigueThreshold: 10,
       },
     });
   });
@@ -51,7 +63,9 @@ describe('readRepoConfig', () => {
         runFoldersPerBot: 20,
         skippedSlotsPerSummary: 10,
         closedNeedsYouPerIdentity: 5,
+        seenMarkerDays: 30,
       },
+      fatigueThreshold: 4,
     };
     writeConfig(root, full);
     expect(readRepoConfig(root)).toEqual({ ok: true, value: full });
@@ -118,5 +132,74 @@ describe('readRepoConfig', () => {
     mkdirSync(join(root, 'bots'));
     writeFileSync(join(root, 'bots', 'config.json'), '{ not json');
     expect(readRepoConfig(root)).toMatchObject({ ok: false, reason: 'config-invalid' });
+  });
+});
+
+describe('IO-05 skilledTree key', () => {
+  it('accepts a string value and reads it back', () => {
+    const root = tempDir();
+    writeConfig(root, { skilledTree: '/tmp/skilled' });
+    const result = readRepoConfig(root);
+    expect(result.ok && result.value.skilledTree).toBe('/tmp/skilled');
+  });
+
+  it('refuses a non-string value by name', () => {
+    expect(reason({ skilledTree: 42 })).toBe('skilledTree-invalid');
+    expect(reason({ skilledTree: '' })).toBe('skilledTree-invalid');
+    expect(reason({ skilledTree: '   ' })).toBe('skilledTree-invalid');
+  });
+
+  it('leaves skilledTree undefined when the key is absent', () => {
+    const root = tempDir();
+    writeConfig(root, {});
+    const result = readRepoConfig(root);
+    expect(result.ok && result.value.skilledTree).toBeUndefined();
+  });
+});
+
+describe('IO-21 fatigueThreshold key', () => {
+  it('reads the default threshold when the key is absent', () => {
+    const root = tempDir();
+    writeConfig(root, {});
+    const result = readRepoConfig(root);
+    expect(result.ok && result.value.fatigueThreshold).toBe(10);
+    expect(DEFAULT_FATIGUE_THRESHOLD).toBe(FATIGUE_THRESHOLD);
+  });
+
+  it('reads a declared threshold back', () => {
+    const root = tempDir();
+    writeConfig(root, { fatigueThreshold: 3 });
+    const result = readRepoConfig(root);
+    expect(result.ok && result.value.fatigueThreshold).toBe(3);
+  });
+
+  it('refuses each bad value by name', () => {
+    expect(reason({ fatigueThreshold: 0 })).toBe('fatigueThreshold-invalid');
+    expect(reason({ fatigueThreshold: -1 })).toBe('fatigueThreshold-invalid');
+    expect(reason({ fatigueThreshold: 2.5 })).toBe('fatigueThreshold-invalid');
+    expect(reason({ fatigueThreshold: '3' })).toBe('fatigueThreshold-invalid');
+  });
+});
+
+describe('WF-18 retention.seenMarkerDays key', () => {
+  it('defaults to null, which keeps every seen marker', () => {
+    const result = readRepoConfig(tempDir());
+    expect(result.ok && result.value.retention.seenMarkerDays).toBeNull();
+  });
+
+  it('reads a positive whole number of days and keeps the other retention defaults', () => {
+    const root = tempDir();
+    writeConfig(root, { retention: { seenMarkerDays: 30 } });
+    const result = readRepoConfig(root);
+    expect(result.ok && result.value.retention.seenMarkerDays).toBe(30);
+    expect(result.ok && result.value.retention.indexRowsPerIdentity).toBe(1000);
+  });
+
+  it('refuses a value that is not a positive whole number', () => {
+    expect(reason({ retention: { seenMarkerDays: 0 } })).toBe('retention.seenMarkerDays-invalid');
+    expect(reason({ retention: { seenMarkerDays: -1 } })).toBe('retention.seenMarkerDays-invalid');
+    expect(reason({ retention: { seenMarkerDays: 1.5 } })).toBe('retention.seenMarkerDays-invalid');
+    expect(reason({ retention: { seenMarkerDays: '30' } })).toBe('retention.seenMarkerDays-invalid');
+    expect(reason({ retention: { seenMarkerDays: null } })).toBe('retention.seenMarkerDays-invalid');
   });
 });

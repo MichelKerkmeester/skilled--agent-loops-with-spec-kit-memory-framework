@@ -1,0 +1,33 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.ajZqe0tgYf
+[executor-audit] child stdout 55 bytes, not echoed
+bots: pb-ask run 20261128T190318Z-18542c6d completed
+exit=0
+20261128T190318Z-18542c6d | pb-ask | converged | null
+open	20261128T190318Z-18542c6d	memory-proposals	post	kind	-	created 2026-11-28T19:03:18.907Z	expires 2026-12-05T19:03:18.907Z
+	Remember this fact for pb-ask: The release notes ship on Friday.
+	- confirm
+	- reject
+exit=0
+20261128T190318Z-18542c6d | memory-proposals | memory-proposal | open | ["confirm","reject"] | reference | The release notes ship on Friday. | pb-ask
+item1: 20261128T190318Z-18542c6d
+bots: review-answer-invalid: maybe
+exit=4
+20261128T190318Z-18542c6d | memory-proposals | memory-proposal | open | ["confirm","reject"] | reference | The release notes ship on Friday. | pb-ask
+bots: item 20261128T190318Z-18542c6d answered; memory-proposal review recorded
+exit=0
+20261128T190318Z-18542c6d | memory-proposals | memory-proposal | answered | ["confirm","reject"] | reference | The release notes ship on Friday. | pb-ask
+bots: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.ajZqe0tgYf/state/local%2Fbots-playbook/memory/pb-ask.md (1 of 60 entries, 126 of 3600 bytes)
+	70229207	reference	2026-11-28	michelkerkmeester	bot:pb-ask (run 20261128T190318Z-18542c6d)	The release notes ship on Friday.
+exit=0
+[executor-audit] child stdout 55 bytes, not echoed
+bots: pb-ask run 20261128T190319Z-c03f654f completed
+exit=0
+item2: 20261128T190319Z-c03f654f
+bots: item 20261128T190319Z-c03f654f answered; memory-proposal review recorded
+exit=0
+bots: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.ajZqe0tgYf/state/local%2Fbots-playbook/memory/pb-ask.md (1 of 60 entries, 126 of 3600 bytes)
+	70229207	reference	2026-11-28	michelkerkmeester	bot:pb-ask (run 20261128T190318Z-18542c6d)	The release notes ship on Friday.
+exit=0
+20261128T190318Z-18542c6d | pb-ask | converged | null
+20261128T190319Z-c03f654f | pb-ask | converged | null
+block exit=0

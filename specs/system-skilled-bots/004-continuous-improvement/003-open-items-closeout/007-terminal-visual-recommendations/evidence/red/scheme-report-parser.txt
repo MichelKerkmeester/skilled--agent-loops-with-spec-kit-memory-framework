@@ -1,0 +1,60 @@
+$ cargo test --locked --lib input::tests   (crossterm parser lifted unchanged, no own matcher yet)
+
+running 7 tests
+test input::tests::a_report_inside_a_paste_stays_pasted_text ... ok
+test input::tests::paste_alt_and_escape_keys_parse_as_crossterm_parses_them ... ok
+test input::tests::a_scheme_report_turns_into_a_scheme_input ... FAILED
+test input::tests::reports_between_keys_lose_no_key ... FAILED
+test input::tests::an_unknown_private_sequence_eats_no_following_key ... FAILED
+test input::tests::a_report_split_across_reads_is_one_input ... FAILED
+test input::tests::a_report_split_after_its_escape_reaches_the_reader_whole ... FAILED
+
+failures:
+
+---- input::tests::a_scheme_report_turns_into_a_scheme_input stdout ----
+
+thread 'input::tests::a_scheme_report_turns_into_a_scheme_input' (294191284) panicked at src/input/mod.rs:395:9:
+assertion `left == right` failed
+  left: []
+ right: [Scheme { dark: true }]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- input::tests::reports_between_keys_lose_no_key stdout ----
+
+thread 'input::tests::reports_between_keys_lose_no_key' (294191287) panicked at src/input/mod.rs:425:9:
+assertion `left == right` failed
+  left: [Event(Key(KeyEvent { code: Char('h'), modifiers: KeyModifiers(0x0), kind: Press, state: KeyEventState(0x0) })), Event(Key(KeyEvent { code: Char('i'), modifiers: KeyModifiers(0x0), kind: Press, state: KeyEventState(0x0) }))]
+ right: [Event(Key(KeyEvent { code: Char('h'), modifiers: KeyModifiers(0x0), kind: Press, state: KeyEventState(0x0) })), Event(Key(KeyEvent { code: Char('i'), modifiers: KeyModifiers(0x0), kind: Press, state: KeyEventState(0x0) })), Scheme { dark: true }, Event(Key(KeyEvent { code: Char('y'), modifiers: KeyModifiers(0x0), kind: Press, state: KeyEventState(0x0) })), Event(Key(KeyEvent { code: Char('o'), modifiers: KeyModifiers(0x0), kind: Press, state: KeyEventState(0x0) })), Scheme { dark: false }, Event(Key(KeyEvent { code: Char('!'), modifiers: KeyModifiers(0x0), kind: Press, state: KeyEventState(0x0) }))]
+
+---- input::tests::an_unknown_private_sequence_eats_no_following_key stdout ----
+
+thread 'input::tests::an_unknown_private_sequence_eats_no_following_key' (294191285) panicked at src/input/mod.rs:447:9:
+assertion `left == right` failed
+  left: []
+ right: [Event(Key(KeyEvent { code: Char('a'), modifiers: KeyModifiers(0x0), kind: Press, state: KeyEventState(0x0) })), Event(Key(KeyEvent { code: Char('b'), modifiers: KeyModifiers(0x0), kind: Press, state: KeyEventState(0x0) }))]
+
+---- input::tests::a_report_split_across_reads_is_one_input stdout ----
+
+thread 'input::tests::a_report_split_across_reads_is_one_input' (294191282) panicked at src/input/mod.rs:413:13:
+assertion `left == right` failed: split after 2 bytes
+  left: []
+ right: [Scheme { dark: false }, Event(Key(KeyEvent { code: Char('q'), modifiers: KeyModifiers(0x0), kind: Press, state: KeyEventState(0x0) }))]
+
+---- input::tests::a_report_split_after_its_escape_reaches_the_reader_whole stdout ----
+
+thread 'input::tests::a_report_split_after_its_escape_reaches_the_reader_whole' (294191283) panicked at src/input/mod.rs:519:9:
+assertion `left == right` failed
+  left: [Event(Key(KeyEvent { code: Esc, modifiers: KeyModifiers(0x0), kind: Press, state: KeyEventState(0x0) })), Event(Key(KeyEvent { code: Char('['), modifiers: KeyModifiers(0x0), kind: Press, state: KeyEventState(0x0) }))]
+ right: [Scheme { dark: false }, Event(Key(KeyEvent { code: Char('q'), modifiers: KeyModifiers(0x0), kind: Press, state: KeyEventState(0x0) }))]
+
+
+failures:
+    input::tests::a_report_split_across_reads_is_one_input
+    input::tests::a_report_split_after_its_escape_reaches_the_reader_whole
+    input::tests::a_scheme_report_turns_into_a_scheme_input
+    input::tests::an_unknown_private_sequence_eats_no_following_key
+    input::tests::reports_between_keys_lose_no_key
+
+test result: FAILED. 2 passed; 5 failed; 0 ignored; 0 measured; 592 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`

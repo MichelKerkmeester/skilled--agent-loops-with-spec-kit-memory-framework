@@ -1,0 +1,24 @@
+{
+  "iteration": 5,
+  "status": "complete",
+  "newInfoRatio": 0.94,
+  "noveltyJustification": "7 of 8 findings are fully new to this packet and 1 partially restates the skilled-tree friction that iteration 1 already recorded.",
+  "keyQuestions": ["How should the CLI persist --skilled-tree and --repo defaults so the operator stops re-passing them on every invocation, and which refusal messages must name the fix rather than the symptom?"],
+  "answeredQuestions": ["How should the CLI persist --skilled-tree and --repo defaults so the operator stops re-passing them on every invocation, and which refusal messages must name the fix rather than the symptom?"],
+  "ruledOut": ["Adding a second top-level config file for the CLI", "Guessing the skilled tree from the working directory"],
+  "focusTrack": "cli-surface",
+  "edgeCase": "none",
+  "toolsUsed": ["Read", "Grep", "Bash", "WebSearch"],
+  "sourcesQueried": [".skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:45", ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:419", ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:429", ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:548", ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:555", ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:562", "https://cli.github.com/manual/gh_config", "https://cli.github.com/manual/gh_help_environment", "https://deepwiki.com/gabrie30/ghorg/6.1-configuration-reference", "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md:25", "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md:28"],
+  "findings": [
+    {"id": "f-iter005-001", "label": "bots/config.json has a slot for every default except the skilled tree: RepoConfig carries stateRoot, identity, defaultIsolation, allowedExecutorKinds, gitHookTrigger, needsYou, retention and worktreeSharedPaths but no skilledTree.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:45"]},
+    {"id": "f-iter005-002", "label": "The refusal that names its fix is the model to copy: the job-environment divergence refusal names the file and the keys to declare and adds that nothing changed, while the skilled-tree refusal appends only a parenthetical telling the operator to pass the flag.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:548", ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:555"]},
+    {"id": "f-iter005-003", "label": "Two refusal details name no path at all: runner-unresolved carries the runner path but no fix, and skilled-tree-refused carries the bare token skilled-tree-missing with neither the path tried nor the fix.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:429", ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:562"]},
+    {"id": "f-iter005-004", "label": "The default is already computable at install time: detectSkilledTree derives treeRoot from the runner's real path and classifies the tree as symlink, vendored or checkout, so a persisted default could be written from a value the runtime already resolves.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:419"]},
+    {"id": "f-iter005-005", "label": "A comparable CLI persists settings through a config verb: gh config displays or changes configuration settings for the CLI, which is the shape a bots config set skilled-tree <path> would take.", "sources": ["https://cli.github.com/manual/gh_config"]},
+    {"id": "f-iter005-006", "label": "The established precedence is flags over environment over config file: a comparable tool documents that CLI flags override environment variables, which override config file defaults, and that every config key can also be set as an environment variable.", "sources": ["https://deepwiki.com/gabrie30/ghorg/6.1-configuration-reference"]},
+    {"id": "f-iter005-007", "label": "Environment-variable precedence is documented per variable: gh documents GH_TOKEN then GITHUB_TOKEN in order of precedence, which is the pattern a BOTS_SKILLED_TREE variable would follow.", "sources": ["https://cli.github.com/manual/gh_help_environment"]},
+    {"id": "f-iter005-008", "label": "The 013 run paid for this twice: BOT-021 first failed with runner-unresolved and BOT-036 and BOT-038 both first failed with skilled-tree-refused: skilled-tree-is-worktree, and all three scenarios had to be rewritten to pass the flag.", "sources": ["specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md:25", "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md:28"]}
+  ],
+  "proposals": []
+}

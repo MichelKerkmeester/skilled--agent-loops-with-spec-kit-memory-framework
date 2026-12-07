@@ -1,0 +1,22 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.no9tq1P9Zl
+bots: secret signal stored (file)
+exit=0
+exit=0
+bots: signal link code 733361, valid for 5 minutes
+exit=0
+port=8080
+bots: channel signal: send-3351d7cc5447d9372f95a6e7623a3ee4 is unknown: the send may have landed, so it is not retried
+bots: channel signal: send-3351d7cc5447d9372f95a6e7623a3ee4 unknown
+exit=1
+       1
+1
+       1
+exit=0
+       1
+signal enabled secret signal linked 1 queued 0
+exit=0
+1
+1
+desktop telegram slack signal whatsapp
+count=5
+block exit=0

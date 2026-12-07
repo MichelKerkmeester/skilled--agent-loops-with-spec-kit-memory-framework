@@ -1,0 +1,36 @@
+{
+  "name": "commit-reviewer",
+  "version": "1.0.0.0",
+  "summary": "A cron bot that reviews each new commit on a branch and writes one review file per commit, reading pull request context with a GitHub token from the vault.",
+  "parameters": [
+    {
+      "name": "bot_id",
+      "prompt": "Bot id: lowercase letters, digits and hyphens",
+      "required": true
+    },
+    {
+      "name": "branch",
+      "prompt": "The branch whose new commits it reviews",
+      "required": false
+    },
+    {
+      "name": "schedule",
+      "prompt": "When it runs, as a five-field cron expression that fires at most every 15 minutes",
+      "required": false
+    }
+  ],
+  "defaults": {
+    "branch": "main",
+    "schedule": "0 * * * *"
+  },
+  "samples": {
+    "bot_id": "commit-reviewer",
+    "branch": "main",
+    "schedule": "0 * * * *"
+  },
+  "commands": [
+    "bots secret set github-token",
+    "bots schedule install {{bot_id}}",
+    "bots enable {{bot_id}}"
+  ]
+}

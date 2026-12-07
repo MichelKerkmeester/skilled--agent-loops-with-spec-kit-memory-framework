@@ -1,0 +1,1047 @@
+{
+  "sessionId": "fanout-luna-1796225077167-4ecsfd",
+  "parentSessionId": null,
+  "lineageMode": "new",
+  "generation": 1,
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "converged",
+    "totalIterations": 5,
+    "answeredCount": 5,
+    "totalQuestions": 5,
+    "timestamp": "2026-12-02T16:23:42.698Z"
+  },
+  "keyQuestions": [
+    {
+      "id": "question-1-what-makes-the-orca-desktop-app-look-the-way-it-does-its-dark-and-light-colour-t",
+      "inboxId": "F-1-001",
+      "text": "What makes the Orca desktop app look the way it does: its dark and light colour tokens, type, spacing, density, borders, radii, sidebar and worktree list, tabs and panes, status dots, badges, agent states, empty states, command palette, dialogs and chat rendering, and how does each trait translate to a ratatui character grid with and without colour?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 1,
+      "frontierStatus": "answered",
+      "resolved": true
+    },
+    {
+      "id": "question-2-what-do-good-terminal-apps-do-with-a-large-terminal-and-little-data-such-as-140-",
+      "inboxId": "F-1-005",
+      "text": "What do good terminal apps do with a large terminal and little data, such as 140 by 40 with ten rows, and which of those fill the empty space with useful content that our bots CLI reads already provide?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 2,
+      "frontierStatus": "answered",
+      "resolved": true
+    },
+    {
+      "id": "question-3-how-do-orca-s-mobile-list-session-reply-and-approval-flows-prioritize-content-an",
+      "inboxId": "F-2-006",
+      "text": "How do Orca's mobile list, session, reply and approval flows prioritize content and actions on narrow screens, and which of those patterns translate to a narrow ratatui view?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 1,
+      "promotedQuestionId": null,
+      "addedAtIteration": 1,
+      "resolvedAtIteration": 3,
+      "frontierStatus": "answered",
+      "resolved": true
+    },
+    {
+      "id": "question-4-can-bots-tui-combine-status-activity-inbox-and-routines-in-a-read-only-overview-",
+      "inboxId": "F-2-007",
+      "text": "Can bots-tui combine status, activity, inbox, and routines in a read-only overview without overstating freshness when each CLI read succeeds, fails, or goes stale independently?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 2,
+      "promotedQuestionId": null,
+      "addedAtIteration": 2,
+      "resolvedAtIteration": 4,
+      "frontierStatus": "answered",
+      "resolved": true
+    },
+    {
+      "id": "question-5-which-orca-mobile-session-and-approval-patterns-still-read-clearly-in-a-24x8-rat",
+      "inboxId": "F-3-008",
+      "text": "Which Orca mobile session and approval patterns still read clearly in a 24x8 ratatui frame with NO_COLOR, --ascii, and only the approved key map?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 3,
+      "promotedQuestionId": null,
+      "addedAtIteration": 3,
+      "resolvedAtIteration": 5,
+      "frontierStatus": "answered",
+      "resolved": true
+    }
+  ],
+  "openQuestions": [],
+  "resolvedQuestions": [
+    {
+      "id": "question-1-what-makes-the-orca-desktop-app-look-the-way-it-does-its-dark-and-light-colour-t",
+      "inboxId": "F-1-001",
+      "text": "What makes the Orca desktop app look the way it does: its dark and light colour tokens, type, spacing, density, borders, radii, sidebar and worktree list, tabs and panes, status dots, badges, agent states, empty states, command palette, dialogs and chat rendering, and how does each trait translate to a ratatui character grid with and without colour?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 1,
+      "frontierStatus": "answered"
+    },
+    {
+      "id": "question-2-what-do-good-terminal-apps-do-with-a-large-terminal-and-little-data-such-as-140-",
+      "inboxId": "F-1-005",
+      "text": "What do good terminal apps do with a large terminal and little data, such as 140 by 40 with ten rows, and which of those fill the empty space with useful content that our bots CLI reads already provide?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 2,
+      "frontierStatus": "answered"
+    },
+    {
+      "id": "question-3-how-do-orca-s-mobile-list-session-reply-and-approval-flows-prioritize-content-an",
+      "inboxId": "F-2-006",
+      "text": "How do Orca's mobile list, session, reply and approval flows prioritize content and actions on narrow screens, and which of those patterns translate to a narrow ratatui view?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 1,
+      "promotedQuestionId": null,
+      "addedAtIteration": 1,
+      "resolvedAtIteration": 3,
+      "frontierStatus": "answered"
+    },
+    {
+      "id": "question-4-can-bots-tui-combine-status-activity-inbox-and-routines-in-a-read-only-overview-",
+      "inboxId": "F-2-007",
+      "text": "Can bots-tui combine status, activity, inbox, and routines in a read-only overview without overstating freshness when each CLI read succeeds, fails, or goes stale independently?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 2,
+      "promotedQuestionId": null,
+      "addedAtIteration": 2,
+      "resolvedAtIteration": 4,
+      "frontierStatus": "answered"
+    },
+    {
+      "id": "question-5-which-orca-mobile-session-and-approval-patterns-still-read-clearly-in-a-24x8-rat",
+      "inboxId": "F-3-008",
+      "text": "Which Orca mobile session and approval patterns still read clearly in a 24x8 ratatui frame with NO_COLOR, --ascii, and only the approved key map?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 3,
+      "promotedQuestionId": null,
+      "addedAtIteration": 3,
+      "resolvedAtIteration": 5,
+      "frontierStatus": "answered"
+    }
+  ],
+  "carriedForwardOpenQuestions": [
+    {
+      "text": "Which independently refreshed payloads can be combined in an overview, and how should a stale or failed read be labeled without implying that all sections share one freshness time?",
+      "addedAtIteration": 2,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "Which of these mobile session and approval patterns still read clearly in a 24×8 terminal with NO_COLOR, --ascii and the approved key map?",
+      "addedAtIteration": 3,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "How should the final recommendations rank across layout, header, footer, colour, interaction and content while satisfying the visual spec and constraints?",
+      "addedAtIteration": 4,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "Which Orca mobile session and approval patterns still read clearly in a 24×8 terminal with NO_COLOR, --ascii and the approved key map?",
+      "addedAtIteration": 4,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "Which context-repository and online agent terminal apps offer the strongest transferable patterns and licence evidence?",
+      "addedAtIteration": 4,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "Which terminal agent/chat/inbox/dashboard apps offer independently evidenced patterns and useful licence/source detail?",
+      "addedAtIteration": 5,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "Which current redesign frames, VR rows, child specs 001-007 and prior TX rows are covered already, and which unlisted changes best rank against the operator's complaints?",
+      "addedAtIteration": 5,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "How should the final Orca Look, app survey, ranked recommendations and 100-column frames be assembled from the remaining evidence?",
+      "addedAtIteration": 5,
+      "source": "iteration-markdown"
+    }
+  ],
+  "uncoveredQuestions": [],
+  "keyFindings": [
+    {
+      "id": "finding-1-7-agent-state-hues-are-semantic-and-limited-orange-marks-a-question-yellow-means-w",
+      "text": "Agent state hues are semantic and limited: orange marks a question, yellow means working, blue marks unread finished work, and amber marks the unread bell; workspace done/review/progress also have stable roles. Because hue alone collapses under NO_COLOR and TERM=dumb, the terminal equivalent should pair a distinct ASCII-safe glyph or word with the state, and never rely on a coloured dot as the only cue. [SOURCE: specs/system-skilled-bots/context/orca-main/src/renderer/src/assets/main.css:334-356] [SOURCE: specs/system-skilled-bots/context/orca-main/src/renderer/src/assets/main.css:502-510] [SOURCE: specs/system-skilled-bots/context/orca-main/docs/styleguide/native-chat.md:24-30] [INFERENCE: preserve state distinctions when the palette is unavailable]",
+      "addedAtIteration": 1,
+      "sources": [
+        "specs/system-skilled-bots/context/orca-main/LICENSE:1-5",
+        "specs/system-skilled-bots/context/orca-main/docs/STYLEGUIDE.md:21-79",
+        "specs/system-skilled-bots/context/orca-main/docs/reference/plugin-theme-tokens.md:7-68",
+        "specs/system-skilled-bots/context/orca-main/docs/styleguide/native-chat.md:5-30",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/assets/main.css:257-570",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/SidebarSectionHeader.tsx:35-117",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/SidebarContentViewport.tsx:4-17",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/worktree-list/listing/EmptyState.tsx:25-49",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/activity/inbox/ActivityInboxEmpty.tsx:6-29",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/worktree-jump/worktree-jump-palette-surface.tsx:37-108",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/tab-bar/strip/tab-bar-surface.tsx:74-175",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/native-chat/prompts/NativeChatApprovalCard.tsx:136-168",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/native-chat/tools/lines/NativeChatToolLine.tsx:75-169",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/MobileSessionHeader.tsx:34-50",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/theme/mobile-theme.ts:4-31",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/deep-research-config.json",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/deep-research-state.jsonl",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/deep-research-strategy.md"
+      ]
+    },
+    {
+      "id": "finding-1-4-borders-and-depth-are-deliberately-restrained-hairline-borders-are-default-embed",
+      "text": "Borders and depth are deliberately restrained: hairline borders are default, embedded cards may use a subtle shadow, and only floating surfaces use the strongest elevation; buttons/inputs, cards and badges use medium, large and pill radii respectively. Split dividers are explicitly tuned to at least 3:1 in both schemes. Ratatui cannot reproduce blur, shadows or rounded corners, so use spacing, one-line frames, focus brackets and clear pane separators; keep contrast requirements on text even when coloured fills are absent. [SOURCE: specs/system-skilled-bots/context/orca-main/docs/STYLEGUIDE.md:50-53] [SOURCE: specs/system-skilled-bots/context/orca-main/src/renderer/src/assets/main.css:402-405] [SOURCE: specs/system-skilled-bots/context/orca-main/src/renderer/src/assets/main.css:559-563] [INFERENCE: CSS radius/elevation effects have no direct character-grid equivalent]",
+      "addedAtIteration": 1,
+      "sources": [
+        "specs/system-skilled-bots/context/orca-main/LICENSE:1-5",
+        "specs/system-skilled-bots/context/orca-main/docs/STYLEGUIDE.md:21-79",
+        "specs/system-skilled-bots/context/orca-main/docs/reference/plugin-theme-tokens.md:7-68",
+        "specs/system-skilled-bots/context/orca-main/docs/styleguide/native-chat.md:5-30",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/assets/main.css:257-570",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/SidebarSectionHeader.tsx:35-117",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/SidebarContentViewport.tsx:4-17",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/worktree-list/listing/EmptyState.tsx:25-49",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/activity/inbox/ActivityInboxEmpty.tsx:6-29",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/worktree-jump/worktree-jump-palette-surface.tsx:37-108",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/tab-bar/strip/tab-bar-surface.tsx:74-175",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/native-chat/prompts/NativeChatApprovalCard.tsx:136-168",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/native-chat/tools/lines/NativeChatToolLine.tsx:75-169",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/MobileSessionHeader.tsx:34-50",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/theme/mobile-theme.ts:4-31",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/deep-research-config.json",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/deep-research-state.jsonl",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/deep-research-strategy.md"
+      ]
+    },
+    {
+      "id": "finding-1-8-empty-states-say-what-is-absent-and-offer-the-nearest-useful-action-the-worktree",
+      "text": "Empty states say what is absent and offer the nearest useful action: the worktree list distinguishes discovery, hidden projects and active filters; the inbox says when the user is caught up and can reveal read activity. The command palette searches bots, chats, terminals, workspaces, tasks, settings and actions, with keyboard selection and a result count. These patterns suggest useful sparse-screen content should come from real app state and expose an immediate next step, not decorative filler. [SOURCE: specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/worktree-list/listing/EmptyState.tsx:25-49] [SOURCE: specs/system-skilled-bots/context/orca-main/src/renderer/src/components/activity/inbox/ActivityInboxEmpty.tsx:6-29] [SOURCE: specs/system-skilled-bots/context/orca-main/src/renderer/src/components/worktree-jump/worktree-jump-palette-surface.tsx:37-75] [SOURCE: specs/system-skilled-bots/context/orca-main/src/renderer/src/components/worktree-jump/worktree-jump-palette-surface.tsx:79-108]",
+      "addedAtIteration": 1,
+      "sources": [
+        "specs/system-skilled-bots/context/orca-main/LICENSE:1-5",
+        "specs/system-skilled-bots/context/orca-main/docs/STYLEGUIDE.md:21-79",
+        "specs/system-skilled-bots/context/orca-main/docs/reference/plugin-theme-tokens.md:7-68",
+        "specs/system-skilled-bots/context/orca-main/docs/styleguide/native-chat.md:5-30",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/assets/main.css:257-570",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/SidebarSectionHeader.tsx:35-117",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/SidebarContentViewport.tsx:4-17",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/worktree-list/listing/EmptyState.tsx:25-49",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/activity/inbox/ActivityInboxEmpty.tsx:6-29",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/worktree-jump/worktree-jump-palette-surface.tsx:37-108",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/tab-bar/strip/tab-bar-surface.tsx:74-175",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/native-chat/prompts/NativeChatApprovalCard.tsx:136-168",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/native-chat/tools/lines/NativeChatToolLine.tsx:75-169",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/MobileSessionHeader.tsx:34-50",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/theme/mobile-theme.ts:4-31",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/deep-research-config.json",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/deep-research-state.jsonl",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/deep-research-strategy.md"
+      ]
+    },
+    {
+      "id": "finding-1-2-light-mode-uses-a-white-canvas-and-cards-near-black-text-f5f5f5-quiet-fills-6969",
+      "text": "Light mode uses a white canvas and cards, near-black text, #f5f5f5 quiet fills, #696969 muted text and #e5e5e5 hairlines; dark mode uses #0a0a0a canvas, #1e1e1e editor, #171717 panels, #f0f0f0 foreground, #acacac muted text and #404040 accent. A terminal can preserve the stepped surface hierarchy with a small light/dark palette and border weight, while NO_COLOR falls back to labels and box hierarchy. [SOURCE: specs/system-skilled-bots/context/orca-main/src/renderer/src/assets/main.css:288-333] [SOURCE: specs/system-skilled-bots/context/orca-main/src/renderer/src/assets/main.css:459-499] [INFERENCE: based on the role-separated tokens and the terminal's character-cell rendering model]",
+      "addedAtIteration": 1,
+      "sources": [
+        "specs/system-skilled-bots/context/orca-main/LICENSE:1-5",
+        "specs/system-skilled-bots/context/orca-main/docs/STYLEGUIDE.md:21-79",
+        "specs/system-skilled-bots/context/orca-main/docs/reference/plugin-theme-tokens.md:7-68",
+        "specs/system-skilled-bots/context/orca-main/docs/styleguide/native-chat.md:5-30",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/assets/main.css:257-570",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/SidebarSectionHeader.tsx:35-117",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/SidebarContentViewport.tsx:4-17",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/worktree-list/listing/EmptyState.tsx:25-49",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/activity/inbox/ActivityInboxEmpty.tsx:6-29",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/worktree-jump/worktree-jump-palette-surface.tsx:37-108",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/tab-bar/strip/tab-bar-surface.tsx:74-175",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/native-chat/prompts/NativeChatApprovalCard.tsx:136-168",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/native-chat/tools/lines/NativeChatToolLine.tsx:75-169",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/MobileSessionHeader.tsx:34-50",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/theme/mobile-theme.ts:4-31",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/deep-research-config.json",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/deep-research-state.jsonl",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/deep-research-strategy.md"
+      ]
+    },
+    {
+      "id": "finding-1-1-orca-s-palette-is-role-based-canvas-cards-popovers-inputs-accents-borders-focus-",
+      "text": "Orca's palette is role based: canvas, cards, popovers, inputs, accents, borders, focus rings, sidebar surfaces, tabs and chat each have separate semantic tokens. The style guide pairs each surface with its foreground and reserves accent for hover/active rows; this maps cleanly to named Ratatui styles instead of scattered colour literals. [SOURCE: specs/system-skilled-bots/context/orca-main/docs/STYLEGUIDE.md:23-39] [SOURCE: specs/system-skilled-bots/context/orca-main/docs/reference/plugin-theme-tokens.md:7-59]",
+      "addedAtIteration": 1,
+      "sources": [
+        "specs/system-skilled-bots/context/orca-main/LICENSE:1-5",
+        "specs/system-skilled-bots/context/orca-main/docs/STYLEGUIDE.md:21-79",
+        "specs/system-skilled-bots/context/orca-main/docs/reference/plugin-theme-tokens.md:7-68",
+        "specs/system-skilled-bots/context/orca-main/docs/styleguide/native-chat.md:5-30",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/assets/main.css:257-570",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/SidebarSectionHeader.tsx:35-117",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/SidebarContentViewport.tsx:4-17",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/worktree-list/listing/EmptyState.tsx:25-49",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/activity/inbox/ActivityInboxEmpty.tsx:6-29",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/worktree-jump/worktree-jump-palette-surface.tsx:37-108",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/tab-bar/strip/tab-bar-surface.tsx:74-175",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/native-chat/prompts/NativeChatApprovalCard.tsx:136-168",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/native-chat/tools/lines/NativeChatToolLine.tsx:75-169",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/MobileSessionHeader.tsx:34-50",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/theme/mobile-theme.ts:4-31",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/deep-research-config.json",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/deep-research-state.jsonl",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/deep-research-strategy.md"
+      ]
+    },
+    {
+      "id": "finding-1-6-tabs-use-their-own-bar-active-inactive-backgrounds-foreground-and-indicator-toke",
+      "text": "Tabs use their own bar, active/inactive backgrounds, foreground and indicator tokens; split panes get a separately contrast-checked divider. The implementation preserves a pinned home slot while windowing and horizontally scrolling the remaining tabs. In a character grid, use a persistent active marker plus a clear divider and keep the tab strip's height and content budget predictable. [SOURCE: specs/system-skilled-bots/context/orca-main/docs/reference/plugin-theme-tokens.md:53-60] [SOURCE: specs/system-skilled-bots/context/orca-main/src/renderer/src/assets/main.css:402-417] [SOURCE: specs/system-skilled-bots/context/orca-main/src/renderer/src/components/tab-bar/strip/tab-bar-surface.tsx:74-80] [SOURCE: specs/system-skilled-bots/context/orca-main/src/renderer/src/components/tab-bar/strip/tab-bar-surface.tsx:119-175]",
+      "addedAtIteration": 1,
+      "sources": [
+        "specs/system-skilled-bots/context/orca-main/LICENSE:1-5",
+        "specs/system-skilled-bots/context/orca-main/docs/STYLEGUIDE.md:21-79",
+        "specs/system-skilled-bots/context/orca-main/docs/reference/plugin-theme-tokens.md:7-68",
+        "specs/system-skilled-bots/context/orca-main/docs/styleguide/native-chat.md:5-30",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/assets/main.css:257-570",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/SidebarSectionHeader.tsx:35-117",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/SidebarContentViewport.tsx:4-17",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/worktree-list/listing/EmptyState.tsx:25-49",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/activity/inbox/ActivityInboxEmpty.tsx:6-29",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/worktree-jump/worktree-jump-palette-surface.tsx:37-108",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/tab-bar/strip/tab-bar-surface.tsx:74-175",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/native-chat/prompts/NativeChatApprovalCard.tsx:136-168",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/native-chat/tools/lines/NativeChatToolLine.tsx:75-169",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/MobileSessionHeader.tsx:34-50",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/theme/mobile-theme.ts:4-31",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/deep-research-config.json",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/deep-research-state.jsonl",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/deep-research-strategy.md"
+      ]
+    },
+    {
+      "id": "finding-1-5-the-left-workspace-sidebar-is-a-distinct-slightly-lifted-surface-with-its-own-bo",
+      "text": "The left workspace sidebar is a distinct, slightly lifted surface with its own border, selection and focus tokens. Section headings are compact 32px rows with fold/reorder affordances; the worktree area scrolls independently, and an empty filtered list offers a direct Clear Filters action. A sparse terminal view should retain a stable rail and section structure, but avoid filling it with decorative blank cards. [SOURCE: specs/system-skilled-bots/context/orca-main/src/renderer/src/assets/main.css:362-376] [SOURCE: specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/SidebarSectionHeader.tsx:35-65] [SOURCE: specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/SidebarContentViewport.tsx:4-17] [SOURCE: specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/worktree-list/listing/EmptyState.tsx:25-49]",
+      "addedAtIteration": 1,
+      "sources": [
+        "specs/system-skilled-bots/context/orca-main/LICENSE:1-5",
+        "specs/system-skilled-bots/context/orca-main/docs/STYLEGUIDE.md:21-79",
+        "specs/system-skilled-bots/context/orca-main/docs/reference/plugin-theme-tokens.md:7-68",
+        "specs/system-skilled-bots/context/orca-main/docs/styleguide/native-chat.md:5-30",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/assets/main.css:257-570",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/SidebarSectionHeader.tsx:35-117",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/SidebarContentViewport.tsx:4-17",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/worktree-list/listing/EmptyState.tsx:25-49",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/activity/inbox/ActivityInboxEmpty.tsx:6-29",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/worktree-jump/worktree-jump-palette-surface.tsx:37-108",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/tab-bar/strip/tab-bar-surface.tsx:74-175",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/native-chat/prompts/NativeChatApprovalCard.tsx:136-168",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/native-chat/tools/lines/NativeChatToolLine.tsx:75-169",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/MobileSessionHeader.tsx:34-50",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/theme/mobile-theme.ts:4-31",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/deep-research-config.json",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/deep-research-state.jsonl",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/deep-research-strategy.md"
+      ]
+    },
+    {
+      "id": "finding-1-9-the-ui-distinguishes-transient-toasts-from-persistent-inline-status-reserves-blo",
+      "text": "The UI distinguishes transient toasts from persistent inline status, reserves blocking dialogs for decisions, and puts trust/approval content inside a security surface. Approval cards keep their title and choices visible in short chat panes; tool calls are compact, focusable rows whose command, diff or output expands on demand. A terminal can keep the transcript readable by collapsing verbose tool detail while making approval state and the primary decision persistently visible. [SOURCE: specs/system-skilled-bots/context/orca-main/docs/STYLEGUIDE.md:57-61] [SOURCE: specs/system-skilled-bots/context/orca-main/src/renderer/src/components/native-chat/prompts/NativeChatApprovalCard.tsx:136-168] [SOURCE: specs/system-skilled-bots/context/orca-main/src/renderer/src/components/native-chat/tools/lines/NativeChatToolLine.tsx:75-122] [SOURCE: specs/system-skilled-bots/context/orca-main/src/renderer/src/components/native-chat/tools/lines/NativeChatToolLine.tsx:150-169]",
+      "addedAtIteration": 1,
+      "sources": [
+        "specs/system-skilled-bots/context/orca-main/LICENSE:1-5",
+        "specs/system-skilled-bots/context/orca-main/docs/STYLEGUIDE.md:21-79",
+        "specs/system-skilled-bots/context/orca-main/docs/reference/plugin-theme-tokens.md:7-68",
+        "specs/system-skilled-bots/context/orca-main/docs/styleguide/native-chat.md:5-30",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/assets/main.css:257-570",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/SidebarSectionHeader.tsx:35-117",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/SidebarContentViewport.tsx:4-17",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/worktree-list/listing/EmptyState.tsx:25-49",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/activity/inbox/ActivityInboxEmpty.tsx:6-29",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/worktree-jump/worktree-jump-palette-surface.tsx:37-108",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/tab-bar/strip/tab-bar-surface.tsx:74-175",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/native-chat/prompts/NativeChatApprovalCard.tsx:136-168",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/native-chat/tools/lines/NativeChatToolLine.tsx:75-169",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/MobileSessionHeader.tsx:34-50",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/theme/mobile-theme.ts:4-31",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/deep-research-config.json",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/deep-research-state.jsonl",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/deep-research-strategy.md"
+      ]
+    },
+    {
+      "id": "finding-1-3-typography-uses-geist-for-prose-and-a-mono-face-for-paths-code-and-literal-value",
+      "text": "Typography uses Geist for prose and a mono face for paths, code and literal values. The shared scale is 14px default, 13px for sidebar/dense rows, 12px supporting text and 11px metadata; native chat has 13px prose, 12px code, 11px captions and 10px badges, on a 4px spacing step. The app header and tab row are 36px and 32px, and the base radius is 0.625rem. For a terminal, preserve the relative hierarchy and compact row cadence rather than trying to emulate pixel sizes. [SOURCE: specs/system-skilled-bots/context/orca-main/docs/STYLEGUIDE.md:41-47] [SOURCE: specs/system-skilled-bots/context/orca-main/docs/styleguide/native-chat.md:5-20] [SOURCE: specs/system-skilled-bots/context/orca-main/src/renderer/src/assets/main.css:257-268]",
+      "addedAtIteration": 1,
+      "sources": [
+        "specs/system-skilled-bots/context/orca-main/LICENSE:1-5",
+        "specs/system-skilled-bots/context/orca-main/docs/STYLEGUIDE.md:21-79",
+        "specs/system-skilled-bots/context/orca-main/docs/reference/plugin-theme-tokens.md:7-68",
+        "specs/system-skilled-bots/context/orca-main/docs/styleguide/native-chat.md:5-30",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/assets/main.css:257-570",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/SidebarSectionHeader.tsx:35-117",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/SidebarContentViewport.tsx:4-17",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/sidebar/worktree-list/listing/EmptyState.tsx:25-49",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/activity/inbox/ActivityInboxEmpty.tsx:6-29",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/worktree-jump/worktree-jump-palette-surface.tsx:37-108",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/tab-bar/strip/tab-bar-surface.tsx:74-175",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/native-chat/prompts/NativeChatApprovalCard.tsx:136-168",
+        "specs/system-skilled-bots/context/orca-main/src/renderer/src/components/native-chat/tools/lines/NativeChatToolLine.tsx:75-169",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/MobileSessionHeader.tsx:34-50",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/theme/mobile-theme.ts:4-31",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/deep-research-config.json",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/deep-research-state.jsonl",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/deep-research-strategy.md"
+      ]
+    },
+    {
+      "id": "finding-2-4-btop-s-screen-composes-several-persistent-data-boxes-allows-box-visibility-and-p",
+      "text": "btop's screen composes several persistent data boxes, allows box visibility and presets to vary, and documents a TTY mode with simpler symbols. For bots-tui, this supports a responsive panel composition, but bot payloads are state snapshots rather than sampled metric series, so text counts and labeled state summaries fit better than invented charts. [SOURCE: https://github.com/aristocratos/btop/blob/main/README.md] [SOURCE: https://github.com/aristocratos/btop/blob/main/LICENSE]",
+      "addedAtIteration": 2,
+      "sources": [
+        ".skilled/crates/bots-tui/src/view/mod.rs:80-110",
+        ".skilled/crates/bots-tui/src/view/panes.rs:93-112,282-318,373-385,427-494,526-585",
+        ".skilled/crates/bots-tui/src/model.rs:19-72,74-115,117-202",
+        ".skilled/crates/bots-tui/src/state.rs:111-124",
+        ".skilled/crates/bots-tui/README.md:17-23",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/006-terminal-ux-research/research/research.md:64-91",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md:34-36",
+        "../638-openbot-020-008-screen-captures/specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/captures/before/index.md:1-22",
+        "https://github.com/derailed/k9s/blob/master/change_logs/release_v0.16.0.md",
+        "https://github.com/derailed/k9s",
+        "https://github.com/aristocratos/btop/blob/main/README.md",
+        "https://github.com/aristocratos/btop/blob/main/LICENSE"
+      ]
+    },
+    {
+      "id": "finding-2-3-k9s-adds-a-separate-pulses-overview-that-aggregates-salient-resource-states-and-",
+      "text": "K9s adds a separate Pulses overview that aggregates salient resource states and health/activity metrics, then lets the operator open the corresponding resource table and return. The useful transfer is an at-a-glance, read-only overview grounded in loaded bot data; a separate new tab or key is unnecessary under the fixed key map. [SOURCE: https://github.com/derailed/k9s/blob/master/change_logs/release_v0.16.0.md] [SOURCE: https://github.com/derailed/k9s]",
+      "addedAtIteration": 2,
+      "sources": [
+        ".skilled/crates/bots-tui/src/view/mod.rs:80-110",
+        ".skilled/crates/bots-tui/src/view/panes.rs:93-112,282-318,373-385,427-494,526-585",
+        ".skilled/crates/bots-tui/src/model.rs:19-72,74-115,117-202",
+        ".skilled/crates/bots-tui/src/state.rs:111-124",
+        ".skilled/crates/bots-tui/README.md:17-23",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/006-terminal-ux-research/research/research.md:64-91",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md:34-36",
+        "../638-openbot-020-008-screen-captures/specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/captures/before/index.md:1-22",
+        "https://github.com/derailed/k9s/blob/master/change_logs/release_v0.16.0.md",
+        "https://github.com/derailed/k9s",
+        "https://github.com/aristocratos/btop/blob/main/README.md",
+        "https://github.com/aristocratos/btop/blob/main/LICENSE"
+      ]
+    },
+    {
+      "id": "finding-2-1-the-built-screen-reserves-seven-rows-for-chrome-gives-the-body-the-remaining-row",
+      "text": "The built screen reserves seven rows for chrome, gives the body the remaining rows, and at 120+ columns always divides off a 48-column detail area with a vertical rule spanning the whole body. Empty Activity still draws just two list lines and a three-line “No row selected” detail; the empty area below remains unused. The captured index includes 140×40 empty and ten-row states, confirming those comparison cases exist. [SOURCE: .skilled/crates/bots-tui/src/view/mod.rs:80-110] [SOURCE: .skilled/crates/bots-tui/src/view/panes.rs:282-318,373-385,569-585] [SOURCE: ../638-openbot-020-008-screen-captures/specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/captures/before/index.md:1-22]",
+      "addedAtIteration": 2,
+      "sources": [
+        ".skilled/crates/bots-tui/src/view/mod.rs:80-110",
+        ".skilled/crates/bots-tui/src/view/panes.rs:93-112,282-318,373-385,427-494,526-585",
+        ".skilled/crates/bots-tui/src/model.rs:19-72,74-115,117-202",
+        ".skilled/crates/bots-tui/src/state.rs:111-124",
+        ".skilled/crates/bots-tui/README.md:17-23",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/006-terminal-ux-research/research/research.md:64-91",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md:34-36",
+        "../638-openbot-020-008-screen-captures/specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/captures/before/index.md:1-22",
+        "https://github.com/derailed/k9s/blob/master/change_logs/release_v0.16.0.md",
+        "https://github.com/derailed/k9s",
+        "https://github.com/aristocratos/btop/blob/main/README.md",
+        "https://github.com/aristocratos/btop/blob/main/LICENSE"
+      ]
+    },
+    {
+      "id": "finding-2-2-the-current-cli-reads-already-contain-enough-passive-data-for-a-compact-overview",
+      "text": "The current CLI reads already contain enough passive data for a compact overview without a new endpoint: status rows include bot state and checkout, listeners include channel state, activity groups include run state/time/actor, inbox items include question/state/expiry/grants, and routines include next-fire and failure-streak fields. Summary content should preserve each source's freshness instead of making a stale pane look current. [SOURCE: .skilled/crates/bots-tui/src/model.rs:42-72] [SOURCE: .skilled/crates/bots-tui/src/model.rs:85-115] [SOURCE: .skilled/crates/bots-tui/src/model.rs:128-150] [SOURCE: .skilled/crates/bots-tui/src/model.rs:174-202] [SOURCE: .skilled/crates/bots-tui/src/state.rs:111-124]",
+      "addedAtIteration": 2,
+      "sources": [
+        ".skilled/crates/bots-tui/src/view/mod.rs:80-110",
+        ".skilled/crates/bots-tui/src/view/panes.rs:93-112,282-318,373-385,427-494,526-585",
+        ".skilled/crates/bots-tui/src/model.rs:19-72,74-115,117-202",
+        ".skilled/crates/bots-tui/src/state.rs:111-124",
+        ".skilled/crates/bots-tui/README.md:17-23",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/006-terminal-ux-research/research/research.md:64-91",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md:34-36",
+        "../638-openbot-020-008-screen-captures/specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/captures/before/index.md:1-22",
+        "https://github.com/derailed/k9s/blob/master/change_logs/release_v0.16.0.md",
+        "https://github.com/derailed/k9s",
+        "https://github.com/aristocratos/btop/blob/main/README.md",
+        "https://github.com/aristocratos/btop/blob/main/LICENSE"
+      ]
+    },
+    {
+      "id": "finding-3-4-an-item-detail-page-scrolls-its-description-status-chat-links-and-activity-while",
+      "text": "An item detail page scrolls its description, status, chat, links and activity while keeping the comment box docked at the bottom. When an ask is active, its answer card occupies that dock; the user can step through the source list and sees a position label. Drafts remain mounted under the card. In a narrow TUI, one item at a time with a persistent reply area and a visible return path is more legible than placing list, transcript and answer controls side by side. [SOURCE: specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemPage.tsx:1-4,204-219,293-350,366-378] [SOURCE: specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemCommentBox.tsx:1-6,92-105]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/orca-main/mobile/src/theme/mobile-theme.ts:4-78,123-173,243-315",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/home/MobileHomeHostList.tsx:35-71",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/home/MobileHomeDesktopRow.tsx:90-179",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/home/MobileHomeActiveAgents.tsx:16-100",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/home/MobileHomeEmptyState.tsx:13-73",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/MobileSessionHeader.tsx:34-50,109-230",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/MobileSessionSurface.tsx:20-45,77-114",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemsTab.tsx:1-4,139-203,228-273",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemsAllClear.tsx:1-28",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemPage.tsx:1-4,204-219,293-350,366-378",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemCommentBox.tsx:1-6,92-105",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/native-chat/input/prompts/MobileNativeChatPermission.tsx:43-68,99-188,194-204",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/native-chat/input/prompts/MobileNativeChatAsk.tsx:152-224",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotWorkerApprovalAnswers.tsx:59-115,140-199",
+        ".skilled/commands/deep/assets/deep-research.yaml:170-178,1119"
+      ]
+    },
+    {
+      "id": "finding-3-5-approval-cards-separate-the-request-context-from-the-action-list-give-the-action",
+      "text": "Approval cards separate the request context from the action list, give the actions their own scroll region, preserve explicit Allow/Deny wording, disable duplicate submissions while pending, and keep fold/cancel separate from the decision. Multi-question asks select first and require a later Next/Send action, reducing accidental answers. A terminal approval view should show the request and its consequence before the action row, and retain every decision word in monochrome and ASCII. [SOURCE: specs/system-skilled-bots/context/orca-main/mobile/src/session/native-chat/input/prompts/MobileNativeChatPermission.tsx:43-68,99-188,194-204] [SOURCE: specs/system-skilled-bots/context/orca-main/mobile/src/session/native-chat/input/prompts/MobileNativeChatAsk.tsx:152-224] [SOURCE: specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotWorkerApprovalAnswers.tsx:59-115,140-199]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/orca-main/mobile/src/theme/mobile-theme.ts:4-78,123-173,243-315",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/home/MobileHomeHostList.tsx:35-71",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/home/MobileHomeDesktopRow.tsx:90-179",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/home/MobileHomeActiveAgents.tsx:16-100",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/home/MobileHomeEmptyState.tsx:13-73",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/MobileSessionHeader.tsx:34-50,109-230",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/MobileSessionSurface.tsx:20-45,77-114",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemsTab.tsx:1-4,139-203,228-273",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemsAllClear.tsx:1-28",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemPage.tsx:1-4,204-219,293-350,366-378",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemCommentBox.tsx:1-6,92-105",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/native-chat/input/prompts/MobileNativeChatPermission.tsx:43-68,99-188,194-204",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/native-chat/input/prompts/MobileNativeChatAsk.tsx:152-224",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotWorkerApprovalAnswers.tsx:59-115,140-199",
+        ".skilled/commands/deep/assets/deep-research.yaml:170-178,1119"
+      ]
+    },
+    {
+      "id": "finding-3-6-mobile-shares-desktop-s-semantic-dark-light-palette-and-uses-role-based-text-siz",
+      "text": "Mobile shares desktop's semantic dark/light palette and uses role-based text sizes, 4-point spacing increments, grouped surfaces and separate radii for controls, cards and floating layers. In a terminal, transfer the spacing hierarchy and token roles as cell gaps and border/foreground roles; drop the mobile corner curves and keep state labels plus glyph fallbacks. [SOURCE: specs/system-skilled-bots/context/orca-main/mobile/src/theme/mobile-theme.ts:4-78,123-173,243-315]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/orca-main/mobile/src/theme/mobile-theme.ts:4-78,123-173,243-315",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/home/MobileHomeHostList.tsx:35-71",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/home/MobileHomeDesktopRow.tsx:90-179",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/home/MobileHomeActiveAgents.tsx:16-100",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/home/MobileHomeEmptyState.tsx:13-73",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/MobileSessionHeader.tsx:34-50,109-230",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/MobileSessionSurface.tsx:20-45,77-114",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemsTab.tsx:1-4,139-203,228-273",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemsAllClear.tsx:1-28",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemPage.tsx:1-4,204-219,293-350,366-378",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemCommentBox.tsx:1-6,92-105",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/native-chat/input/prompts/MobileNativeChatPermission.tsx:43-68,99-188,194-204",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/native-chat/input/prompts/MobileNativeChatAsk.tsx:152-224",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotWorkerApprovalAnswers.tsx:59-115,140-199",
+        ".skilled/commands/deep/assets/deep-research.yaml:170-178,1119"
+      ]
+    },
+    {
+      "id": "finding-3-1-orca-mobile-home-uses-a-vertical-feed-rather-than-a-desktop-sidebar-its-compact-",
+      "text": "Orca Mobile Home uses a vertical feed rather than a desktop sidebar. Its compact host row puts a status word beside the machine label and can add worktree detail and a numeric “needs you” count; the Home feed shows at most three active-agent rows before “See all.” A terminal transfer is a one-column list with a short explicit state line and count badge, retaining words as the state signal when hue is absent. [SOURCE: specs/system-skilled-bots/context/orca-main/mobile/src/home/MobileHomeHostList.tsx:35-71] [SOURCE: specs/system-skilled-bots/context/orca-main/mobile/src/home/MobileHomeDesktopRow.tsx:90-179] [SOURCE: specs/system-skilled-bots/context/orca-main/mobile/src/home/MobileHomeActiveAgents.tsx:16-100]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/orca-main/mobile/src/theme/mobile-theme.ts:4-78,123-173,243-315",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/home/MobileHomeHostList.tsx:35-71",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/home/MobileHomeDesktopRow.tsx:90-179",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/home/MobileHomeActiveAgents.tsx:16-100",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/home/MobileHomeEmptyState.tsx:13-73",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/MobileSessionHeader.tsx:34-50,109-230",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/MobileSessionSurface.tsx:20-45,77-114",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemsTab.tsx:1-4,139-203,228-273",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemsAllClear.tsx:1-28",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemPage.tsx:1-4,204-219,293-350,366-378",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemCommentBox.tsx:1-6,92-105",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/native-chat/input/prompts/MobileNativeChatPermission.tsx:43-68,99-188,194-204",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/native-chat/input/prompts/MobileNativeChatAsk.tsx:152-224",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotWorkerApprovalAnswers.tsx:59-115,140-199",
+        ".skilled/commands/deep/assets/deep-research.yaml:170-178,1119"
+      ]
+    },
+    {
+      "id": "finding-3-3-orca-s-items-screen-puts-needs-you-first-groups-the-rest-by-status-folds-lower-p",
+      "text": "Orca's Items screen puts Needs you first, groups the rest by status, folds lower-priority groups, and provides distinct loading, offline, error, empty and filtered-no-match states. A list row keeps unseen status in its own boolean and uses a “Nothing needs you” all-clear line when work is settled. This pattern transfers as explicit urgency grouping and state copy; color can reinforce a mark but cannot be its only meaning. [SOURCE: specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemsTab.tsx:1-4,139-203,228-273] [SOURCE: specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemsAllClear.tsx:1-28]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/orca-main/mobile/src/theme/mobile-theme.ts:4-78,123-173,243-315",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/home/MobileHomeHostList.tsx:35-71",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/home/MobileHomeDesktopRow.tsx:90-179",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/home/MobileHomeActiveAgents.tsx:16-100",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/home/MobileHomeEmptyState.tsx:13-73",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/MobileSessionHeader.tsx:34-50,109-230",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/MobileSessionSurface.tsx:20-45,77-114",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemsTab.tsx:1-4,139-203,228-273",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemsAllClear.tsx:1-28",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemPage.tsx:1-4,204-219,293-350,366-378",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemCommentBox.tsx:1-6,92-105",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/native-chat/input/prompts/MobileNativeChatPermission.tsx:43-68,99-188,194-204",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/native-chat/input/prompts/MobileNativeChatAsk.tsx:152-224",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotWorkerApprovalAnswers.tsx:59-115,140-199",
+        ".skilled/commands/deep/assets/deep-research.yaml:170-178,1119"
+      ]
+    },
+    {
+      "id": "finding-3-2-the-mobile-session-header-is-one-52-point-row-back-active-tab-workspace-title-co",
+      "text": "The mobile session header is one 52-point row: back, active tab/workspace title, connection or bot state, an Items control with a needs-you count, and a tab-count control. On a phone the session sidebar slides over the content; on a wide layout it docks as a column. For a terminal, keep one active pane at 24 columns, let existing navigation open detail in the same frame, and make the current view and item count visible in labels. [SOURCE: specs/system-skilled-bots/context/orca-main/mobile/src/session/MobileSessionHeader.tsx:34-50,109-157,163-230] [SOURCE: specs/system-skilled-bots/context/orca-main/mobile/src/session/MobileSessionSurface.tsx:20-45,77-114]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/orca-main/mobile/src/theme/mobile-theme.ts:4-78,123-173,243-315",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/home/MobileHomeHostList.tsx:35-71",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/home/MobileHomeDesktopRow.tsx:90-179",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/home/MobileHomeActiveAgents.tsx:16-100",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/home/MobileHomeEmptyState.tsx:13-73",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/MobileSessionHeader.tsx:34-50,109-230",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/MobileSessionSurface.tsx:20-45,77-114",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemsTab.tsx:1-4,139-203,228-273",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemsAllClear.tsx:1-28",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemPage.tsx:1-4,204-219,293-350,366-378",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemCommentBox.tsx:1-6,92-105",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/native-chat/input/prompts/MobileNativeChatPermission.tsx:43-68,99-188,194-204",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/native-chat/input/prompts/MobileNativeChatAsk.tsx:152-224",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotWorkerApprovalAnswers.tsx:59-115,140-199",
+        ".skilled/commands/deep/assets/deep-research.yaml:170-178,1119"
+      ]
+    },
+    {
+      "id": "finding-4-5-a-quiet-activity-body-currently-uses-two-explanatory-lines-plus-no-row-selected-",
+      "text": "A quiet Activity body currently uses two explanatory lines plus “No row selected” in the wide detail area, so showing compact status, inbox and routine summaries there would address the previously identified sparse frame (F-1-005); that earlier layout observation is repeated here only as the space for this data-backed overview. [SOURCE: .skilled/crates/bots-tui/src/view/panes.rs:93-112,282-318,569-585] [SOURCE: .skilled/crates/bots-tui/src/view/mod.rs:80-110]",
+      "addedAtIteration": 4,
+      "sources": [
+        ".skilled/crates/bots-tui/src/state.rs:81-124,769-784,959-997,1005-1073,1707-1772",
+        ".skilled/crates/bots-tui/src/data.rs:104-172",
+        ".skilled/crates/bots-tui/src/model.rs:35-72,74-115,128-151,166-202",
+        ".skilled/crates/bots-tui/src/view/panes.rs:93-112,282-318,569-585",
+        ".skilled/crates/bots-tui/src/view/mod.rs:80-110",
+        ".skilled/crates/bots-tui/tests/panes/states.rs:74-113",
+        ".skilled/commands/deep/assets/deep-research.yaml:170-178,1099-1119"
+      ]
+    },
+    {
+      "id": "finding-4-3-each-successful-surface-read-stores-its-own-state-now-as-last-ok-at-and-clears-o",
+      "text": "Each successful surface read stores its own `state.now` as `last_ok_at` and clears only that surface's error; a failure records the error on its own surface without replacing its last successful timestamp or payload. The pane tests confirm that failed Activity and Inbox reads keep their old rows and label the pane stale with its own age. [SOURCE: .skilled/crates/bots-tui/src/state.rs:1025-1073,1707-1757] [SOURCE: .skilled/crates/bots-tui/tests/panes/states.rs:74-113]",
+      "addedAtIteration": 4,
+      "sources": [
+        ".skilled/crates/bots-tui/src/state.rs:81-124,769-784,959-997,1005-1073,1707-1772",
+        ".skilled/crates/bots-tui/src/data.rs:104-172",
+        ".skilled/crates/bots-tui/src/model.rs:35-72,74-115,128-151,166-202",
+        ".skilled/crates/bots-tui/src/view/panes.rs:93-112,282-318,569-585",
+        ".skilled/crates/bots-tui/src/view/mod.rs:80-110",
+        ".skilled/crates/bots-tui/tests/panes/states.rs:74-113",
+        ".skilled/commands/deep/assets/deep-research.yaml:170-178,1099-1119"
+      ]
+    },
+    {
+      "id": "finding-4-4-existing-payloads-expose-overview-ready-facts-without-another-data-dependency-st",
+      "text": "Existing payloads expose overview-ready facts without another data dependency: status rows include bot state and listeners; Activity has grouped run rows and timestamps; Inbox has state, question, expiry and grants; Routines has switch, next-fire, last-run, failure-streak and missed-slot fields. A read-only overview can summarize those snapshots, while preserving each surface's own read state and avoiding any bot-start or scheduling control. [SOURCE: .skilled/crates/bots-tui/src/model.rs:35-72,74-115,128-151,166-202] [SOURCE: .skilled/crates/bots-tui/src/state.rs:81-94]",
+      "addedAtIteration": 4,
+      "sources": [
+        ".skilled/crates/bots-tui/src/state.rs:81-124,769-784,959-997,1005-1073,1707-1772",
+        ".skilled/crates/bots-tui/src/data.rs:104-172",
+        ".skilled/crates/bots-tui/src/model.rs:35-72,74-115,128-151,166-202",
+        ".skilled/crates/bots-tui/src/view/panes.rs:93-112,282-318,569-585",
+        ".skilled/crates/bots-tui/src/view/mod.rs:80-110",
+        ".skilled/crates/bots-tui/tests/panes/states.rs:74-113",
+        ".skilled/commands/deep/assets/deep-research.yaml:170-178,1099-1119"
+      ]
+    },
+    {
+      "id": "finding-4-2-polling-currently-requests-status-and-inbox-on-every-refresh-but-only-fetches-ac",
+      "text": "Polling currently requests Status and Inbox on every refresh, but only fetches Activity, Routines or Chat for the active tab; it schedules the next poll five seconds later. A combined Activity overview that promises all four sections are current would need to request Routines too while that overview is active, using the existing read surface and without adding a tab or key. [SOURCE: .skilled/crates/bots-tui/src/state.rs:959-997] [SOURCE: .skilled/crates/bots-tui/src/data.rs:126-162]",
+      "addedAtIteration": 4,
+      "sources": [
+        ".skilled/crates/bots-tui/src/state.rs:81-124,769-784,959-997,1005-1073,1707-1772",
+        ".skilled/crates/bots-tui/src/data.rs:104-172",
+        ".skilled/crates/bots-tui/src/model.rs:35-72,74-115,128-151,166-202",
+        ".skilled/crates/bots-tui/src/view/panes.rs:93-112,282-318,569-585",
+        ".skilled/crates/bots-tui/src/view/mod.rs:80-110",
+        ".skilled/crates/bots-tui/tests/panes/states.rs:74-113",
+        ".skilled/commands/deep/assets/deep-research.yaml:170-178,1099-1119"
+      ]
+    },
+    {
+      "id": "finding-4-1-the-four-read-only-surfaces-already-have-separate-remote-t-state-last-successful",
+      "text": "The four read-only surfaces already have separate `Remote<T>` state: last successful timestamp, last error, in-flight bit, generation and retained rows; pane state is independently derived as loading, error, stale, empty or rows. This supports a composite view with a per-section status and age, not one shared freshness badge. [SOURCE: .skilled/crates/bots-tui/src/state.rs:81-124,769-784]",
+      "addedAtIteration": 4,
+      "sources": [
+        ".skilled/crates/bots-tui/src/state.rs:81-124,769-784,959-997,1005-1073,1707-1772",
+        ".skilled/crates/bots-tui/src/data.rs:104-172",
+        ".skilled/crates/bots-tui/src/model.rs:35-72,74-115,128-151,166-202",
+        ".skilled/crates/bots-tui/src/view/panes.rs:93-112,282-318,569-585",
+        ".skilled/crates/bots-tui/src/view/mod.rs:80-110",
+        ".skilled/crates/bots-tui/tests/panes/states.rs:74-113",
+        ".skilled/commands/deep/assets/deep-research.yaml:170-178,1099-1119"
+      ]
+    },
+    {
+      "id": "finding-5-1-at-the-24x8-floor-the-shell-s-seven-rows-leave-a-one-row-body-the-built-chat-vie",
+      "text": "At the 24x8 floor, the shell's seven rows leave a one-row body. The built Chat view gives that row to the selected bot or composer; there is no vertical room for a simultaneous transcript, reply dock, request context and actions. Orca's single active pane still transfers, but mobile's fixed reply dock cannot transfer literally at this floor. [SOURCE: .skilled/crates/bots-tui/src/view/mod.rs:80-110] [SOURCE: .skilled/crates/bots-tui/src/state.rs:851-863] [SOURCE: .skilled/crates/bots-tui/tests/panes.rs:149-167,322-345]",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/crates/bots-tui/src/view/mod.rs:80-110",
+        ".skilled/crates/bots-tui/src/state.rs:851-863",
+        ".skilled/crates/bots-tui/src/view/overlay.rs:58-66,164-190,320-363",
+        ".skilled/crates/bots-tui/src/lib.rs:88-104,213-227",
+        ".skilled/crates/bots-tui/src/theme.rs:104-108,157-195,221-249",
+        ".skilled/crates/bots-tui/src/keys.rs:505-632",
+        ".skilled/crates/bots-tui/tests/panes.rs:149-167,322-345",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemsTab.tsx:139-203,228-273",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemPage.tsx:293-350,366-378",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/native-chat/input/prompts/MobileNativeChatPermission.tsx:99-188,194-204",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/spec.md:42-51,68-81",
+        ".skilled/commands/deep/assets/deep-research.yaml:170-178,1099-1119"
+      ]
+    },
+    {
+      "id": "finding-5-3-mono-mode-is-enabled-by-non-empty-no-color-or-term-dumb-and-ascii-selects-ascii-",
+      "text": "Mono mode is enabled by non-empty `NO_COLOR` or `TERM=dumb`, and `--ascii` selects ASCII markers, focus and separators. This keeps the visual grammar readable without hue or Unicode; status words and explicit `n deny`, `y approve once`, `Enter` and `Esc` labels must remain visible after any compact reflow. [SOURCE: .skilled/crates/bots-tui/src/lib.rs:88-104,213-227] [SOURCE: .skilled/crates/bots-tui/src/theme.rs:104-108,157-195,221-249] [SOURCE: .skilled/crates/bots-tui/src/keys.rs:505-632]",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/crates/bots-tui/src/view/mod.rs:80-110",
+        ".skilled/crates/bots-tui/src/state.rs:851-863",
+        ".skilled/crates/bots-tui/src/view/overlay.rs:58-66,164-190,320-363",
+        ".skilled/crates/bots-tui/src/lib.rs:88-104,213-227",
+        ".skilled/crates/bots-tui/src/theme.rs:104-108,157-195,221-249",
+        ".skilled/crates/bots-tui/src/keys.rs:505-632",
+        ".skilled/crates/bots-tui/tests/panes.rs:149-167,322-345",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemsTab.tsx:139-203,228-273",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemPage.tsx:293-350,366-378",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/native-chat/input/prompts/MobileNativeChatPermission.tsx:99-188,194-204",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/spec.md:42-51,68-81",
+        ".skilled/commands/deep/assets/deep-research.yaml:170-178,1099-1119"
+      ]
+    },
+    {
+      "id": "finding-5-2-the-approval-overlay-is-laid-out-inside-the-body-reserving-three-vertical-rows-f",
+      "text": "The approval overlay is laid out inside the body, reserving three vertical rows for its border and status. At 24x8 the body is one row, so `view_size` gives zero content rows and the draw path returns after rendering a zero-height inner panel. The existing overlay therefore cannot show Orca's request-before-actions sequence at the exact floor; reclaim chrome rows or clearly defer the approval details until a taller frame. [SOURCE: .skilled/crates/bots-tui/src/view/overlay.rs:58-66,164-190,320-363] [INFERENCE: from the cited 24x8 body height and overlay layout arithmetic]",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/crates/bots-tui/src/view/mod.rs:80-110",
+        ".skilled/crates/bots-tui/src/state.rs:851-863",
+        ".skilled/crates/bots-tui/src/view/overlay.rs:58-66,164-190,320-363",
+        ".skilled/crates/bots-tui/src/lib.rs:88-104,213-227",
+        ".skilled/crates/bots-tui/src/theme.rs:104-108,157-195,221-249",
+        ".skilled/crates/bots-tui/src/keys.rs:505-632",
+        ".skilled/crates/bots-tui/tests/panes.rs:149-167,322-345",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemsTab.tsx:139-203,228-273",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemPage.tsx:293-350,366-378",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/native-chat/input/prompts/MobileNativeChatPermission.tsx:99-188,194-204",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/spec.md:42-51,68-81",
+        ".skilled/commands/deep/assets/deep-research.yaml:170-178,1099-1119"
+      ]
+    },
+    {
+      "id": "finding-5-5-the-prompt-s-reference-to-an-approved-020-001-key-map-does-not-match-the-checked",
+      "text": "The prompt's reference to an approved 020.001 key map does not match the checked-in child state: its spec says its `design/key-map.md` is not present and names the approved 016.004 map as the baseline that stays approved. Keep recommendations key-neutral and grounded in current `keys.rs`; any future key change belongs in the 020.001 approval path. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/spec.md:42-51,68-81] [SOURCE: .skilled/crates/bots-tui/src/keys.rs:505-632]",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/crates/bots-tui/src/view/mod.rs:80-110",
+        ".skilled/crates/bots-tui/src/state.rs:851-863",
+        ".skilled/crates/bots-tui/src/view/overlay.rs:58-66,164-190,320-363",
+        ".skilled/crates/bots-tui/src/lib.rs:88-104,213-227",
+        ".skilled/crates/bots-tui/src/theme.rs:104-108,157-195,221-249",
+        ".skilled/crates/bots-tui/src/keys.rs:505-632",
+        ".skilled/crates/bots-tui/tests/panes.rs:149-167,322-345",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemsTab.tsx:139-203,228-273",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemPage.tsx:293-350,366-378",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/native-chat/input/prompts/MobileNativeChatPermission.tsx:99-188,194-204",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/spec.md:42-51,68-81",
+        ".skilled/commands/deep/assets/deep-research.yaml:170-178,1099-1119"
+      ]
+    },
+    {
+      "id": "finding-5-4-the-useful-mobile-transfer-is-content-order-a-one-column-list-with-needs-you-fir",
+      "text": "The useful mobile transfer is content order: a one-column list with Needs you first, a single selected item, then readable context before a distinct decision. At 24x8 that sequence must be staged across existing list/detail navigation and existing actions; it cannot be shown as two columns or as a multi-row dock. A full approval context needs a larger body or a responsive shell that yields rows to it. [SOURCE: specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemsTab.tsx:139-203,228-273] [SOURCE: specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemPage.tsx:293-350,366-378] [SOURCE: specs/system-skilled-bots/context/orca-main/mobile/src/session/native-chat/input/prompts/MobileNativeChatPermission.tsx:99-188,194-204] [SOURCE: .skilled/crates/bots-tui/src/view/overlay.rs:320-363]",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/crates/bots-tui/src/view/mod.rs:80-110",
+        ".skilled/crates/bots-tui/src/state.rs:851-863",
+        ".skilled/crates/bots-tui/src/view/overlay.rs:58-66,164-190,320-363",
+        ".skilled/crates/bots-tui/src/lib.rs:88-104,213-227",
+        ".skilled/crates/bots-tui/src/theme.rs:104-108,157-195,221-249",
+        ".skilled/crates/bots-tui/src/keys.rs:505-632",
+        ".skilled/crates/bots-tui/tests/panes.rs:149-167,322-345",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemsTab.tsx:139-203,228-273",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/bots/items/MobileBotItemPage.tsx:293-350,366-378",
+        "specs/system-skilled-bots/context/orca-main/mobile/src/session/native-chat/input/prompts/MobileNativeChatPermission.tsx:99-188,194-204",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/spec.md:42-51,68-81",
+        ".skilled/commands/deep/assets/deep-research.yaml:170-178,1099-1119"
+      ]
+    }
+  ],
+  "ruledOutDirections": [
+    {
+      "id": "ruled-out-b2f6e9afe68c",
+      "text": "Copying Orca's name, logo, artwork, wording or pixel-specific glass/shadow treatment: these are outside the requested design transfer and the terminal has no direct equivalent.",
+      "contentHash": "b2f6e9afe68c",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-dcd8ad816ae4",
+      "text": "None. The source docs and renderer components supplied direct evidence for the desktop visual system.",
+      "contentHash": "dcd8ad816ae4",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-53214602e107",
+      "text": "Treating hue-only dots as sufficient status labels under NO_COLOR, --ascii or TERM=dumb.",
+      "contentHash": "53214602e107",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-e06b3967c197",
+      "text": "A new overview tab with a new shortcut: this would change the approved key map. Prefer an overview inside the existing Activity layout.",
+      "contentHash": "e06b3967c197",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-ffd69c729bfc",
+      "text": "Btop-style time-series graphs: the current payload models do not expose sampled metric history.",
+      "contentHash": "ffd69c729bfc",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-3e524e081da8",
+      "text": "OpenHuman's transcript-first layout as a model for filling sparse Activity or Inbox screens: its README says wide screens keep the same compact header, transcript, composer, and status layout. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md:34-36]",
+      "contentHash": "3e524e081da8",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-e3bfc6934275",
+      "text": "The current empty-pane copy cannot fill a 140×40 viewport by itself; adding more generic empty-state prose would still leave most of the body without useful bot state. [INFERENCE: based on .skilled/crates/bots-tui/src/view/panes.rs:93-112,569-585 and .skilled/crates/bots-tui/src/view/mod.rs:80-110]",
+      "contentHash": "e3bfc6934275",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-718f835d321d",
+      "text": "A broad screen-to-screen port of mobile card radius, native touch targets or animations does not fit ratatui's character grid. [INFERENCE: based on specs/system-skilled-bots/context/orca-main/mobile/src/theme/mobile-theme.ts:262-280 and the terminal limits in the dispatch]",
+      "contentHash": "718f835d321d",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-025a222dfc6c",
+      "text": "Color-only status marks. The mobile source pairs status dots with words and the TUI must also survive NO_COLOR, --ascii and TERM=dumb.",
+      "contentHash": "025a222dfc6c",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-ab44cf4c02a7",
+      "text": "Keeping list, detail and reply in simultaneous columns at phone widths. Orca switches to a single content pane with the sidebar staged over it; a terminal should use its existing list/detail navigation at narrow widths.",
+      "contentHash": "ab44cf4c02a7",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-68b3c5f6a8dc",
+      "text": "Lifting Orca source code, copy or artwork. The transfer is limited to interaction and hierarchy patterns; no code is copied.",
+      "contentHash": "68b3c5f6a8dc",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-dbbfd546416c",
+      "text": "Adding a new overview tab or shortcut; the existing Activity surface can host the read-only overview without changing the approved key map.",
+      "contentHash": "dbbfd546416c",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-b02bb556edb8",
+      "text": "The current polling policy does not poll every payload on each tick: hidden tab data can age while the visible tab refreshes. The overview must either add its existing Routines read while active or label the age accurately. [SOURCE: .skilled/crates/bots-tui/src/state.rs:959-997]",
+      "contentHash": "b02bb556edb8",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-1809e53e751d",
+      "text": "Treating an old payload as fresh merely because no recent error was recorded; age and error are distinct states.",
+      "contentHash": "1809e53e751d",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-14e55d305190",
+      "text": "Treating the four independent reads as one atomic snapshot or displaying one “updated” time for the whole overview; the stored success time and error belong to each surface.",
+      "contentHash": "14e55d305190",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-3503ac39b96e",
+      "text": "At 24x8, the current overlay's calculated inner height is zero, so adding content inside its present body rectangle cannot make the approval sequence legible without giving that rectangle more rows. [INFERENCE: based on .skilled/crates/bots-tui/src/view/mod.rs:80-110 and .skilled/crates/bots-tui/src/view/overlay.rs:58-66,164-190,359-363]",
+      "contentHash": "3503ac39b96e",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-6ffe1d6c5079",
+      "text": "Changing the key map based on an assumed approved 020.001 artifact; its checked-in spec names 016.004 as the current approved baseline and reports the child map missing.",
+      "contentHash": "6ffe1d6c5079",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-2b604fcd1c30",
+      "text": "Keeping the mobile multi-part reply/approval dock inside the current 24x8 body; the single body row cannot hold its required reading order.",
+      "contentHash": "2b604fcd1c30",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-8dad8d6e03c5",
+      "text": "Using colour or Unicode marks as the sole status signal; both NO_COLOR and --ascii are explicit terminal modes.",
+      "contentHash": "8dad8d6e03c5",
+      "addedAtIteration": 5
+    }
+  ],
+  "rejectedPatterns": [],
+  "rejectedPatternIndex": {
+    "maxEntries": 100,
+    "fuzzyThreshold": 0.85,
+    "entries": []
+  },
+  "rejectedPatternWarnings": [],
+  "suppressedCandidates": [],
+  "minIdeaObservations": 2,
+  "observedIdeas": [],
+  "promotedIdeas": [],
+  "suppressedIdeas": [],
+  "blockedStopHistory": [],
+  "graphConvergenceScore": 0,
+  "graphDecision": null,
+  "graphBlockers": [],
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": "",
+    "activePivotId": null,
+    "activeSourceIteration": null
+  },
+  "metrics": {
+    "iterationsCompleted": 5,
+    "openQuestions": 0,
+    "resolvedQuestions": 5,
+    "carriedForwardOpenQuestions": 8,
+    "keyFindings": 29,
+    "sourceFindings": 29,
+    "rejectedPatterns": 0,
+    "suppressedCandidates": 0,
+    "observedIdeas": 0,
+    "promotedIdeas": 0,
+    "suppressedIdeas": 0,
+    "convergenceScore": 0.9,
+    "coverageBySources": {
+      "code": 55,
+      "github.com": 4,
+      "other": 3
+    },
+    "completedPivots": 0,
+    "failedPivots": 0,
+    "pivotOverrides": 0
+  },
+  "frontier": {
+    "nodes": [
+      {
+        "nodeId": "F-1-001",
+        "parentId": "root",
+        "depth": 1,
+        "scope": "specs/system-skilled-bots/context/orca-main/docs, specs/system-skilled-bots/context/orca-main/src/renderer",
+        "question": "What makes the Orca desktop app look the way it does: its dark and light colour tokens, type, spacing, density, borders, radii, sidebar and worktree list, tabs and panes, status dots, badges, agent states, empty states, command palette, dialogs and chat rendering, and how does each trait translate to a ratatui character grid with and without colour?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 1
+      },
+      {
+        "nodeId": "F-1-005",
+        "parentId": "root",
+        "depth": 1,
+        "scope": ".skilled/crates/bots-tui/src/view and the bots CLI JSON reads, against the sources above",
+        "question": "What do good terminal apps do with a large terminal and little data, such as 140 by 40 with ten rows, and which of those fill the empty space with useful content that our bots CLI reads already provide?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 2
+      },
+      {
+        "nodeId": "F-2-006",
+        "parentId": "F-1-001",
+        "depth": 2,
+        "scope": "specs/system-skilled-bots/context/orca-main/mobile/src/theme, mobile/src/session and mobile/src/bots",
+        "question": "How do Orca's mobile list, session, reply and approval flows prioritize content and actions on narrow screens, and which of those patterns translate to a narrow ratatui view?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 3
+      },
+      {
+        "nodeId": "F-2-007",
+        "parentId": "F-1-005",
+        "depth": 2,
+        "scope": ".skilled/crates/bots-tui/src/state.rs and src/app.rs",
+        "question": "Can bots-tui combine status, activity, inbox, and routines in a read-only overview without overstating freshness when each CLI read succeeds, fails, or goes stale independently?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 4
+      },
+      {
+        "nodeId": "F-3-008",
+        "parentId": "F-2-006",
+        "depth": 3,
+        "scope": ".skilled/crates/bots-tui/src/view/panes.rs and src/view/overlay.rs",
+        "question": "Which Orca mobile session and approval patterns still read clearly in a 24x8 ratatui frame with NO_COLOR, --ascii, and only the approved key map?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 5
+      },
+      {
+        "nodeId": "F-3-009",
+        "parentId": "F-2-006",
+        "depth": 3,
+        "scope": ".skilled/crates/bots-tui/src/view/panes.rs and src/view/overlay.rs",
+        "question": "Which Orca mobile session and approval patterns still read clearly in a 24x8 ratatui frame with NO_COLOR, --ascii, and only the approved key map?",
+        "status": "pruned",
+        "reason": "dedupe",
+        "iteration": 3
+      }
+    ],
+    "stats": {
+      "total": 6,
+      "open": 0,
+      "active": 0,
+      "answered": 5,
+      "blocked": 0,
+      "exhausted": 0,
+      "abstained": 0,
+      "pruned": 1
+    },
+    "activeNodeId": null,
+    "budget": {
+      "depth1": {
+        "allotted": 5,
+        "spent": 2
+      },
+      "depth2": {
+        "allotted": 6.5,
+        "spent": 2
+      },
+      "depth3": {
+        "allotted": 6,
+        "spent": 1
+      }
+    }
+  },
+  "corruptionWarnings": [],
+  "inboxPath": "/Users/michelkerkmeester/worktrees/public/639-openbot-020-009-visual-redesign/specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/luna/inbox.jsonl",
+  "inboxWarnings": [],
+  "status": "COMPLETE",
+  "advisoryEvents": [],
+  "strategyWarnings": []
+}

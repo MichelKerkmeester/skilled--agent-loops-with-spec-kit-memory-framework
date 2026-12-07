@@ -1,0 +1,178 @@
+I'm dispatched as the @deep-review agent for the `swe` fan-out lineage. Let me start by reading the workflow contract files.
+
+Lineage directory exists with ledgers pre-staged. Now let me read the rest of the workflow YAML (init + main loop + synthesis phases) and the iteration prompt template.
+
+Let me read the workflow's phase_init and main loop sections in detail.
+
+I have the full workflow picture. Now let me read the templates and the review doctrine.
+
+I have the full contract now. Let me set up the task list and load the review doctrine.
+
+Doctrine loaded. Emitting the mandatory setup bindings, then running phase_init.
+
+All scope files exist; no resource-map. Let me check scratch contents and the run-open-review command signature, then create the state files.
+
+Scratch is empty. Let me check the run-open-review signature in workflow-steps.cjs.
+
+Now let me check the fan-out root config and sibling lineage configs for the exact config shape to mirror.
+
+A sibling lineage (deepseek) is already running. Let me model my config on its shape and check its state log format.
+
+Let me see the tail of the sibling config for the remaining keys.
+
+Let me check the lock script and whether the sibling holds a lock file.
+
+Lock tool works. Now executing init: create dirs, acquire lock, write config.
+
+Lock acquired. Now writing the lineage config.
+
+Now the run-open record through the gateway (event file staged inside the lineage).
+
+Gateway accepted the run-open record. Now the findings registry and strategy file.
+
+State log opened. Now the initial strategy file.
+
+Now the coverage graph seed — FILE nodes for the 6 scope files under one SLICE.
+
+Node/edge shapes confirmed. Seeding the coverage graph now.
+
+Init complete: graph seeded, config/registry/strategy/state-log in place. Now phase_main_loop — iteration 1 pre-steps: lock refresh, max-duration check, convergence telemetry.
+
+Convergence telemetry: STOP_BLOCKED (uncovered_dimensions) — expected at iteration 0-count; loop continues per stopPolicy. Let me check if the blocked-stop event was appended and then render the iteration-1 prompt pack.
+
+The sibling's prompts dir is empty (prompts passed inline). Let me study its full state log as the canonical event-sequence model.
+
+Sibling completed: config → 3 iterations → terminal_gates → synthesis_complete. Let me see the terminal_gates and synthesis rows exactly, plus a delta file shape.
+
+Key insight from the sibling: its coverage gate failed on `traceability-incomplete` (a `partial` core protocol). Let me check the terminal-gates script to learn exactly what the coverage gate reads.
+
+Let me check which traceability statuses count as gating failures in the reducer.
+
+Coverage-gate math learned: all 4 dimensions must be covered by iteration 2 (coverageAge ≥ 1) and core protocols must land `pass`/`notApplicable`. Plan: iter1=correctness, iter2=security+traceability, iter3=maintainability+deepen. Now reading the review targets — starting with bots.cjs.
+
+Let me finish bots.cjs's main dispatch section, then read the runtime libs.
+
+bots.cjs fully read. Now the runtime libs — request-queue and request-drain first.
+
+Now request-drain.ts — the claim/drain path the focus names.
+
+Now request-record.ts — the validation and dedupe-digest core.
+
+Now the setup files — targeted scan of the step table and undo records.
+
+Core review targets read. Let me verify two defect candidates before writing iteration 1: the live-check entry overwrite in setup-steps.ts, and callers of the unguarded `readQuarantineReasons`.
+
+The validator at `routine.ts:111` requires a lone cron start to be `starts[0]`, so `routinesVerb`'s first-start check is correct — that candidate is refuted. Let me verify two remaining candidates: the workflow checker line filter, and the enqueue verb details.
+
+`bot-check.cjs` line 419/427 emit `FAIL: usage:`/`FAIL: checker-error:` — but those exit 2, handled by the separate regex. I need to see which finding ids the checker emits with exit 1, and re-check `enqueueVerb`.
+
+The checker emits many non-`workflow.*` ids (`definition`, `config`, `reserved-id`, …) that can cause exit 1 — and `workflowVerb` filters them all out before computing its exit. Let me read `enqueueVerb` and re-verify `drainVerb`'s region for precise line numbers.
+
+Let me verify the first-run setup's exported flow and the intake `--secret` validation question.
+
+Reading's done. Let me verify `ensureIdentityState` creates folders and check `EXIT_CODES`, then I'll write the iteration-1 artifacts.
+
+`ensureIdentityState` confirmed (mkdirSync at state-root.ts:177-190) — `secret list` does create state. EXIT_CODES: refused=4, usage=2, runFailure=1. Now let me look at the sibling's delta/iteration shapes to match the contract exactly.
+
+Contract confirmed. Let me check the traceability protocol ids the gate reads, then write iteration 1.
+
+Init is complete (lock held, config row in state log, graph seeded). Let me check the sibling's iteration markdown format, then write mine.
+
+Init is confirmed complete (lock held, config row logged, graph seeded). I have my iteration-1 findings — including one the sibling missed: **`followChain` can't advance a chain after a parked step resumes** (a resume request is forced to `source:'answer'` by `buildRequest`, but `followChain` only follows `source:'chain'` or `kind:'run'` — the step completes yet `progress.completed` never gains it). Writing iteration-001.md now.
+
+Now the delta file with the full iteration record + finding/classification/traceability/ruled_out rows.
+
+Now update the findings registry and check how the sibling registered its findings.
+
+Now the graph upserts and gateway append. Let me check the upsert script's signature for iteration events.
+
+The upsert reads from the delta file. Sequence: gateway-append the iteration record first, then graph upsert, then reducer.
+
+Iteration record committed. Now the graph upsert and reducer.
+
+Iteration 1 complete (2 FINDING nodes upserted; the DIMENSION/FILE/BUG_CLASS kinds are invalid for loop type `research` — I'll use valid kinds next round). Now iteration 2: security + traceability. Let me verify three boundary questions: the `isBotChild` predicate, whether `prepareHumanMessage`/`answerItem` check secret literals, and whether `enqueue --prompt` skips the check other free-text paths run.
+
+`answer.ts:448-451` collects known secrets then immediately uses `allKnown.value` — let me verify it handles a failed collection, and check `findSecretLiteral`'s semantics.
+
+`request.prompt` reaches the run via `REQUEST_PROMPT_HEADER` — confirmed: `enqueue --prompt` is the only operator free-text path with no `findSecretLiteral` check. One more boundary: `grants revoke` passes `parsed.id` unchecked — let me see if the runtime validates it.
+
+`grantFile` validates via `segmentOrThrow` — safe. One last check: whether `enqueue --delivery` is validated anywhere before it reaches the request record.
+
+Let me check whether `--delivery` is a declared enqueue option that `enqueueVerb` silently drops.
+
+`--delivery` refuted (not an enqueue option). One last look at `isBotChild`'s exact predicate, then I'll write iteration 2.
+
+Security surface verified. Two findings for iteration 2: the `enqueue --prompt` secret-check gap (P1) and the ^C mid-entry byte (P2). Now let me check the packet's acceptance criteria for the `checklist_evidence` citation, then write iteration 2.
+
+Checklist evidence: the packet's `acceptance-criteria.md` is still a template — `notApplicable` is right. Let me verify the coverage-age math against the sibling's per-iteration dimensions before finalizing iter2's dimension set.
+
+Coverage math confirmed: I'll cover all four dimensions by iteration 2 (security + traceability + maintainability) so `coverageAge >= 1` holds, then iteration 3 deepens. The packet's acceptance criteria is a template → `checklist_evidence` = `notApplicable`. Writing iteration-002.md.
+
+Now the iter-002 delta file (with valid `research` graph kinds this time).
+
+Now update the registry with iteration-2's findings and flip all dimension coverage.
+
+Registry updated. Now the gateway append, graph upsert, and reducer for iteration 2.
+
+Iteration 2 committed (ledger seq 3, reducer clean; one edge skipped — its source node `finding-R2-P2-003` wasn't declared in the upsert, harmless). Now iteration 3: the deepen pass. Re-verifying the iter-1 P1s against the answer producer and sweeping `chain.ts` for an adjacent stall class.
+
+`answer.ts:533` confirms it — a resume is `kind:'resume'`, `source:'answer'` by construction (request-record.ts:284 *requires* it). R1-P1-001 deepened. Now one more stall-adjacent check: does `queueReadySteps` write `progress.started` before or after the step request actually lands?
+
+Now the iter-003 delta file.
+
+Now update the registry (R3-P2-001 added, R1-P1-001 deepen transition appended).
+
+Now commit iteration 3: gateway append, graph upsert, reducer.
+
+All three iterations committed cleanly. Now the stop gate — checking terminal-gates invocation and the sibling's event row format.
+
+All three terminal gates pass (evidence, scope, coverage-complete) — clean where the sibling failed. Appending the `terminal_gates` event through the gateway in the sibling's row format.
+
+The gateway wants a different input shape. Let me check what `append-mode-event.cjs` accepts.
+
+The gateway upcast list doesn't include `terminal_gates` — the sibling must have used the `stem` path. Let me find the recognized stems and how they map to stored rows.
+
+The stem is `deep_review.terminal_gates_recorded`. Let me check `record_terminal_gates` / `step_handle_convergence` in workflow-steps.cjs.
+
+Let me find the workflow YAML's `record_terminal_gates` step for the exact event shape.
+
+The contract lists the synthesis event fields. Let me check what my own committed iteration rows look like in the state log — that tells me whether the stem path writes `data.record` verbatim.
+
+Now I'll build the stem event — `deep_review.terminal_gates_recorded`, scoped by my own session id, `data.record` carrying the row the reducer expects.
+
+Stem recognized, but the payload shape is wrong. Let me find the closed-shape schema for `deep_review.terminal_gates_recorded`.
+
+The schema wants `stopReason`, `gateResults`, `failedRequiredGateIds`, `appendPosition` plus a 4-field scope. Let me see how the reducer projects this stem into the legacy row.
+
+`appendPosition` = the iteration number. Rebuilding the event with the closed-shape data and 4-field scope.
+
+Terminal gates committed (seq 5). Let me verify the state-log row and check the sibling's synthesis artifacts for the closeout sequence.
+
+`deep_review.synthesis_complete` is a closeout stem — scope.runId must equal my lineage's sessionId. Let me check `synthesis-closeout.cjs` — it likely computes and appends the event.
+
+Let me find the review workflow YAML's phase_synthesis for the exact closeout invocation.
+
+Clear — closeout stages a `synthesis_complete` stem event after checking `review-report.md` exists and the stop gate row. Let me see the sibling's report sections past the trigger JSON to mirror the full structure.
+
+All sections mapped. Writing `review-report.md` with my 11 findings.
+
+Report written. Now stage the synthesis event via `synthesis-closeout.cjs` and append it through the gateway.
+
+The reducer generates the dashboard. Checking mine exists, then rerunning closeout.
+
+Closeout staged cleanly. Appending it, flipping config status to complete, and running the final reducer.
+
+Synthesis committed (seq 6). Verifying the state-log row landed, then releasing the lock.
+
+Releasing the lock with the captured nonce.
+
+All artifacts verified: config → 3 iterations → terminal_gates (all pass) → synthesis_complete (CONDITIONAL), report and registry in place, reducer clean, lock released.
+
+Lineage summary — **verdict CONDITIONAL**, 11 active findings (0 P0 / 3 P1 / 8 P2), all four dimensions covered, all three terminal gates passed (the sibling `deepseek` failed coverage on `traceability-incomplete`; mine closed `spec_code` at `pass` and `checklist_evidence` at `notApplicable`):
+
+- **P1** `request-drain.ts:319` — resumed needs-you step never advances its chain (deepened iter-3: exclusion is structural, enforced at `answer.ts:533` + `request-record.ts:284`)
+- **P1** `request-queue.ts:430` — `orphanedClaimDetail` absolute-trusts a live pid; recycled pid strands a request
+- **P1** `bots.cjs:831` — `enqueue --prompt` is the only free-text path skipping the secret-literal check
+- **P2 ×8** — check-verb FAIL filter, setup write ordering, read-causes-write on `secret list`, mid-entry control byte, two maintainability drift findings, chain-lock timeout silent drop
+
+FANOUT_LINEAGE_COMPLETE:swe

@@ -1,0 +1,359 @@
+{
+  "version": 1,
+  "createdAt": "2026-11-29T11:09:51Z",
+  "rows": [
+    {
+      "findingId": "F001",
+      "severityBefore": "P1",
+      "verdict": "confirmed",
+      "severityAfter": "P1",
+      "evidence": "installer.ts:592-596 returns checker-failed on any checker FAIL before the floor branch at installer.ts:620-621, and contracts/refusals.md:91 registers routine-floor-15-minutes at exit 4.",
+      "verifiedAt": "2026-11-29T11:09:51Z"
+    },
+    {
+      "findingId": "F002",
+      "severityBefore": "P1",
+      "verdict": "confirmed",
+      "severityAfter": "P1",
+      "evidence": "The same defect as F001: installer.ts:592-596 returns checker-failed before the floor branch at installer.ts:620-621.",
+      "verifiedAt": "2026-11-29T11:09:51Z"
+    },
+    {
+      "findingId": "F003",
+      "severityBefore": "P1",
+      "verdict": "downgraded P2",
+      "severityAfter": "P2",
+      "evidence": "runtime/lib/README.md:15 is a stale count only, 32 modules against 50.",
+      "verifiedAt": "2026-11-29T11:09:51Z"
+    },
+    {
+      "findingId": "F004",
+      "severityBefore": "P1",
+      "verdict": "downgraded P2",
+      "severityAfter": "P2",
+      "evidence": "The runtime/lib/README.md inventory lacks apps.ts and contract.ts, which is an omission and not a false statement.",
+      "verifiedAt": "2026-11-29T11:09:51Z"
+    },
+    {
+      "findingId": "F005",
+      "severityBefore": "P1",
+      "verdict": "confirmed",
+      "severityAfter": "P1",
+      "evidence": "runtime/lib/README.md:74 says the one channel is desktop, while delivery.ts:49 declares five channels and delivery.ts:364-385 routes four of them through enqueueChannel.",
+      "verifiedAt": "2026-11-29T11:09:51Z"
+    },
+    {
+      "findingId": "F006",
+      "severityBefore": "P1",
+      "verdict": "downgraded P2",
+      "severityAfter": "P2",
+      "evidence": "The crate mockups.md:50 frame is dead design text: no src file draws it and tests/panes/chat.rs:32-33 asserts it is absent.",
+      "verifiedAt": "2026-11-29T11:09:51Z"
+    },
+    {
+      "findingId": "F007",
+      "severityBefore": "P1",
+      "verdict": "downgraded P2",
+      "severityAfter": "P2",
+      "evidence": "runtime/lib/README.md:15 is a stale count only, 32 modules against 50.",
+      "verifiedAt": "2026-11-29T11:09:51Z"
+    },
+    {
+      "findingId": "F008",
+      "severityBefore": "P1",
+      "verdict": "downgraded P2",
+      "severityAfter": "P2",
+      "evidence": "The runtime/lib/README.md inventory lacks apps.ts and contract.ts, which is an omission and not a false statement.",
+      "verifiedAt": "2026-11-29T11:09:51Z"
+    },
+    {
+      "findingId": "F009",
+      "severityBefore": "P1",
+      "verdict": "downgraded P2",
+      "severityAfter": "P2",
+      "evidence": "The order at runtime/lib/README.md:69 is a correct subsequence of runner.ts:5-6.",
+      "verifiedAt": "2026-11-29T11:09:51Z"
+    },
+    {
+      "findingId": "F010",
+      "severityBefore": "P1",
+      "verdict": "confirmed",
+      "severityAfter": "P1",
+      "evidence": "The same defect as F005: runtime/lib/README.md:74 names one channel while delivery.ts:49 declares five.",
+      "verifiedAt": "2026-11-29T11:09:51Z"
+    },
+    {
+      "findingId": "F011",
+      "severityBefore": "P1",
+      "verdict": "downgraded P2",
+      "severityAfter": "P2",
+      "evidence": "runtime/lib/README.md:80 and :84 are correct state-root paths and no workflow runs that checker.",
+      "verifiedAt": "2026-11-29T11:09:51Z"
+    },
+    {
+      "findingId": "F012",
+      "severityBefore": "P1",
+      "verdict": "refuted",
+      "severityAfter": null,
+      "evidence": "All seven cited test files carry a MODULE box on line 2.",
+      "verifiedAt": "2026-11-29T11:09:51Z"
+    },
+    {
+      "findingId": "F013",
+      "severityBefore": "P1",
+      "verdict": "confirmed",
+      "severityAfter": "P1",
+      "evidence": "bot-check.cjs:263-266 sends every resolveApps refusal except apps-unknown-server to info with exit 0, so preflight passes while runner.ts:1342 refuses every run as apps-refused.",
+      "verifiedAt": "2026-11-29T11:09:51Z"
+    },
+    {
+      "findingId": "F014",
+      "severityBefore": "P1",
+      "verdict": "downgraded P2",
+      "severityAfter": "P2",
+      "evidence": "The header half is fixed in all 11 src files and only the crate safety attribute remains, which is rule conformance with no behavioural effect.",
+      "verifiedAt": "2026-11-29T11:09:51Z"
+    },
+    {
+      "findingId": "F015",
+      "severityBefore": "P1",
+      "verdict": "confirmed",
+      "severityAfter": "P1",
+      "evidence": "The prompts list routine bots and show what every bot is doing return no advisor recommendation, while the bare phrases route at 0.85 and 0.93.",
+      "verifiedAt": "2026-11-29T11:09:51Z"
+    },
+    {
+      "findingId": "F016",
+      "severityBefore": "P1",
+      "verdict": "confirmed",
+      "severityAfter": "P1",
+      "evidence": "Probe P08 returns an empty recommendation list.",
+      "verifiedAt": "2026-11-29T11:09:51Z"
+    },
+    {
+      "findingId": "F017",
+      "severityBefore": "P1",
+      "verdict": "confirmed",
+      "severityAfter": "P1",
+      "evidence": "Probe P09 returns an empty recommendation list, a duplicate of F016.",
+      "verifiedAt": "2026-11-29T11:09:51Z"
+    },
+    {
+      "findingId": "F018",
+      "severityBefore": "P1",
+      "verdict": "confirmed",
+      "severityAfter": "P1",
+      "evidence": "Probe P11 returns an empty recommendation list, a duplicate of F016.",
+      "verifiedAt": "2026-11-29T11:09:51Z"
+    },
+    {
+      "findingId": "F019",
+      "severityBefore": "P1",
+      "verdict": "confirmed",
+      "severityAfter": "P1",
+      "evidence": "chat with the weekly-report bot, pause the weekly-report bot and schedule the weekly-report bot for 9am return nothing, and chat with nightly-digest bot and schedule nightly-digest bot reach the hub with compiledRoute.action defer and no mode. The sk-doc misroute is gone, since run the release-notes bot once now routes to the run mode at 0.8709.",
+      "verifiedAt": "2026-11-29T11:09:51Z"
+    },
+    {
+      "findingId": "F020",
+      "severityBefore": "P1",
+      "verdict": "downgraded P2",
+      "severityAfter": "P2",
+      "evidence": "The trigger-index workflow regenerates the index at trigger-index-rebuild.yml:69 and freshness is report-only.",
+      "verifiedAt": "2026-11-29T11:09:51Z"
+    },
+    {
+      "findingId": "F021",
+      "severityBefore": "P1",
+      "verdict": "downgraded P2",
+      "severityAfter": "P2",
+      "evidence": "Covered by cli-run.vitest.ts:705-724, posture.vitest.ts:67-77 and installer.vitest.ts:612-638.",
+      "verifiedAt": "2026-11-29T11:09:51Z"
+    },
+    {
+      "findingId": "F022",
+      "severityBefore": "P1",
+      "verdict": "downgraded P2",
+      "severityAfter": "P2",
+      "evidence": "Covered by cli-channel.vitest.ts:165-202.",
+      "verifiedAt": "2026-11-29T11:09:51Z"
+    },
+    {
+      "findingId": "F023",
+      "severityBefore": "P1",
+      "verdict": "downgraded P2",
+      "severityAfter": "P2",
+      "evidence": "cli-chat.vitest.ts:142-144 covers it, and two bots appending to one named conversation is untested.",
+      "verifiedAt": "2026-11-29T11:09:51Z"
+    },
+    {
+      "findingId": "F024",
+      "severityBefore": "P1",
+      "verdict": "downgraded P2",
+      "severityAfter": "P2",
+      "evidence": "Covered by cli-ui.vitest.ts:95-139, theme.rs:318-361 and tests/panes/markers.rs:37.",
+      "verifiedAt": "2026-11-29T11:09:51Z"
+    },
+    {
+      "findingId": "F025",
+      "severityBefore": "P1",
+      "verdict": "downgraded P2",
+      "severityAfter": "P2",
+      "evidence": "The executor audit returns only 3 or 0 (executor-audit.ts:47 and 1598-1764), so runner.ts:1673 cannot produce a false exit 3 today.",
+      "verifiedAt": "2026-11-29T11:09:51Z"
+    },
+    {
+      "findingId": "F026",
+      "severityBefore": "P1",
+      "verdict": "downgraded P2",
+      "severityAfter": "P2",
+      "evidence": "The code is the stricter side (answer.ts:255 and 289 and answer-seam.md:33) and 011 spec.md:296 already settles it.",
+      "verifiedAt": "2026-11-29T11:09:51Z"
+    },
+    {
+      "findingId": "F058",
+      "severityBefore": "P2",
+      "verdict": "confirmed",
+      "severityAfter": "P1",
+      "evidence": "channel-queue.ts:675-677 returns moved false unless the entry is delivered, while channel-whatsapp.ts:967-981 writes the sent record per chunk and awaits the next one, so a failed status for chunk 1 that lands during chunk 2 moves nothing and the drain then writes delivered at :522. It is not P0 because no operator data is lost.",
+      "verifiedAt": "2026-11-29T11:18:22Z",
+      "note": "Raised from P2 to P1 by the Fable medium verifier at the second T020 pass. Verification records cover P0 and P1 only, so this row records the raise."
+    },
+    {
+      "findingId": "F059",
+      "severityBefore": "P1",
+      "verdict": "confirmed",
+      "severityAfter": "P1",
+      "evidence": "answer.ts:407-420 runs buildRequest and the enqueue without checking item.resumeRequestId, against answer-seam.md step 14.",
+      "verifiedAt": "2026-11-29T11:18:22Z"
+    },
+    {
+      "findingId": "F060",
+      "severityBefore": "P1",
+      "verdict": "confirmed",
+      "severityAfter": "P1",
+      "evidence": "answer.ts:280 passes scheduled false literally and bots.cjs:658-668 passes an actor only from --as, so the pin is never read, against 001 spec.md:265 and answer-seam.md step 4.",
+      "verifiedAt": "2026-11-29T11:18:22Z"
+    },
+    {
+      "findingId": "F064",
+      "severityBefore": "P1",
+      "verdict": "confirmed",
+      "severityAfter": "P1",
+      "evidence": "The sweep at channel-queue.ts:449-465 has no owner check and channel-queue.ts:494-497 claims an entry with a plain rename, so two listeners or bots channel drain beside a listener double-send.",
+      "verifiedAt": "2026-11-29T11:18:22Z"
+    },
+    {
+      "findingId": "F065",
+      "severityBefore": "P1",
+      "verdict": "confirmed",
+      "severityAfter": "P1",
+      "evidence": "delivery.ts:163-165 orders declared targets first and the key at channel-queue.ts:101-103 is run plus channel, so the asking chat is marked queue-key-taken, against 005 REQ-035.",
+      "verifiedAt": "2026-11-29T11:18:22Z"
+    },
+    {
+      "findingId": "F079",
+      "severityBefore": "P1",
+      "verdict": "confirmed",
+      "severityAfter": "P1",
+      "evidence": "channel-approval.ts:326-327 overwrites index.prompts[itemId] before the second send, against 002 records.md:132.",
+      "verifiedAt": "2026-11-29T11:18:22Z"
+    },
+    {
+      "findingId": "F085",
+      "severityBefore": "P1",
+      "verdict": "confirmed",
+      "severityAfter": "P1",
+      "evidence": "channel-terminal.ts:268-273 answers open[0] from a fresh listOpen() and printed is read only in refresh, against 005 REQ-015.",
+      "verifiedAt": "2026-11-29T11:18:22Z"
+    },
+    {
+      "findingId": "F086",
+      "severityBefore": "P1",
+      "verdict": "confirmed",
+      "severityAfter": "P1",
+      "evidence": "channel-slack.ts:243-244 prefixes the number after the 75 code point cap and channel-slack.ts:777 sends the label uncut.",
+      "verifiedAt": "2026-11-29T11:18:22Z"
+    },
+    {
+      "findingId": "F092",
+      "severityBefore": "P1",
+      "verdict": "confirmed",
+      "severityAfter": "P1",
+      "evidence": "Nothing moves an orphaned claimed resume out of claimed/, so runner.ts:1254-1261 refuses the bot's runs with awaiting-resume-hold for good.",
+      "verifiedAt": "2026-11-29T11:18:22Z"
+    },
+    {
+      "findingId": "F093",
+      "severityBefore": "P1",
+      "verdict": "confirmed",
+      "severityAfter": "P1",
+      "evidence": "runner.ts:1756-1757 calls finishBotWorktree on a resumed tree that parked nothing new, so the retry is refused with parked-worktree-missing. The anchor is runner.ts:1756, not 1721.",
+      "verifiedAt": "2026-11-29T11:18:22Z"
+    },
+    {
+      "findingId": "F099",
+      "severityBefore": "P1",
+      "verdict": "downgraded P2",
+      "severityAfter": "P2",
+      "evidence": "The code matches refusals.md:218, so the fix is the wording at refusals.md:236.",
+      "verifiedAt": "2026-11-29T11:18:22Z"
+    },
+    {
+      "findingId": "F104",
+      "severityBefore": "P1",
+      "verdict": "confirmed",
+      "severityAfter": "P1",
+      "evidence": "bots.cjs:948 writes the working progress line to stderr, cli.rs:526-529 takes the first stderr line as the warning and state.rs:1845-1850 stores it in the status row.",
+      "verifiedAt": "2026-11-29T11:18:22Z"
+    },
+    {
+      "findingId": "F110",
+      "severityBefore": "P1",
+      "verdict": "downgraded P2",
+      "severityAfter": "P2",
+      "evidence": "Only the caret is missing at panes.rs:1214 and the draft still draws.",
+      "verifiedAt": "2026-11-29T11:18:22Z"
+    },
+    {
+      "findingId": "F115",
+      "severityBefore": "P1",
+      "verdict": "confirmed",
+      "severityAfter": "P1",
+      "evidence": "installer.ts:917-946 writes a grant-only record with empty labels and a null hold, and installer.ts:1041 takes previous.hold.",
+      "verifiedAt": "2026-11-29T11:18:22Z"
+    },
+    {
+      "findingId": "F119",
+      "severityBefore": "P1",
+      "verdict": "confirmed",
+      "severityAfter": "P1",
+      "evidence": "request-drain.ts:281 rewrites only retry for a chat request, so a stop route releases the claim without appendReply.",
+      "verifiedAt": "2026-11-29T11:18:22Z"
+    },
+    {
+      "findingId": "F120",
+      "severityBefore": "P1",
+      "verdict": "confirmed",
+      "severityAfter": "P1",
+      "evidence": "A probe on a 40,111 character prompt that opens with a conversation tag came back ok, where dispatch.ts:420-423 promises a refusal.",
+      "verifiedAt": "2026-11-29T11:18:22Z"
+    },
+    {
+      "findingId": "F129",
+      "severityBefore": "P1",
+      "verdict": "downgraded P2",
+      "severityAfter": "P2",
+      "evidence": "The binary exits 0 or 2 correctly through std::process::exit at main.rs:7, so this is rule conformance only.",
+      "verifiedAt": "2026-11-29T11:18:22Z"
+    },
+    {
+      "findingId": "F130",
+      "severityBefore": "P1",
+      "verdict": "downgraded P2",
+      "severityAfter": "P2",
+      "evidence": "A broken pipe on --version panics with exit 101 at lib.rs:184, which is limited to the version line.",
+      "verifiedAt": "2026-11-29T11:18:22Z"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 ---
 title: "BOT-026 -- A chat message appends one human and one bot message"
 description: "This scenario proves that `bots chat --message` appends one human message, dispatches exactly one run and appends one bot message, so the conversation file holds two lines and the run record holds one."
-version: 1.0.0.0
+version: 1.0.5.0
 ---
 
 # BOT-026 -- A chat message appends one human and one bot message
@@ -26,7 +26,7 @@ A chat that appends a message and dispatches nothing looks like a working chat u
 - Real user request: `Send my bot a message and show me it answered, with the conversation saved.`
 - Prompt: `Send my bot a message and show me it answered, with the conversation saved.`
 - Expected execution process: build the world with one plain bot, send one message, read the transcript as JSON, count the conversation lines, read the run record, then remove the world.
-- Expected signals: `bots: pb-chat run <run id> completed` with `exit=0`, a transcript object carrying `"version":1` and two messages whose `role` values are `human` and `bot`, a line count of `2`, and one `pb-chat` record.
+- Expected signals: `pb-chat › stub done` with `exit=0`, a transcript object carrying `"version":1` and two messages whose `role` values are `human` and `bot`, a line count of `2` and one `pb-chat` record.
 - Desired user-visible outcome: the operator sees the bot's answer in the transcript and knows the conversation is on disk.
 - Pass/fail: PASS if the run completes, the transcript holds two messages in order and the file holds two lines. FAIL if the run is missing, the transcript holds another count or the roles are out of order.
 
@@ -38,7 +38,7 @@ A chat that appends a message and dispatches nothing looks like a working chat u
 
 - Prompt: `Send my bot a message and show me it answered, with the conversation saved.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. The stub prints `stub done` and leaves one receipt under the world's account folder.
 
@@ -63,6 +63,7 @@ git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playboo
 git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.name=playbook commit -q --no-verify -m "bot world"
 pbots() { HOME="$W/acct" PATH="$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" "$NODE" "$BOTS_CLI" "$@" --repo "$W/checkout" --skilled-tree "$W/skilled"; }
 records() { "$NODE" -e 'const fs=require("fs"),p=require("path");for(const d of process.argv.slice(1))for(const f of fs.readdirSync(d)){const r=JSON.parse(fs.readFileSync(p.join(d,f),"utf8"));console.log([r.identity.runId,r.identity.botId,r.exit.reason,String(r.exit.class),JSON.stringify(r.delivery),String(r.evidence.worktreePath),JSON.stringify(r.evidence.worktree??null)].join(" | "))}' "$W"/state/*/records; }
+pbots enable pb-chat >/dev/null 2>&1
 # 3. Turn 1: send one message and let the verb dispatch the run.
 pbots chat pb-chat --message "Prepare the release notes."; echo "exit=$?"
 # 4. Turn 2: read the transcript as JSON.
@@ -77,13 +78,13 @@ rm -rf "$W" && unset -f pbots records
 
 ### Turn 1 -- the message is appended and one run is dispatched
 
-- Expected: `bots: pb-chat run <run id> completed` and `exit=0`.
+- Expected: `pb-chat › stub done` and `exit=0`.
 - Expected: the stub receipt count under `$W/acct/stub-receipts` is `1`, so one run dispatched.
 
 ### Turn 2 -- the transcript holds two messages in order
 
 - Expected: one JSON object carrying `"version":1`, `"conversationId":"pb-chat"` and a `messages` array of two entries.
-- Expected: the first entry's `role` is `human` and its `runId` is `null`, and the second entry's `role` is `bot` and its `runId` is the run id turn 1 printed.
+- Expected: the first entry's `role` is `human` and its `runId` is `null`. The second entry's `role` is `bot`, its `id` is `msg-<runId>` and its `runId` is the run id the `records` line in turn 4 prints.
 
 ### Turn 3 -- the file holds two lines
 
@@ -95,14 +96,14 @@ rm -rf "$W" && unset -f pbots records
 
 ### Expected
 
-- `bots: pb-chat run <run id> completed` and `exit=0` on turn 1.
+- `pb-chat › stub done` and `exit=0` on turn 1.
 - A transcript object with `"version":1` and two messages, `human` then `bot`.
 - `2` from the line count.
 - One `pb-chat` record with reason `converged`.
 
 ### Evidence
 
-The turn 1 line with its exit, the whole transcript object, the line count and the `records` line. The run id must match across turn 1, the transcript's bot message and the record.
+The turn 1 line with its exit, the whole transcript object, the line count and the `records` line. The run id must match across the transcript's bot message and the record.
 
 ### Pass / Fail
 
@@ -137,7 +138,7 @@ The turn 1 line with its exit, the whole transcript object, the line count and t
 | `.skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts` | Enqueues the request the message becomes |
 | `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor` | The stand-in executor, so no model is called |
 
-The requirement this scenario proves is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/spec.md:152]. The message shape is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md:339]. The envelope is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md:44].
+The requirement this scenario proves is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:152]. The message shape is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md:462]. The envelope is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md:57].
 
 ---
 

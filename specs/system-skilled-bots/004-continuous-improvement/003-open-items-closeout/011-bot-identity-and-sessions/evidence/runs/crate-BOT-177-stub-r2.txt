@@ -1,0 +1,33 @@
+**VERDICT: PASS** (BOT-177, `VARIANT=stub`, `bots-ui` at 140x30 under detached tmux socket `c011r2-177-stub`)
+
+Boot evidence, `final.txt`:
+```
+    Finished `release` profile [optimized] target(s) in 0.04s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.LUJgam9n4h
+enable pb-chat: exit=0
+enable pb-hal: exit=0
+enable pb-plain: exit=0
+[executor-audit] child stdout 10 bytes, not echoed
+helper › stub done
+chat: exit=0
+```
+Screen up at `bots   1 Activity   2 Inbox   3 Routines   4 Chat ... read 7s ago`.
+
+**Per turn**
+
+- **Turn 1** (`@h`)  -  seen. `turn-1b.txt` list above the composer:
+  `❯ @helper` / `@hal` / `bots/pb-chat/BOT.md` / `bots/pb-hal/BOT.md` / `hello.txt`, with `↑↓ move · Enter insert · Esc close`; composer `❯ @h`. First two rows are the aliases in bot-id order (`pb-chat`→`helper`, `pb-hal`→`hal`), `hello.txt` follows them.
+- **Turn 2** (`e`, then `Enter`)  -  seen. `turn-2-list.txt` narrows to `❯ @helper` / `hello.txt` with composer `❯ @he`. `turn-2-draft.txt` holds `❯ @helper` with the list gone and footer back to `Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit`; the chat header still reads `helper · Hello · 2 messages` with only `❯ Hello`, `michelkerkmeester → helper · now`, `• stub done`, so nothing was sent.
+- **Turn 3** (`Ctrl+U`, `@pb`)  -  seen, `turn-3.txt`: `❯ @pb-chat` / `@pb-hal` / `@pb-plain` / `bots/pb-chat/BOT.md` / `bots/pb-hal/BOT.md`, composer `❯ @pb`.
+- **Turn 4** (`Esc`, `Ctrl+U`, `@`)  -  seen. `turn-4a-esc.txt` shows `Esc` closed the list (`❯ @pb`, footer `Enter send ...`). `turn-4.txt` lists `❯ bots/config.json` / `bots/pb-chat/BOT.md` / `bots/pb-hal/BOT.md` / `bots/pb-plain/BOT.md` / `hello.txt`, composer `❯ @`. No row starts with `@`.
+
+**External variant / real reply**: not run (`VARIANT=stub`), so no real external reply or external run landed; the stub run did land (`helper › stub done`, `chat: exit=0`). State that explicitly: N/A for external.
+
+**One operational observation, not a failure of any graded expectation.** My first Turn 1 attempt sent `@h` in one `send-keys -l` burst; no list opened (`turn-1.txt` holds only `❯ @h`). Re-typing the same two characters with ~0.5 s gaps opened the full list (`turn-1b.txt`). The screen appears to route a coalesced burst through its paste path, which suppresses completions. A human typist is unaffected, and every expected signal held.
+
+Exit: first `Ctrl+D` showed `Second Ctrl+D quits and drops the unsent draft to pb-chat`, second `Ctrl+D` returned to `bash-3.2$`; `echo "W=$W"` confirmed `W=/private/var/.../tmp.LUJgam9n4h` and `VARIANT=stub`. Server killed (`kill-server`), world removed with `clean-path.sh` (exit 0, path gone), never `rm -rf`, and `git status --porcelain` is empty, so no repository file changed.
+
+**Files in `$R`** (`.../vibe-runs/c011/177-stub-r2-run/`): `block.sh`, `boot-20s.txt`, `history-boot.txt`, `turn-1.txt`, `turn-1b.txt`, `turn-2-list.txt`, `turn-2-draft.txt`, `turn-3.txt`, `turn-4a-esc.txt`, `turn-4.txt`, `final.txt`, `world.txt`, `world-check.txt`, `result.txt`.
+
+Nothing is left for the operator: the server is down, the world is gone and the tree is clean.

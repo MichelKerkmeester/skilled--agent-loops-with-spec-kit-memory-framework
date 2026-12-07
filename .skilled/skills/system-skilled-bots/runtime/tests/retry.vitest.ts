@@ -1,4 +1,9 @@
-// Retry: a failing request runs at most the bound times, then quarantines; a broken setup never burns the queue.
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Retry Bound Tests
+// ───────────────────────────────────────────────────────────────────
+//
+// Retry: a failing request runs at most the bound times, then quarantines. A
+// broken setup never burns the queue.
 
 import { afterEach, describe, expect, it } from 'vitest';
 
@@ -23,8 +28,10 @@ describe('drain retry bound', () => {
     };
 
     const outcomes: string[] = [];
+    // Each retry waits a growing delay, so every pass runs an hour after the last.
+    const start = Date.now();
     for (let pass = 0; pass < RETRY_BOUND + 1; pass += 1) {
-      const report = await drain(world, { runBot: failing });
+      const report = await drain(world, { runBot: failing, clock: () => new Date(start + pass * 60 * 60_000) });
       if (!report.ok) throw new Error(report.reason);
       outcomes.push(...report.value.lines.map((line) => line.outcome));
     }
@@ -37,7 +44,7 @@ describe('drain retry bound', () => {
     expect(readQuarantineReasons(queue)).toMatchObject([{ requestId: sent.value.requestId, reason: 'retry-bound', detail: 'error on attempt 3' }]);
   });
 
-  it('names a busy bot as the last cause of a bound-reached request, never as a failure', async () => {
+  it('never counts a busy bot toward the retry bound', async () => {
     const world = botWorld();
     const sent = enqueueFromCheckout(world.checkoutRoot, { workflowId: 'manual-ok', source: 'test', eventId: 'evt-busy' }, world.env);
     if (!sent.ok) throw new Error(sent.reason);
@@ -49,13 +56,15 @@ describe('drain retry bound', () => {
       recordPath: null,
       itemId: null,
     });
-    for (let pass = 0; pass < RETRY_BOUND; pass += 1) {
-      const report = await drain(world, { runBot: busy });
+    const start = Date.now();
+    for (let pass = 0; pass < RETRY_BOUND + 1; pass += 1) {
+      const report = await drain(world, { runBot: busy, clock: () => new Date(start + pass * 60 * 60_000) });
       if (!report.ok) throw new Error(report.reason);
+      expect(report.value.lines).toMatchObject([{ requestId: sent.value.requestId, outcome: 'deferred', reason: 'lease-held' }]);
     }
-    expect(readQuarantineReasons(queueOf(world))).toMatchObject([
-      { requestId: sent.value.requestId, reason: 'retry-bound', detail: `lease-held on attempt ${RETRY_BOUND}` },
-    ]);
+    const queue = queueOf(world);
+    expect(readQuarantineReasons(queue)).toEqual([]);
+    expect(readClaimed({ ...queue, claimed: queue.inbox }, `${sent.value.requestId}.json`)).toMatchObject({ ok: true, value: { attempts: 0, deferrals: RETRY_BOUND + 1 } });
   });
 
   it('stops the pass on a refusal that would hit every request, and puts the request back unchanged', async () => {

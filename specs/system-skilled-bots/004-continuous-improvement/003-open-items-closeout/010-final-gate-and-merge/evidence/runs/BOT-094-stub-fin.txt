@@ -1,0 +1,859 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub tmux -L bp-BOT-094-stub-fin new-session -d -x 140 -y 40 bash; then: source /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-094-stub-fin/block.sh
+BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-094-stub-fin/block.sh  CLEANUP: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-094-stub-fin/cleanup.sh
+=== CAPTURE: turn0-block-startup (pane tap of the block before the screen took the terminal) ===
+    Finished `release` profile [optimized] target(s) in 0.14s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.DDx6jqaM3u
+exit=0
+· pb-chat · working…
+[executor-audit] child stdout 10 bytes, not echoed
+pb-chat › stub done
+exit=0
+=== END CAPTURE ===
+=== CAPTURE: turn1-tput-size (window 1, the same 140x40 session) ===
+5:bash-3.2$ echo "tput cols: $(tput cols)"; echo "tput lines: $(tput lines)"
+6:tput cols: 140
+7:tput lines: 40
+=== END CAPTURE ===
+=== CAPTURE: turn1-chat-140x40 (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                              read 0s ago
+ ╭─ Bots 1 ───────────────────╮ ╭─ pb-chat · hello · 2 messages ──────────────────────────────────────────────────────────────────────────╮
+ │  P  pb-chat                │ │ ❯ hello                                                                                                 │
+ │     Run ended 51s ago      │ │   michelkerkmeester → pb-chat · now                                                                     │
+ │                            │ │                                                                                                         │
+ │                            │ │ • stub done                                                                                             │
+ │                            │ │   pb-chat · now                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │ ──────────────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │                            │ │ ❯   Message pb-chat                                                                                     │
+ │                            │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn1-alt1-activity-140x40 (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                              read 2s ago
+ ╭─ Bots 1 ───────────────────╮ ╭─ Activity · 1 row ───────────────────────────────╮ ╭─ pb-chat ──────────────────────────────────────────╮
+ │  P  pb-chat                │ │ Done 1                                           │ │ done · 59s ago · 23:55                             │
+ │     Run ended 59s ago      │ │ ❯ ✓ pb-chat                              59s ago │ │ by michelkerkmeester                               │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ ╰────────────────────────────╯ ╰──────────────────────────────────────────────────╯ ╰────────────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn1-fills-sgr (background params per row, Activity 140x40) ===
+=== END CAPTURE ===
+=== CAPTURE: turn1-fills-sgr (SGR params per row, Activity 140x40) ===
+row 2: {49} {38;2;128;128;128}╭─ {39}Bots 1{38;2;128;128;128} ───────────────────╮{39} {38;2;0;135;215}╭─ {1}Activity{38;2;128;128;128} · {38;2;0;135;215}1 row{0}{38;2;0;135;215} ───────────────────────────────╮{39} {38;2;128;128;128}╭─ {1}
+row 3:  {38;2;128;128;128}│{39} {1}{38;2;0;0;0}{48;2;179;219;244} P {0}{48;2;58;58;58} {38;2;238;238;238}pb-chat{39}               {49} {38;2;128;128;128}│{39} {38;2;0;135;215}│{39} {1}Done{0}{38;2;128;128;128} 1{39}                        
+row 4:  {38;2;128;128;128}│{39} {48;2;58;58;58}    {38;2;168;168;168}Run ended 1m ago{39}      {49} {38;2;128;128;128}│{39} {38;2;0;135;215}│{39} {1}{38;2;238;238;238}{48;2;58;58;58}❯ {0}{38;2;168;168;168}{48;2;58;58;58}✓{1}{38;2;238;238;23
+row 5:  {38;2;128;128;128}│{39}                            {38;2;128;128;128}│{39} {38;2;0;135;215}│{39}                                                  {38;2;0;135;215}│{39} {38;2;128;128;128}│{39}                                         
+row 39:  {38;2;128;128;128}╰────────────────────────────╯{39} {38;2;0;135;215}╰──────────────────────────────────────────────────╯{39} {38;2;128;128;128}╰────────────────────────────────────────────────────╯{39}
+=== END CAPTURE ===
+=== CAPTURE: turn1-fills-chrome-sgr (tab strip row 1, status bar row 40, Activity 140x40) ===
+row 1: {48;2;48;48;48} {1}{38;2;228;228;228}bots{0}{48;2;48;48;48}  {1}{38;2;0;0;0}{48;2;0;135;215} 1 Activity {0}{48;2;48;48;48} {48;2;58;58;58} {38;2;168;168;168}2{39} {38;2;168;168;168}Inbox{39} {48;2;48;48;48} {48;2;58;58;58} {38;2;168;168;168}3{39} {38;2;168;168;168}Routines{39} {48;2;48;48;48} {48;2;58;58;58} {38;2;168;168;168}4{39} {38;2;168;168;168}Chat{39} {48;2;48;48;48}                 
+row 40: {48;2;48;48;48} {1}{38;2;0;135;215}Alt+1..4{0}{38;2;168;168;168}{48;2;48;48;48} tabs{39}   {1}{38;2;0;135;215}↑↓{0}{38;2;168;168;168}{48;2;48;48;48} select{39}   {1}{38;2;0;135;215}/{0}{38;2;168;168;168}{48;2;48;48;48} commands{39}   {1}{38;2;0;135;215}?{0}{38;2;168;168;168}{48;2;48;48;48} help{39}   {1}{38;2;0;135;215}Ctrl+D{0}{38;2;168;168;168}{48;2;48;48;48} exit{39}
+=== END CAPTURE ===
+=== CAPTURE: turn2-after-ctrl-d-twice-step3-started (window 0) ===
+ENV:
+COLORTERM=truecolor
+EXECUTOR=stub
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.secur
+ity.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.sec
+urity.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkme
+ester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.ant
+igravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelker
+kmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester
+/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Lib
+rary/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.
+nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-094-stub-fin,6441,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+    Finished `release` profile [optimized] target(s) in 0.14s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.DDx6jqaM3u
+exit=0
+· pb-chat · working…
+[executor-audit] child stdout 10 bytes, not echoed
+pb-chat › stub done
+exit=0
+exit=0
+1
+exit=0
+1
+exit=0
+
+=== END CAPTURE ===
+=== CAPTURE: turn2-step3-three-counts-and-kill (window 0) ===
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.secur
+ity.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.sec
+urity.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkme
+ester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.ant
+igravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelker
+kmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester
+/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Lib
+rary/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.
+nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-094-stub-fin,6441,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+    Finished `release` profile [optimized] target(s) in 0.14s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.DDx6jqaM3u
+exit=0
+· pb-chat · working…
+[executor-audit] child stdout 10 bytes, not echoed
+pb-chat › stub done
+exit=0
+exit=0
+1
+exit=0
+1
+exit=0
+1
+exit=0
+exit=1
+bash-3.2$
+=== END CAPTURE ===
+=== CAPTURE: turn2-probe-and-terminal-vars (window 0) ===
+ity.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.sec
+urity.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkme
+ester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.ant
+igravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelker
+kmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester
+/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Lib
+rary/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.
+nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-094-stub-fin,6441,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+    Finished `release` profile [optimized] target(s) in 0.14s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.DDx6jqaM3u
+exit=0
+· pb-chat · working…
+[executor-audit] child stdout 10 bytes, not echoed
+pb-chat › stub done
+exit=0
+exit=0
+1
+exit=0
+1
+exit=0
+1
+exit=0
+exit=1
+bash-3.2$ printf '\033[48;2;38;38;38m  raised  \033[0m\n'
+  raised
+bash-3.2$ echo "TERM_PROGRAM=$TERM_PROGRAM COLORTERM=$COLORTERM"
+TERM_PROGRAM=tmux COLORTERM=truecolor
+bash-3.2$
+=== END CAPTURE ===
+=== CAPTURE: turn2-probe-sgr (the raised cell's background code) ===
+bash-3.2$ printf '\033[48;2;38;38;38m  raised  \033[0m\n'
+{48;2;38;38;38}  raised  {49}
+=== END CAPTURE ===
+=== CAPTURE: turn2-pui-reopened-chat (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                              read 3s ago
+ ╭─ Bots 1 ───────────────────╮ ╭─ pb-chat · hello · 2 messages ──────────────────────────────────────────────────────────────────────────╮
+ │  P  pb-chat                │ │ ❯ hello                                                                                                 │
+ │     Run ended 2m ago       │ │   michelkerkmeester → pb-chat · 2m ago                                                                  │
+ │                            │ │                                                                                                         │
+ │                            │ │ • stub done                                                                                             │
+ │                            │ │   pb-chat · 2m ago                                                                                      │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │ ──────────────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │                            │ │ ❯   Message pb-chat                                                                                     │
+ │                            │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn3-after-5-cycles-of-4-tabs (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                              read 0s ago
+ ╭─ Bots 1 ───────────────────╮ ╭─ pb-chat · hello · 2 messages ──────────────────────────────────────────────────────────────────────────╮
+ │  P  pb-chat                │ │ ❯ hello                                                                                                 │
+ │     Run ended 3m ago       │ │   michelkerkmeester → pb-chat · 3m ago                                                                  │
+ │                            │ │                                                                                                         │
+ │                            │ │ • stub done                                                                                             │
+ │                            │ │   pb-chat · 3m ago                                                                                      │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │ ──────────────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │                            │ │ ❯   Message pb-chat                                                                                     │
+ │                            │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn3-after-10-cycles-of-4-tabs (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                              read 0s ago
+ ╭─ Bots 1 ───────────────────╮ ╭─ pb-chat · hello · 2 messages ──────────────────────────────────────────────────────────────────────────╮
+ │  P  pb-chat                │ │ ❯ hello                                                                                                 │
+ │     Run ended 3m ago       │ │   michelkerkmeester → pb-chat · 3m ago                                                                  │
+ │                            │ │                                                                                                         │
+ │                            │ │ • stub done                                                                                             │
+ │                            │ │   pb-chat · 3m ago                                                                                      │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │ ──────────────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │                            │ │ ❯   Message pb-chat                                                                                     │
+ │                            │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn3-chat-scroll-down (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                              read 3s ago
+ ╭─ Bots 1 ───────────────────╮ ╭─ pb-chat · hello · 2 messages ──────────────────────────────────────────────────────────────────────────╮
+ │  P  pb-chat                │ │ ❯ hello                                                                                                 │
+ │     Run ended 3m ago       │ │   michelkerkmeester → pb-chat · 3m ago                                                                  │
+ │                            │ │                                                                                                         │
+ │                            │ │ • stub done                                                                                             │
+ │                            │ │   pb-chat · 3m ago                                                                                      │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │ ──────────────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │                            │ │ ❯   Message pb-chat                                                                                     │
+ │                            │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn3-chat-scroll-up (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                              read 4s ago
+ ╭─ Bots 1 ───────────────────╮ ╭─ pb-chat · hello · 2 messages ──────────────────────────────────────────────────────────────────────────╮
+ │  P  pb-chat                │ │ ❯ hello                                                                                                 │
+ │     Run ended 3m ago       │ │   michelkerkmeester → pb-chat · 3m ago                                                                  │
+ │                            │ │                                                                                                         │
+ │                            │ │ • stub done                                                                                             │
+ │                            │ │   pb-chat · 3m ago                                                                                      │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │ ──────────────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │                            │ │ ❯ hello                                                                                                 │
+ │                            │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn3-no-mode-2026-text-and-frame-widths ===
+grep '?2026' in the visible Chat frame: 0
+row widths (should all be 140):
+   1 55
+   1 139
+  29 147
+   1 148
+   3 149
+   1 150
+   1 335
+   1 339
+   1 353
+   1 413
+=== END CAPTURE ===
+=== CAPTURE: turn3-frame-character-widths (Chat 140x40, characters not bytes) ===
+rows whose character width is not 140: 1:139 2:139 3:139 4:139 5:139 6:139 7:139 8:139 9:139 10:139 11:139 12:139 13:139 14:139 15:139 16:139 17:139 18:139 19:139 20:139 21:139 22:139 23:139 24:139 25:139 26:139 27:139 28:139 29:139 30:139 31:139 32:139 33:139 34:139 35:139 36:139 37:139 38:139 39:139 40:55 
+last-visible-column per row uniq:    1 55   39 139 
+=== END CAPTURE ===
+=== CAPTURE: turn3-pane-size-and-uniform-rows ===
+pane: 140x40
+distinct rendered row widths among the 39 content rows (one glyph is drawn double width, so 139 chars fill 140 cells):
+  39 139
+=== END CAPTURE ===
+=== CAPTURE: turn4-46x36-activity-dock (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                              read 2s ago
+ ╭─ Bots 1 ───────────────────╮ ╭─ Activity · 1 row ───────────────────────────────╮ ╭─ pb-chat ──────────────────────────────────────────╮
+ │  P  pb-chat                │ │ Done 1                                           │ │ done · 3m ago · 23:55                              │
+ │     Run ended 3m ago       │ │ ❯ ✓ pb-chat                               3m ago │ │ by michelkerkmeester                               │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ ╰────────────────────────────╯ ╰──────────────────────────────────────────────────╯ ╰────────────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
+=== END CAPTURE ===
+=== NOTE: resize mechanic (window-size was not manual, so the first resize-window was snapped back) ===
+pane after bare resize-window -x 46 -y 36: 140x40
+=== CAPTURE: turn4-46x36-activity-dock-manual (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                              read 6s ago
+ ╭─ Bots 1 ───────────────────╮ ╭─ Activity · 1 row ───────────────────────────────╮ ╭─ pb-chat ──────────────────────────────────────────╮
+ │  P  pb-chat                │ │ Done 1                                           │ │ done · 3m ago · 23:55                              │
+ │     Run ended 3m ago       │ │ ❯ ✓ pb-chat                               3m ago │ │ by michelkerkmeester                               │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ ╰────────────────────────────╯ ╰──────────────────────────────────────────────────╯ ╰────────────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn4-46x36-alt1-activity-dock (window 0) ===
+ 1 Activity  2  3  4              read 2s ago
+ ╭─ Activity · 1 row ───────────────────────╮
+ │ Done 1                                   │
+ │ ❯ ✓ pb-chat                       4m ago │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │ ──────────────────────────────────────── │
+ │ pb-chat  done · 4m ago                   │
+ │                                          │
+ │                                          │
+ │ by michelkerkmeester · 6 Dec 23:55       │
+ │                                          │
+ ╰──────────────────────────────────────────╯
+ Alt+1..4 tabs  ? help  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn4-46x36-alt4-chat-composer (window 0) ===
+ 1  2  3  4 Chat                  read 2s ago
+ ╭─ pb-chat · hello · 2 messages ───────────╮
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │ ❯ hello                                  │
+ │   michelkerkmeester → pb-chat · 4m ago   │
+ │                                          │
+ │ • stub done                              │
+ │   pb-chat · 4m ago                       │
+ │                                          │
+ │ ───────────────────────────── pb-chat ── │
+ │ ❯ hello                                  │
+ │ ──────────────────────────────────────── │
+ ╰──────────────────────────────────────────╯
+ Enter send  Esc leave  Ctrl+D exit
+=== END CAPTURE ===
+=== NOTE: Turn 3 scroll via arrows recalled the last sent line into the draft (keys/chat.rs ChatHistoryUp), so the composer held 'hello'; the scenario's other scroll path, the wheel, leaves the draft empty. The draft is cleared here to grade Turn 4's composer row. ===
+=== CAPTURE: turn4-46x36-alt4-chat-composer-empty-draft (window 0) ===
+ 1  2  3  4 Chat                  read 0s ago
+ ╭─ pb-chat · hello · 2 messages ───────────╮
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │ ❯ hello                                  │
+ │   michelkerkmeester → pb-chat · 5m ago   │
+ │                                          │
+ │ • stub done                              │
+ │   pb-chat · 5m ago                       │
+ │                                          │
+ │ ───────────────────────────── pb-chat ── │
+ │ ❯ helloBackspaceBackspaceBackspaceBacksp │
+ │   aceBackspace                           │
+ │ ──────────────────────────────────────── │
+ ╰──────────────────────────────────────────╯
+ Enter send  Esc leave  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn4-46x36-composer-draft-cleared (window 0) ===
+ 1  2  3  4 Chat                  read 5s ago
+ ╭─ pb-chat · hello · 2 messages ───────────╮
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │                                          │
+ │ ❯ hello                                  │
+ │   michelkerkmeester → pb-chat · 6m ago   │
+ │                                          │
+ │ • stub done                              │
+ │   pb-chat · 6m ago                       │
+ │                                          │
+ │ ───────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                      │
+ │ ──────────────────────────────────────── │
+ ╰──────────────────────────────────────────╯
+ Enter send  Esc leave  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn4-92x12-chat-bare-composer (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                              read 0s ago
+ ╭─ pb-chat · hello · 2 messages ─────────────────────────────────────────────────────────╮
+ │                                                                                        │
+ │ ❯ hello                                                                                │
+ │   michelkerkmeester → pb-chat · 6m ago                                                 │
+ │                                                                                        │
+ │ • stub done                                                                            │
+ │   pb-chat · 6m ago                                                                     │
+ │                                                                                        │
+ │ ❯   Message pb-chat                                                                    │
+ ╰────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn5-after-second-ctrl-d-twice (window 0) ===
+exit=0
+1
+exit=0
+1
+exit=0
+exit=1
+bash-3.2$ printf '\033[48;2;38;38;38m  raised  \033[0m\n'
+  raised
+bash-3.2$ echo "TERM_PROGRAM=$TERM_PROGRAM COLORTERM=$COLORTERM"
+TERM_PROGRAM=tmux COLORTERM=truecolor
+bash-3.2$ pui
+bash-3.2$
+=== END CAPTURE ===
+=== CAPTURE: turn5-one-line (window 0) ===
+TERM=$COLORTERM) | mode 2026=fine (no ?2026 text after ten Alt+1..4 cycles and a scroll) | d
+ate=$(date \x27+%Y-%m-%d %H:%M %Z\x27)"
+cut: bad delimiter
+date: illegal time format
+usage: date [-jnRu] [-I[date|hours|minutes|seconds|ns]] [-f input_fmt]
+            [ -z output_zone ] [-r filename|seconds] [-v[+|-]val[y|m|w|d|H|M|S]]
+            [[[[mm]dd]HH]MM[[cc]yy][.SS] | new_date] [+output_fmt]
+display=tmux pane 140x40 / 46x36 / 92x12 (detached, no display) | terminal=tmux  TERM_PROGRA
+M_VERSION=3.8 | TERM_PROGRAM=tmux | true colour=yes (24-bit 48;2;38;38;38 probe drew as #262
+626 grey block; COLORTERM=truecolor) | mode 2026=fine (no ?2026 text after ten Alt+1..4 cycl
+es and a scroll) | date=
+bash-3.2$
+=== END CAPTURE ===
+=== CAPTURE: turn5-one-line-recorded (window 0) ===
+display=tmux pane 140x40 / 46x36 / 92x12 (detached, no display) | terminal=tmux  TERM_PROGRA
+M_VERSION=3.8 | TERM_PROGRAM=tmux | true colour=yes (24-bit 48;2;38;38;38 probe drew as #262
+626 grey block; COLORTERM=truecolor) | mode 2026=fine (no ?2026 text after ten Alt+1..4 cycl
+es and a scroll) | date=
+bash-3.2$ echo "display=tmux pane 140x40/46x36/92x12 (no display attached) | terminal=tmux 3
+x | true colour=yes (24-bit 48;2;38;38;38 probe drew as #262626 grey block; COLORTERM=trueco
+lt+1..4 cycles and a scroll) | date=2026-12-06 23:02 UTC"
+display=tmux pane 140x40/46x36/92x12 (no display attached) | terminal=tmux 3.8 (TERM_PROGRAM
+_VERSION=3.8) | TERM_PROGRAM=tmux | true colour=yes (24-bit 48;2;38;38;38 probe drew as #262
+626 grey block; COLORTERM=truecolor) | mode 2026=fine (no ?2026 text after ten Alt+1..4 cycl
+es and a scroll) | date=2026-12-06 23:02 UTC
+bash-3.2$
+=== END CAPTURE ===
+=== SCROLLBACK window 0 ===
+
+The default interactive shell is now zsh.
+To update your account to use zsh, please run `chsh -s /bin/zsh`.
+For more details, please visit https://support.apple.com/kb/HT208050.
+bash-3.2$ cd '/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate' && echo
+ENV: && env | sort | sed 's/^\(LLMGATEWAY_API_KEY\)=.*/\1=<redacted>/' && echo --- && source
+ '/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.stat
+e/vibe-runs/010-runs/work/bp-BOT-094-stub-fin/block.sh'
+ENV:
+COLORTERM=truecolor
+EXECUTOR=stub
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/b
+in:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/loca
+l/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple
+.sec
+urity.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/App
+le/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Cont
+ents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/
+.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:
+/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerk
+meester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelker
+kmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmees
+ter/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.
+yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelk
+erkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/
+.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-094-stub-fin,6441,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+    Finished `release` profile [optimized] target(s) in 0.14s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.DDx6jqaM3u
+exit=0
+· pb-chat · working…
+[executor-audit] child stdout 10 bytes, not echoed
+pb-chat › stub done
+exit=0
+exit=0
+1
+exit=0
+1
+exit=0
+1
+exit=0
+exit=1
+bash-3.2$ printf '\033[48;2;38;38;38m  raised  \033[0m\n'
+  raised
+bash-3.2$ echo "TERM_PROGRAM=$TERM_PROGRAM COLORTERM=$COLORTERM"
+TERM_PROGRAM=tmux COLORTERM=truecolor
+bash-3.2$ pui
+bash-3.2$ echo "display=tmux pane 140x40 / 46x36 / 92x12 (detached, no display) | terminal=t
+M_VERSION=$TERM_PROGRAM_VERSION | TERM_PROGRAM=$TERM_PROGRAM | true colour=yes (24-bit 48;2;
+TERM=$COLORTERM) | mode 2026=fine (no ?2026 text after ten Alt+1..4 cycles and a scroll) | d
+ate=$(date \x27+%Y-%m-%d %H:%M %Z\x27)"
+cut: bad delimiter
+date: illegal time format
+usage: date [-jnRu] [-I[date|hours|minutes|seconds|ns]] [-f input_fmt]
+            [ -z output_zone ] [-r filename|seconds] [-v[+|-]val[y|m|w|d|H|M|S]]
+            [[[[mm]dd]HH]MM[[cc]yy][.SS] | new_date] [+output_fmt]
+display=tmux pane 140x40 / 46x36 / 92x12 (detached, no display) | terminal=tmux  TERM_PROGRA
+M_VERSION=3.8 | TERM_PROGRAM=tmux | true colour=yes (24-bit 48;2;38;38;38 probe drew as #262
+626 grey block; COLORTERM=truecolor) | mode 2026=fine (no ?2026 text after ten Alt+1..4 cycl
+es and a scroll) | date=
+bash-3.2$ echo "display=tmux pane 140x40/46x36/92x12 (no display attached) | terminal=tmux 3
+x | true colour=yes (24-bit 48;2;38;38;38 probe drew as #262626 grey block; COLORTERM=trueco
+lt+1..4 cycles and a scroll) | date=2026-12-06 23:02 UTC"
+display=tmux pane 140x40/46x36/92x12 (no display attached) | terminal=tmux 3.8 (TERM_PROGRAM
+_VERSION=3.8) | TERM_PROGRAM=tmux | true colour=yes (24-bit 48;2;38;38;38 probe drew as #262
+626 grey block; COLORTERM=truecolor) | mode 2026=fine (no ?2026 text after ten Alt+1..4 cycl
+es and a scroll) | date=2026-12-06 23:02 UTC
+bash-3.2$ source '/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skil
+-094-stub-fin/cleanup.sh'; echo CLEANUP-DONE-BOT
+CLEANUP-DONE
+bash-3.2$
+SCENARIO-DONE

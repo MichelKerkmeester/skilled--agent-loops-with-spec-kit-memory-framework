@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                                                                               4 bots
+────────────────────━━━━━━━━━━┯━━───────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │ 1 needs you · 1 expired · 1 closed                  H   hello  denied
+                              │
+  A  archive                  │ Waiting for you 1                                  Ship the release?
+     Run ended 9d ago         │   ● Which channel?                        9d ago
+                              │     digest                                         asked 9d ago · 25 Nov 22:12
+  D  digest            9d ago │                                                    expired 8d ago
+     ● Which channel?         │ Expired 1
+                              │     Delete the old runs?                 10d ago
+▌ H  hello             9d ago │     archive
+▌    ● Ship the release?      │
+                              │ Closed 1
+  N  nightly-report           │ ❯   Ship the release?                     denied
+     ✗ Run failed 9d ago      │     hello
+                              │
+                              │     Expired items stay listed and cannot be
+                              │     answered.
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
+cursor 48 39 0

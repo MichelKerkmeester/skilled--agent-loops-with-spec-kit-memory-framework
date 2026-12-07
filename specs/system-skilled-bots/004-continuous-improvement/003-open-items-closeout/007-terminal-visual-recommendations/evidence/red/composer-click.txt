@@ -1,0 +1,6 @@
+Red: a click on the composer's draft row missed the composer once the pane gained its rule,
+because the composer's rows were counted from the foot of the whole pane, rule included.
+cargo test --locked --test chat
+thread 'tx_28_a_click_or_a_failed_send_closes_the_list_and_a_stale_index_inserts_nothing' panicked at tests/chat.rs:3862:5:
+a composer click closes the list
+Fix: composer_index_at counts the composer's rows from the foot of the text inside the pane's rule.

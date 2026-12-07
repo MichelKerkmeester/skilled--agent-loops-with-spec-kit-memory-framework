@@ -43,10 +43,10 @@ export const MODE_COMMANDS: Readonly<Record<string, Readonly<Record<string, stri
     'review': '/deep:review',
   },
   'system-skilled-bots': {
-    'author': '/bots:author',
-    'run': '/bots:run',
-    'schedule': '/bots:schedule',
-    'status': '/bots:status',
+    'skilled-bot-creation': '/bots:create',
+    'skilled-bot-execution': '/bots:run',
+    'skilled-bot-scheduling': '/bots:schedule',
+    'skilled-bot-status': '/bots:status',
   },
 };
 // END GENERATED MODE COMMANDS
@@ -73,7 +73,7 @@ export interface TrackedCommand {
 
 // BEGIN GENERATED COMMAND ROWS
 export const COMMAND_ROWS: Readonly<Record<string, CommandRow>> = {
-  'command-bots-author': { command: '/bots:author', policy: 'start', mutating: 'mutates', ownerSkillId: 'system-skilled-bots' },
+  'command-bots-create': { command: '/bots:create', policy: 'start', mutating: 'mutates', ownerSkillId: 'system-skilled-bots' },
   'command-bots-run': { command: '/bots:run', policy: 'ask', mutating: 'mutates', ownerSkillId: 'system-skilled-bots' },
   'command-bots-schedule': { command: '/bots:schedule', policy: 'ask', mutating: 'mutates', ownerSkillId: 'system-skilled-bots' },
   'command-bots-status': { command: '/bots:status', policy: 'run', mutating: 'read-only', ownerSkillId: 'system-skilled-bots' },
@@ -136,7 +136,7 @@ export const COMMAND_ROWS: Readonly<Record<string, CommandRow>> = {
   'create:manual-testing-playbook': { command: '/create:manual-testing-playbook', policy: 'start', mutating: 'mutates', ownerSkillId: 'sk-doc' },
 };
 export const TRACKED_COMMANDS: Readonly<Record<string, TrackedCommand>> = {
-  '/bots:author': { policy: 'start', ownerSkillId: 'system-skilled-bots', scorerRow: true },
+  '/bots:create': { policy: 'start', ownerSkillId: 'system-skilled-bots', scorerRow: true },
   '/bots:run': { policy: 'ask', ownerSkillId: 'system-skilled-bots', scorerRow: true },
   '/bots:schedule': { policy: 'ask', ownerSkillId: 'system-skilled-bots', scorerRow: true },
   '/bots:status': { policy: 'run', ownerSkillId: 'system-skilled-bots', scorerRow: true },

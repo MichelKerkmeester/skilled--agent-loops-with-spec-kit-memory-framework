@@ -1,0 +1,64 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub bash /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/BOT-143-stub/block.sh (tmux -L bp-BOT-143-stub, detached)
+ENV:
+COLORTERM=truecolor
+EXECUTOR=stub
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-143-stub,28178,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+variant: stub
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.BaOCwpAhnk
+a: rq-eed3835d1ab964a9f0663991a5ff0f4a
+b: rq-abc7f2288a6a12bcea7d6956371f605e
+bots: rq-abc7f2288a6a12bcea7d6956371f605e.json was already claimed when this pass began; it is not redispatched
+bots: rq-eed3835d1ab964a9f0663991a5ff0f4a.json was already claimed when this pass began; it is not redispatched
+rq-abc7f2288a6a12bcea7d6956371f605e quarantined: claim-orphaned
+rq-eed3835d1ab964a9f0663991a5ff0f4a retry
+bots: 1 request(s) remain in the watched folder for the next pass
+exit=1
+/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.BaOCwpAhnk/state/local%2Fbots-playbook/requests/claimed:
+
+/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.BaOCwpAhnk/state/local%2Fbots-playbook/requests/inbox:
+rq-eed3835d1ab964a9f0663991a5ff0f4a.json
+
+/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.BaOCwpAhnk/state/local%2Fbots-playbook/requests/quarantine:
+rq-abc7f2288a6a12bcea7d6956371f605e.json
+rq-abc7f2288a6a12bcea7d6956371f605e.json.reason.json
+{
+  "schemaVersion": 1,
+  "id": "rq-eed3835d1ab964a9f0663991a5ff0f4a",
+  "kind": "run",
+  "workflowId": "pb-orphan",
+  "prompt": "",
+  "source": "webhook",
+  "origin": null,
+  "enqueuedAt": "2026-12-06T14:24:00.380Z",
+  "target": {
+    "identity": "local/bots-playbook",
+    "path": "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.BaOCwpAhnk/checkout"
+  },
+  "firedSlot": null,
+  "idempotencyKey": "webhook:evt-a",
+  "delivery": null,
+  "attempts": 1,
+  "notBefore": "2026-12-06T14:24:31.078Z"
+}
+{
+  "name": "rq-abc7f2288a6a12bcea7d6956371f605e.json",
+  "requestId": "rq-abc7f2288a6a12bcea7d6956371f605e",
+  "reason": "claim-orphaned",
+  "detail": "pid 28301; lease side file pb-orphan.lock.run.json",
+  "quarantinedAt": "2026-12-06T14:24:01.077Z"
+}
+SCENARIO-DONE exit=0

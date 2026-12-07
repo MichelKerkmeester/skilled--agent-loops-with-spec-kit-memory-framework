@@ -1,0 +1,691 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub tmux -L bp-BOT-068-stub-fin new-session -d -x 80 -y 24 bash; then: source /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-068-stub-fin/block.sh
+BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-068-stub-fin/block.sh  CLEANUP: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-068-stub-fin/cleanup.sh
+=== CAPTURE: startup - build (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 5s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                           pb-chat · 1 bot ready                            │
+ │                                 No run yet                                 │
+ │                                                                            │
+ │                   type + Enter   send to pb-chat                           │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                   click          any tab, row, button                      │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                        │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn1 - after Esc (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 6s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                           pb-chat · 1 bot ready                            │
+ │                                 No run yet                                 │
+ │                                                                            │
+ │                   type + Enter   send to pb-chat                           │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                   click          any tab, row, button                      │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn1 - after Alt+T theme list (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 5s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                           pb-chat · 1 bot ready                            │
+ │                                 No run yet                                 │
+ │                                                                            │
+ │                   type + Enter   send to pb-chat                           │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                   click          any tab, row, button                      │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+  ────────────────────────────────────────────────────────────────────────────
+  Theme
+  ❯ Mono
+
+ ↑↓ preview   Enter keep   Esc restore   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn1 - colour scan of the frame bytes (capture-pane -e) ===
+extended-colour sequences (38;/48;): 0
+SGR colour words 30-37/40-47/90-97/100-107: 
+bold SGR 1m present: 5
+=== END CAPTURE ===
+=== CAPTURE: turn1 - first Ctrl+D (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 6s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                           pb-chat · 1 bot ready                            │
+ │                                 No run yet                                 │
+ │                                                                            │
+ │                   type + Enter   send to pb-chat                           │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                   click          any tab, row, button                      │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  ? help  b bot  Ctrl+D exit       Second Ctrl+D quits
+=== END CAPTURE ===
+=== CAPTURE: turn2 - TERM=dumb launch (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 5s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                           pb-chat · 1 bot ready                            │
+ │                                 No run yet                                 │
+ │                                                                            │
+ │                   type + Enter   send to pb-chat                           │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                   click          any tab, row, button                      │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn1 - state after late second Ctrl+D (hint re-armed, still in turn 1) (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                 read 10s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                           pb-chat · 1 bot ready                            │
+ │                                 No run yet                                 │
+ │                                                                            │
+ │                   type + Enter   send to pb-chat                           │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                   click          any tab, row, button                      │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn1 - Ctrl+D twice, first press hint (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 5s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                           pb-chat · 1 bot ready                            │
+ │                                 No run yet                                 │
+ │                                                                            │
+ │                   type + Enter   send to pb-chat                           │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                   click          any tab, row, button                      │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  ? help  b bot  Ctrl+D exit       Second Ctrl+D quits
+=== END CAPTURE ===
+=== CAPTURE: turn2 - TERM=dumb screen at rest (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 2s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                           pb-chat · 1 bot ready                            │
+ │                                 No run yet                                 │
+ │                                                                            │
+ │                   type + Enter   send to pb-chat                           │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                        │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn2 - after Esc and Alt+T theme list (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 6s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                           pb-chat · 1 bot ready                            │
+ │                                 No run yet                                 │
+ │                                                                            │
+ │                   type + Enter   send to pb-chat                           │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+  ────────────────────────────────────────────────────────────────────────────
+  Theme
+  ❯ Mono
+
+ ↑↓ preview   Enter keep   Esc restore   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn2 - colour scan of the frame bytes (TERM=dumb) ===
+extended-colour sequences (38;/48;): 0
+SGR colour words: 
+=== END CAPTURE ===
+=== CAPTURE: turn2 - full frame with the list open (welcome key lines) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 6s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                           pb-chat · 1 bot ready                            │
+ │                                 No run yet                                 │
+ │                                                                            │
+ │                   type + Enter   send to pb-chat                           │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+  ────────────────────────────────────────────────────────────────────────────
+  Theme
+  ❯ Mono
+
+ ↑↓ preview   Enter keep   Esc restore   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn2 - first Ctrl+D hint (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 3s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                           pb-chat · 1 bot ready                            │
+ │                                 No run yet                                 │
+ │                                                                            │
+ │                   type + Enter   send to pb-chat                           │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  ? help  b bot  Ctrl+D exit       Second Ctrl+D quits
+=== END CAPTURE ===
+=== CAPTURE: turn3 - --mono screen at rest (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 2s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                           pb-chat · 1 bot ready                            │
+ │                                 No run yet                                 │
+ │                                                                            │
+ │                   type + Enter   send to pb-chat                           │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                   click          any tab, row, button                      │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                        │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn3 - --mono frame with the list open ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                           pb-chat · 1 bot ready                            │
+ │                                 No run yet                                 │
+ │                                                                            │
+ │                   type + Enter   send to pb-chat                           │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                   click          any tab, row, button                      │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+  ────────────────────────────────────────────────────────────────────────────
+  Theme
+  ❯ Mono
+
+ ↑↓ preview   Enter keep   Esc restore   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn3 - colour scan of the frame bytes (--mono) ===
+extended-colour sequences (38;/48;): 0
+SGR colour words: 
+bold SGR 1m present: 5
+=== END CAPTURE ===
+=== CAPTURE: turn4 - piped run started (pane shows no frame) (window 0) ===
+bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/b
+in:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmee
+ster/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.f
+nm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/m
+ichelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/s
+bin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.
+nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/
+.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-068-stub-fin,9091,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+    Finished `release` profile [optimized] target(s) in 0.05s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.3C2o1r3cZZ
+exit=0
+
+=== END CAPTURE ===
+=== CAPTURE: turn4 - piped byte check results (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 3s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                           pb-chat · 1 bot ready                            │
+ │                                 No run yet                                 │
+ │                                                                            │
+ │                   type + Enter   send to pb-chat                           │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                   click          any tab, row, button                      │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                        │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn5 - empty NO_COLOR frame with the list open ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 9s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                           pb-chat · 1 bot ready                            │
+ │                                 No run yet                                 │
+ │                                                                            │
+ │                   type + Enter   send to pb-chat                           │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+  ────────────────────────────────────────────────────────────────────────────
+  Theme
+  ❯ System
+    Dark
+    Light
+    Mono
+
+ ↑↓ preview   Enter keep   Esc restore   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn5 - colour scan of the frame bytes (empty NO_COLOR) ===
+extended-colour sequences (38;/48;): 82
+SGR colour words: 
+=== END CAPTURE ===
+=== CAPTURE: turn6 - --theme dark --mono screen at rest (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 3s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                           pb-chat · 1 bot ready                            │
+ │                                 No run yet                                 │
+ │                                                                            │
+ │                   type + Enter   send to pb-chat                           │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                   click          any tab, row, button                      │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                        │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn6 - --theme dark --mono frame with the list open ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 1s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                           pb-chat · 1 bot ready                            │
+ │                                 No run yet                                 │
+ │                                                                            │
+ │                   type + Enter   send to pb-chat                           │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                   click          any tab, row, button                      │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+  ────────────────────────────────────────────────────────────────────────────
+  Theme
+  ❯ Mono
+
+ ↑↓ preview   Enter keep   Esc restore   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn6 - colour scan of the frame bytes (--theme dark --mono) ===
+extended-colour sequences (38;/48;): 0
+SGR colour words: 
+bold SGR 1m present: 5
+=== END CAPTURE ===
+=== CAPTURE: turn7 - --ascii frame at launch (pane rule) (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 3s ago
+ +- pb-chat - 0 messages -----------------------------------------------------+
+ |                                                                            |
+ |                                                                            |
+ |                                                                            |
+ |                                                                            |
+ |                           pb-chat - 1 bot ready                            |
+ |                                 No run yet                                 |
+ |                                                                            |
+ |                   type + Enter   send to pb-chat                           |
+ |                   Alt+1 2 3      Activity Inbox Routines                   |
+ |                   ?              every key                                 |
+ |                   Esc /          command menu                              |
+ |                   click          any tab, row, button                      |
+ |                                                                            |
+ |                                                                            |
+ |                                                                            |
+ |                                                                            |
+ |                                                                            |
+ | --------------------------------------------------------------- pb-chat -- |
+ | >   Message pb-chat                                                        |
+ | -------------------------------------------------------------------------- |
+ +----------------------------------------------------------------------------+
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn7 - after Esc (status bar and composer) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                 read 10s ago
+ +- pb-chat - 0 messages -----------------------------------------------------+
+ |                                                                            |
+ |                                                                            |
+ |                                                                            |
+ |                                                                            |
+ |                           pb-chat - 1 bot ready                            |
+ |                                 No run yet                                 |
+ |                                                                            |
+ |                   type + Enter   send to pb-chat                           |
+ |                   Alt+1 2 3      Activity Inbox Routines                   |
+ |                   ?              every key                                 |
+ |                   Esc /          command menu                              |
+ |                   click          any tab, row, button                      |
+ |                                                                            |
+ |                                                                            |
+ |                                                                            |
+ |                                                                            |
+ |                                                                            |
+ | --------------------------------------------------------------- pb-chat -- |
+ | > Enter to type                                                            |
+ | -------------------------------------------------------------------------- |
+ +----------------------------------------------------------------------------+
+ Alt+1..4 tabs  ^v scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn7 - high-byte scan of the frame ===
+bytes at or above 0x80 in the frame: 0
+ascii leftovers (<=, >= arrows, box chars): 0
+=== END CAPTURE ===
+=== CAPTURE: turn7 - after Alt+T theme list (cursor > System) (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 5s ago
+ +- pb-chat - 0 messages -----------------------------------------------------+
+ |                                                                            |
+ |                                                                            |
+ |                                                                            |
+ |                                                                            |
+ |                           pb-chat - 1 bot ready                            |
+ |                                 No run yet                                 |
+ |                                                                            |
+ |                   type + Enter   send to pb-chat                           |
+ |                   Alt+1 2 3      Activity Inbox Routines                   |
+ |                   ?              every key                                 |
+ | --------------------------------------------------------------- pb-chat -- |
+ | > Enter to type                                                            |
+ | -------------------------------------------------------------------------- |
+ +----------------------------------------------------------------------------+
+  ----------------------------------------------------------------------------
+  Theme
+  > System
+    Dark
+    Light
+    Mono
+
+ ^v preview   Enter keep   Esc restore   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: after turn 7 - block finished, checkout read (window 0) ===
+ichelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/s
+bin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.
+nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/
+.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-068-stub-fin,9091,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+    Finished `release` profile [optimized] target(s) in 0.05s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.3C2o1r3cZZ
+exit=0
+exit=0
+no colour sequence
+no mouse capture sequence
+exit=0
+bash-3.2$
+=== END CAPTURE ===
+=== SCROLLBACK window 0 ===
+
+The default interactive shell is now zsh.
+To update your account to use zsh, please run `chsh -s /bin/zsh`.
+For more details, please visit https://support.apple.com/kb/HT208050.
+bash-3.2$ cd '/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-cra
+te' && echo ENV: && env | sort | sed 's/^\(LLMGATEWAY_API_KEY\)=.*/\1=<redacted>
+/' && echo --- && source '/Users/michelkerkmeester/worktrees/public/656-openbot-
+closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-068-stub-fi
+n/block.sh'
+ENV:
+COLORTERM=truecolor
+EXECUTOR=stub
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/us
+r/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.s
+ystem/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/
+bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/us
+r/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin
+:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/b
+in:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.ant
+igravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.
+bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/b
+in:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmee
+ster/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.f
+nm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/m
+ichelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/s
+bin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.
+nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/
+.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-068-stub-fin,9091,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+    Finished `release` profile [optimized] target(s) in 0.05s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.3C2o1r3cZZ
+exit=0
+exit=0
+no colour sequence
+no mouse capture sequence
+exit=0
+bash-3.2$ source '/Users/michelkerkmeester/worktrees/public/656-openbot-closeout
+-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-068-stub-fin/cleanu
+p.sh'; echo CLEANUP-DONE
+CLEANUP-DONE
+bash-3.2$
+SCENARIO-DONE
+=== CAPTURE: addendum - fresh-session reproduction of a TERM=dumb first frame (no earlier alt-screen buffer) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 4s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────╮
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                           pb-chat · 1 bot ready                            │
+ │                                 No run yet                                 │
+ │                                                                            │
+ │                   type + Enter   send to pb-chat                           │
+ │                   Alt+1 2 3      Activity Inbox Routines                   │
+ │                   ?              every key                                 │
+ │                   Esc /          command menu                              │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │ ─────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ Enter to type                                                            │
+ │ ────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit
+=== END CAPTURE ===
+NOTE: the capture labelled 'turn2 - TERM=dumb screen at rest' still held Turn 1's click row, a cell left in the
+alternate-screen buffer by the previous launch (tmux restores, it does not blank, on 1049h). The same launch's
+settled frame after Esc names no click line, and this fresh-session reproduction names no click line on its first
+frame either. Code agrees: src/components/welcome.rs draws the click line only when state.mouse, src/app.rs takes
+state.mouse from opts, and src/lib.rs clears it with with_env_mouse for TERM=dumb before the screen starts.
+NOTE: the capture labelled 'turn4 - piped byte check results' was taken at Turn 5's first frame; the piped check
+lines themselves are in the final scrollback above: exit=0, no colour sequence, no mouse capture sequence.

@@ -22,7 +22,7 @@ Commands are organized into seven groups:
 
 | Group | Path | Commands | Purpose |
 |-------|------|----------|---------|
-| **bots** | `commands/bots/` | 4 | Author, run, schedule and read file-defined headless bots |
+| **bots** | `commands/bots/` | 4 | Create, run, schedule and read file-defined headless bots |
 | **create** | `commands/create/` | 13 | Scaffold Skilled components, documentation packages, changelogs, charts, diagrams, diffs and repo rules |
 | **deep** | `commands/deep/` | 2 | Deep research and review loops |
 | **doctor** | `commands/doctor/` | 18 | Setup overview, problem-to-command routing, spec-kit retrieval, skill advisor, deep-loop, runtime-mirror, sk-code setup, CI workflow switches, skill format check, git hook and standards, MCP, release-update, project-repo symlink check, link and unlink, ordered install guide, vendored-tree overlay status, apply and re-pin, root instruction-file check and embed, bot definition check, and environment-switch diagnostics |
@@ -67,10 +67,10 @@ command/
 │   ├── with-human-voice.md   # Apply or score prose against the Human Voice Rules
 │   └── assets/               # YAML workflow and presentation contracts
 ├── bots/                     # Bot commands, one per system-skilled-bots mode
-│   ├── author.md             # Write or edit a bot's BOT.md
-│   ├── run.md                # Run, queue or drain bot runs, or answer a needs-you item
-│   ├── schedule.md           # Install, remove, enable, disable, pause or resume a bot
-│   ├── status.md             # Read bots, last runs, deliveries and the needs-you inbox
+│   ├── create.md             # Write or edit a bot's BOT.md
+│   ├── run.md                # Run, queue, drain, answer, chat, channel, remember or skill propose
+│   ├── schedule.md           # Preview, install, remove, enable, disable, pause or resume a bot
+│   ├── status.md             # Read status, activity, inbox and routines, and name bots ui
 │   └── assets/               # YAML workflow and presentation contracts
 ├── deep/                     # Deep-loop commands
 │   ├── research.md           # Iterative deep research workflow
@@ -133,14 +133,14 @@ Scaffold Skilled components using the `sk-doc` skill. Each command supports `:au
 
 ### Bots Commands
 
-Drive the `system-skilled-bots` hub, one command per mode. Each supports `:auto` and `:confirm` with YAML workflow files in `bots/assets/`. `bots inbox` runs under status and `bots answer` under run.
+Drive the `system-skilled-bots` hub, one command per mode. Each supports `:auto` and `:confirm` with YAML workflow files in `bots/assets/`. `bots inbox`, `bots activity` and `bots routines` read under status, which also names `bots ui` for the operator to run in a terminal, and `bots answer`, `bots chat`, `bots channel`, `bots remember` and `bots skill propose` run under run.
 
 | Command | Invocation | Purpose |
 |---------|------------|---------|
-| Author | `/bots:author <bot-id> [--repo <path>] [:auto\|:confirm]` | Write or edit a bot's `BOT.md` from the template, then prove it with the definition checker |
-| Run | `/bots:run <bot-id\|drain\|enqueue <bot-id> --source <name> --key <key>\|answer <item-id> <text>> [--repo <path>] [:auto\|:confirm]` | Run a bot now, queue or drain bot run requests, or answer a needs-you item |
-| Schedule | `/bots:schedule <install\|uninstall\|enable\|disable\|pause\|resume> <bot-id> [--repo <path>] [:auto\|:confirm]` | Install or remove a cron bot's launchd schedule, or enable, disable, pause or resume a bot |
-| Status | `/bots:status [status\|inbox] [--json] [--all] [--repo <path>] [:auto\|:confirm]` | Read installed bots, last runs, deliveries and the needs-you inbox, read-only |
+| Create | `/bots:create <bot-id> [--repo <path>] [--recipe <name>] [:auto\|:confirm]` | Write or edit a bot's `BOT.md` from the template or a recipe, then hand the check to `/doctor:bots` |
+| Run | `/bots:run <bot-id\|drain\|enqueue <bot-id> --source <name> --key <key>\|answer\|chat\|channel\|remember\|skill propose> [--as <name>] [--repo <path>] [:auto\|:confirm]` | Run a bot now, queue or drain bot run requests, answer a needs-you item, chat with a bot, link a chat on Telegram, Slack, Signal or WhatsApp, or listen on the terminal, write a bot's memory or propose a skill from a finished run |
+| Schedule | `/bots:schedule <preview\|install\|uninstall\|enable\|disable\|pause\|resume> <bot-id\|drain\|listen:<channel>\|daemon:signal\|tunnel:whatsapp\|intake:<provider>> [--repo <path>] [--full-access] [--port <n>] [--team <id>] [:auto\|:confirm]` | Preview, install or remove a cron bot's launchd schedule or a listener, daemon, tunnel, intake or drain job, or enable, disable, pause or resume a bot |
+| Status | `/bots:status [status\|inbox] [--json] [--all] \| [activity\|routines] [--json] [--repo <path>] [:auto\|:confirm]` | Read installed bots, last runs, deliveries, the activity groups, the needs-you inbox and the routine bots, read-only. Names `bots ui` for the terminal screen |
 
 ### Doctor Commands
 
@@ -165,12 +165,12 @@ Eighteen command files cover the diagnostic surface, one per area, with one entr
 | Agents Instruction File | `/doctor:agents-md [check\|embed\|restore] [--json] [--root <dir>] [--dry-run] [--plan-digest <digest>]` | Report what the root `AGENTS.md` holds against the shipped template row by row, embed the template plus the repository block after a plan and its digest, and restore one recorded run |
 | Symlink | `/doctor:symlink [check\|link\|unlink] [--root <dir>] [--runtimes <list>] [--mode <shape>] [--ignore <where>] [--plan-digest <digest>] [--run <dir>] [--yes] [--dry-run]` | Report, create or remove the links that put `.skilled` and the chosen runtime folders into another project repo, as a whole-folder link or a real folder holding one link per entry, and write only against the plan digest the operator approved |
 | Install Guide | `/doctor:install [--root <dir>] [--runtimes <list>] [--json]` | Check the two builds, ask for the target repo, runtimes, link shape and instruction choice in one prompt, run the symlink check and print the ordered setup commands, naming each writing command without ever running one |
-| Bots | `/doctor:bots [--root <dir>] [--strict]` | Check a repository's `bots/` folder with the bot definition checker, read-only, naming each failed invariant |
+| Bots | `/doctor:bots [--root <dir>] [--strict]` | Check a repository's `bots/` folder and its workflow files with the bot definition checker, read-only, naming each failed invariant |
 | Overlay | `/doctor:overlay [status\|apply\|repin] [--json] [--audit] [--root <dir>] [--capture\|--adopt <path>\|--relayout] [--upstream\|--to\|--rollback <value>]` | Report which overlay destinations in a vendored Skilled tree are out of sync and why, then put the overlays back, capture one live edit into its overlay source, adopt one unowned vendored path as a new overlay, move each overlay source kept off its layout path onto it, or re-pin the tree to a newer upstream commit over a staged plan with a rollback, after one yes |
 
 ### Deep Commands
 
-Run long-form, stateful deep-loop workflows. Each command supports `:auto` and `:confirm` execution modes with corresponding YAML workflow files in `deep/assets/`.
+Run long-form, stateful deep-loop workflows. Each command supports `:auto` and `:confirm` execution modes, resolved inside its single workflow file in `deep/assets/`.
 
 | Command | Invocation | Purpose |
 |---------|------------|---------|
@@ -184,7 +184,7 @@ Extract a measured Style Reference from a live site using the `sk-design-md-gene
 | Command | Invocation | Purpose |
 |---------|------------|---------|
 | Extract | `/design:extract <live-url> --output <dir> [:auto\|:confirm]` | Extract a measured Style Reference DESIGN.md |
-| Chart | `/design:chart <target-chart.html> <what the reader compares>` | Author a standalone HTML chart from a catalog of 21 forms |
+| Chart | `/design:chart <target-chart.html> <what the reader compares>` | Author a standalone HTML chart from a catalog of 29 forms |
 | Diagram | `/design:diagram <target.html\|target.md> [description\|--import <src>]` | Create an HTML/SVG diagram, an ASCII/markdown flowchart, or a draw.io/Mermaid redraw |
 
 ### Root Commands
@@ -242,7 +242,7 @@ Structured workflows for the spec folder development lifecycle, plus packet cont
 # Auto mode: execute without approval prompts
 /speckit:complete "Add dark mode" :auto
 
-# Confirm mode: pause at each step for approval
+# Confirm mode: pause at its checkpoints for approval
 /create:agent my-agent :confirm
 
 # With research phase
@@ -260,14 +260,15 @@ Most commands in `bots/`, `create/`, `deep/`, `design/`, `prompt/` and `speckit/
 | Mode | Suffix | Behavior |
 |------|--------|----------|
 | **Auto** | `:auto` | Execute all steps without approval prompts |
-| **Confirm** | `:confirm` | Pause at each step and wait for user approval |
+| **Confirm** | `:confirm` | Pause at the checkpoints its workflow defines and wait for user approval |
 
 Each mode maps to a separate YAML workflow file in the command's `assets/` folder:
-- Auto: `<command>_auto.yaml`
-- Confirm: `<command>_confirm.yaml`
+- Auto: `<command>-auto.yaml`
+- Confirm: `<command>-confirm.yaml`
 
-The `speckit:complete` command supports two additional modes:
-- `:with-research` adds a research phase before planning
+The `<command>` stem carries the group prefix in `bots/`, `create/` and `doctor/`, as in `bots-run-auto.yaml`, `create-agent-auto.yaml` and `doctor-bots-auto.yaml`. It does not in `design/`, as in `chart-auto.yaml`. The `prompt/` group keeps the underscore form, `prompt_improve_auto.yaml` and `prompt_improve_confirm.yaml`. The `deep/` and `speckit/` groups resolve the mode inside one workflow file per command, such as `deep-research.yaml` or `speckit-complete.yaml`, so they carry no `-auto` or `-confirm` file.
+
+The `speckit:complete`, `speckit:implement` and `speckit:plan` commands add a third execution mode, `:autopilot`, which runs the workflow unattended. `:with-research`, `:with-context` and `:with-phases` are workflow modifiers rather than execution modes, and `:with-research` adds a research phase before planning.
 
 ---
 
@@ -275,7 +276,7 @@ The `speckit:complete` command supports two additional modes:
 
 **Q: What is the difference between `:auto` and `:confirm` mode?**
 
-A: `:auto` runs all steps in sequence without pausing. `:confirm` stops at each step and waits for your approval before continuing. Use `:auto` when you trust the workflow and want speed. Use `:confirm` when you want to review or adjust each step before it executes.
+A: `:auto` runs all steps in sequence without pausing. `:confirm` pauses at the checkpoints its workflow defines and waits for your approval before continuing. A bots confirm workflow stops once. `/bots:run`, `/bots:schedule` and `/bots:status` stop before the verb runs, and `/bots:create` stops after the BOT.md draft is written and before the handoff to `/doctor:bots`. A create confirm workflow pauses at each checkpoint its workflow defines. Use `:auto` when you trust the workflow and want speed. Use `:confirm` when you want to review or adjust the work before it executes.
 
 **Q: Can I use a command without specifying a mode?**
 

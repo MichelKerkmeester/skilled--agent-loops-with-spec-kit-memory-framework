@@ -1,0 +1,72 @@
+## Verdict: PASS (BOT-172, VARIANT=stub)
+
+Ran once, detached on socket `c011r2-172-stub`, clean env, 140x30. No repo file touched, no CLI or agent dispatched.
+
+### Build and world (from `final.txt`, the block's own stdout recovered after the UI exited)
+
+```
+    Finished `release` profile [optimized] target(s) in 0.07s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.0dDovLSa5r
+enable pb-chat: exit=0
+enable pb-hal: exit=0
+enable pb-plain: exit=0
+· helper · working…
+[executor-audit] child stdout 10 bytes, not echoed
+helper › stub done
+chat: exit=0
+```
+
+The CLI message landed (`chat: exit=0`), so triage 2 does not apply, and the screen opened on the Chat tab, not the picker.
+
+### Turn 1: the pane title names both. SEEN
+Exact top rule, `turn-1.txt` line 2:
+```
+ ╭─ Bots 3 ───────────────────╮ ╭─ helper · Plan the release notes for Friday · 2 messages ───────────────────────────────────────────────╮
+```
+That is the expected `helper · Plan the release notes for Friday · 2 messages`, verbatim.
+
+### Turn 2: the turns and the composer name the alias. SEEN
+`turn-2.txt`:
+```
+ │  H  helper                 │ │ ❯ Plan the release notes for Friday                                                                     │
+ │     Run ended 18s ago      │ │   michelkerkmeester → helper · now                                                                      │
+ │  H  hal ○                  │ │                                                                                                         │
+ │     No run yet             │ │ • stub done                                                                                             │
+ │                            │ │   helper · now                                                                                          │
+ │                            │ │ ───────────────────────────────────────────────────────────────────────────────────────────── helper ── │
+ │                            │ │ ❯   Message helper                                                                                      │
+```
+- Human facts line: `michelkerkmeester → helper · now`. The `→ helper` recipient segment is present. One precision note: the literal line does not end at `helper`, it carries the age suffix `· now`. That is the documented shape in `components/turn.rs`, whose own test asserts `  ada → hello · 7d ago`, and the age is dropped first when the pane narrows. So the signal holds for its subject (the recipient is the alias), and my quote above is the literal line.
+- Bot facts line starts `helper ·` (`helper · now`). Seen.
+- Composer top rule names `helper` and the placeholder is `Message helper`. Seen.
+- `grep -n "pb-chat" turn-1.txt` and `turn-2.txt` returned nothing: no line names `pb-chat`. Confirmed.
+
+### Turn 3: the fields keep the id. SEEN
+After `Esc`, one second, `d`, the status bar first read `Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit`, then `turn-3.txt`:
+```
+ │                            │  Detail
+ │                            │
+ │                            │  conversation  pb-chat
+ │                            │  title         Plan the release notes for Friday
+ │                            │  default bot   helper (pb-chat)
+ │                            │  messages      2
+ │                            │  last reply    helper · 08:16
+ │                            │  run           20261206T081648Z-71b95098
+ │                            │  file          conversations/pb-chat.jsonl
+ ╰────────────────────────────╯
+ d/Esc close   Ctrl+D exit
+```
+All three expected rows present, plus `messages 2` and `last reply helper · 08:16` corroborating the alias and the two-message transcript. The id `pb-chat` lives here, as the contract requires, and only here.
+
+### Runs landed
+The external variant was not part of this run (the task fixed `VARIANT=stub`), so no real external reply was attempted. The stub variant did land a genuine run: `helper › stub done` in the CLI output, and the screen shows the bot turn `• stub done` under `helper · now` with `run 20261206T081648Z-71b95098`, so the second message is a dispatched run, not only a stored line. The external path is still unproven by this run and needs its own run.
+
+### Cleanup and state
+- Screen exited: `C-d` arms and a second `C-d` within about a second quits (a single press only arms the hint, which expires). Shell came back to a prompt, then `C-d` ended the session, and `tmux -L c011r2-172-stub ls` now reports `no server running`.
+- World removed only via `clean-path.sh`: `clean=0`, then the path is gone.
+- No repository file was written. One note for the record: `screen-chat-alias-and-title.md` shows ` M` in `git status`, but that is a pre-existing edit from before my session (mtime `2026-12-06 09:13:02`, my session started 09:16:45), the added "message line holding the keys" note at line 49 and the `Esc` in Turn 3's action. I read it as-is and did not modify it. I did not revert it, since it is not mine to change.
+- `$R` is gitignored (`.gitignore:136`).
+
+### Files in `$R` (`.../c011/172-stub-r2-run`)
+`block.sh` (byte-identical to scenario lines 56 to 90, verified with `diff`), `turn-0-boot.txt`, `turn-1.txt`, `turn-2.txt`, `turn-3.txt`, `scrollback-ui.txt`, `final.txt`.

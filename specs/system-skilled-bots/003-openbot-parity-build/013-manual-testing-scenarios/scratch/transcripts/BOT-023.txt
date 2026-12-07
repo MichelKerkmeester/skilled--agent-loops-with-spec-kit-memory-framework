@@ -1,0 +1,14 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.xqqy5rIKDI
+[executor-audit] child stdout 63 bytes, not echoed
+bots: pb-query run 20261128T194753Z-b1202a08 is waiting on a decision: item 20261128T194753Z-b1202a08. See bots inbox. exit=5
+item: 20261128T194753Z-b1202a08
+index built 2026-11-28T19:47:54.354Z (/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.xqqy5rIKDI/state/index/status.sqlite)
+held	local/bots-playbook	pb-query	/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.xqqy5rIKDI/checkout	last 20261128T194753Z-b1202a08 awaiting-decision	delivery local-only:not-attempted	held by 20261128T194753Z-b1202a08	branch main
+needs-you	local/bots-playbook	pb-query	item 20261128T194753Z-b1202a08	run 20261128T194753Z-b1202a08	expires 2026-12-05T19:47:53.873Z	see bots inbox
+exit=0
+exit=0
+json ok, item present: true
+open	20261128T194753Z-b1202a08	pb-query	post	kind	-	created 2026-11-28T19:47:53.873Z	expires 2026-12-05T19:47:53.873Z
+	Publish the notes today?
+exit=0
+block exit=0

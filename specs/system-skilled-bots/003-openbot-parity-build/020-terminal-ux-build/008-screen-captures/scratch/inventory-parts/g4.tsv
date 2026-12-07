@@ -1,0 +1,27 @@
+NN	status-working	140	40	-	-	-	no	1 working · read	-
+NN	status-failure-line	140	40	status=fail	-	-	no	bots: status --json exited 1: index locked	-
+NN	status-rerun	260	40	answer=hang	-	-	no	landed Re-run:	key M-2 ; wait Ship the release? ; key Enter ; wait y approve once ; key y ; wait landed Re-run: 40
+NN	status-notice	140	40	-	-	-	no	Removed 1 hidden character before sending.	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter ; key Enter ; type hi​ ; key Enter
+NN	status-exit-hint	140	40	-	-	-	no	Second Ctrl+C quits	key C-c ; nosettle
+NN	footer-main	140	40	-	-	-	no	Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter
+NN	footer-inbox	140	40	-	-	-	no	Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open	key M-2
+NN	footer-list	140	40	-	-	-	no	Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page	-
+NN	footer-overlay	140	40	-	-	-	no	↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close	key M-2 ; wait Ship the release? ; key Enter
+NN	footer-palette	140	40	-	-	-	no	↑↓ select · type to filter · Bksp delete · Enter select · Esc close	key /
+NN	footer-too-small	24	7	-	-	-	no	Too small · Ctrl+D exit	-
+NN	footer-chat	140	40	-	-	-	no	type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter ; key Enter
+NN	footer-help	140	40	-	-	-	no	↑↓ scroll · PgUp/PgDn page · Esc/? close	key ?
+NN	narrow	100	30	-	-	-	no	Activity · 7 groups · 10 rows	-
+NN	wide	140	40	-	-	-	no	skilled-scratch/hello	-
+NN	floor-too-small	23	8	-	-	-	no	Too small · Ctrl+D exit	-
+NN	tight-activity	24	8	-	-	-	no	Activity · 7 groups · 1…	-
+NN	tight-inbox	24	8	-	-	-	no	Inbox · 2 open · 1 exp…	key M-2
+NN	tight-routines	24	8	-	-	-	no	? help · Ctrl+D exit	key M-3
+NN	tight-chat	24	8	-	-	-	no	[hello] > (Enter to typ…	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter
+NN	no-color	140	40	-	NO_COLOR=1	-	no	bots · 4 bots · index	-
+NN	term-dumb	140	40	-	TERM=dumb	-	no	bots · 4 bots · index	-
+NN	ascii-activity	140	40	-	-	--ascii	no	Activity - 7 groups - 10 rows	-
+NN	ascii-inbox	140	40	-	-	--ascii	no	Inbox - 2 open - 1 expired	key M-2
+NN	ascii-routines	140	40	-	-	--ascii	no	Routines - 2 routines	key M-3
+NN	ascii-chat	140	40	-	-	--ascii	no	Chat - hello - 4 messages	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter
+NN	ascii-overlay	140	40	-	-	--ascii	no	Type an answer.	key M-2 ; wait Ship the release? ; key Enter

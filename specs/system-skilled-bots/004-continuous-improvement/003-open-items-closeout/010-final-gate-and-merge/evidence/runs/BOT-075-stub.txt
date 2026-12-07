@@ -1,0 +1,1339 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub tmux -L bp-BOT-075-stub new-session -d -x 100 -y 24 bash; then: source /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-075-stub/block.sh
+BLOCK: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-075-stub/block.sh  CLEANUP: /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/bp-BOT-075-stub/cleanup.sh
+=== CAPTURE: tstart +20s build (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 9s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────────────────────────╮
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                     pb-chat · 1 bot ready                                      │
+ │                                    ✓ Last run ended 20s ago                                    │
+ │                                                                                                │
+ │                             type + Enter   send to pb-chat                                     │
+ │                             Alt+1 2 3      Activity Inbox Routines                             │
+ │                             ?              every key                                           │
+ │                             Esc /          command menu                                        │
+ │                             click          any tab, row, button                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 1: 23x8 (window 0) ===
+=== CAPTURE: turn 1: 23x8 (window 0) ===
+Too small · Ctrl+D exit
+
+
+
+
+
+
+
+=== END CAPTURE ===
+=== CAPTURE: turn 2: 24x7 (window 0) ===
+Too small · Ctrl+D exit
+
+
+
+
+
+
+=== END CAPTURE ===
+=== CAPTURE: turn 2: 24x7 after key ? (window 0) ===
+Too small · Ctrl+D exit
+
+
+
+
+
+
+=== END CAPTURE ===
+=== CAPTURE: turn 2: 24x7 after key / (window 0) ===
+Too small · Ctrl+D exit
+
+
+
+
+
+
+=== END CAPTURE ===
+=== CAPTURE: turn 2: 24x7 after key r (window 0) ===
+Too small · Ctrl+D exit
+
+
+
+
+
+
+=== END CAPTURE ===
+=== CAPTURE: turn 2: 24x7 after key j (window 0) ===
+Too small · Ctrl+D exit
+
+
+
+
+
+
+=== END CAPTURE ===
+=== CAPTURE: turn 2: back at 100x24, no panel open (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 4s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────────────────────────╮
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                     pb-chat · 1 bot ready                                      │
+ │                                    ✓ Last run ended 1m ago                                     │
+ │                                                                                                │
+ │                             type + Enter   send to pb-chat                                     │
+ │                             Alt+1 2 3      Activity Inbox Routines                             │
+ │                             ?              every key                                           │
+ │                             Esc /          command menu                                        │
+ │                             click          any tab, row, button                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 3: 24x8 (window 0) ===
+ 1  2  3  4 Chat
+ ╭─ pb-chat · 0 mes… ─╮
+ │                    │
+ │       ? help       │
+ │                    │
+ │ ❯   Message pb-ch… │
+ ╰────────────────────╯
+ Esc leave  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: probe: 25x8 composer cell budget (window 0) ===
+ 1  2  3  4 Chat
+ ╭─ pb-chat · 0 mess… ─╮
+ │                     │
+ │       ? help        │
+ │                     │
+ │ ❯   Message pb-chat │
+ ╰─────────────────────╯
+ Esc leave  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: probe: 26x8 composer cell budget (window 0) ===
+ 1  2  3  4 Chat
+ ╭─ pb-chat · 0 messa… ─╮
+ │                      │
+ │        ? help        │
+ │                      │
+ │ ❯   Message pb-chat  │
+ ╰──────────────────────╯
+ Esc leave  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: probe: restored 24x8 (window 0) ===
+ 1  2  3  4 Chat
+ ╭─ pb-chat · 0 mes… ─╮
+ │                    │
+ │       ? help       │
+ │                    │
+ │ ❯   Message pb-ch… │
+ ╰────────────────────╯
+ Esc leave  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 4: 100x24 before typing (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 0s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────────────────────────╮
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                     pb-chat · 1 bot ready                                      │
+ │                                    ✓ Last run ended 2m ago                                     │
+ │                                                                                                │
+ │                             type + Enter   send to pb-chat                                     │
+ │                             Alt+1 2 3      Activity Inbox Routines                             │
+ │                             ?              every key                                           │
+ │                             Esc /          command menu                                        │
+ │                             click          any tab, row, button                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 4: draft typed (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+ ╭─ pb-chat · 0 messages ─────────────────────────────────────────────────────────────────────────╮
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                     pb-chat · 1 bot ready                                      │
+ │                                    ✓ Last run ended 2m ago                                     │
+ │                                                                                                │
+ │                             type + Enter   send to pb-chat                                     │
+ │                             Alt+1 2 3      Activity Inbox Routines                             │
+ │                             ?              every key                                           │
+ │                             Esc /          command menu                                        │
+ │                             click          any tab, row, button                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ resize check                                                                                 │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 4: immediately after Enter (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 3s ago
+ ╭─ pb-chat · 0 messages · working ───────────────────────────────────────────────────────────────╮
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ⠸ pb-chat is working… 0s                                                                       │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯                                                                                              │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter queue   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 4: +3s reply (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+ ╭─ pb-chat · resize check · 2 messages ──────────────────────────────────────────────────────────╮
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ❯ resize check                                                                                 │
+ │   michelkerkmeester → pb-chat · now                                                            │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · now                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit                ✓ pb-chat done
+=== END CAPTURE ===
+=== CAPTURE: turn 4: +11s status bar cleared (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 7s ago
+ ╭─ pb-chat · resize check · 2 messages ──────────────────────────────────────────────────────────╮
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ❯ resize check                                                                                 │
+ │   michelkerkmeester → pb-chat · now                                                            │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · now                                                                                │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                                                            │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 5: 60x24 Activity (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
+ ╭─ Activity · 2 rows ────────────────────────────────────╮
+ │ Done 2                                                 │
+ │   ✓ pb-chat                                    36s ago │
+ │ ❯ ✓ pb-chat                                     3m ago │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ ╰────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ select  / commands  ? help  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 5: 60x24 detail page after d (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
+ ╭─ pb-chat ──────────────────────────────────────────────╮
+ │ done · 3m ago · 14:49                                  │
+ │ by michelkerkmeester                                   │
+ │                                                        │
+ │ Activity 1                                             │
+ │   ✓ Done · 41s ago                                     │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ ╰────────────────────────────────────────────────────────╯
+ d/Esc close   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 5: 60x24 after Esc back to list (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
+ ╭─ Activity · 2 rows ────────────────────────────────────╮
+ │ Done 2                                                 │
+ │   ✓ pb-chat                                    49s ago │
+ │ ❯ ✓ pb-chat                                     3m ago │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ ╰────────────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ select  / commands  ? help  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 5: 40x24 status bar (window 0) ===
+ 1 Activity  2  3  4        read 3s ago
+ ╭─ Activity · 2 rows ────────────────╮
+ │ Done 2                             │
+ │   ✓ pb-chat                52s ago │
+ │ ❯ ✓ pb-chat                 3m ago │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ ╰────────────────────────────────────╯
+ Alt+1..4 tabs  ? help  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 6: 100x24 detail pane beside list (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 7s ago
+ ╭─ Activity · 2 rows ──────────────────────────╮ ╭─ pb-chat ─────────────────────────────────────╮
+ │ Done 2                                       │ │ done · 3m ago · 14:49                         │
+ │   ✓ pb-chat                           1m ago │ │ by michelkerkmeester                          │
+ │ ❯ ✓ pb-chat                           3m ago │ │                                               │
+ │                                              │ │ Activity 1                                    │
+ │                                              │ │   ✓ Done · 1m ago                             │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ ╰──────────────────────────────────────────────╯ ╰───────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 6: 100x24 after d (draws nothing) (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 1s ago
+ ╭─ Activity · 2 rows ──────────────────────────╮ ╭─ pb-chat ─────────────────────────────────────╮
+ │ Done 2                                       │ │ done · 3m ago · 14:49                         │
+ │   ✓ pb-chat                           1m ago │ │ by michelkerkmeester                          │
+ │ ❯ ✓ pb-chat                           3m ago │ │                                               │
+ │                                              │ │ Activity 1                                    │
+ │                                              │ │   ✓ Done · 1m ago                             │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ ╰──────────────────────────────────────────────╯ ╰───────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 6: 100x24 after Esc (nothing closes) (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 4s ago
+ ╭─ Activity · 2 rows ──────────────────────────╮ ╭─ pb-chat ─────────────────────────────────────╮
+ │ Done 2                                       │ │ done · 3m ago · 14:49                         │
+ │   ✓ pb-chat                           1m ago │ │ by michelkerkmeester                          │
+ │ ❯ ✓ pb-chat                           3m ago │ │                                               │
+ │                                              │ │ Activity 1                                    │
+ │                                              │ │   ✓ Done · 1m ago                             │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ │                                              │ │                                               │
+ ╰──────────────────────────────────────────────╯ ╰───────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 7: 132x30 bots pane (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                      read 5s ago
+ ╭─ Bots 1 ───────────────────╮ ╭─ Activity · 2 rows ──────────────────────────────╮ ╭─ pb-chat ──────────────────────────────────╮
+ │  P  pb-chat                │ │ Done 2                                           │ │ done · 3m ago · 14:49                      │
+ │     Run ended 1m ago       │ │   ✓ pb-chat                               1m ago │ │ by michelkerkmeester                       │
+ │                            │ │ ❯ ✓ pb-chat                               3m ago │ │                                            │
+ │                            │ │                                                  │ │ Activity 1                                 │
+ │                            │ │                                                  │ │   ✓ Done · 1m ago                          │
+ │                            │ │                                                  │ │                                            │
+ │                            │ │                                                  │ │                                            │
+ │                            │ │                                                  │ │                                            │
+ │                            │ │                                                  │ │                                            │
+ │                            │ │                                                  │ │                                            │
+ │                            │ │                                                  │ │                                            │
+ │                            │ │                                                  │ │                                            │
+ │                            │ │                                                  │ │                                            │
+ │                            │ │                                                  │ │                                            │
+ │                            │ │                                                  │ │                                            │
+ │                            │ │                                                  │ │                                            │
+ │                            │ │                                                  │ │                                            │
+ │                            │ │                                                  │ │                                            │
+ │                            │ │                                                  │ │                                            │
+ │                            │ │                                                  │ │                                            │
+ │                            │ │                                                  │ │                                            │
+ │                            │ │                                                  │ │                                            │
+ │                            │ │                                                  │ │                                            │
+ │                            │ │                                                  │ │                                            │
+ │                            │ │                                                  │ │                                            │
+ │                            │ │                                                  │ │                                            │
+ ╰────────────────────────────╯ ╰──────────────────────────────────────────────────╯ ╰────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 8: 140x40 Chat transcript from the top (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                              read 3s ago
+ ╭─ Bots 1 ───────────────────╮ ╭─ pb-chat · resize check · 2 messages ───────────────────────────────────────────────────────────────────╮
+ │  P  pb-chat                │ │ ❯ resize check                                                                                          │
+ │     Run ended 1m ago       │ │   michelkerkmeester → pb-chat · 1m ago                                                                  │
+ │                            │ │                                                                                                         │
+ │                            │ │ • stub done                                                                                             │
+ │                            │ │   pb-chat · 1m ago                                                                                      │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │ ──────────────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │                            │ │ ❯   Message pb-chat                                                                                     │
+ │                            │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 8: 60x24 turns above the composer (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
+ ╭─ pb-chat · resize check · 2 messages ──────────────────╮
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │ ❯ resize check                                         │
+ │   michelkerkmeester → pb-chat · 1m ago                 │
+ │                                                        │
+ │ • stub done                                            │
+ │   pb-chat · 1m ago                                     │
+ │                                                        │
+ │ ─────────────────────────────────────────── pb-chat ── │
+ │ ❯   Message pb-chat                                    │
+ │ ────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────╯
+ Enter send  Ctrl+J new line  Esc leave  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 9: 140 strip full form (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                              read 1s ago
+ ╭─ Bots 1 ───────────────────╮ ╭─ Activity · 2 rows ──────────────────────────────╮ ╭─ pb-chat ──────────────────────────────────────────╮
+ │  P  pb-chat                │ │ Done 2                                           │ │ done · 4m ago · 14:49                              │
+ │     Run ended 1m ago       │ │   ✓ pb-chat                               1m ago │ │ by michelkerkmeester                               │
+ │                            │ │ ❯ ✓ pb-chat                               4m ago │ │                                                    │
+ │                            │ │                                                  │ │ Activity 1                                         │
+ │                            │ │                                                  │ │   ✓ Done · 1m ago                                  │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ │                            │ │                                                  │ │                                                    │
+ ╰────────────────────────────╯ ╰──────────────────────────────────────────────────╯ ╰────────────────────────────────────────────────────╯
+ Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 9: 55 strip (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
+ ╭─ Activity · 2 rows ───────────────────────────────╮
+ │ Done 2                                            │
+ │   ✓ pb-chat                                1m ago │
+ │ ❯ ✓ pb-chat                                4m ago │
+ │                                                   │
+ │                                                   │
+ │                                                   │
+ │                                                   │
+ │                                                   │
+ │                                                   │
+ │                                                   │
+ │                                                   │
+ │                                                   │
+ │                                                   │
+ │                                                   │
+ │                                                   │
+ │                                                   │
+ │                                                   │
+ │                                                   │
+ │                                                   │
+ │                                                   │
+ │                                                   │
+ │                                                   │
+ │                                                   │
+ │                                                   │
+ │                                                   │
+ │                                                   │
+ │                                                   │
+ │                                                   │
+ │                                                   │
+ │                                                   │
+ │ ───────────────────────────────────────────────── │
+ │ pb-chat  done · 4m ago                            │
+ │                                                   │
+ │                                                   │
+ │ by michelkerkmeester · 14:49                      │
+ │                                                   │
+ ╰───────────────────────────────────────────────────╯
+ Alt+1..4 tabs  ↑↓ select  ? help  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 9: 40 strip (window 0) ===
+ 1 Activity  2  3  4        read 5s ago
+ ╭─ Activity · 2 rows ────────────────╮
+ │ Done 2                             │
+ │   ✓ pb-chat                 1m ago │
+ │ ❯ ✓ pb-chat                 4m ago │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │                                    │
+ │ ────────────────────────────────── │
+ │ pb-chat  done · 4m ago             │
+ │                                    │
+ │                                    │
+ │ by michelkerkmeester · 14:49       │
+ │                                    │
+ ╰────────────────────────────────────╯
+ Alt+1..4 tabs  ? help  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 9: 24 strip (window 0) ===
+ 1 Activity  2  3  4
+ ╭─ Activity · 2 ro… ─╮
+ │ Done 2             │
+ │   ✓ pb-chat 1m ago │
+ │ ❯ ✓ pb-chat 4m ago │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │ ────────────────── │
+ │ pb-chat  done · 4… │
+ │                    │
+ │                    │
+ │ by michelkerkmees… │
+ │                    │
+ ╰────────────────────╯
+ ? help  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 9: 24 strip after Alt+2 (window 0) ===
+ 1  2 Inbox  3  4
+ ╭────────────────────╮
+ │ Nothing needs you  │
+ │ A bot that needs   │
+ │ an answer appears  │
+ │ here.              │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ │                    │
+ ╰────────────────────╯
+ ? help  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 10: 140x40 Chat before typing (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                              read 2s ago
+ ╭─ Bots 1 ───────────────────╮ ╭─ pb-chat · resize check · 2 messages ───────────────────────────────────────────────────────────────────╮
+ │  P  pb-chat                │ │ ❯ resize check                                                                                          │
+ │     Run ended 2m ago       │ │   michelkerkmeester → pb-chat · 2m ago                                                                  │
+ │                            │ │                                                                                                         │
+ │                            │ │ • stub done                                                                                             │
+ │                            │ │   pb-chat · 2m ago                                                                                      │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │ ──────────────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │                            │ │ ❯   Message pb-chat                                                                                     │
+ │                            │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 10: 140x40 draft typed (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                              read 0s ago
+ ╭─ Bots 1 ───────────────────╮ ╭─ pb-chat · resize check · 2 messages ───────────────────────────────────────────────────────────────────╮
+ │  P  pb-chat                │ │ ❯ resize check                                                                                          │
+ │     Run ended 2m ago       │ │   michelkerkmeester → pb-chat · 2m ago                                                                  │
+ │                            │ │                                                                                                         │
+ │                            │ │ • stub done                                                                                             │
+ │                            │ │   pb-chat · 2m ago                                                                                      │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │ ──────────────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │                            │ │ ❯ draft survives                                                                                        │
+ │                            │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 10: 100 24x draft (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                              read 2s ago
+ ╭─ Bots 1 ───────────────────╮ ╭─ pb-chat · resize check · 2 messages ───────────────────────────────────────────────────────────────────╮
+ │  P  pb-chat                │ │ ❯ resize check                                                                                          │
+ │     Run ended 2m ago       │ │   michelkerkmeester → pb-chat · 2m ago                                                                  │
+ │                            │ │                                                                                                         │
+ │                            │ │ • stub done                                                                                             │
+ │                            │ │   pb-chat · 2m ago                                                                                      │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │ ──────────────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │                            │ │ ❯ draft survives                                                                                        │
+ │                            │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 10: 60 24x draft (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                              read 4s ago
+ ╭─ Bots 1 ───────────────────╮ ╭─ pb-chat · resize check · 2 messages ───────────────────────────────────────────────────────────────────╮
+ │  P  pb-chat                │ │ ❯ resize check                                                                                          │
+ │     Run ended 2m ago       │ │   michelkerkmeester → pb-chat · 2m ago                                                                  │
+ │                            │ │                                                                                                         │
+ │                            │ │ • stub done                                                                                             │
+ │                            │ │   pb-chat · 2m ago                                                                                      │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │ ──────────────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │                            │ │ ❯ draft survives                                                                                        │
+ │                            │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 10: 24 8x draft (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                              read 1s ago
+ ╭─ Bots 1 ───────────────────╮ ╭─ pb-chat · resize check · 2 messages ───────────────────────────────────────────────────────────────────╮
+ │  P  pb-chat                │ │ ❯ resize check                                                                                          │
+ │     Run ended 2m ago       │ │   michelkerkmeester → pb-chat · 2m ago                                                                  │
+ │                            │ │                                                                                                         │
+ │                            │ │ • stub done                                                                                             │
+ │                            │ │   pb-chat · 2m ago                                                                                      │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │ ──────────────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │                            │ │ ❯ draft survives                                                                                        │
+ │                            │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 10: 23 8x draft (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                              read 3s ago
+ ╭─ Bots 1 ───────────────────╮ ╭─ pb-chat · resize check · 2 messages ───────────────────────────────────────────────────────────────────╮
+ │  P  pb-chat                │ │ ❯ resize check                                                                                          │
+ │     Run ended 2m ago       │ │   michelkerkmeester → pb-chat · 2m ago                                                                  │
+ │                            │ │                                                                                                         │
+ │                            │ │ • stub done                                                                                             │
+ │                            │ │   pb-chat · 2m ago                                                                                      │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │ ──────────────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │                            │ │ ❯ draft survives                                                                                        │
+ │                            │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 10: 100x24 draft kept (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                      read 8s ago
+ ╭─ pb-chat · resize check · 2 messages ──────────────────────────────────────────────────────────╮
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │                                                                                                │
+ │ ❯ resize check                                                                                 │
+ │   michelkerkmeester → pb-chat · 2m ago                                                         │
+ │                                                                                                │
+ │ • stub done                                                                                    │
+ │   pb-chat · 2m ago                                                                             │
+ │                                                                                                │
+ │ ─────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │ ❯ draft survives                                                                               │
+ │ ────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 10: 60x24 draft kept (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
+ ╭─ pb-chat · resize check · 2 messages ──────────────────╮
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │ ❯ resize check                                         │
+ │   michelkerkmeester → pb-chat · 2m ago                 │
+ │                                                        │
+ │ • stub done                                            │
+ │   pb-chat · 2m ago                                     │
+ │                                                        │
+ │ ─────────────────────────────────────────── pb-chat ── │
+ │ ❯ draft survives                                       │
+ │ ────────────────────────────────────────────────────── │
+ ╰────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 10: 24x8 draft kept in the one bare row (window 0) ===
+ 1  2  3  4 Chat
+ ╭─ pb-chat · resiz… ─╮
+ │ • stub done        │
+ │   pb-chat · 2m ago │
+ │                    │
+ │ ❯ draft survives   │
+ ╰────────────────────╯
+ Esc leave  Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 10: 23x8 too-small frame, draft out of sight (window 0) ===
+Too small · Ctrl+D exit
+
+
+
+
+
+
+
+=== END CAPTURE ===
+=== CAPTURE: turn 10: back at 140x40 draft and title (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                              read 8s ago
+ ╭─ Bots 1 ───────────────────╮ ╭─ pb-chat · resize check · 2 messages ───────────────────────────────────────────────────────────────────╮
+ │  P  pb-chat                │ │ ❯ resize check                                                                                          │
+ │     Run ended 2m ago       │ │   michelkerkmeester → pb-chat · 2m ago                                                                  │
+ │                            │ │                                                                                                         │
+ │                            │ │ • stub done                                                                                             │
+ │                            │ │   pb-chat · 2m ago                                                                                      │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │ ──────────────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │                            │ │ ❯ draft survives                                                                                        │
+ │                            │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit
+=== END CAPTURE ===
+=== CAPTURE: turn 11: first Ctrl+D exit hint (window 0) ===
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                              read 5s ago
+ ╭─ Bots 1 ───────────────────╮ ╭─ pb-chat · resize check · 2 messages ───────────────────────────────────────────────────────────────────╮
+ │  P  pb-chat                │ │ ❯ resize check                                                                                          │
+ │     Run ended 2m ago       │ │   michelkerkmeester → pb-chat · 2m ago                                                                  │
+ │                            │ │                                                                                                         │
+ │                            │ │ • stub done                                                                                             │
+ │                            │ │   pb-chat · 2m ago                                                                                      │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │                                                                                                         │
+ │                            │ │ ──────────────────────────────────────────────────────────────────────────────────────────── pb-chat ── │
+ │                            │ │ ❯ draft survives                                                                                        │
+ │                            │ │ ─────────────────────────────────────────────────────────────────────────────────────────────────────── │
+ ╰────────────────────────────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ Enter send   Ctrl+J new line   Esc leave   Ctrl+D exit                           Second Ctrl+D quits and drops the unsent draft to pb-chat
+=== END CAPTURE ===
+=== CAPTURE: turn 11: second Ctrl+D, screen left (window 0) ===
+VARIANT=stub
+_=/usr/bin/env
+---
+    Finished `release` profile [optimized] target(s) in 0.16s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.ssLy7sPMmI
+exit=0
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-chat run 20261206T134951Z-2a1703f8 completed
+exit=0
+{
+  "version": 1,
+  "conversationId": "pb-chat",
+  "messages": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261206T135236Z-11b1bf2b",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "human",
+      "text": "resize check",
+      "at": "2026-12-06T13:52:36.793Z",
+      "runId": null,
+      "by": "michelkerkmeester"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261206T135236Z-0332ae98",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "bot",
+      "text": "stub done",
+      "at": "2026-12-06T13:52:37.454Z",
+      "runId": "20261206T135236Z-0332ae98",
+      "by": "bot"
+    }
+  ]
+}
+exit=0
+bash-3.2$
+=== END CAPTURE ===
+=== CAPTURE: turn 11: shell back, transcript read printed (window 0) ===
+VARIANT=stub
+_=/usr/bin/env
+---
+    Finished `release` profile [optimized] target(s) in 0.16s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.ssLy7sPMmI
+exit=0
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-chat run 20261206T134951Z-2a1703f8 completed
+exit=0
+{
+  "version": 1,
+  "conversationId": "pb-chat",
+  "messages": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261206T135236Z-11b1bf2b",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "human",
+      "text": "resize check",
+      "at": "2026-12-06T13:52:36.793Z",
+      "runId": null,
+      "by": "michelkerkmeester"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261206T135236Z-0332ae98",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "bot",
+      "text": "stub done",
+      "at": "2026-12-06T13:52:37.454Z",
+      "runId": "20261206T135236Z-0332ae98",
+      "by": "bot"
+    }
+  ]
+}
+exit=0
+bash-3.2$
+=== END CAPTURE ===
+=== SCROLLBACK window 0 ===
+
+The default interactive shell is now zsh.
+To update your account to use zsh, please run `chsh -s /bin/zsh`.
+For more details, please visit https://support.apple.com/kb/HT208050.
+bash-3.2$ cd '/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate' && echo ENV: && env | sort | sed 's/^\(LLMGATEWAY_API_KE
+Y=\).*/\1<redacted>/' && echo --- && source '/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vib
+e-runs/010-runs/work/bp-BOT-075-stub/block.sh'
+ENV:
+COLORTERM=truecolor
+EXECUTOR=stub
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.secur
+ity.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.sec
+urity.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkme
+ester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.ant
+igravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelker
+kmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmee
+ster/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share
+/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profile
+s/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/User
+s/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-075-stub,55481,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+    Finished `release` profile [optimized] target(s) in 0.16s
+exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.ssLy7sPMmI
+exit=0
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-chat run 20261206T134951Z-2a1703f8 completed
+exit=0
+{
+  "version": 1,
+  "conversationId": "pb-chat",
+  "messages": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261206T135236Z-11b1bf2b",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "human",
+      "text": "resize check",
+      "at": "2026-12-06T13:52:36.793Z",
+      "runId": null,
+      "by": "michelkerkmeester"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261206T135236Z-0332ae98",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "bot",
+      "text": "stub done",
+      "at": "2026-12-06T13:52:37.454Z",
+      "runId": "20261206T135236Z-0332ae98",
+      "by": "bot"
+    }
+  ]
+}
+exit=0
+ls/.state/vibe-runs/010-runs/work/bp-BOT-075-stub/cleanup.sh'; echo CLEANUP-DONE-crate/.skilled/skil
+CLEANUP-DONE
+bash-3.2$
+SCENARIO-DONE

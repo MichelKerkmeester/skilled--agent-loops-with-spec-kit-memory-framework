@@ -3,14 +3,14 @@ title: "BOT-004 -- Status and last run request routes to status"
 description: "This scenario validates hub routing for `BOT-004`. It focuses on a bot request landing on status."
 stage: routing
 id: BOT-004
-expected_intent: status
+expected_intent: skilled-bot-status
 expected_resources:
-  - bots-status/references/status-and-inbox.md
-expected_workflow_mode: status
+  - skilled-bot-status/references/status-and-inbox.md
+expected_workflow_mode: skilled-bot-status
 expected_leaf_resources:
-  - workflow_mode: status
+  - workflow_mode: skilled-bot-status
     leaf_resource_id: references/status-and-inbox.md
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-004 -- Status and last run request routes to status
@@ -21,7 +21,7 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-The prompt asks to see bot state and the last run, so the hub routes to `status`. It mentions a run, so this scenario checks that a read of the last run does not start a new one.
+The prompt asks to see bot state and the last run, so the hub routes to `skilled-bot-status`. It mentions a run, so this scenario checks that a read of the last run does not start a new one.
 
 ### Why This Matters
 
@@ -37,9 +37,9 @@ Operators run the exact prompt and command sequence for `BOT-004` and confirm th
 - Real user request: `show bot status and the last bot run`
 - Prompt: `show bot status and the last bot run`
 - Expected execution process: run the command in section 3 from the repository root, read the JSON the router prints and its exit status, then judge them against the pass/fail criteria.
-- Expected signals: the router prints `action: "route"` with one target whose `workflowMode` is `status` under `skillId: "system-skilled-bots"`
-- Desired user-visible outcome: The request lands on `status`.
-- Pass/fail: PASS if the router routes to `status`. FAIL if it defers or routes elsewhere. SKIP only when the router cannot start, naming the failure.
+- Expected signals: the router prints `action: "route"` with one target whose `workflowMode` is `skilled-bot-status` under `skillId: "system-skilled-bots"`
+- Desired user-visible outcome: The request lands on `skilled-bot-status`.
+- Pass/fail: PASS if the router routes to `skilled-bot-status`. FAIL if it defers or routes elsewhere. SKIP only when the router cannot start, naming the failure.
 
 ---
 
@@ -55,12 +55,12 @@ Operators run the exact prompt and command sequence for `BOT-004` and confirm th
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| BOT-004 | Hub Routing | Status and last run request routes to status | `show bot status and the last bot run` | 1. `node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "show bot status and the last bot run"` | the router prints `action: "route"` with one target whose `workflowMode` is `status` under `skillId: "system-skilled-bots"` | The exact command, its exit status and the full JSON. | PASS if the router routes to `status`. FAIL if it defers or routes elsewhere. SKIP only when the router cannot start, naming the failure. | Check the phrases this prompt carries against the classes in `hub-router.json` and the aliases in `mode-registry.json`. A miss is a routing finding for the routing owner. Never reword the prompt or the gold to make it pass. |
+| BOT-004 | Hub Routing | Status and last run request routes to status | `show bot status and the last bot run` | 1. `node .skilled/bin/compiled-route.cjs --hub system-skilled-bots --prompt "show bot status and the last bot run"` | the router prints `action: "route"` with one target whose `workflowMode` is `skilled-bot-status` under `skillId: "system-skilled-bots"` | The exact command, its exit status and the full JSON. | PASS if the router routes to `skilled-bot-status`. FAIL if it defers or routes elsewhere. SKIP only when the router cannot start, naming the failure. | Check the phrases this prompt carries against the classes in `hub-router.json` and the aliases in `mode-registry.json`. A miss is a routing finding for the routing owner. Never reword the prompt or the gold to make it pass. |
 
 ### Expected
 
 - `"action":"route"`
-- `"workflowMode":"status"`
+- `"workflowMode":"skilled-bot-status"`
 - Exit 0
 
 ### Evidence
@@ -69,7 +69,7 @@ The exact command, its exit status and the full JSON.
 
 ### Pass / Fail
 
-- **Pass**: the router routes to `status`.
+- **Pass**: the router routes to `skilled-bot-status`.
 - **Fail**: it defers or routes elsewhere. SKIP only when the router cannot start, naming the failure.
 
 ### Failure Triage

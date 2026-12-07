@@ -1,0 +1,30 @@
+# Review r2 F1, red at e3ac1552ef9 plus the new case: a pty read by unmodified crossterm 0.29 through the real install and start
+# cargo test --locked --test interposer an_esc
+test an_esc_then_a_sequence_reaches_crossterm_as_two_events ... FAILED
+thread 'an_esc_then_a_sequence_reaches_crossterm_as_two_events' (297415355) panicked at tests/interposer.rs:328:5:
+assertion `left == right` failed: crossterm did not report six events:
+Key(KeyEvent { code: Esc })
+Key(KeyEvent { code: Char('[') })
+Key(KeyEvent { code: Char('<') })
+Key(KeyEvent { code: Char('3') })
+Key(KeyEvent { code: Char('5') })
+Key(KeyEvent { code: Char(';') })
+Key(KeyEvent { code: Char('1') })
+Key(KeyEvent { code: Char('0') })
+Key(KeyEvent { code: Char(';') })
+Key(KeyEvent { code: Char('5') })
+Key(KeyEvent { code: Char('M'), modifiers: KeyModifiers(SHIFT), kind: Press, state: KeyEventState(0x0) })
+Key(KeyEvent { code: Esc })
+Key(KeyEvent { code: Char('[') })
+Key(KeyEvent { code: Char('A'), modifiers: KeyModifiers(SHIFT), kind: Press, state: KeyEventState(0x0) })
+Key(KeyEvent { code: Esc })
+Key(KeyEvent { code: Char('[') })
+Key(KeyEvent { code: Char('2') })
+Key(KeyEvent { code: Char('0') })
+Key(KeyEvent { code: Char('0') })
+Key(KeyEvent { code: Char('~') })
+Key(KeyEvent { code: Char('h') })
+Key(KeyEvent { code: Char('i') })
+  left: 22
+ right: 6
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 2.01s

@@ -15,9 +15,15 @@
     "system-skilled-bots/003-openbot-parity-build/009-skills",
     "system-skilled-bots/003-openbot-parity-build/010-conversations",
     "system-skilled-bots/003-openbot-parity-build/011-messaging-channels",
-    "system-skilled-bots/003-openbot-parity-build/012-manual-testing-scenarios",
-    "system-skilled-bots/003-openbot-parity-build/013-skilled-and-doc-alignment",
-    "system-skilled-bots/003-openbot-parity-build/014-deep-review"
+    "system-skilled-bots/003-openbot-parity-build/012-folder-architecture",
+    "system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios",
+    "system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment",
+    "system-skilled-bots/003-openbot-parity-build/015-deep-review",
+    "system-skilled-bots/003-openbot-parity-build/016-improvement-research",
+    "system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides",
+    "system-skilled-bots/003-openbot-parity-build/018-improvements-build",
+    "system-skilled-bots/003-openbot-parity-build/019-performance-audit",
+    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build"
   ],
   "manual": {
     "depends_on": [],
@@ -48,7 +54,7 @@
       "binding"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "goal.md",
@@ -60,16 +66,16 @@
       ".skilled/skills/system-skilled-bots/assets/bot-template.txt",
       ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
       "003-terminal-screen/goal.md",
+      ".skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts",
       ".github/workflows/bots-runtime.yml",
+      ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
       ".skilled/skills/system-skilled-bots/SKILL.md",
       ".skilled/commands/assets/local-doc-alignment/topics.json",
+      ".skilled/skills/system-skilled-bots/INSTALL-GUIDE.md",
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
       "contracts/decisions.md",
       "contracts/records.md",
-      "contracts/cli-json.md",
-      "003-terminal-screen/002-architecture-and-contracts/spec.md",
-      "contracts/prompt-sections.md",
-      "contracts/answer-seam.md",
-      "012-manual-testing-scenarios/scratch/failures.md"
+      "contracts/cli-json.md"
     ],
     "entities": [
       {
@@ -127,9 +133,21 @@
         "source": "derived"
       },
       {
+        "name": "cli-ui.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts",
+        "source": "derived"
+      },
+      {
         "name": "bots-runtime.yml",
         "kind": "config",
         "path": ".github/workflows/bots-runtime.yml",
+        "source": "derived"
+      },
+      {
+        "name": "THIRD_PARTY_NOTICES.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
         "source": "derived"
       },
       {
@@ -142,6 +160,18 @@
         "name": "topics.json",
         "kind": "config",
         "path": ".skilled/commands/assets/local-doc-alignment/topics.json",
+        "source": "derived"
+      },
+      {
+        "name": "INSTALL-GUIDE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/INSTALL-GUIDE.md",
+        "source": "derived"
+      },
+      {
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
         "source": "derived"
       },
       {
@@ -160,24 +190,6 @@
         "name": "cli-json.md",
         "kind": "doc",
         "path": "contracts/cli-json.md",
-        "source": "derived"
-      },
-      {
-        "name": "prompt-sections.md",
-        "kind": "doc",
-        "path": "contracts/prompt-sections.md",
-        "source": "derived"
-      },
-      {
-        "name": "answer-seam.md",
-        "kind": "doc",
-        "path": "contracts/answer-seam.md",
-        "source": "derived"
-      },
-      {
-        "name": "failures.md",
-        "kind": "doc",
-        "path": "012-manual-testing-scenarios/scratch/failures.md",
         "source": "derived"
       },
       {
@@ -209,17 +221,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Purpose Close",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "Skilled bots already holds the hard half of a bot runtime: approved definitions, an atomic file queue, exact cron, worktree isolation, needs-you decisions, run records and a status index",
     "created_at": "2026-11-25T07:13:37Z",
-    "last_save_at": "2026-11-27T17:52:50.912Z",
+    "last_save_at": "2026-12-05T13:18:10.456Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -227,13 +233,13 @@
       "goal.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:94b2b168513d6514da5da9c51dd1277157a11504f05403084c3fafb0245ac0e0",
+    "source_fingerprint": "sha256:7e9b0f6cd21d86a4c7fd3ea212efc8284fde51f79379101d9b7af80a36cc55a6",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "248d175afd77f6439720bc1f64e5f71b525a3ba6e58eafeb5d641a71f50f97fa",
-      "decision-record.md": "4d7d09b46c3fa9a092d4636af40c6c302cb4897bd67b1ed55ef48bc006c56c5f"
+      "spec.md": "1ab1e2d78fc07665f7f7347c57593023bf59109dd7a73f04e3c8457248ea7802",
+      "decision-record.md": "93e8ecfefc644d871fdcfcd4acac80429bd2e4167f3d1ffaa98df62f2594e1da"
     },
-    "last_active_child_id": "system-skilled-bots/003-openbot-parity-build/005-memory",
-    "last_active_at": "2026-11-27T17:52:50.912Z"
+    "last_active_child_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build",
+    "last_active_at": "2026-12-01T12:45:40.578Z"
   }
 }

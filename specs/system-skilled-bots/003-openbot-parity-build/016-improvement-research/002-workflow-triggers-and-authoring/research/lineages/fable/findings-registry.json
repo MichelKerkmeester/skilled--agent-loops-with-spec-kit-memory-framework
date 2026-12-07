@@ -1,0 +1,1207 @@
+{
+  "sessionId": "fanout-fable-1795969355802-xq63ou",
+  "parentSessionId": null,
+  "lineageMode": "new",
+  "generation": 1,
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "maxIterationsReached",
+    "totalIterations": 5,
+    "answeredCount": 3,
+    "totalQuestions": 3,
+    "timestamp": "2026-11-29T16:37:28.547Z"
+  },
+  "keyQuestions": [
+    {
+      "id": "question-1-how-do-the-clickup-github-and-linear-webhook-models-deliver-events-and-how-do-th",
+      "inboxId": "F-1-002",
+      "text": "How do the ClickUp, GitHub and Linear webhook models deliver events, and how do they sign payloads, deduplicate deliveries and bound the replay window, so that a ClickUp task moving to a code review status can start a skilled bots run safely?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 1,
+      "frontierStatus": "answered",
+      "resolved": true
+    },
+    {
+      "id": "question-2-what-workflow-templates-and-recipe-galleries-do-n8n-zapier-and-github-actions-sh",
+      "inboxId": "F-1-004",
+      "text": "What workflow templates and recipe galleries do n8n, Zapier and GitHub Actions ship, how are they discovered, parameterised and versioned, and what would a skilled bots recipe gallery hold for its first release?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 2,
+      "frontierStatus": "answered",
+      "resolved": true
+    },
+    {
+      "id": "question-3-how-do-temporal-github-actions-and-agent-schedulers-compose-several-steps-or-age",
+      "inboxId": "F-1-006",
+      "text": "How do Temporal, GitHub Actions and agent schedulers compose several steps or agents into one workflow, and how can skilled bots compose several bots into one loop while the child-write bar stays, so that the user or the runtime sequences the steps and a bot never starts, queues, schedules or answers another bot?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 3,
+      "frontierStatus": "answered",
+      "resolved": true
+    }
+  ],
+  "openQuestions": [],
+  "resolvedQuestions": [
+    {
+      "id": "question-1-how-do-the-clickup-github-and-linear-webhook-models-deliver-events-and-how-do-th",
+      "inboxId": "F-1-002",
+      "text": "How do the ClickUp, GitHub and Linear webhook models deliver events, and how do they sign payloads, deduplicate deliveries and bound the replay window, so that a ClickUp task moving to a code review status can start a skilled bots run safely?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 1,
+      "frontierStatus": "answered"
+    },
+    {
+      "id": "question-2-what-workflow-templates-and-recipe-galleries-do-n8n-zapier-and-github-actions-sh",
+      "inboxId": "F-1-004",
+      "text": "What workflow templates and recipe galleries do n8n, Zapier and GitHub Actions ship, how are they discovered, parameterised and versioned, and what would a skilled bots recipe gallery hold for its first release?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 2,
+      "frontierStatus": "answered"
+    },
+    {
+      "id": "question-3-how-do-temporal-github-actions-and-agent-schedulers-compose-several-steps-or-age",
+      "inboxId": "F-1-006",
+      "text": "How do Temporal, GitHub Actions and agent schedulers compose several steps or agents into one workflow, and how can skilled bots compose several bots into one loop while the child-write bar stays, so that the user or the runtime sequences the steps and a bot never starts, queues, schedules or answers another bot?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 3,
+      "frontierStatus": "answered"
+    }
+  ],
+  "carriedForwardOpenQuestions": [],
+  "uncoveredQuestions": [],
+  "keyFindings": [
+    {
+      "id": "finding-1-2-a-clickup-delivery-is-a-json-post-that-carries-webhook-id-the-event-name-and-the",
+      "text": "A ClickUp delivery is a JSON POST that carries `webhook_id`, the event name and the resource id, plus a `history_items` array whose entries hold `before` and `after`. ClickUp's own advice is to use `{{webhook_id}}:{{history_item_id}}` as the idempotency key, and `taskStatusUpdated` is the event for a status move. The worked case therefore filters on event `taskStatusUpdated` and on the `after` status of the history item. [SOURCE: https://developer.clickup.com/docs/webhooks]",
+      "addedAtIteration": 1,
+      "sources": [
+        "https://developer.clickup.com/docs/webhooks",
+        "https://developer.clickup.com/docs/webhooksignature",
+        "https://developer.clickup.com/docs/webhookhealth",
+        "https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries",
+        "https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks",
+        "https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries",
+        "https://linear.app/developers/webhooks",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:4",
+        ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts:29",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:143",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:117",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:5",
+        ".skilled/bin/bots.cjs:211",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:19",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/lib/routines/events.ts:6",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/lib/api/generated/model/goalTrigger.ts:18"
+      ]
+    },
+    {
+      "id": "finding-1-3-clickup-marks-a-webhook-failing-on-a-non-2xx-answer-or-an-answer-slower-than-7-s",
+      "text": "ClickUp marks a webhook failing on a non-2xx answer or an answer slower than 7 seconds, retries one event up to five times, then drops it: \"Failed events will not be resent\". A `fail_count` of 100 suspends the webhook, and a 401 or 410 answer suspends it at once. An intake that is down for a while silently loses status moves. [SOURCE: https://developer.clickup.com/docs/webhookhealth]",
+      "addedAtIteration": 1,
+      "sources": [
+        "https://developer.clickup.com/docs/webhooks",
+        "https://developer.clickup.com/docs/webhooksignature",
+        "https://developer.clickup.com/docs/webhookhealth",
+        "https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries",
+        "https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks",
+        "https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries",
+        "https://linear.app/developers/webhooks",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:4",
+        ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts:29",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:143",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:117",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:5",
+        ".skilled/bin/bots.cjs:211",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:19",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/lib/routines/events.ts:6",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/lib/api/generated/model/goalTrigger.ts:18"
+      ]
+    },
+    {
+      "id": "finding-1-1-clickup-signs-each-delivery-with-hmac-sha256-over-the-request-body-keyed-by-the-",
+      "text": "ClickUp signs each delivery with HMAC-SHA256 over the request body, keyed by the `webhook.secret` returned once when the webhook is created, and sends the hex digest in the `X-Signature` header. The signature covers no timestamp and ClickUp sends no delivery id header, so a signed body stays valid forever unless the receiver remembers it. [SOURCE: https://developer.clickup.com/docs/webhooksignature]",
+      "addedAtIteration": 1,
+      "sources": [
+        "https://developer.clickup.com/docs/webhooks",
+        "https://developer.clickup.com/docs/webhooksignature",
+        "https://developer.clickup.com/docs/webhookhealth",
+        "https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries",
+        "https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks",
+        "https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries",
+        "https://linear.app/developers/webhooks",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:4",
+        ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts:29",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:143",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:117",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:5",
+        ".skilled/bin/bots.cjs:211",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:19",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/lib/routines/events.ts:6",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/lib/api/generated/model/goalTrigger.ts:18"
+      ]
+    },
+    {
+      "id": "finding-1-4-github-signs-with-hmac-sha256-in-x-hub-signature-256-sha256-hex-and-tells-receiv",
+      "text": "GitHub signs with HMAC-SHA256 in `X-Hub-Signature-256: sha256=<hex>` and tells receivers to compare in constant time. It wants a 2xx inside 10 seconds, recommends answering first and processing from a queue, and does not redeliver a failed delivery on its own. Replay is handled by identity, not by time: `X-GitHub-Delivery` is unique per event and stays the same on a requested redelivery. [SOURCE: https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries] [SOURCE: https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks] [SOURCE: https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries]",
+      "addedAtIteration": 1,
+      "sources": [
+        "https://developer.clickup.com/docs/webhooks",
+        "https://developer.clickup.com/docs/webhooksignature",
+        "https://developer.clickup.com/docs/webhookhealth",
+        "https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries",
+        "https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks",
+        "https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries",
+        "https://linear.app/developers/webhooks",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:4",
+        ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts:29",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:143",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:117",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:5",
+        ".skilled/bin/bots.cjs:211",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:19",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/lib/routines/events.ts:6",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/lib/api/generated/model/goalTrigger.ts:18"
+      ]
+    },
+    {
+      "id": "finding-1-5-linear-signs-the-raw-body-with-hmac-sha256-in-linear-signature-names-the-deliver",
+      "text": "Linear signs the raw body with HMAC-SHA256 in `Linear-Signature`, names the delivery in `Linear-Delivery` and is the only one of the three that bounds replay by time: the body carries `webhookTimestamp` and the doc recommends refusing anything more than 60 seconds off. It allows 5 seconds to answer and retries three times, after 1 minute, 1 hour and 6 hours, then may disable the webhook. [SOURCE: https://linear.app/developers/webhooks]",
+      "addedAtIteration": 1,
+      "sources": [
+        "https://developer.clickup.com/docs/webhooks",
+        "https://developer.clickup.com/docs/webhooksignature",
+        "https://developer.clickup.com/docs/webhookhealth",
+        "https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries",
+        "https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks",
+        "https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries",
+        "https://linear.app/developers/webhooks",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:4",
+        ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts:29",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:143",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:117",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:5",
+        ".skilled/bin/bots.cjs:211",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:19",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/lib/routines/events.ts:6",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/lib/api/generated/model/goalTrigger.ts:18"
+      ]
+    },
+    {
+      "id": "finding-1-10-openbot-models-the-same-need-as-a-goal-trigger-a-kind-per-source-webhook-github-",
+      "text": "OpenBot models the same need as a goal trigger: a kind per source (webhook, GitHub, Linear, Sentry, PagerDuty, email, Slack), a filter of up to 20 event types plus one dotted field path that must equal a value, a per-trigger secret OpenBot generates and can replace, and an `enabled` flag under which a trigger \"acknowledges deliveries and never starts a run\". That last behaviour keeps the provider from suspending the webhook while the bot is off. [SOURCE: specs/system-skilled-bots/context/OpenBot-main/app/src/lib/routines/events.ts:6] [SOURCE: specs/system-skilled-bots/context/OpenBot-main/app/src/lib/api/generated/model/goalTriggerFilter.ts:11] [SOURCE: specs/system-skilled-bots/context/OpenBot-main/app/src/lib/api/generated/model/goalTriggerFilterField.ts:10] [SOURCE: specs/system-skilled-bots/context/OpenBot-main/app/src/lib/api/generated/model/goalTrigger.ts:18]",
+      "addedAtIteration": 1,
+      "sources": [
+        "https://developer.clickup.com/docs/webhooks",
+        "https://developer.clickup.com/docs/webhooksignature",
+        "https://developer.clickup.com/docs/webhookhealth",
+        "https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries",
+        "https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks",
+        "https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries",
+        "https://linear.app/developers/webhooks",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:4",
+        ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts:29",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:143",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:117",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:5",
+        ".skilled/bin/bots.cjs:211",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:19",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/lib/routines/events.ts:6",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/lib/api/generated/model/goalTrigger.ts:18"
+      ]
+    },
+    {
+      "id": "finding-1-11-the-intake-cannot-be-a-bot-enqueue-run-drain-and-schedule-are-all-in-the-set-of-",
+      "text": "The intake cannot be a bot. `enqueue`, `run`, `drain` and `schedule` are all in the set of verbs a bot child is refused, and a child is recognised by `SKILLED_BOT_RUN_ID` or `AI_SESSION_CHILD=1`. A webhook listener or a poller must therefore be an operator-side runtime process, the way the channel listeners are, and a \"poller bot\" that enqueues a reviewer bot is ruled out by the child-write bar. [SOURCE: .skilled/bin/bots.cjs:211] [SOURCE: .skilled/bin/bots.cjs:250]",
+      "addedAtIteration": 1,
+      "sources": [
+        "https://developer.clickup.com/docs/webhooks",
+        "https://developer.clickup.com/docs/webhooksignature",
+        "https://developer.clickup.com/docs/webhookhealth",
+        "https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries",
+        "https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks",
+        "https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries",
+        "https://linear.app/developers/webhooks",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:4",
+        ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts:29",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:143",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:117",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:5",
+        ".skilled/bin/bots.cjs:211",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:19",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/lib/routines/events.ts:6",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/lib/api/generated/model/goalTrigger.ts:18"
+      ]
+    },
+    {
+      "id": "finding-1-7-the-runtime-already-owns-the-durable-seen-key-store-and-the-event-becomes-a-queu",
+      "text": "The runtime already owns the durable seen-key store and the \"event becomes a queued run\" step. `bots enqueue <id> --source <name> (--event-id <id> | --key <key>)` queues one run and reports a re-sent event as a duplicate. The key is `<source>:<event id>`, the body never takes part, and an exclusively created seen marker named by the digest of bot id and key turns a second send into `duplicate`. A ClickUp intake only has to verify the signature and call this with source `clickup` and event id `<webhook_id>:<history_item_id>`. [SOURCE: .skilled/bin/bots.cjs:46] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:117] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:143]",
+      "addedAtIteration": 1,
+      "sources": [
+        "https://developer.clickup.com/docs/webhooks",
+        "https://developer.clickup.com/docs/webhooksignature",
+        "https://developer.clickup.com/docs/webhookhealth",
+        "https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries",
+        "https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks",
+        "https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries",
+        "https://linear.app/developers/webhooks",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:4",
+        ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts:29",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:143",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:117",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:5",
+        ".skilled/bin/bots.cjs:211",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:19",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/lib/routines/events.ts:6",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/lib/api/generated/model/goalTrigger.ts:18"
+      ]
+    },
+    {
+      "id": "finding-1-8-the-runtime-also-already-ships-the-listener-pattern-a-webhook-intake-needs-the-w",
+      "text": "The runtime also already ships the listener pattern a webhook intake needs. The WhatsApp transport binds loopback only and leaves the public side to the operator's tunnel, checks the HMAC over the raw bytes in constant time before any parse, caps the body at 2 MB and writes the 200 only after every message is durable. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:5] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:54] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:244]",
+      "addedAtIteration": 1,
+      "sources": [
+        "https://developer.clickup.com/docs/webhooks",
+        "https://developer.clickup.com/docs/webhooksignature",
+        "https://developer.clickup.com/docs/webhookhealth",
+        "https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries",
+        "https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks",
+        "https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries",
+        "https://linear.app/developers/webhooks",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:4",
+        ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts:29",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:143",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:117",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:5",
+        ".skilled/bin/bots.cjs:211",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:19",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/lib/routines/events.ts:6",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/lib/api/generated/model/goalTrigger.ts:18"
+      ]
+    },
+    {
+      "id": "finding-1-6-the-three-models-share-one-shape-hmac-sha256-over-the-raw-body-a-short-answer-de",
+      "text": "The three models share one shape (HMAC-SHA256 over the raw body, a short answer deadline, at-least-once delivery) and differ on dedup identity and replay bound. So one intake needs a per-provider adapter with four fields: signature header and encoding, event id derivation, optional timestamp path and tolerance, and event name path. A time window alone cannot protect ClickUp or GitHub intake, so a durable seen-key store is required, and because ClickUp and GitHub both drop events they could not deliver, a polling reconcile leg is needed beside the webhook. [INFERENCE: based on findings 1 to 5]",
+      "addedAtIteration": 1,
+      "sources": [
+        "https://developer.clickup.com/docs/webhooks",
+        "https://developer.clickup.com/docs/webhooksignature",
+        "https://developer.clickup.com/docs/webhookhealth",
+        "https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries",
+        "https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks",
+        "https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries",
+        "https://linear.app/developers/webhooks",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:4",
+        ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts:29",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:143",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:117",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:5",
+        ".skilled/bin/bots.cjs:211",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:19",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/lib/routines/events.ts:6",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/lib/api/generated/model/goalTrigger.ts:18"
+      ]
+    },
+    {
+      "id": "finding-1-9-what-is-missing-is-the-declaration-and-the-filter-a-definition-may-declare-only-",
+      "text": "What is missing is the declaration and the filter. A definition may declare only `cron`, `queue`, `git-hook` or `manual`, each with a closed key list, so there is no place to say \"ClickUp, taskStatusUpdated, after equals code review\". A queued request carries a prompt string and no event payload field, so the filter has to run at intake and the matched facts have to be rendered into the prompt. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:29] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:133] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:45]",
+      "addedAtIteration": 1,
+      "sources": [
+        "https://developer.clickup.com/docs/webhooks",
+        "https://developer.clickup.com/docs/webhooksignature",
+        "https://developer.clickup.com/docs/webhookhealth",
+        "https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries",
+        "https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks",
+        "https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries",
+        "https://linear.app/developers/webhooks",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:4",
+        ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts:29",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:143",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:117",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:5",
+        ".skilled/bin/bots.cjs:211",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:19",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/lib/routines/events.ts:6",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/lib/api/generated/model/goalTrigger.ts:18"
+      ]
+    },
+    {
+      "id": "finding-2-10-a-first-release-gallery-fits-in-the-hub-s-assets-folder-as-one-folder-per-recipe",
+      "text": "A first-release gallery fits in the hub's `assets/` folder as one folder per recipe holding the BOT.md files and a small metadata file modelled on `.properties.json`: name, one-line description, categories, what it needs (trigger kind, secrets, apps, write-capable executor) and the parameters to ask for. Six recipes cover the trigger kinds that exist plus the worked case: nightly report (cron, already sketched in the template comment), commit reviewer (git-hook), queue worker fed by CI (queue), ClickUp code review by polling (cron plus precheck), ClickUp code review by webhook (once an event intake lands) and a two-bot review-then-fix chain sequenced by the runtime. [INFERENCE: based on findings 1, 5 and 8 and .skilled/skills/system-skilled-bots/assets/bot-template.txt:4]",
+      "addedAtIteration": 2,
+      "sources": [
+        "https://docs.github.com/en/actions/how-tos/reuse-automations/create-workflow-templates",
+        "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows",
+        "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
+        "https://docs.n8n.io/workflows/templates/",
+        "https://docs.n8n.io/workflows/export-import/",
+        "https://docs.zapier.com/platform/publish/zap-templates",
+        "https://help.zapier.com/hc/en-us/articles/8496292155405-Share-a-template-of-your-Zap",
+        ".skilled/commands/bots/author.md:19",
+        ".skilled/commands/bots/assets/bots-author-auto.yaml:38",
+        ".skilled/commands/bots/assets/bots-author-presentation.txt:15",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:6",
+        ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts:128",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:150",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:8"
+      ]
+    },
+    {
+      "id": "finding-2-8-a-polling-recipe-for-the-worked-case-can-ship-before-any-webhook-code-the-runner",
+      "text": "A polling recipe for the worked case can ship before any webhook code. The runner runs `precheck` itself, before posture, the secret check and dispatch, as `/bin/sh -c` in the checkout with a 60 second limit, and a non-zero exit or `[SILENT]` output skips the run. A cron start may fire at most every 15 minutes. So \"cron every 15 minutes plus a precheck that asks ClickUp for tasks in the code review status and prints `[SILENT]` when there are none\" is expressible today. Unverified: the precheck runs before the secret check, so whether the vault secret for the ClickUp token reaches the precheck environment was not confirmed. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:6] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:610] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1317] [SOURCE: .skilled/skills/system-skilled-bots/assets/bot-template.txt:8] [SOURCE: .skilled/skills/system-skilled-bots/assets/bot-template.txt:39]",
+      "addedAtIteration": 2,
+      "sources": [
+        "https://docs.github.com/en/actions/how-tos/reuse-automations/create-workflow-templates",
+        "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows",
+        "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
+        "https://docs.n8n.io/workflows/templates/",
+        "https://docs.n8n.io/workflows/export-import/",
+        "https://docs.zapier.com/platform/publish/zap-templates",
+        "https://help.zapier.com/hc/en-us/articles/8496292155405-Share-a-template-of-your-Zap",
+        ".skilled/commands/bots/author.md:19",
+        ".skilled/commands/bots/assets/bots-author-auto.yaml:38",
+        ".skilled/commands/bots/assets/bots-author-presentation.txt:15",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:6",
+        ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts:128",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:150",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:8"
+      ]
+    },
+    {
+      "id": "finding-2-7-a-recipe-s-origin-cannot-be-a-new-frontmatter-key-without-a-parser-change-becaus",
+      "text": "A recipe's origin cannot be a new frontmatter key without a parser change, because the parser refuses unknown keys and the one `version` key it accepts is validated as `X.Y.Z.W` and then dropped as a fact about the file. A YAML comment line such as `# recipe: clickup-code-review 1.0.0.0` records origin with no parser change, since the shipped template already carries comment lines the parser ignores. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:128] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:310] [SOURCE: .skilled/skills/system-skilled-bots/assets/bot-template.txt:2] [INFERENCE: comment lines parse today, so an origin comment needs no code]",
+      "addedAtIteration": 2,
+      "sources": [
+        "https://docs.github.com/en/actions/how-tos/reuse-automations/create-workflow-templates",
+        "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows",
+        "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
+        "https://docs.n8n.io/workflows/templates/",
+        "https://docs.n8n.io/workflows/export-import/",
+        "https://docs.zapier.com/platform/publish/zap-templates",
+        "https://help.zapier.com/hc/en-us/articles/8496292155405-Share-a-template-of-your-Zap",
+        ".skilled/commands/bots/author.md:19",
+        ".skilled/commands/bots/assets/bots-author-auto.yaml:38",
+        ".skilled/commands/bots/assets/bots-author-presentation.txt:15",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:6",
+        ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts:128",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:150",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:8"
+      ]
+    },
+    {
+      "id": "finding-2-4-a-zap-template-pre-selects-the-apps-the-trigger-and-the-core-field-mapping-and-n",
+      "text": "A Zap template pre-selects the apps, the trigger and the core field mapping and never an account: the template editor cannot connect one and works from sample data. User-specific choices such as folders and projects are left blank, required fields must be filled before the Zap can be turned on, and a shared template has three visibilities (public, anyone with the link, only the team). [SOURCE: https://docs.zapier.com/platform/publish/zap-templates] [SOURCE: https://help.zapier.com/hc/en-us/articles/8496292155405-Share-a-template-of-your-Zap]",
+      "addedAtIteration": 2,
+      "sources": [
+        "https://docs.github.com/en/actions/how-tos/reuse-automations/create-workflow-templates",
+        "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows",
+        "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
+        "https://docs.n8n.io/workflows/templates/",
+        "https://docs.n8n.io/workflows/export-import/",
+        "https://docs.zapier.com/platform/publish/zap-templates",
+        "https://help.zapier.com/hc/en-us/articles/8496292155405-Share-a-template-of-your-Zap",
+        ".skilled/commands/bots/author.md:19",
+        ".skilled/commands/bots/assets/bots-author-auto.yaml:38",
+        ".skilled/commands/bots/assets/bots-author-presentation.txt:15",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:6",
+        ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts:128",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:150",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:8"
+      ]
+    },
+    {
+      "id": "finding-2-1-github-actions-workflow-templates-live-in-a-workflow-templates-directory-each-te",
+      "text": "GitHub Actions workflow templates live in a `workflow-templates` directory. Each template is a workflow file plus a metadata file of the same name ending `.properties.json` that holds the name, description, `iconName`, `categories` and `filePatterns`. `filePatterns` offers the template only when the user's repository root holds a matching file, and `$default-branch` is the one placeholder, replaced when the workflow is created. A template is copied at creation, so it carries no link back to its source. [SOURCE: https://docs.github.com/en/actions/how-tos/reuse-automations/create-workflow-templates]",
+      "addedAtIteration": 2,
+      "sources": [
+        "https://docs.github.com/en/actions/how-tos/reuse-automations/create-workflow-templates",
+        "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows",
+        "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
+        "https://docs.n8n.io/workflows/templates/",
+        "https://docs.n8n.io/workflows/export-import/",
+        "https://docs.zapier.com/platform/publish/zap-templates",
+        "https://help.zapier.com/hc/en-us/articles/8496292155405-Share-a-template-of-your-Zap",
+        ".skilled/commands/bots/author.md:19",
+        ".skilled/commands/bots/assets/bots-author-auto.yaml:38",
+        ".skilled/commands/bots/assets/bots-author-presentation.txt:15",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:6",
+        ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts:128",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:150",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:8"
+      ]
+    },
+    {
+      "id": "finding-2-2-github-actions-second-reuse-form-is-a-reference-not-a-copy-a-reusable-workflow-d",
+      "text": "GitHub Actions' second reuse form is a reference, not a copy. A reusable workflow declares `on: workflow_call` with typed `inputs` and named `secrets`, and a caller names it as `{owner}/{repo}/path@{ref}` where the ref is a SHA, a tag or a branch, with the commit SHA called the safest for stability and security. A secret the caller does not pass resolves to an empty string unless it is marked `required: true`. [SOURCE: https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows]",
+      "addedAtIteration": 2,
+      "sources": [
+        "https://docs.github.com/en/actions/how-tos/reuse-automations/create-workflow-templates",
+        "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows",
+        "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
+        "https://docs.n8n.io/workflows/templates/",
+        "https://docs.n8n.io/workflows/export-import/",
+        "https://docs.zapier.com/platform/publish/zap-templates",
+        "https://help.zapier.com/hc/en-us/articles/8496292155405-Share-a-template-of-your-Zap",
+        ".skilled/commands/bots/author.md:19",
+        ".skilled/commands/bots/assets/bots-author-auto.yaml:38",
+        ".skilled/commands/bots/assets/bots-author-presentation.txt:15",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:6",
+        ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts:128",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:150",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:8"
+      ]
+    },
+    {
+      "id": "finding-2-3-n8n-serves-templates-from-a-library-that-is-browsed-and-searched-by-category-and",
+      "text": "n8n serves templates from a library that is browsed and searched by category and collection, and a self-hosted instance can point `N8N_TEMPLATES_HOST` at its own library that answers `/templates/search`, `/templates/collections`, `/templates/categories` and `/templates/workflows/{id}`. A template is display metadata wrapped around an importable workflow JSON. n8n warns that exported workflow JSON carries credential names and ids and that HTTP nodes may carry auth headers, so they must be stripped before sharing. [SOURCE: https://docs.n8n.io/workflows/templates/] [SOURCE: https://docs.n8n.io/workflows/export-import/]",
+      "addedAtIteration": 2,
+      "sources": [
+        "https://docs.github.com/en/actions/how-tos/reuse-automations/create-workflow-templates",
+        "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows",
+        "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
+        "https://docs.n8n.io/workflows/templates/",
+        "https://docs.n8n.io/workflows/export-import/",
+        "https://docs.zapier.com/platform/publish/zap-templates",
+        "https://help.zapier.com/hc/en-us/articles/8496292155405-Share-a-template-of-your-Zap",
+        ".skilled/commands/bots/author.md:19",
+        ".skilled/commands/bots/assets/bots-author-auto.yaml:38",
+        ".skilled/commands/bots/assets/bots-author-presentation.txt:15",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:6",
+        ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts:128",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:150",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:8"
+      ]
+    },
+    {
+      "id": "finding-2-9-seen-markers-are-written-at-one-place-and-no-code-in-the-queue-drain-or-state-ro",
+      "text": "Seen markers are written at one place and no code in the queue, drain or state-root modules removes one. A replayed ClickUp or GitHub body therefore stays a duplicate for as long as the state root lives, which closes the replay gap left by providers that sign no timestamp, at the cost of a seen folder that only grows. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:150] [INFERENCE: a search for the seen folder across request-queue.ts, request-drain.ts and state-root.ts found one write and no delete]",
+      "addedAtIteration": 2,
+      "sources": [
+        "https://docs.github.com/en/actions/how-tos/reuse-automations/create-workflow-templates",
+        "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows",
+        "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
+        "https://docs.n8n.io/workflows/templates/",
+        "https://docs.n8n.io/workflows/export-import/",
+        "https://docs.zapier.com/platform/publish/zap-templates",
+        "https://help.zapier.com/hc/en-us/articles/8496292155405-Share-a-template-of-your-Zap",
+        ".skilled/commands/bots/author.md:19",
+        ".skilled/commands/bots/assets/bots-author-auto.yaml:38",
+        ".skilled/commands/bots/assets/bots-author-presentation.txt:15",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:6",
+        ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts:128",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:150",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:8"
+      ]
+    },
+    {
+      "id": "finding-2-6-skilled-bots-has-one-template-and-no-gallery-bots-author-copies-bot-template-txt",
+      "text": "Skilled bots has one template and no gallery. `/bots:author` copies `bot-template.txt`, replaces only the `<your-bot-id>` placeholder, takes three inputs (`bot_id`, `repo`, `edits`) and asks only for a missing required one. It grants no Bash, so it cannot run the checker and hands that to `/doctor:bots`. There is no recipe choice and no per-recipe parameter prompt. [SOURCE: .skilled/commands/bots/author.md:19] [SOURCE: .skilled/commands/bots/author.md:21] [SOURCE: .skilled/commands/bots/assets/bots-author-auto.yaml:38] [SOURCE: .skilled/commands/bots/assets/bots-author-presentation.txt:15]",
+      "addedAtIteration": 2,
+      "sources": [
+        "https://docs.github.com/en/actions/how-tos/reuse-automations/create-workflow-templates",
+        "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows",
+        "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
+        "https://docs.n8n.io/workflows/templates/",
+        "https://docs.n8n.io/workflows/export-import/",
+        "https://docs.zapier.com/platform/publish/zap-templates",
+        "https://help.zapier.com/hc/en-us/articles/8496292155405-Share-a-template-of-your-Zap",
+        ".skilled/commands/bots/author.md:19",
+        ".skilled/commands/bots/assets/bots-author-auto.yaml:38",
+        ".skilled/commands/bots/assets/bots-author-presentation.txt:15",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:6",
+        ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts:128",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:150",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:8"
+      ]
+    },
+    {
+      "id": "finding-2-5-the-three-products-agree-on-four-rules-a-skilled-bots-gallery-can-copy-a-recipe-",
+      "text": "The three products agree on four rules a skilled bots gallery can copy. A recipe is structure plus defaults and never a credential. A short list of required parameters gates activation. Discovery is by fit to the repository (GitHub's `filePatterns`) or by category search. Versioning is either copy at creation (GitHub templates, n8n, Zapier) or a pinned reference (GitHub reusable workflows). Copy at creation fits BOT.md, because an unattended run only runs a definition whose hash an operator approved, so a recipe that changed under a bot would have to be re-approved anyway. [INFERENCE: based on findings 1 to 4 and .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:7]",
+      "addedAtIteration": 2,
+      "sources": [
+        "https://docs.github.com/en/actions/how-tos/reuse-automations/create-workflow-templates",
+        "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows",
+        "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
+        "https://docs.n8n.io/workflows/templates/",
+        "https://docs.n8n.io/workflows/export-import/",
+        "https://docs.zapier.com/platform/publish/zap-templates",
+        "https://help.zapier.com/hc/en-us/articles/8496292155405-Share-a-template-of-your-Zap",
+        ".skilled/commands/bots/author.md:19",
+        ".skilled/commands/bots/assets/bots-author-auto.yaml:38",
+        ".skilled/commands/bots/assets/bots-author-presentation.txt:15",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:6",
+        ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts:128",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:150",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:8"
+      ]
+    },
+    {
+      "id": "finding-3-9-a-chain-must-be-a-bounded-line-or-dag-not-a-loop-the-runtime-spins-the-worked-re",
+      "text": "A chain must be a bounded line or DAG, not a loop the runtime spins. The worked \"review loop\" is safest as review, then fix, then a stop that waits for the next outside event (the task moving back to code review), so each pass is started by an event a person or provider caused. That keeps the property GitHub gets from the `GITHUB_TOKEN` rule: nothing a bot does can start more bot work without an outside cause. A step cap per chain run and a refusal to enqueue a step whose bot is already in the chain's history give the same guard Temporal and OpenBot express as depth caps. [INFERENCE: based on findings 2 and 4 and .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:44]",
+      "addedAtIteration": 3,
+      "sources": [
+        "https://docs.temporal.io/workflows",
+        "https://docs.temporal.io/child-workflows",
+        "https://docs.temporal.io/sending-messages",
+        "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs",
+        "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md:237",
+        ".skilled/bin/bots.cjs:2073",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:5",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:259",
+        ".skilled/skills/system-skilled-bots/runtime/lib/result-ledger.ts:5",
+        ".skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:97"
+      ]
+    },
+    {
+      "id": "finding-3-8-a-declared-chain-needs-a-home-outside-bot-md-and-outside-a-bot-s-write-reach-bot",
+      "text": "A declared chain needs a home outside BOT.md and outside a bot's write reach. `bots/config.json` refuses unknown top-level keys and BOT.md refuses unknown frontmatter keys, so a chain is a new file kind (for example `bots/workflows/<id>.json` naming ordered steps, each a bot id with a `needs` list) or a new known key. It must be covered by the same operator approval as a definition, because an unattended run only runs a definition and config whose hashes an operator approved; otherwise a write-capable bot could edit the chain file and choose its own successor, which is the bar broken by another route. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:97] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:167] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:7] [INFERENCE: chain approval follows from the existing approved-hash rule]",
+      "addedAtIteration": 3,
+      "sources": [
+        "https://docs.temporal.io/workflows",
+        "https://docs.temporal.io/child-workflows",
+        "https://docs.temporal.io/sending-messages",
+        "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs",
+        "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md:237",
+        ".skilled/bin/bots.cjs:2073",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:5",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:259",
+        ".skilled/skills/system-skilled-bots/runtime/lib/result-ledger.ts:5",
+        ".skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:97"
+      ]
+    },
+    {
+      "id": "finding-3-1-github-actions-composes-by-declaration-and-lets-the-runner-sequence-jobs-job-id-",
+      "text": "GitHub Actions composes by declaration and lets the runner sequence. `jobs.<job_id>.needs` names the jobs that must complete successfully first, and a failed or skipped job skips every job that needs it unless a condition says otherwise. No job starts another job; the dependency list is data the runner reads. [SOURCE: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs]",
+      "addedAtIteration": 3,
+      "sources": [
+        "https://docs.temporal.io/workflows",
+        "https://docs.temporal.io/child-workflows",
+        "https://docs.temporal.io/sending-messages",
+        "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs",
+        "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md:237",
+        ".skilled/bin/bots.cjs:2073",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:5",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:259",
+        ".skilled/skills/system-skilled-bots/runtime/lib/result-ledger.ts:5",
+        ".skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:97"
+      ]
+    },
+    {
+      "id": "finding-3-2-github-actions-has-its-own-form-of-the-child-write-bar-events-caused-by-a-workfl",
+      "text": "GitHub Actions has its own form of the child-write bar. Events caused by a workflow's `GITHUB_TOKEN` \"will not create a new workflow run\", a rule the docs give as preventing accidental recursive runs, with one exception that lands in an approval-required state a person must release. A workflow that pushes code does not start the push workflow. [SOURCE: https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow]",
+      "addedAtIteration": 3,
+      "sources": [
+        "https://docs.temporal.io/workflows",
+        "https://docs.temporal.io/child-workflows",
+        "https://docs.temporal.io/sending-messages",
+        "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs",
+        "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md:237",
+        ".skilled/bin/bots.cjs:2073",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:5",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:259",
+        ".skilled/skills/system-skilled-bots/runtime/lib/result-ledger.ts:5",
+        ".skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:97"
+      ]
+    },
+    {
+      "id": "finding-3-4-temporal-does-allow-one-workflow-to-signal-another-and-openbot-allows-one-bot-to",
+      "text": "Temporal does allow one workflow to signal another, and OpenBot allows one Bot to reach another through `message_bot`, granted per Bot and capped by `BOT_HANDOFF_MAX_DEPTH` and `BOT_HANDOFF_MAX_PER_RUN`, because \"a hop is a whole agent turn at the other end\" and a fan-out wakes a machine per Bot. Both are the model skilled bots has decided against, and OpenBot's own doc states the cost that decision avoids. [SOURCE: https://docs.temporal.io/sending-messages] [SOURCE: specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md:237] [SOURCE: specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md:285]",
+      "addedAtIteration": 3,
+      "sources": [
+        "https://docs.temporal.io/workflows",
+        "https://docs.temporal.io/child-workflows",
+        "https://docs.temporal.io/sending-messages",
+        "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs",
+        "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md:237",
+        ".skilled/bin/bots.cjs:2073",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:5",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:259",
+        ".skilled/skills/system-skilled-bots/runtime/lib/result-ledger.ts:5",
+        ".skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:97"
+      ]
+    },
+    {
+      "id": "finding-3-3-temporal-separates-the-orchestrator-from-the-work-a-workflow-definition-is-code-",
+      "text": "Temporal separates the orchestrator from the work. A Workflow Definition is code that defines the sequence of steps, each Activity runs once and its result is recorded in the Event History and reused on replay, and a Child Workflow has its own Event History and is governed by a Parent Close Policy. The steps do not call each other; the workflow does. Temporal's own advice is to start from a single Workflow Definition when the problem is bounded. [SOURCE: https://docs.temporal.io/workflows] [SOURCE: https://docs.temporal.io/child-workflows]",
+      "addedAtIteration": 3,
+      "sources": [
+        "https://docs.temporal.io/workflows",
+        "https://docs.temporal.io/child-workflows",
+        "https://docs.temporal.io/sending-messages",
+        "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs",
+        "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md:237",
+        ".skilled/bin/bots.cjs:2073",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:5",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:259",
+        ".skilled/skills/system-skilled-bots/runtime/lib/result-ledger.ts:5",
+        ".skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:97"
+      ]
+    },
+    {
+      "id": "finding-3-5-the-child-write-bar-already-closes-every-path-by-which-a-bot-could-chain-to-anot",
+      "text": "The child-write bar already closes every path by which a bot could chain to another bot. The CLI refuses `answer`, `enable`, `skill`, `run`, `disable`, `pause`, `resume`, `enqueue`, `drain` and `schedule` to a process that carries the run marker, before any runtime work, \"so a bot's own child cannot answer, run, approve, schedule or queue work for any bot\". A commit made inside a run cannot chain either: the post-commit leg is `bots enqueue --git-commit`, which is the refused `enqueue` verb when the hook inherits the run marker. [SOURCE: .skilled/bin/bots.cjs:211] [SOURCE: .skilled/bin/bots.cjs:2073] [SOURCE: .skilled/bin/bots.cjs:49] [INFERENCE: the hook inherits the child's environment, so the marker check at bots.cjs:2075 refuses it; not run]",
+      "addedAtIteration": 3,
+      "sources": [
+        "https://docs.temporal.io/workflows",
+        "https://docs.temporal.io/child-workflows",
+        "https://docs.temporal.io/sending-messages",
+        "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs",
+        "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md:237",
+        ".skilled/bin/bots.cjs:2073",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:5",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:259",
+        ".skilled/skills/system-skilled-bots/runtime/lib/result-ledger.ts:5",
+        ".skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:97"
+      ]
+    },
+    {
+      "id": "finding-3-6-the-runtime-has-the-one-place-a-chain-step-can-be-taken-safely-the-drain-it-runs",
+      "text": "The runtime has the one place a chain step can be taken safely: the drain. It runs on the operator side, claims each request, hands it to the runner and routes the outcome, and the runner returns a typed outcome (`completed` with the run id and the redacted final answer, `failed`, `refused` or `awaiting-decision`). Each run also ends on exactly one result event stored under an idempotency key. A \"next step\" enqueued by the drain on a `completed` outcome, keyed by the finished run's id, is the runtime sequencing, and no bot touches the queue. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:5] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:259] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/result-ledger.ts:5]",
+      "addedAtIteration": 3,
+      "sources": [
+        "https://docs.temporal.io/workflows",
+        "https://docs.temporal.io/child-workflows",
+        "https://docs.temporal.io/sending-messages",
+        "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs",
+        "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md:237",
+        ".skilled/bin/bots.cjs:2073",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:5",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:259",
+        ".skilled/skills/system-skilled-bots/runtime/lib/result-ledger.ts:5",
+        ".skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:97"
+      ]
+    },
+    {
+      "id": "finding-3-7-three-composition-forms-fit-under-the-bar-in-rising-cost-first-the-operator-sequ",
+      "text": "Three composition forms fit under the bar, in rising cost. First, the operator sequences: a shell line or CI job runs `bots run reviewer` then `bots run fixer`, which works today because the exit code tells a completed run from a failed one. Second, artifact hand-off: bot A writes a file or commit, and bot B is a cron bot whose `precheck` skips the run until that artifact exists, which also works today and needs only a recipe. Third, a declared chain the drain follows, the `needs` model, which needs new code. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:388] [SOURCE: .skilled/skills/system-skilled-bots/assets/bot-template.txt:39] [INFERENCE: based on findings 1, 3 and 6]",
+      "addedAtIteration": 3,
+      "sources": [
+        "https://docs.temporal.io/workflows",
+        "https://docs.temporal.io/child-workflows",
+        "https://docs.temporal.io/sending-messages",
+        "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs",
+        "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md:237",
+        ".skilled/bin/bots.cjs:2073",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:5",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:259",
+        ".skilled/skills/system-skilled-bots/runtime/lib/result-ledger.ts:5",
+        ".skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:97"
+      ]
+    },
+    {
+      "id": "finding-4-1-a-clickup-webhook-is-created-by-post-api-v2-team-team-id-webhook-with-an-endpoin",
+      "text": "A ClickUp webhook is created by `POST /api/v2/team/{team_id}/webhook` with an `endpoint`, an `events` list and at most \"one specific location per webhook\" (`space_id`, `folder_id`, `list_id` or `task_id`). ClickUp states it has no dedicated IP address for webhooks, so a source-address allowlist is not available and the signature is the only proof of origin. The secret comes back in the create response, so registration is a one-time operator step that must end by storing that secret. [SOURCE: https://developer.clickup.com/reference/createwebhook] [SOURCE: https://developer.clickup.com/docs/webhooksignature]",
+      "addedAtIteration": 4,
+      "sources": [
+        "https://developer.clickup.com/reference/createwebhook",
+        "https://developer.clickup.com/docs/webhooktaskpayloads",
+        "https://developer.clickup.com/reference/gettasks",
+        "https://developer.clickup.com/docs/rate-limits",
+        "https://docs.github.com/en/webhooks/webhook-events-and-payloads",
+        "https://linear.app/developers/webhooks",
+        ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:202",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:612",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:9",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:60"
+      ]
+    },
+    {
+      "id": "finding-4-5-an-event-that-arrives-while-its-bot-is-paused-or-held-is-lost-by-design-the-drai",
+      "text": "An event that arrives while its bot is paused or held is lost by design. The drain quarantines a request for a paused bot or a bot held by an open question, and it \"is not replayed when the pause lifts or the question is answered\". The seen marker written at enqueue also makes a provider redelivery of that event a duplicate. An event intake must still answer 2xx in that state, or ClickUp counts a failure and moves toward suspension, which is the behaviour OpenBot names when a disabled trigger \"acknowledges deliveries and never starts a run\". The lost events are visible only as quarantine reason files, so status and the doctor are where a user would learn of them. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:9] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:150] [SOURCE: specs/system-skilled-bots/context/OpenBot-main/app/src/lib/api/generated/model/goalTrigger.ts:18] [SOURCE: https://developer.clickup.com/docs/webhookhealth]",
+      "addedAtIteration": 4,
+      "sources": [
+        "https://developer.clickup.com/reference/createwebhook",
+        "https://developer.clickup.com/docs/webhooktaskpayloads",
+        "https://developer.clickup.com/reference/gettasks",
+        "https://developer.clickup.com/docs/rate-limits",
+        "https://docs.github.com/en/webhooks/webhook-events-and-payloads",
+        "https://linear.app/developers/webhooks",
+        ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:202",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:612",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:9",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:60"
+      ]
+    },
+    {
+      "id": "finding-4-6-github-puts-the-event-name-and-identity-in-headers-not-the-body-x-github-event-x",
+      "text": "GitHub puts the event name and identity in headers, not the body: `X-GitHub-Event`, `X-GitHub-Hook-ID` and `X-GitHub-Delivery`, and it caps a payload at 25 MB. The runtime's existing listener caps a body at 2 MB. A shared intake therefore needs a per-provider body limit and an adapter that can take the event name from a header (GitHub) or from the body (ClickUp `event`, Linear `type` and `action`). OpenBot names GitHub events the same way, header plus the payload's `action`. [SOURCE: https://docs.github.com/en/webhooks/webhook-events-and-payloads] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:60] [SOURCE: specs/system-skilled-bots/context/OpenBot-main/app/src/lib/routines/events.ts:22]",
+      "addedAtIteration": 4,
+      "sources": [
+        "https://developer.clickup.com/reference/createwebhook",
+        "https://developer.clickup.com/docs/webhooktaskpayloads",
+        "https://developer.clickup.com/reference/gettasks",
+        "https://developer.clickup.com/docs/rate-limits",
+        "https://docs.github.com/en/webhooks/webhook-events-and-payloads",
+        "https://linear.app/developers/webhooks",
+        ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:202",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:612",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:9",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:60"
+      ]
+    },
+    {
+      "id": "finding-4-4-iteration-2-s-open-check-is-settled-and-it-limits-the-polling-recipe-a-precheck-",
+      "text": "Iteration 2's open check is settled, and it limits the polling recipe. A precheck does not see vault secrets. It runs with `commonEnv`, documented as \"what a precheck command may see, so a precheck never gets more than a child would\", and that set is only the keys every executor kind admits, whose values are \"paths, locales and user names, not secrets\". The run's secret check comes after the precheck in the runner's fixed order. So a precheck cannot call ClickUp with a vault-held token. The zero-code polling recipe must either read the token from somewhere the precheck can see, which works against the vault, or move the status query into the bot's own run, which spends a model run on every empty poll. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:219] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:202] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:612] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:6]",
+      "addedAtIteration": 4,
+      "sources": [
+        "https://developer.clickup.com/reference/createwebhook",
+        "https://developer.clickup.com/docs/webhooktaskpayloads",
+        "https://developer.clickup.com/reference/gettasks",
+        "https://developer.clickup.com/docs/rate-limits",
+        "https://docs.github.com/en/webhooks/webhook-events-and-payloads",
+        "https://linear.app/developers/webhooks",
+        ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:202",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:612",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:9",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:60"
+      ]
+    },
+    {
+      "id": "finding-4-7-linear-scopes-a-webhook-to-one-team-or-to-all-public-teams-and-to-chosen-resourc",
+      "text": "Linear scopes a webhook to one team or to all public teams and to chosen `resourceTypes`, set through the `webhookCreate` mutation, and an update payload carries `action`, `type` and `updatedFrom` with the previous values of the changed properties. A Linear status move is thus type `Issue`, action `update`, with the state present in `updatedFrom`, a two-field test where ClickUp needs one. [SOURCE: https://linear.app/developers/webhooks]",
+      "addedAtIteration": 4,
+      "sources": [
+        "https://developer.clickup.com/reference/createwebhook",
+        "https://developer.clickup.com/docs/webhooktaskpayloads",
+        "https://developer.clickup.com/reference/gettasks",
+        "https://developer.clickup.com/docs/rate-limits",
+        "https://docs.github.com/en/webhooks/webhook-events-and-payloads",
+        "https://linear.app/developers/webhooks",
+        ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:202",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:612",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:9",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:60"
+      ]
+    },
+    {
+      "id": "finding-4-8-put-together-the-provider-adapter-is-a-five-row-table-per-provider-and-nothing-m",
+      "text": "Put together, the provider adapter is a five-row table per provider and nothing more: where the event name is read, how the event id is built, which header holds the signature and in which encoding, whether a signed timestamp exists with its tolerance, and the body limit. ClickUp: body `event`, `<webhook_id>:<history_item_id>`, `X-Signature` hex, none, small. GitHub: header `X-GitHub-Event` plus body `action`, `X-GitHub-Delivery`, `X-Hub-Signature-256` with a `sha256=` prefix, none, 25 MB. Linear: body `type` and `action`, `Linear-Delivery`, `Linear-Signature` hex, `webhookTimestamp` within 60 seconds, small. A table of data is cheaper to test and to check from the doctor than three code paths. [INFERENCE: based on findings 1, 2, 6 and 7 and iteration 1 findings 1 to 5]",
+      "addedAtIteration": 4,
+      "sources": [
+        "https://developer.clickup.com/reference/createwebhook",
+        "https://developer.clickup.com/docs/webhooktaskpayloads",
+        "https://developer.clickup.com/reference/gettasks",
+        "https://developer.clickup.com/docs/rate-limits",
+        "https://docs.github.com/en/webhooks/webhook-events-and-payloads",
+        "https://linear.app/developers/webhooks",
+        ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:202",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:612",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:9",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:60"
+      ]
+    },
+    {
+      "id": "finding-4-3-the-polling-leg-is-cheap-but-has-no-event-id-get-tasks-filters-a-list-by-statuse",
+      "text": "The polling leg is cheap but has no event id. Get Tasks filters a List by `statuses[]` and by `date_updated_gt` in Unix milliseconds and returns 100 tasks per page, and the rate limit is 100 requests per minute per token on the Free Forever, Unlimited and Business plans. One poll of one List every 15 minutes is far inside that. A polled task has no `history_item_id`, though, so a status move seen by both the webhook and the poller gets two different keys (`<webhook_id>:<history_item_id>` and whatever the poller derives) and would run twice. The two legs need one shared key built from fields both can see, and which task field identifies one entry into a status was not settled this iteration. [SOURCE: https://developer.clickup.com/reference/gettasks] [SOURCE: https://developer.clickup.com/docs/rate-limits] [INFERENCE: the key mismatch follows from finding 2 and .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:117]",
+      "addedAtIteration": 4,
+      "sources": [
+        "https://developer.clickup.com/reference/createwebhook",
+        "https://developer.clickup.com/docs/webhooktaskpayloads",
+        "https://developer.clickup.com/reference/gettasks",
+        "https://developer.clickup.com/docs/rate-limits",
+        "https://docs.github.com/en/webhooks/webhook-events-and-payloads",
+        "https://linear.app/developers/webhooks",
+        ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:202",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:612",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:9",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:60"
+      ]
+    },
+    {
+      "id": "finding-4-2-the-status-move-payload-gives-the-filter-its-exact-fields-a-taskstatusupdated-bo",
+      "text": "The status-move payload gives the filter its exact fields. A `taskStatusUpdated` body carries `task_id`, `webhook_id` and `history_items`, where the item has `field: \"status\"`, `before.status` and `after.status` as the status names (the example shows `null` to `\"to do\"`) and its own `id` and `date`. ClickUp also sends `taskStatusUpdated` when a task is created. The worked-case filter is therefore: event equals `taskStatusUpdated` and `history_items.0.after.status` equals the workspace's code review status name. OpenBot's filter shape, event types plus one dotted path that must equal a value with up to eight segments of letters, digits, underscore or hyphen, expresses this without extension. [SOURCE: https://developer.clickup.com/docs/webhooktaskpayloads] [SOURCE: specs/system-skilled-bots/context/OpenBot-main/app/src/lib/api/generated/model/goalTriggerFilterField.ts:11] [INFERENCE: a numeric segment such as 0 matches the path pattern]",
+      "addedAtIteration": 4,
+      "sources": [
+        "https://developer.clickup.com/reference/createwebhook",
+        "https://developer.clickup.com/docs/webhooktaskpayloads",
+        "https://developer.clickup.com/reference/gettasks",
+        "https://developer.clickup.com/docs/rate-limits",
+        "https://docs.github.com/en/webhooks/webhook-events-and-payloads",
+        "https://linear.app/developers/webhooks",
+        ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:202",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:612",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:9",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:60"
+      ]
+    },
+    {
+      "id": "finding-5-6-doctor-bots-cannot-see-a-recipe-the-checker-reads-only-checkout-bots-folder-bot-",
+      "text": "`/doctor:bots` cannot see a recipe. The checker reads only `<checkout>/bots/<folder>/BOT.md`, imports the runtime's own predicates so \"it cannot pass a file the runtime would refuse\", and holds 31 hard invariants and no advisory one. A recipe file under the hub's `assets/` is never scanned, and a recipe that still holds a placeholder id would fail the id pattern if it were. A gallery therefore needs its own gate: instantiate each recipe with sample parameters into a scratch checkout and run the checker on it, which fits the existing fixtures layout of one folder per case beside `clean`. [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:6] [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:79] [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:164] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:278]",
+      "addedAtIteration": 5,
+      "sources": [
+        "https://code.claude.com/docs/en/routines",
+        "https://docs.crewai.com/en/concepts/flows",
+        ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs:6",
+        ".skilled/skills/system-skilled-bots/mode-registry.json:23",
+        ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:345",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1393",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts:155",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:32"
+      ]
+    },
+    {
+      "id": "finding-5-8-a-recipe-gallery-fits-the-author-mode-as-registered-an-event-intake-does-not-the",
+      "text": "A recipe gallery fits the author mode as registered; an event intake does not. The author mode is a `template-scaffold` backend allowed Read, Write, Edit, Grep and Glob with Bash and Task forbidden, which is enough to copy recipe files and fill parameters. Storing a secret, installing a schedule or registering a webhook needs the `bots.cjs` allowlist the run and schedule modes hold. So authoring a workflow from a recipe ends in a printed list of operator commands, the way `/bots:author` already ends by naming `/doctor:bots`, and never runs them. [SOURCE: .skilled/skills/system-skilled-bots/mode-registry.json:23] [SOURCE: .skilled/skills/system-skilled-bots/mode-registry.json:36] [SOURCE: .skilled/commands/bots/author.md:21]",
+      "addedAtIteration": 5,
+      "sources": [
+        "https://code.claude.com/docs/en/routines",
+        "https://docs.crewai.com/en/concepts/flows",
+        ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs:6",
+        ".skilled/skills/system-skilled-bots/mode-registry.json:23",
+        ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:345",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1393",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts:155",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:32"
+      ]
+    },
+    {
+      "id": "finding-5-4-bot-md-already-has-the-several-starts-shape-and-uses-only-its-first-entry-a-rout",
+      "text": "BOT.md already has the \"several starts\" shape and uses only its first entry. A routine's `starts` is a list, but \"the first start is the only source of the trigger\" and the checker fails a definition on `routine-starts-multiple` and `routine-starts-multiple-cron`. An event start beside a cron start in one routine is exactly the webhook leg plus the polling reconcile leg of iteration 1, so the routine block is the natural home for an event trigger, and it is where the multiple-starts rule would have to be relaxed. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/routine.ts:155] [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:40] [SOURCE: .skilled/skills/system-skilled-bots/assets/bot-template.txt:9]",
+      "addedAtIteration": 5,
+      "sources": [
+        "https://code.claude.com/docs/en/routines",
+        "https://docs.crewai.com/en/concepts/flows",
+        ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs:6",
+        ".skilled/skills/system-skilled-bots/mode-registry.json:23",
+        ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:345",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1393",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts:155",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:32"
+      ]
+    },
+    {
+      "id": "finding-5-3-claude-code-s-scheduled-tasks-are-one-saved-configuration-with-several-starts-a-",
+      "text": "Claude Code's scheduled tasks are one saved configuration with several starts: a schedule, an API endpoint fired by HTTP POST with a per-task bearer token shown once, and GitHub events narrowed by filters that must all match. Each event starts an independent session, and events beyond an hourly cap are dropped. The doc describes no task that starts another task; composition is left to outside callers such as a deploy pipeline. [SOURCE: https://code.claude.com/docs/en/routines]",
+      "addedAtIteration": 5,
+      "sources": [
+        "https://code.claude.com/docs/en/routines",
+        "https://docs.crewai.com/en/concepts/flows",
+        ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs:6",
+        ".skilled/skills/system-skilled-bots/mode-registry.json:23",
+        ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:345",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1393",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts:155",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:32"
+      ]
+    },
+    {
+      "id": "finding-5-5-crewai-flows-compose-the-same-way-as-temporal-and-github-actions-start-methods-b",
+      "text": "CrewAI Flows compose the same way as Temporal and GitHub Actions: `@start()` methods begin a flow, a `@listen()` method runs when the method it names emits output and receives that output as an argument, and a flow instance holds shared state under a unique id. The flow object passes results between steps; steps do not message each other. A skilled bots chain run with its own id, with the runtime rendering each step's reference into the next request prompt, is the same pattern. [SOURCE: https://docs.crewai.com/en/concepts/flows] [INFERENCE: mapping to a chain run id is this lineage's design, based on iteration 3 finding 6]",
+      "addedAtIteration": 5,
+      "sources": [
+        "https://code.claude.com/docs/en/routines",
+        "https://docs.crewai.com/en/concepts/flows",
+        ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs:6",
+        ".skilled/skills/system-skilled-bots/mode-registry.json:23",
+        ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:345",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1393",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts:155",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:32"
+      ]
+    },
+    {
+      "id": "finding-5-7-every-invariant-the-checker-holds-is-about-one-definition-or-the-repository-conf",
+      "text": "Every invariant the checker holds is about one definition or the repository config; the only cross-bot one is `duplicate-id`. Recipes and chains add cross-file facts nothing checks today: a chain step names a bot that exists and is enabled, a chain is acyclic and inside its step cap, an event start names a provider the intake has an adapter for, and a recipe's origin comment names a recipe the tree still ships. The empty advisory list is the place for the soft ones, such as quarantined events waiting or a seen folder past a size. [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:40] [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:75] [INFERENCE: the cross-file checks follow from iteration 3 finding 8 and iteration 4 finding 5]",
+      "addedAtIteration": 5,
+      "sources": [
+        "https://code.claude.com/docs/en/routines",
+        "https://docs.crewai.com/en/concepts/flows",
+        ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs:6",
+        ".skilled/skills/system-skilled-bots/mode-registry.json:23",
+        ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:345",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1393",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts:155",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:32"
+      ]
+    },
+    {
+      "id": "finding-5-2-that-channel-does-not-mark-its-content-as-untrusted-claude-code-s-scheduled-task",
+      "text": "That channel does not mark its content as untrusted. Claude Code's scheduled tasks do: text sent to a task's API trigger arrives wrapped in a `<routine-fire-payload>` block that labels it untrusted data, and the saved prompt must opt in to acting on it, because \"anyone holding the bearer token can send `text`\". A ClickUp task name or comment is text anyone with task access can write, so event text rendered into a request prompt needs the same wrapper, and the safer default is to render only allow-listed fields (task id, status, URL) and let the bot fetch the rest through its own connector. [SOURCE: https://code.claude.com/docs/en/routines] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:345] [INFERENCE: the header names the source of the text but gives the model no trust instruction]",
+      "addedAtIteration": 5,
+      "sources": [
+        "https://code.claude.com/docs/en/routines",
+        "https://docs.crewai.com/en/concepts/flows",
+        ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs:6",
+        ".skilled/skills/system-skilled-bots/mode-registry.json:23",
+        ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:345",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1393",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts:155",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:32"
+      ]
+    },
+    {
+      "id": "finding-5-9-the-code-review-recipe-s-parameter-list-follows-from-the-template-s-own-limits-a",
+      "text": "The code review recipe's parameter list follows from the template's own limits. A bot declares one vault secret, so the bot holds the ClickUp token and the webhook signing secret must belong to the intake, not to the bot. Only three executor kinds can write and the rest need `sandbox: read-only`, so the reviewer recipe defaults to a read-only executor and only the fixer step asks for a write-capable one. The parameters to ask for are: bot id, ClickUp List id, status name, secret name, executor kind and delivery target. [SOURCE: .skilled/skills/system-skilled-bots/assets/bot-template.txt:32] [SOURCE: .skilled/skills/system-skilled-bots/assets/bot-template.txt:17] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:63]",
+      "addedAtIteration": 5,
+      "sources": [
+        "https://code.claude.com/docs/en/routines",
+        "https://docs.crewai.com/en/concepts/flows",
+        ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs:6",
+        ".skilled/skills/system-skilled-bots/mode-registry.json:23",
+        ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:345",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1393",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts:155",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:32"
+      ]
+    },
+    {
+      "id": "finding-5-1-the-hand-off-channel-a-chain-or-an-event-needs-already-exists-and-is-bounded-a-q",
+      "text": "The hand-off channel a chain or an event needs already exists and is bounded. A queued request's `prompt` is appended to the dispatched prompt under the header \"--- Request prompt: added by the queued request that started this run ---\", it is scanned for secret literals with the body and memory (a hit refuses the run as `body-secret`), and the whole composed prompt may hold at most 32,000 characters. So an event's facts or a prior step's result can reach the next run with no new field, and the cap means a step should hand over a reference (task id, run id, file path, URL) and not content. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:345] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:348] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1393]",
+      "addedAtIteration": 5,
+      "sources": [
+        "https://code.claude.com/docs/en/routines",
+        "https://docs.crewai.com/en/concepts/flows",
+        ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs:6",
+        ".skilled/skills/system-skilled-bots/mode-registry.json:23",
+        ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:345",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1393",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts:155",
+        ".skilled/skills/system-skilled-bots/assets/bot-template.txt:32"
+      ]
+    }
+  ],
+  "ruledOutDirections": [
+    {
+      "id": "ruled-out-4e0b54df7eab",
+      "text": "A poller bot that enqueues the reviewer bot: the child-write bar refuses `enqueue` inside a bot run.",
+      "contentHash": "4e0b54df7eab",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-eb7de29dde3c",
+      "text": "A replay window by timestamp as the only replay defence: ClickUp and GitHub put no signed timestamp in the delivery, so only Linear supports it.",
+      "contentHash": "eb7de29dde3c",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-ccf0d3942941",
+      "text": "None promoted. The OpenBot server source for trigger intake (`server/src/responsibilities`) is named by a comment but is not in the checked-in tree, so the signature and dedup code of OpenBot itself could not be read. [SOURCE: specs/system-skilled-bots/context/OpenBot-main/app/src/lib/routines/events.ts:22]",
+      "contentHash": "ccf0d3942941",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-41686c0b1663",
+      "text": "A hosted recipe library with a search API, as n8n's `N8N_TEMPLATES_HOST`: a file-defined product with six recipes needs a folder listing, not a service.",
+      "contentHash": "41686c0b1663",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-2eec58560e9c",
+      "text": "A pinned-reference recipe model (a BOT.md that points at a recipe ref): an unattended run only runs an approved definition hash, so a reference that moves would break approval, and the parser has no include mechanism.",
+      "contentHash": "2eec58560e9c",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-007fdb0d494f",
+      "text": "None.",
+      "contentHash": "007fdb0d494f",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-f4b6f8b45976",
+      "text": "\"Agent schedulers\" as a web source: no single product doc was fetched for it this iteration; OpenBot's handoff design in the context tree stood in as the agent-scheduler comparison.",
+      "contentHash": "f4b6f8b45976",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-eb2a48c3665f",
+      "text": "A chain file a bot can edit without re-approval: it would let a bot pick its successor.",
+      "contentHash": "eb2a48c3665f",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-a8b0c08dad77",
+      "text": "Bot-to-bot messaging with depth caps, as OpenBot's `message_bot`: it is the thing the child-write bar forbids, and OpenBot's own doc names its cost.",
+      "contentHash": "a8b0c08dad77",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-ad4532cbee06",
+      "text": "Chaining through a bot's commit and the post-commit hook: the hook's `enqueue` is refused inside a run.",
+      "contentHash": "ad4532cbee06",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-efa424edaf9a",
+      "text": "A precheck that calls ClickUp with a vault secret: the precheck environment holds no secret.",
+      "contentHash": "efa424edaf9a",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-a1fa8d544150",
+      "text": "Source IP allowlisting for ClickUp deliveries: ClickUp has no dedicated webhook address.",
+      "contentHash": "a1fa8d544150",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-5a653ffe5d71",
+      "text": "The zero-code polling recipe as first described in iteration 2. It stays possible only with a token outside the vault or with the query inside the bot's run.",
+      "contentHash": "5a653ffe5d71",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-ed7c2a2a78a1",
+      "text": "Carrying a prior step's full answer in the request prompt: the 32,000 character composed-prompt cap and the secret scan make a reference the safe hand-off.",
+      "contentHash": "ed7c2a2a78a1",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-b0ad982f80cd",
+      "text": "Checking recipes with `/doctor:bots` as it is: it scans only the repository's `bots/` folder.",
+      "contentHash": "b0ad982f80cd",
+      "addedAtIteration": 5
+    }
+  ],
+  "rejectedPatterns": [],
+  "rejectedPatternIndex": {
+    "maxEntries": 100,
+    "fuzzyThreshold": 0.85,
+    "entries": []
+  },
+  "rejectedPatternWarnings": [],
+  "suppressedCandidates": [],
+  "minIdeaObservations": 2,
+  "observedIdeas": [],
+  "promotedIdeas": [],
+  "suppressedIdeas": [],
+  "blockedStopHistory": [],
+  "graphConvergenceScore": 0,
+  "graphDecision": null,
+  "graphBlockers": [],
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": "",
+    "activePivotId": null,
+    "activeSourceIteration": null
+  },
+  "metrics": {
+    "iterationsCompleted": 5,
+    "openQuestions": 0,
+    "resolvedQuestions": 3,
+    "carriedForwardOpenQuestions": 0,
+    "keyFindings": 47,
+    "sourceFindings": 47,
+    "rejectedPatterns": 0,
+    "suppressedCandidates": 0,
+    "observedIdeas": 0,
+    "promotedIdeas": 0,
+    "suppressedIdeas": 0,
+    "convergenceScore": 0.83,
+    "coverageBySources": {
+      "code": 32,
+      "code.claude.com": 1,
+      "developer.clickup.com": 7,
+      "docs.crewai.com": 1,
+      "docs.github.com": 9,
+      "docs.n8n.io": 2,
+      "docs.temporal.io": 3,
+      "docs.zapier.com": 1,
+      "help.zapier.com": 1,
+      "linear.app": 1
+    },
+    "completedPivots": 0,
+    "failedPivots": 0,
+    "pivotOverrides": 0
+  },
+  "frontier": {
+    "nodes": [
+      {
+        "nodeId": "F-1-002",
+        "parentId": "root",
+        "depth": 1,
+        "scope": "web search on the ClickUp, GitHub and Linear webhook docs, specs/system-skilled-bots/context/OpenBot-main/docs/routines.md",
+        "question": "How do the ClickUp, GitHub and Linear webhook models deliver events, and how do they sign payloads, deduplicate deliveries and bound the replay window, so that a ClickUp task moving to a code review status can start a skilled bots run safely?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 1
+      },
+      {
+        "nodeId": "F-1-004",
+        "parentId": "root",
+        "depth": 1,
+        "scope": "web search on n8n, Zapier and GitHub Actions templates, .skilled/skills/system-skilled-bots/assets/bot-template.txt",
+        "question": "What workflow templates and recipe galleries do n8n, Zapier and GitHub Actions ship, how are they discovered, parameterised and versioned, and what would a skilled bots recipe gallery hold for its first release?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 2
+      },
+      {
+        "nodeId": "F-1-006",
+        "parentId": "root",
+        "depth": 1,
+        "scope": "web search on Temporal workflows, GitHub Actions job dependencies and agent schedulers, .skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts, specs/system-skilled-bots/context/OpenBot-main/docs/how-openbot-works.md",
+        "question": "How do Temporal, GitHub Actions and agent schedulers compose several steps or agents into one workflow, and how can skilled bots compose several bots into one loop while the child-write bar stays, so that the user or the runtime sequences the steps and a bot never starts, queues, schedules or answers another bot?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 3
+      }
+    ],
+    "stats": {
+      "total": 3,
+      "open": 0,
+      "active": 0,
+      "answered": 3,
+      "blocked": 0,
+      "exhausted": 0,
+      "abstained": 0,
+      "pruned": 0
+    },
+    "activeNodeId": null,
+    "budget": {
+      "depth1": {
+        "allotted": 2.5,
+        "spent": 3
+      },
+      "depth2": {
+        "allotted": 1.75,
+        "spent": 0
+      },
+      "depth3": {
+        "allotted": 2.5,
+        "spent": 0
+      }
+    }
+  },
+  "corruptionWarnings": [],
+  "inboxPath": "/Users/michelkerkmeester/worktrees/public/595-openbot-016-research-run/specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/002-workflow-triggers-and-authoring/research/lineages/fable/inbox.jsonl",
+  "inboxWarnings": [],
+  "status": "COMPLETE",
+  "advisoryEvents": [],
+  "strategyWarnings": []
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "conversationId": "hello",
+  "messages": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261125T210212Z-3f9a0c11",
+      "conversationId": "hello",
+      "botId": "hello",
+      "role": "human",
+      "text": "how is the CI cache key built?",
+      "at": "2026-11-25T21:02:12.000Z",
+      "runId": null,
+      "by": "ada"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261125T210214Z-5d7e2a90",
+      "conversationId": "hello",
+      "botId": "hello",
+      "role": "bot",
+      "text": "The cache key comes from the lockfile, so **two jobs** share it:\n\n- `lint` restores it first\n- `test` saves it after the run\n\n```rust\nfn cache_key(lock: &str) -> String {\n    let hash = blake3::hash(lock.as_bytes());\n    format!(\"deps-{}\", hash.to_hex())\n}\n```\n\nSee https://example.com/ci/cache for the run that wrote it.",
+      "at": "2026-11-25T21:03:40.000Z",
+      "runId": "20261125T210214Z-5d7e2a90",
+      "by": "bot"
+    }
+  ]
+}

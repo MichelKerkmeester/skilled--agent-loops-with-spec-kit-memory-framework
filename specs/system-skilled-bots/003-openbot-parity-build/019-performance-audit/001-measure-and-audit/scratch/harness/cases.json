@@ -1,0 +1,288 @@
+[
+  {
+    "id": "cli-help",
+    "surface": "runtime",
+    "kind": "oneshot",
+    "lock": true,
+    "timeoutMs": 60000,
+    "env": "runtime",
+    "setup": "world",
+    "cwd": "checkout",
+    "argv": ["{node}", "{bots}", "--help", "--repo", "{checkout}"],
+    "check": "exit-0",
+    "metrics": [
+      { "name": "wall", "unit": "ms" },
+      { "name": "max-rss", "unit": "MB" },
+      { "name": "cpu", "unit": "ms" }
+    ]
+  },
+  {
+    "id": "cli-status-json",
+    "surface": "runtime",
+    "kind": "oneshot",
+    "lock": true,
+    "timeoutMs": 120000,
+    "env": "runtime",
+    "setup": "world-seed-200",
+    "cwd": "checkout",
+    "argv": ["{node}", "{bots}", "status", "--json", "--repo", "{checkout}", "--skilled-tree", "{tree}"],
+    "check": "status-index",
+    "metrics": [
+      { "name": "wall", "unit": "ms" },
+      { "name": "max-rss", "unit": "MB" },
+      { "name": "cpu", "unit": "ms" }
+    ]
+  },
+  {
+    "id": "cli-drain-empty",
+    "surface": "runtime",
+    "kind": "oneshot",
+    "lock": true,
+    "timeoutMs": 120000,
+    "env": "runtime",
+    "setup": "world",
+    "cwd": "checkout",
+    "argv": ["{node}", "{bots}", "drain", "--repo", "{checkout}", "--skilled-tree", "{tree}"],
+    "check": "exit-0",
+    "metrics": [
+      { "name": "wall", "unit": "ms" },
+      { "name": "max-rss", "unit": "MB" },
+      { "name": "cpu", "unit": "ms" }
+    ]
+  },
+  {
+    "id": "bot-run-stub",
+    "surface": "runtime",
+    "kind": "oneshot",
+    "lock": true,
+    "timeoutMs": 180000,
+    "env": "runtime",
+    "setup": "world",
+    "cwd": "checkout",
+    "argv": ["{node}", "{bots}", "run", "manual-ok", "--repo", "{checkout}", "--skilled-tree", "{tree}"],
+    "check": "run-completed",
+    "metrics": [
+      { "name": "wall", "unit": "ms" },
+      { "name": "max-rss", "unit": "MB" },
+      { "name": "cpu", "unit": "ms" }
+    ]
+  },
+  {
+    "id": "queue-drain-10",
+    "surface": "runtime",
+    "kind": "oneshot",
+    "lock": true,
+    "timeoutMs": 600000,
+    "env": "runtime",
+    "setup": "world-queue-10",
+    "cwd": "checkout",
+    "argv": ["{node}", "{bots}", "drain", "--repo", "{checkout}", "--skilled-tree", "{tree}"],
+    "check": "drained-10",
+    "metrics": [
+      { "name": "wall", "unit": "ms" },
+      { "name": "max-rss", "unit": "MB" },
+      { "name": "cpu", "unit": "ms" }
+    ]
+  },
+  {
+    "id": "soak-intake-idle",
+    "surface": "jobs",
+    "kind": "soak",
+    "lock": true,
+    "timeoutMs": 120000,
+    "env": "runtime",
+    "setup": "world-intake-secret",
+    "cwd": "checkout",
+    "argv": ["{node}", "{bots}", "intake", "listen", "clickup", "--port", "{port}", "--repo", "{checkout}", "--skilled-tree", "{tree}"],
+    "check": "ready:listening on 127.0.0.1",
+    "metrics": [
+      { "name": "cpu-pct", "unit": "%" },
+      { "name": "rss", "unit": "MB" },
+      { "name": "rss-slope", "unit": "MB/h" },
+      { "name": "idle-wakeups", "unit": "per-s" },
+      { "name": "cpu-time", "unit": "ms" }
+    ]
+  },
+  {
+    "id": "soak-listener-idle",
+    "surface": "jobs",
+    "kind": "soak",
+    "lock": true,
+    "timeoutMs": 120000,
+    "env": "runtime",
+    "setup": "world-telegram-secret",
+    "cwd": "checkout",
+    "argv": ["{node}", "-e", "{listenerCode}", "telegram", "{bots}", "{checkout}", "{fixtures}", "{port}"],
+    "check": "ready:telegram ready",
+    "metrics": [
+      { "name": "cpu-pct", "unit": "%" },
+      { "name": "rss", "unit": "MB" },
+      { "name": "rss-slope", "unit": "MB/h" },
+      { "name": "idle-wakeups", "unit": "per-s" },
+      { "name": "cpu-time", "unit": "ms" }
+    ]
+  },
+  {
+    "id": "soak-listener-slack",
+    "surface": "jobs",
+    "kind": "soak",
+    "lock": true,
+    "timeoutMs": 120000,
+    "env": "runtime",
+    "setup": "world-slack-secrets",
+    "cwd": "checkout",
+    "argv": ["{node}", "-e", "{listenerCode}", "slack", "{bots}", "{checkout}", "{fixtures}", "{port}"],
+    "check": "ready:slack ready",
+    "metrics": [
+      { "name": "cpu-pct", "unit": "%" },
+      { "name": "rss", "unit": "MB" },
+      { "name": "rss-slope", "unit": "MB/h" },
+      { "name": "idle-wakeups", "unit": "per-s" },
+      { "name": "cpu-time", "unit": "ms" }
+    ]
+  },
+  {
+    "id": "soak-listener-whatsapp",
+    "surface": "jobs",
+    "kind": "soak",
+    "lock": true,
+    "timeoutMs": 120000,
+    "env": "runtime",
+    "setup": "world-whatsapp-secrets",
+    "cwd": "checkout",
+    "argv": ["{node}", "-e", "{listenerCode}", "whatsapp", "{bots}", "{checkout}", "{fixtures}", "{port}"],
+    "check": "ready:whatsapp listening on 127.0.0.1",
+    "metrics": [
+      { "name": "cpu-pct", "unit": "%" },
+      { "name": "rss", "unit": "MB" },
+      { "name": "rss-slope", "unit": "MB/h" },
+      { "name": "idle-wakeups", "unit": "per-s" },
+      { "name": "cpu-time", "unit": "ms" }
+    ]
+  },
+  {
+    "id": "ui-idle",
+    "surface": "screen",
+    "kind": "soak",
+    "lock": true,
+    "timeoutMs": 120000,
+    "env": "screen",
+    "setup": "screen-fixture",
+    "cwd": "out",
+    "argv": ["/usr/bin/python3", "{pty}", "--scenario", "idle", "--", "{screenBin}", "--repo", "{screenRepo}", "--skilled-tree", "{screenTree}"],
+    "check": "pty-ready",
+    "metrics": [
+      { "name": "ready", "unit": "ms", "compare": "baseline" },
+      { "name": "cpu-pct", "unit": "%" },
+      { "name": "rss", "unit": "MB" },
+      { "name": "rss-slope", "unit": "MB/h" },
+      { "name": "idle-wakeups", "unit": "per-s" },
+      { "name": "cpu-time", "unit": "ms" }
+    ]
+  },
+  {
+    "id": "ui-inbox-large",
+    "surface": "screen",
+    "kind": "oneshot",
+    "lock": true,
+    "timeoutMs": 120000,
+    "env": "screen",
+    "setup": "screen-inbox-5000",
+    "cwd": "out",
+    "argv": ["/usr/bin/python3", "{pty}", "--scenario", "inbox", "--hold", "5", "--", "{screenBin}", "--repo", "{screenRepo}", "--skilled-tree", "{screenTree}"],
+    "check": "pty-done",
+    "metrics": [
+      { "name": "first-frame", "unit": "ms" },
+      { "name": "max-rss", "unit": "MB" },
+      { "name": "cpu", "unit": "ms" }
+    ]
+  },
+  {
+    "id": "ui-redraw",
+    "surface": "screen",
+    "kind": "oneshot",
+    "lock": true,
+    "timeoutMs": 120000,
+    "env": "screen",
+    "setup": "screen-fixture",
+    "cwd": "out",
+    "argv": ["/usr/bin/python3", "{pty}", "--scenario", "redraw", "--keys", "200", "--rate", "20", "--", "{screenBin}", "--repo", "{screenRepo}", "--skilled-tree", "{screenTree}"],
+    "check": "pty-done",
+    "metrics": [
+      { "name": "cpu-per-key", "unit": "ms" },
+      { "name": "max-rss", "unit": "MB" }
+    ]
+  },
+  {
+    "id": "ui-dead-tty",
+    "surface": "screen",
+    "kind": "oneshot",
+    "lock": true,
+    "timeoutMs": 180000,
+    "env": "screen",
+    "setup": "screen-fixture",
+    "cwd": "out",
+    "argv": ["/usr/bin/python3", "{pty}", "--scenario", "dead-tty", "--after", "30", "--", "{screenBin}", "--repo", "{screenRepo}", "--skilled-tree", "{screenTree}"],
+    "check": "pty-done",
+    "metrics": [
+      { "name": "exit-after-close", "unit": "s" },
+      { "name": "exited", "unit": "count" },
+      { "name": "cpu-after-close", "unit": "ms" }
+    ]
+  },
+  {
+    "id": "npm-suite",
+    "surface": "suites",
+    "kind": "oneshot",
+    "lock": true,
+    "timeoutMs": 1800000,
+    "env": "suite",
+    "setup": "none",
+    "cwd": "runtime",
+    "argv": ["{nodeBin}/npm", "test", "--", "--reporter=json", "--outputFile={out}/vitest.json"],
+    "check": "vitest-suite",
+    "metrics": [
+      { "name": "wall", "unit": "ms" },
+      { "name": "max-rss", "unit": "MB" },
+      { "name": "cpu", "unit": "ms" },
+      { "name": "test-sum", "unit": "s" },
+      { "name": "timeouts", "unit": "count" },
+      { "name": "failed", "unit": "count" }
+    ]
+  },
+  {
+    "id": "cargo-suite",
+    "surface": "suites",
+    "kind": "oneshot",
+    "lock": true,
+    "timeoutMs": 1800000,
+    "env": "suite",
+    "setup": "none",
+    "cwd": "wt",
+    "argv": ["cargo", "test", "--frozen", "--manifest-path", "{wt}/.skilled/crates/bots-tui/Cargo.toml"],
+    "check": "exit-0",
+    "metrics": [
+      { "name": "wall", "unit": "ms" },
+      { "name": "max-rss", "unit": "MB" },
+      { "name": "cpu", "unit": "ms" }
+    ]
+  },
+  {
+    "id": "chain-file",
+    "surface": "suites",
+    "kind": "oneshot",
+    "lock": true,
+    "timeoutMs": 600000,
+    "env": "suite",
+    "setup": "none",
+    "cwd": "runtime",
+    "argv": ["{nodeBin}/npx", "vitest", "run", "tests/chain.vitest.ts", "--no-coverage", "--reporter=json", "--outputFile={out}/vitest.json"],
+    "check": "vitest-chain",
+    "metrics": [
+      { "name": "wall", "unit": "ms" },
+      { "name": "max-rss", "unit": "MB" },
+      { "name": "cpu", "unit": "ms" },
+      { "name": "case-duration", "unit": "ms" }
+    ]
+  }
+]

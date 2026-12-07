@@ -1,0 +1,19 @@
+{
+  "specFolder": "system-skilled-bots/004-continuous-improvement",
+  "description": "Continuous improvement loop for system-skilled-bots",
+  "keywords": [
+    "continuous",
+    "improvement",
+    "loop",
+    "system-skilled-bots"
+  ],
+  "lastUpdated": "2026-12-03T23:09:33.613Z",
+  "specId": "004",
+  "folderSlug": "continuous-improvement",
+  "parentChain": [
+    "system-skilled-bots"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

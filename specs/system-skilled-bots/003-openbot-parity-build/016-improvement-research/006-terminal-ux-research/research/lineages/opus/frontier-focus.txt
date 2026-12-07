@@ -1,0 +1,1 @@
+Ranking: turn the gaps of iterations 1 to 4 into a ranked list against operator value and effort, re-check each current-behaviour citation and the topic guards

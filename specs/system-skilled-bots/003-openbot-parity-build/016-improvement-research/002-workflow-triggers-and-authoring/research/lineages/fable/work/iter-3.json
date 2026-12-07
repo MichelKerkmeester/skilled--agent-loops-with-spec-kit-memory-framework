@@ -1,0 +1,42 @@
+{
+  "status": "complete",
+  "focus": "Frontier node F-1-006 (depth 1, scope web search on Temporal workflows, GitHub Actions job dependencies and agent schedulers, .skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts, specs/system-skilled-bots/context/OpenBot-main/docs/how-openbot-works.md): How do Temporal, GitHub Actions and agent schedulers compose several steps or agents into one workflow, and how can skilled bots compose several bots into one loop while the child-write bar stays, so that the user or the runtime sequences the steps and a bot never starts, queues, schedules or answers another bot?",
+  "newInfoRatio": 0.83,
+  "noveltyJustification": "6 of 9 findings are new and 3 (the child-write refusal, the precheck hand-off and the approved-hash rule) extend facts iterations 1 and 2 already recorded.",
+  "keyQuestions": ["How do Temporal, GitHub Actions and agent schedulers compose several steps or agents into one workflow, and how can skilled bots compose several bots into one loop while the child-write bar stays, so that the user or the runtime sequences the steps and a bot never starts, queues, schedules or answers another bot?"],
+  "answeredQuestions": ["How do Temporal, GitHub Actions and agent schedulers compose several steps or agents into one workflow, and how can skilled bots compose several bots into one loop while the child-write bar stays, so that the user or the runtime sequences the steps and a bot never starts, queues, schedules or answers another bot?"],
+  "focusTrack": "multi-bot-composition",
+  "edgeCase": "contradictory-evidence",
+  "toolsUsed": ["Read", "Bash", "Grep", "Write"],
+  "sourcesQueried": [
+    "https://docs.temporal.io/workflows",
+    "https://docs.temporal.io/child-workflows",
+    "https://docs.temporal.io/sending-messages",
+    "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs",
+    "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow",
+    "specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md:237",
+    ".skilled/bin/bots.cjs:2073",
+    ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:5",
+    ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:259",
+    ".skilled/skills/system-skilled-bots/runtime/lib/result-ledger.ts:5",
+    ".skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:97"
+  ],
+  "questionNode": {"id": "q-F-1-006", "label": "Multi-bot composition under the child-write bar"},
+  "findings": [
+    {"label": "GitHub Actions composes by declaration: jobs.<id>.needs names prerequisite jobs, a failed or skipped job skips its dependents, and the runner sequences so no job starts another.", "sources": ["https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs"]},
+    {"label": "GitHub Actions has its own child-write bar: events caused by a workflow's GITHUB_TOKEN do not create new workflow runs, to prevent recursive runs, with one exception that waits for a person's approval.", "sources": ["https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow"]},
+    {"label": "Temporal separates orchestrator from work: the Workflow Definition sequences the steps, each Activity result is recorded once in the Event History, child workflows have their own history and Parent Close Policy, and a single Workflow Definition is advised for bounded problems.", "sources": ["https://docs.temporal.io/workflows", "https://docs.temporal.io/child-workflows"]},
+    {"label": "Temporal allows workflow-to-workflow signals and OpenBot allows bot-to-bot message_bot with per-bot grants and depth and per-run caps because each hop is a whole agent turn; this is the model the child-write bar rejects.", "sources": ["https://docs.temporal.io/sending-messages", "specs/system-skilled-bots/context/OpenBot-main/docs/architecture.md"]},
+    {"label": "The child-write bar already closes every bot-to-bot chain path: ten write verbs including run, enqueue, drain, schedule and answer are refused under the run marker before any runtime work, and a commit made inside a run cannot chain because the post-commit leg is the refused enqueue verb.", "sources": [".skilled/bin/bots.cjs"]},
+    {"label": "The drain is the safe place for a chain step: it runs operator-side, routes a typed run outcome (completed with run id and redacted answer, failed, refused, awaiting-decision), and each run ends on one idempotent result event, so the drain can enqueue a next step keyed by the finished run id.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts", ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts", ".skilled/skills/system-skilled-bots/runtime/lib/result-ledger.ts"]},
+    {"label": "Three composition forms fit under the bar: operator sequencing with bots run and exit codes (works today), artifact hand-off through a cron bot's precheck (works today, needs a recipe) and a declared chain the drain follows on the needs model (needs code).", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/runner.ts", ".skilled/skills/system-skilled-bots/assets/bot-template.txt"]},
+    {"label": "A declared chain needs a new file kind or known key because bots/config.json and BOT.md refuse unknown keys, and it must fall under the operator-approved hash so a write-capable bot cannot edit the chain to pick its own successor.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts", ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts"]},
+    {"label": "A chain must be a bounded line or DAG: the review loop is review, fix, then stop until the next outside event, with a step cap and a refusal to re-enter a bot already in the chain's history, so nothing a bot does starts more bot work without an outside cause.", "sources": ["https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow", ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts"]}
+  ],
+  "ruledOut": [
+    {"direction": "Bot-to-bot messaging with depth caps", "reason": "It is what the child-write bar forbids, and OpenBot's own doc names its cost."},
+    {"direction": "Chaining through a bot's commit and the post-commit hook", "reason": "The hook's enqueue verb is refused inside a run."},
+    {"direction": "A chain file a bot can edit without re-approval", "reason": "It would let a bot choose its successor."}
+  ],
+  "proposals": []
+}

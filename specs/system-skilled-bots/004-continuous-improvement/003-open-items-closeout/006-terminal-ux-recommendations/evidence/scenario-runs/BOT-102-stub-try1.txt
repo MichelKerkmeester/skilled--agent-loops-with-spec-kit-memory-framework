@@ -1,0 +1,64 @@
+## Verdict: FAIL (variant `VARIANT=stub`, scenario BOT-102)
+
+The scenario's single `pb-note` run ended with `exit=0`, but neither the `new` mark nor `1 Activity (1)` ever appeared. I ran the scenario twice from fresh worlds: once with coarse captures (missed the frame), then a full rerun with 0.5 s captures (86 frames) that settles it.
+
+### Run facts
+- Both worlds were built by the scenario's own block unchanged (`cargo build --release --locked` printed `exit=0`, `Finished release profile ... in 0.79s`).
+- Fresh world 1: `world: /private/var/folders/3c/.../tmp.NJhD8FYBJl`, screen up at 140x40, exited cleanly.
+- Fresh world 2: `world: /private/var/folders/3c/.../tmp.kt082cLalT`, screen up at 140x40, exited cleanly.
+- No refusal anywhere: no exit 3, no `child-write-refused`, all `pbots` calls returned `exit=0`.
+
+### Turn 1: screen opens on `pb-chat` with nothing new: SEEN
+Tab bar (`turn-1.txt:1`):
+` bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                                    1 bot`
+Column (`turn-1.txt:3-4`):
+`▌ P  pb-chat                  │ ❯ hello`
+`▌    Run ended 3s ago         │   michelkerkmeester → pb-chat · now`
+The only string `new` in the whole frame is the footer keybind `Enter send · Ctrl+J new line ...`, not a column line.
+
+### Turn 2: a run ends while `pb-chat` is shown: SIDE SHELL SEEN, MARK AND COUNT NOT SEEN
+Second shell (`side.txt`), after `"$W/pbots" run pb-note; echo "exit=$?"`:
+`bots: pb-note run 20261205T173445Z-c4e375d4 completed`
+`exit=0`
+The `pb-note` row appeared in the column, with no mark, in frame `f15` (about 7 s after dispatch):
+`  P  pb-note                  │ ❯ hello`
+`     Run ended 6s ago         │   michelkerkmeester → pb-chat · now`
+with the tab bar unchanged at
+` bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                                   2 bots`
+Across all 86 frames (about 43 s at 0.5 s) no frame contains `Activity (` and no frame contains a bot line ending in `new │`. The same happened on world 1: `turn-2.txt` shows `  P  pb-note` / `     Run ended 15s ago` with tab bar `1 Activity` and 2 bots.
+
+### Turn 3: showing the bot clears the mark: VACUOUSLY TRUE, nothing to clear
+One `M-j` moved the caption to `pb-note` (`turn-3.txt:35`):
+`─────────────────────────────────────────────────────────────────────────────────────────────── pb-note ──`
+Column `▌ P  pb-note` has no `new`, tab bar `1 Activity` with no count. Since no mark was ever drawn, this turn did not demonstrate clearing.
+
+### Extra observation that isolates the cause
+In world 1, after the missed first run I ran `pb-note` a second time (still from the second shell, same screen). That run did mark. Frame `f12` of `scen-102-stub-run/frames`:
+` bots   1 Activity (1)   2 Inbox   3 Routines   4 Chat                                                                               2 bots`
+`  P  pb-note              new │ ❯ hello`
+and one `M-j` cleared both (`altj-1.txt:1,5`): tab bar `1 Activity` with no count, `▌ P  pb-note` with no `new`.
+
+So a bot's **second** run marks and clears; a bot's **first** run after the screen opens never marks.
+
+### Cause, from the implementation
+`src/state/attention.rs`:
+- `unseen()` returns `false` when `seen_runs` holds no entry for the bot: `match state.seen_runs.iter().find(...) { Some((_, seen)) => id > seen.as_str(), None => false }`.
+- `baseline_seen()` (doc: "Counts every bot's last run as seen the first time a status read names that bot") pushes an entry for every bot row the current read names, not only for the read that landed first.
+- The Turn 1 status read named only `pb-chat` (`1 bot` in the tab bar while the world held `Bots 2` people), because `pb-note` had no run yet. The read that first showed `pb-note` therefore baselined `pb-note`'s just-finished run as seen, and `unseen` then compared the run id to itself.
+
+Contract versus code disagree here, so this is a logic-sync for the packet owner: the scenario expects a bot's first finished run to read `new`, and the baseline swallow removes it.
+
+### Variant and model
+`VARIANT=stub`, so no model was named anywhere. The stub world wrote `runtime: {kind: cli-codex}` and resolved it to the fixture stand-in `codex` in `runtime/tests/fixtures/stub-executor`, with the CLI printing `[executor-audit] child stdout 10 bytes, not echoed`. There is no external-variant model to report.
+
+### Runner note (not a defect)
+`Ctrl+D` arms a 2 s hint (`EXIT_HINT_MS = 2_000` in `src/state/context.rs`, "Press twice to leave the screen"). Two presses more than 2 s apart never exit; two presses 0.3 s apart exited both screens cleanly.
+
+### Files in `$R` (`.../vibe-runs/c006/scen-102-stub-run`)
+`altj-1.txt` (3002 B), `block.sh` (3101 B), `final.txt` (623 B), `help.txt` (4779 B), `side.txt` (471 B), `turn-1.txt` (2572 B), `turn-2.txt` (2572 B), `frames/` (30 files).
+The instrumented rerun sits beside it in `scen-102-stub-run2`: `block.sh`, `final.txt`, `turn-1.txt`, `turn-2.txt`, `turn-3.txt`, `frames/` (86 files).
+
+### Cleanup
+Both tmux servers killed (`c006-102-stub`, `c006-102-stub2`), and both worlds removed with `clean-path.sh` (both returned 0, both paths now absent). I did not run the block's `rm -rf "$W"` line. I edited no repository file; the only writes are under `.skilled/skills/.state/vibe-runs/c006/`. The `M` entries in `git status` are other sessions' in-progress work, untouched by me.
+
+The one thing left for you: decide whether the packet fixes `baseline_seen`/`unseen` so a first finished run marks, or rewrites BOT-102's world to give `pb-note` a run before the screen opens.

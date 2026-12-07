@@ -1,0 +1,1 @@
+Second angle on frontier nodes F-1-004 and F-1-006: recipe shapes checked against the definition checker and the hub registry, and how a chain step hands a result to the next step without a bot answering a bot

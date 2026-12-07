@@ -1,0 +1,11 @@
+# setup: mkdir -p bots/digest
+# setup: printf -- '---\nid: digest\ntrigger: {kind: cron, expression: "0 2 * * *"}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\n---\nSummarize the commits merged since the last run.\n' > bots/digest/BOT.md
+$ bots schedule preview digest
+# ran: sbots schedule preview digest
+bots: digest fires daily 02:00 (0 2 * * *) in Europe/Amsterdam
+  2026-12-03 Thu 02:00
+  2026-12-04 Fri 02:00
+  2026-12-05 Sat 02:00
+  2026-12-06 Sun 02:00
+  2026-12-07 Mon 02:00
+exit=0

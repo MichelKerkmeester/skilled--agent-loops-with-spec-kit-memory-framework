@@ -1,0 +1,13 @@
+# setup: the pty test stands in because the worker had no usable pty
+$ bots ui --ascii
+# ran: cargo test --locked --manifest-path "$WT/.skilled/crates/bots-tui/Cargo.toml" --test pty_smoke
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running tests/pty_smoke.rs (/Users/michelkerkmeester/worktrees/public/596-openbot-017-guides-build/.skilled/crates/bots-tui/target/debug/deps/pty_smoke-9c3da498f2b497f1)
+
+running 2 tests
+test version_exits_cleanly_when_the_reader_is_gone ... ok
+test answers_one_item_in_a_pseudo_terminal ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+
+exit=0

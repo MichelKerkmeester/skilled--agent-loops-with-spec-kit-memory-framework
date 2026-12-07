@@ -1,0 +1,9 @@
+ 1  2 Inbox (2)  3  4
+───━━━━━━━━━━━━━────────
+ ❯ ● Ship the r… 7d ago
+     hello
+
+
+ Alt+1..4 tabs
+ ? help · Ctrl+D exit
+cursor 10 3 0

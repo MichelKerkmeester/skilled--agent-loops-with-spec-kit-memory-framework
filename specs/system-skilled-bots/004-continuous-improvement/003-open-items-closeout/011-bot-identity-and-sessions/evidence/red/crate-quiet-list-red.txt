@@ -1,0 +1,10 @@
+# A full run failed ui_32_an_orphaned_screen_keeps_running_after_ctrl_z in pty_smoke 5 of 6 times at HEAD and 0 of 6
+# at 741e5c3f4a9 (git archive, same load): the list read on transcript landing failed against the fake CLI
+# and its line replaced the Ctrl+Z notice. This test pins a quiet, once-only background list read.
+# 2026-12-06T08:18:58Z. command: cargo test --locked --test chat id_a_list_read_for_a_title
+test identity::id_a_list_read_for_a_title_fails_quietly_and_once ... FAILED
+thread 'identity::id_a_list_read_for_a_title_fails_quietly_and_once' (300827695) panicked at tests/chat/identity.rs:845:5:
+  left: Some("bots-ui: chat --list --json printed bot other, not hello")
+ right: Some("Ctrl+Z: no shell to suspend to")
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 191 filtered out; finished in 0.00s
+exit=101

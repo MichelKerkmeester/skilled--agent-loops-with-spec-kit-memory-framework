@@ -1,0 +1,40 @@
+ [1mbots[0m   [38;2;128;128;128m1[39m [38;2;128;128;128mActivity[39m   [38;2;128;128;128m2[39m [38;2;128;128;128mInbox[1m[39m (2)[0m   [38;2;128;128;128m3[39m [38;2;128;128;128mRoutines[39m   [38;2;128;128;128m4[39m [1mChat[0m                                                                               [38;2;128;128;128m4 bots[39m
+[38;2;128;128;128m──────────────────────────────┬────────────────[1m[39m━━━━━━━━[0m[38;2;128;128;128m─────────────────────────────────────────────────────────────────────────────────────
+[39m [38;2;128;128;128mBots 4[39m                       [38;2;128;128;128m│[39m [38;2;128;128;128ma[1m[39m────────────────────────────────────────────────────────────────────────────────────────────────────────[0m
+                              [38;2;128;128;128m│[39m  Enter send              Send the draft to the bot
+[1m▌[38;2;0;0;0m[48;2;179;219;244m A [0m archive                  [38;2;128;128;128m│[39m [38;2;168;168;168m[48;2;58;58;58m❯[39m[49mCtrl+J new line         Add a new line to the draft without sending it
+[1m▌[0m    [38;2;128;128;128mRun ended 9d ago[39m         [38;2;128;128;128m│[39m [38;2;128;128;128m [39mEsc leave               Stop typing and keep the draft
+                              [38;2;128;128;128m│[39m  ? every key             Open the list of keys while the message is empty; with text typed, ? is a letter
+ [1m[38;2;0;0;0m[48;2;179;219;244m D [0m digest[38;2;128;128;128m            9d ago[39m [38;2;128;128;128m│[39m •Ctrl+D exit             Press twice to leave the screen, the second press quits
+     [38;2;234;88;12m●[39m [38;2;128;128;128mWhich channel?[39m         [38;2;128;128;128m│[39m [38;2;128;128;128m [39mAlt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat, keeping the message
+                              [38;2;128;128;128m│[39m  Ctrl+F search           Search the transcript, then n and N to step
+ [1m[38;2;0;0;0m[48;2;179;219;244m H [0m hello[38;2;128;128;128m             9d ago[39m [38;2;128;128;128m│[39m [38;2;168;168;168m[48;2;58;58;58m❯[39m[49mCtrl+R search history   Search the lines sent before, newest first
+     [38;2;234;88;12m●[39m [38;2;128;128;128mShip the release?[39m      [38;2;128;128;128m│[39m [38;2;128;128;128m [39mCtrl+O transcript       Read the whole transcript full screen
+                              [38;2;128;128;128m│[39m  @ file                  At a word start, open a list of the folder's files and insert the chosen path
+ [1m[38;2;0;0;0m[48;2;179;219;244m N [0m nightly-report           [38;2;128;128;128m│[39m •type message            Type the message to the bot
+     [38;2;228;0;20m✗[39m [38;2;128;128;128mRun failed 9d ago[39m      [38;2;128;128;128m│[39m [38;2;128;128;128m [39m↑↓ history              Recall an older or newer sent line into the draft
+                              [38;2;128;128;128m│[39m  Bksp delete             Delete the character before the caret
+                              [38;2;128;128;128m│[39m  Ctrl+U clear            Clear the whole draft and keep it in the history
+                              [38;2;128;128;128m│[39m  Ctrl+S stash            Set the draft aside, and press again to bring it back
+                              [38;2;128;128;128m│[39m  Ctrl+G editor           Edit the draft in VISUAL or EDITOR and bring it back when the editor exits
+                              [38;2;128;128;128m│[39m  Shift+Enter new line    Add a new line to the draft without sending it
+                              [38;2;128;128;128m│[39m  Alt+Enter new line      Add a new line to the draft without sending it
+                              [38;2;128;128;128m│[39m  ←→ Home End move        Move the caret by a character, or to the start or end of the line
+                              [38;2;128;128;128m│[39m  Ctrl+A/E line ends      Move the caret to the start or the end of its line
+                              [38;2;128;128;128m│[39m  Ctrl+W delete word      Delete the word before the caret
+                              [38;2;128;128;128m│[39m  Ctrl+K delete to end    Delete from the caret to the end of the line
+                              [38;2;128;128;128m│[39m  Ctrl+Y put back         Put back the text the last Ctrl+K or Ctrl+W removed
+                              [38;2;128;128;128m│[39m  Alt+B/F word            Move the caret one word back or forward
+                              [38;2;128;128;128m│[39m  Alt+D delete next word  Delete the word after the caret
+                              [38;2;128;128;128m│[39m  Ctrl+C leave            Stop typing and keep the draft
+                              [38;2;128;128;128m│[39m  Ctrl+L redraw           Clear the terminal and draw the whole screen again
+                              [38;2;128;128;128m│[39m  Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
+                              [38;2;128;128;128m│[39m
+                              [38;2;128;128;128m│[39m  [1mTyping a message[0m
+                              [38;2;128;128;128m│[39m  Enter send              Send the draft to the bot
+                              [38;2;128;128;128m│[39m [38;2;128;128;128m─────────────────────────────────────────────────────────────────────────────────────────────── archive ──[39m
+                              [38;2;128;128;128m│[39m [1m❯[0m[38;2;128;128;128m   Message archive[39m
+                              [38;2;128;128;128m│[39m [38;2;128;128;128m──────────────────────────────────────────────────────────────────────────────────────────────────────────[39m
+
+ [38;2;128;128;128m↑↓ scroll · PgUp/PgDn page · Esc/? close
+[39m [38;2;128;128;128mCtrl+C close · Ctrl+D exit

@@ -1,7 +1,7 @@
 ---
 title: "BOT-048 -- Remember appends one line, lists it and forgets it by id"
 description: "This scenario proves that `bots remember` appends one five-field line to the shared file and prints its 1-based index, that `--bot` appends to that bot's file, that `--list` prints every entry with its counts and `--json` prints the seven-key object, that `--forget <entry-id>` removes the one entry with that 8-hex id while the later indices shift down, and that an id naming no entry is refused `memory-entry-unknown` with exit 2."
-version: 1.0.1.0
+version: 1.0.5.0
 ---
 
 # BOT-048 -- Remember appends one line, lists it and forgets it by id
@@ -12,7 +12,7 @@ This document is the execution contract for `BOT-048`. It names the verbs, the r
 
 ## 1. OVERVIEW
 
-The operator appends two facts, one to the shared file and one to a bot's own file. The list verb prints both with their id, type, date, actor, source and text, then the file path with its counts. The id is the first 8 hex characters of the SHA-256 of the stored line. The JSON form prints one object with seven keys. Each entry in it carries `id` beside `index`. The operator forgets the shared entry by the id the JSON names. A number in place of an id is refused, and so is an id that names no entry.
+The operator appends two facts, one to the shared file and one to a bot's own file. The list verb prints the file path with its counts as the header, then each entry with its id, type, date, actor, source and text. The id is the first 8 hex characters of the SHA-256 of the stored line. The JSON form prints one object with seven keys. Each entry in it carries `id` beside `index`. The operator forgets the shared entry by the id the JSON names. A number in place of an id is refused, and so is an id that names no entry.
 
 ### Why This Matters
 
@@ -38,7 +38,7 @@ A memory file the operator cannot read back is a file they cannot correct. A for
 
 - Prompt: `Remember two things for me, show me the list, then forget the first one and show me the list again.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **No model.** The remember verb writes a file and reads it back. No executor starts, so the shipped stub is only there to keep the helper uniform.
 
@@ -78,9 +78,9 @@ pbots remember --list; echo "exit=$?"
 # 7. Turn 6: a number in place of an id is refused, as is an id that names no entry.
 pbots remember --forget 1; echo "exit=$?"
 pbots remember --forget 0000beef; echo "exit=$?"
-# 8. Turn 7: read the raw file, which holds one line.
-cat "$W/state/local%2Fbots-playbook/memory/shared.md"
-wc -l < "$W/state/local%2Fbots-playbook/memory/shared.md"
+# 8. Turn 7: read the raw file, which is now empty.
+cat "$W/state/memory/shared.md"
+wc -l < "$W/state/memory/shared.md"
 # Last. Remove the throwaway world.
 rm -rf "$W" && unset -f pbots
 ```
@@ -95,8 +95,8 @@ rm -rf "$W" && unset -f pbots
 
 ### Turn 3 -- the list prints every field
 
-- Expected: the shared list prints one entry with its 8-hex id, type `general`, today's UTC date, the actor, the source `bots remember` and the text, then the file path with its entry and byte counts against the bounds.
-- Expected: the bot list prints one entry with type `feedback` and the same shape.
+- Expected: the shared list prints the file path with its entry and byte counts against the bounds as the header, then one entry line with its 8-hex id, type `general`, today's UTC date, the actor, the source `bots remember` and the text.
+- Expected: the bot list prints the same header shape, then one entry line with type `feedback`.
 
 ### Turn 4 -- the JSON object carries seven keys
 
@@ -107,7 +107,7 @@ rm -rf "$W" && unset -f pbots
 ### Turn 5 -- the forget takes the entry's id
 
 - Expected: `id:` prints the id Turn 4 printed, then a line naming that id as forgotten and `exit=0`.
-- Expected: the second list holds no entry, because the shared file held one.
+- Expected: the second list holds no entry, because the shared file held one, and its header carries `1 line skipped` because the emptied file is one empty line the parser cannot read.
 
 ### Turn 6 -- a number and an unknown id are refused
 
@@ -144,7 +144,7 @@ Both append lines with their exits, both list outputs, the JSON object with its 
 4. The JSON is a bare array: the writer prints the entries rather than the object. Read the `--json` branch and the seven keys.
 5. The forget removes the wrong entry or takes a number: the verb still reads a position. Read the forget branch and confirm it matches the first entry whose id the SHA-256 of its line gives.
 6. `--forget 1` or `--forget 0000beef` exits 0: the id check is missing. Read the argument check for `^[0-9a-f]{8}$` and then the lookup.
-7. A pipe in the text breaks the line: the reader splits on every delimiter. Read the split and confirm it takes the first four.
+7. A pipe in the text breaks the line: the reader splits on every delimiter. Read the split and confirm it takes the first four fields and reads the last part as a run field only when it is `run:<id>`.
 
 ---
 
@@ -161,11 +161,11 @@ Both append lines with their exits, both list outputs, the JSON object with its 
 
 | File | Role |
 |---|---|
-| `.skilled/bin/bots.cjs` | Owns the remember verb and its four flags |
-| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/memory.ts` | Owns the five-field form, the list and the forget |
+| `.skilled/bin/bots.cjs` | Owns the remember verb and its six flags |
+| `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/memory.ts` | Owns the five-field form and the optional run field, the list and the forget |
 | `.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts` | Names the memory folder under the identity |
 
-The shared append is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md:146]. The bot append is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md:147]. The list and its JSON object are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md:149]. The forget by id is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-005].
+The shared append is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md:148]. The bot append is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md:149]. The list and its JSON object are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md:151]. The forget by id is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-005].
 
 ---
 

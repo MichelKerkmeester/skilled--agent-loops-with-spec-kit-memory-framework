@@ -1,0 +1,124 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.PVJPgBFOK2
+bots: secret pb-token stored (file)
+exit=0
+pb-token file 2026-11-28T19:10:25.420Z 2026-11-28T19:10:25.420Z
+exit=0
+0
+bots: unknown option: --value
+usage: bots <verb> [id] [--repo <path>] [--skilled-tree <path>]
+
+verbs:
+  run <id> [--schedule-index <n>] [--as <name>]
+                 run one bot now, in the shared checkout or, for a worktree
+                 bot, in its own worktree; only the installed schedule passes
+                 --schedule-index, so the run records the slot it fired for
+  disable <id>   stop every run of a bot until enabled, and its installed schedule
+  enable <id>    lift a disable; for an installed schedule, recheck it and let it fire
+  pause <id>     hold a bot's runs after the lease until resumed
+  resume <id>    lift a pause (not the resume of a parked run)
+  inbox [--json] [--all]
+                 list open and expired needs-you items, each with the kind of
+                 action it approves, the rung that made the bot ask and the
+                 scope granted; --all adds the answered ones, --json prints one document
+  enqueue <id> --source <name> (--event-id <id> | --key <key>)
+                 [--prompt <text>] [--origin <text>] [--fired-slot <slot>]
+                 queue one run request; an event sent twice is a duplicate
+  enqueue --git-commit <sha>
+                 queue one request per bot with a git-hook trigger, when
+                 bots/config.json sets gitHookTrigger (the post-commit hook)
+  drain [--scheduled]
+                 claim every queued request once, run it, and route the outcome;
+                 --scheduled backs off after a setup fault (the drain job uses it)
+  schedule install <id> [--full-access]
+                 install a cron bot's schedule, held disabled until bots enable;
+                 the id drain installs this repository's queue-drain job
+                 --full-access lets a definition's danger-full-access sandbox run
+                 and needs a tty
+  schedule uninstall <id>
+                 remove a schedule and sweep this repository's orphaned ones
+  answer <item-id> <text> [--as <name>] [--scope once|deny]
+                 answer a needs-you item and queue the run that continues it, or
+                 confirm or reject a memory or skill proposal; --as records who answered
+                 and needs a tty unless it is you; --scope records what the
+                 answer grants, once or deny, and a NO with no --scope records
+                 deny; always and conversation are refused grant-scope-unsupported
+                 because no rule store lands
+  skill propose <run-id> [--name <skill-name>]
+                 write a draft SKILL.md and a proposal.json from one finished run
+                 into the state root and raise one review item to answer with
+                 confirm or reject; --name defaults to the run's bot id, and you
+                 move a confirmed draft into .skilled/skills/<name>/ yourself
+  chat <id> [--message <text> | --transcript [--json]] [--conversation <name>]
+                 talk to a bot: each message is one run, and its reply is the next
+                 line of the conversation file. With neither option it opens a loop
+                 that /exit or /quit leaves. --message - reads the text from stdin,
+                 and a message that starts with @<bot-id> goes to that bot
+  remember <fact> [--bot <id>] [--type <type>] [--as <name>]
+                 add one fact to the shared memory file, or with --bot to that
+                 bot's own; --type is user, general, feedback or reference
+  remember --list [--bot <id>] [--json]
+                 list the facts with their ids; --json prints one document
+  remember --forget <entry-id> [--bot <id>]
+                 remove the fact whose id --list printed
+  channel link <channel> [--secret <name>] [--as <name>]
+                 print a one-time code that a chat sends back to link itself to
+                 you, or with --as to a roster member, which needs a tty unless
+                 it is you; the channel is telegram, slack, signal or whatsapp and
+                 --secret names the vault secret it reads, the channel name by default
+  channel unlink <channel>
+                 switch a channel off and remove its linked chats
+  channel roster add <name> [--role owner|member]
+  channel roster remove <name>
+  channel roster list
+                 the only way to write operators.json, who may answer from a chat;
+                 --role defaults to member and an owner add replaces the owner
+  channel list [--json]
+                 each configured channel with its linked chats and queued sends,
+                 then one notApprover line per actor a chat refused; --json prints one document
+  channel send <channel> <conversation> <text>
+                 queue one test message to a linked chat and send it now
+  channel drain
+                 send every due queued message once; exits 1 when one failed or may
+                 have landed, and never resends a message that may have landed
+  channel listen <channel>
+                 run one transport until stopped: telegram, slack or terminal
+  secret set <name> [--store keychain|file]
+                 store one secret in the vault, read from a prompt with echo off,
+                 or one piped line, and never from an argument; --store picks
+                 the keychain or a 0600 file, the keychain by default when the host has one
+  secret list    print each stored name, its store and when it was set, never a value
+  secret forget <name>
+                 remove a secret from the vault and from both stores
+  status [--json] [--rebuild] [--all] [--unregister <owner/name>]
+                 show every installed bot, its last run and delivery, and open
+                 needs-you items, from the status index; --rebuild rebuilds the
+                 index from run records, --unregister hides an identity's rows
+                 and deletes nothing, --all shows hidden identities too
+  activity [--json]
+                 what every bot is doing, grouped: needs you, working, scheduled,
+                 done, stopped, failed and recurring, and --json prints one document
+  routines [--json]
+                 every bot with a routine block: its start, what it does, its
+                 outcome, the switch it reads as and its failure streak
+  ui [--ascii]   open the terminal screen; the binary is built from .skilled/crates/bots-tui
+                 with cargo build --release, NO_COLOR draws it without colour and
+                 --ascii draws plain ASCII glyphs
+
+exit codes: 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision
+
+approvals: a bot asks before an action in this order, and the first answer wins:
+  1. a kind of action: pay, credentials, delete, send, share or post
+  2. a rule, 3. auto-review, 4. extra vigilant
+rungs 2 to 4 are not implemented in this phase, because no store supplies them.
+exit=2
+bots: secret-empty: pb-empty
+exit=2
+bots: secret pb-token forgotten
+exit=0
+bots: secret pb-token was not held
+exit=0
+bots: no secrets stored
+exit=0
+bots: secret-no-input: pb-closed
+exit=2
+block exit=0

@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/002-status-signals",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/002-status-signals",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "status signals",
+      "phase 2 status signals",
+      "terminal status signals",
+      "status signals plan",
+      "phase 2 status signals plan",
+      "status signals tasks",
+      "status signals acceptance criteria",
+      "status signals goal",
+      "phase 2 status signals goal",
+      "status signals decision record",
+      "status signals implementation summary",
+      "phase 2 status signals summary"
+    ],
+    "key_topics": [
+      "status",
+      "signals",
+      "phase",
+      "terminal",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal",
+      "decision",
+      "record",
+      "implementation"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
+      ".skilled/crates/bots-tui/src/app.rs",
+      ".skilled/crates/bots-tui/src/event.rs",
+      ".skilled/crates/bots-tui/src/state.rs",
+      ".skilled/crates/bots-tui/src/notify_osc.rs",
+      ".skilled/crates/bots-tui/src/lib.rs",
+      ".skilled/crates/bots-tui/src/style/sheet.rs",
+      ".skilled/crates/bots-tui/src/style/look.rs",
+      ".skilled/crates/bots-tui/src/components/working_line.rs",
+      ".skilled/crates/bots-tui/src/components/status_line.rs",
+      ".skilled/crates/bots-tui/src/style/README.md",
+      ".skilled/crates/bots-tui/src/components/README.md",
+      ".skilled/crates/bots-tui/tests/panes.rs"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "THIRD_PARTY_NOTICES.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
+        "source": "derived"
+      },
+      {
+        "name": "app.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/app.rs",
+        "source": "derived"
+      },
+      {
+        "name": "event.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/event.rs",
+        "source": "derived"
+      },
+      {
+        "name": "state.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/state.rs",
+        "source": "derived"
+      },
+      {
+        "name": "notify_osc.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/notify_osc.rs",
+        "source": "derived"
+      },
+      {
+        "name": "lib.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/lib.rs",
+        "source": "derived"
+      },
+      {
+        "name": "sheet.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/style/sheet.rs",
+        "source": "derived"
+      },
+      {
+        "name": "look.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/style/look.rs",
+        "source": "derived"
+      },
+      {
+        "name": "working_line.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/components/working_line.rs",
+        "source": "derived"
+      },
+      {
+        "name": "status_line.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/components/status_line.rs",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/crates/bots-tui/src/style/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "panes.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/tests/panes.rs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The 016.006 research ranked 28 rows that bring the terminal app closer to Claude Code, its review ended `Final verdict: PASS`, and none is built",
+    "created_at": "2026-12-02T02:30:33Z",
+    "last_save_at": "2026-12-04T10:59:25.529Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:88c0274db10f2f967330a5a97f6361d732e4b3607ff4814e6784ec993f478b61",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "0df918206981198036a5b166baa59ac0613f9f65f2d7e8f842e752c776993d61",
+      "plan.md": "ab8c2e8e5de0a4faa6b4738cc46c4031aedcb83753b2414e41944bd1a243b1ef",
+      "tasks.md": "6567fcbda2377556e1ef17bc56ca972f3bbb3ce2bcf96936078ee544620a35e4",
+      "decision-record.md": "7915f13f631ab99bf2147b69df9462e0b2130c7cb6269a8d8f2df33624cea71d",
+      "implementation-summary.md": "d211359e66ea474b645d8eb71fef3fcff9aaec76c1e5b29fc7d4dd6aec214930"
+    },
+    "last_active_at": null
+  }
+}

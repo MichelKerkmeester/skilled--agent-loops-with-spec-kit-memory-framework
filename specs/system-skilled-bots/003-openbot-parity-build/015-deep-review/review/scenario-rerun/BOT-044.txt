@@ -1,0 +1,106 @@
+# scenario: .skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/inbox-pane-answers.md
+# started: 2026-11-29T14:40:14Z
+# ppid: 4850
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.rcowMxXYDl
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+     Running tests/answer_flow.rs (.skilled/crates/bots-tui/target/debug/deps/answer_flow-13150469812dbb89)
+
+running 24 tests
+test no_write::closed_input_writes_nothing ... ok
+test refusal::gone_item_disables_keys ... ok
+test no_write::ctrl_c_closes_overlay_and_writes_nothing ... ok
+test refusal::gone_class_refusal_moves_to_gone ... ok
+test no_write::blank_line_sends_nothing ... ok
+test support::flow_lands_the_reads ... ok
+test no_write::paste_never_answers ... ok
+test no_write::esc_closes_overlay_and_writes_nothing ... ok
+test refusal::expired_item_cannot_be_answered ... ok
+test no_write::typing_pauses_single_key_shortcuts ... ok
+test lock::reopen_while_in_flight_stays_locked ... ok
+test refusal::refusal_shows_stderr_and_keeps_item ... ok
+test no_write::unbound_key_writes_nothing ... ok
+test lock::refresh_while_sending_keeps_sending ... ok
+test refusal::item_busy_refusal_keeps_the_overlay ... ok
+test writes::dash_led_text_follows_the_terminator ... ok
+test writes::text_mode_accepts_a_leading_y ... ok
+test writes::review_reject_records_deny ... ok
+test writes::digit_picks_option_inside_overlay_only ... ok
+test lock::second_press_writes_nothing ... ok
+test writes::free_text_answer_writes_typed_line ... ok
+test writes::argv_is_exactly_answer_id_text_scope ... ok
+test quit::quit_does_not_wait_for_answer ... ok
+test quit::quit_starts_a_queued_answer_detached ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.89s
+
+exit=0
+/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-tui-it-99728-af-expired_item_cannot_be_answered/argv.log
+/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-tui-it-99728-af-gone_class_refusal_moves_to_gone/argv.log
+/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-tui-it-99728-af-gone_item_disables_keys/argv.log
+/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-tui-it-99728-af-item_busy_refusal_keeps_the_overlay/argv.log
+/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-tui-it-99728-af-refusal_shows_stderr_and_keeps_item/argv.log
+/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T//bots-tui-it-10800-af-digit-picks-option-inside-overlay-only/argv.log:6:answer --scope once --repo /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-tui-it-10800-af-digit-picks-option-inside-overlay-only -- 20261125T210504Z-3f9d2b11 chat
+/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T//bots-tui-it-10049-e2e-frame-27-120x40/argv.log:6:answer --scope once --repo /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-tui-it-10049-e2e-frame-27-120x40 -- 20261125T211204Z-7c1e9a40 approve
+/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T//bots-tui-it-10049-e2e-frame-27-80x24/argv.log:6:answer --scope once --repo /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-tui-it-10049-e2e-frame-27-80x24 -- 20261125T211204Z-7c1e9a40 approve
+/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T//bots-tui-it-10800-af-dash-led-text-follows-the-terminator/argv.log:6:answer --scope once --repo /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-tui-it-10800-af-dash-led-text-follows-the-terminator -- 20261125T211204Z-7c1e9a40 -1
+/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T//bots-tui-it-10800-af-argv-is-exactly-answer-id-text-scope-approve/argv.log:6:answer --scope once --repo /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-tui-it-10800-af-argv-is-exactly-answer-id-text-scope-approve -- 20261125T211204Z-7c1e9a40 approve
+/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T//bots-tui-it-10800-af-argv-is-exactly-answer-id-text-scope/argv.log:6:answer --scope deny --repo /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-tui-it-10800-af-argv-is-exactly-answer-id-text-scope -- 20261125T211204Z-7c1e9a40 deny
+/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T//bots-tui-it-10800-af-gone_class_refusal_moves_to_gone/argv.log:6:answer --scope once --repo /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-tui-it-10800-af-gone_class_refusal_moves_to_gone -- 20261125T211204Z-7c1e9a40 approve
+/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T//bots-tui-it-10800-af-refresh-while-sending-keeps-sending/argv.log:6:answer --scope once --repo /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-tui-it-10800-af-refresh-while-sending-keeps-sending -- 20261125T211204Z-7c1e9a40 approve
+/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T//bots-tui-it-10800-af-quit-starts-a-queued-answer-detached/argv.log:7:answer --scope once --repo /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-tui-it-10800-af-quit-starts-a-queued-answer-detached -- 20261125T211204Z-7c1e9a40 approve
+/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T//bots-tui-it-10800-af-quit-does-not-wait-for-answer/argv.log:6:answer --scope once --repo /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-tui-it-10800-af-quit-does-not-wait-for-answer -- 20261125T211204Z-7c1e9a40 approve
+/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T//bots-tui-it-10800-af-reopen-while-in-flight-stays-locked/argv.log:6:answer --scope once --repo /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-tui-it-10800-af-reopen-while-in-flight-stays-locked -- 20261125T211204Z-7c1e9a40 approve
+/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T//bots-tui-it-10800-af-review-reject-records-deny/argv.log:6:answer --scope once --repo /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-tui-it-10800-af-review-reject-records-deny -- 20261125T211304Z-5eed0001 reject
+/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T//bots-tui-it-10800-af-free-text-answer-writes-typed-line/argv.log:6:answer --scope once --repo /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-tui-it-10800-af-free-text-answer-writes-typed-line -- 20261125T211204Z-7c1e9a40 hold
+/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T//bots-tui-it-10800-af-refusal_shows_stderr_and_keeps_item/argv.log:6:answer --scope once --repo /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-tui-it-10800-af-refusal_shows_stderr_and_keeps_item -- 20261125T211204Z-7c1e9a40 approve
+/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T//bots-tui-it-10800-af-item_busy_refusal_keeps_the_overlay/argv.log:6:answer --scope once --repo /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-tui-it-10800-af-item_busy_refusal_keeps_the_overlay -- 20261125T211204Z-7c1e9a40 approve
+/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T//bots-tui-it-10800-af-item_busy_refusal_keeps_the_overlay/argv.log:7:answer --scope once --repo /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-tui-it-10800-af-item_busy_refusal_keeps_the_overlay -- 20261125T211204Z-7c1e9a40 approve
+/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T//bots-tui-it-10800-af-second-press-writes-nothing/argv.log:6:answer --scope once --repo /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-tui-it-10800-af-second-press-writes-nothing -- 20261125T211204Z-7c1e9a40 approve
+/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T//bots-tui-it-11286-af-argv-is-exactly-answer-id-text-scope-approve/argv.log:6:answer --scope once --repo /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-tui-it-11286-af-argv-is-exactly-answer-id-text-scope-approve -- 20261125T211204Z-7c1e9a40 approve
+/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T//bots-tui-it-11286-af-argv-is-exactly-answer-id-text-scope/argv.log:6:answer --scope deny --repo /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-tui-it-11286-af-argv-is-exactly-answer-id-text-scope -- 20261125T211204Z-7c1e9a40 deny
+/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T//bots-tui-it-10800-af-text-mode-accepts-a-leading-y/argv.log:6:answer --scope once --repo /var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/bots-tui-it-10800-af-text-mode-accepts-a-leading-y -- 20261125T211204Z-7c1e9a40 yes, after the freeze
+26:            assert_eq!(answers(fx), vec![answer_line(fx, "deny", HELLO, "deny")]);
+42:            assert_eq!(answers(fx), vec![answer_line(fx, "once", HELLO, "approve")]);
+68:            assert_eq!(answers(fx), vec![answer_line(fx, "once", DIGEST, "chat")]);
+86:        assert_eq!(answers(fx), vec![answer_line(fx, "once", HELLO, "hold")]);
+101:            vec![answer_line(fx, "once", HELLO, "yes, after the freeze")]
+118:            assert_eq!(answers(fx), vec![answer_line(fx, "once", HELLO, "-1")]);
+133:        assert_eq!(answers(fx), vec![answer_line(fx, "once", REVIEW, "reject")]);
+exit=1
+· pb-ask · working…
+[executor-audit] child stdout 128 bytes, not echoed
+pb-ask › needs you: Ship the release notes now or wait for review? (item 20261129T144034Z-86aa3486)
+bots: answer it with: bots answer 20261129T144034Z-86aa3486 <text>
+exit=5
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "20261129T144034Z-86aa3486",
+      "botId": "pb-ask",
+      "kind": null,
+      "question": "Ship the release notes now or wait for review?",
+      "state": "open",
+      "at": "2026-11-29T14:40:34.542Z",
+      "options": [
+        "ship now",
+        "wait for review"
+      ],
+      "createdAt": "2026-11-29T14:40:34.542Z",
+      "expiresAt": "2026-12-06T14:40:34.542Z",
+      "answer": null,
+      "grants": {
+        "kind": "post",
+        "action": "Ship the release notes now or wait for review?",
+        "rung": "kind",
+        "scope": null,
+        "grantedBy": null,
+        "grantedAt": null
+      }
+    }
+  ]
+}
+exit=0
+20261129T144034Z-86aa3486 | open | null
+# block-exit: 0
+# finished: 2026-11-29T14:40:35Z

@@ -1,0 +1,7 @@
+# setup: pbots run digest
+[executor-audit] child stdout 64 bytes, not echoed
+bots: digest run 20261202T172110Z-ba232942 is waiting on a decision: item 20261202T172110Z-ba232942. See bots inbox.
+$ bots answer <item-id> yes --scope always 2>&1 | head -n 1
+# ran: pbots answer 20261202T172110Z-ba232942 yes --scope always 2>&1 | head -n 1
+bots: grant-expiry-required
+exit=4

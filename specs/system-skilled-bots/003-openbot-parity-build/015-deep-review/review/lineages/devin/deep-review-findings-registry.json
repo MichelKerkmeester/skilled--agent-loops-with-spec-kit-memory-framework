@@ -1,0 +1,724 @@
+{
+  "sessionId": "fanout-devin-1795942815799-kltu0c",
+  "parentSessionId": null,
+  "generation": 1,
+  "lineageMode": "new",
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "converged",
+    "totalIterations": 6,
+    "timestamp": "2026-11-29T09:08:21.367Z"
+  },
+  "status": "COMPLETE",
+  "openFindings": [
+    {
+      "findingId": "R2-P1-001",
+      "severity": "P1",
+      "title": "The terminal roster contract is stated three ways, and the goal statement contradicts the code",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/goal.md",
+      "line": 47,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R3-P1-001",
+      "severity": "P1",
+      "title": "The module inventory opening sentence undercounts the folder by eighteen modules",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      "line": 15,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 3,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 3,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R3-P1-002",
+      "severity": "P1",
+      "title": "The FILES table omits two modules while listing a declaration file",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      "line": 47,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 3,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 3,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R3-P1-003",
+      "severity": "P1",
+      "title": "The runner row states a fixed order that is not the code fixed order",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      "line": 69,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 3,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 3,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R4-P1-001",
+      "severity": "P1",
+      "title": "The shipped bots channel unlink verb has no scenario anywhere in the playbook",
+      "file": ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
+      "line": 934,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "maintainability",
+      "firstSeen": 4,
+      "lastSeen": 4,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 4,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "maintainability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R5-P1-001",
+      "severity": "P1",
+      "title": "No scenario covers bots schedule install --full-access",
+      "file": ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
+      "line": 400,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 5,
+      "lastSeen": 5,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 5,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R5-P1-002",
+      "severity": "P1",
+      "title": "No scenario covers bots chat --conversation <name>",
+      "file": ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
+      "line": 464,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 5,
+      "lastSeen": 5,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 5,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R6-P1-001",
+      "severity": "P1",
+      "title": "The design mockups still describe the chat tab as a placeholder the crate no longer draws",
+      "file": ".skilled/crates/bots-tui/design/mockups.md",
+      "line": 50,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 6,
+      "lastSeen": 6,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 6,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R6-P1-002",
+      "severity": "P1",
+      "title": "Three status-style prompts route to nothing",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/evidence/skilled-alignment/report.md",
+      "line": 370,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 6,
+      "lastSeen": 6,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 6,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P2-001",
+      "severity": "P2",
+      "title": "A live lock holder older than 60 seconds is treated as stale",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/channel.ts",
+      "line": 478,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P2-002",
+      "severity": "P2",
+      "title": "The Telegram inline keyboard is unbounded in button count",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts",
+      "line": 797,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R3-P2-001",
+      "severity": "P2",
+      "title": "The delivery row states one channel where the module declares five and queues four",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      "line": 74,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 3,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 3,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R4-P2-001",
+      "severity": "P2",
+      "title": "Two state-root-relative code spans are written as if they were repository paths",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      "line": 82,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "maintainability",
+      "firstSeen": 4,
+      "lastSeen": 4,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 4,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "maintainability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R5-P2-001",
+      "severity": "P2",
+      "title": "An apps bot whose checkout config does not parse passes the checker as an info row",
+      "file": ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
+      "line": 265,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 5,
+      "lastSeen": 5,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 5,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R6-P2-001",
+      "severity": "P2",
+      "title": "The hub stage-one vocabulary and run aliases are closed literal lists",
+      "file": ".skilled/skills/system-skilled-bots/graph-metadata.json",
+      "line": 44,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 6,
+      "lastSeen": 6,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 6,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    }
+  ],
+  "resolvedFindings": [
+    {
+      "findingId": "R6-P1-003",
+      "severity": "P1",
+      "title": "The shipped trigger index does not carry the playbook files this build added",
+      "file": ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json",
+      "line": 1,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 6,
+      "lastSeen": 6,
+      "status": "resolved",
+      "transitions": [
+        {
+          "iteration": 6,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": [],
+      "resolution": "false_positive"
+    }
+  ],
+  "blockedStopHistory": [
+    {
+      "run": 5,
+      "blockedBy": [
+        "dimensionCoverageGate"
+      ],
+      "graphBlockerDetail": [
+        {
+          "count": 380,
+          "description": "Dimension coverage (0%) is below threshold (80%). 380 gap(s) found. STOP is blocked until all required dimensions have meaningful coverage.",
+          "severity": "blocking",
+          "type": "uncovered_dimensions"
+        }
+      ],
+      "gateResults": {
+        "candidateCoverageGate": {
+          "pass": true,
+          "skipped": true
+        },
+        "claimAdjudicationGate": {
+          "pass": true,
+          "skipped": false
+        },
+        "convergenceGate": {
+          "hardStop": true,
+          "pass": true,
+          "score": 0,
+          "skipped": false
+        },
+        "dimensionCoverageGate": {
+          "coverageAge": 0,
+          "missing": [],
+          "pass": false,
+          "skipped": false,
+          "traceabilityCovered": false
+        },
+        "evidenceDensityGate": {
+          "pass": true,
+          "skipped": false
+        },
+        "fixCompletenessReplayGate": {
+          "pass": true,
+          "skipped": false
+        },
+        "graphlessFallbackGate": {
+          "pass": true,
+          "skipped": true
+        },
+        "hotspotSaturationGate": {
+          "pass": true,
+          "skipped": false
+        },
+        "p0ResolutionGate": {
+          "activeP0": 0,
+          "pass": true,
+          "skipped": false
+        }
+      },
+      "recoveryStrategy": "Clear the failed legal-stop gates before stopping: dimensionCoverageGate. Unfinished core protocols: checklist_evidence. The last iteration under the cap is reserved for them, each needing file:line evidence.",
+      "timestamp": "2026-11-29T09:05:39.289Z"
+    }
+  ],
+  "terminalGates": {
+    "run": 7,
+    "stopReason": "converged",
+    "failedRequiredGateIds": []
+  },
+  "persistentSameSeverity": [],
+  "severityChanged": [],
+  "repeatedFindings": [],
+  "dimensionCoverage": {
+    "correctness": true,
+    "security": true,
+    "traceability": true,
+    "maintainability": true
+  },
+  "findingsBySeverity": {
+    "P0": 0,
+    "P1": 9,
+    "P2": 6
+  },
+  "openFindingsCount": 15,
+  "resolvedFindingsCount": 1,
+  "convergenceScore": 0,
+  "graphConvergenceScore": 0,
+  "graphDecision": null,
+  "graphBlockers": [],
+  "graphSignals": {},
+  "candidateCoverage": {
+    "covered": [
+      "frontier:F-1-004"
+    ],
+    "ruledOut": [],
+    "deferred": [],
+    "blocked": [],
+    "byBugClass": {
+      "frontier:F-1-004": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          0
+        ]
+      }
+    }
+  },
+  "searchDebt": [],
+  "ruledOutCandidates": [],
+  "cleanSearchProof": [],
+  "searchCoverage": {
+    "requiredBugClasses": [],
+    "covered": [],
+    "ruledOut": [],
+    "deferred": [],
+    "blocked": [],
+    "graphCoverageMode": null
+  },
+  "frontier": {
+    "nodes": [
+      {
+        "nodeId": "F-1-004",
+        "parentId": "root",
+        "depth": 1,
+        "scope": [
+          ".skilled/skills/system-skilled-bots/runtime/lib/channel.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/channel-approval.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/channel-signal.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/channel-terminal.ts"
+        ],
+        "question": "Do the channel modules (adapter, link, approval index, send queue and the five transports) authenticate inbound messages, bound their chunks and approvals, and refuse a non-approver, as phase 011's contracts say?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 0,
+        "coveredDimensions": [
+          "correctness",
+          "security",
+          "traceability",
+          "maintainability"
+        ],
+        "nextDimension": null,
+        "visits": 4
+      }
+    ],
+    "stats": {
+      "total": 1,
+      "open": 0,
+      "active": 0,
+      "answered": 1,
+      "blocked": 0,
+      "exhausted": 0,
+      "abstained": 0,
+      "pruned": 0
+    },
+    "budget": {
+      "depth1": {
+        "allotted": 12,
+        "spent": 4
+      },
+      "depth2": {
+        "allotted": 16.4,
+        "spent": 0
+      },
+      "depth3": {
+        "allotted": 20,
+        "spent": 0
+      }
+    },
+    "activeNodeId": null,
+    "activeNextDimension": null
+  },
+  "traceability": {
+    "summary": {
+      "required": 2,
+      "executed": 2,
+      "pass": 2,
+      "partial": 0,
+      "fail": 0,
+      "blocked": 0,
+      "notApplicable": 0,
+      "gatingFailures": 0
+    },
+    "results": [
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/crates/bots-tui/src/view/panes.rs:383",
+          ".skilled/crates/bots-tui/src/lib.rs:99"
+        ],
+        "gateClass": "hard",
+        "protocolId": "spec_code",
+        "status": "pass",
+        "summary": "Chat pane and rustdoc rules read directly; probe rows are observations from the phase 014 evidence"
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/crates/bots-tui/design/mockups.md:50",
+          "specs/system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment/evidence/skilled-alignment/report.md:370",
+          ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json:1",
+          ".skilled/skills/system-skilled-bots/runtime/lib/README.md:15"
+        ],
+        "gateClass": "hard",
+        "protocolId": "checklist_evidence",
+        "status": "pass",
+        "summary": "22 of 24 seeded rows settled with file:line; F011 checker half and F014 left unverified and named"
+      }
+    ],
+    "unfinishedCoreProtocols": []
+  },
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": ""
+  },
+  "fieldWarnings": [],
+  "corruptionWarnings": []
+}

@@ -1,0 +1,11 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.qyLbVHq0S6
+exit=0
+       1
+  "source": "git-commit",
+  "idempotencyKey": "git-commit:df7eb3f20a087a4361213c2f242fa509358d71b6",
+df7eb3f20a087a4361213c2f242fa509358d71b6
+exit=0
+exit=0
+       1
+       0
+block exit=0

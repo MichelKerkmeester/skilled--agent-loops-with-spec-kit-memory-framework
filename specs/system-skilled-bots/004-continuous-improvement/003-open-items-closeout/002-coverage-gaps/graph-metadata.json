@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/002-coverage-gaps",
+  "spec_folder": "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/002-coverage-gaps",
+  "parent_id": "system-skilled-bots/004-continuous-improvement/003-open-items-closeout",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "coverage gaps",
+      "phase 2 coverage gaps",
+      "coverage gaps plan",
+      "coverage gaps tasks",
+      "coverage gaps acceptance",
+      "cut 2 retake acceptance",
+      "component index closure",
+      "real-window scenario acceptance",
+      "coverage gaps goal",
+      "coverage gaps implementation summary"
+    ],
+    "key_topics": [
+      "coverage",
+      "gaps",
+      "phase",
+      "plan",
+      "tasks",
+      "acceptance",
+      "cut",
+      "retake",
+      "component",
+      "index",
+      "closure",
+      "real-window"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/assets/screenshots/components/index.md",
+      ".skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/index.md",
+      ".skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/contact-sheet.html",
+      ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/conversations.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/README.md",
+      ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/real-window-look.md",
+      ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/real-window-captures.md",
+      "evidence/scenario-runs.md",
+      "evidence/cut2/README.md",
+      "evidence/cut2/equality.sh",
+      "evidence/mutations.txt",
+      "scratch/capture/shots-cut2.tsv",
+      "evidence/cut2/new-list-end-run.tsv"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "index.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/assets/screenshots/components/index.md",
+        "source": "derived"
+      },
+      {
+        "name": "contact-sheet.html",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/contact-sheet.html",
+        "source": "derived"
+      },
+      {
+        "name": "manual-testing-playbook.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
+        "source": "derived"
+      },
+      {
+        "name": "conversations.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/conversations.rs",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "real-window-look.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/real-window-look.md",
+        "source": "derived"
+      },
+      {
+        "name": "real-window-captures.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/real-window-captures.md",
+        "source": "derived"
+      },
+      {
+        "name": "scenario-runs.md",
+        "kind": "doc",
+        "path": "evidence/scenario-runs.md",
+        "source": "derived"
+      },
+      {
+        "name": "equality.sh",
+        "kind": "script",
+        "path": "evidence/cut2/equality.sh",
+        "source": "derived"
+      },
+      {
+        "name": "mutations.txt",
+        "kind": "file",
+        "path": "evidence/mutations.txt",
+        "source": "derived"
+      },
+      {
+        "name": "shots-cut2.tsv",
+        "kind": "file",
+        "path": "scratch/capture/shots-cut2.tsv",
+        "source": "derived"
+      },
+      {
+        "name": "new-list-end-run.tsv",
+        "kind": "file",
+        "path": "evidence/cut2/new-list-end-run.tsv",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The OpenBot parity build left coverage gaps behind it",
+    "created_at": "2026-12-05T14:20:17Z",
+    "last_save_at": "2026-12-05T16:52:36.013Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:da82055d82854c4139246497588417e7b888fea121735abebc0056674cc55ec2",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "a4332ee08cc4bb9d387367a63b5c3460d39dbdadf7d9ae115e1d3698946f4ac8",
+      "plan.md": "a129889beb7452e4273916e867188af369226af67bdee25c86762e50be4d5c55",
+      "tasks.md": "b508387b5a2b68a82efb66d39c3f8b4fc2cb7b369b32a53db66891c03cb36319",
+      "implementation-summary.md": "19a4d119f6ac7b7ea6cb938eb75c048502bbfd2697d6cc98636f275c5730f291"
+    },
+    "last_active_at": null
+  }
+}

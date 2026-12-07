@@ -1,0 +1,16 @@
+# Found by the BOT-129 stub run (q164-129-stub): a report split for 100 ms is flushed after the 50 ms prefix hold and wedges crossterm, and a report sent to a screen that does not follow wedges stock crossterm.
+# cargo test --locked --lib the_copy_thread
+test input::tests::the_copy_thread_filters_holds_pauses_and_ends ... FAILED
+thread 'input::tests::the_copy_thread_filters_holds_pauses_and_ends' (296722622) panicked at src/input/mod.rs:722:9:
+assertion `left == right` failed
+  left: [27, 91, 63, 57, 57]
+ right: [113]
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 573 filtered out; finished in 0.14s
+# cargo test --locked --test pty_smoke -- interposer_holds_a_report_split_for a_report_to_a_screen
+test a_report_to_a_screen_that_does_not_follow_loses_no_key ... FAILED
+test interposer_holds_a_report_split_for_a_tenth_of_a_second ... FAILED
+thread 'a_report_to_a_screen_that_does_not_follow_loses_no_key' (296722787) panicked at tests/pty_smoke.rs:467:9:
+the screen never drew "❯ ab" within 10s. Last screen:
+thread 'interposer_holds_a_report_split_for_a_tenth_of_a_second' (296722788) panicked at tests/pty_smoke.rs:467:9:
+the screen never drew "❯ jk" within 10s. Last screen:
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 34 filtered out; finished in 12.17s

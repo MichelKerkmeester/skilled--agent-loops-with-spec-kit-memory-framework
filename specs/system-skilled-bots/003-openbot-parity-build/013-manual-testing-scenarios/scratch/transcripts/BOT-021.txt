@@ -1,0 +1,43 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.F1HDAoHvcR
+  render	0
+  lint	0
+  disable	0	first-install
+  bootout	-	not loaded; nothing to boot out
+  move	0	/Users/michelkerkmeester/Library/LaunchAgents/com.skilled.bots.local_2fbots-playbook.pb-weekday.0.plist
+  bootstrap	5	held (first-install): Bootstrap failed: 5: Input/output error
+Try re-running the command as root for richer errors.
+  print	1	not loaded: held disabled
+  read-back	0
+bots: installed com.skilled.bots.local_2fbots-playbook.pb-weekday.0 at /Users/michelkerkmeester/Library/LaunchAgents/com.skilled.bots.local_2fbots-playbook.pb-weekday.0.plist
+bots: held disabled (first-install); nothing fires until: bots enable pb-weekday
+bots: next fire: UNKNOWN
+bots: check: ok
+exit=0
+label: com.skilled.bots.local_2fbots-playbook.pb-weekday.0
+/Users/michelkerkmeester/Library/LaunchAgents/com.skilled.bots.local_2fbots-playbook.pb-weekday.0.plist: OK
+  "ProgramArguments" => [
+    0 => "/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin/node"
+    1 => "/Users/michelkerkmeester/worktrees/public/583-openbot-013-manual-testing-scenarios/.skilled/bin/bots.cjs"
+    2 => "run"
+    3 => "pb-weekday"
+    4 => "--schedule-index"
+    5 => "0"
+    6 => "--repo"
+    7 => "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.F1HDAoHvcR/checkout"
+    8 => "--skilled-tree"
+    9 => "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.F1HDAoHvcR/skilled"
+  ]
+  "RunAtLoad" => false
+		"com.skilled.bots.local_2fbots-playbook.pb-weekday.0" => disabled
+index built 2026-11-28T20:00:26.685Z (/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.F1HDAoHvcR/state/index/status.sqlite)
+never-run	local/bots-playbook	pb-weekday	/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.F1HDAoHvcR/checkout	no run
+exit=0
+  delete	0	com.skilled.bots.local_2fbots-playbook.pb-weekday.0
+bots: removed com.skilled.bots.local_2fbots-playbook.pb-weekday.0
+bots: com.skilled.bots.local_2fbots-playbook.pb-weekday.0 stays in the scheduler's disabled list (harmless with no job file)
+bots: run folders and run records were left in place
+exit=0
+ls: /Users/michelkerkmeester/Library/LaunchAgents/com.skilled.bots.local_2fbots-playbook.pb-weekday.0.plist: No such file or directory
+print exit=113
+0
+block exit=0

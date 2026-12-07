@@ -50,6 +50,29 @@ Proceed, Change or Cancel?
 
 Show every finding line exactly as the checker prints it, one `PASS`, `FAIL`, `WARN` or `INFO` line each, with its invariant id.
 
+### Workflow Findings
+
+Show the lines whose invariant id is `workflow`, `workflow-steps`, `workflow-chain` or starts with `workflow.` in their own block, directly under the bot findings, in the order the checker printed them. A workflow file is `bots/<workflow-id>.workflow.yaml`, and each of its lines names the file and, for a step, the step. When no such line exists, show `Workflow findings: none`.
+
+```text
+Workflow findings
+- [each PASS, FAIL, WARN or INFO line whose invariant id is workflow, workflow-steps, workflow-chain or starts with workflow.]
+```
+
+To re-check the workflow files alone, run `bots workflow check`. It is read-only and runs the same checker.
+
+### Setup Check
+
+After the checker, show the document `node .skilled/bin/bots.cjs setup --check --json --repo {root}` printed, one line per step in its order. It reads local state only and changes nothing.
+
+```text
+Setup check
+- [step id]: [state][: detail when there is one]
+Next: [the document's next, or none]
+```
+
+When a step is left, add one line: `Run node .skilled/bin/bots.cjs setup from the repository to finish it. It asks a typed yes before each change.` When the check could not run, show `Setup check: not run` with the output quoted. The setup check never changes the STATUS line.
+
 ### Success (checker exit 0)
 
 ```text
@@ -84,7 +107,9 @@ STATUS=FAIL ERROR="[named cause]"
 
 | Condition | Suggested Command | Reason |
 |-----------|-------------------|--------|
-| A FAIL line names a field | `/bots:author` | Edit the BOT.md field the invariant names |
+| A FAIL line names a field | `/bots:create` | Edit the BOT.md field the invariant names |
+| The setup check lists a step left | `node .skilled/bin/bots.cjs setup` | Run the guided setup, which asks a typed yes before each change |
+| A FAIL line names a `workflow.` invariant | `bots workflow check` | Fix the workflow file or the BOT.md the step names, then re-check the workflows alone |
 | The bots folder is clean | `/bots:status` | Read what the installed bots did |
 
 End interactive presentations with a single next-step prompt.

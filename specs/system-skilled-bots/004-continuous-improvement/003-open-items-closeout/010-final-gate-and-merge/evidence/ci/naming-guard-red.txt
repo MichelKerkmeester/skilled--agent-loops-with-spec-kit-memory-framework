@@ -1,0 +1,7 @@
+$ python3 .skilled/skills/sk-doc/shared/scripts/check_no_new_snake_case.py --changed-since e43288f51d2  (before the change)
+FAIL: 76 newly introduced since e43288f51d20efe26f811b15028830adbf7cefa1 in-scope snake_case filesystem name(s) found:
+  .rs files: 49, component PNGs: 24, others:
+  - .skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md
+  - .skilled/skills/system-skilled-bots/runtime/bots-tui/tests/answer_flow
+  - specs/system-skilled-bots/004-continuous-improvement/review/cycle-04/lineages/glm/closeout-events/synthesis_incomplete.json
+exit=1

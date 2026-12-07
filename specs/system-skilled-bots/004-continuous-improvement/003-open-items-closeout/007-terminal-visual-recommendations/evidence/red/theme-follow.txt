@@ -1,0 +1,54 @@
+   Compiling bots-tui v0.1.0 (/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/system-skilled-bots/runtime/bots-tui)
+error[E0425]: cannot find function `probe_sent` in this scope
+    --> src/event.rs:1161:25
+     |
+1161 |                         probe_sent();
+     |                         ^^^^^^^^^^ not found in this scope
+
+error[E0599]: no variant named `Background` found for enum `messages::Msg`
+    --> src/event.rs:1229:32
+     |
+1229 |                         | Msg::Background { .. }
+     |                                ^^^^^^^^^^ variant not found in `messages::Msg`
+     |
+    ::: src/state/messages.rs:23:1
+     |
+  23 | pub enum Msg {
+     | ------------ variant `Background` not found here
+
+error[E0599]: no variant named `Background` found for enum `messages::Msg`
+    --> src/event.rs:1240:22
+     |
+1240 |                 Msg::Background {
+     |                      ^^^^^^^^^^ variant not found in `messages::Msg`
+     |
+    ::: src/state/messages.rs:23:1
+     |
+  23 | pub enum Msg {
+     | ------------ variant `Background` not found here
+
+error[E0599]: no variant named `Background` found for enum `messages::Msg`
+    --> src/event.rs:1250:22
+     |
+1250 |                 Msg::Background {
+     |                      ^^^^^^^^^^ variant not found in `messages::Msg`
+     |
+    ::: src/state/messages.rs:23:1
+     |
+  23 | pub enum Msg {
+     | ------------ variant `Background` not found here
+
+error[E0599]: no variant named `Background` found for enum `messages::Msg`
+    --> src/event.rs:1271:62
+     |
+1271 |             !got.iter().any(|message| matches!(message, Msg::Background { .. })),
+     |                                                              ^^^^^^^^^^ variant not found in `messages::Msg`
+     |
+    ::: src/state/messages.rs:23:1
+     |
+  23 | pub enum Msg {
+     | ------------ variant `Background` not found here
+
+Some errors have detailed explanations: E0425, E0599.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `bots-tui` (lib test) due to 5 previous errors

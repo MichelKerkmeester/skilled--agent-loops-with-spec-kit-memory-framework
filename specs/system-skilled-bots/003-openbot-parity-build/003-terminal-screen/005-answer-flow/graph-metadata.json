@@ -39,7 +39,7 @@
       "tasks"
     ],
     "importance_tier": "important",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -48,7 +48,8 @@
       "goal.md",
       "implementation-summary.md",
       "design/state-machines.md",
-      ".skilled/bin/bots.cjs"
+      ".skilled/bin/bots.cjs",
+      ".skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts"
     ],
     "entities": [
       {
@@ -97,6 +98,12 @@
         "name": "bots.cjs",
         "kind": "file",
         "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "answer.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts",
         "source": "derived"
       },
       {
@@ -188,17 +195,11 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
-      },
-      {
-        "name": "Key Alt",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The screen can draw an inbox item but cannot answer one",
     "created_at": "2026-11-25T20:22:34Z",
-    "last_save_at": "2026-11-27T15:42:09.594Z",
+    "last_save_at": "2026-12-06T10:16:35.147Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -209,13 +210,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:dd5df5e9b91b28fa1b48c60b890077329e4fe5b560eea65d33b1690cdcda165b",
+    "source_fingerprint": "sha256:5716e73a8320b6aa7523b12731641c8b2d7b8d9f0ebb17c97553cc1c645903f1",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "76cf1483166228b96d08909cdf2c789ddbcf3993c015335381b33e7be5835a30",
-      "plan.md": "254b9cae4468c85f3c1b3a180abcf8854d9f296ad3e6da4ce07020f780747b1f",
-      "tasks.md": "91343a550b3a9a05ad10f3f0e8c9b513d5bcf407db9ecd6e0fee8f7ceb9f310f",
-      "implementation-summary.md": "07b130c275a52df47f1e2197bffa7d47c2824f5acd12726984e448500f47311c"
+      "spec.md": "ad3a70e07132ee66c7d7b4d616fd5b5f34d60f89593f6f5706a4b36f72d124e4",
+      "plan.md": "af28b290a04c932402baa7a26c3837dd0f02cc3138bcdd1a7d802aad0155e64e",
+      "tasks.md": "2ef0089a03cc093fd5afc088ed3547abfeda1cdd81bfa24ee145e5f9d4f91a77",
+      "implementation-summary.md": "6aa60e3f964ae787ec6619688711c652f5300e9885d49fd21eb59948c2647144"
     },
     "last_active_at": null
   }

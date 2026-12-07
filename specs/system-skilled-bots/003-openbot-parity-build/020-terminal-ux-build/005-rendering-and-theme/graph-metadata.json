@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "rendering and theme",
+      "phase 5 rendering and theme",
+      "markdown replies and themes",
+      "rendering and theme plan",
+      "markdown and theme plan",
+      "rendering and theme tasks",
+      "phase 5 rendering tasks",
+      "rendering and theme acceptance criteria",
+      "phase 5 rendering criteria",
+      "rendering and theme goal",
+      "phase 5 rendering and theme goal",
+      "rendering and theme decision record"
+    ],
+    "key_topics": [
+      "rendering",
+      "theme",
+      "phase",
+      "markdown",
+      "replies",
+      "themes",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal",
+      "decision"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      ".skilled/crates/bots-tui/src/text/markdown.rs",
+      ".skilled/crates/bots-tui/src/text/highlight.rs",
+      ".skilled/crates/bots-tui/src/text/mod.rs",
+      ".skilled/crates/bots-tui/src/components/markdown.rs",
+      ".skilled/crates/bots-tui/src/components/highlight.rs",
+      ".skilled/crates/bots-tui/src/components/theme_list.rs",
+      ".skilled/crates/bots-tui/src/components/turn.rs",
+      ".skilled/crates/bots-tui/src/style/sheet.rs",
+      ".skilled/crates/bots-tui/src/state.rs",
+      ".skilled/crates/bots-tui/src/keys.rs",
+      ".skilled/crates/bots-tui/src/lib.rs",
+      ".skilled/bin/bots.cjs",
+      ".skilled/crates/bots-tui/tests/chat.rs"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "markdown.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/text/markdown.rs",
+        "source": "derived"
+      },
+      {
+        "name": "highlight.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/text/highlight.rs",
+        "source": "derived"
+      },
+      {
+        "name": "mod.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/text/mod.rs",
+        "source": "derived"
+      },
+      {
+        "name": "theme_list.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/components/theme_list.rs",
+        "source": "derived"
+      },
+      {
+        "name": "turn.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/components/turn.rs",
+        "source": "derived"
+      },
+      {
+        "name": "sheet.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/style/sheet.rs",
+        "source": "derived"
+      },
+      {
+        "name": "state.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/state.rs",
+        "source": "derived"
+      },
+      {
+        "name": "keys.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/keys.rs",
+        "source": "derived"
+      },
+      {
+        "name": "lib.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/lib.rs",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "chat.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/tests/chat.rs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The Chat transcript draws a reply's markdown as raw text, so a heading arrives as a hash, a bullet as an asterisk and a fenced block as a wall of backticks, and a code block carries no colour at all",
+    "created_at": "2026-12-02T02:30:36Z",
+    "last_save_at": "2026-12-04T14:18:12.947Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:5db515f32ab652fda7447483e6891431d61797abb8fc2dfc3af4a2636478835f",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "5978cc28e2682c422dfbbac63ce342858b710caf216484d7750eff20faef290f",
+      "plan.md": "61b387fe6aec3531721eaa529ead2117b700a4f818e4387a40855d23b55ef725",
+      "tasks.md": "91d1398a978e20c8cac8fd1ed51b81ff7af53f6ae97cf7613d0b6c233fb3b0e3",
+      "decision-record.md": "e8f117faaee504671c7d60396a6ad13690c2f0e6b8c6516aa3f26bfba75040b5",
+      "implementation-summary.md": "ab2e1acc04a94c4eebc29777b8aaf2e2a581346915343e68a140368789fab277"
+    },
+    "last_active_at": null
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/009-docs-refresh",
+  "spec_folder": "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/009-docs-refresh",
+  "parent_id": "system-skilled-bots/004-continuous-improvement/003-open-items-closeout",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "docs refresh",
+      "phase 9 docs refresh",
+      "screenshot refresh",
+      "do not adopt record",
+      "channel setup sheet backticks",
+      "docs refresh plan",
+      "docs refresh tasks",
+      "docs refresh acceptance",
+      "screenshot refresh criteria",
+      "packet goal",
+      "durable directive",
+      "completion criteria"
+    ],
+    "key_topics": [
+      "docs",
+      "refresh",
+      "phase",
+      "screenshot",
+      "adopt",
+      "record",
+      "channel",
+      "setup",
+      "sheet",
+      "backticks",
+      "plan",
+      "tasks"
+    ],
+    "importance_tier": "important",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/channel-setup.vitest.ts",
+      ".skilled/skills/system-skilled-bots/manual-testing-playbook/channels/setup-sheet-prints-plain.md",
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+      ".skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md",
+      ".skilled/bin/bots.cjs",
+      "specs/system-skilled-bots/003-openbot-parity-build/010-conversations/001-chat-ux-and-pane-map/design/mockups.md",
+      "evidence/scenario-runs.md",
+      ".skilled/commands/README.txt",
+      ".skilled/commands/bots/assets/bots-run-auto.yaml",
+      ".skilled/commands/doctor/bots.md",
+      ".skilled/bin/lib/compiled-routing/013-live-activation/activation/system-skilled-bots/manifest.json",
+      "evidence/pointers-verified.txt"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "channel-setup.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts",
+        "source": "derived"
+      },
+      {
+        "name": "channel-setup.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/channel-setup.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "setup-sheet-prints-plain.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/manual-testing-playbook/channels/setup-sheet-prints-plain.md",
+        "source": "derived"
+      },
+      {
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+        "source": "derived"
+      },
+      {
+        "name": "ENV-REFERENCE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "mockups.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/010-conversations/001-chat-ux-and-pane-map/design/mockups.md",
+        "source": "derived"
+      },
+      {
+        "name": "scenario-runs.md",
+        "kind": "doc",
+        "path": "evidence/scenario-runs.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.txt",
+        "kind": "file",
+        "path": ".skilled/commands/README.txt",
+        "source": "derived"
+      },
+      {
+        "name": "bots-run-auto.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/bots/assets/bots-run-auto.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "bots.md",
+        "kind": "doc",
+        "path": ".skilled/commands/doctor/bots.md",
+        "source": "derived"
+      },
+      {
+        "name": "manifest.json",
+        "kind": "config",
+        "path": ".skilled/bin/lib/compiled-routing/013-live-activation/activation/system-skilled-bots/manifest.json",
+        "source": "derived"
+      },
+      {
+        "name": "pointers-verified.txt",
+        "kind": "file",
+        "path": "evidence/pointers-verified.txt",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The close-out's children changed the CLI, the runtime and the screen faster than the docs followed",
+    "created_at": "2026-12-05T14:20:24Z",
+    "last_save_at": "2026-12-07T07:27:48.788Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:bb4a28ea57243c8bfde6d553276423fc629f89c696acc862643123e9eb1ceac9",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "93f6ed67f107383ac16a7b4c5ab03ac1b960381cd0d620347f76d638afde8a28",
+      "plan.md": "a2b88f60434c9df391ae070e049b7eef1e41ee91aa9c6020891cff83305a8668",
+      "tasks.md": "91caec8c3cd6de9574ca7d8781ca1d7461a2e98da57cdea9a2c0065d0859b88c",
+      "decision-record.md": "14423886ea96976704442ba3ba6c4ad058b8c6b0676e81b3a833d11f849e285a",
+      "implementation-summary.md": "0a47f08ce74ce492d40ec39da51b4e190592ac9518b05ea1fbd55b538762e6f6"
+    },
+    "last_active_at": null
+  }
+}

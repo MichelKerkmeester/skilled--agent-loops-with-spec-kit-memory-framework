@@ -1,0 +1,11 @@
+# setup: the run is driven through a pty, and every question is answered no
+$ node .skilled/bin/bots.cjs setup
+# ran: BOTS_CLI="/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.5fQ4HsytE2/clone/.skilled/bin/bots.cjs" ttybots setup --skilled-tree "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.5fQ4HsytE2/clone"
+bots: bots/config.json will read:
+{
+  "defaultIsolation": "worktree"
+}
+  write bots/config.json
+Type yes to run them: no
+bots: setup-waiting: config: setup-waiting
+exit=5

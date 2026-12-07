@@ -1,0 +1,6 @@
+harness: bash ~/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/pi-worker.sh <worktree> specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/004-channel-history-system closeout-004 r2stub /private/tmp/claude-501/s/274119439162/scratchpad/004/runs/prompt-r2stub.txt
+OUTCOME exit_code=0 outcome=finished process=0 out=~/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/.state/vibe-runs/closeout-004/r2stub executor=cli-pi
+harness: bash ~/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/pi-worker.sh <worktree> specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/004-channel-history-system closeout-004 r2ext /private/tmp/claude-501/s/274119439162/scratchpad/004/runs/prompt-r2ext.txt
+OUTCOME exit_code=0 outcome=finished process=0 out=~/worktrees/public/655-openbot-closeout-runtime/.skilled/skills/.state/vibe-runs/closeout-004/r2ext executor=cli-pi
+
+pi-worker.sh runs: pi -p <prompt> --model llmgateway/deepseek-v4.1-flash-1017 --thinking max --mode text --offline, in the worktree, with AI_SESSION_CHILD=1; each scenario it starts runs through run-scenario.sh, whose launch line and environment listing open each scenario log.

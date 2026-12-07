@@ -1,0 +1,47 @@
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.awnXBmIIqB
+pb-exact 16384
+pb-over 16385
+pb-sum-a 10240
+pb-sum-b 10241
+pb-sum-c 10240
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-exact run 20261128T194759Z-6b34aa6d completed
+exit=0
+bots: pb-over refused before dispatch (skill-too-large): pb-over is 16385 bytes, over 16384
+exit=4
+1
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-sum-exact run 20261128T194800Z-ec767b23 completed
+exit=0
+bots: pb-sum refused before dispatch (skills-over-budget): pb-sum-b takes the list to 20481 bytes, over 20480
+exit=4
+1
+bots: pb-dup refused before dispatch (definition-malformed): skills-duplicate
+exit=4
+bots: pb-badname refused before dispatch (definition-malformed): skills-name-invalid
+exit=4
+PASS: config: bots/config.json reads cleanly
+PASS: identity: local/tool (from config)
+PASS: definition: bots/nightly-digest/BOT.md parses as nightly-digest
+PASS: executor-bounds: bots/nightly-digest/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/nightly-digest/BOT.md: shared
+PASS: posture: bots/nightly-digest/BOT.md: cli-codex honors sandbox workspace-write
+FAIL: skills-too-large: nightly-digest: sk-git is 32668 bytes, over 16384
+PASS: schedule: bots/nightly-digest/BOT.md: "0 9 * * *" translates to 1 calendar dictionaries
+PASS: routine-floor-15-minutes: bots/nightly-digest/BOT.md: "0 9 * * *" fires at most every 15 minutes
+PASS: label: bots/nightly-digest/BOT.md: com.skilled.bots.local_2ftool.nightly-digest.0
+exit=1
+1
+PASS: config: bots/config.json reads cleanly
+PASS: identity: local/tool (from config)
+PASS: definition: bots/nightly-digest/BOT.md parses as nightly-digest
+PASS: executor-bounds: bots/nightly-digest/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/nightly-digest/BOT.md: shared
+PASS: posture: bots/nightly-digest/BOT.md: cli-codex honors sandbox workspace-write
+FAIL: skills-over-budget: nightly-digest: sk-doc takes the list to 27074 bytes, over 20480
+PASS: schedule: bots/nightly-digest/BOT.md: "0 9 * * *" translates to 1 calendar dictionaries
+PASS: routine-floor-15-minutes: bots/nightly-digest/BOT.md: "0 9 * * *" fires at most every 15 minutes
+PASS: label: bots/nightly-digest/BOT.md: com.skilled.bots.local_2ftool.nightly-digest.0
+exit=1
+1
+block exit=0

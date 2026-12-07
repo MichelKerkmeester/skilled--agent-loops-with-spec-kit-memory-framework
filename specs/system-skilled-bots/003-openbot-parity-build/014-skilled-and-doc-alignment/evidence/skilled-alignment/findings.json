@@ -1,0 +1,910 @@
+[
+  {
+    "id": "B-01",
+    "source_id": "B-01",
+    "lane": "B",
+    "surface": "S2",
+    "standard": "sk-doc/sk-create-skill",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-skilled-bots/README.md",
+    "line": "79",
+    "issue": "The hub README still sends the reader to the crate for the terminal screen's layout and state rules, which D7 moved out of the crate into bots-status/references/terminal-screen.md. SKILL.md:134 was updated to the new pointer; README.md:79 was not, so the two hub documents now disagree and the README points at a folder that no longer holds those rules.",
+    "evidence": {
+      "cmd": "sed -n '79p' .skilled/skills/system-skilled-bots/README.md; rg -n 'terminal-screen\\.md' .skilled/skills/system-skilled-bots/SKILL.md; ls .skilled/crates/bots-tui/design/",
+      "exit": 0,
+      "out": "README.md:79 '... That surface holds no rendering or terminal-state rules for ratatui or crossterm yet, so the screen's own layout and state rules live in the crate.' | SKILL.md:134 '... so read [bots-status/references/terminal-screen.md](bots-status/references/terminal-screen.md) for how the screen draws and holds its state.' | design/ = chat-mockups.md, mockups.md, README.md (design/README.md:16: 'The rest of the screen's design ... is described in the status mode reference.')"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "B-02",
+    "source_id": "B-02",
+    "lane": "B",
+    "surface": "S2",
+    "standard": "sk-doc/sk-create-skill",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json",
+    "line": "1",
+    "issue": "The shipped trigger index is stale against the corpus, so the new skill docs are not reachable through the retrieval path AGENTS.md Gate 1 runs on every message. 22 documents are stale and 14 are missing from the index entirely, including 10 new system-skilled-bots feature-catalog entries and bots-status/references/terminal-screen.md. A lookup for the screen's own vocabulary returns only the phase spec, never the skill reference that now owns it.",
+    "evidence": {
+      "cmd": "node .skilled/skills/system-spec-kit/runtime/cli/retrieval/generate-trigger-index.mjs --check",
+      "exit": 1,
+      "out": "trigger index is STALE or the corpus is untrusted\n  documents scanned : 30137\n  stale documents   : 22 (14 missing from the index)\n  obsolete paths    : 0\n  untrusted docs    : 0\n  examples: bots-status/references/terminal-screen.md (added: bots ui glyphs, bots ui payloads, bots ui screen, terminal screen keys, terminal screen panes), feature-catalog/activity/activity-report.md, feature-catalog/apps/per-bot-apps.md, feature-catalog/conversations/bot-conversations.md, feature-catalog/memory/bot-memory.md, feature-catalog/operator-loop/messaging-channels.md, feature-catalog/routines/routine-layer.md, feature-catalog/skills/bot-skills.md, feature-catalog/terminal-screen/terminal-screen.md, feature-catalog/vault/secret-vault.md, feature-catalog/working-place/working-place-line.md, bots-run/references/messaging-channels.md + 4 spec docs\n  regenerate: node generate-trigger-index.mjs"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "disposition": {
+      "status": "handed_off",
+      "note": "the trigger index is system-spec-kit's committed artifact, rebuilt by its own chore commit, and this phase's spec lists no file of it. The top orchestrator runs the trigger-index rebuild after the merge, and 015 confirms it"
+    }
+  },
+  {
+    "id": "B-07",
+    "source_id": "B-07",
+    "lane": "B",
+    "surface": "S4",
+    "standard": "sk-doc/sk-create-manual-testing-playbook",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
+    "line": "1",
+    "issue": "No scenario covers `bots schedule install --full-access`, the only way a definition's danger-full-access sandbox is honored. The grant is documented on four surfaces (bots-schedule/SKILL.md:50,60, bots-schedule/README.md:30,33,41,56, bots-schedule/references/schedule-lifecycle.md:37,54, feature-catalog/scheduling/launchd-installer.md:38) and has a tty refusal, a reinstall-drops-the-grant rule and a drain-job exclusion, but the 58-scenario corpus never exercises it. An operator cannot prove the cap to workspace-write happens without the flag, nor that the grant survives a reinstall.",
+    "evidence": {
+      "cmd": "rg -c 'full-access|full access' .skilled/skills/system-skilled-bots/manual-testing-playbook/",
+      "exit": 1,
+      "out": "(no matches across the 58 scenario files; the grant is documented in bots-schedule/SKILL.md:50,60, bots-schedule/README.md:30,33,41,56, bots-schedule/references/schedule-lifecycle.md:37,54 and feature-catalog/scheduling/launchd-installer.md:38)"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "disposition": {
+      "status": "handed_off",
+      "note": "the playbook corpus is fixed at 58 scenarios by the manual testing phase, so a new scenario is outside this phase. It is a playbook coverage gap, so 015 records it as a follow-up: schedule install --full-access has no scenario"
+    }
+  },
+  {
+    "id": "C-07",
+    "source_id": "C-07",
+    "lane": "C",
+    "surface": "S6",
+    "standard": "sk-doc/sk-create-changelog",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-skilled-bots/changelog",
+    "line": "1",
+    "issue": "The skill gained a large user-visible capability set in this scope (terminal screen, activity report, routines, shared and per-bot memory, secret vault, per-bot apps, per-bot skills, skill proposals, conversations, four messaging channels, working-place line) but carries no changelog entry for it. `changelog/` still holds only `v1.0.0.0.md`, whose subject is hub wiring, and `SKILL.md` still reads `version: 1.0.0.0`. The S6 lens requires a changed skill to carry an entry for the version that shipped the change; the skill's own `Version authority` paragraph ties `SKILL.md`'s version to the newest entry, so the two must move together.",
+    "evidence": {
+      "cmd": "ls .skilled/skills/system-skilled-bots/changelog/",
+      "exit": 0,
+      "out": "v1.0.0.0.md"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": true,
+    "outside_reason": "unchanged in range",
+    "disposition": {
+      "status": "rebutted",
+      "note": "release notes and changelog entries are written at release, the doc command skips changelogs by design and this phase's spec lists no changelog file, so the finding is outside the phase scope"
+    }
+  },
+  {
+    "id": "C-08",
+    "source_id": "C-08",
+    "lane": "C",
+    "surface": "S6",
+    "standard": "sk-doc/sk-create-changelog",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/changelog/skilled/v4.2.0.0.md",
+    "line": "1",
+    "issue": "The open root release notes describe none of the bots parity work. `.skilled/changelog/skilled/README.md` names `v4.2.0.0.md` as the unreleased entry for the next release, and the file runs 1064 lines with no bots capability in it: every `bot` hit is the word \"both\". The S6 lens requires every user-visible capability the scope adds to be described in the open root release notes; the root README section was updated for the same capabilities, so the two now disagree about what shipped.",
+    "evidence": {
+      "cmd": "rg -in 'bot' .skilled/changelog/skilled/v4.2.0.0.md",
+      "exit": 0,
+      "out": "74:> 12. `opencode-setup.sh` takes only `v2` or `check`, so `v1` and `both` are gone.\n198:- That holds for skill roots too, in both directions.\n378:- It names the rerun, in both research and review.\n(no bots capability line)"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": true,
+    "outside_reason": "unchanged in range",
+    "disposition": {
+      "status": "rebutted",
+      "note": "release notes and changelog entries are written at release, the doc command skips changelogs by design and this phase's spec lists no changelog file, so the finding is outside the phase scope"
+    }
+  },
+  {
+    "id": "D-01",
+    "source_id": "D-01",
+    "lane": "D",
+    "surface": "S7",
+    "standard": ".skilled/repo-rules/skill-hub-routing.md",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-skilled-bots/graph-metadata.json",
+    "line": "44",
+    "issue": "The hub's stage-one vocabulary is a closed list of exact phrases, so any content word outside that list dilutes the score below the 0.8 confidence threshold and the request routes nowhere. `routine bots` routes to system-skilled-bots/status at 0.582148 while `list routine bots` returns no recommendation; `what every bot is doing` routes at 0.717849 while `show what every bot is doing` returns none. The same prefix leaves other skills untouched (`git branches` and `list the git branches` both score 0.638402, `spec folder` and `list the spec folder` both 0.862392), so the cause is the hub's phrase-only vocabulary and not a global scorer rule. The dispatch's probe contract requires a verb-led request, and the hub only survives a verbless one, so the green S7-router-vocabulary-reach row proves each signal reaches the hub when submitted alone and proves nothing about a request an operator would type.",
+    "evidence": {
+      "cmd": "node .skilled/commands/assets/local-skilled-alignment/run-probes.cjs --probes probes-v2.json",
+      "exit": 1,
+      "out": "pass=10 fail=9; P08 `list the installed bots with their last run and delivery` got=-, P09 `show me what every bot is doing right now grouped by state` got=-, P11 `list the routine bots with their start, outcome and failure streak` got=-, P13 `chat with the triage bot and keep the thread` got=-"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "disposition": {
+      "status": "handed_off",
+      "note": "the advisor scorer floors a prompt that opens with show or list to 0.25 (system-skill-advisor/runtime/lib/scorer/text.ts:147 and fusion.ts:408) unless the prompt names the skill id or matches a read-only command keyword (fusion.ts:627), and the /bots:status hand row in projection.ts:845 carries three keywords, so the same words without the opening verb route to the status mode and the fix is scorer code"
+    }
+  },
+  {
+    "id": "D-02",
+    "source_id": "D-02",
+    "lane": "D",
+    "surface": "S7",
+    "standard": ".skilled/repo-rules/skill-hub-routing.md",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-skilled-bots/hub-router.json",
+    "line": "59",
+    "issue": "run-aliases and run-workflow pin the literal word order `run the bot <id>` and `chat with the bot <id>`, so the natural English order `run <id> bot` collapses the hub's score from 0.73476 to 0.231465, and for chat and schedule it drops below mode selection entirely. A bot id is lowercase letters, digits and hyphens by the author mode's own contract, so `release-notes` is a valid id; `run the release-notes bot once now` routes to sk-doc/sk-create-changelog because the ordered keyword `~run bot` counts only when no contiguous keyword matched any mode, and `release-notes` is a contiguous sk-doc signal. Naming the bot is the documented invocation: the run command's argument-hint is `<bot-id|...>`.",
+    "evidence": {
+      "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"run the triage bot\"}' --format json",
+      "exit": 0,
+      "out": "run the bot triage -> system-skilled-bots/run 0.73476; run the triage bot -> system-skilled-bots/run 0.231465; chat with the bot triage -> run 0.642365; chat with the triage bot -> system-skilled-bots/- 0.222365; schedule the triage bot -> system-skilled-bots/- 0.222365; run the release-notes bot once now -> sk-doc/sk-create-changelog"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "disposition": {
+      "status": "handed_off",
+      "note": "the probe phrase routes now, but a bot id between the keyword words still breaks the match: run the release-notes bot goes to sk-doc/sk-create-changelog at 0.21 over the hub at 0.180, run the triage bot scores 0.2314 and schedule the triage bot gets the hub with no mode, and matching a variable id between keyword words needs advisor scorer code"
+    }
+  },
+  {
+    "id": "D-04",
+    "source_id": "D-04",
+    "lane": "D",
+    "surface": "S7",
+    "standard": ".skilled/repo-rules/skill-hub-routing.md",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-skilled-bots/SKILL.md",
+    "line": "27",
+    "issue": "`bots secret` ships in VERB_SPECS and in `bots.cjs --help`, and the feature catalog carries `vault/secret-vault.md`, but the verb has no mode in the hub's mode table, no entry in the run packet's verb list, no command surface and no advisor signal. It is the only one of the nineteen verbs that appears in none of the ten hub, packet and command documents, and neither hub-router.json nor graph-metadata.json carries a single secret or vault signal, only the `secret-vault` domain. Probes: `store a secret for the bot in the vault` returns the hub with no mode, `bots secret set telegram` returns no recommendation. The hub's own ESCALATE IF names this condition: a new bot verb that fits none of the four modes.",
+    "evidence": {
+      "cmd": "node -e \"for each VERB_SPECS verb, test presence as 'bots <verb>' in the 5 hub/packet SKILL.md files, commands/README.txt and the 4 bots command files\"",
+      "exit": 0,
+      "out": "secret absent from 10/10 doc(s); every other verb appears in at least one. signals naming secret/vault in hub-router.json + graph-metadata.json: 0"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "disposition": {
+      "status": "rebutted",
+      "note": "no mode runs bots secret by design, because set reads the value from a prompt with echo off, and the hub README and the hub ROUTER.md fallback both send a secret request to the operator's terminal"
+    }
+  },
+  {
+    "id": "F-04",
+    "source_id": "F-04",
+    "lane": "critic",
+    "surface": "S7",
+    "standard": ".skilled/repo-rules/skill-hub-routing.md",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-skilled-bots/hub-router.json",
+    "line": "59",
+    "issue": "The hub's run vocabulary carries `bot memory` but not the possessive `bot's memory`, so the natural prompt `remember that the deploy window is Thursday in the bot's memory` routes to `system-spec-kit` at 0.452588 over `system-skilled-bots` at 0.451848, and the result is marked ambiguous. The same prompt without the possessive (`... in the bot memory`) routes to the hub at 0.5778, so the apostrophe is the whole difference. The bots `remember` verb is the intended owner and the hub already carries `bots remember`, `make the bot remember`, `the bot remember`, `bot memory`, `~bot memory` and `~bot remember`; the possessive form is the one an operator types. Probe P15 records the failure.",
+    "evidence": {
+      "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"remember that the deploy window is Thursday in the bot'\"'\"'s memory\"}' --format json",
+      "exit": 0,
+      "out": "system-spec-kit 0.452588, system-skilled-bots 0.451848, ambiguous true; without the possessive system-skilled-bots 0.5778, system-spec-kit 0.4526"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "PRB-01",
+    "source_id": "P03",
+    "lane": "probe",
+    "surface": "S8",
+    "standard": "system-skill-advisor",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": null,
+    "line": null,
+    "issue": "Probe P03 \"run the release-notes bot once now\" expected system-skilled-bots/run; top-1 was sk-doc/sk-create-changelog.",
+    "evidence": {
+      "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"run the release-notes bot once now\"}' --format json",
+      "exit": 0,
+      "out": "top-1 was sk-doc/sk-create-changelog"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "PRB-02",
+    "source_id": "P08",
+    "lane": "probe",
+    "surface": "S8",
+    "standard": "system-skill-advisor",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": null,
+    "line": null,
+    "issue": "Probe P08 \"list the installed bots with their last run and delivery\" expected system-skilled-bots/status; top-1 was nothing.",
+    "evidence": {
+      "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"list the installed bots with their last run and delivery\"}' --format json",
+      "exit": 0,
+      "out": "top-1 was nothing"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "disposition": {
+      "status": "handed_off",
+      "note": "the advisor scorer floors a prompt that opens with show or list to 0.25 (system-skill-advisor/runtime/lib/scorer/text.ts:147 and fusion.ts:408) unless the prompt names the skill id or matches a read-only command keyword (fusion.ts:627), and the /bots:status hand row in projection.ts:845 carries three keywords, so the same words without the opening verb route to the status mode and the fix is scorer code"
+    }
+  },
+  {
+    "id": "PRB-03",
+    "source_id": "P09",
+    "lane": "probe",
+    "surface": "S8",
+    "standard": "system-skill-advisor",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": null,
+    "line": null,
+    "issue": "Probe P09 \"show me what every bot is doing right now grouped by state\" expected system-skilled-bots/status; top-1 was nothing.",
+    "evidence": {
+      "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"show me what every bot is doing right now grouped by state\"}' --format json",
+      "exit": 0,
+      "out": "top-1 was nothing"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "disposition": {
+      "status": "handed_off",
+      "note": "the advisor scorer floors a prompt that opens with show or list to 0.25 (system-skill-advisor/runtime/lib/scorer/text.ts:147 and fusion.ts:408) unless the prompt names the skill id or matches a read-only command keyword (fusion.ts:627), and the /bots:status hand row in projection.ts:845 carries three keywords, so the same words without the opening verb route to the status mode and the fix is scorer code"
+    }
+  },
+  {
+    "id": "PRB-04",
+    "source_id": "P11",
+    "lane": "probe",
+    "surface": "S8",
+    "standard": "system-skill-advisor",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": null,
+    "line": null,
+    "issue": "Probe P11 \"list the routine bots with their start, outcome and failure streak\" expected system-skilled-bots/status; top-1 was nothing.",
+    "evidence": {
+      "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"list the routine bots with their start, outcome and failure streak\"}' --format json",
+      "exit": 0,
+      "out": "top-1 was nothing"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "disposition": {
+      "status": "handed_off",
+      "note": "the advisor scorer floors a prompt that opens with show or list to 0.25 (system-skill-advisor/runtime/lib/scorer/text.ts:147 and fusion.ts:408) unless the prompt names the skill id or matches a read-only command keyword (fusion.ts:627), and the /bots:status hand row in projection.ts:845 carries three keywords, so the same words without the opening verb route to the status mode and the fix is scorer code"
+    }
+  },
+  {
+    "id": "PRB-05",
+    "source_id": "P13",
+    "lane": "probe",
+    "surface": "S8",
+    "standard": "system-skill-advisor",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": null,
+    "line": null,
+    "issue": "Probe P13 \"chat with the triage bot and keep the thread\" expected system-skilled-bots/run; top-1 was nothing.",
+    "evidence": {
+      "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"chat with the triage bot and keep the thread\"}' --format json",
+      "exit": 0,
+      "out": "top-1 was nothing"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "PRB-06",
+    "source_id": "P15",
+    "lane": "probe",
+    "surface": "S8",
+    "standard": "system-skill-advisor",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": null,
+    "line": null,
+    "issue": "Probe P15 \"remember that the deploy window is Thursday in the bot's memory\" expected system-skilled-bots/run; top-1 was system-spec-kit.",
+    "evidence": {
+      "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"remember that the deploy window is Thursday in the bot'\\''s memory\"}' --format json",
+      "exit": 0,
+      "out": "top-1 was system-spec-kit"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "PRB-07",
+    "source_id": "P16",
+    "lane": "probe",
+    "surface": "S8",
+    "standard": "system-skill-advisor",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": null,
+    "line": null,
+    "issue": "Probe P16 \"propose a skill from the finished bot run\" expected system-skilled-bots/run; top-1 was system-skilled-bots.",
+    "evidence": {
+      "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"propose a skill from the finished bot run\"}' --format json",
+      "exit": 0,
+      "out": "top-1 was system-skilled-bots"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "PRB-08",
+    "source_id": "P17",
+    "lane": "probe",
+    "surface": "S8",
+    "standard": "system-skill-advisor",
+    "severity": "P1",
+    "fix_class": "judgment",
+    "file": null,
+    "line": null,
+    "issue": "Probe P17 \"store a secret for the bot in the vault\" expected system-skilled-bots/run; top-1 was system-skilled-bots.",
+    "evidence": {
+      "cmd": "node .skilled/bin/skill-advisor.cjs advisor_recommend --json '{\"prompt\":\"store a secret for the bot in the vault\"}' --format json",
+      "exit": 0,
+      "out": "top-1 was system-skilled-bots"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "disposition": {
+      "status": "rebutted",
+      "note": "no mode runs bots secret by design, because set reads the value from a prompt with echo off, and the hub README and the hub ROUTER.md fallback both send a secret request to the operator's terminal"
+    }
+  },
+  {
+    "id": "D-03",
+    "source_id": "D-03",
+    "lane": "D",
+    "surface": "S9",
+    "standard": "sk-doc/sk-create-command",
+    "severity": "P1",
+    "fix_class": "literal",
+    "file": ".skilled/skills/system-skilled-bots/command-metadata.json",
+    "line": "60",
+    "issue": "Four of the eighteen owned signals the command catalog declares do not route to their own mode, and all four are absent from hub-router.json: run `manage bot channels` returns the hub with no mode, run `remember for the bot` returns the hub with no mode, run `propose a skill` returns no recommendation, and status `bot routines` returns the hub with no mode. The command declares a signal the advisor's vocabulary does not carry, which is the two-stage disagreement skill-hub-routing.md section 1 names: a metadata mode's vocabulary reaches the advisor only through the hub's graph-metadata.json, and stage two only through hub-router.json. The literal fix below closes the status half; the three run signals need the same addition to run-aliases and to graph-metadata.json intent_signals.",
+    "evidence": {
+      "cmd": "node -e \"for each command-metadata ownedSignal, run advisor_recommend and compare the top route to the declaring mode\"",
+      "exit": 0,
+      "out": "PASS 14, FAIL 4: run `manage bot channels` -> system-skilled-bots/- [not in hub-router]; run `remember for the bot` -> system-skilled-bots/- [not in hub-router]; run `propose a skill` -> NONE [not in hub-router]; status `bot routines` -> system-skilled-bots/- [not in hub-router]"
+    },
+    "fix": {
+      "old": "\"bots routines\", \"routine bots\",",
+      "new": "\"bots routines\", \"bot routines\", \"routine bots\","
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "A-01",
+    "source_id": "A-01",
+    "lane": "A",
+    "surface": "S1",
+    "standard": "sk-code",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-skilled-bots/runtime/tests/runner.vitest.ts",
+    "line": "1",
+    "issue": "Seven test files this branch modified still open with `import` and carry no `// MODULE: <name>` header, which the SKILLED TypeScript checklist requires under File Header (typescript-checklist.md:44-57). The same gap is in tests/definition.vitest.ts, tests/dispatch.vitest.ts, tests/needs-you.vitest.ts, tests/posture.vitest.ts, tests/run-record.vitest.ts and tests/state-root.vitest.ts. The checklist files the item under its own \"P0 - HARD BLOCKERS\" heading, but the review mode's severity contract governs severity here: a missing header has no reach, no runtime effect and no security consequence, so it is a lens gap and not a blocker. All seven files predate this branch (verified with `git cat-file -e <merge-base>:<path>`), so the branch widened them without introducing the gap.",
+    "evidence": {
+      "cmd": "for f in tests/definition.vitest.ts tests/dispatch.vitest.ts tests/needs-you.vitest.ts tests/posture.vitest.ts tests/run-record.vitest.ts tests/runner.vitest.ts tests/state-root.vitest.ts; do head -3 \"$f\" | grep -qE '^\\s*(//|/\\*|\\*|#|#!)' || echo \"NO-HEADER: $f\"; done; echo \"EXIT=$?\"",
+      "exit": 0,
+      "out": "NO-HEADER: tests/definition.vitest.ts\nNO-HEADER: tests/dispatch.vitest.ts\nNO-HEADER: tests/needs-you.vitest.ts\nNO-HEADER: tests/posture.vitest.ts\nNO-HEADER: tests/run-record.vitest.ts\nNO-HEADER: tests/runner.vitest.ts\nNO-HEADER: tests/state-root.vitest.ts\nEXIT=0"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "disposition": {
+      "status": "handed_off",
+      "note": "seven test files carry no module header, which is test code"
+    }
+  },
+  {
+    "id": "A-02",
+    "source_id": "A-02",
+    "lane": "A",
+    "surface": "S1",
+    "standard": "sk-code",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
+    "line": "266",
+    "issue": "A bot that declares `apps` in a checkout whose .utcp_config.json does not parse passes preflight: bot-check.cjs reports every resolveApps refusal other than `apps-unknown-server` through `info`, and installer.ts:586 fails preflight only when `checked.exitCode !== 0`. The bot then installs and every unattended run refuses `apps-refused` (runner.ts:1337), which is the install-then-never-run failure the state-root.ts checkRunFolder doc says the installer exists to prevent. The choice is deliberate and documented in the comment above the branch (\"a checkout defect rather than a definition defect\"), and the refusal is visible in the run record, so this is hardening rather than a correctness bug. Reach: `bots schedule install <bot>` from a checkout with a malformed .utcp_config.json.",
+    "evidence": {
+      "cmd": "sed -n '250,275p' .skilled/skills/system-skilled-bots/scripts/bot-check.cjs; sed -n '578,596p' .skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
+      "exit": 0,
+      "out": "else if (!apps.ok) info(appsId, `${join(root, runtime.apps.UTCP_CONFIG_NAME)} does not read (${apps.reason}: ${apps.detail}), so no server name can be checked`);\n--- installer ---\n  const checked = seams.checker(checkoutRoot, env);\n  if (checked.exitCode !== 0) {\n    const failures = checked.lines.filter((line) => line.startsWith('FAIL:'));\n    return { ok: false, reason: 'checker-failed', detail: failures.join('; ') || `exit ${checked.exitCode}` };\n  }"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "disposition": {
+      "status": "handed_off",
+      "note": "bot-check.cjs reports an unparseable connector config as info and the installer preflight passes it, which is checker code"
+    }
+  },
+  {
+    "id": "F-01",
+    "source_id": "F-01",
+    "lane": "critic",
+    "surface": "S1",
+    "standard": "sk-code",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/crates/bots-tui/src/lib.rs",
+    "line": "1",
+    "issue": "The crate the hub README says is reviewed against the Rust rules does not follow two of them. No file under `src/` carries the mandatory `// MODULE:` header the Rust style guide requires (`references/rust/style-guide/overview-and-file-header.md:66`), and neither crate root declares a safety attribute: `src/lib.rs` and `src/main.rs` have neither `#![forbid(unsafe_code)]` nor `#![deny(unsafe_op_in_unsafe_fn)]`, although `src/cli.rs:176` and `src/terminal.rs:176,180,186,347` hold five `unsafe` blocks. The blocks carry SAFETY comments and the crate passes fmt, clippy and 292 tests, so this is a checklist gap rather than a live defect; the README's claim that the crate is reviewed against `references/rust/` and `assets/checklists/rust-checklist/` is what makes it a finding.",
+    "evidence": {
+      "cmd": "rg -c '^// MODULE:' .skilled/crates/bots-tui/src/*.rs .skilled/crates/bots-tui/src/view/*.rs; rg -n '#!\\[forbid|#!\\[deny' .skilled/crates/bots-tui/src/*.rs; rg -n 'unsafe' .skilled/crates/bots-tui/src/*.rs",
+      "exit": 0,
+      "out": "no file carries a MODULE header; no crate-level forbid or deny attribute; unsafe at cli.rs:176 and terminal.rs:176,180,186,347"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "disposition": {
+      "status": "handed_off",
+      "note": "no crate source file carries the Rust module header and neither crate root declares a safety attribute, which is crate code"
+    }
+  },
+  {
+    "id": "F-06",
+    "source_id": "F-06",
+    "lane": "critic",
+    "surface": "S1",
+    "standard": "sk-code",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/commands/assets/local-skilled-alignment/surface-map.yaml",
+    "line": "44",
+    "issue": "The scope adds a 70-file Rust crate and a CI job for it, but the surface map has no Rust surface: `code_globs` lists only TS, JS, shell and Python, and no S15 row replays the `bots-tui` job. The crate therefore gets no S1 review and no battery row, which is why the checklist gaps in F-01 and the crate's 292 tests are invisible to the gate. The workflow already has the job (`bots-runtime.yml:137-190`), so the row is a replay rather than new CI.",
+    "evidence": {
+      "cmd": "rg -n 'cargo|bots-tui' .skilled/commands/assets/local-skilled-alignment/surface-map.yaml; rg -n 'bots-tui:' .github/workflows/bots-runtime.yml",
+      "exit": 0,
+      "out": "no cargo or bots-tui row in the map; bots-runtime.yml:137 'bots-tui:'"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "disposition": {
+      "status": "rebutted",
+      "note": "the surface map is the alignment command's own operator-local asset outside this checkout's committed files, so its coverage is outside this phase"
+    }
+  },
+  {
+    "id": "C-12",
+    "source_id": "C-12",
+    "lane": "C",
+    "surface": "S13",
+    "standard": ".env.example header contract",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".env.example",
+    "line": "277",
+    "issue": "`NO_COLOR` is filed under section 8, whose header reads \"HOOK KILL-SWITCHES\" and whose `WHERE THESE ARE READ` paragraph says the section's switches also read `.skilled/hooks/hook-flags.env`. `NO_COLOR` is a display switch read only from the process environment by `.skilled/bin/bots.cjs:1945`, so a reader who follows the header will look for it in the wrong file. The line's own text is accurate and matches the code; only its section placement misdescribes it.",
+    "evidence": {
+      "cmd": "rg -n '^# 8\\.|^# 9\\.' .env.example",
+      "exit": 0,
+      "out": "215:# 8. HOOK KILL-SWITCHES  (default enabled, session handover only on Claude Code, user-hook sync off, set truthy to DISABLE)\n280:# 9. HOOK LIFECYCLE"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": true,
+    "outside_reason": "merged-in"
+  },
+  {
+    "id": "B-03",
+    "source_id": "B-03",
+    "lane": "B",
+    "surface": "S2",
+    "standard": "sk-doc/sk-create-skill",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+    "line": "15",
+    "issue": "The module count is stale. The folder holds 50 modules (51 .ts files including the better-sqlite3.d.ts declaration), not 32.",
+    "evidence": {
+      "cmd": "ls .skilled/skills/system-skilled-bots/runtime/lib/*.ts | wc -l; sed -n '15p' .skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      "exit": 0,
+      "out": "51\nThis folder holds the bots domain logic as 32 flat modules, one concern per file."
+    },
+    "fix": {
+      "old": "as 32 flat modules",
+      "new": "as 50 flat modules"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "disposition": {
+      "status": "handed_off",
+      "note": "runtime/lib/README.md is the code root's own README and this phase writes nothing under runtime/lib/, so 015 fixes it: the overview still counts 32 modules"
+    }
+  },
+  {
+    "id": "B-04",
+    "source_id": "B-04",
+    "lane": "B",
+    "surface": "S2",
+    "standard": "sk-doc/sk-create-skill",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+    "line": "45",
+    "issue": "The section 3 FILES table lists 48 of the 50 modules. apps.ts and contract.ts have no row, so two shipped modules are unreachable from the folder's own map.",
+    "evidence": {
+      "cmd": "rg -c '`apps\\.ts`|`contract\\.ts`' .skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      "exit": 1,
+      "out": "(no matches: neither module appears anywhere in the README, while the FILES table carries 48 rows for 50 modules)"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "disposition": {
+      "status": "handed_off",
+      "note": "runtime/lib/README.md is the code root's own README and this phase writes nothing under runtime/lib/, so 015 fixes it: the FILES table has no apps.ts or contract.ts row"
+    }
+  },
+  {
+    "id": "B-05",
+    "source_id": "B-05",
+    "lane": "B",
+    "surface": "S2",
+    "standard": "sk-doc/sk-create-skill",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+    "line": "69",
+    "issue": "The runner.ts row drops two steps from the fixed order it claims to state. runner.ts:5-6 and feature-catalog/runs/bot-runner.md both include the completed switch and the skills step; the README row omits both, so a reader gets a shorter order than the code runs.",
+    "evidence": {
+      "cmd": "sed -n '5,6p' .skilled/skills/system-skilled-bots/runtime/lib/runner.ts; rg -n 'runner\\.ts' .skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      "exit": 0,
+      "out": "runner.ts:5-6 'Runs one bot once, in a fixed order: approval, disable and completed switches, needs-you hold, lease, pause switch, precheck, posture, secret check, skills, dispatch, result.'\nREADME.md:69 '`runBot` runs one bot in a fixed order: approval, disable switch, needs-you hold, lease, pause switch, precheck, posture, secret check, dispatch, result.'"
+    },
+    "fix": {
+      "old": "approval, disable switch, needs-you hold, lease, pause switch, precheck, posture, secret check, dispatch, result",
+      "new": "approval, disable and completed switches, needs-you hold, lease, pause switch, precheck, posture, secret check, skills, dispatch, result"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "disposition": {
+      "status": "handed_off",
+      "note": "runtime/lib/README.md is the code root's own README and this phase writes nothing under runtime/lib/, so 015 fixes it: the runner row lacks the completed switch and the skills step"
+    }
+  },
+  {
+    "id": "B-06",
+    "source_id": "B-06",
+    "lane": "B",
+    "surface": "S2",
+    "standard": "sk-doc/sk-create-skill",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+    "line": "74",
+    "issue": "The delivery.ts row states a single channel, but the module declares five. Phase 011 added telegram, slack, signal and whatsapp; the README still describes the pre-011 desktop-only shape, and feature-catalog/operator-loop/run-delivery.md already names all five.",
+    "evidence": {
+      "cmd": "sed -n '49p' .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts; rg -n 'delivery\\.ts' .skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      "exit": 0,
+      "out": "delivery.ts:49 export const DELIVERY_CHANNELS = ['desktop', 'telegram', 'slack', 'signal', 'whatsapp'] as const;\nREADME.md:74 '`deliverRecord` tells a run's declared targets what happened, at most once. The one channel is `desktop`, sent through `osascript`.'"
+    },
+    "fix": {
+      "old": "The one channel is `desktop`, sent through `osascript`.",
+      "new": "The channels are `desktop`, `telegram`, `slack`, `signal` and `whatsapp`; `desktop` is sent through `osascript`, and the chat channels queue their notice instead of sending it here."
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "disposition": {
+      "status": "handed_off",
+      "note": "runtime/lib/README.md is the code root's own README and this phase writes nothing under runtime/lib/, so 015 fixes it: the delivery row still says desktop is the one channel"
+    }
+  },
+  {
+    "id": "F-05",
+    "source_id": "F-05",
+    "lane": "critic",
+    "surface": "S2",
+    "standard": "sk-doc/sk-create-skill",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-skilled-bots/bots-run/references/run-queue-and-answer.md",
+    "line": "41",
+    "issue": "The run mode's verb table documents `--as` for `answer` and `remember` but not for `run`, although `bots run <id> --as <name>` is advertised in `bots.cjs --help` (line 23), accepted by the shared actor check (`bots.cjs:249-264`) and passed to `runBot` (`bots.cjs:2069`). The `/bots:run` command's run step (`bots-run-auto.yaml:48`, `bots-run-confirm.yaml:48`) and its presentation contract have no `as` input either, so a request to run a bot under another operator's name has no documented path and no scenario. The actor layer's own catalog entry says resolution takes `an explicit --as` first, which is true for the CLI and false for the run mode's docs.",
+    "evidence": {
+      "cmd": "rg -n 'run <id>' .skilled/bin/bots.cjs; rg -n -- '--as' .skilled/skills/system-skilled-bots/bots-run/references/run-queue-and-answer.md; rg -n 'bots run \\{bot_id\\}' .skilled/commands/bots/assets/bots-run-auto.yaml",
+      "exit": 0,
+      "out": "bots.cjs:23 'run <id> [--schedule-index <n>] [--as <name>]'; the reference's --as rows are answer (line 45) and remember (line 50) only; the auto step is 'bots run {bot_id} --repo \"{repo}\"'"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "B-08",
+    "source_id": "B-08",
+    "lane": "B",
+    "surface": "S4",
+    "standard": "sk-doc/sk-create-manual-testing-playbook",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
+    "line": "1",
+    "issue": "No scenario covers the `bots channel unlink` verb. The playbook's `unlink` hits are the `channel-unlinked` refusal, not the verb, so the unlink path has no operator proof even though the link path does.",
+    "evidence": {
+      "cmd": "rg -c 'channel unlink' .skilled/skills/system-skilled-bots/manual-testing-playbook/",
+      "exit": 1,
+      "out": "(no matches; the `unlink` hits in the playbook are the `channel-unlinked` refusal, not the verb)"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "disposition": {
+      "status": "handed_off",
+      "note": "the playbook corpus is fixed at 58 scenarios by the manual testing phase, so a new scenario is outside this phase. It is a playbook coverage gap, so 015 records it as a follow-up: bots channel unlink has no scenario"
+    }
+  },
+  {
+    "id": "F-02",
+    "source_id": "F-02",
+    "lane": "critic",
+    "surface": "S4",
+    "standard": "sk-doc/sk-create-manual-testing-playbook",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
+    "line": "1",
+    "issue": "No scenario covers `bots chat --conversation <name>`, the named-conversation capability the feature catalog and the run reference both describe. The flag is new in this scope (absent at the merge base) and carries a refusal (`bots: --conversation takes a safe name`) and a sharing rule (several bots share one conversation file), but the 58-scenario corpus only exercises the default conversation named after the bot id. An operator cannot prove that two bots share one file or that an unsafe name is refused.",
+    "evidence": {
+      "cmd": "rg -c -- '--conversation' .skilled/skills/system-skilled-bots/manual-testing-playbook/; rg -n -- '--conversation' .skilled/skills/system-skilled-bots/feature-catalog/conversations/bot-conversations.md; rg -n 'takes a safe name' .skilled/skills/system-skilled-bots/runtime/tests/cli-chat.vitest.ts",
+      "exit": 0,
+      "out": "0 hits across the playbook; bot-conversations.md:34 names the flag and the sharing rule; cli-chat.vitest.ts:138 asserts the refusal"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "disposition": {
+      "status": "handed_off",
+      "note": "the playbook corpus is fixed at 58 scenarios by the manual testing phase, so a new scenario is outside this phase. It is a playbook coverage gap, so 015 records it as a follow-up: bots chat --conversation has no scenario"
+    }
+  },
+  {
+    "id": "F-03",
+    "source_id": "F-03",
+    "lane": "critic",
+    "surface": "S4",
+    "standard": "sk-doc/sk-create-manual-testing-playbook",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
+    "line": "1",
+    "issue": "The terminal screen's display surface has no scenario. The three terminal-screen scenarios cover the key table, the inbox answer and the two missing-binary refusals, but nothing exercises `bots ui --ascii`, the glyph table's ASCII fallback, the `NO_COLOR` mono palette, or the `ui-contract-mismatch` refusal. All four are new in this scope (the `ui` verb and the crate are absent at the merge base) and all four are documented on three surfaces (`bots-status/README.md:46`, `bots-status/references/terminal-screen.md:218-244`, `feature-catalog/terminal-screen/terminal-screen.md:28`). The contract refusal is the one that protects the screen from a stale binary, and it has no operator proof.",
+    "evidence": {
+      "cmd": "rg -c 'ascii|NO_COLOR|glyph|ui-contract-mismatch' .skilled/skills/system-skilled-bots/manual-testing-playbook/; rg -n 'ui-contract-mismatch' .skilled/bin/bots.cjs; ls .skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/",
+      "exit": 0,
+      "out": "0 hits; bots.cjs:1939 emits ui-contract-mismatch; terminal-screen/ holds banner-and-overlay.md, inbox-pane-answers.md, screen-refuses-without-binary.md"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "disposition": {
+      "status": "handed_off",
+      "note": "the playbook corpus is fixed at 58 scenarios by the manual testing phase, so a new scenario is outside this phase. It is a playbook coverage gap, so 015 records it as a follow-up: the bots ui display surface has no scenario"
+    }
+  },
+  {
+    "id": "C-05",
+    "source_id": "C-05",
+    "lane": "C",
+    "surface": "S5",
+    "standard": "sk-doc/sk-create-readme",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/system-skilled-bots/runtime/tests/fixtures/README.md",
+    "line": "88",
+    "issue": "The four channel-recording counts fail `check_derived_readme_counts.py`, the S5-derived-counts battery row. The counts themselves are right (signal 4, slack 7, telegram 10, whatsapp 7), but the checker can only derive a count from a folder the claim's sentence names, and these rows name none, so it falls back to the README's own folder and finds 15 entries. The sibling `runtime/tests/README.md:179` already carries the documented `allow-count` escape hatch for exactly this case; this file has none.",
+    "evidence": {
+      "cmd": "python3 .skilled/skills/sk-doc/sk-create-readme/scripts/check_derived_readme_counts.py .skilled/skills/system-skilled-bots/runtime/tests/fixtures/README.md",
+      "exit": 1,
+      "out": "  line 88: numeric count for 'files': | `signal-` | Four files: ...\n  line 89: numeric count for 'files': | `slack-` | Seven files: ...\n  line 90: numeric count for 'files': | `telegram-` | Ten files: ...\n  line 91: numeric count for 'files': | `whatsapp-` | Seven files: ...\nFAIL .skilled/skills/system-skilled-bots/runtime/tests/fixtures/README.md: claims=4 failures=4"
+    },
+    "fix": {
+      "old": "- [Checker fixtures](../../../scripts/fixtures/README.md)",
+      "new": "- [Checker fixtures](../../../scripts/fixtures/README.md)\n\n<!-- readme-check\nallow-count Four files | the four signal recordings sit in channels/, which the sentence above names, not in this folder\nallow-count Seven files | the seven slack recordings sit in channels/, which the sentence above names, not in this folder\nallow-count Ten files | the ten telegram recordings sit in channels/, which the sentence above names, not in this folder\nallow-count Seven files | the seven whatsapp recordings sit in channels/, which the sentence above names, not in this folder\n-->"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "critic_override": {
+      "verdict": "severity",
+      "note": "The surface map's S5 comment says both README checkers fail closed and no CI workflow runs them, so a failure grades P2; C-05 is a checker failure, not a broken gate.",
+      "lane_severity": "P1"
+    }
+  },
+  {
+    "id": "C-06",
+    "source_id": "C-06",
+    "lane": "C",
+    "surface": "S5",
+    "standard": "sk-doc/sk-create-readme",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+    "line": "80",
+    "issue": "Two state-root-relative paths are read as repository paths by `check_readme_references.py`, the S5-readme-references battery row, and fail. `answer.json` is written beside a proposal under the identity's proposals folder, and `channels/queue/` is the durable send queue under the state root; neither is a path in this checkout. The README has no `allow-ref` entry, so the row fails on two references that are correct as written.",
+    "evidence": {
+      "cmd": "python3 .skilled/skills/sk-doc/sk-create-readme/scripts/check_readme_references.py .skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      "exit": 1,
+      "out": "  line 80: inline 'answer.json': path does not exist\n  line 84: inline 'channels/queue/': path does not exist\nFAIL .skilled/skills/system-skilled-bots/runtime/lib/README.md: references=111 unresolved=2 examples=0 allowed=0"
+    },
+    "fix": {
+      "old": "- [Bot definition reference](../../bots-author/references/bot-definition.md)",
+      "new": "- [Bot definition reference](../../bots-author/references/bot-definition.md)\n\n<!-- readme-check\nallow-ref answer.json | a file the runtime writes beside a proposal under the identity's proposals folder, not a path in this checkout\nallow-ref channels/queue/ | the durable send queue under the user-level state root, not a path in this checkout\n-->"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "critic_override": {
+      "verdict": "severity",
+      "note": "Same S5 rule: check_readme_references.py is a fail-closed checker with no CI workflow, so its failure grades P2.",
+      "lane_severity": "P1"
+    },
+    "disposition": {
+      "status": "handed_off",
+      "note": "runtime/lib/README.md is the code root's own README and this phase writes nothing under runtime/lib/, so 015 fixes it: two code spans name state-root paths"
+    }
+  },
+  {
+    "id": "C-09",
+    "source_id": "C-09",
+    "lane": "C",
+    "surface": "S5",
+    "standard": "sk-doc/sk-create-readme",
+    "severity": "P2",
+    "fix_class": "literal",
+    "file": ".skilled/skills/system-skilled-bots/runtime/README.md",
+    "line": "70",
+    "issue": "The `package.json` row's \"two scripts\" claim fails `check_derived_readme_counts.py`. The count is correct (`typecheck` and `test`), but the checker cannot derive a script count from a JSON file, and the README has no `allow-count` entry. Pre-existing on main: the line is unchanged by this scope, so the row fails before and after.",
+    "evidence": {
+      "cmd": "python3 .skilled/skills/sk-doc/sk-create-readme/scripts/check_derived_readme_counts.py .skilled/skills/system-skilled-bots/runtime/README.md",
+      "exit": 1,
+      "out": "  line 70: numeric count for 'scripts': | `package.json` | Declares the dependency root and two scripts: ...\nFAIL .skilled/skills/system-skilled-bots/runtime/README.md: claims=1 failures=1"
+    },
+    "fix": {
+      "old": "| `package-lock.json` | Locks the dependency tree for reproducible installs. |",
+      "new": "| `package-lock.json` | Locks the dependency tree for reproducible installs. |\n\n<!-- readme-check\nallow-count two scripts | the two scripts are named in the same sentence, typecheck and test, and live in package.json rather than in this folder\n-->"
+    },
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "C-10",
+    "source_id": "C-10",
+    "lane": "C",
+    "surface": "S5",
+    "standard": "sk-doc/sk-create-readme",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-skilled-bots/benchmark/reports/2026-11-28--manual-testing-playbook--openbot-parity/README.md",
+    "line": "21",
+    "issue": "The run report's File column names 58 playbook scenarios as `hub-routing/author-new-bot.md` and so on. Those files exist under `manual-testing-playbook/`, not under the report folder, so `check_readme_references.py` resolves none of them and the S5-readme-references row fails. The paths are correct as playbook-relative names; the report needs `allow-ref` entries or a playbook-relative prefix. Four pre-existing report READMEs in `system-spec-kit` fail the same way, so this is a known pattern rather than a new defect class.",
+    "evidence": {
+      "cmd": "python3 .skilled/skills/sk-doc/sk-create-readme/scripts/check_readme_references.py .skilled/skills/system-skilled-bots/benchmark/reports/2026-11-28--manual-testing-playbook--openbot-parity/README.md",
+      "exit": 1,
+      "out": "  line 21: table 'hub-routing/author-new-bot.md': path does not exist\n  ...\nFAIL .skilled/skills/system-skilled-bots/benchmark/reports/2026-11-28--manual-testing-playbook--openbot-parity/README.md: references=60 unresolved=58 examples=0 allowed=0"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null
+  },
+  {
+    "id": "C-11",
+    "source_id": "C-11",
+    "lane": "C",
+    "surface": "S5",
+    "standard": "sk-doc/sk-create-readme",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/skills/system-deep-loop/benchmark/reports/2026-11-28--manual-testing-playbook--executor-audit/README.md",
+    "line": "21",
+    "issue": "The run report names three scenarios under `executor/` and `fanout/`, folders the deep-loop playbook no longer has: it now holds `advisor-integration/`, `compiled-routing/`, `mode-routing/`, `runtime-and-backend/`, `state-and-convergence-discipline/` and `write-containment/`. The references are stale rather than merely report-relative, so an `allow-ref` entry would hide a real drift; the report should name the scenarios' current paths or record that they were retired.",
+    "evidence": {
+      "cmd": "python3 .skilled/skills/sk-doc/sk-create-readme/scripts/check_readme_references.py .skilled/skills/system-deep-loop/benchmark/reports/2026-11-28--manual-testing-playbook--executor-audit/README.md",
+      "exit": 1,
+      "out": "  line 21: table 'executor/executor-audit.md': path does not exist\n  line 22: table 'fanout/fanout-config-schema.md': path does not exist\n  line 23: table 'executor/research-claude-config-dir.md': path does not exist\nFAIL ...: references=5 unresolved=3 examples=0 allowed=0"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": false,
+    "outside_reason": null,
+    "disposition": {
+      "status": "rebutted",
+      "note": "the file is a system-deep-loop benchmark report that no bots doc names, and this phase writes only the bots docs its spec lists, so the finding is outside the phase scope"
+    }
+  },
+  {
+    "id": "D-05",
+    "source_id": "D-05",
+    "lane": "D",
+    "surface": "S8",
+    "standard": "system-skill-advisor",
+    "severity": "P2",
+    "fix_class": "judgment",
+    "file": ".skilled/commands/assets/local-skilled-alignment/surface-map.yaml",
+    "line": "276",
+    "issue": "The S8 surface's only check is `advisor_status`, which reports graph health and never scores a prompt. The lens requires probe prompts per feature, but no check runs `run-probes.cjs`, so the battery reports pass=17 fail=0 while the probe runner reports pass=10 fail=9 on the same scope. A green S8 row is therefore not evidence that any feature routes, which is why D-01 to D-04 stayed invisible to the gate.",
+    "evidence": {
+      "cmd": "node .skilled/commands/assets/local-skilled-alignment/run-battery.cjs --scope scope-clean.json --surfaces S7,S8,S9,S11",
+      "exit": 0,
+      "out": "STATUS=OK run-battery: fired=S7,S8,S9,S11 pass=17 fail=0 cannot_run=0 not_applicable=0"
+    },
+    "fix": null,
+    "inferred": false,
+    "outside_scope": true,
+    "outside_reason": "unchanged in range",
+    "disposition": {
+      "status": "rebutted",
+      "note": "the surface map is the alignment command's own operator-local asset outside this checkout's committed files, so its coverage is outside this phase"
+    }
+  }
+]

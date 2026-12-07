@@ -6,14 +6,28 @@
       "enabled": false,
       "secret": "slack-app-token",
       "linkedChats": 0,
-      "queueDepth": 0
+      "queueDepth": 0,
+      "held": 0,
+      "listener": "down",
+      "listenerSince": null
     },
     {
       "name": "telegram",
       "enabled": true,
       "secret": "telegram",
       "linkedChats": 1,
-      "queueDepth": 0
+      "queueDepth": 0,
+      "held": 1,
+      "listener": "up",
+      "listenerSince": "2026-11-25T08:00:00.000Z"
     }
-  ]
+  ],
+  "notApprover": [
+    {
+      "actor": "mallory",
+      "failures": 2,
+      "lastAttemptAt": "2026-11-25T20:41:00.000Z"
+    }
+  ],
+  "windows": []
 }

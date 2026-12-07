@@ -1,0 +1,36 @@
+ [38;2;128;128;128m1[39m  [1m2[0m  [38;2;128;128;128m3[39m [1mRoutines[0m  [38;2;128;128;128m4[39m                   [38;2;128;128;128m4 bots[39m
+[38;2;128;128;128m──────[1m[39m━━━━━━━━━━━━[0m[38;2;128;128;128m────────────────────────────
+[39m [38;2;128;128;128m2 routines[39m
+
+ [1m❯ [0m[38;2;128;128;128m✓ [1m[39mdigest[0m                          [38;2;128;128;128mevery 6h[39m
+ [38;2;128;128;128m    tell · until the digest is sent[39m
+ [38;2;128;128;128m    due 2d ago · 1 Dec 01:15[39m
+ [38;2;128;128;128m    enabled · last run completed[39m
+
+   [38;2;228;0;20m✗ [39mnightly-report               [38;2;128;128;128mdaily 02:00[39m
+ [38;2;128;128;128m    act · until the report is filed[39m
+ [38;2;128;128;128m    due 2d ago · 1 Dec 03:00[39m
+ [38;2;128;128;128m    enabled · last run failed · 1 slot miss…[39m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ [38;2;128;128;128m────────────────────────────────────────────[39m
+ [1mdigest[0m  [38;2;128;128;128mevery 6h[39m
+ the morning digest
+ [38;2;128;128;128mdue 2d ago · 1 Dec 01:15[39m
+ [38;2;128;128;128mlast run completed 3d ago[39m
+
+                 [38;2;234;88;12m●[39m 2 need you · Alt+2 → inbox
+ [38;2;128;128;128mAlt+1..4 tabs · [ ] cycle · ↑↓ jk select
+[39m [38;2;128;128;128m? help · Ctrl+C exit · Ctrl+D exit

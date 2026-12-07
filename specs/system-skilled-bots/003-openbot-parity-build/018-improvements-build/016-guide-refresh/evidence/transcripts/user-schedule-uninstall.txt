@@ -1,0 +1,7 @@
+$ bots schedule uninstall digest
+# ran: sbots schedule uninstall digest
+  bootout	0	com.skilled.bots.local_2fbots-guide.digest.0
+  delete	0	com.skilled.bots.local_2fbots-guide.digest.0
+bots: removed com.skilled.bots.local_2fbots-guide.digest.0
+bots: run folders and run records were left in place
+exit=0

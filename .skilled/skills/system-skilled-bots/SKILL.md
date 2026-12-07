@@ -1,13 +1,13 @@
 ---
 name: system-skilled-bots
-description: "Parent hub for four bot modes: author, run, schedule and status of file-defined headless bots. Routes by workflowMode through mode-registry.json."
+description: "Parent hub for file-defined headless bots: create, run, schedule and status modes, routed by workflowMode in mode-registry.json."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
 version: 1.0.0.0
 metadata:
   family: system
 ---
 
-<!-- Keywords: system-skilled-bots, mode-registry, hub-router, workflowMode, packetKind, bots-author, bots-run, bots-schedule, bots-status, headless-bot, bot-md, bots-cli, launchd -->
+<!-- Keywords: system-skilled-bots, mode-registry, hub-router, workflowMode, packetKind, skilled-bot-creation, skilled-bot-execution, skilled-bot-scheduling, skilled-bot-status, headless-bot, bot-md, bots-cli, launchd, bots chat, bots channel, bots remember, bots skill propose, bots activity, bots routines, bots ui, vault, memory, routines -->
 
 # Skilled Bots Hub (system-skilled-bots)
 
@@ -23,17 +23,25 @@ Use this hub for a request about a file-defined bot: writing one, running one, p
 
 | Mode | Use it for | Packet | Command |
 |------|------------|--------|---------|
-| **author** | Write or edit a `BOT.md` from the shipped template. The check runs under `/doctor:bots` | `bots-author/` | `/bots:author` |
-| **run** | Run a bot, queue a run, drain the queue or answer a bot's needs-you item | `bots-run/` | `/bots:run` |
-| **schedule** | Install or remove a bot's launchd schedule, and pause, resume, enable or disable a bot | `bots-schedule/` | `/bots:schedule` |
-| **status** | Read installed bots, last runs, deliveries and the needs-you inbox | `bots-status/` | `/bots:status` |
+| **skilled-bot-creation** | Write or edit a `BOT.md` from the shipped template or a recipe. The check runs under `/doctor:bots` | `skilled-bot-creation/` | `/bots:create` |
+| **skilled-bot-execution** | Run a bot, queue a run, drain the queue or answer a needs-you item, plus `bots chat`, `bots channel`, `bots remember` and `bots skill propose` | `skilled-bot-execution/` | `/bots:run` |
+| **skilled-bot-scheduling** | Preview, install or remove a bot's launchd schedule or one bot channel's listener job, and pause, resume, enable or disable a bot | `skilled-bot-scheduling/` | `/bots:schedule` |
+| **skilled-bot-status** | Read installed bots, last runs, deliveries and the needs-you inbox, plus `bots activity`, `bots routines` and the `bots ui` screen | `skilled-bot-status/` | `/bots:status` |
 
 `bots inbox` belongs to status and `bots answer` belongs to run. Neither has a mode of its own.
+
+`bots chat` belongs to run as well. Each message it sends is one bot run, and the thread is kept in a conversation file under the state root.
+
+`bots channel` belongs to run as well. It links a chat on Telegram, Slack, Signal or WhatsApp to a roster member, so a needs-you item is answered from the chat where it was asked, and `bots channel setup <channel>` takes one channel from nothing to that linked chat. `bots setup` is the command to run first: it takes a whole repository from nothing to a first bot and the drain job, then offers the terminal screen and each channel, every change after a typed yes.
+
+`bots ui` belongs to status too. It opens the terminal screen, a live status surface over the same reads that can also answer a needs-you item.
+
+`bots schedule install listen:<channel>` belongs to schedule. It installs a kept-alive job that runs `bots channel listen <channel>` for one bot channel, and `bots status` prints one `listener` line per configured channel. `bots schedule install daemon:signal` and `bots schedule install tunnel:whatsapp` install the Signal daemon and the WhatsApp tunnel, and `bots enable`, `bots disable` and `bots schedule uninstall` take those ids too.
 
 ### When NOT to Use
 
 - A request that never names a bot, such as running tests, scheduling a meeting or reading a build status. Those belong to other skills.
-- Checking a repository's bot definitions as a doctor task. Use `/doctor:bots`, which runs the definition checker read-only.
+- Checking a repository's bot definitions as a doctor task. Use `/doctor:bots`, which runs the definition checker read-only. `bots workflow check` runs the same checker and prints only the workflow file lines.
 - Changing the bots runtime itself. That is code work under `runtime/`, not a mode of this hub.
 
 ---
@@ -42,7 +50,7 @@ Use this hub for a request about a file-defined bot: writing one, running one, p
 
 `hub-router.json` scores the request against its vocabulary classes. It then selects one `workflowMode`, an ordered bundle or a defer outcome. `mode-registry.json` maps that mode to its packet folder. The root [`ROUTER.md`](./ROUTER.md) holds the hub's routing directive and its fallback checklist, so read it before selecting a packet.
 
-Every signal is anchored on the word bot or the bot-only term needs-you, because bare verbs like run, schedule and status also name unrelated work. A bot request that names no mode defers: ask which mode the reader means, using the table above.
+Every signal but `~link chat` is anchored on the word bot or the bot-only term needs-you, because bare verbs like run, schedule and status also name unrelated work, and a noun that names no bot, such as messaging channel or skill proposal, would capture requests this hub cannot serve. A bot request that names no mode defers: ask which mode the reader means, using the table above.
 
 ---
 
@@ -52,7 +60,7 @@ Every signal is anchored on the word bot or the bot-only term needs-you, because
 
 - **`workflowMode`**: the public mode key the hub resolves to one bot packet.
 - **`packetKind`**: the axis a mode sits on. Every mode here is `workflow`.
-- **`backendKind`**: which backend runs the mode. `template-scaffold` for author, `bots-cli` for the three modes that run a verb of `.skilled/bin/bots.cjs`.
+- **`backendKind`**: which backend runs the mode. `template-scaffold` for create, `bots-cli` for the three modes that run a verb of `.skilled/bin/bots.cjs`.
 - **advisor routing class**: how the advisor finds a mode. Every mode here is `metadata`, so the advisor routes this hub and the hub picks the mode.
 - **needs-you item**: a question a run parked for the operator. Status lists it, and run answers it.
 - **`defer`**: the outcome that asks for disambiguation when a bot request names no mode.
@@ -77,10 +85,10 @@ system-skilled-bots/
   assets/          the BOT.md template
   scripts/         the definition checker
   runtime/         the bots runtime and its tests
-  bots-author/
-  bots-run/
-  bots-schedule/
-  bots-status/
+  skilled-bot-creation/
+  skilled-bot-execution/
+  skilled-bot-scheduling/
+  skilled-bot-status/
 ```
 
 ### Companion metadata
@@ -122,4 +130,10 @@ system-skilled-bots/
 - [`hub-router.json`](hub-router.json): stage-one policy and signal classes.
 - [`ROUTER.md`](ROUTER.md): the hub routing directive and its fallback checklist.
 - [`README.md`](README.md): operator-facing hub overview.
+- [`INSTALL-GUIDE.md`](INSTALL-GUIDE.md): the install steps and their checks.
+- [`USER-GUIDE.md`](USER-GUIDE.md): how to use the CLI, the terminal app, the messaging clients and bot workflows.
+- [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`assets/architecture-map.html`](assets/architecture-map.html): how every part connects, as built and as planned, with the HTML system map.
 - [`feature-catalog/feature-catalog.md`](feature-catalog/feature-catalog.md): current-state feature inventory.
+- [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md): the adapted third-party sources and their licences.
+
+The `.skilled/skills/system-skilled-bots/runtime/bots-tui` Rust crate is written and reviewed against `sk-code` through its [`sk-code-skilled`](../sk-code/sk-code-skilled/SKILL.md) surface, whose Rust set lives in [`references/rust/`](../sk-code/sk-code-skilled/references/rust/) and [`assets/checklists/rust-checklist/`](../sk-code/sk-code-skilled/assets/checklists/rust-checklist/). That set holds no rendering or terminal-state rules for ratatui or crossterm yet, so read [`skilled-bot-status/references/terminal-screen.md`](skilled-bot-status/references/terminal-screen.md) for how the screen draws and holds its state.

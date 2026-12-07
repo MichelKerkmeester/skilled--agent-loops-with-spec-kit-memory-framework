@@ -1,0 +1,21 @@
+# The bots-systemd verify step's shell, run here with a stand-in systemd-analyze that lists each file it is given and whether its ExecStart was rewritten to /bin/true (1) or the file is a trigger (0). systemd itself is not on this Mac.
+$ PATH=<stand-in>:$PATH bash <the step's run block from bots-runtime.yml>
+verify bot.timer as com.skilled.bots.acme-tool.digest.0
+  com.skilled.bots.acme-tool.digest.0.service:1
+  com.skilled.bots.acme-tool.digest.0.timer:0
+verify both-days.timer as com.skilled.bots.acme-tool.digest.0
+  com.skilled.bots.acme-tool.digest.0.service:1
+  com.skilled.bots.acme-tool.digest.0.timer:0
+verify interval.timer as com.skilled.bots.acme-tool.digest.0
+  com.skilled.bots.acme-tool.digest.0.service:1
+  com.skilled.bots.acme-tool.digest.0.timer:0
+verify drain.path as com.skilled.bots.acme-tool.drain
+  com.skilled.bots.acme-tool.drain.path:0
+  com.skilled.bots.acme-tool.drain.service:1
+verify bot.service as com.skilled.bots.acme-tool.digest.0
+  com.skilled.bots.acme-tool.digest.0.service:1
+verify drain.service as com.skilled.bots.acme-tool.drain
+  com.skilled.bots.acme-tool.drain.service:1
+verify listen.service as com.skilled.bots.acme-tool.listen-telegram
+  com.skilled.bots.acme-tool.listen-telegram.service:1
+step exit=0

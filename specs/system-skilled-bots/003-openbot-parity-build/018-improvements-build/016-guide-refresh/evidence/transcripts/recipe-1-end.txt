@@ -1,0 +1,18 @@
+# setup: the report is made by hand, standing in for what the run writes, because the stub executor writes no files
+# setup: mkdir -p reports && printf '# Nightly report\n' > reports/nightly.md
+$ bots run digest
+# ran: pbots run digest
+[executor-audit] child stdout 10 bytes, not echoed
+bots: digest run 20261202T171454Z-ee278b49 completed
+exit=0
+$ bots run digest
+# ran: pbots run digest
+bots: digest refused before dispatch (routine-completed)
+exit=4
+$ bots schedule uninstall digest
+# ran: sbots schedule uninstall digest
+  bootout	0	com.skilled.bots.local_2fbots-guide.digest.0
+  delete	0	com.skilled.bots.local_2fbots-guide.digest.0
+bots: removed com.skilled.bots.local_2fbots-guide.digest.0
+bots: run folders and run records were left in place
+exit=0

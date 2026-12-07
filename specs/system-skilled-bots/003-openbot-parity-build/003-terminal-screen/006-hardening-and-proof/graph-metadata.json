@@ -39,7 +39,7 @@
       "durable"
     ],
     "importance_tier": "important",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -191,7 +191,7 @@
         "source": "derived"
       },
       {
-        "name": "Defect Audit",
+        "name": "Skilled Rust",
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
@@ -199,7 +199,7 @@
     ],
     "causal_summary": "The five children before this one each add a surface, and each one's own tests prove only its own surface",
     "created_at": "2026-11-25T20:22:35Z",
-    "last_save_at": "2026-11-27T15:42:09.562Z",
+    "last_save_at": "2026-12-06T10:16:37.051Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -210,13 +210,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:359a5c71347f858a716536dcd49d7640e65c759730e2c30072d6e68c407fa5d3",
+    "source_fingerprint": "sha256:f577bccdc3b59bd1224bfeaa38d54995583ffbee17078a11ed511820c6b67796",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "d2409b5e04f4f98b9ae103c8cdd88f3af09ac337d262be4b485628fbd6f198d0",
-      "plan.md": "3533ee87cf102eb51b7bdb192593f8a996f1b5c46e0aa0d9150c40593cec5a8c",
-      "tasks.md": "c466e64c4db332ac070a2109c14b881007b3b7a281e4df784a3a9626e2c594d8",
-      "implementation-summary.md": "12a7882208e87336c1643a3bbecc60cefa381a5db4e69629b3feffb08762ab96"
+      "spec.md": "7b752ce9fdae94a673f092f36c855d364624fc6795e8de79d23530c7e338a97b",
+      "plan.md": "00f074a2d4aa47befa306caa578cc05493d39c38ff624f9b34250d9552184a6f",
+      "tasks.md": "2e76da7c29151e317cc6800bea310353f7f290028d75fcc48f56797473f702da",
+      "implementation-summary.md": "dc3cecbe5480b292b3c4b0f08b38966ae26faa38ef208058a9352dab49121902"
     },
     "last_active_at": null
   }

@@ -1,0 +1,9 @@
+# A rerun of BOT-170 found the welcome block of an empty conversation naming the id (pb-chat · 3 bots ready,
+# send to pb-chat) for a bot with an alias. Red before welcome.rs drew the alias. 2026-12-06T08:27:47Z
+# command: cargo test --locked --test chat id_the_welcome
+test identity::id_the_welcome_block_names_the_alias ... FAILED
+thread 'identity::id_the_welcome_block_names_the_alias' (301134565) panicked at tests/chat/identity.rs:867:5:
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 192 filtered out; finished in 0.00s
+ │                                      hello · 4 bots ready                                      │
+ │                             type + Enter   send to hello                                       │
+exit=101

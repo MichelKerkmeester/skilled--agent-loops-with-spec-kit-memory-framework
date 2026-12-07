@@ -12,9 +12,11 @@ import { spawnSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { buildBotLabel, buildDrainLabel } from '../lib/label.js';
+import { osActor, PINNED_OPERATOR_ENV } from '../lib/actor.js';
+import { installerJobs, setupChannel } from '../lib/channel-setup.js';
+import { buildBotLabel, buildDaemonLabel, buildDrainLabel, buildIntakeLabel, buildListenLabel, buildTunnelLabel, parseLabel } from '../lib/label.js';
 import {
   accountHome,
   checkInstalls,
@@ -32,30 +34,35 @@ import {
   jobEnv,
   LAUNCHD_PATH,
   launchdJobEnv,
+  LISTEN_THROTTLE_SECONDS,
   NEXT_FIRE_UNKNOWN,
   readDrainBackoff,
   STATE_HOME_CHANGED,
   readInstallRecord,
+  resolveSkilledTree,
   scheduledDrain,
   scheduledRunEnv,
+  SERVICE_THROTTLE_SECONDS,
   uninstallSchedule,
 } from '../lib/installer.js';
 import { PINNED_IDENTITY_ENV } from '../lib/identity.js';
-import { renderBotPlist, SCHEDULED_FIRE_ENV } from '../lib/plist-render.js';
+import { FULL_ACCESS_ENV, renderBotPlist, renderIntakePlist, SCHEDULED_FIRE_ENV } from '../lib/plist-render.js';
 import { lineageCommandBuilder } from '../lib/dispatch.js';
 import { drainQueue } from '../lib/request-drain.js';
 import { resolveBotContext } from '../lib/runner.js';
 import { readSwitch, setSwitch } from '../lib/switches.js';
 import { enqueueFromCheckout } from '../lib/request-queue.js';
 import { defaultRepoConfig } from '../lib/repo-config.js';
-import { checkRunFolder, identityStatePaths, PINNED_STATE_ROOT_ENV, runRoot, userStateRoot } from '../lib/state-root.js';
+import { checkRunFolder, drainBackoffFile, identityStatePaths, installFile, PINNED_STATE_ROOT_ENV, runRoot, userStateRoot, writeStateFile } from '../lib/state-root.js';
 import { entries, queueOf } from './queue-support.js';
-import { botWorld, BOTS_CLI, filesUnder } from './runner-support.js';
+import { approveBots, botWorld, BOTS_CLI, filesUnder } from './runner-support.js';
 import { cleanupTemp, isolatedEnv, tempDir, tempRepo, tempSkilledTree, writeConfig } from './support.js';
 
 import type { SpawnSyncReturns } from 'node:child_process';
 
-import type { CommandResult, InstallerSeams, InstallInput } from '../lib/installer.js';
+import type { ChannelSetupOptions, SetupJobs } from '../lib/channel-setup.js';
+import type { ConfiguredChannel } from '../lib/channel.js';
+import type { CommandResult, InstallerSeams, InstallInput, TunnelSpec } from '../lib/installer.js';
 import type { DrainInput } from '../lib/request-drain.js';
 
 afterEach(cleanupTemp);
@@ -130,7 +137,7 @@ function realPlutil(calls: string[][]): (args: string[]) => CommandResult {
 // WORLDS
 // ───────────────────────────────────────────────────────────────────
 
-function cronBot(id: string, expression = '*/5 * * * *', runtime = 'cli-codex', extra: string[] = []): string {
+function cronBot(id: string, expression = '*/15 * * * *', runtime = 'cli-codex', extra: string[] = []): string {
   return ['---', `id: ${id}`, `trigger: {kind: cron, expression: "${expression}"}`, `runtime: {kind: ${runtime}}`, 'isolation: shared', ...extra, '---', 'Count the open notes.', ''].join('\n');
 }
 
@@ -261,14 +268,16 @@ describe('install transaction', () => {
       expect(path.startsWith('/')).toBe(true);
     }
     expect(readFileSync(report.plistPaths[0] as string, 'utf8')).not.toMatch(/~|\$HOME/);
-    // The shell's state home, the pinned state root and identity, and the fire marker are the job's whole environment.
+    // The job's whole environment is the shell's state home, the pinned state root, identity and operator plus the fire marker.
+    const operator = osActor();
     expect(job.EnvironmentVariables).toEqual({
       XDG_STATE_HOME: world.env.XDG_STATE_HOME,
       [PINNED_STATE_ROOT_ENV]: world.stateRoot,
       [PINNED_IDENTITY_ENV]: IDENTITY,
+      ...(operator === null ? {} : { [PINNED_OPERATOR_ENV]: operator }),
       [SCHEDULED_FIRE_ENV]: '1',
     });
-    expect((job.StartCalendarInterval as unknown[]).length).toBe(12);
+    expect((job.StartCalendarInterval as unknown[]).length).toBe(4);
     // The installer writes only to the agents folder and the state root, never into a checkout or a Skilled tree.
     expect([folderHash(world.checkoutRoot), folderHash(world.skilledTree)]).toEqual(treesBefore);
   });
@@ -327,6 +336,21 @@ describe('disabled default', () => {
     expect(again.ok).toBe(true);
     expect(again.ok && again.value.hold).toBe('first-install');
     expect(world.scheduler.loaded.has(label)).toBe(false);
+  });
+
+  it('holds a bot that gains a cron trigger after a grant-only install', () => {
+    const world = installWorld();
+    mkdirSync(join(world.checkoutRoot, 'bots', 'by-hand'), { recursive: true });
+    writeFileSync(join(world.checkoutRoot, 'bots', 'by-hand', 'BOT.md'), ['---', 'id: by-hand', 'trigger: {kind: manual}', 'runtime: {kind: cli-codex}', 'isolation: shared', '---', 'Body.', ''].join('\n'));
+    const granted = mustInstall(world, 'by-hand', { fullAccess: true });
+    expect(granted.record.labels).toEqual([]);
+    expect(granted.hold).toBeNull();
+
+    writeFileSync(join(world.checkoutRoot, 'bots', 'by-hand', 'BOT.md'), cronBot('by-hand'));
+    const report = mustInstall(world, 'by-hand');
+    expect(report.hold).toBe('first-install');
+    expect(report.steps.map((step) => step.step)).toContain('disable');
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'by-hand')?.hold).toBe('first-install');
   });
 
   it('boots a held label out again when the host loads it anyway', () => {
@@ -411,24 +435,55 @@ describe('preflight', () => {
 
   it('refuses a definition the real checker fails', () => {
     const world = installWorld();
-    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/5 * * * *', 'cli-nothing'));
+    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/15 * * * *', 'cli-nothing'));
     const { checker: _stub, ...realChecker } = world.seams;
-    expectRefusal(world, world.input('digest', { seams: realChecker }), 'checker-failed');
+    expectRefusal(world, world.input('digest', { seams: realChecker }), 'runtime-kind-unknown');
+  }, 60_000);
+
+  it('refuses a cron start under the floor at the real checker as the floor refusal', () => {
+    const world = installWorld();
+    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/5 * * * *'));
+    const { checker: _stub, ...realChecker } = world.seams;
+    const input = world.input('digest', { seams: realChecker });
+    expectRefusal(world, input, 'routine-floor-15-minutes');
+    expect(installSchedule(input)).toMatchObject({ detail: expect.stringMatching(/^bots\/digest\/BOT\.md: /) });
+  }, 60_000);
+
+  it('refuses a cron start under the floor when another bot in the checkout is under it too', () => {
+    const world = installWorld();
+    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/5 * * * *'));
+    mkdirSync(join(world.checkoutRoot, 'bots', 'notes'), { recursive: true });
+    writeFileSync(join(world.checkoutRoot, 'bots', 'notes', 'BOT.md'), cronBot('notes', '*/14 * * * *'));
+    const { checker: _stub, ...realChecker } = world.seams;
+    const input = world.input('digest', { seams: realChecker });
+    expectRefusal(world, input, 'routine-floor-15-minutes');
+    const result = installSchedule(input);
+    expect(result).toMatchObject({ detail: expect.stringMatching(/^bots\/digest\/BOT\.md: /) });
+    expect(!result.ok && result.detail).not.toContain('bots/notes/BOT.md');
   }, 60_000);
 
   it('refuses a posture the runner would refuse at the real checker, naming it', () => {
     const world = installWorld();
-    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/5 * * * *', 'native'));
+    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/15 * * * *', 'native'));
     const { checker: _stub, ...realChecker } = world.seams;
     const input = world.input('digest', { seams: realChecker });
-    expectRefusal(world, input, 'checker-failed');
+    expectRefusal(world, input, 'executor-kind-native');
     expect(installSchedule(input)).toMatchObject({ detail: expect.stringContaining('executor-kind-native') });
   }, 60_000);
 
   it('still refuses a posture the runner would refuse when the checker passes it', () => {
     const world = installWorld();
-    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/5 * * * *', 'native'));
+    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/15 * * * *', 'native'));
     expectRefusal(world, world.input('digest'), 'posture-refused');
+  });
+
+  it('refuses a cron start under fifteen minutes', () => {
+    const world = installWorld();
+    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/5 * * * *'));
+    expectRefusal(world, world.input(), 'routine-floor-15-minutes');
+    expect(installSchedule(world.input())).toMatchObject({ detail: 'bots/digest/BOT.md: "*/5 * * * *" is under the 900-second floor' });
+    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/15 * * * *'));
+    expect(installSchedule(world.input())).toMatchObject({ ok: true });
   });
 
   it('refuses a Skilled tree that is a linked worktree, naming the fix', () => {
@@ -596,6 +651,35 @@ describe('install record', () => {
     const detected = detectSkilledTree(world.checkoutRoot);
     expect(detected.ok && detected.value.kind).toBe('symlink');
   });
+
+  it('pins the operator and the full-access flag', () => {
+    // The operator is the OS user that ran the install, and absent when there is none to name.
+    const operator = osActor();
+    const operatorPin = operator === null ? {} : { [PINNED_OPERATOR_ENV]: operator };
+    const granted = installWorld();
+    const plain = installWorld();
+    const grantedReport = mustInstall(granted, 'digest', { fullAccess: true });
+    const plainReport = mustInstall(plain);
+
+    expect(readInstallRecord(granted.stateRoot, IDENTITY, 'digest')).toMatchObject({ operator, fullAccess: true });
+    expect(readInstallRecord(plain.stateRoot, IDENTITY, 'digest')).toMatchObject({ operator, fullAccess: false });
+
+    const grantedJob = plistJson(grantedReport.plistPaths[0] as string).EnvironmentVariables as Record<string, string>;
+    expect(grantedJob).toMatchObject({ ...operatorPin, [FULL_ACCESS_ENV]: '1' });
+    const plainJob = plistJson(plainReport.plistPaths[0] as string).EnvironmentVariables as Record<string, string>;
+    expect(plainJob).toMatchObject(operatorPin);
+    expect(Object.keys(plainJob)).not.toContain(FULL_ACCESS_ENV);
+
+    // Every verb resolves under the job's own environment, so the operator and the grant reach it too.
+    const verbs = jobEnv({ checkoutRoot: granted.checkoutRoot, botId: 'digest', env: granted.env, seams: granted.seams });
+    expect(verbs).toMatchObject({ ...operatorPin, [FULL_ACCESS_ENV]: '1' });
+
+    // The drain job names the operator and never carries the grant, which belongs to one bot.
+    const drain = installWorld();
+    const drainJob = plistJson(mustInstall(drain, DRAIN_ID).plistPaths[0] as string).EnvironmentVariables as Record<string, string>;
+    expect(drainJob).toMatchObject(operatorPin);
+    expect(Object.keys(drainJob)).not.toContain(FULL_ACCESS_ENV);
+  });
 });
 
 describe('needs-reinstall check', () => {
@@ -717,7 +801,7 @@ describe('executor pin', () => {
     const bin = stubExecutor();
     const world = installWorld();
     mustInstall(world, 'digest', { env: { ...world.env, PATH: `${bin}:${LAUNCHD_PATH}` } });
-    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/5 * * * *', 'cli-claude-code'));
+    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/15 * * * *', 'cli-claude-code'));
     const bare = { ...world.env, PATH: LAUNCHD_PATH };
     expect(scheduledRunEnv({ checkoutRoot: world.checkoutRoot, botId: 'digest', env: bare, seams: world.seams }).PATH).toBe(LAUNCHD_PATH);
   });
@@ -831,6 +915,59 @@ describe('drain job', () => {
   }, 120_000);
 });
 
+describe('PF-08 an empty scheduled drain', () => {
+  it('clears the stamp and loads no drain', async () => {
+    const world = botWorld();
+    const now = new Date('2026-11-23T09:00:00Z');
+    writeStateFile(drainBackoffFile(world.stateRoot, IDENTITY), { failures: 1, until: new Date(now.getTime() - 60_000).toISOString(), reason: 'x' });
+    let loads = 0;
+    vi.doMock('../lib/request-drain.js', () => {
+      loads += 1;
+      return {
+        drainQueue: () => {
+          throw new Error('an empty pass must not load the drain');
+        },
+      };
+    });
+    try {
+      const outcome = await scheduledDrain({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, env: world.env, now });
+      expect(outcome).toEqual({ kind: 'drained', report: { lines: [], claimedAtStart: [], remaining: 0 } });
+      expect(loads).toBe(0);
+      expect(readDrainBackoff(world.stateRoot, IDENTITY)).toBeNull();
+    } finally {
+      vi.doUnmock('../lib/request-drain.js');
+    }
+  }, 60_000);
+
+  it('a held stamp still waits', async () => {
+    const world = botWorld();
+    const now = new Date('2026-11-23T09:00:00Z');
+    writeStateFile(drainBackoffFile(world.stateRoot, IDENTITY), { failures: 1, until: new Date(now.getTime() + 60_000).toISOString(), reason: 'x' });
+
+    const outcome = await scheduledDrain({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, env: world.env, now });
+    expect(outcome.kind).toBe('backing-off');
+  }, 60_000);
+
+  it('a queued request still drains', async () => {
+    const world = botWorld();
+    approveBots(world);
+    const sent = enqueueFromCheckout(world.checkoutRoot, { workflowId: 'manual-ok', source: 'test', eventId: 'evt-1', prompt: '' }, world.env);
+    expect(sent.ok).toBe(true);
+
+    const outcome = await scheduledDrain({
+      checkoutRoot: world.checkoutRoot,
+      skilledTree: world.skilledTree,
+      env: world.env,
+      now: new Date('2026-11-23T09:00:00Z'),
+      runOptions: { guard: { ancestryCmdlines: [], statePaths: [] } },
+    });
+    expect(outcome.kind).toBe('drained');
+    if (outcome.kind !== 'drained') throw new Error(outcome.kind);
+    expect(outcome.report.lines).toHaveLength(1);
+    expect(outcome.report.lines[0]?.outcome).toBe('ran');
+  }, 120_000);
+});
+
 // ───────────────────────────────────────────────────────────────────
 // BARE PATH START
 // ───────────────────────────────────────────────────────────────────
@@ -843,11 +980,17 @@ describe('a rendered job', () => {
     const world = installWorld({ checkoutRoot });
     const stateRoot = tempDir('bots-pinned-state-');
     writeConfig(checkoutRoot, { identity: IDENTITY, stateRoot });
-    writeFileSync(join(checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/5 * * * *', 'cli-codex', ["precheck: \"echo '[SILENT] bare path probe'\""]));
+    writeFileSync(join(checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/15 * * * *', 'cli-codex', ["precheck: \"echo '[SILENT] bare path probe'\""]));
     const report = mustInstall(world);
     const job = plistJson(report.plistPaths[0] as string);
-    // A config state root needs no state home; the job still pins that root and the identity, and marks its fires.
-    expect(job.EnvironmentVariables).toEqual({ [PINNED_STATE_ROOT_ENV]: stateRoot, [PINNED_IDENTITY_ENV]: IDENTITY, [SCHEDULED_FIRE_ENV]: '1' });
+    // A config state root needs no state home. The job still pins that root, the identity and the operator, plus its fire marker.
+    const operator = osActor();
+    expect(job.EnvironmentVariables).toEqual({
+      [PINNED_STATE_ROOT_ENV]: stateRoot,
+      [PINNED_IDENTITY_ENV]: IDENTITY,
+      ...(operator === null ? {} : { [PINNED_OPERATOR_ENV]: operator }),
+      [SCHEDULED_FIRE_ENV]: '1',
+    });
 
     const run = fireJob(report.plistPaths[0] as string, tempDir('bots-home-'));
     expect(run.stderr).toContain('refused before dispatch (precheck-silent)');
@@ -859,9 +1002,9 @@ describe('a rendered job', () => {
     expect(record.dispatch.source).toBe('schedule');
     expect(typeof record.dispatch.scheduledAt).toBe('string');
     expect(record.request.firedSlot).toBe(record.dispatch.scheduledAt);
-    // Started by hand, not at a slot: the class depends on where in the 5-minute period the test runs.
+    // Started by hand, not at a slot: the class depends on where in the 15-minute period the test runs.
     expect(['on-time', 'late']).toContain(record.dispatch.latenessClass);
-    expect(record.dispatch.latenessSeconds as number).toBeLessThan(300);
+    expect(record.dispatch.latenessSeconds as number).toBeLessThan(900);
   }, 60_000);
 });
 
@@ -871,7 +1014,7 @@ describe('a job installed from a shell state home', () => {
     const world = botWorld();
     symlinkSync(resolve(BOTS_CLI, '..', '..'), join(world.checkoutRoot, '.skilled'));
     mkdirSync(join(world.checkoutRoot, 'bots', 'digest'), { recursive: true });
-    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/5 * * * *', 'cli-codex', ["precheck: \"echo '[SILENT] state home probe'\""]));
+    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/15 * * * *', 'cli-codex', ["precheck: \"echo '[SILENT] state home probe'\""]));
     const seams: Partial<InstallerSeams> = {
       agentsDir: tempDir('bots-agents-'),
       accountHome: tempDir('bots-account-'),
@@ -917,7 +1060,7 @@ describe('operator verbs from a shell with another state home', () => {
     const world = botWorld();
     symlinkSync(resolve(BOTS_CLI, '..', '..'), join(world.checkoutRoot, '.skilled'));
     mkdirSync(join(world.checkoutRoot, 'bots', 'digest'), { recursive: true });
-    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/5 * * * *', 'cli-codex', ["precheck: \"echo '[SILENT] stop probe'\""]));
+    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/15 * * * *', 'cli-codex', ["precheck: \"echo '[SILENT] stop probe'\""]));
     const scheduler = new FakeScheduler();
     const seams: Partial<InstallerSeams> = {
       agentsDir: tempDir('bots-agents-'),
@@ -1006,7 +1149,7 @@ describe('the CLI from a shell with another state home', () => {
     const world = botWorld();
     symlinkSync(resolve(BOTS_CLI, '..', '..'), join(world.checkoutRoot, '.skilled'));
     mkdirSync(join(world.checkoutRoot, 'bots', 'digest'), { recursive: true });
-    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/5 * * * *', 'cli-codex', ["precheck: \"echo '[SILENT] cli probe'\""]));
+    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/15 * * * *', 'cli-codex', ["precheck: \"echo '[SILENT] cli probe'\""]));
     // The job file sits where the CLI's own default seams look: the temp HOME's agents folder.
     const installed = installSchedule({
       checkoutRoot: world.checkoutRoot,
@@ -1181,7 +1324,7 @@ describe('the CLI from a shell that names a CI repository', () => {
     spawnSync('git', ['-C', world.checkoutRoot, 'remote', 'add', 'origin', origin], { env: isolatedEnv() });
     symlinkSync(resolve(BOTS_CLI, '..', '..'), join(world.checkoutRoot, '.skilled'));
     mkdirSync(join(world.checkoutRoot, 'bots', 'digest'), { recursive: true });
-    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/5 * * * *', 'cli-codex', ["precheck: \"echo '[SILENT] ci probe'\""]));
+    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/15 * * * *', 'cli-codex', ["precheck: \"echo '[SILENT] ci probe'\""]));
     const home = tempDir('bots-account-');
     const installed = installSchedule({
       checkoutRoot: world.checkoutRoot,
@@ -1234,7 +1377,9 @@ describe('an install from a shell with another HOME and no state home', () => {
 
     const report = mustInstall(world, 'digest', { env: shell });
     const job = plistJson(report.plistPaths[0] as string);
-    const pins = { [PINNED_STATE_ROOT_ENV]: shellRoot, [PINNED_IDENTITY_ENV]: IDENTITY };
+    // The operator is the OS user that ran the install, and absent when there is none to name.
+    const operator = osActor();
+    const pins = { [PINNED_STATE_ROOT_ENV]: shellRoot, [PINNED_IDENTITY_ENV]: IDENTITY, ...(operator === null ? {} : { [PINNED_OPERATOR_ENV]: operator }) };
     expect(job.EnvironmentVariables).toEqual({ XDG_STATE_HOME: join(shell.HOME as string, '.local', 'state'), ...pins, [SCHEDULED_FIRE_ENV]: '1' });
     expect(readInstallRecord(shellRoot, IDENTITY, 'digest')).not.toBeNull();
 
@@ -1259,7 +1404,7 @@ describe('a job installed before the checkout\'s identity changed', () => {
     spawnSync('git', ['-C', world.checkoutRoot, 'remote', 'add', 'origin', `https://github.com/${OLD}.git`], { env: isolatedEnv() });
     symlinkSync(resolve(BOTS_CLI, '..', '..'), join(world.checkoutRoot, '.skilled'));
     mkdirSync(join(world.checkoutRoot, 'bots', 'digest'), { recursive: true });
-    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/5 * * * *', 'cli-codex', ["precheck: \"echo '[SILENT] rename probe'\""]));
+    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/15 * * * *', 'cli-codex', ["precheck: \"echo '[SILENT] rename probe'\""]));
     const home = tempDir('bots-account-');
     const agentsDir = join(home, 'Library', 'LaunchAgents');
     const seams: Partial<InstallerSeams> = { agentsDir, accountHome: home, domain: DOMAIN, launchctl: new FakeScheduler().launchctl, plutil: realPlutil([]), checker: () => ({ exitCode: 0, lines: [] }) };
@@ -1447,10 +1592,816 @@ describe('a job pins its state root and identity', () => {
       configDigest: configDigest(world.checkoutRoot),
     });
 
-    writeFileSync(botPath, cronBot('digest', '*/10 * * * *'));
+    writeFileSync(botPath, cronBot('digest', '*/30 * * * *'));
     expect(readApproval(world.stateRoot, IDENTITY, 'digest')?.definitionDigest).not.toBe(digestOf(readFileSync(botPath)));
     const enabled = enableSchedule(world.input());
     expect(enabled.ok).toBe(true);
     expect(readApproval(world.stateRoot, IDENTITY, 'digest')).toMatchObject({ approvedBy: 'enable', definitionDigest: digestOf(readFileSync(botPath)) });
+  });
+});
+
+// ───────────────────────────────────────────────────────────────────
+// NAMED CHECKER REFUSAL AND TREE RESOLUTION
+// ───────────────────────────────────────────────────────────────────
+
+describe('IO-04 named checker refusal', () => {
+  function refuse(world: InstallWorld, lines: string[]) {
+    return installSchedule(world.input('digest', { seams: { ...world.seams, checker: () => ({ exitCode: 1, lines }) } }));
+  }
+
+  it('names the one invariant that failed this bot', () => {
+    const world = installWorld();
+    const result = refuse(world, ['FAIL: apps-unknown-server: bots/digest/BOT.md: unknown server']);
+    expect(result).toMatchObject({ ok: false, reason: 'apps-unknown-server', detail: 'bots/digest/BOT.md: unknown server' });
+  });
+
+  it('keeps checker-failed when two invariants fail this bot', () => {
+    const world = installWorld();
+    const result = refuse(world, [
+      'FAIL: apps-unknown-server: bots/digest/BOT.md: unknown server',
+      'FAIL: executor-kind-unknown: bots/digest/BOT.md: unknown kind',
+    ]);
+    expect(result).toMatchObject({ ok: false, reason: 'checker-failed' });
+  });
+
+  it('keeps checker-failed when the one failure names another bot', () => {
+    const world = installWorld();
+    const result = refuse(world, ['FAIL: apps-unknown-server: bots/notes/BOT.md: unknown server']);
+    expect(result).toMatchObject({ ok: false, reason: 'checker-failed' });
+  });
+
+  it('names a dotted parse invariant', () => {
+    const world = installWorld();
+    const result = refuse(world, ['FAIL: definition.unknown-key: bots/digest/BOT.md: unknown-key (bogusKey)']);
+    expect(result).toMatchObject({ ok: false, reason: 'definition.unknown-key', detail: 'bots/digest/BOT.md: unknown-key (bogusKey)' });
+  });
+
+  it('names an invariant the checker prints with the bare bot id', () => {
+    const world = installWorld();
+    const result = refuse(world, ['FAIL: skills-unknown: digest: x']);
+    expect(result).toMatchObject({ ok: false, reason: 'skills-unknown', detail: 'digest: x' });
+  });
+
+  it('keeps checker-failed when a bare-id line is a second invariant', () => {
+    const world = installWorld();
+    const result = refuse(world, [
+      'FAIL: apps-unknown-server: bots/digest/BOT.md: unknown server',
+      'FAIL: skills-unknown: digest: x',
+    ]);
+    expect(result).toMatchObject({ ok: false, reason: 'checker-failed' });
+  });
+
+  it('joins every line of the one invariant into the detail', () => {
+    const world = installWorld();
+    const result = refuse(world, [
+      'FAIL: apps-unknown-server: bots/digest/BOT.md: notse',
+      'FAIL: apps-unknown-server: bots/digest/BOT.md: serach',
+    ]);
+    expect(result).toMatchObject({ ok: false, reason: 'apps-unknown-server', detail: 'bots/digest/BOT.md: notse; bots/digest/BOT.md: serach' });
+  });
+
+  it('names an invariant whose id holds a capital letter', () => {
+    const world = installWorld();
+    const result = refuse(world, ['FAIL: budget.timeoutSeconds-out-of-bounds: bots/digest/BOT.md: too big']);
+    expect(result).toMatchObject({ ok: false, reason: 'budget.timeoutSeconds-out-of-bounds', detail: 'bots/digest/BOT.md: too big' });
+  });
+
+  it('names an invariant whose id holds an underscore', () => {
+    const world = installWorld();
+    const result = refuse(world, ['FAIL: definition.spec_folder-invalid: bots/digest/BOT.md: spec_folder-invalid (expected a non-empty string)']);
+    expect(result).toMatchObject({ ok: false, reason: 'definition.spec_folder-invalid', detail: 'bots/digest/BOT.md: spec_folder-invalid (expected a non-empty string)' });
+  });
+});
+
+describe('IO-05 skilled tree resolution', () => {
+  it('takes the flag over the configured key', () => {
+    expect(resolveSkilledTree({ flag: '/trees/flag', configured: '/trees/config', fallback: '/trees/default' })).toEqual({ path: '/trees/flag', source: 'flag' });
+  });
+
+  it('takes the configured key when no flag is given', () => {
+    expect(resolveSkilledTree({ flag: null, configured: '/trees/config', fallback: '/trees/default' })).toEqual({ path: '/trees/config', source: 'config' });
+  });
+
+  it('falls back when neither is set', () => {
+    expect(resolveSkilledTree({ fallback: '/trees/default' })).toEqual({ path: '/trees/default', source: 'default' });
+  });
+
+  it('refuses a missing tree with the path tried and the fix', () => {
+    const world = installWorld();
+    const missing = join(tempDir('bots-missing-tree-'), 'gone');
+    const result = installSchedule(world.input('digest', { skilledTree: missing }));
+    expect(result).toMatchObject({ ok: false, reason: 'skilled-tree-refused' });
+    expect(!result.ok && result.detail).toContain(missing);
+    expect(!result.ok && result.detail).toContain('skilledTree');
+  });
+
+  it('runs under the keyed tree when no flag is given', () => {
+    const world = botWorld();
+    const keyed = tempSkilledTree(true);
+    writeFileSync(join(world.checkoutRoot, 'bots', 'config.json'), JSON.stringify({ identity: IDENTITY, skilledTree: keyed }));
+    const run = spawnSync(process.execPath, [BOTS_CLI, 'run', 'manual-ok', '--repo', world.checkoutRoot], {
+      cwd: world.checkoutRoot,
+      env: world.env,
+      encoding: 'utf8',
+      timeout: 60_000,
+    });
+    expect(run.status, run.stderr).toBe(0);
+    expect(filesUnder(runRoot(keyed)).length).toBeGreaterThan(0);
+    expect(filesUnder(runRoot(world.skilledTree))).toEqual([]);
+  }, 120_000);
+
+  it('runs under the flag tree when both the key and the flag are set', () => {
+    const world = botWorld();
+    const keyed = tempSkilledTree(true);
+    writeFileSync(join(world.checkoutRoot, 'bots', 'config.json'), JSON.stringify({ identity: IDENTITY, skilledTree: keyed }));
+    const run = spawnSync(process.execPath, [BOTS_CLI, 'run', 'manual-ok', '--repo', world.checkoutRoot, '--skilled-tree', world.skilledTree], {
+      cwd: world.checkoutRoot,
+      env: world.env,
+      encoding: 'utf8',
+      timeout: 60_000,
+    });
+    expect(run.status, run.stderr).toBe(0);
+    expect(filesUnder(runRoot(world.skilledTree)).length).toBeGreaterThan(0);
+    expect(filesUnder(runRoot(keyed))).toEqual([]);
+  }, 120_000);
+
+  it('refuses an unresolved runner with the path tried and the fix', () => {
+    const checkoutRoot = tempRepo();
+    // A checkout that already holds .skilled keeps the world from building a runner tree.
+    mkdirSync(join(checkoutRoot, '.skilled'), { recursive: true });
+    const world = installWorld({ checkoutRoot });
+    const result = installSchedule(world.input('digest'));
+    expect(result).toMatchObject({ ok: false, reason: 'runner-unresolved' });
+    expect(!result.ok && result.detail).toContain(join(checkoutRoot, '.skilled', 'bin', 'bots.cjs'));
+    expect(!result.ok && result.detail).toContain('--repo <checkout>');
+  });
+});
+
+describe('IO-13 a channel listener installs as a kept-alive job', () => {
+  it('renders a held job that runs channel listen and is kept alive, records it under its own key, and uninstall removes it', () => {
+    const world = installWorld();
+    const label = buildListenLabel(IDENTITY, 'telegram');
+    if (!label.ok) throw new Error(label.reason);
+
+    const report = mustInstall(world, 'listen:telegram');
+    expect(report.labels).toEqual([label.value]);
+    expect(report.hold).toBe('first-install');
+    expect(report.check).toMatchObject({ botId: 'listen:telegram', status: 'ok' });
+
+    const job = plistJson(report.plistPaths[0] as string);
+    expect(job.Label).toBe(label.value);
+    expect(job.KeepAlive).toBe(true);
+    expect(job.RunAtLoad).toBe(true);
+    expect(job.ThrottleInterval).toBe(LISTEN_THROTTLE_SECONDS);
+    expect(LISTEN_THROTTLE_SECONDS).toBe(60);
+    expect(job.StartInterval).toBeUndefined();
+    expect(job.StartCalendarInterval).toBeUndefined();
+    const args = job.ProgramArguments as string[];
+    expect(args.slice(2, 5)).toEqual(['channel', 'listen', 'telegram']);
+    expect(args[args.indexOf('--repo') + 1]).toBe(world.checkoutRoot);
+    expect(args).toContain('--skilled-tree');
+
+    const record = readInstallRecord(world.stateRoot, IDENTITY, 'listen:telegram');
+    expect(record).toMatchObject({ agent: 'listen', botId: 'listen:telegram', labels: [label.value], schedule: null });
+    expect(existsSync(join(identityStatePaths(world.stateRoot, IDENTITY).installs, 'listen.telegram.json'))).toBe(true);
+
+    const removed = uninstallSchedule(world.input('listen:telegram'));
+    if (!removed.ok) throw new Error(`${removed.reason}: ${removed.detail ?? ''}`);
+    expect(removed.value.removed).toEqual([label.value]);
+    expect(existsSync(report.plistPaths[0] as string)).toBe(false);
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'listen:telegram')).toBeNull();
+  });
+
+  it('names its check row by its id, and its job pins only the state home, state root, identity and operator', () => {
+    const world = installWorld();
+    const report = mustInstall(world, 'listen:telegram', { fullAccess: true });
+
+    const rows = checkInstalls({ stateRoot: world.stateRoot, identity: IDENTITY, agentsDir: world.agentsDir }).map((row) => row.botId);
+    expect(rows).toContain('listen:telegram');
+    expect(rows).not.toContain('listen.telegram');
+
+    const operator = osActor();
+    const environment = plistJson(report.plistPaths[0] as string).EnvironmentVariables as Record<string, string>;
+    const expectedKeys = ['XDG_STATE_HOME', PINNED_STATE_ROOT_ENV, PINNED_IDENTITY_ENV, ...(operator === null ? [] : [PINNED_OPERATOR_ENV])];
+    expect(Object.keys(environment).sort()).toEqual([...expectedKeys].sort());
+    expect(environment[PINNED_STATE_ROOT_ENV]).toBe(world.stateRoot);
+    expect(environment[PINNED_IDENTITY_ENV]).toBe(IDENTITY);
+    if (operator !== null) expect(environment[PINNED_OPERATOR_ENV]).toBe(operator);
+    expect(environment[SCHEDULED_FIRE_ENV]).toBeUndefined();
+    expect(environment[FULL_ACCESS_ENV]).toBeUndefined();
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'listen:telegram')?.fullAccess).toBe(false);
+  });
+
+  it('enable lifts the first-install hold and disable sets the operator hold', () => {
+    const world = installWorld();
+    const label = buildListenLabel(IDENTITY, 'telegram');
+    if (!label.ok) throw new Error(label.reason);
+    mustInstall(world, 'listen:telegram');
+
+    const enabled = enableSchedule(world.input('listen:telegram'));
+    if (!enabled.ok) throw new Error(`${enabled.reason}: ${enabled.detail ?? ''}`);
+    expect(enabled.value).toMatchObject({ installed: true, labels: [label.value] });
+    expect(world.scheduler.disabled.get(label.value)).toBe(false);
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'listen:telegram')?.hold).toBeNull();
+
+    const disabled = disableSchedule(world.input('listen:telegram'));
+    if (!disabled.ok) throw new Error(`${disabled.reason}: ${disabled.detail ?? ''}`);
+    expect(disabled.value.installed).toBe(true);
+    expect(world.scheduler.disabled.get(label.value)).toBe(true);
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'listen:telegram')?.hold).toBe('operator');
+  });
+
+  it('keeps a listener job when a bot is uninstalled, because the bot sweep takes only bot labels', () => {
+    const world = installWorld();
+    const listener = mustInstall(world, 'listen:slack');
+    mustInstall(world);
+    const removed = uninstallSchedule(world.input());
+    if (!removed.ok) throw new Error(`${removed.reason}: ${removed.detail ?? ''}`);
+    expect(removed.value.swept).toEqual([]);
+    expect(existsSync(listener.plistPaths[0] as string)).toBe(true);
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'listen:slack')).not.toBeNull();
+  });
+
+  it('refuses a channel no listener job runs and writes no job file', () => {
+    const world = installWorld();
+    const refused = installSchedule(world.input('listen:terminal'));
+    expect(refused).toMatchObject({ ok: false, reason: 'listen-channel-invalid' });
+    expect(readdirSync(world.agentsDir)).toEqual([]);
+  });
+});
+
+describe('CS-08 the listener, daemon and tunnel jobs install as kept-alive jobs', () => {
+  /** A file in a temp folder with the executable bit set. No test ever runs it. */
+  function fakeTool(name: string): string {
+    const path = join(tempDir('bots-tool-'), name);
+    writeFileSync(path, '#!/bin/sh\nexit 0\n');
+    chmodSync(path, 0o755);
+    return path;
+  }
+
+  it('installs listen:telegram and daemon:signal held, the daemon on 127.0.0.1:8080 with no account argument', () => {
+    const world = installWorld();
+    const tool = fakeTool('signal-cli');
+    const label = buildDaemonLabel(IDENTITY, 'signal');
+    if (!label.ok) throw new Error(label.reason);
+
+    mustInstall(world, 'listen:telegram');
+    const daemon = mustInstall(world, 'daemon:signal', { toolPath: tool });
+    expect(daemon.hold).toBe('first-install');
+    expect(daemon.labels).toEqual([label.value]);
+
+    const parsed = parseLabel(label.value);
+    if (!parsed.ok) throw new Error(parsed.reason);
+    expect(parsed.value).toMatchObject({ kind: 'daemon', channel: 'signal' });
+
+    const jobPath = daemon.plistPaths[0] as string;
+    const job = plistJson(jobPath);
+    expect(job.ProgramArguments).toEqual([tool, 'daemon', '--http', '127.0.0.1:8080']);
+    expect(job.ProgramArguments as string[]).not.toContain('-a');
+    expect(job.KeepAlive).toBe(true);
+    expect(job.RunAtLoad).toBe(true);
+    expect(job.ThrottleInterval).toBe(SERVICE_THROTTLE_SECONDS);
+    expect(SERVICE_THROTTLE_SECONDS).toBe(60);
+    expect(readFileSync(jobPath, 'utf8')).not.toContain('0.0.0.0');
+
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'daemon:signal')).toMatchObject({
+      agent: 'daemon',
+      botId: 'daemon:signal',
+      executor: { kind: 'signal-cli', path: tool },
+    });
+    expect(existsSync(join(identityStatePaths(world.stateRoot, IDENTITY).installs, 'daemon.signal.json'))).toBe(true);
+    expect(world.scheduler.verbs()).toEqual(expect.arrayContaining(['disable', 'bootstrap']));
+  });
+
+  it('runs a quick tunnel to http://127.0.0.1:8787 and a named tunnel by name, never with a token', () => {
+    const quickWorld = installWorld();
+    const quickTool = fakeTool('cloudflared');
+    const quick = mustInstall(quickWorld, 'tunnel:whatsapp', { toolPath: quickTool, tunnel: { kind: 'quick' } });
+    const quickPath = quick.plistPaths[0] as string;
+    expect(plistJson(quickPath).ProgramArguments).toEqual([quickTool, 'tunnel', '--url', 'http://127.0.0.1:8787']);
+    expect(readFileSync(quickPath, 'utf8')).not.toContain('--token');
+    expect(readInstallRecord(quickWorld.stateRoot, IDENTITY, 'tunnel:whatsapp')).toMatchObject({
+      agent: 'tunnel',
+      executor: { kind: 'cloudflared', path: quickTool },
+      tunnel: { kind: 'quick' },
+    });
+
+    const namedWorld = installWorld();
+    const namedTool = fakeTool('cloudflared');
+    const namedSpec: TunnelSpec = { kind: 'named', name: 'skilled-bots' };
+    const named = mustInstall(namedWorld, 'tunnel:whatsapp', { toolPath: namedTool, tunnel: namedSpec });
+    const namedPath = named.plistPaths[0] as string;
+    expect(plistJson(namedPath).ProgramArguments).toEqual([namedTool, 'tunnel', 'run', 'skilled-bots']);
+    expect(readFileSync(namedPath, 'utf8')).not.toContain('--token');
+    expect(readInstallRecord(namedWorld.stateRoot, IDENTITY, 'tunnel:whatsapp')).toMatchObject({
+      agent: 'tunnel',
+      botId: 'tunnel:whatsapp',
+      tunnel: namedSpec,
+    });
+
+    const label = buildTunnelLabel(IDENTITY, 'whatsapp');
+    if (!label.ok) throw new Error(label.reason);
+    expect(quick.labels).toEqual([label.value]);
+  });
+
+  it('refuses a service job with no tool path or no valid tunnel and writes no job file', () => {
+    const world = installWorld();
+    const tool = fakeTool('cloudflared');
+    // A PATH holding no host tool, so the refusal is the missing tool and not this machine's PATH.
+    const bare = { env: { ...world.env, PATH: tempDir('bots-bin-') } };
+
+    expect(installSchedule(world.input('daemon:signal', bare))).toMatchObject({ ok: false, reason: 'tool-path-invalid' });
+    expect(installSchedule(world.input('daemon:signal', { toolPath: 'signal-cli' }))).toMatchObject({ ok: false, reason: 'tool-path-invalid' });
+    expect(installSchedule(world.input('tunnel:whatsapp', { toolPath: tool }))).toMatchObject({ ok: false, reason: 'tunnel-kind-invalid' });
+    expect(installSchedule(world.input('tunnel:whatsapp', { toolPath: tool, tunnel: { kind: 'named', name: 'bad name' } }))).toMatchObject({ ok: false, reason: 'tunnel-kind-invalid' });
+
+    const written = existsSync(world.agentsDir) ? readdirSync(world.agentsDir) : [];
+    expect(written.filter((name) => name.includes('daemon-') || name.includes('tunnel-'))).toEqual([]);
+  });
+
+  it('installs the Signal daemon with the signal-cli found on PATH when no tool path is given', () => {
+    const world = installWorld();
+    const tool = fakeTool('signal-cli');
+
+    const installed = installSchedule(world.input('daemon:signal', { env: { ...world.env, PATH: dirname(tool) } }));
+
+    if (!installed.ok) throw new Error(`${installed.reason}: ${installed.detail ?? ''}`);
+    expect(installed.value.record.executor?.path).toBe(tool);
+  });
+
+  it('reinstalls the tunnel with the kind its last install recorded', () => {
+    const world = installWorld();
+    const tool = fakeTool('cloudflared');
+    const env = { ...world.env, PATH: dirname(tool) };
+    mustInstall(world, 'tunnel:whatsapp', { env, tunnel: { kind: 'quick' } });
+
+    const again = installSchedule(world.input('tunnel:whatsapp', { env }));
+
+    if (!again.ok) throw new Error(`${again.reason}: ${again.detail ?? ''}`);
+    expect(again.value.record.tunnel).toEqual({ kind: 'quick' });
+  });
+
+  it('refuses a tunnel with no recorded kind and names setup', () => {
+    const world = installWorld();
+    const tool = fakeTool('cloudflared');
+
+    const refused = installSchedule(world.input('tunnel:whatsapp', { env: { ...world.env, PATH: dirname(tool) } }));
+
+    if (refused.ok) throw new Error('expected the install to refuse');
+    expect(refused.reason).toBe('tunnel-kind-invalid');
+    expect(refused.detail).toContain('bots channel setup whatsapp');
+  });
+
+  it('keeps the service jobs when a bot is uninstalled and removes each by its own id', () => {
+    const world = installWorld();
+    const signalTool = fakeTool('signal-cli');
+    const tunnelTool = fakeTool('cloudflared');
+    const daemon = mustInstall(world, 'daemon:signal', { toolPath: signalTool });
+    const tunnel = mustInstall(world, 'tunnel:whatsapp', { toolPath: tunnelTool, tunnel: { kind: 'quick' } });
+    mustInstall(world);
+
+    const bot = uninstallSchedule(world.input());
+    if (!bot.ok) throw new Error(`${bot.reason}: ${bot.detail ?? ''}`);
+    expect(existsSync(daemon.plistPaths[0] as string)).toBe(true);
+    expect(existsSync(tunnel.plistPaths[0] as string)).toBe(true);
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'daemon:signal')).not.toBeNull();
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'tunnel:whatsapp')).not.toBeNull();
+
+    const removedDaemon = uninstallSchedule(world.input('daemon:signal'));
+    if (!removedDaemon.ok) throw new Error(`${removedDaemon.reason}: ${removedDaemon.detail ?? ''}`);
+    expect(removedDaemon.value.removed).toEqual(daemon.labels);
+    expect(existsSync(daemon.plistPaths[0] as string)).toBe(false);
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'daemon:signal')).toBeNull();
+
+    const removedTunnel = uninstallSchedule(world.input('tunnel:whatsapp'));
+    if (!removedTunnel.ok) throw new Error(`${removedTunnel.reason}: ${removedTunnel.detail ?? ''}`);
+    expect(removedTunnel.value.removed).toEqual(tunnel.labels);
+    expect(existsSync(tunnel.plistPaths[0] as string)).toBe(false);
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'tunnel:whatsapp')).toBeNull();
+  });
+
+  it('reads executor-missing once the pinned tool is gone', () => {
+    const world = installWorld();
+    const tool = fakeTool('signal-cli');
+    mustInstall(world, 'daemon:signal', { toolPath: tool });
+    rmSync(tool);
+
+    const row = checkInstalls({ stateRoot: world.stateRoot, identity: IDENTITY, agentsDir: world.agentsDir }).find((entry) => entry.botId === 'daemon:signal');
+    expect(row).toMatchObject({ botId: 'daemon:signal', status: 'needs-reinstall' });
+    expect(row?.reasons).toContain('executor-missing');
+  });
+
+  /**
+   * A setup run over fakes only.
+   *
+   * The terminal is scripted, the clock is fake and the network answers a fixed
+   * set of provider replies, so a run reaches no prompt, no sleep and no
+   * provider. The jobs come from the real installer into this world's temp
+   * agents folder and its fake scheduler, so a case proves the job a yes
+   * installs without loading anything on the host.
+   */
+  function setupOptions(
+    world: InstallWorld,
+    channel: ConfiguredChannel,
+    events: string[],
+    answers: boolean[],
+    extra: Partial<ChannelSetupOptions> = {},
+  ): ChannelSetupOptions {
+    const bin = tempDir('bots-bin-');
+    const clock = { now: Date.parse('2026-12-01T00:00:00.000Z') };
+    const reply = (body: unknown): Response =>
+      new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } });
+    const fetchImpl = (async (input: string | URL | Request): Promise<Response> => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      if (url.includes('/getMe')) return reply({ ok: true, result: { username: 'acme_bot' } });
+      if (url.includes('/deleteWebhook')) return reply({ ok: true, result: true });
+      if (url.includes('/api/v1/check')) return reply({});
+      // The WhatsApp handshake is the one call with no recorded reply, so the run stops there, after the jobs.
+      throw new TypeError('fetch failed');
+    }) as typeof globalThis.fetch;
+
+    return {
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      checkoutRoot: world.checkoutRoot,
+      channel,
+      actor: 'alice',
+      secretStore: 'file',
+      // The store resolves a keychain program from this PATH, and this folder holds none,
+      // so no case reaches the host keychain even from a machine that has one.
+      secretOptions: { env: { PATH: bin } },
+      io: {
+        out: (line) => {
+          events.push(`out:${line}`);
+        },
+        confirm: async (commands) => {
+          events.push(`confirm:${commands.join(' && ')}`);
+          return answers.shift() ?? false;
+        },
+        promptSecret: async (name) => `planted-${name}`,
+        runInteractive: () => 0,
+      },
+      host: {
+        env: { PATH: bin },
+        run: () => ({ status: 0, stdout: '', stderr: '' }),
+        now: () => new Date(clock.now),
+        sleep: async (ms) => {
+          clock.now += ms;
+        },
+        randomHex: (bytes) => 'ab'.repeat(bytes),
+        fetch: fetchImpl,
+      },
+      jobs: installerJobs({
+        checkoutRoot: world.checkoutRoot,
+        skilledTree: world.skilledTree,
+        stateRoot: world.stateRoot,
+        identity: IDENTITY,
+        env: world.env,
+        seams: world.seams,
+      }),
+      ...extra,
+    };
+  }
+
+  /** An executable stub named `name` in the setup host's own PATH folder, so a tool step finds it and no test ever runs it. */
+  function plantTool(options: ChannelSetupOptions, name: string): string {
+    const bin = options.host.env.PATH;
+    if (bin === undefined) throw new Error('the setup host has no PATH');
+    const path = join(bin, name);
+    writeFileSync(path, '#!/bin/sh\nexit 0\n');
+    chmodSync(path, 0o755);
+    return path;
+  }
+
+  it('installs listen:telegram through the installer after a yes', async () => {
+    const world = installWorld();
+    const label = buildListenLabel(IDENTITY, 'telegram');
+    if (!label.ok) throw new Error(label.reason);
+
+    const outcome = await setupChannel(setupOptions(world, 'telegram', [], [true, true]));
+
+    expect(outcome).toMatchObject({ kind: 'waiting', step: 'link' });
+    expect(existsSync(join(world.agentsDir, `${label.value}.plist`))).toBe(true);
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'listen:telegram')).not.toBeNull();
+    expect(world.scheduler.verbs()).toEqual(expect.arrayContaining(['bootstrap', 'enable']));
+  });
+
+  it('installs daemon:signal after a yes, with the pinned signal-cli on 127.0.0.1:8080', async () => {
+    const world = installWorld();
+    const label = buildDaemonLabel(IDENTITY, 'signal');
+    if (!label.ok) throw new Error(label.reason);
+    const options = setupOptions(world, 'signal', [], [true, true, true]);
+    const tool = plantTool(options, 'signal-cli');
+
+    const outcome = await setupChannel(options);
+
+    expect(outcome).toMatchObject({ kind: 'waiting', step: 'link' });
+    const jobPath = join(world.agentsDir, `${label.value}.plist`);
+    expect(existsSync(jobPath)).toBe(true);
+    expect(plistJson(jobPath).ProgramArguments).toEqual([tool, 'daemon', '--http', '127.0.0.1:8080']);
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'listen:signal')).not.toBeNull();
+  });
+
+  it('prints the quick tunnel warning before the tunnel job is installed', async () => {
+    const world = installWorld();
+    const label = buildTunnelLabel(IDENTITY, 'whatsapp');
+    if (!label.ok) throw new Error(label.reason);
+    const events: string[] = [];
+    const options = setupOptions(world, 'whatsapp', events, [true, true, true], { tunnel: 'quick' });
+    const tool = plantTool(options, 'cloudflared');
+
+    const outcome = await setupChannel(options);
+
+    expect(outcome).toMatchObject({ kind: 'failed', step: 'handshake' });
+    const warning = events.indexOf(
+      'out:bots: warning: a quick tunnel gets a new hostname on every start, so the Meta callback URL breaks after a restart; a named tunnel keeps it',
+    );
+    const confirmed = events.findIndex((event) => event.startsWith('confirm:') && event.includes('tunnel:whatsapp'));
+    expect(warning).toBeGreaterThanOrEqual(0);
+    expect(confirmed).toBeGreaterThan(warning);
+
+    const jobPath = join(world.agentsDir, `${label.value}.plist`);
+    expect(existsSync(jobPath)).toBe(true);
+    expect(plistJson(jobPath).ProgramArguments).toEqual([tool, 'tunnel', '--url', 'http://127.0.0.1:8787']);
+  });
+
+  it('prints the own tunnel warning and installs no tunnel job', async () => {
+    const world = installWorld();
+    const events: string[] = [];
+    const options = setupOptions(world, 'whatsapp', events, [true, true], { tunnel: 'own', hostname: 'bots.example.com' });
+    plantTool(options, 'cloudflared');
+
+    const outcome = await setupChannel(options);
+
+    expect(outcome).toMatchObject({ kind: 'failed', step: 'handshake' });
+    const warning = events.indexOf(
+      'out:bots: warning: an own tunnel is yours to keep running; setup installs no tunnel job and checks only the handshake',
+    );
+    const confirmed = events.findIndex((event) => event.startsWith('confirm:') && event.includes('listen:whatsapp'));
+    expect(warning).toBeGreaterThanOrEqual(0);
+    expect(confirmed).toBeGreaterThan(warning);
+
+    const written = existsSync(world.agentsDir) ? readdirSync(world.agentsDir) : [];
+    expect(written.filter((name) => name.includes('tunnel-'))).toEqual([]);
+  });
+
+  it('installs no job on any answer but yes', async () => {
+    const world = installWorld();
+
+    const outcome = await setupChannel(setupOptions(world, 'telegram', [], [true, false]));
+
+    expect(outcome).toMatchObject({ kind: 'waiting', step: 'job:listen:telegram' });
+    const written = existsSync(world.agentsDir) ? readdirSync(world.agentsDir) : [];
+    expect(written.filter((name) => name.endsWith('.plist'))).toEqual([]);
+    expect(world.scheduler.verbs()).not.toContain('bootstrap');
+  });
+
+  it('reads a held job as not installed', () => {
+    const world = installWorld();
+    const held = installSchedule(world.input('listen:telegram'));
+    if (!held.ok) throw new Error(`${held.reason}: ${held.detail ?? ''}`);
+    expect(held.value.hold).toBe('first-install');
+
+    const jobs = installerJobs({
+      checkoutRoot: world.checkoutRoot,
+      skilledTree: world.skilledTree,
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      env: world.env,
+      seams: world.seams,
+    });
+    expect(jobs.installed('listen:telegram')).toBe(false);
+
+    const enabled = enableSchedule(world.input('listen:telegram'));
+    if (!enabled.ok) throw new Error(`${enabled.reason}: ${enabled.detail ?? ''}`);
+    expect(jobs.installed('listen:telegram')).toBe(true);
+  });
+
+  it('reads a held job as present', () => {
+    const world = installWorld();
+    const jobs = installerJobs({
+      checkoutRoot: world.checkoutRoot,
+      skilledTree: world.skilledTree,
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      env: world.env,
+      seams: world.seams,
+    });
+    expect(jobs.present?.('listen:telegram')).toBe(false);
+
+    const held = installSchedule(world.input('listen:telegram'));
+    if (!held.ok) throw new Error(`${held.reason}: ${held.detail ?? ''}`);
+    expect(held.value.hold).toBe('first-install');
+
+    expect(jobs.installed('listen:telegram')).toBe(false);
+    expect(jobs.present?.('listen:telegram')).toBe(true);
+    expect(jobs.present?.('listen:slack')).toBe(false);
+  });
+
+  it('uninstalls a job whose enable failed and enables it on the rerun', async () => {
+    const world = installWorld();
+    const label = buildListenLabel(IDENTITY, 'telegram');
+    if (!label.ok) throw new Error(label.reason);
+    const jobPath = join(world.agentsDir, `${label.value}.plist`);
+    const installer = installerJobs({
+      checkoutRoot: world.checkoutRoot,
+      skilledTree: world.skilledTree,
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      env: world.env,
+      seams: world.seams,
+    });
+    // The first enable refuses and every later one is the installer's own, so the rerun proves the job was installed again.
+    let enables = 0;
+    const jobs: SetupJobs = {
+      ...installer,
+      enable: (id) => {
+        enables += 1;
+        if (enables === 1) return { ok: false, reason: 'install-step-failed', detail: 'forced' };
+        return installer.enable(id);
+      },
+    };
+
+    const failed = await setupChannel(setupOptions(world, 'telegram', [], [true, true], { jobs }));
+
+    expect(failed).toMatchObject({ kind: 'failed', step: 'job:listen:telegram' });
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'listen:telegram')).toBeNull();
+    expect(existsSync(jobPath)).toBe(false);
+
+    const rerun = await setupChannel(setupOptions(world, 'telegram', [], [true], { jobs }));
+
+    expect(rerun).toMatchObject({ kind: 'waiting', step: 'link' });
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'listen:telegram')?.hold).toBeNull();
+  });
+
+  it('uninstalls the tunnel job whose enable failed and enables it on the rerun', async () => {
+    const world = installWorld();
+    const label = buildTunnelLabel(IDENTITY, 'whatsapp');
+    if (!label.ok) throw new Error(label.reason);
+    const jobPath = join(world.agentsDir, `${label.value}.plist`);
+    const installer = installerJobs({
+      checkoutRoot: world.checkoutRoot,
+      skilledTree: world.skilledTree,
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      env: world.env,
+      seams: world.seams,
+    });
+    // The first tunnel enable refuses and every later one is the installer's own, so the rerun proves the job was installed again.
+    const calls: string[] = [];
+    let enables = 0;
+    const jobs: SetupJobs = {
+      installed: (id) => {
+        calls.push(`installed:${id}`);
+        return installer.installed(id);
+      },
+      install: (id, extra) => {
+        calls.push(`install:${id}`);
+        return installer.install(id, extra);
+      },
+      enable: (id) => {
+        calls.push(`enable:${id}`);
+        if (id === 'tunnel:whatsapp') {
+          enables += 1;
+          if (enables === 1) return { ok: false, reason: 'install-step-failed', detail: 'forced' };
+        }
+        return installer.enable(id);
+      },
+      uninstall: (id) => {
+        calls.push(`uninstall:${id}`);
+        return installer.uninstall(id);
+      },
+    };
+
+    const first = setupOptions(world, 'whatsapp', [], [true, true, true], { tunnel: 'quick', jobs });
+    plantTool(first, 'cloudflared');
+    const failed = await setupChannel(first);
+
+    expect(failed).toMatchObject({ kind: 'failed', step: 'job:tunnel:whatsapp' });
+    expect(calls).toContain('uninstall:tunnel:whatsapp');
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'tunnel:whatsapp')).toBeNull();
+    expect(existsSync(jobPath)).toBe(false);
+
+    const before = calls.length;
+    const rerunOptions = setupOptions(world, 'whatsapp', [], [true], { tunnel: 'quick', jobs });
+    plantTool(rerunOptions, 'cloudflared');
+    const rerun = await setupChannel(rerunOptions);
+
+    expect(rerun).toMatchObject({ kind: 'failed', step: 'handshake' });
+    expect(calls.slice(before)).toContain('install:tunnel:whatsapp');
+    expect(calls.slice(before)).toContain('enable:tunnel:whatsapp');
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'tunnel:whatsapp')?.hold).toBeNull();
+  });
+});
+
+describe('IO-37 two cron starts install as one job', () => {
+  const TWICE = (second: string) => ['---', 'id: digest', 'routine:', '  what: the digest', '  starts:', '    - {kind: cron, expression: "0 9 * * *"}', `    - {kind: cron, expression: "${second}"}`, '  does: tell', 'runtime: {kind: cli-codex}', 'isolation: shared', '---', 'Write the digest.', ''].join('\n');
+
+  it('writes the calendar entries of both starts into the one job', () => {
+    const world = installWorld();
+    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), TWICE('30 17 * * *'));
+    const report = mustInstall(world);
+    expect(report.plistPaths).toHaveLength(1);
+    expect(plistJson(report.plistPaths[0] as string).StartCalendarInterval).toEqual([{ Hour: 9, Minute: 0 }, { Hour: 17, Minute: 30 }]);
+    expect(report.record.schedule).toEqual({ expression: '0 9 * * *', expressions: ['0 9 * * *', '30 17 * * *'], scheduleIndex: 0 });
+  });
+
+  it('refuses two starts whose merged slots come closer than 15 minutes and writes no job', () => {
+    const world = installWorld();
+    writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), TWICE('5 9 * * *'));
+    const result = installSchedule(world.input());
+    expect(result).toMatchObject({ ok: false, reason: 'routine-floor-15-minutes' });
+    expect(existsSync(join(world.agentsDir, `${labelOf(IDENTITY, 'digest')}.plist`))).toBe(false);
+  });
+});
+
+describe('WF-17 the clickup intake records the team it polls', () => {
+  const POLLER = [
+    '---',
+    'id: poller',
+    'routine:',
+    '  what: review a task in code review',
+    '  starts:',
+    '    - {kind: event, source: clickup, events: [taskStatusUpdated]}',
+    '    - {kind: cron, expression: "*/30 * * * *"}',
+    '  does: act',
+    'runtime: {kind: cli-codex}',
+    'isolation: shared',
+    'delivery: local-only',
+    '---',
+    'Review the task.',
+    '',
+  ].join('\n');
+
+  const addPoller = (world: InstallWorld) => {
+    mkdirSync(join(world.checkoutRoot, 'bots', 'poller'), { recursive: true });
+    writeFileSync(join(world.checkoutRoot, 'bots', 'poller', 'BOT.md'), POLLER);
+  };
+
+  it('records the team, passes it as the last pair of the job vector and keeps it on a plain reinstall', () => {
+    const world = installWorld();
+    addPoller(world);
+
+    const first = installSchedule(world.input('intake:clickup', { team: '9001' }));
+    if (!first.ok) throw new Error(`${first.reason}: ${first.detail ?? ''}`);
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'intake:clickup')?.team).toBe('9001');
+    const args = plistJson(first.value.plistPaths[0] as string).ProgramArguments as string[];
+    expect(args.slice(-2)).toEqual(['--team', '9001']);
+
+    const again = installSchedule(world.input('intake:clickup'));
+    if (!again.ok) throw new Error(`${again.reason}: ${again.detail ?? ''}`);
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'intake:clickup')?.team).toBe('9001');
+    expect((plistJson(again.value.plistPaths[0] as string).ProgramArguments as string[]).slice(-2)).toEqual(['--team', '9001']);
+  });
+
+  it('refuses a clickup intake with no team while a bot polls, and a team anywhere else', () => {
+    const world = installWorld();
+    addPoller(world);
+
+    expect(installSchedule(world.input('intake:clickup'))).toMatchObject({ ok: false, reason: 'intake-poll-team-invalid' });
+    expect(installSchedule(world.input('intake:linear', { team: '9001' }))).toMatchObject({ ok: false, reason: 'intake-poll-team-invalid' });
+    expect(installSchedule(world.input('digest', { team: '9001' }))).toMatchObject({ ok: false, reason: 'intake-poll-team-invalid' });
+    expect(installSchedule(world.input('intake:clickup', { team: '12ab' }))).toMatchObject({ ok: false, reason: 'intake-poll-team-invalid' });
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'intake:clickup')).toBeNull();
+  });
+
+  it('installs a clickup intake with no team when no bot polls, and puts no team pair in the vector', () => {
+    const world = installWorld();
+
+    const report = installSchedule(world.input('intake:clickup'));
+    if (!report.ok) throw new Error(`${report.reason}: ${report.detail ?? ''}`);
+    expect(readInstallRecord(world.stateRoot, IDENTITY, 'intake:clickup')?.team).toBeUndefined();
+    expect(plistJson(report.value.plistPaths[0] as string).ProgramArguments as string[]).not.toContain('--team');
+  });
+
+  it('refuses a recorded team that is not digits', () => {
+    const world = installWorld();
+    addPoller(world);
+
+    const first = installSchedule(world.input('intake:clickup', { team: '9001' }));
+    if (!first.ok) throw new Error(first.reason);
+    const path = installFile(world.stateRoot, IDENTITY, 'intake.clickup');
+    writeFileSync(path, JSON.stringify({ ...JSON.parse(readFileSync(path, 'utf8')), team: '9001 --repo /tmp' }));
+
+    expect(installSchedule(world.input('intake:clickup'))).toMatchObject({ ok: false, reason: 'intake-poll-team-invalid' });
+  });
+
+  it('the intake job renderer refuses a team that is not digits on its own', () => {
+    const label = buildIntakeLabel(IDENTITY, 'clickup');
+    if (!label.ok) throw new Error(label.reason);
+    const input = {
+      label: label.value,
+      interpreter: process.execPath,
+      runnerPath: BOTS_CLI,
+      provider: 'clickup',
+      port: 47800,
+      checkoutRoot: tempDir('bots-intake-checkout-'),
+      skilledTree: tempDir('bots-intake-tree-'),
+      logPath: join(tempDir('bots-intake-log-'), 'intake.log'),
+      throttleSeconds: LISTEN_THROTTLE_SECONDS,
+    };
+
+    expect(renderIntakePlist({ ...input, team: '9001' }).ok).toBe(true);
+    expect(renderIntakePlist({ ...input, team: '12;x' })).toMatchObject({ ok: false, reason: 'intake-poll-team-invalid' });
   });
 });

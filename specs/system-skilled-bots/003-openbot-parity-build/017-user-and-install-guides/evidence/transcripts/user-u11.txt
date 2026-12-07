@@ -1,0 +1,12 @@
+# setup: the operator has bots/digest from the earlier step
+# setup: mkdir -p bots/digest
+# setup: printf -- '---\nid: digest\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\n---\nSummarize the commits merged since the last run.\nAsk me before you send the summary to the team.\nSTUB:park-edit=summary-draft.txt\n' > bots/digest/BOT.md
+# setup: pbots run digest
+[executor-audit] child stdout 64 bytes, not echoed
+bots: digest run 20261129T183342Z-8e5126c8 is waiting on a decision: item 20261129T183342Z-8e5126c8. See bots inbox.
+# setup: pbots answer 20261129T183342Z-8e5126c8 yes --scope always > /dev/null 2>&1; echo "status $?"
+status 2
+$ bots answer <item-id> yes --scope always 2>&1 | head -n 1
+# ran: pbots answer 20261129T183342Z-8e5126c8 yes --scope always 2>&1 | head -n 1
+bots: grant-scope-unsupported: stored approval rules are not supported, answer with --scope once or --scope deny
+exit=0

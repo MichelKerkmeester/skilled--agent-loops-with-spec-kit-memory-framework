@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/003-runtime-faults",
+  "spec_folder": "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/003-runtime-faults",
+  "parent_id": "system-skilled-bots/004-continuous-improvement/003-open-items-closeout",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "runtime faults",
+      "phase 3 runtime faults",
+      "busy bot notBefore",
+      "pid start token",
+      "async bots dispatch process group",
+      "queue property test fast-check",
+      "runtime faults plan",
+      "runtime faults tasks",
+      "runtime faults acceptance",
+      "busy bot wait criteria",
+      "pid start token criteria",
+      "dispatch process group criteria"
+    ],
+    "key_topics": [
+      "runtime",
+      "faults",
+      "phase",
+      "busy",
+      "bot",
+      "notbefore",
+      "pid",
+      "start",
+      "token",
+      "async",
+      "bots",
+      "dispatch"
+    ],
+    "importance_tier": "important",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts",
+      ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts",
+      ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/loop-lock.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
+      ".skilled/skills/system-skilled-bots/runtime/package.json",
+      ".skilled/skills/system-skilled-bots/runtime/tests/queue-property.vitest.ts",
+      ".skilled/skills/system-deep-loop/runtime/tests/unit/loop-lock-start-token.vitest.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/retry.vitest.ts",
+      ".skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor/codex-stub.cjs",
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+      "runtime/tests/README.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "request-drain.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+        "source": "derived"
+      },
+      {
+        "name": "request-queue.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+        "source": "derived"
+      },
+      {
+        "name": "dispatch.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts",
+        "source": "derived"
+      },
+      {
+        "name": "executor-audit.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts",
+        "source": "derived"
+      },
+      {
+        "name": "loop-lock.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/loop-lock.ts",
+        "source": "derived"
+      },
+      {
+        "name": "request-record.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts",
+        "source": "derived"
+      },
+      {
+        "name": "runner.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
+        "source": "derived"
+      },
+      {
+        "name": "package.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-skilled-bots/runtime/package.json",
+        "source": "derived"
+      },
+      {
+        "name": "queue-property.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/queue-property.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "loop-lock-start-token.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-deep-loop/runtime/tests/unit/loop-lock-start-token.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "retry.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/retry.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "codex-stub.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor/codex-stub.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "runtime/tests/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Decisions",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Critical Dependencies",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "A webhook, enqueue or chat request for a bot that is inside a run counts `lease-held` as a failed attempt, so with three attempts and a drain that launchd restarts every 60 seconds it is quarantined `retry-bound` after about three minutes, and a chat request is quarantined on its first `lease-held`",
+    "created_at": "2026-12-05T14:20:18Z",
+    "last_save_at": "2026-12-06T17:25:26.861Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:9cbb7350c6dd41df11756c9db129bf3bd6830fdeab59bf9d664655abd49e5330",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "8d483bb80ca7a550ce5e896793a0ede0cd4ae335fbf7ec2d9d65b536e71b88b8",
+      "plan.md": "5aa6b830375b4f02b5eddd2f82d59886dc8fdc95c8d42bfee5d65fa1f8157c3d",
+      "tasks.md": "b452bc655e1b36af5d880e834462ff464e9eac1fb59b2b72bbad6b63a8ce8d80",
+      "implementation-summary.md": "e0215fba65baa0533634060634935a7dbaa7bab2ea81924e07906f60dd40f3b1"
+    },
+    "last_active_at": null
+  }
+}

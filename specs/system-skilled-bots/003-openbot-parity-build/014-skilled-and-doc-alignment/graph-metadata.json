@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/014-skilled-and-doc-alignment",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "skilled and doc alignment",
+      "phase 14 skilled and doc alignment",
+      "local-skilled-alignment",
+      "local-doc-alignment",
+      "alignment findings report",
+      "skilled and doc alignment plan",
+      "local-skilled-alignment plan",
+      "local-doc-alignment plan",
+      "alignment wave plan",
+      "skilled and doc alignment tasks",
+      "local-skilled-alignment tasks",
+      "local-doc-alignment tasks"
+    ],
+    "key_topics": [
+      "skilled",
+      "doc",
+      "alignment",
+      "phase",
+      "local-skilled-alignment",
+      "local-doc-alignment",
+      "findings",
+      "report",
+      "plan",
+      "wave",
+      "tasks",
+      "phases"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      ".skilled/commands/assets/local-doc-alignment/topics.json",
+      ".skilled/crates/bots-tui/README.md",
+      ".skilled/crates/README.md",
+      "runtime/vitest.config.ts",
+      ".skilled/bin/bots.cjs",
+      ".github/workflows/bots-runtime.yml",
+      ".skilled/commands/README.txt",
+      "scratch/rebuttals.md",
+      "scratch/review-intake.md",
+      "runtime/lib/README.md",
+      ".skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md",
+      "design/records.md",
+      "evidence/README.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "topics.json",
+        "kind": "config",
+        "path": ".skilled/commands/assets/local-doc-alignment/topics.json",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/crates/bots-tui/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "vitest.config.ts",
+        "kind": "code",
+        "path": "runtime/vitest.config.ts",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "bots-runtime.yml",
+        "kind": "config",
+        "path": ".github/workflows/bots-runtime.yml",
+        "source": "derived"
+      },
+      {
+        "name": "README.txt",
+        "kind": "file",
+        "path": ".skilled/commands/README.txt",
+        "source": "derived"
+      },
+      {
+        "name": "rebuttals.md",
+        "kind": "doc",
+        "path": "scratch/rebuttals.md",
+        "source": "derived"
+      },
+      {
+        "name": "review-intake.md",
+        "kind": "doc",
+        "path": "scratch/review-intake.md",
+        "source": "derived"
+      },
+      {
+        "name": "ENV-REFERENCE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md",
+        "source": "derived"
+      },
+      {
+        "name": "records.md",
+        "kind": "doc",
+        "path": "design/records.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement Phases",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Phases 001 to 013 change the bots CLI, the runtime modules and the skill's own docs, and nothing in the packet checks either against the standard it is held to",
+    "created_at": "2026-11-25T19:32:29Z",
+    "last_save_at": "2026-12-03T16:05:01.325Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:43f6451c9354779f1f89dbcaf4f5848347c74c945b1003e230f62c1c9fcf95ba",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "03f1dd79aea7666bead952dd72683723fd74b11f5bfe6e9a80838fc214df5c48",
+      "plan.md": "49af01fc3fd6be9cd3bbfa782e9d74a0bf8c22903c50a955f9de2ba0dd3dc001",
+      "tasks.md": "8116913b4a2f9defe1d796b3316afc61f3818521af7c848a266662c2e52f8f02",
+      "decision-record.md": "d4db6bf7c8ef691222ea27ae4f0987b75be068e50f71f250d6ea069de089b370",
+      "implementation-summary.md": "ca78a982190defaa964f6ee4dc7c8421af1d7b93ded996bd03d13e44914956dc"
+    },
+    "last_active_at": null
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-bots/003-openbot-parity-build/016-improvement-research/006-terminal-ux-research",
+  "description": "Phase 6: terminal-ux-research",
+  "keywords": [
+    "phase",
+    "terminal-ux-research"
+  ],
+  "lastUpdated": "2026-12-01T23:53:01.122Z",
+  "specId": "006",
+  "folderSlug": "terminal-ux-research",
+  "parentChain": [
+    "system-skilled-bots",
+    "003-openbot-parity-build",
+    "016-improvement-research"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "02-12-26_00-53__deep-research-completed-15-iterations-vibe-10.md"
+  ]
+}

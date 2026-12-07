@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
+──────────────────────────────┬────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │ choose a bot
+                              │
+  A  archive                  │   archive
+     Run ended 7d ago         │   digest
+                              │ ❯ hello
+  D  digest            7d ago │     standup
+     ● Which channel?         │   nightly-report
+                              │
+▌ H  hello             7d ago │   The bot you pick is the default bot of its own conversation.
+▌    ● Ship the release?      │
+                              │
+  N  nightly-report           │
+     ✗ Run failed 7d ago      │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+
+ ↑↓ select · Enter choose · Esc close
+ Ctrl+C close · Ctrl+D exit
+cursor 94 10 0

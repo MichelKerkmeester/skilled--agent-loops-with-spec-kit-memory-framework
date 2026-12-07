@@ -1,0 +1,43 @@
+{
+  "run_id": "1796356943641-754yyg",
+  "loop_type": "review",
+  "spec_folder": "specs/system-skilled-bots/004-continuous-improvement",
+  "base_artifact_dir": "specs/system-skilled-bots/004-continuous-improvement/review/cycle-05",
+  "total_cli_lineages": 3,
+  "stopped": true,
+  "stopped_signal": "SIGTERM",
+  "stopped_at_iso": "2026-12-04T04:52:08.156Z",
+  "status": "partial",
+  "total": 3,
+  "succeeded": 2,
+  "failed": 0,
+  "all_failed": false,
+  "gauges": {
+    "lag": 1,
+    "pending": 0,
+    "failed": 0
+  },
+  "survivors": [],
+  "results": [
+    {
+      "label": "deepseek",
+      "status": "fulfilled",
+      "started_at_iso": "2026-12-04T04:02:23.646Z",
+      "completed_at_iso": "2026-12-04T04:07:28.669Z",
+      "duration_ms": 305023
+    },
+    {
+      "label": "glm",
+      "status": "fulfilled",
+      "started_at_iso": "2026-12-04T04:02:23.691Z",
+      "completed_at_iso": "2026-12-04T04:11:48.658Z",
+      "duration_ms": 564967
+    },
+    {
+      "label": "luna",
+      "status": "stopped",
+      "started_at_iso": "2026-12-04T04:02:23.695Z",
+      "stopped_at_iso": "2026-12-04T04:52:08.156Z"
+    }
+  ]
+}

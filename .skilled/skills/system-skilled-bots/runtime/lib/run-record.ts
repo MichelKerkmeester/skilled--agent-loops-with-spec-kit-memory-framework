@@ -14,10 +14,14 @@ import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 import { writeStateAtomic } from '../../../system-deep-loop/runtime/lib/deep-loop/atomic-state.js';
+import { ALL_ACTION_KINDS } from './action-kind.js';
+import { isInjectionWarningList } from './injection-scan.js';
 import { IDENTITY_PATTERN } from './repo-config.js';
-import { ensureIdentityState, isSafeSegment, recordFile } from './state-root.js';
+import { ensureIdentityState, isSafeSegment, recordFile, writeGenerationStamp } from './state-root.js';
 
+import type { ActionKind } from './action-kind.js';
 import type { Budget } from './definition.js';
+import type { InjectionWarning } from './injection-scan.js';
 import type { Isolation, Result } from './repo-config.js';
 
 // ───────────────────────────────────────────────────────────────────
@@ -41,6 +45,40 @@ export const AWAITING_DECISION = 'awaiting-decision';
 export const RESULT_EVENT_UNRECORDED = 'result-event-unrecorded';
 
 /**
+ * The exit of a run whose executor reported a provider outage, a rate limit, an
+ * empty quota or a lost login. The audited runner names the marker it matched,
+ * and the run keeps it as its detail. Such a run is the provider's, not the
+ * bot's, so it waits in the queue and stays out of the failure streak.
+ */
+export const PROVIDER_UNAVAILABLE = 'provider-unavailable';
+
+/** The exit of a run that claimed success and whose bot's own postcheck exited non-zero. */
+export const POSTCHECK_FAILED = 'postcheck-failed';
+
+/** The exit of a run an operator ended with `bots stop`. */
+export const STOPPED_BY_OPERATOR = 'stopped-by-operator';
+
+/** The exit of a run whose child wrote nothing for the bot's stall bound. */
+export const STALLED = 'stalled';
+
+/**
+ * Failed exits that say nothing about the bot itself: an operator ended the run
+ * or its child went silent. The failure streak passes over them, so neither can
+ * switch a routine off.
+ */
+export const STREAK_EXEMPT_REASONS: ReadonlySet<string> = new Set([STOPPED_BY_OPERATOR, STALLED]);
+
+/**
+ * Whether a failed run stays out of the failure streak. A provider outage does
+ * only for a queued run, because the queue waits and retries it; a scheduled or
+ * manual run has nothing behind it, so a provider that keeps refusing it counts
+ * and tells its targets like any other failure.
+ */
+export function streakExempt(reason: string, queued: boolean): boolean {
+  return STREAK_EXEMPT_REASONS.has(reason) || (reason === PROVIDER_UNAVAILABLE && queued);
+}
+
+/**
  * Readers that speak the loop stop-reason vocabulary see a parked run as
  * blocked, taken from the deep-loop taxonomy rather than spelled here.
  */
@@ -49,17 +87,20 @@ export const AWAITING_DECISION_STOP_REASON = lifecycleTaxonomy.STOP_REASONS.bloc
 /** Who can fix a failed run. Reaching the budget is its own class, apart from a timeout. */
 export const FAILURE_CLASSES = ['author', 'operator', 'environment', 'hub', 'budget'] as const;
 
+/** One of the failure classes a failed run can carry. */
 export type FailureClass = (typeof FAILURE_CLASSES)[number];
 
 /** At-most-once delivery states, plus the two a sender with no acknowledgement can claim. */
 export const DELIVERY_STATES = ['queued', 'claimed', 'delivered', 'failed', 'unknown', 'not-attempted', 'attempted'] as const;
 
+/** One of the delivery states a delivery entry can hold. */
 export type DeliveryState = (typeof DELIVERY_STATES)[number];
 
 // ───────────────────────────────────────────────────────────────────
 // 2. TYPES
 // ───────────────────────────────────────────────────────────────────
 
+/** The repository, checkout path, bot, run and definition digest a record names. */
 export interface RecordIdentity {
   repository: string;
   /** Last known checkout path. */
@@ -67,6 +108,20 @@ export interface RecordIdentity {
   botId: string;
   runId: string;
   definitionDigest: string;
+}
+
+/** The grant a resumed run continues under: the item it answered, the kind of action, the scope granted and who granted it. */
+export interface RequestGrant {
+  /** The needs-you item the grant answered. */
+  itemId: string;
+  /** The kind of action the answered question asked for. */
+  kind: ActionKind;
+  /** What the answer allowed: this one run, or nothing at all. */
+  scope: 'once' | 'deny';
+  /** Who granted it. */
+  by: string;
+  /** The standing grant that answered the item. Absent, never null, when a person answered it. */
+  grantId?: string;
 }
 
 /** Links a queued request to the run it produced. */
@@ -77,8 +132,17 @@ export interface RequestJoin {
   firedSlot: string | null;
   /** The needs-you item a resumed run continues; absent or null for every other run. */
   resumedItemId?: string | null;
+  /** The grant the resumed item carried. Absent or null for every run that resumes no granted item. */
+  grant?: RequestGrant | null;
+  /** The idempotency key of the queued request that started the run. Null for a manual, scheduled or resumed run, and absent on a record written before the field. */
+  eventKey?: string | null;
+  /** The interrupted run a recovery run re-ran its request for, null when the evidence named none; absent on every other run. */
+  recoveryOf?: string | null;
+  /** The injection rules the queued request's text tripped at enqueue, audit only. Absent when it tripped none and on every unqueued run. */
+  injectionWarnings?: InjectionWarning[];
 }
 
+/** When a run was scheduled and dispatched, how late it was and which slots it skipped or held. */
 export interface DispatchSnapshot {
   source: string;
   scheduledAt: string | null;
@@ -109,6 +173,7 @@ export interface HeldSlot {
   reason: string;
 }
 
+/** The budget a run declared and the values it measured against it. */
 export interface BudgetRecord {
   declared: Budget;
   /** Measured values; an unknown cost is null, never zero, so it never reads as a free run. */
@@ -120,13 +185,21 @@ export interface BudgetRecord {
   };
 }
 
+/** The isolation, sandbox, executor, model, connectors, secrets and skills a run actually ran under. */
 export interface HonoredPosture {
   isolation: Isolation;
   sandbox: string | null;
   executorKind: string;
   model: string | null;
+  /** The honored connector server names in the source config's order, empty when none was declared. A record written before the field reads as empty. */
+  apps: string[];
+  /** The names of the secrets the run's child received, never a value. A record written before the field reads as none. */
+  secretsUsed?: string[];
+  /** Each skill body the run loaded, by name and the SHA-256 hex of its bytes, in list order and never the text. A record written before the field, or a run that loaded none, reads as none. */
+  skills?: Array<{ name: string; digest: string }>;
 }
 
+/** How a run ended: its raw reason, its failure class, the item it parked and any refusal. */
 export interface RunExit {
   /** The raw stop or failure reason, kept verbatim so old rows keep their meaning. */
   reason: string;
@@ -136,6 +209,8 @@ export interface RunExit {
   needsYouItemId: string | null;
   /** Present when the run was refused before dispatch, so a refusal never reads as a failure. */
   refusal?: RefusalDetail | null;
+  /** What the reason alone does not say, such as the provider marker a wait matched. Absent or null when nothing more is known. */
+  detail?: string | null;
 }
 
 /** Why a run was refused before dispatch, apart from the stop reason the exit carries. */
@@ -146,6 +221,7 @@ export interface RefusalDetail {
   detail: string | null;
 }
 
+/** Where a run's evidence lives: its run folder, ledger, receipts, stream, worktree and branch. */
 export interface EvidenceLocations {
   /** Absolute path of the run folder in the Skilled tree. */
   runFolder: string;
@@ -161,6 +237,7 @@ export interface EvidenceLocations {
 /** Where a bot worktree stands: still in use by its run, removed, or kept for the operator. */
 export const WORKTREE_DISPOSITIONS = ['active', 'removed', 'kept'] as const;
 
+/** One of the states a bot worktree can stand in. */
 export type WorktreeDisposition = (typeof WORKTREE_DISPOSITIONS)[number];
 
 /**
@@ -184,6 +261,7 @@ export interface WorktreeEvidence {
   detail: string | null;
 }
 
+/** One delivery attempt: its channel, target, state, evidence and the item it announces. */
 export interface DeliveryEntry {
   channel: string;
   target: string;
@@ -193,6 +271,36 @@ export interface DeliveryEntry {
   itemId?: string;
 }
 
+/** What one completed run measured with its routine's until check. The durable outcome lives in the routine state file, so this holds nothing else. */
+export interface UntilObservation {
+  met: boolean;
+}
+
+/** The post-run causes this runtime records. Each names a finding after the child ran, so the run keeps its own exit. */
+export const POST_RUN_CAUSES = ['memory-proposal-secret', 'remember-type-invalid', 'remember-fact-too-long', 'secret-in-output'] as const;
+
+/** One finding after the child ran. names lists secret names or known-secret keys, never a value. */
+export interface PostRunCause {
+  cause: string;
+  names: string[];
+  detail: string | null;
+}
+
+/** The harness session a run's child ran in. */
+export interface HarnessSession {
+  kind: string;
+  id: string;
+  /** True when the run reopened the session a parked run left rather than starting its own. */
+  resumed: boolean;
+}
+
+/** The declared workflow and the step of it that produced a run. */
+export interface RunWorkflow {
+  workflowId: string;
+  step: string;
+}
+
+/** The whole record one run writes, from its identity through its delivery entries. */
 export interface RunRecord {
   schemaVersion: 1;
   identity: RecordIdentity;
@@ -203,6 +311,20 @@ export interface RunRecord {
   exit: RunExit;
   evidence: EvidenceLocations;
   delivery: DeliveryEntry[];
+  /** Who the run was recorded as: the operator at a terminal, or the operator pinned at install for a scheduled run. Absent on a record written before records named anyone. */
+  actor?: string | null;
+  /** Who answered the needs-you item this run continues, or the parked run's own item once answered. Absent or null when no answer is involved. */
+  answeredBy?: string | null;
+  /** The until check of a completed run whose routine carries one. Absent or null for every other run. */
+  until?: UntilObservation | null;
+  /** Findings after the child ran. Absent on a record written before the field, which reads as none. */
+  postRunCauses?: PostRunCause[];
+  /** The workflow step that produced the run. Null for a run no workflow started, and absent on a record written before the field. */
+  workflow?: RunWorkflow | null;
+  /** True for a completed run whose answer said it found nothing worth telling. Absent on any other run. */
+  noUpdate?: boolean;
+  /** The harness session the child ran in, for a kind that names one, and whether the run reopened a parked run's session. Absent otherwise. */
+  harnessSession?: HarnessSession;
 }
 
 /** A record read back, with whether its run folder still exists. */
@@ -229,6 +351,19 @@ function isNullableNumber(value: unknown): boolean {
   return value === null || (typeof value === 'number' && Number.isFinite(value));
 }
 
+/** True for an absent list or an array of strings. */
+function isOptionalNameList(value: unknown): boolean {
+  return value === undefined || (Array.isArray(value) && value.every((name) => typeof name === 'string'));
+}
+
+/** True for an absent list or an array of name and digest pairs, each digest a lower-case SHA-256 hex. */
+function isOptionalSkillList(value: unknown): boolean {
+  return value === undefined || (Array.isArray(value) && value.every((entry) => isPlainObject(entry)
+    && typeof entry.name === 'string'
+    && typeof entry.digest === 'string'
+    && /^[0-9a-f]{64}$/.test(entry.digest)));
+}
+
 /**
  * Check a record's shape and its exit rules.
  *
@@ -243,6 +378,9 @@ export function validateRunRecord(raw: unknown): Result<RunRecord> {
     if (!valid) return { ok: false, reason: 'record-field-missing', detail: group };
   }
   const record = raw as unknown as RunRecord;
+  if (!isOptionalNameList((record.posture as unknown as Record<string, unknown>).secretsUsed)) return { ok: false, reason: 'record-field-invalid', detail: 'posture.secretsUsed' };
+  if (!isOptionalSkillList((record.posture as unknown as Record<string, unknown>).skills)) return { ok: false, reason: 'record-field-invalid', detail: 'posture.skills' };
+  if (!isInjectionWarningList((record.request as unknown as Record<string, unknown>).injectionWarnings)) return { ok: false, reason: 'record-field-invalid', detail: 'request.injectionWarnings' };
 
   if (typeof record.identity.runId !== 'string' || record.identity.runId === '') {
     return { ok: false, reason: 'record-field-missing', detail: 'identity.runId' };
@@ -281,6 +419,18 @@ export function validateRunRecord(raw: unknown): Result<RunRecord> {
       return { ok: false, reason: 'record-field-invalid', detail: 'exit.needsYouItemId' };
     }
   }
+  if (record.harnessSession !== undefined) {
+    const session = record.harnessSession as unknown;
+    if (!isPlainObject(session) || typeof session.kind !== 'string' || typeof session.id !== 'string' || session.id === '' || typeof session.resumed !== 'boolean') {
+      return { ok: false, reason: 'record-field-invalid', detail: 'harnessSession' };
+    }
+  }
+  if (record.noUpdate !== undefined && typeof record.noUpdate !== 'boolean') {
+    return { ok: false, reason: 'record-field-invalid', detail: 'noUpdate' };
+  }
+  if (exit.detail !== undefined && !isNullableString(exit.detail)) {
+    return { ok: false, reason: 'record-field-invalid', detail: 'exit.detail' };
+  }
   if (exit.refusal !== undefined && exit.refusal !== null) {
     const refusal = exit.refusal as unknown;
     if (
@@ -316,6 +466,68 @@ export function validateRunRecord(raw: unknown): Result<RunRecord> {
   }
   if (!isNullableString(record.request.resumedItemId ?? null)) {
     return { ok: false, reason: 'record-field-invalid', detail: 'request.resumedItemId' };
+  }
+  const recoveryOf = record.request.recoveryOf as unknown;
+  if (recoveryOf !== undefined && recoveryOf !== null && (typeof recoveryOf !== 'string' || !isSafeSegment(recoveryOf))) {
+    return { ok: false, reason: 'record-field-invalid', detail: 'request.recoveryOf' };
+  }
+  const eventKey = record.request.eventKey as unknown;
+  if (eventKey !== undefined && eventKey !== null && (typeof eventKey !== 'string' || eventKey === '')) {
+    return { ok: false, reason: 'record-field-invalid', detail: 'request.eventKey' };
+  }
+  const grant = record.request.grant as unknown;
+  if (grant !== undefined && grant !== null) {
+    if (
+      !isPlainObject(grant)
+      || Object.keys(grant).length !== (grant.grantId === undefined ? 4 : 5)
+      || (grant.grantId !== undefined && !(typeof grant.grantId === 'string' && isSafeSegment(grant.grantId)))
+      || typeof grant.itemId !== 'string'
+      || grant.itemId === ''
+      || typeof grant.kind !== 'string'
+      || !(ALL_ACTION_KINDS as readonly string[]).includes(grant.kind)
+      || (grant.scope !== 'once' && grant.scope !== 'deny')
+      || typeof grant.by !== 'string'
+      || grant.by === ''
+    ) {
+      return { ok: false, reason: 'record-field-invalid', detail: 'request.grant' };
+    }
+  }
+  for (const key of ['actor', 'answeredBy'] as const) {
+    if (!isNullableString(raw[key] ?? null)) return { ok: false, reason: 'record-field-invalid', detail: key };
+  }
+  const until = raw.until as unknown;
+  if (until !== undefined && until !== null) {
+    if (!isPlainObject(until) || Object.keys(until).length !== 1 || typeof until.met !== 'boolean') {
+      return { ok: false, reason: 'record-field-invalid', detail: 'until' };
+    }
+  }
+  const workflow = raw.workflow as unknown;
+  if (workflow !== undefined && workflow !== null) {
+    if (
+      !isPlainObject(workflow)
+      || Object.keys(workflow).length !== 2
+      || typeof workflow.workflowId !== 'string'
+      || workflow.workflowId === ''
+      || typeof workflow.step !== 'string'
+      || workflow.step === ''
+    ) {
+      return { ok: false, reason: 'record-field-invalid', detail: 'workflow' };
+    }
+  }
+  const postRunCauses = raw.postRunCauses as unknown;
+  if (postRunCauses !== undefined) {
+    if (
+      !Array.isArray(postRunCauses)
+      || !postRunCauses.every((entry) => isPlainObject(entry)
+        && Object.keys(entry).length === 3
+        && typeof entry.cause === 'string'
+        && entry.cause !== ''
+        && Array.isArray(entry.names)
+        && entry.names.every((name) => typeof name === 'string')
+        && isNullableString(entry.detail))
+    ) {
+      return { ok: false, reason: 'record-field-invalid', detail: 'postRunCauses' };
+    }
   }
 
   const worktree = record.evidence.worktree as unknown;
@@ -394,6 +606,52 @@ export function readRunRecord(stateRoot: string, identity: string, runId: string
   const valid = validateRunRecord(parsed);
   if (!valid.ok) return valid;
 
-  const folder = valid.value.evidence.runFolder;
-  return { ok: true, value: { record: valid.value, runFolder: { path: folder, present: existsSync(folder) } } };
+  // A record written before these fields reads them as null.
+  const record = {
+    ...valid.value,
+    actor: valid.value.actor ?? null,
+    answeredBy: valid.value.answeredBy ?? null,
+    until: valid.value.until ?? null,
+    workflow: valid.value.workflow ?? null,
+    request: { ...valid.value.request, eventKey: valid.value.request.eventKey ?? null },
+  };
+  const folder = record.evidence.runFolder;
+  return { ok: true, value: { record, runFolder: { path: folder, present: existsSync(folder) } } };
+}
+
+/**
+ * Set the workflow group of one run's record: the declared workflow and the
+ * step of it that produced the run. The drain calls it on the runs it queued
+ * for a chain, because the runner writes the group as null. The record is read
+ * as written, so no other field changes, and the generation stamp advances so a
+ * status index sees the new group.
+ *
+ * @returns The record file path, or a refusal (`run-id-invalid`, `record-missing`, `record-unreadable`, a validation reason); nothing is written on a refusal.
+ */
+export function setRunWorkflow(stateRoot: string, identity: string, runId: string, workflow: RunWorkflow): Result<string> {
+  let path: string;
+  try {
+    path = recordFile(stateRoot, identity, runId);
+  } catch {
+    return { ok: false, reason: 'run-id-invalid' };
+  }
+  let raw: unknown;
+  try {
+    raw = JSON.parse(readFileSync(path, 'utf8'));
+  } catch (error: unknown) {
+    const code = (error as NodeJS.ErrnoException | null)?.code;
+    if (code === 'ENOENT') return { ok: false, reason: 'record-missing' };
+    return { ok: false, reason: 'record-unreadable', detail: code ?? 'not valid JSON' };
+  }
+  const valid = validateRunRecord(raw);
+  if (!valid.ok) return valid;
+  const written = writeRunRecord(stateRoot, { ...valid.value, workflow: { workflowId: workflow.workflowId, step: workflow.step } });
+  if (!written.ok) return written;
+  writeGenerationStamp(stateRoot, identity);
+  return written;
+}
+
+/** A record's post-run causes, an empty list for a record written before the field. */
+export function postRunCausesOf(record: Pick<RunRecord, 'postRunCauses'>): PostRunCause[] {
+  return record.postRunCauses ?? [];
 }

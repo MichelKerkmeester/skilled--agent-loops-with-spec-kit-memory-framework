@@ -9,14 +9,25 @@
 // never a hash of the body: a producer that re-sends one event with a
 // changed payload must still land on the same key, or the event runs twice.
 // The request id is derived from the bot and the key, so a re-sent event
-// names the request that is already queued.
+// names the request that is already queued. An event's fields reach a prompt
+// only through renderEventFields, which renders the fields an allow-list
+// names and drops every other one. An event start's filter is read here too,
+// by eventMatchesStart, so every producer that takes an event uses one rule
+// for which event a start takes. The seen marker names the request, its source
+// and when it was enqueued, so a prune can tell a source that signs a timestamp
+// from one that does not. A request that must wait carries a not-before time,
+// the earliest instant a pass may run it. The request text is scanned here
+// for an attempt to redirect the bot, and the rules it trips ride on the
+// record as warnings that refuse nothing.
 
 import { createHash } from 'node:crypto';
 import { isAbsolute } from 'node:path';
 
+import { isInjectionWarningList, scanInboundText } from './injection-scan.js';
 import { IDENTITY_PATTERN } from './repo-config.js';
 import { isSafeSegment } from './state-root.js';
 
+import type { InjectionWarning } from './injection-scan.js';
 import type { Result } from './repo-config.js';
 
 // ───────────────────────────────────────────────────────────────────
@@ -26,6 +37,7 @@ import type { Result } from './repo-config.js';
 /** A plain run, or the run that continues a parked one after its answer. */
 export const REQUEST_KINDS = ['run', 'resume'] as const;
 
+/** The kind of a request, one of `REQUEST_KINDS`. */
 export type RequestKind = (typeof REQUEST_KINDS)[number];
 
 /** The source of every request `bots answer` writes. */
@@ -40,6 +52,7 @@ export interface RequestTarget {
   path: string;
 }
 
+/** One request record as a queue folder holds it. */
 export interface QueuedRequest {
   schemaVersion: 1;
   id: string;
@@ -59,8 +72,24 @@ export interface QueuedRequest {
   delivery: string | null;
   /** Runs already attempted for this request. */
   attempts: number;
+  /** The earliest time a drain may run the request, ISO 8601. Absent or null means now. */
+  notBefore?: string | null;
+  /** How many times a busy bot sent the request back without counting an attempt. Absent means none. */
+  deferrals?: number;
+  /** Why the request waits, set when it was sent back without an attempt: a busy bot or a provider outage. Absent when it never waited. */
+  waitCause?: string | null;
+  /** The conversation a chat message or its resumed answer belongs to. Absent or null on a request from no conversation. */
+  conversationId?: string | null;
+  /**
+   * Set when the request goes back to the queue as a recovery: the run its dead drain had started, and
+   * when each recovery of this request was queued, so a day holds at most two. Absent on any other request.
+   */
+  recovery?: { runId: string | null; at: string[] } | null;
+  /** The injection rules the request text tripped at enqueue, audit only. Absent when it tripped none. */
+  injectionWarnings?: InjectionWarning[];
 }
 
+/** The fields a caller gives to build one request. */
 export interface RequestInput {
   kind?: RequestKind;
   workflowId: string;
@@ -74,6 +103,8 @@ export interface RequestInput {
   target: RequestTarget;
   firedSlot?: string | null;
   delivery?: string | null;
+  /** The conversation the request belongs to, a safe path segment. Absent or null for none. */
+  conversationId?: string | null;
   now?: Date;
 }
 
@@ -91,6 +122,12 @@ const RECORD_KEYS = [
   'idempotencyKey',
   'delivery',
   'attempts',
+  'notBefore',
+  'deferrals',
+  'waitCause',
+  'conversationId',
+  'recovery',
+  'injectionWarnings',
 ] as const;
 
 /** A lower-case word, so `<source>:<event id>` always splits at its first colon. */
@@ -128,7 +165,63 @@ export function requestIdFor(workflowId: string, idempotencyKey: string): string
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 3. BUILD & VALIDATE
+// 3. SEEN MARKER
+// ───────────────────────────────────────────────────────────────────
+
+/** The shape of a request id, the one `requestIdFor` writes. */
+const REQUEST_ID_PATTERN = /^rq-[0-9a-f]{32}$/;
+
+/** A seen marker: the request an event became, that request's source and when it was enqueued. */
+export interface SeenMarker {
+  requestId: string;
+  /** The request's source, or null for a marker in the older one-line form. */
+  source: string | null;
+  /** The request's enqueuedAt, or null for a marker in the older one-line form. */
+  seenAt: string | null;
+}
+
+/**
+ * The text of the seen marker one request writes: one JSON object with
+ * `requestId`, `source` and `seenAt`, then a newline.
+ *
+ * @param request - The request the event became.
+ * @returns The marker text, newline included.
+ */
+export function seenMarkerText(request: Pick<QueuedRequest, 'id' | 'source' | 'enqueuedAt'>): string {
+  return `${JSON.stringify({ requestId: request.id, source: request.source, seenAt: request.enqueuedAt })}\n`;
+}
+
+/**
+ * Read a seen marker's text. A marker in the older form, one request id line,
+ * reads with `source` and `seenAt` null, so a prune never removes it. Returns
+ * null when the text is neither form.
+ *
+ * @param text - The marker text as the file holds it.
+ * @returns The marker, or null when the text is neither form.
+ */
+export function parseSeenMarker(text: string): SeenMarker | null {
+  const trimmed = text.trim();
+  if (REQUEST_ID_PATTERN.test(trimmed)) return { requestId: trimmed, source: null, seenAt: null };
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(trimmed);
+  } catch {
+    return null;
+  }
+  if (!isPlainObject(parsed)) return null;
+  if (Object.keys(parsed).length !== 3) return null;
+  for (const key of ['requestId', 'source', 'seenAt']) {
+    if (!Object.prototype.hasOwnProperty.call(parsed, key)) return null;
+  }
+  const { requestId, source, seenAt } = parsed;
+  if (typeof requestId !== 'string' || !REQUEST_ID_PATTERN.test(requestId)) return null;
+  if (typeof source !== 'string' || !SOURCE_PATTERN.test(source)) return null;
+  if (typeof seenAt !== 'string' || Number.isNaN(Date.parse(seenAt))) return null;
+  return { requestId, source, seenAt };
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 4. BUILD & VALIDATE
 // ───────────────────────────────────────────────────────────────────
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
@@ -162,6 +255,7 @@ export function buildRequest(input: RequestInput): Result<QueuedRequest> {
     : deriveIdempotencyKey({ source: input.source, eventId: input.eventId ?? null, key: input.key ?? null });
   if (!key.ok) return key;
 
+  const warnings = scanInboundText(input.prompt ?? '');
   const record: QueuedRequest = {
     schemaVersion: 1,
     id: requestIdFor(input.workflowId, key.value),
@@ -176,6 +270,8 @@ export function buildRequest(input: RequestInput): Result<QueuedRequest> {
     idempotencyKey: key.value,
     delivery: input.delivery ?? null,
     attempts: 0,
+    ...(input.conversationId !== undefined && input.conversationId !== null ? { conversationId: input.conversationId } : {}),
+    ...(warnings.length > 0 ? { injectionWarnings: warnings } : {}),
   };
   return validateRequest(record);
 }
@@ -216,6 +312,125 @@ export function validateRequest(raw: unknown): Result<QueuedRequest> {
   if (typeof raw.attempts !== 'number' || !Number.isInteger(raw.attempts) || raw.attempts < 0) {
     return { ok: false, reason: 'request-field-invalid', detail: 'attempts' };
   }
+  if (raw.conversationId !== undefined && raw.conversationId !== null && !(typeof raw.conversationId === 'string' && isSafeSegment(raw.conversationId))) {
+    return { ok: false, reason: 'request-field-invalid', detail: 'conversationId' };
+  }
+  if (raw.notBefore !== undefined && raw.notBefore !== null) {
+    if (typeof raw.notBefore !== 'string' || Number.isNaN(Date.parse(raw.notBefore))) {
+      return { ok: false, reason: 'request-field-invalid', detail: 'notBefore' };
+    }
+  }
+  if (raw.deferrals !== undefined && (typeof raw.deferrals !== 'number' || !Number.isInteger(raw.deferrals) || raw.deferrals < 0)) {
+    return { ok: false, reason: 'request-field-invalid', detail: 'deferrals' };
+  }
+  if (raw.recovery !== undefined && raw.recovery !== null) {
+    const recovery = raw.recovery as { runId?: unknown; at?: unknown };
+    const at = recovery.at;
+    if (typeof recovery !== 'object' || (recovery.runId !== null && (typeof recovery.runId !== 'string' || !isSafeSegment(recovery.runId))) || !Array.isArray(at) || at.length > 8 || !at.every((item) => typeof item === 'string' && !Number.isNaN(Date.parse(item)))) {
+      return { ok: false, reason: 'request-field-invalid', detail: 'recovery' };
+    }
+  }
+  if (raw.waitCause !== undefined && raw.waitCause !== null && (typeof raw.waitCause !== 'string' || !SOURCE_PATTERN.test(raw.waitCause))) {
+    return { ok: false, reason: 'request-field-invalid', detail: 'waitCause' };
+  }
+  if (!isInjectionWarningList(raw.injectionWarnings)) return { ok: false, reason: 'request-field-invalid', detail: 'injectionWarnings' };
   if (raw.id !== requestIdFor(raw.workflowId, raw.idempotencyKey)) return { ok: false, reason: 'request-id-mismatch' };
   return { ok: true, value: raw as unknown as QueuedRequest };
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 5. EVENT FIELDS
+// ───────────────────────────────────────────────────────────────────
+
+/** An event's fields as a provider sent them, by name. */
+export type EventFields = Readonly<Record<string, unknown>>;
+
+/**
+ * Render the event fields an allow-list names into request prompt text, the
+ * only way an event field reaches a prompt. A field the list does not name is
+ * dropped whatever its value, and so is a field whose value is not a string
+ * or a finite number or that is blank once cleaned. Every control character
+ * in a kept value is written as one space, so a value can never start a
+ * prompt line of its own.
+ *
+ * @param fields - The event's fields, as the provider sent them.
+ * @param allowList - The field names a producer may render, in the order they are written.
+ * @returns One `<name>: <value>` line per kept field, joined with a newline, or an empty string when none is kept.
+ */
+export function renderEventFields(fields: EventFields, allowList: readonly string[]): string {
+  const lines: string[] = [];
+  const seen = new Set<string>();
+  for (const name of allowList) {
+    if (seen.has(name)) continue;
+    seen.add(name);
+    // Only the event's own field counts, so a name that matches an inherited property renders nothing.
+    if (!Object.prototype.hasOwnProperty.call(fields, name)) continue;
+    const value = fields[name];
+    if (typeof value !== 'string' && !(typeof value === 'number' && Number.isFinite(value))) continue;
+    const text = String(value).replace(/[\u0000-\u001f\u007f]+/g, ' ').trim();
+    if (text === '') continue;
+    lines.push(`${name}: ${text}`);
+  }
+  return lines.join('\n');
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 6. EVENT START
+// ───────────────────────────────────────────────────────────────────
+
+/** A dotted path into an event: one to eight segments of letters, digits, underscores or hyphens. */
+export const EVENT_FIELD_PATH_PATTERN = /^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+){0,7}$/;
+
+/** The one field of an event that must equal a value for an event start to take it. */
+export interface EventField {
+  path: string;
+  equals: string;
+}
+
+/** The filter an event start declares: the event types it takes and at most one field that must equal a value. */
+export interface EventFilter {
+  events: readonly string[];
+  field: EventField | null;
+}
+
+/**
+ * Read one dotted path from an event payload. A numeric segment indexes an
+ * array, and every other segment reads an own property of an object, so an
+ * inherited property never matches.
+ *
+ * @param payload - The event as the provider sent it.
+ * @param path - A path that matches `EVENT_FIELD_PATH_PATTERN`.
+ * @returns The value at the path, or undefined when the path does not match the pattern or does not resolve.
+ */
+export function readEventPath(payload: unknown, path: string): unknown {
+  if (!EVENT_FIELD_PATH_PATTERN.test(path)) return undefined;
+  let current: unknown = payload;
+  for (const segment of path.split('.')) {
+    if (Array.isArray(current)) {
+      if (!/^\d+$/.test(segment)) return undefined;
+      current = current[Number(segment)];
+    } else if (isPlainObject(current) && Object.prototype.hasOwnProperty.call(current, segment)) {
+      current = current[segment];
+    } else {
+      return undefined;
+    }
+  }
+  return current;
+}
+
+/**
+ * Whether one event matches an event start's filter: its type is one the
+ * start lists, and the start's field, when it declares one, holds exactly the
+ * string it names. A matched event reaches a run only as a queued request
+ * whose source is the start's source.
+ *
+ * @param filter - The event start's types and field.
+ * @param eventType - The event type the provider named.
+ * @param payload - The event as the provider sent it.
+ * @returns True when the event matches.
+ */
+export function eventMatchesStart(filter: EventFilter, eventType: string, payload: unknown): boolean {
+  if (!filter.events.includes(eventType)) return false;
+  if (filter.field === null) return true;
+  return readEventPath(payload, filter.field.path) === filter.field.equals;
 }

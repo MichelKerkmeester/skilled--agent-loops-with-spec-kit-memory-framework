@@ -1,0 +1,21 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity",
+  "description": "Phase 4: claude-code-ui-parity",
+  "keywords": [
+    "phase",
+    "claude-code-ui-parity"
+  ],
+  "lastUpdated": "2026-11-29T21:52:33.907Z",
+  "specId": "004",
+  "folderSlug": "claude-code-ui-parity",
+  "parentChain": [
+    "system-skilled-bots",
+    "003-openbot-parity-build",
+    "016-improvement-research"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "29-11-26_22-52__deep-research-completed-after-five-fable-5-2.md"
+  ]
+}

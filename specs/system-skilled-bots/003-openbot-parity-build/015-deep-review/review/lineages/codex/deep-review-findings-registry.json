@@ -1,0 +1,1158 @@
+{
+  "sessionId": "fanout-codex-1795942815799-kltu0c",
+  "parentSessionId": null,
+  "generation": 1,
+  "lineageMode": "new",
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "blockedStop",
+    "totalIterations": 6,
+    "timestamp": "2026-11-29T10:21:54.492Z"
+  },
+  "status": "COMPLETE",
+  "openFindings": [
+    {
+      "findingId": "COD-001",
+      "severity": "P1",
+      "title": "Routine-floor installs expose the wrapper reason instead of the registered refusal (F001, F002)",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
+      "line": 592,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 6,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        },
+        {
+          "iteration": 5,
+          "from": "P1",
+          "to": "P1",
+          "reason": "Refinement of an earlier finding"
+        },
+        {
+          "iteration": 6,
+          "from": "P1",
+          "to": "P1",
+          "reason": "Refinement of an earlier finding"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "COD-002",
+      "severity": "P2",
+      "title": "Retention can delete a same-tail run folder outside the intended Skilled tree",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/status-index.ts",
+      "line": 482,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 6,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    }
+  ],
+  "resolvedFindings": [],
+  "blockedStopHistory": [
+    {
+      "run": 5,
+      "blockedBy": [
+        "dimensionCoverageGate"
+      ],
+      "graphBlockerDetail": [
+        {
+          "count": 0,
+          "description": "Dimension coverage (0%) is below threshold (80%). 0 gap(s) found. STOP is blocked until all required dimensions have meaningful coverage.",
+          "severity": "blocking",
+          "type": "uncovered_dimensions"
+        }
+      ],
+      "gateResults": {
+        "candidateCoverageGate": {
+          "pass": true,
+          "skipped": false
+        },
+        "claimAdjudicationGate": {
+          "pass": true,
+          "skipped": false
+        },
+        "convergenceGate": {
+          "hardStop": true,
+          "pass": true,
+          "score": 0,
+          "skipped": false
+        },
+        "dimensionCoverageGate": {
+          "coverageAge": 1,
+          "missing": [],
+          "pass": false,
+          "skipped": false,
+          "traceabilityCovered": false
+        },
+        "evidenceDensityGate": {
+          "pass": true,
+          "skipped": false
+        },
+        "fixCompletenessReplayGate": {
+          "pass": true,
+          "skipped": false
+        },
+        "graphlessFallbackGate": {
+          "pass": true,
+          "skipped": true
+        },
+        "hotspotSaturationGate": {
+          "pass": true,
+          "skipped": false
+        },
+        "p0ResolutionGate": {
+          "activeP0": 0,
+          "pass": true,
+          "skipped": false
+        }
+      },
+      "recoveryStrategy": "Clear the failed legal-stop gates before stopping: dimensionCoverageGate.",
+      "timestamp": "2026-11-29T10:05:26.883Z"
+    }
+  ],
+  "terminalGates": {
+    "run": 6,
+    "stopReason": "blockedStop",
+    "failedRequiredGateIds": [
+      "coverage"
+    ]
+  },
+  "persistentSameSeverity": [
+    {
+      "findingId": "COD-001",
+      "severity": "P1",
+      "title": "Routine-floor installs expose the wrapper reason instead of the registered refusal (F001, F002)",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
+      "line": 592,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 6,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        },
+        {
+          "iteration": 5,
+          "from": "P1",
+          "to": "P1",
+          "reason": "Refinement of an earlier finding"
+        },
+        {
+          "iteration": 6,
+          "from": "P1",
+          "to": "P1",
+          "reason": "Refinement of an earlier finding"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "COD-002",
+      "severity": "P2",
+      "title": "Retention can delete a same-tail run folder outside the intended Skilled tree",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/status-index.ts",
+      "line": 482,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 6,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    }
+  ],
+  "severityChanged": [],
+  "repeatedFindings": [
+    {
+      "findingId": "COD-001",
+      "severity": "P1",
+      "title": "Routine-floor installs expose the wrapper reason instead of the registered refusal (F001, F002)",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
+      "line": 592,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 6,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        },
+        {
+          "iteration": 5,
+          "from": "P1",
+          "to": "P1",
+          "reason": "Refinement of an earlier finding"
+        },
+        {
+          "iteration": 6,
+          "from": "P1",
+          "to": "P1",
+          "reason": "Refinement of an earlier finding"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "COD-002",
+      "severity": "P2",
+      "title": "Retention can delete a same-tail run folder outside the intended Skilled tree",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/status-index.ts",
+      "line": 482,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 6,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    }
+  ],
+  "dimensionCoverage": {
+    "correctness": true,
+    "security": true,
+    "traceability": true,
+    "maintainability": true
+  },
+  "findingsBySeverity": {
+    "P0": 0,
+    "P1": 1,
+    "P2": 1
+  },
+  "openFindingsCount": 2,
+  "resolvedFindingsCount": 0,
+  "convergenceScore": 0.5832999999999999,
+  "graphConvergenceScore": 0.4,
+  "graphDecision": "STOP_BLOCKED",
+  "graphBlockers": [
+    {
+      "count": 0,
+      "description": "Dimension coverage (0%) is below threshold (80%). 0 gap(s) found. STOP is blocked until all required dimensions have meaningful coverage.",
+      "severity": "blocking",
+      "type": "uncovered_dimensions"
+    }
+  ],
+  "graphSignals": {
+    "dimensionCoverage": 0,
+    "evidenceDensity": 0,
+    "findingStability": 0,
+    "hotspotSaturation": 1,
+    "p0ResolutionRate": 1
+  },
+  "candidateCoverage": {
+    "covered": [
+      "checklist_evidence",
+      "contract_mismatch",
+      "cross_phase_write_overlap",
+      "duplicated_rule_ownership",
+      "frontier:F-1-005",
+      "module_coupling",
+      "path_containment",
+      "refusal_mapping",
+      "stale_test_shape",
+      "test_maintenance",
+      "unsupported_verb"
+    ],
+    "ruledOut": [
+      "activity_group_mapping",
+      "cross_phase_write_overlap",
+      "duplicated_rule_ownership",
+      "full_access_tty_refusal_mismatch",
+      "independent_stale_test_shape",
+      "independent_status_index_refusal_mismatch",
+      "independent_test_shape_defect",
+      "independent_test_shape_issue",
+      "module_coupling",
+      "refusal_mapping",
+      "runtime_import_cycle",
+      "scenario_recheck_coverage",
+      "shell_command_injection",
+      "stale_test_shape",
+      "state_transition",
+      "unintentional_phase_collision",
+      "unsupported_pbots_check_verb_in_manual_testing_playbook",
+      "unsupported_verb",
+      "xml_injection"
+    ],
+    "deferred": [],
+    "blocked": [],
+    "byBugClass": {
+      "contract_mismatch": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1,
+          2,
+          3,
+          5,
+          6
+        ]
+      },
+      "refusal_mapping": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1,
+          2,
+          3,
+          6
+        ]
+      },
+      "activity_group_mapping": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1,
+          2
+        ]
+      },
+      "scope boundary: slot-lister.ts and contracts/refusals.md are outside the fixed review list": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1,
+          2
+        ]
+      },
+      "state_transition": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "path_containment": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "xml_injection": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "shell_command_injection": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "stale_test_shape": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3,
+          5,
+          6
+        ]
+      },
+      "independent_test_shape_defect": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3
+        ]
+      },
+      "checklist_evidence full-set audit beyond F001/F002-linked rows": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3
+        ]
+      },
+      "checklist_evidence": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3,
+          5,
+          6
+        ]
+      },
+      "cross_phase_write_overlap": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          4
+        ]
+      },
+      "module_coupling": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          4
+        ]
+      },
+      "duplicated_rule_ownership": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          4
+        ]
+      },
+      "test_maintenance": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          4
+        ]
+      },
+      "unintentional_phase_collision": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          4
+        ]
+      },
+      "runtime_import_cycle": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          4
+        ]
+      },
+      "independent_test_shape_issue": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          4
+        ]
+      },
+      "checklist_evidence full-set audit remains open from iteration 3": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          4
+        ]
+      },
+      "slot-lister.ts and contracts/refusals.md are outside the fixed review-scope list": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          4,
+          5,
+          6
+        ]
+      },
+      "unsupported_verb": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5,
+          6
+        ]
+      },
+      "unsupported_pbots_check_verb_in_manual_testing_playbook": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5,
+          6
+        ]
+      },
+      "independent_stale_test_shape": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5,
+          6
+        ]
+      },
+      "scenario_recheck_coverage": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5
+        ]
+      },
+      "full_access_tty_refusal_mismatch": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          6
+        ]
+      },
+      "independent_status_index_refusal_mismatch": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          6
+        ]
+      },
+      "frontier:F-1-005": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          0
+        ]
+      }
+    }
+  },
+  "searchDebt": [],
+  "ruledOutCandidates": [
+    {
+      "iteration": 1,
+      "id": "SL-002",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/activity.ts"
+      ],
+      "bugClass": "state_transition",
+      "disposition": "ruled_out",
+      "rationale": "The reviewed implementation matches the design mapping.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/activity.ts:27-34,142-151",
+        "specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/design/data-model.md:43-53",
+        "specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/design/state-machines.md:80-95"
+      ],
+      "reason": "No group id, order, or run-row decision mismatch was found."
+    },
+    {
+      "iteration": 2,
+      "id": "SL-004",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts"
+      ],
+      "bugClass": "xml_injection",
+      "disposition": "ruled_out",
+      "rationale": "Both values and keys pass through escapeXml.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:139-160"
+      ],
+      "reason": "No XML injection path was found in the renderer."
+    },
+    {
+      "iteration": 2,
+      "id": "SL-005",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts"
+      ],
+      "bugClass": "shell_command_injection",
+      "disposition": "ruled_out",
+      "rationale": "The inspected path does not execute cron text or interpolate the adapter binary into shell source.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1432-1433",
+        ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts:187-210,286-305"
+      ],
+      "reason": "No shell execution path from reviewed cron input was found."
+    },
+    {
+      "iteration": 3,
+      "id": "SL-008",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/installer.vitest.ts"
+      ],
+      "bugClass": "stale_test_shape",
+      "disposition": "ruled_out",
+      "rationale": "The test is not asserting an incorrect refusal; its fixture seam omits the path already covered by COD-001.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/installer.vitest.ts:178,415-442",
+        ".skilled/skills/system-skilled-bots/runtime/tests/bot-check.vitest.ts:139"
+      ],
+      "reason": "No independent stale expected shape was confirmed."
+    },
+    {
+      "iteration": 4,
+      "id": "SL-009",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/activity.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts"
+      ],
+      "bugClass": "cross_phase_write_overlap",
+      "disposition": "ruled_out",
+      "rationale": "The reviewed overlap is sequential and explicitly described; no incompatible parallel-write requirement was found.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/tasks.md:54-55,71-72",
+        "specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/tasks.md:82-84",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:27-30,54-59",
+        "specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/tasks.md:83"
+      ],
+      "reason": "No unintended cross-phase ownership collision was confirmed."
+    },
+    {
+      "iteration": 4,
+      "id": "SL-010",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/activity.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status-index.ts"
+      ],
+      "bugClass": "module_coupling",
+      "disposition": "ruled_out",
+      "rationale": "The helper boundary is one-way and pure; the group type is derived from its canonical group array.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:27-30,54-59",
+        ".skilled/skills/system-skilled-bots/runtime/lib/activity.ts:20,26-38"
+      ],
+      "reason": "No runtime cycle or duplicate group-id source was found."
+    },
+    {
+      "iteration": 4,
+      "id": "SL-011",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts",
+        ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs"
+      ],
+      "bugClass": "duplicated_rule_ownership",
+      "disposition": "ruled_out",
+      "rationale": "The floor rule has one shared implementation; the remaining caller-order defect is already represented by COD-001.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts:247-251",
+        ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs:299-301",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:592-595,619-621"
+      ],
+      "reason": "No separate duplicate-rule maintenance finding was confirmed."
+    },
+    {
+      "iteration": 5,
+      "id": "SL-013",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/manual-testing-playbook",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/tasks.md"
+      ],
+      "bugClass": "unsupported_verb",
+      "disposition": "ruled_out",
+      "rationale": "The contract-recheck task names the checker script as the command, and the playbook contains no `pbots check` occurrence.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/tasks.md:146,246",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/contract-recheck.md:3,5"
+      ],
+      "reason": "No unsupported checker verb remains in the searched playbook."
+    },
+    {
+      "iteration": 5,
+      "id": "SL-014",
+      "dimension": "traceability",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/contract-recheck.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/results.csv",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md"
+      ],
+      "bugClass": "scenario_recheck_coverage",
+      "disposition": "ruled_out",
+      "rationale": "The phase-013 checked tasks record their fixes and preserve the known product behavior as FAILs; the false AC-005 `Met` mark is captured by SL-012.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/contract-recheck.md:3,5,17,19,33,37",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md:9-10",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/results.csv:37,39",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/tasks.md:146,246"
+      ],
+      "reason": "No unsupported completion claim was found in the phase-013 scenario recheck rows."
+    },
+    {
+      "iteration": 6,
+      "id": "SL-015",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/manual-testing-playbook",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/tasks.md"
+      ],
+      "bugClass": "refusal_mapping",
+      "disposition": "ruled_out",
+      "rationale": "The status-index open/build paths retain their named failures and rebuild guidance; the full-access TTY refusal matches parser, test, and docs.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:442-466,489",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status-index.ts:252-271,663-749",
+        ".skilled/skills/system-skilled-bots/runtime/tests/status-index.vitest.ts:82-102,379",
+        ".skilled/skills/system-skilled-bots/runtime/tests/status.vitest.ts:515-525",
+        ".skilled/bin/bots.cjs:2091-2095",
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts:707-708"
+      ],
+      "reason": "No independent mismatch was confirmed in the inspected status-index or full-access TTY refusal surfaces."
+    }
+  ],
+  "cleanSearchProof": [
+    {
+      "iteration": 1,
+      "id": "SL-002",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/activity.ts"
+      ],
+      "bugClass": "state_transition",
+      "disposition": "ruled_out",
+      "rationale": "The reviewed implementation matches the design mapping.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/activity.ts:27-34,142-151",
+        "specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/design/data-model.md:43-53",
+        "specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/design/state-machines.md:80-95"
+      ],
+      "proof": "No group id, order, or run-row decision mismatch was found."
+    },
+    {
+      "iteration": 2,
+      "id": "SL-004",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts"
+      ],
+      "bugClass": "xml_injection",
+      "disposition": "ruled_out",
+      "rationale": "Both values and keys pass through escapeXml.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:139-160"
+      ],
+      "proof": "No XML injection path was found in the renderer."
+    },
+    {
+      "iteration": 2,
+      "id": "SL-005",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts"
+      ],
+      "bugClass": "shell_command_injection",
+      "disposition": "ruled_out",
+      "rationale": "The inspected path does not execute cron text or interpolate the adapter binary into shell source.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1432-1433",
+        ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts:187-210,286-305"
+      ],
+      "proof": "No shell execution path from reviewed cron input was found."
+    },
+    {
+      "iteration": 3,
+      "id": "SL-008",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/installer.vitest.ts"
+      ],
+      "bugClass": "stale_test_shape",
+      "disposition": "ruled_out",
+      "rationale": "The test is not asserting an incorrect refusal; its fixture seam omits the path already covered by COD-001.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/installer.vitest.ts:178,415-442",
+        ".skilled/skills/system-skilled-bots/runtime/tests/bot-check.vitest.ts:139"
+      ],
+      "proof": "No independent stale expected shape was confirmed."
+    },
+    {
+      "iteration": 4,
+      "id": "SL-009",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/activity.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts"
+      ],
+      "bugClass": "cross_phase_write_overlap",
+      "disposition": "ruled_out",
+      "rationale": "The reviewed overlap is sequential and explicitly described; no incompatible parallel-write requirement was found.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/tasks.md:54-55,71-72",
+        "specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/tasks.md:82-84",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:27-30,54-59",
+        "specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/tasks.md:83"
+      ],
+      "proof": "No unintended cross-phase ownership collision was confirmed."
+    },
+    {
+      "iteration": 4,
+      "id": "SL-010",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/activity.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status-index.ts"
+      ],
+      "bugClass": "module_coupling",
+      "disposition": "ruled_out",
+      "rationale": "The helper boundary is one-way and pure; the group type is derived from its canonical group array.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:27-30,54-59",
+        ".skilled/skills/system-skilled-bots/runtime/lib/activity.ts:20,26-38"
+      ],
+      "proof": "No runtime cycle or duplicate group-id source was found."
+    },
+    {
+      "iteration": 4,
+      "id": "SL-011",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts",
+        ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs"
+      ],
+      "bugClass": "duplicated_rule_ownership",
+      "disposition": "ruled_out",
+      "rationale": "The floor rule has one shared implementation; the remaining caller-order defect is already represented by COD-001.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts:247-251",
+        ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs:299-301",
+        ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:592-595,619-621"
+      ],
+      "proof": "No separate duplicate-rule maintenance finding was confirmed."
+    },
+    {
+      "iteration": 5,
+      "id": "SL-013",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/manual-testing-playbook",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/tasks.md"
+      ],
+      "bugClass": "unsupported_verb",
+      "disposition": "ruled_out",
+      "rationale": "The contract-recheck task names the checker script as the command, and the playbook contains no `pbots check` occurrence.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/tasks.md:146,246",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/contract-recheck.md:3,5"
+      ],
+      "proof": "No unsupported checker verb remains in the searched playbook."
+    },
+    {
+      "iteration": 5,
+      "id": "SL-014",
+      "dimension": "traceability",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/contract-recheck.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/results.csv",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md"
+      ],
+      "bugClass": "scenario_recheck_coverage",
+      "disposition": "ruled_out",
+      "rationale": "The phase-013 checked tasks record their fixes and preserve the known product behavior as FAILs; the false AC-005 `Met` mark is captured by SL-012.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/contract-recheck.md:3,5,17,19,33,37",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md:9-10",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/results.csv:37,39",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/tasks.md:146,246"
+      ],
+      "proof": "No unsupported completion claim was found in the phase-013 scenario recheck rows."
+    },
+    {
+      "iteration": 6,
+      "id": "SL-015",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/manual-testing-playbook",
+        "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/tasks.md"
+      ],
+      "bugClass": "refusal_mapping",
+      "disposition": "ruled_out",
+      "rationale": "The status-index open/build paths retain their named failures and rebuild guidance; the full-access TTY refusal matches parser, test, and docs.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:442-466,489",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status-index.ts:252-271,663-749",
+        ".skilled/skills/system-skilled-bots/runtime/tests/status-index.vitest.ts:82-102,379",
+        ".skilled/skills/system-skilled-bots/runtime/tests/status.vitest.ts:515-525",
+        ".skilled/bin/bots.cjs:2091-2095",
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts:707-708"
+      ],
+      "proof": "No independent mismatch was confirmed in the inspected status-index or full-access TTY refusal surfaces."
+    }
+  ],
+  "searchCoverage": {
+    "requiredBugClasses": [
+      "contract_mismatch",
+      "checklist_evidence",
+      "unsupported_verb",
+      "stale_test_shape"
+    ],
+    "covered": [
+      "contract_mismatch",
+      "checklist_evidence",
+      "unsupported_verb",
+      "stale_test_shape"
+    ],
+    "ruledOut": [
+      "full_access_tty_refusal_mismatch",
+      "independent_stale_test_shape",
+      "independent_status_index_refusal_mismatch",
+      "unsupported_pbots_check_verb_in_manual_testing_playbook"
+    ],
+    "deferred": [],
+    "blocked": [
+      "slot-lister.ts and contracts/refusals.md are outside the fixed review-scope list"
+    ],
+    "graphCoverageMode": "graph"
+  },
+  "frontier": {
+    "nodes": [
+      {
+        "nodeId": "F-1-005",
+        "parentId": "root",
+        "depth": 1,
+        "scope": [
+          ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/slot-lister.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/status.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/status-index.ts",
+          ".skilled/skills/system-skilled-bots/runtime/lib/activity.ts",
+          "specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md"
+        ],
+        "question": "Do the schedule, installer and status modules (installer, plist-render, cron-translator, slot-lister, slot-accounting, status, status-index, activity) refuse what contracts/refusals.md says they refuse, by the names it gives, and does the activity grouping match phase 001's design?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 0,
+        "coveredDimensions": [
+          "correctness",
+          "security",
+          "traceability",
+          "maintainability"
+        ],
+        "nextDimension": null,
+        "visits": 6
+      }
+    ],
+    "stats": {
+      "total": 1,
+      "open": 0,
+      "active": 0,
+      "answered": 1,
+      "blocked": 0,
+      "exhausted": 0,
+      "abstained": 0,
+      "pruned": 0
+    },
+    "budget": {
+      "depth1": {
+        "allotted": 12,
+        "spent": 6
+      },
+      "depth2": {
+        "allotted": 14.4,
+        "spent": 0
+      },
+      "depth3": {
+        "allotted": 18,
+        "spent": 0
+      }
+    },
+    "activeNodeId": null,
+    "activeNextDimension": null
+  },
+  "traceability": {
+    "summary": {
+      "required": 3,
+      "executed": 3,
+      "pass": 1,
+      "partial": 0,
+      "fail": 2,
+      "blocked": 0,
+      "notApplicable": 0,
+      "gatingFailures": 2
+    },
+    "results": [
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:592-595,619-621",
+          ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs:299-301",
+          ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md:612",
+          "specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md:91"
+        ],
+        "gateClass": "hard",
+        "protocolId": "spec_code",
+        "status": "fail",
+        "summary": "The real-checker install branch returns top-level checker-failed before the registered routine-floor-15-minutes guard; the scoped manual playbook names the latter as the install refusal."
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:592-595",
+          ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs:299-301"
+        ],
+        "gateClass": "hard",
+        "protocolId": "seeded_findings",
+        "status": "pass",
+        "summary": "F001 and F002 remain confirmed as the same checker-to-installer reason path."
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          "specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/acceptance-criteria.md:60",
+          ".skilled/skills/system-skilled-bots/runtime/tests/installer.vitest.ts:437-442",
+          ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:592-595",
+          ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md:612"
+        ],
+        "gateClass": "hard",
+        "protocolId": "checklist_evidence",
+        "status": "fail",
+        "summary": "AC-005 remains marked Met and the scoped playbook names the install refusal, while the floor-specific test exercises only the successful-checker path; both claims remain attached to COD-001."
+      }
+    ],
+    "unfinishedCoreProtocols": []
+  },
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": ""
+  },
+  "fieldWarnings": [],
+  "corruptionWarnings": []
+}

@@ -1,0 +1,116 @@
+## Verdict: **PASS** (BOT-070, `VARIANT=external`, run of record = second attempt in a fresh world)
+
+### Provenance
+
+`provenance.txt`, captured before the run:
+
+```
+=== git rev-parse HEAD ===
+5ffd6c9cdcf02ed3e0c7be8338cdcceab7aa3e26
+=== git status --short -- .skilled/skills/system-skilled-bots/runtime/bots-tui ===
+(no output)
+=== ls -l bots-ui ===
+-rwxr-xr-x@ 1 michelkerkmeester  staff  2591312 Dec  5 20:01 .skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui
+```
+
+The same three commands re-run at 2026-12-05T19:10:22Z are identical, and `git status --short` for `bots-tui` is still empty. The only modified paths in the repo are five files under the 006 packet (`spec.md`, `goal.md`, `implementation-status` family) with mtimes 20:02:23 and 20:03:01, written by another process in this workspace; this run wrote nothing outside `$R`.
+
+Setup: tmux 3.8 on socket `c006r2-070-external`, session started with `env -i` (HOME, PATH, TERM, LLMGATEWAY_API_KEY only, so no `TERM_PROGRAM`), 80x24, `/dev/null` config, `mouse on`, `monitor-bell on`, `set-titles off`. The block itself printed `world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.7qqQo4ocGf` (`final.txt` line 11), which matches the path I took from `ps`. The world was removed afterwards with `clean-path.sh` (exit 0, path gone, no leftover process).
+
+### Turn 1, launch frame
+
+| Expected | Seen | Quote |
+|---|---|---|
+| Title reads `bots` from the first frame | yes | `tmux display -p '#{pane_title}'` at the first frame = `bots` (`turn-1-first-frame-title.txt`), size `80x24` |
+| Title stays `bots` while nothing waits | yes | `bots` again after the first read (`turn-1-title.txt`) |
+| Opens on the Chat tab, composer row `❯   Message pb-chat` | yes | `turn-1.txt`: `─ pb-chat ──` / `❯   Message pb-chat` / header `pb-chat · 0 messages` |
+
+The very first frame (poll 15, 4.5s after the source) read `No bots in this repository yet.` / `Create one with /bots:create.`, with the title already `bots`; the bots list landed on the next read, which is the "written before the first read lands" case the scenario describes. The active tab is styled, not textual, so I judge it from the composer placeholder, the `pb-chat` header and the launch panel line `type + Enter   send to pb-chat`, and independently from the notice drawing later (it hides on the Inbox tab).
+
+### Turn 2, finished send
+
+| Expected | Seen | Quote |
+|---|---|---|
+| Reply lands under the sent line | yes | `❯ hello` / `• Hello! How can I help you today?` |
+| Status row reads `✓ pb-chat done` | yes | `✓ pb-chat done` at row 22 (`turn-2-finish-first.txt`) |
+| Holds about five seconds | yes | first seen 1796497620.570, last seen 1796497624.838, replaced at 1796497625.293: 4.3s to 4.7s observed on a 0.4s cadence |
+| Falls back to the read age | yes | `Activity read 4s ago` (`turn-2-fallback.txt`) |
+
+Timeline is in `turn-2-timeline.txt`, and the working frame (`⠋ pb-chat is working… 0s`, header `pb-chat · 0 messages · working`, composer hint `Enter queue`) is `turn-2-working.txt`.
+
+### Turn 3, copy toast
+
+| Expected | Seen | Quote |
+|---|---|---|
+| Toast reads `Copied <n> characters with <tool>` | yes | `Copied 4 characters with pbcopy and tmux` |
+| Count matches the selected word | yes | double click on `help` (row 15, col 21 of the reply, SGR press/release pairs via `send-keys -H`), which is 4 characters (`turn-3-target.txt`) |
+| Holds about three seconds, row returns to the read age | yes | first seen 1796497652.493, last seen 1796497654.960, gone at 1796497655.211, then `Activity read 4s ago` (`turn-3-after-toast.txt`) |
+| Composer and transcript unchanged | yes | `turn-3-toast-first.txt` shows the same transcript, `❯   Message pb-chat`, and the toast alone on the row |
+
+The tool reads `pbcopy and tmux` rather than the scenario's `pbcopy`, because the screen ran inside tmux and the copy took both paths; the scenario's own wording allows that ("a copy another tool took names that tool in the tool's place").
+
+### Turn 4, the parked ask
+
+Side window output (`turn-4-side.txt`, the long line wrapped by the 80-column pane):
+
+```
+bash-3.2$ "$W/pbots" chat pb-release --message "Ask a question."; echo "exit=$?"
+· pb-release · working…
+[executor-audit] child stdout 64 bytes, not echoed
+Warning: No models match pattern "opencode-go/hy4-flash-free"
+pb-release › needs you: Ship the release notes now or wait for review? (item 202
+61205T190811Z-ec17af25)
+bots: answer it with: bots answer 20261205T190811Z-ec17af25 <text>
+exit=5
+```
+
+| Expected | Seen | Quote |
+|---|---|---|
+| stderr names the answer line and the item id | yes | `bots: answer it with: bots answer 20261205T190811Z-ec17af25 <text>` |
+| Exit 5 | yes | `exit=5` |
+| Right side `● 1 needs you · Alt+2 → inbox`, singular | yes | `Activity read 4s ago                             ● 1 needs you · Alt+2 → inbox` (`turn-4-screen.txt`) |
+| Left side keeps the read age | yes | `Activity read 4s ago` on the same row |
+| Tab bar `2 Inbox (1)` | yes | ` bots   1 Activity (1)   2 Inbox (1)   3 Routines   4 Chat               2 bots` |
+| Title `! 1 waiting - bots` | yes | `tmux display -p '#{pane_title}'` = `! 1 waiting - bots` |
+| One bell or one notification, nothing more on later polls | yes | `#{window_bell_flag}` was `1` with `#{window_flags}` = `!-`; after clearing it by selecting the window and leaving it inactive, the flag stayed `0` across 15s at the same open count while the title held `! 1 waiting - bots` |
+
+Which bell: tmux had no `TERM_PROGRAM` (clean `env -i`), and the OSC 9 allow-list in `notify_osc.rs` is `iTerm.app`, `WezTerm`, `ghostty` only, so the screen took the documented plain-bell branch. A tmux bell flag can only come from a standalone BEL, since tmux consumes the BEL terminator inside an OSC 9 string. No desktop notification name can be shown on this path, so `bots: pb-release asks: ...` was not expected to render and did not; that branch is untestable under tmux and is named as such here.
+
+### Turn 5, first `Ctrl+C`
+
+Composer left typing mode first (`Esc`, composer reads `❯ Enter to type`, hint line `Alt+1..4 tabs … Enter type`).
+
+| Expected | Seen | Quote |
+|---|---|---|
+| `Second Ctrl+C quits` alone on the row | yes | ` Second Ctrl+C quits` at row 22, with no notice beside it (`turn-5-hint-first.txt`) |
+| Holds one to two seconds | yes | pressed 1796497743.003, present 1796497743.196 to 1796497744.038, gone at 1796497744.267: 1.04s to 1.26s |
+| Screen stays open | yes | every frame still drew the tab bar and composer |
+
+### Turn 6, exit and the closing reads
+
+| Expected | Seen | Quote |
+|---|---|---|
+| First `Ctrl+D` draws `Second Ctrl+D quits` | yes | ` Second Ctrl+D quits` (`turn-6-hint.txt`), seen 1796497762.305 |
+| Second press inside the window closes the screen | yes | second press at 1796497762.337 (0.21s later) |
+| Old title back | yes | `#{pane_title}` after exit = `M633Zg24.local`, identical to a plain bash pane on the same server (`environment-evidence.txt`), so not `bots` |
+| Shell prompt back | yes | `bash-3.2$` at the end of `final.txt` |
+| Transcript read holds `hello`, its reply, `exit=0` | yes | `"role": "human"`, `"text": "hello"`, `"role": "bot"`, `"text": "Hello! How can I help you today?"`, then `exit=0` |
+| Inbox holds one open `pb-release` item with the question, `exit=0` | yes | `open 20261205T190811Z-ec17af25 pb-release post kind - created 2026-12-05T19:08:12.950Z expires 2026-12-12T19:08:12.950Z` / `Ship the release notes now or wait for review?` / `exit=0` |
+
+### External variant model
+
+Both dispatch receipts under the world's state root name `"kind":"cli-pi"` and `"model":"glm-5.3-flash"`, with the command `pi`, args `["-p","--offline","--model","llmgateway/glm-5.3-flash","--tools","read,grep,find,ls",…]`, completion `"exitStatus":0`. The only model string on screen is `Warning: No models match pattern "opencode-go/hy4-flash-free"`, which appears once per external run and is drawn as `✗ Warning: … · Enter type` when the composer is not in typing mode. Receipts are copied to `$R/receipts/` before cleanup.
+
+### Files in `$R`
+
+`/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/c006/scen-070-external-r2-run`
+
+Top level (39 files plus 2 folders): `block.sh`, `provenance.txt`, `environment-evidence.txt`, `final.txt`, `world-path.txt`, `side-baseline-title.txt`, `receipts/` (4 JSON), `attempt1-aborted/` (51 files, includes `README.txt`), `probe-t4-screen.txt`, `probe-t4-side.txt`, and `turn-1-first-frame.txt`, `turn-1-first-frame-title.txt`, `turn-1-first-frame-when.txt`, `turn-1-size.txt`, `turn-1-title.txt`, `turn-1-when.txt`, `turn-1.txt`, `turn-2-typed.txt`, `turn-2-working.txt`, `turn-2-finish-first.txt`, `turn-2-finish-last.txt`, `turn-2-fallback.txt`, `turn-2-timeline.txt`, `turn-3-target.txt`, `turn-3-toast-first.txt`, `turn-3-toast-last.txt`, `turn-3-after-toast.txt`, `turn-3-timeline.txt`, `turn-4-screen.txt`, `turn-4-side.txt`, `turn-4-title.txt`, `turn-4-bellflag.txt`, `turn-4-title-and-bell-note.txt`, `turn-5-back-to-screen.txt`, `turn-5-after-esc.txt`, `turn-5-hint-first.txt`, `turn-5-hint-last.txt`, `turn-5-hint-gone.txt`, `turn-5-timeline.txt`, `turn-6-before.txt`, `turn-6-hint.txt`, `turn-6-timeline.txt`.
+
+### Deviations and caveats
+
+1. Attempt 1 was aborted, not used for the verdict. I lost the 5s finish-line window between tool calls and sent an extra chat line (`one more`) to re-measure it; the model answered that line with a NEEDS-DECISION question and parked an item, which changed the open count before Turn 4. I recorded the world path, killed my server, removed that world with `clean-path.sh` and reran the scenario from a fresh world. Attempt 1's captures and an explanatory `README.txt` are in `attempt1-aborted/`.
+2. Two of my harness calls were refused before running with `Pi dispatch denied: the command does not prove one direct executor` (they combined `select-window` with the polling loop), so there is no sub-second timeline for the Turn 4 rise. Turn 4 is judged from the first screen read after the side command printed `exit=5`, plus the bell flag probe, and the no-second-ring test covers the later polls.
+3. The scenario's own `rm -rf "$W"` block was not run. The world was removed with `clean-path.sh` on the path the block printed.
+4. The checkout's git cleanliness after the copy was not captured before cleanup, so "the checkout is unchanged" rests on the visible screen alone.
+5. Minor observations, not failures: the launch frame flashes `No bots in this repository yet.` for about one read; the tab bar also carries `1 Activity (1)` beside `2 Inbox (1)`; every external run prints the `opencode-go/hy4-flash-free` warning line into the transcript.

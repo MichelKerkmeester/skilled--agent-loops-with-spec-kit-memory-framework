@@ -32,15 +32,17 @@ import {
   resolveWorktreeBase,
   worktreeSlug,
 } from '../lib/isolation.js';
-import { checkoutLine } from '../lib/dispatch.js';
+import { checkoutLine, WORKING_PLACE_PREFIX, workingPlaceLine } from '../lib/dispatch.js';
 import { leaseFile, leaseKey, runBot } from '../lib/runner.js';
 import { readNeedsYouItem, writeNeedsYouItem } from '../lib/needs-you.js';
 import { readRunRecord } from '../lib/run-record.js';
-import { identityStatePaths } from '../lib/state-root.js';
+import { identityStatePaths, recordFile } from '../lib/state-root.js';
 import { cleanupTemp, isolatedEnv, REAL_CHECKOUT, tempDir, tempRepo, tempSkilledTree } from './support.js';
 import { approveBots, botWorld, IDENTITY, stubReceipt, waitFor, writeBot } from './runner-support.js';
 
 import type { CreateWorktreeInput } from '../lib/isolation.js';
+import type { NeedsYouItem } from '../lib/needs-you.js';
+import type { RunRecord } from '../lib/run-record.js';
 import type { BotWorld } from './runner-support.js';
 
 const FIXTURES = resolve(import.meta.dirname, 'fixtures');
@@ -49,6 +51,18 @@ const RUNTIME = resolve(import.meta.dirname, '..');
 const HALF_PROVISIONED_STUB = join(FIXTURES, 'naming-stub', 'half-provisioned.sh');
 const RECORD_CALLS_STUB = join(FIXTURES, 'naming-stub', 'record-calls.sh');
 const REAPER = resolve(import.meta.dirname, '..', '..', '..', '..', 'bin', 'worktree-reaper.sh');
+
+/** The item as a real answer leaves it: the answer and its grant written together, with one scope, actor and instant. */
+function answeredAs(item: NeedsYouItem, text: string, extra: Partial<NeedsYouItem> = {}): NeedsYouItem {
+  const answeredAt = new Date().toISOString();
+  const grants = item.grants ?? null;
+  return {
+    ...item,
+    ...extra,
+    answer: { text, answeredAt, by: 'ada', scope: 'once' },
+    grants: grants === null ? null : { ...grants, scope: 'once', grantedBy: 'ada', grantedAt: answeredAt },
+  };
+}
 
 let realWorktreesBefore: string[] = [];
 
@@ -517,6 +531,22 @@ describe('worktree runs through the runner', () => {
     child.kill('SIGKILL');
     await exited;
     expect(worktreePaths(world.checkoutRoot)).toContain(tree);
+    // The killed run's executor child still works in its own group and would keep the bot busy, so it is ended first.
+    if (stub?.pid !== undefined) {
+      try {
+        process.kill(-stub.pid, 'SIGKILL');
+      } catch {
+        // Already gone.
+      }
+      await waitFor(() => {
+        try {
+          process.kill(-(stub.pid as number), 0);
+          return false;
+        } catch {
+          return true;
+        }
+      });
+    }
 
     writeFileSync(join(world.home, 'fast-flag'), '');
     const next = await runBot(world.input('worktree-slow', { senders: {} }));
@@ -542,7 +572,7 @@ describe('a parked worktree run and its resume', () => {
     if (parked.kind !== 'awaiting-decision') throw new Error(`expected a parked run, got ${parked.kind}`);
     const item = readNeedsYouItem(world.stateRoot, IDENTITY, parked.itemId);
     if (!item.ok) throw new Error(item.reason);
-    writeNeedsYouItem(world.stateRoot, { ...item.value, answer: { text: 'keep it', answeredAt: new Date().toISOString() } });
+    writeNeedsYouItem(world.stateRoot, answeredAs(item.value, 'keep it'));
     const parkedRecord = readRunRecord(world.stateRoot, IDENTITY, parked.runId);
     if (!parkedRecord.ok) throw new Error(parkedRecord.reason);
     const resumed = await runBot(world.input(botId, { senders: {}, request: { kind: 'resume', requestId: 'rq-resume', itemId: parked.itemId } }));
@@ -581,7 +611,7 @@ describe('a parked worktree run and its resume', () => {
     git(world.checkoutRoot, ['worktree', 'remove', '--force', tree]);
     const item = readNeedsYouItem(world.stateRoot, IDENTITY, parked.itemId);
     if (!item.ok) throw new Error(item.reason);
-    writeNeedsYouItem(world.stateRoot, { ...item.value, answer: { text: 'keep it', answeredAt: new Date().toISOString() } });
+    writeNeedsYouItem(world.stateRoot, answeredAs(item.value, 'keep it'));
 
     const resumed = await runBot(world.input('park-edit', { senders: {}, request: { kind: 'resume', requestId: 'rq-resume', itemId: parked.itemId } }));
     expect(resumed).toMatchObject({ kind: 'refused', cause: 'parked-worktree-missing', itemId: parked.itemId });
@@ -627,7 +657,7 @@ describe('a parked worktree run and its resume', () => {
     // A stored prompt that names some other folder must never reach the child.
     const stale = item.value.prompt.replace(checkoutLine(tree), checkoutLine(join(tempDir('bots-elsewhere-'), 'old-tree')));
     expect(stale).not.toBe(item.value.prompt);
-    writeNeedsYouItem(world.stateRoot, { ...item.value, prompt: stale, answer: { text: 'keep them', answeredAt: new Date().toISOString() } });
+    writeNeedsYouItem(world.stateRoot, answeredAs(item.value, 'keep them', { prompt: stale }));
 
     const resumed = await runBot(world.input('vibe-tree', { senders: {}, request: { kind: 'resume', requestId: 'rq-resume', itemId: parked.itemId } }));
     expect(resumed).toMatchObject({ kind: 'refused', cause: 'resume-item-invalid', itemId: parked.itemId });
@@ -648,7 +678,7 @@ describe('a parked worktree run and its resume', () => {
     approveBots(world);
     const item = readNeedsYouItem(world.stateRoot, IDENTITY, parked.itemId);
     if (!item.ok) throw new Error(item.reason);
-    writeNeedsYouItem(world.stateRoot, { ...item.value, answer: { text: 'merge', answeredAt: new Date().toISOString() } });
+    writeNeedsYouItem(world.stateRoot, answeredAs(item.value, 'merge'));
 
     const resumed = await runBot(world.input('needs-decision', { senders: {}, request: { kind: 'resume', requestId: 'rq-resume', itemId: parked.itemId } }));
     expect(resumed).toMatchObject({ kind: 'refused', cause: 'resume-posture-changed' });
@@ -657,4 +687,44 @@ describe('a parked worktree run and its resume', () => {
     expect(stubReceipt(world, resumed.runId as string)).toBeNull();
     expect(worktreePaths(world.checkoutRoot)).toEqual([world.checkoutRoot]);
   }, 90_000);
+});
+
+// ───────────────────────────────────────────────────────────────────
+// Working place
+// ───────────────────────────────────────────────────────────────────
+
+describe('working place line', () => {
+  it('worktree run', async () => {
+    const world = botWorld({ SPECKIT_WORKTREE_BASE: tempDir('bots-wt-base-') });
+    const outcome = await runBot(world.input('worktree-posture', { senders: {} }));
+    expect(outcome.kind).toBe('completed');
+    const runId = outcome.runId as string;
+    const record = JSON.parse(readFileSync(recordFile(world.stateRoot, IDENTITY, runId), 'utf8')) as RunRecord;
+    const { evidence } = record;
+    expect(typeof evidence.worktreePath).toBe('string');
+    expect(evidence.branch).toMatch(/^worktrees\/\d{3}-bot-worktree-posture$/);
+
+    // The line is built from the record's own values, so the prompt and the record cannot disagree.
+    const line = workingPlaceLine({ path: evidence.worktreePath as string, branch: evidence.branch, runFolder: evidence.runFolder });
+    const prompt = stubReceipt(world, runId)?.prompt ?? '';
+    expect(prompt.split('\n').filter((entry) => entry.startsWith(WORKING_PLACE_PREFIX))).toEqual([line]);
+    // The child started in the directory the line names.
+    expect(stubCwd(world, runId)).toBe(evidence.worktreePath);
+  });
+});
+
+describe('working place', () => {
+  it('refusal keeps the tree', async () => {
+    const world = botWorld({ SPECKIT_WORKTREE_BASE: tempDir('bots-wt-base-') });
+    const outcome = await runBot(world.input('worktree-posture', { namingScript: HALF_PROVISIONED_STUB, senders: {} }));
+    expect(outcome).toMatchObject({ kind: 'refused', cause: 'worktree-setup-failed' });
+    const runId = outcome.runId as string;
+    const record = JSON.parse(readFileSync(recordFile(world.stateRoot, IDENTITY, runId), 'utf8')) as RunRecord;
+    const { evidence } = record;
+    // A refusal at the isolation step still records the tree it kept and the branch it is on.
+    expect(typeof evidence.worktreePath).toBe('string');
+    expect(existsSync(evidence.worktreePath as string)).toBe(true);
+    expect(evidence.branch).toMatch(/^worktrees\/\d{3}-bot-/);
+    expect(stubReceipt(world, runId)).toBeNull();
+  });
 });

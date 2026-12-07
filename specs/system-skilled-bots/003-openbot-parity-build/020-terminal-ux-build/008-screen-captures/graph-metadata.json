@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "screen captures",
+      "phase 8 screen captures",
+      "bots-ui screenshots",
+      "screen captures plan",
+      "phase 8 screen captures plan",
+      "screen captures tasks",
+      "screen captures acceptance criteria",
+      "screen captures goal",
+      "phase 8 screen captures goal",
+      "screen captures decisions",
+      "screenshots desktop mobile split",
+      "screen captures implementation summary"
+    ],
+    "key_topics": [
+      "screen",
+      "captures",
+      "phase",
+      "bots-ui",
+      "screenshots",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal",
+      "decisions",
+      "desktop"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "scratch/capture/capture.sh",
+      "scratch/capture/shots-before.tsv",
+      "scratch/capture/shots-after.tsv",
+      "scratch/capture/sheet.py",
+      "scratch/capture/render.py",
+      "scratch/capture/selftest/sample.ans",
+      "scratch/capture/window.sh",
+      "evidence/review.md",
+      ".skilled/bin/bots.cjs",
+      "captures/before/index.md",
+      "captures/before/contact-sheet.html",
+      "captures/after/index.md",
+      "captures/after/contact-sheet.html"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "capture.sh",
+        "kind": "script",
+        "path": "scratch/capture/capture.sh",
+        "source": "derived"
+      },
+      {
+        "name": "shots-before.tsv",
+        "kind": "file",
+        "path": "scratch/capture/shots-before.tsv",
+        "source": "derived"
+      },
+      {
+        "name": "shots-after.tsv",
+        "kind": "file",
+        "path": "scratch/capture/shots-after.tsv",
+        "source": "derived"
+      },
+      {
+        "name": "sheet.py",
+        "kind": "file",
+        "path": "scratch/capture/sheet.py",
+        "source": "derived"
+      },
+      {
+        "name": "render.py",
+        "kind": "file",
+        "path": "scratch/capture/render.py",
+        "source": "derived"
+      },
+      {
+        "name": "sample.ans",
+        "kind": "file",
+        "path": "scratch/capture/selftest/sample.ans",
+        "source": "derived"
+      },
+      {
+        "name": "window.sh",
+        "kind": "script",
+        "path": "scratch/capture/window.sh",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "index.md",
+        "kind": "doc",
+        "path": "captures/before/index.md",
+        "source": "derived"
+      },
+      {
+        "name": "contact-sheet.html",
+        "kind": "file",
+        "path": "captures/before/contact-sheet.html",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The operator asked on 2026-12-02: \"Also we need to make screenshots of every single screen and ui ux part of the custom terminal app we made, do this through computer use or emulation\"",
+    "created_at": "2026-12-02T09:10:52Z",
+    "last_save_at": "2026-12-05T13:32:56.681Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:2d1a8edee1e86709629ba919f5f4eb25a14579286850082941136ba3a320bea8",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "41cfba23a1169b2797a72c4d573ad9872a11c17a798e646394bf5a5404f62d96",
+      "plan.md": "25d70f7c9a10959c69ca95a2413223b5e7bd62704130d0bc4564e5723c089774",
+      "tasks.md": "511dd6144da5c3fc410878dc03596b2a570f49a2dc4bd2b93fc4e1fe2c02536a",
+      "decision-record.md": "240b3a5bec3ec3ba8d3db2b62ffcf06671ad25f2d04f2a059694047a9fe5cf28",
+      "implementation-summary.md": "bca140d491e2f66effa407714d80384caa83123c73da0787f8c84509cc79f407"
+    },
+    "last_active_at": null
+  }
+}

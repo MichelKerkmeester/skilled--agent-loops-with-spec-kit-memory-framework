@@ -1,0 +1,11 @@
+$ cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test chat vr_09_a_desktop_window
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running tests/chat.rs (.skilled/skills/system-skilled-bots/runtime/bots-tui/target/debug/deps/chat-f2bba2e1178df160)
+
+running 1 test
+test vr_09_a_desktop_window_that_cannot_hold_the_conversation_ends_on_its_last_row ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 204 filtered out; finished in 0.01s
+
+
+# exit status: 0

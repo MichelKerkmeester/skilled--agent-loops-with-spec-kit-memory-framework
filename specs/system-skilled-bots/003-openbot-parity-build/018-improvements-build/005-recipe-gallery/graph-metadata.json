@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/005-recipe-gallery",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "recipe gallery",
+      "phase 5 recipe gallery",
+      "recipe gallery and create route",
+      "recipe gallery plan",
+      "recipe gallery tasks",
+      "recipe gallery acceptance criteria",
+      "recipe gallery goal",
+      "recipe gallery implementation summary"
+    ],
+    "key_topics": [
+      "recipe",
+      "gallery",
+      "phase",
+      "route",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal",
+      "implementation",
+      "summary",
+      "operator"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/assets/recipes/README.md",
+      ".skilled/skills/system-skilled-bots/scripts/recipe-instantiate.cjs",
+      ".skilled/skills/system-skilled-bots/runtime/tests/recipe-gate.vitest.ts",
+      ".skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md",
+      ".skilled/commands/bots/create.md",
+      ".skilled/skills/system-skilled-bots/ROUTER.md",
+      ".skilled/skills/system-skilled-bots/skilled-bot-creation/README.md",
+      ".skilled/skills/system-skilled-bots/scripts/README.md",
+      ".skilled/commands/README.txt",
+      "evidence/review.md",
+      "scripts/README.md",
+      "evidence/author-recipe-run.txt",
+      ".skilled/skills/system-skilled-bots/graph-metadata.json",
+      ".skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/assets/recipes/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "recipe-instantiate.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/scripts/recipe-instantiate.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "recipe-gate.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/recipe-gate.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "feature-catalog.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md",
+        "source": "derived"
+      },
+      {
+        "name": "create.md",
+        "kind": "doc",
+        "path": ".skilled/commands/bots/create.md",
+        "source": "derived"
+      },
+      {
+        "name": "ROUTER.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ROUTER.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.txt",
+        "kind": "file",
+        "path": ".skilled/commands/README.txt",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
+        "name": "author-recipe-run.txt",
+        "kind": "file",
+        "path": "evidence/author-recipe-run.txt",
+        "source": "derived"
+      },
+      {
+        "name": "graph-metadata.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-skilled-bots/graph-metadata.json",
+        "source": "derived"
+      },
+      {
+        "name": "bot-definition.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "An operator has no recipe gallery of BOT.md recipes that run on today's runtime, each a folder with its definitions, a metadata file and an origin comment, indexed from the feature catalog",
+    "created_at": "2026-11-29T18:41:00Z",
+    "last_save_at": "2026-12-01T17:04:12.362Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:af482dbcc59ac7b7e26a3af61ac032ab1f37a99e47e0186f0f4e5c991edbb1a9",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "c344a43e70f01432c07e678e66eac793ca743f0d872d5cdb39424213c392dc3f",
+      "plan.md": "76ece005054bec0dcd3a8a784944603a2f41958ef83a77af94d648324dfd5e07",
+      "tasks.md": "034ba62d58e17c9d881bea7a78ea82ae22b4cef6b108eef442ff6a1bd3cf3f02",
+      "implementation-summary.md": "afc2be2276ecdbca972e2660b2e7d08c5ac4e850cee8453f63d6d4c745e58963"
+    },
+    "last_active_at": null
+  }
+}

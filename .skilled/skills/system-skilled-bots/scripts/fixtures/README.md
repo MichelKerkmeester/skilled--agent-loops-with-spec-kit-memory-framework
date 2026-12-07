@@ -1,6 +1,6 @@
 ---
 title: "system-skilled-bots checker fixtures"
-description: "One clean bots folder and one single-defect copy per hard invariant, used to prove bot-check.cjs fails each invariant by name."
+description: "Four clean bots folders and one single-defect copy per hard invariant, used to prove bot-check.cjs fails each invariant by name."
 trigger_phrases:
   - "bot-check fixtures"
   - "bots checker defect fixtures"
@@ -14,13 +14,19 @@ trigger_phrases:
 
 Each folder here is a miniature repository holding a bots folder with a config file and one or two BOT.md definitions. The `clean` folder passes `../bot-check.cjs` with exit 0. Every other folder injects exactly one defect into a copy of `clean` and must fail with exit 1 and a `FAIL:` line naming its hard invariant.
 
-`../../runtime/tests/bot-check.vitest.ts` enforces two rules over this folder. The set of folders must equal `clean` plus one folder per hard invariant, so a new invariant cannot land without its fixture. Each defect folder must differ from `clean` by one added or changed file, with at most two changed lines.
+`../../runtime/tests/bot-check.vitest.ts` enforces two rules over this folder. The set of folders must equal `clean`, `routine-clean`, `skills-clean` and `workflow-clean` plus one folder per hard invariant, so a new invariant cannot land without its fixture. Each defect folder must differ from `clean` by one added or changed file, with at most two changed lines.
+
+`routine-clean` is a second clean checkout with two routine bots and one plain bot, and each `routine-*` defect differs from `routine-clean`, not from `clean`, by one changed file.
+
+`skills-clean` is a third clean checkout: `clean` with one `skills` line naming `system-skilled-bots`. Each `skills-*` defect differs from `clean` by that one line, and each names real skills from this tree, because the checker reads the skills folder it ships in. A later edit that grows one of those `SKILL.md` files past a cap moves its fixture's outcome, and the checker's own line names the size.
+
+`workflow-clean` is a fourth clean checkout: two manual bots, `triage` and `review`, and one workflow file, `bots/review-chain.workflow.yaml`, whose event start is ClickUp `taskStatusUpdated` and whose second step names the precheck `review` declares. Each `workflow-*` defect differs from `workflow-clean` by one changed line of that workflow file.
 
 ---
 
 ## 2. DIRECTORY TREE
 
-Every folder has the shape of `clean`. Only `duplicate-id` adds a file.
+Every folder has the shape of `clean` or `routine-clean`. Only `duplicate-id` adds a file, and only `apps-unknown-server` adds `.utcp_config.json` at its root, which is the config its checker run reads rather than an injected defect.
 
 ```text
 fixtures/
@@ -34,6 +40,18 @@ fixtures/
 │       ├── config.json
 │       ├── nightly-digest/
 │       └── nightly-digest-copy/
+├── routine-clean/
+│   └── bots/
+│       ├── config.json
+│       ├── digest/
+│       ├── nightly-report/
+│       └── plain/
+├── apps-unknown-server/
+│   ├── .utcp_config.json
+│   └── bots/
+│       ├── config.json
+│       └── nightly-digest/
+│           └── BOT.md
 ├── bad-budget/
 ├── cron-untranslatable/
 ├── delivery-channel-unknown/
@@ -47,9 +65,35 @@ fixtures/
 ├── no-identity/
 ├── posture-unhonorable/
 ├── reserved-id/
+├── routine-floor/
+├── routine-starts-cron-not-first/
+├── routine-starts-empty/
+├── routine-starts-multiple/
+├── routine-starts-multiple-cron/
+├── routine-tell-with-targets/
+├── routine-trigger-conflict/
+├── routine-until-check-without-outcome/
+├── routine-until-shell-metacharacters/
+├── skills-clean/
+├── workflow-clean/
+│   └── bots/
+│       ├── config.json
+│       ├── review-chain.workflow.yaml
+│       ├── review/
+│       └── triage/
+├── skills-over-budget/
+├── skills-too-large/
+├── skills-unknown/
 ├── timeout-over-bound/
 ├── unknown-executor-kind/
 ├── unknown-trigger-kind/
+├── workflow-duplicate-id/
+├── workflow-event-source-unknown/
+├── workflow-file-invalid/
+├── workflow-needs-cycle/
+├── workflow-needs-unknown/
+├── workflow-step-bot-unknown/
+├── workflow-step-precheck-mismatch/
 └── worktree-shared-paths-unresolved/
 ```
 
@@ -79,6 +123,30 @@ The clean bot is `nightly-digest`: a `cron` trigger at `0 9 * * *`, the `cli-cod
 | `reserved-id/` | `reserved-id` |
 | `executor-kind-native/` | `executor-kind-native` |
 | `posture-unhonorable/` | `posture-unhonorable` |
+| `apps-unknown-server/` | `apps-unknown-server` |
+| `clean/` | none, it passes |
+| `routine-clean/` | none, it passes |
+| `routine-trigger-conflict/` | `definition.routine-trigger-conflict` |
+| `routine-tell-with-targets/` | `definition.routine-tell-with-targets` |
+| `routine-starts-empty/` | `definition.routine-starts-empty` |
+| `routine-starts-multiple-cron/` | `definition.routine-starts-multiple-cron` |
+| `routine-starts-cron-not-first/` | `definition.routine-starts-cron-not-first` |
+| `routine-starts-multiple/` | `definition.routine-starts-multiple` |
+| `routine-until-check-without-outcome/` | `definition.routine-until-check-without-outcome` |
+| `routine-until-shell-metacharacters/` | `definition.routine-until-shell-metacharacters` |
+| `routine-floor/` | `routine-floor-15-minutes` |
+| `skills-clean/` | none, it passes |
+| `skills-unknown/` | `skills-unknown` |
+| `skills-too-large/` | `skills-too-large` |
+| `skills-over-budget/` | `skills-over-budget` |
+| `workflow-clean/` | none, it passes |
+| `workflow-file-invalid/` | `workflow.file-invalid` |
+| `workflow-duplicate-id/` | `workflow.duplicate-id` |
+| `workflow-step-bot-unknown/` | `workflow.step-bot-unknown` |
+| `workflow-step-precheck-mismatch/` | `workflow.step-precheck-mismatch` |
+| `workflow-needs-unknown/` | `workflow.needs-unknown` |
+| `workflow-needs-cycle/` | `workflow.needs-cycle` |
+| `workflow-event-source-unknown/` | `workflow.event-source-unknown` |
 
 `no-identity` passes once an identity is set. The suite checks that too, in a temp repository with no remote.
 

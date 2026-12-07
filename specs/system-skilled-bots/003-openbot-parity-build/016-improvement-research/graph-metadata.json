@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/016-improvement-research",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/016-improvement-research",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build",
+  "children_ids": [
+    "system-skilled-bots/003-openbot-parity-build/016-improvement-research/001-app-and-logic-improvements",
+    "system-skilled-bots/003-openbot-parity-build/016-improvement-research/002-workflow-triggers-and-authoring",
+    "system-skilled-bots/003-openbot-parity-build/016-improvement-research/003-synthesis-and-peer-review",
+    "system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity",
+    "system-skilled-bots/003-openbot-parity-build/016-improvement-research/005-living-memory",
+    "system-skilled-bots/003-openbot-parity-build/016-improvement-research/006-terminal-ux-research"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "improvement research",
+      "phase 16 improvement research",
+      "skilled bots improvement research",
+      "workflow triggers research",
+      "improvement research goal",
+      "packet goal",
+      "durable directive",
+      "goal binding"
+    ],
+    "key_topics": [
+      "improvement",
+      "research",
+      "phase",
+      "skilled",
+      "bots",
+      "workflow",
+      "triggers",
+      "goal",
+      "packet",
+      "durable",
+      "directive",
+      "binding"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "goal.md",
+      "001-app-and-logic-improvements/goal.md",
+      "002-workflow-triggers-and-authoring/goal.md",
+      "003-synthesis-and-peer-review/goal.md",
+      "004-claude-code-ui-parity/goal.md",
+      "005-living-memory/goal.md",
+      "006-terminal-ux-research/goal.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement Phases",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose One",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decisions Frozen",
+        "kind": "proper_noun",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "Ten Vibe",
+        "kind": "proper_noun",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "no",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "a",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "1. DURABLE DIRECTIVE",
+        "kind": "heading",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decisions",
+        "kind": "heading",
+        "path": "goal.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Phases 001 to 015 build, prove, align and review the OpenBot parity surface, but none looks across the finished surface for what to improve next, and the runtime has no external-event trigger, no multi-bot workflow file and no create-workflow command, so a loop such as a ClickUp code review status loop needs hand-written glue today",
+    "created_at": "2026-11-29T10:05:31Z",
+    "last_save_at": "2026-12-02T01:32:00.028Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "goal.md"
+    ],
+    "source_fingerprint": "sha256:3f4cf3a8baf9022609d1bed454093aadcc47c3f7845d6b91c59c2be8ab36e967",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "a14195cc228dc6da197a99097103babda25ce421d2f12738ff79899535a03e13"
+    },
+    "last_active_child_id": "system-skilled-bots/003-openbot-parity-build/016-improvement-research/006-terminal-ux-research",
+    "last_active_at": "2026-12-01T23:53:01.143Z"
+  }
+}

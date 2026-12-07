@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "ui architecture",
+      "terminal app component library",
+      "terminal app style layer",
+      "ui architecture plan",
+      "ui architecture tasks",
+      "ui architecture acceptance criteria",
+      "ui architecture goal",
+      "ui architecture implementation summary",
+      "ui architecture research",
+      "bots-ui component inventory",
+      "bots-ui style sheet options"
+    ],
+    "key_topics": [
+      "architecture",
+      "terminal",
+      "app",
+      "component",
+      "library",
+      "style",
+      "layer",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md",
+      "design/ui-architecture.md",
+      "scratch/base-tests-cut1.txt",
+      "scratch/base-tests-cut2.txt",
+      "scratch/survey/items.py",
+      "scratch/survey/cut2-items.md",
+      "scratch/gallery/shoot.sh",
+      "scratch/capture/render.py",
+      "evidence/review.md",
+      ".skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json",
+      "research/findings-registry.json",
+      "research/lineages/vibe/research.md",
+      "research/lineages/pi/research.md",
+      "research/resource-map.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "ui-architecture.md",
+        "kind": "doc",
+        "path": "design/ui-architecture.md",
+        "source": "derived"
+      },
+      {
+        "name": "base-tests-cut1.txt",
+        "kind": "file",
+        "path": "scratch/base-tests-cut1.txt",
+        "source": "derived"
+      },
+      {
+        "name": "base-tests-cut2.txt",
+        "kind": "file",
+        "path": "scratch/base-tests-cut2.txt",
+        "source": "derived"
+      },
+      {
+        "name": "items.py",
+        "kind": "file",
+        "path": "scratch/survey/items.py",
+        "source": "derived"
+      },
+      {
+        "name": "cut2-items.md",
+        "kind": "doc",
+        "path": "scratch/survey/cut2-items.md",
+        "source": "derived"
+      },
+      {
+        "name": "shoot.sh",
+        "kind": "script",
+        "path": "scratch/gallery/shoot.sh",
+        "source": "derived"
+      },
+      {
+        "name": "render.py",
+        "kind": "file",
+        "path": "scratch/capture/render.py",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
+        "name": "durable-directory-manifest.json",
+        "kind": "config",
+        "path": ".skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json",
+        "source": "derived"
+      },
+      {
+        "name": "findings-registry.json",
+        "kind": "config",
+        "path": "research/findings-registry.json",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Changing how the terminal app looks means finding the drawing code: 13 lines in `view/panes.rs`, `view/tabs.rs` and `view/mod.rs` name a modifier or a colour beside the 31 in `theme.rs`",
+    "created_at": "2026-12-02T22:28:47Z",
+    "last_save_at": "2026-12-05T15:35:34.545Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:b1bdec3f688b72883ee2c0b9bb8f2a2dd9f432edc65c4880144d9ec5a658b4a2",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "245a3efbc473dd03f5d65091511fb2652d6fe1c73bf8a8391a2222d1b66c33d6",
+      "plan.md": "c8758cb6d6bd0e5146cebe1a5f7a57dc499934e81a67152f32e247321df8c3e3",
+      "tasks.md": "b17e4fc915e55360153480c6c56cbab903e6257d33f8ffeb8929a894343bc498",
+      "implementation-summary.md": "7a5bc0ea44b5d99817b02eb3fd9e17a891f5afcaac3544729983c60a77090cae",
+      "research/research.md": "842acbc3f2034c548ab7244bbe23c9205874e4dcbcc2e22aa3934a9e26a33a29"
+    },
+    "last_active_at": null
+  }
+}

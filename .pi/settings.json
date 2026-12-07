@@ -17,7 +17,7 @@
     "llmgateway/glm-5.3-flash",
     "opencode-go/glm-5.3-flash",
     "opencode-go/glm-5.3",
-    "opencode-go/hy4-flash-free",
+    "opencode/hy4-flash-free",
     "openai/gpt-6-luna"
   ],
   "packages": [

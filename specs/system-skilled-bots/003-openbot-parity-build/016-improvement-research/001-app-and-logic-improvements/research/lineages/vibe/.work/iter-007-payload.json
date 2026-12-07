@@ -1,0 +1,26 @@
+{
+  "iteration": 7,
+  "status": "complete",
+  "newInfoRatio": 0.95,
+  "noveltyJustification": "9 of 10 findings are fully new to this packet and 1 partially restates the fatigue behaviour that the 013 ledger row already recorded.",
+  "keyQuestions": ["What does the routine surface show the operator through bots routines and bots activity, what does the routine state file record, and is a missed fire ever caught up?"],
+  "answeredQuestions": ["What does the routine surface show the operator through bots routines and bots activity, what does the routine state file record, and is a missed fire ever caught up?"],
+  "ruledOut": ["Adding a missed-run catch-up that replays skipped fires", "Reading the fatigue threshold as a defect rather than a configurability gap"],
+  "focusTrack": "routines",
+  "edgeCase": "ambiguous-input",
+  "toolsUsed": ["Read", "Grep", "Bash"],
+  "sourcesQueried": [".skilled/skills/system-skilled-bots/runtime/lib/routine.ts:22", ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:38", ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:44", ".skilled/bin/bots.cjs:1942", ".skilled/bin/bots.cjs:1950", ".skilled/bin/bots.cjs:1963", "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:16", "specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:57", "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md:30"],
+  "findings": [
+    {"id": "f-iter007-001", "label": "No missed-run catch-up exists: RoutineState carries only untilMetAt, fatiguedAt, fatigueItemId and enabledAt, and no missed, catch-up or backfill token exists in the routine modules, so a fire launchd skipped while the machine slept is lost and the operator is never told.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:44"]},
+    {"id": "f-iter007-002", "label": "The routine state file records only four facts: no last-run time, no last outcome and no fire count, so the routines verb recomputes the failure streak from run records on every call.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:44"]},
+    {"id": "f-iter007-003", "label": "The routines verb recomputes the streak per bot per call: failureStreak is invoked inside the per-bot loop, so a repository with twenty routine bots reads the run records twenty times for one screen.", "sources": [".skilled/bin/bots.cjs:1950"]},
+    {"id": "f-iter007-004", "label": "The text output drops the what field: the tab-separated row is bot id, first start summary, does, until, untilMetAt, switch and streak, so the routine's own instruction never appears in the text form and survives only under --json.", "sources": [".skilled/bin/bots.cjs:1963"]},
+    {"id": "f-iter007-005", "label": "Only the first start is shown: the text row prints row.starts[0].summary, so a routine with several starts shows one and hides the rest while the JSON form carries them all.", "sources": [".skilled/bin/bots.cjs:1963"]},
+    {"id": "f-iter007-006", "label": "Fatigue is a fixed threshold with a fixed question: FATIGUE_THRESHOLD is 10 and FATIGUE_QUESTION is a literal sentence, so the threshold cannot be tuned per repository and the question cannot say which failure dominated.", "sources": [".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:38"]},
+    {"id": "f-iter007-007", "label": "A damaged routine state file is reported but the row still prints: the verb writes a stderr note and then pushes a row built from the empty state, so a damaged file reads as enabled with a zero streak rather than as unknown.", "sources": [".skilled/bin/bots.cjs:1942"]},
+    {"id": "f-iter007-008", "label": "OpenBot merges routines, goals and check-ins into one list with a four-part sentence of What, Starts, Does and Until, working rows first, which is a richer row model than the skilled bots keys of what, starts, does, until and until_check.", "sources": ["specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:16", ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts:22"]},
+    {"id": "f-iter007-009", "label": "OpenBot lets the operator change a routine by asking the bot and has no edit form, while skilled bots has no edit path at all: the routine block lives in BOT.md, so changing a schedule means editing the file and re-approving the definition.", "sources": ["specs/system-skilled-bots/context/OpenBot-main/docs/routines.md:57"]},
+    {"id": "f-iter007-010", "label": "The 013 run confirms the fatigue path works end to end: BOT-039 records an eleventh record whose exit.reason reads routine-fatigued and a twelfth record as the dispatched run after the enable.", "sources": ["specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/failures.md:30"]}
+  ],
+  "proposals": []
+}

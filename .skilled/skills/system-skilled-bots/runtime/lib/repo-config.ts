@@ -25,6 +25,7 @@ export type Result<T> =
 /** How a run is isolated from the checkout it belongs to. */
 export type Isolation = 'worktree' | 'shared';
 
+/** The isolation values a repository config may declare. */
 export const ISOLATION_VALUES: readonly Isolation[] = ['worktree', 'shared'];
 
 /** Bounds that keep user-level state from growing without limit. */
@@ -33,12 +34,16 @@ export interface RetentionConfig {
   runFoldersPerBot: number;
   skippedSlotsPerSummary: number;
   closedNeedsYouPerIdentity: number;
+  /** Days a seen marker of a source that signs a timestamp is kept before a prune removes it. Null keeps every marker. */
+  seenMarkerDays?: number | null;
 }
 
+/** The needs-you expiry, in days. */
 export interface NeedsYouConfig {
   expiryDays: number;
 }
 
+/** The per-repository bot policy read from bots/config.json. */
 export interface RepoConfig {
   /** Executor kinds a bot in this repository may use; null means no restriction declared. */
   allowedExecutorKinds: string[] | null;
@@ -51,11 +56,17 @@ export interface RepoConfig {
   gitHookTrigger: boolean;
   needsYou: NeedsYouConfig;
   retention: RetentionConfig;
+  /** How many failed runs in a row switch a routine bot off. */
+  fatigueThreshold: number;
   /**
    * Checkout-relative paths a bot worktree links from the main checkout,
    * replacing the launcher's default list. Absent when the file does not set it.
    */
   worktreeSharedPaths?: string[];
+  /** The primary Skilled checkout used when no --skilled-tree flag is passed. */
+  skilledTree?: string;
+  /** How many bots one drain pass runs side by side, 1 to 8. Absent means one, the serial pass. */
+  drainLanes?: number;
 }
 
 /** The shape of sk-code's repository-identity.cjs, imported and never copied. */
@@ -69,6 +80,7 @@ export interface RepositoryIdentityModule {
 
 const requireCjs = createRequire(import.meta.url);
 
+/** The sk-code repository-identity module, loaded through createRequire. */
 export const repositoryIdentity = requireCjs(
   '../../../sk-code/shared/scripts/lib/repository-identity.cjs',
 ) as RepositoryIdentityModule;
@@ -76,16 +88,23 @@ export const repositoryIdentity = requireCjs(
 /** The `owner/name` pattern the identity resolver itself applies, so the two never drift. */
 export const IDENTITY_PATTERN: RegExp = repositoryIdentity.REPOSITORY_PATTERN;
 
+/** The checkout-relative path of the bot policy file. */
 export const CONFIG_RELATIVE_PATH = join('bots', 'config.json');
 
+/** The retention bounds used when a repository declares none. */
 export const DEFAULT_RETENTION: Readonly<RetentionConfig> = Object.freeze({
   indexRowsPerIdentity: 1000,
   runFoldersPerBot: 200,
   skippedSlotsPerSummary: 100,
   closedNeedsYouPerIdentity: 200,
+  seenMarkerDays: null,
 });
 
+/** The needs-you expiry used when a repository declares none. */
 export const DEFAULT_NEEDS_YOU: Readonly<NeedsYouConfig> = Object.freeze({ expiryDays: 7 });
+
+/** How many failed runs in a row switch a routine bot off when a repository declares no threshold. */
+export const DEFAULT_FATIGUE_THRESHOLD = 10;
 
 const TOP_LEVEL_KEYS = new Set([
   'allowedExecutorKinds',
@@ -95,8 +114,14 @@ const TOP_LEVEL_KEYS = new Set([
   'gitHookTrigger',
   'needsYou',
   'retention',
+  'fatigueThreshold',
   'worktreeSharedPaths',
+  'skilledTree',
+  'drainLanes',
 ]);
+
+/** The most bots one drain pass may run side by side. */
+export const DRAIN_LANES_MAX = 8;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. HELPERS
@@ -112,6 +137,7 @@ export function defaultRepoConfig(): RepoConfig {
     gitHookTrigger: false,
     needsYou: { ...DEFAULT_NEEDS_YOU },
     retention: { ...DEFAULT_RETENTION },
+    fatigueThreshold: DEFAULT_FATIGUE_THRESHOLD,
   };
 }
 
@@ -207,6 +233,11 @@ export function parseRepoConfig(raw: unknown): Result<RepoConfig> {
     config.retention = block.value;
   }
 
+  if ('fatigueThreshold' in raw) {
+    if (!isPositiveInteger(raw.fatigueThreshold)) return invalid('fatigueThreshold', 'expected a positive integer');
+    config.fatigueThreshold = raw.fatigueThreshold;
+  }
+
   // Shape only here: whether each entry resolves is the isolation module's
   // rule, so the checker can name that rule's own invariant.
   if ('worktreeSharedPaths' in raw) {
@@ -215,6 +246,20 @@ export function parseRepoConfig(raw: unknown): Result<RepoConfig> {
       return invalid('worktreeSharedPaths', 'expected a list of non-empty strings');
     }
     config.worktreeSharedPaths = [...paths] as string[];
+  }
+
+  if ('drainLanes' in raw) {
+    const lanes = raw.drainLanes;
+    if (!isPositiveInteger(lanes) || lanes > DRAIN_LANES_MAX) return invalid('drainLanes', `expected an integer from 1 to ${DRAIN_LANES_MAX}`);
+    config.drainLanes = lanes;
+  }
+
+  if ('skilledTree' in raw) {
+    const tree = raw.skilledTree;
+    if (typeof tree !== 'string' || tree.trim() === '') {
+      return invalid('skilledTree', 'expected a non-empty string');
+    }
+    config.skilledTree = tree;
   }
 
   return { ok: true, value: config };

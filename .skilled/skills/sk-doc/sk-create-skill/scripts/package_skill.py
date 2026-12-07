@@ -722,6 +722,49 @@ def _is_exempt_package_path(path: Path, relative_path: Path, repo_paths: frozens
     return False
 
 
+def _is_cargo_crate(directory: Path) -> bool:
+    """Return whether a directory is a Rust crate root.
+
+    Cargo and rustc own many names inside a crate: the manifest names are fixed,
+    a module file is named for its snake_case module and `target/` holds build
+    output that can run to tens of thousands of files. The kebab-case walk skips
+    those names and the build output, and still checks the crate's authored files.
+    """
+    return (directory / 'Cargo.toml').is_file()
+
+
+# Names inside a crate that cargo and rustc fix: the manifest and lock file, and
+# under these roots every module folder, which is named for its snake_case module.
+CARGO_MANIFEST_NAMES = {'Cargo.toml', 'Cargo.lock'}
+CARGO_MODULE_ROOTS = {'src', 'tests', 'benches', 'examples'}
+
+
+def _is_cargo_owned(skill_path: Path, relative_path: Path) -> bool:
+    """Return whether cargo or rustc fixes this name inside the nearest crate.
+
+    A `.rs` file, the manifest names and a module folder under `src/`, `tests/`,
+    `benches/` or `examples/` are cargo's. Every other name inside a crate, a
+    design note or a script, is authored and keeps the kebab-case check.
+    """
+    parts = relative_path.parts
+    for index in range(len(parts) - 1, 0, -1):
+        if not _is_cargo_crate(skill_path.joinpath(*parts[:index])):
+            continue
+        inside = parts[index:]
+        if relative_path.suffix == '.rs' or relative_path.name in CARGO_MANIFEST_NAMES:
+            return True
+        return (skill_path / relative_path).is_dir() and inside[0] in CARGO_MODULE_ROOTS
+    return False
+
+
+def _is_cargo_build_output(skill_path: Path, relative_parts: Tuple[str, ...]) -> bool:
+    """Return whether a skill-relative path sits in a crate's `target/` folder."""
+    for index, part in enumerate(relative_parts[:-1]):
+        if part == 'target' and _is_cargo_crate(skill_path.joinpath(*relative_parts[:index])):
+            return True
+    return False
+
+
 def validate_generated_paths(skill_path: Path) -> Tuple[bool, str, List[str]]:
     """Check package-relative names against the kebab-case output contract.
 
@@ -735,9 +778,21 @@ def validate_generated_paths(skill_path: Path) -> Tuple[bool, str, List[str]]:
     warnings = []
     repo_paths = repo_root_paths(skill_path)
 
-    for path in sorted(skill_path.rglob('*')):
+    paths = []
+    for dirpath, dirnames, filenames in os.walk(skill_path):
+        current = Path(dirpath)
+        # A crate's build output is never entered: it is generated and can run to
+        # tens of thousands of files. Its authored names are still checked.
+        if _is_cargo_crate(current):
+            dirnames[:] = [name for name in dirnames if name != 'target']
+        paths.extend(current / name for name in dirnames)
+        paths.extend(current / name for name in filenames)
+
+    for path in sorted(paths):
         relative_path = path.relative_to(skill_path)
         if _is_exempt_package_path(path, relative_path, repo_paths):
+            continue
+        if _is_cargo_owned(skill_path, relative_path):
             continue
 
         slug = path.name if path.is_dir() else path.name.split('.')[0]
@@ -812,7 +867,10 @@ def _iter_versioned_docs(skill_path: Path):
     for dirpath, dirnames, filenames in os.walk(skill_path):
         dirs = Path(dirpath).relative_to(skill_path).parts
         skipped = VERSION_SKIPPED_DIRS | (repo_paths if not dirs else frozenset())
-        dirnames[:] = sorted(d for d in dirnames if d not in skipped)
+        dirnames[:] = sorted(
+            d for d in dirnames
+            if d not in skipped and not (d == 'target' and _is_cargo_crate(Path(dirpath)))
+        )
         for name in sorted(filenames):
             if not dirs and name in repo_paths:
                 continue
@@ -1919,6 +1977,9 @@ def package_skill(skill_path_str: str, output_dir: Optional[str] = None) -> Opti
                         continue
                     # Hidden ancestors and cache directories contain non-distributable files.
                     if any(part.startswith('.') or part == '__pycache__' for part in rel_parts):
+                        continue
+                    # A crate's build output is rebuilt from its sources, never shipped.
+                    if _is_cargo_build_output(skill_path, rel_parts):
                         continue
                     if file_path.suffix in ['.pyc', '.pyo']:
                         continue

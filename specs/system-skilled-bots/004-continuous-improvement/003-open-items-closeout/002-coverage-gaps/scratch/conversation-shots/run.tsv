@@ -1,0 +1,7 @@
+105	chat-fixture-markdown-every-block	-	-	wait Message archive	140x40	settled	emulated/105-chat-fixture-markdown-every-block.png	-
+106	chat-fixture-code-languages	-	-	wait Message archive	140x40	settled	emulated/106-chat-fixture-code-languages.png	-
+107	chat-fixture-long-wrapped	-	-	wait Message archive	140x40	settled	emulated/107-chat-fixture-long-wrapped.png	-
+108	chat-fixture-cjk-and-emoji	-	-	wait Message archive	140x40	settled	emulated/108-chat-fixture-cjk-and-emoji.png	-
+109	chat-fixture-failed-turn	-	-	wait Message archive	140x40	settled	emulated/109-chat-fixture-failed-turn.png	-
+110	chat-fixture-empty-reply	-	-	wait Message archive	140x40	settled	emulated/110-chat-fixture-empty-reply.png	-
+111	chat-fixture-markdown-earlier	-	-	wait archive · 6 messages ; key Escape ; key PPage ; key PPage	140x40	settled	emulated/111-chat-fixture-markdown-earlier.png	-

@@ -1,0 +1,41 @@
+bots · 4 bots · index 6d ago
+  1 Activity   2 Inbox   3 Routines  [4 Chat]
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Chat · hello · 6 messages                                                                   │Detail
+                                                                                            │
+                                                                                            │conversation  hello
+                                                                                            │default bot   hello
+                                                                                            │messages      6
+                                                                                            │last reply    hello · 21:12 · failed
+                                                                                            │run           20261125T211204Z-7c1e9a40
+                                                                                            │reason        executor exited 1
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+  ada → hello · 21:02                                                                       │
+    what changed on main since yesterday?                                                   │
+                                                                                            │
+✓ hello · 21:03                                                                             │
+    Three merges: the lint fix, the changelog and the CI cache bump.                        │
+                                                                                            │
+  ada → digest · 21:04                                                                      │
+    @digest summarize the open review threads                                               │
+                                                                                            │
+✓ digest · 21:04                                                                            │
+    Two threads wait on you: the release notes and the cache key.                           │
+                                                                                            │
+  ada → hello · 21:12                                                                       │
+    is the release ready?                                                                   │
+                                                                                            │
+✗ hello · 21:12                                                                             │
+    failed: executor exited 1                                                               │
+── hello ───────────────────────────────────────────────────────────────────────────────────│
+> (Enter to type)                                                                           │
+────────────────────────────────────────────────────────────────────────────────────────────│
+! 2 pending approvals · Alt+2 → inbox
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+cursor 92 35 0
