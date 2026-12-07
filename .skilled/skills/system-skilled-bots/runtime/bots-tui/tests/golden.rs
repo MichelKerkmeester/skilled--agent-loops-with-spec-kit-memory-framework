@@ -40,8 +40,8 @@ use bots_tui::model::{
 };
 use bots_tui::screens;
 use bots_tui::state::{
-    AnswerError, AnsweredRow, ChatMode, ChatSending, FailKind, Msg, Outcome, Overlay, Palette,
-    Payload, Phase, Read, ReadError, Remote, Scope, Size, Source, State, StatusLine,
+    AnswerError, AnsweredRow, ChatError, ChatMode, ChatSending, FailKind, Msg, Outcome, Overlay,
+    Palette, Payload, Phase, Read, ReadError, Remote, Scope, Size, Source, State, StatusLine,
 };
 use bots_tui::style::look::{Colour, Ground, Polarity, Surface as Plane, Tier};
 use bots_tui::style::sheet::SHEET;
@@ -1326,6 +1326,44 @@ fn chat_picker_on_bot_row(cols: u16, rows: u16) -> State {
 fn chat_state(cols: u16, rows: u16) -> State {
     let mut state = chat_support::base(cols, rows);
     chat_support::land_chat(&mut state, "chat-transcript.json");
+    state
+}
+
+/// The chat the mockups draw at their main size: a send at work under the transcript, the next
+/// line typed in the input and the checkout on `main`, so the frame shows every part the chat
+/// draws at once.
+fn mockup_main_chat(cols: u16, rows: u16) -> State {
+    let mut state = chat_support::frame_state("Chat, sending", cols, rows);
+    state.chat_view.draft = "and which of those threads block the release?".to_string();
+    state.chat_view.caret = state.chat_view.draft.chars().count();
+    state.branch = Some("main".to_string());
+    state
+}
+
+/// The chat the mockups draw for a refused send: the operator typed a line and sent it, the CLI
+/// refused it, and the text came back into the input while its failed turn stands at the foot of
+/// the transcript. The state is reached through the reducer, as the operator would reach it.
+fn mockup_refused_send(cols: u16, rows: u16) -> State {
+    let mut state = chat_support::frame_state("Chat, loaded", cols, rows);
+    state.branch = Some("main".to_string());
+    let text = "@digest summarize the open review threads";
+    update(&mut state, Msg::Key(Key::Enter));
+    for c in text.chars() {
+        update(&mut state, Msg::Key(Key::Char(c)));
+    }
+    update(&mut state, Msg::Key(Key::Enter));
+    update(
+        &mut state,
+        Msg::ChatSent {
+            bot: BotId("hello".to_string()),
+            conversation: None,
+            text: text.to_string(),
+            outcome: Err(ChatError {
+                kind: FailKind::Exit(4),
+                line: "Not sent: the bots listener is not running".to_string(),
+            }),
+        },
+    );
     state
 }
 
@@ -2795,6 +2833,24 @@ fn chat_state_entries() -> Vec<Entry> {
             "chat: the working line three seconds in",
             &[(80, 24, Mode::Ascii)],
             chat_after_a_send,
+        ),
+        state_entry(
+            "chat: the main chat at the mockup size",
+            &[
+                (132, 30, Mode::Color),
+                (80, 24, Mode::Color),
+                (132, 30, Mode::Ascii),
+            ],
+            mockup_main_chat,
+        ),
+        state_entry(
+            "chat: a refused send at the mockup size",
+            &[
+                (132, 30, Mode::Color),
+                (80, 24, Mode::Color),
+                (132, 30, Mode::Ascii),
+            ],
+            mockup_refused_send,
         ),
         state_entry("chat: ten messages", NARROW, ten_message_chat),
         state_entry("chat: a three line transcript", NARROW, three_line_chat),

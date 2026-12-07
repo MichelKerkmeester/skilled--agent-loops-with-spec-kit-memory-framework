@@ -366,6 +366,12 @@ pub struct Roles {
     pub mark_unknown: Role,
     /// The words of a turn of the transcript.
     pub turn_text: Role,
+    /// The reason a chat send failed, on its row above the input.
+    pub turn_failed: Role,
+    /// The rounded frame around the chat input.
+    pub composer_frame: Role,
+    /// The bar in front of each line the operator wrote.
+    pub turn_bar: Role,
     /// The line the operator types on.
     pub composer: Role,
     /// The rule above the composer while it rests.
@@ -416,13 +422,17 @@ pub struct Roles {
     pub code_removed: Role,
 }
 
-/// A glyph and the stand-in an ASCII terminal draws in its place.
+/// A glyph, the stand-in an ASCII terminal draws in its place and the Nerd Font icon a terminal
+/// told it has the font draws instead of the glyph.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Glyph {
     /// The glyph a Unicode terminal draws.
     pub glyph: &'static str,
     /// The ASCII stand-in a terminal draws where it cannot take the glyph.
     pub stand_in: &'static str,
+    /// The Nerd Font icon drawn in the glyph's place under `--nerd-font`, absent for a glyph that
+    /// has none. The font is never detected, so the icon is drawn only when the screen is told.
+    pub icon: Option<&'static str>,
 }
 
 /// One glyph per mark, rule and bracket the screen draws.
@@ -486,6 +496,12 @@ pub struct Glyphs {
     pub corner_bottom_left: Glyph,
     /// The bottom right corner of a pane's rounded rule.
     pub corner_bottom_right: Glyph,
+    /// The mark in front of a bot's name in the empty chat and on the input frame. It is an icon
+    /// alone, so without the Nerd Font it draws nothing.
+    pub bot: Glyph,
+    /// The mark in front of the checkout's branch on the chat's status line, an icon alone like
+    /// the bot's.
+    pub branch: Glyph,
 }
 
 /// The frames a moving mark steps through, with the ASCII frames drawn in their place.
@@ -632,6 +648,8 @@ pub struct Look {
     links: bool,
     /// Whether the working mark stands still, so the spinner returns the working glyph.
     still: bool,
+    /// Whether the terminal was told it has a Nerd Font, so a glyph with an icon draws the icon.
+    nerd_font: bool,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -733,7 +751,21 @@ pub const fn on_top() -> Role {
 
 /// A glyph and the ASCII stand-in that draws where a terminal cannot take the glyph.
 pub const fn glyph(glyph: &'static str, stand_in: &'static str) -> Glyph {
-    Glyph { glyph, stand_in }
+    Glyph {
+        glyph,
+        stand_in,
+        icon: None,
+    }
+}
+
+/// A mark that exists only as a Nerd Font icon: no glyph and no stand-in, so a terminal that was
+/// not told it has the font, and every ASCII frame, draw nothing in its place.
+pub const fn icon(icon: &'static str) -> Glyph {
+    Glyph {
+        glyph: "",
+        stand_in: "",
+        icon: Some(icon),
+    }
 }
 
 /// The slot a surface's derived fill takes, in chrome, raised and selection order.
@@ -1041,6 +1073,7 @@ impl Look {
             held: false,
             links: false,
             still: false,
+            nerd_font: false,
         }
     }
 
@@ -1103,6 +1136,7 @@ impl Look {
             held: self.held,
             links: self.links,
             still: self.still,
+            nerd_font: self.nerd_font,
         }
     }
 
@@ -1131,6 +1165,7 @@ impl Look {
             held: true,
             links: self.links,
             still: self.still,
+            nerd_font: self.nerd_font,
         }
     }
 
@@ -1138,6 +1173,15 @@ impl Look {
     /// glyph rather than a frame.
     pub const fn stilled(self, on: bool) -> Look {
         Look { still: on, ..self }
+    }
+
+    /// This look with the Nerd Font icons drawn when `on`, so a glyph that carries an icon draws
+    /// the icon in its place. An ASCII frame still draws the stand-in.
+    pub const fn with_nerd_font(self, on: bool) -> Look {
+        Look {
+            nerd_font: on,
+            ..self
+        }
     }
 
     /// This look with the terminal's link support set to `on`.
@@ -1157,6 +1201,7 @@ impl Look {
             held: self.held,
             links: on,
             still: self.still,
+            nerd_font: self.nerd_font,
         }
     }
 
@@ -1280,11 +1325,14 @@ impl Look {
         !self.ascii && self.filled(pick)
     }
 
-    /// The glyph for one sheet entry, or its ASCII stand-in under `ascii`.
+    /// The glyph for one sheet entry: its ASCII stand-in under `ascii`, its Nerd Font icon on a look
+    /// told the font is there, and the glyph itself otherwise.
     pub fn glyph(&self, pick: impl Fn(&Glyphs) -> Glyph) -> &'static str {
         let glyph = pick(&self.sheet.glyphs);
         if self.ascii {
             glyph.stand_in
+        } else if self.nerd_font {
+            glyph.icon.unwrap_or(glyph.glyph)
         } else {
             glyph.glyph
         }
@@ -1705,6 +1753,29 @@ mod tests {
         assert_eq!(ascii.spinner(500), "-", "the third ASCII frame");
         assert_eq!(ascii.spinner(750), "\\", "a backslash draws fourth");
         assert_eq!(ascii.spinner(1_000), "|", "four frames wrap");
+    }
+
+    /// A glyph that carries a Nerd Font icon draws the icon only on a look told the font is there,
+    /// its own mark without the font and its stand-in in an ASCII frame whatever the font, so a
+    /// terminal without the font never shows a missing-glyph box.
+    #[test]
+    fn an_icon_draws_only_under_the_nerd_font() {
+        let plain = Look::new(&SHEET, Tier::C16, false, false);
+        let font = plain.with_nerd_font(true);
+        let ascii = Look::new(&SHEET, Tier::C16, false, true).with_nerd_font(true);
+        assert_eq!(font.glyph(|glyphs| glyphs.bot), "\u{f06a9}", "the bot icon");
+        assert_eq!(
+            font.glyph(|glyphs| glyphs.branch),
+            "\u{e0a0}",
+            "the branch icon"
+        );
+        // The bot and the branch carry no mark of their own, so without the font they draw none.
+        assert_eq!(plain.glyph(|glyphs| glyphs.bot), "");
+        assert_eq!(plain.glyph(|glyphs| glyphs.branch), "");
+        assert_eq!(ascii.glyph(|glyphs| glyphs.bot), "");
+        // A glyph with no icon draws its own mark under the font.
+        assert_eq!(font.glyph(|glyphs| glyphs.needs_you), "●");
+        assert_eq!(ascii.glyph(|glyphs| glyphs.needs_you), "!");
     }
 
     /// A still look draws the working glyph at every instant, its ASCII stand-in under ASCII, so

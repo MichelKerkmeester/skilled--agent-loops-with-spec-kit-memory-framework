@@ -820,8 +820,18 @@ pub fn on_chat_sent(
         .filter(|sending| sending.bot == bot)
         .map(|sending| sending.started_at);
     state.chat_view.sending = None;
+    let here = state.chat_view.bot.as_ref() == Some(&bot)
+        && state.chat_view.conversation.as_ref() == conversation.as_ref();
     match outcome {
         Ok(ok) => {
+            // The send reached the conversation file, so the transcript now holds the line and the
+            // failed turn of an earlier refusal there has nothing left to say.
+            let landed = state.chat_view.failed.as_ref().is_some_and(|failed| {
+                failed.bot == bot && failed.conversation.as_ref() == conversation.as_ref()
+            });
+            if landed {
+                state.chat_view.failed = None;
+            }
             // The send was a run, so its end is news on the status row of whatever tab is shown.
             // A send that parked on a question is not finished, and the inbox count says so.
             let ended = match ok.code {
@@ -908,6 +918,17 @@ pub fn on_chat_sent(
             // into the conversation it was written for. A line queued behind it is not sent out
             // of order: it goes back too, after the failed one.
             let note = restore_queued_text(state);
+            // The refused line stands as a turn at the foot of the conversation it was written
+            // for, a second refusal replacing the first. Only the shown conversation keeps one,
+            // because that is the only one whose input the text goes back into.
+            if here {
+                state.chat_view.failed = Some(crate::state::ChatFailed {
+                    bot: bot.clone(),
+                    conversation: conversation.clone(),
+                    text: text.clone(),
+                    reason: error.line.clone(),
+                });
+            }
             restore_failed_text(state, &bot, conversation.as_ref(), text);
             state.last_error = Some(StatusLine {
                 source: Source::ChatSend,
@@ -964,6 +985,14 @@ pub(super) fn start_chat_send(
     text: String,
     removed: usize,
 ) -> Vec<Effect> {
+    // Another line, or a line to another conversation, leaves the refused one behind; the same
+    // line sent again keeps its failed turn until the send lands or is refused again.
+    let resend = state.chat_view.failed.as_ref().is_some_and(|failed| {
+        failed.bot == bot && failed.conversation == conversation && failed.text == text
+    });
+    if !resend {
+        state.chat_view.failed = None;
+    }
     state.chat_view.sending = Some(ChatSending {
         bot: bot.clone(),
         text: text.clone(),
@@ -1625,6 +1654,111 @@ mod on_chat_action {
         );
     }
 
+    /// Refuses the send of `text` to hello's own conversation with the CLI's `reason`.
+    fn refuse(state: &mut State, text: &str, reason: &str) {
+        on_chat_sent(
+            state,
+            BotId("hello".to_string()),
+            None,
+            text.to_string(),
+            Err(ChatError {
+                kind: FailKind::Exit(4),
+                line: reason.to_string(),
+            }),
+        );
+    }
+
+    /// A refused send keeps a failed turn holding its text and its reason. A second refusal
+    /// replaces it, sending the same text again keeps it while that send is out, and a send that
+    /// lands clears it.
+    #[test]
+    fn a_refused_send_keeps_a_failed_turn_until_a_later_send_lands() {
+        let mut state = state_on_chat();
+        update(&mut state, Msg::Key(Key::Enter));
+        for c in "hi".chars() {
+            update(&mut state, Msg::Key(Key::Char(c)));
+        }
+        update(&mut state, Msg::Key(Key::Enter));
+        refuse(
+            &mut state,
+            "hi",
+            "Not sent: the bots listener is not running",
+        );
+        assert_eq!(
+            state.chat_view.failed,
+            Some(crate::state::ChatFailed {
+                bot: BotId("hello".to_string()),
+                conversation: None,
+                text: "hi".to_string(),
+                reason: "Not sent: the bots listener is not running".to_string(),
+            })
+        );
+        assert_eq!(state.chat_view.draft, "hi", "the text still goes back");
+
+        update(&mut state, Msg::Key(Key::Enter));
+        refuse(&mut state, "hi", "Not sent: the queue is full");
+        assert_eq!(state.chat_view.draft, "hi");
+        assert_eq!(
+            state
+                .chat_view
+                .failed
+                .as_ref()
+                .map(|failed| failed.reason.as_str()),
+            Some("Not sent: the queue is full")
+        );
+
+        update(&mut state, Msg::Key(Key::Enter));
+        assert!(state.chat_view.sending.is_some());
+        assert!(
+            state.chat_view.failed.is_some(),
+            "the same text sent again keeps its failed turn while it is out"
+        );
+        on_chat_sent(
+            &mut state,
+            BotId("hello".to_string()),
+            None,
+            "hi".to_string(),
+            Ok(ChatOk {
+                code: 0,
+                warning: None,
+            }),
+        );
+        assert_eq!(state.chat_view.failed, None);
+    }
+
+    /// A failed turn clears once the operator sends another line, and once the pane shows another
+    /// conversation.
+    #[test]
+    fn a_failed_turn_clears_on_another_line_or_another_conversation() {
+        let mut state = state_on_chat();
+        update(&mut state, Msg::Key(Key::Enter));
+        refuse(
+            &mut state,
+            "hi",
+            "Not sent: the bots listener is not running",
+        );
+        assert!(state.chat_view.failed.is_some());
+        state.chat_view.draft = "something else".to_string();
+        state.chat_view.caret = state.chat_view.draft.chars().count();
+        update(&mut state, Msg::Key(Key::Enter));
+        assert_eq!(state.chat_view.failed, None, "another line clears it");
+
+        state.chat_view.sending = None;
+        refuse(
+            &mut state,
+            "hi",
+            "Not sent: the bots listener is not running",
+        );
+        assert!(state.chat_view.failed.is_some());
+        state.chat_view.conversation = Some("other".to_string());
+        let now = state.now;
+        update(&mut state, Msg::Tick { now });
+        assert_eq!(
+            state.chat_view.failed, None,
+            "another conversation clears it"
+        );
+    }
+
     /// A send that appended draws its warning and reads the transcript again.
     #[test]
     fn appended_send_reads_the_transcript_again() {
@@ -1818,13 +1952,13 @@ mod on_chat_action {
         });
 
         // The read never landed, so the pane is loading, and a loading pane frames its composer
-        // as every other state with a bot does. Twenty-one terminal rows leave thirteen for the
+        // as every other state with a bot does. Twenty-one terminal rows leave twelve for the
         // transcript.
         state.size.rows = 21;
         let rows = chat_window_rows(&state);
-        assert_eq!(rows, 13);
+        assert_eq!(rows, 12);
         let window = chat_window(&state, chat_width(&state), rows);
-        assert_eq!(window[0], ChatLine::Earlier(2));
+        assert_eq!(window[0], ChatLine::Earlier(2, 6));
         assert_eq!(window[1], ChatLine::Blank);
         assert!(
             matches!(
@@ -1839,7 +1973,7 @@ mod on_chat_action {
         assert!(window.len() <= rows);
     }
 
-    /// The composer's rules cost the transcript their own rows, and the blank row above the
+    /// The composer's frame and status line cost the transcript their own rows, and the blank row above the
     /// composer is kept only while the body can spare it, so a body too short for the frame gives
     /// every row it has to the newest lines. The caption stands on the pane's rule and costs none.
     #[test]
@@ -1847,9 +1981,10 @@ mod on_chat_action {
         let mut state = state_on_chat();
         state.chat.last_ok_at = Some(0);
         // Twenty-four terminal rows leave twenty body rows inside the pane's rule: the composer's
-        // three, the blank row above the composer and sixteen rows of transcript.
+        // four with its status line, the blank row above the composer and fifteen rows of
+        // transcript.
         assert_eq!(state.body_rows(), 20);
-        assert_eq!(chat_window_rows(&state), 16);
+        assert_eq!(chat_window_rows(&state), 15);
 
         // A phone in landscape leaves seven body rows, which is under the height the rules need,
         // so the composer keeps one bare row and the transcript takes the rest.
@@ -1880,14 +2015,14 @@ mod on_chat_action {
             ..InboxItem::default()
         }];
         // Forty terminal rows leave thirty-six body rows inside the pane's rule: the composer's
-        // three, the ask's one and the blank row above the composer leave thirty-one for the
-        // transcript.
+        // four with its status line, the ask's one and the blank row above the composer leave
+        // thirty for the transcript.
         assert_eq!(state.body_rows(), 36);
-        assert_eq!(chat_window_rows(&state), 31);
+        assert_eq!(chat_window_rows(&state), 30);
 
         // The same body with the item answered keeps the ask's row for the transcript.
         state.inbox.rows[0].state = ItemState::Answered;
-        assert_eq!(chat_window_rows(&state), 32);
+        assert_eq!(chat_window_rows(&state), 31);
     }
 
     /// The scroll stops at the lines above the window and comes back to the bottom.

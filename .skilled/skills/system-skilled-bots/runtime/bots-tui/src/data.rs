@@ -227,6 +227,9 @@ impl Worker {
 fn run(program: Program, jobs: Receiver<Job>, tx: Sender<Msg>, shutting_down: Arc<AtomicBool>) {
     let _guard = ThreadGuard::new(tx.clone(), "worker");
     let mut queue: VecDeque<Job> = VecDeque::new();
+    // The branch last sent to the loop, so an unchanged branch costs no message. The state starts
+    // with none, which is what this starts from too.
+    let mut branch: Option<String> = None;
     loop {
         match jobs.recv() {
             Ok(job) => queue.push_back(job),
@@ -241,10 +244,29 @@ fn run(program: Program, jobs: Receiver<Job>, tx: Sender<Msg>, shutting_down: Ar
             }
             let index = first_write(&queue);
             if let Some(job) = queue.remove(index) {
+                let cycle = reads_status(&job);
                 run_job(&program, &tx, &shutting_down, job);
+                // Every read cycle reads the status, so the branch is read once a cycle here on
+                // the worker and never while a frame draws.
+                if cycle {
+                    let read = crate::state::read_branch(&program.repo);
+                    if read != branch {
+                        branch = read.clone();
+                        let _ = tx.send(Msg::Branch { name: read });
+                    }
+                }
             }
             drain_waiting(&jobs, &mut queue);
         }
+    }
+}
+
+/// Whether a job reads the status surface, which every read cycle does once.
+fn reads_status(job: &Job) -> bool {
+    match job {
+        Job::Fetch { surface, .. } => *surface == Surface::Status,
+        Job::FetchRefresh { reads } => reads.iter().any(|(surface, _)| *surface == Surface::Status),
+        _ => false,
     }
 }
 
@@ -1041,6 +1063,67 @@ mod tests {
             assert!(Instant::now() < deadline, "the send never finished");
             std::thread::sleep(Duration::from_millis(100));
         }
+    }
+
+    /// A status read reads the checkout's branch on the worker after it, and sends it once it
+    /// differs from the last one sent, so the loop thread never starts git and an unchanged branch
+    /// costs no message.
+    #[test]
+    fn a_status_read_sends_the_branch_once_it_changes() {
+        let dir = test_dir("a-status-read-sends-the-branch");
+        let log = dir.join("argv.log");
+        let repo = dir.join("checkout");
+        std::fs::create_dir_all(&repo).expect("the checkout folder is made");
+        let git = |args: &[&str]| {
+            std::process::Command::new("git")
+                .args([
+                    "-c",
+                    "user.name=bots",
+                    "-c",
+                    "user.email=bots@example.invalid",
+                ])
+                .args(args)
+                .current_dir(&repo)
+                .output()
+                .is_ok_and(|output| output.status.success())
+        };
+        // A machine with no git reads no branch, which the state's own case holds.
+        if !git(&["init", "-q", "-b", "trunk"]) {
+            return;
+        }
+        assert!(git(&["commit", "-q", "--allow-empty", "-m", "one"]));
+        let mut program = test_program(&log, "ok");
+        program.repo = repo.clone();
+        let (tx, rx) = mpsc::channel::<Msg>();
+        let worker = Worker::spawn(program, tx);
+
+        worker.submit(&Effect::Fetch {
+            surface: Surface::Status,
+            bot: None,
+            generation: 1,
+        });
+        assert!(matches!(next(&rx), Msg::Fetched { .. }));
+        assert_eq!(
+            next(&rx),
+            Msg::Branch {
+                name: Some("trunk".to_string())
+            }
+        );
+
+        // The same branch on the next read sends nothing, so the next message is the read alone.
+        worker.submit(&Effect::Fetch {
+            surface: Surface::Status,
+            bot: None,
+            generation: 2,
+        });
+        worker.submit(&Effect::Fetch {
+            surface: Surface::Inbox,
+            bot: None,
+            generation: 3,
+        });
+        assert!(matches!(next(&rx), Msg::Fetched { generation: 2, .. }));
+        assert!(matches!(next(&rx), Msg::Fetched { generation: 3, .. }));
+        worker.shutdown();
     }
 
     #[test]

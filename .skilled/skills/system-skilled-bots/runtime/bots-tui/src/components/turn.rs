@@ -29,9 +29,9 @@ use crate::text::{clip, printable};
 
 /// One line of a message's text, drawn as its turn draws it.
 ///
-/// The operator's turn opens on the prompt mark and every line after it hangs two columns in, and
-/// a reply opens on its own mark with the text after it under the same column, all on the page,
-/// so the prompt mark alone names the operator's turn at every tier.
+/// Every line of the operator's turn stands behind the accent bar, and a reply opens on its own
+/// mark with the text after it under the same column, all on the page, so the bar alone names the
+/// operator's turn at every tier.
 pub fn text_line(state: &State, look: &Look, text: &TextLine, width: usize) -> Line<'static> {
     let Some(message) = state.chat.rows.messages.get(text.index) else {
         return Line::from("");
@@ -102,21 +102,62 @@ pub fn meta_line(state: &State, look: &Look, index: usize, width: usize) -> Line
     Line::styled(clip(&text, width, ellipsis), look.role(|roles| roles.hint))
 }
 
-/// One line of the operator's turn: the prompt mark on its first line and a two-column hang on
-/// the rest, in the transcript's own ink on the page, so the transcript reads as lines.
+/// One line of the operator's turn: the bar in the accent in front of every line, then the words
+/// in the transcript's own ink on the page.
+///
+/// The bar stands on each line rather than the first alone, so a wrapped message reads as one
+/// block, and the bar is what names the operator's turn at every tier, Mono and ASCII included.
 fn human_line(text: &TextLine, look: &Look, width: usize) -> Line<'static> {
+    bar_line(&text.line, look, width)
+}
+
+/// One line of the operator's words behind the bar, the way the transcript draws their own turn.
+fn bar_line(text: &str, look: &Look, width: usize) -> Line<'static> {
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
-    let prompt = look.glyph(|glyphs| glyphs.composer_prompt);
-    let body = printable(&text.line);
-    let lead = if text.first {
-        format!("{prompt} ")
-    } else {
-        "  ".to_string()
-    };
-    Line::styled(
-        clip(&format!("{lead}{body}"), width, ellipsis),
-        look.role(|roles| roles.turn_text),
+    let bar = look.glyph(|glyphs| glyphs.quote_bar);
+    clip_spans(
+        vec![
+            Span::styled(format!("{bar} "), look.role(|roles| roles.turn_bar)),
+            Span::styled(printable(text), look.role(|roles| roles.turn_text)),
+        ],
+        width,
+        ellipsis,
     )
+}
+
+/// One line of a refused send's text. It reads as the operator's own turn, because those are the
+/// words they wrote; the line under it says the words never went out.
+pub fn failed_text_line(text: &str, look: &Look, width: usize) -> Line<'static> {
+    bar_line(text, look, width)
+}
+
+/// The line under a refused send, two columns in like a turn's facts: the failed mark and the
+/// reason on the left, where the text is and the key that sends it again on the right, all in the
+/// error role. A narrow row drops where the text is first, then the key, then cuts the reason.
+pub fn failed_note_line(reason: &str, look: &Look, width: usize) -> Line<'static> {
+    const KEY: &str = "Enter sends it again";
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
+    let separator = look.glyph(|glyphs| glyphs.separator);
+    let mark = look.glyph(|glyphs| glyphs.failed);
+    let style = look.role(|roles| roles.turn_failed);
+    let first = reason.lines().next().unwrap_or_default();
+    let left = format!("  {mark} {}", printable(first));
+    let left_width = UnicodeWidthStr::width(left.as_str());
+    // The gap that keeps the reason and the key apart, so they never read as one sentence.
+    const GAP: usize = 4;
+    let full = format!("back in the input {separator} {KEY}");
+    let hint = [full.as_str(), KEY]
+        .into_iter()
+        .find(|hint| left_width + GAP + UnicodeWidthStr::width(*hint) <= width);
+    let Some(hint) = hint else {
+        return Line::styled(clip(&left, width, ellipsis), style);
+    };
+    let pad = width - left_width - UnicodeWidthStr::width(hint);
+    Line::from(vec![
+        Span::styled(left, style),
+        Span::styled(" ".repeat(pad), style),
+        Span::styled(hint.to_string(), style),
+    ])
 }
 
 /// One line of a bot reply, or of a role this build does not know, opening on its own mark.
@@ -258,7 +299,7 @@ mod tests {
     /// The operator's turn is plain text on the page with the prompt mark in front, at every tier,
     /// so the transcript reads as lines and not as blocks.
     #[test]
-    fn the_operators_turn_is_plain_text_behind_the_prompt_mark() {
+    fn the_operators_turn_is_plain_text_behind_the_bar() {
         for tier in [Tier::Rgb, Tier::C256] {
             let look = Look::new(&SHEET, tier, false, false);
             let state = state(vec![message(
@@ -272,7 +313,7 @@ mod tests {
                 .iter()
                 .map(|span| span.content.as_ref())
                 .collect();
-            assert_eq!(words.trim_end(), "\u{276f} what changed?");
+            assert_eq!(words.trim_end(), "\u{258e} what changed?");
             for span in &line.spans {
                 assert!(
                     span.style
@@ -284,10 +325,10 @@ mod tests {
         }
     }
 
-    /// A wrapped line of the operator's turn hangs two columns in, under the text and not under
-    /// the prompt mark.
+    /// A wrapped line of the operator's turn stands behind the bar as its first line does, so
+    /// the message reads as one block and its text keeps one column.
     #[test]
-    fn a_wrapped_line_hangs_under_the_text() {
+    fn every_line_of_your_turn_stands_behind_the_bar() {
         let look = Look::new(&SHEET, Tier::Rgb, false, false);
         let state = state(vec![message(
             Role::Human,
@@ -307,36 +348,41 @@ mod tests {
             .iter()
             .map(|span| span.content.as_ref())
             .collect();
-        assert_eq!(words.trim_end(), "  and since when?");
+        assert_eq!(words.trim_end(), "\u{258e} and since when?");
     }
 
-    /// At the 16-colour tier, under mono and in ASCII no band draws, so the prompt mark alone
-    /// names the operator's turn and the text takes the plain ink.
+    /// At the 16-colour tier, under mono and in ASCII no band draws, so the bar alone names the
+    /// operator's turn and the text takes the plain ink.
     #[test]
     fn no_band_draws_where_the_look_shows_none() {
         let state = state(vec![message(Role::Human, "what changed?", WEEK_AGO)]);
         for (tier, mono, ascii, mark) in [
-            (Tier::C16, false, false, "\u{276f}"),
-            (Tier::C256, true, false, "\u{276f}"),
-            (Tier::C256, false, true, ">"),
+            (Tier::C16, false, false, "\u{258e}"),
+            (Tier::C256, true, false, "\u{258e}"),
+            (Tier::C256, false, true, "|"),
         ] {
             let look = Look::new(&SHEET, tier, mono, ascii);
             let line = text_line(&state, &look, &text(&state, 0, 80), 80);
-            assert_eq!(line.spans.len(), 1, "{tier:?} mono {mono} ascii {ascii}");
+            assert_eq!(line.spans.len(), 2, "{tier:?} mono {mono} ascii {ascii}");
+            let words: String = line
+                .spans
+                .iter()
+                .map(|span| span.content.as_ref())
+                .collect();
             assert_eq!(
-                line.spans[0].content.as_ref(),
+                words,
                 format!("{mark} what changed?"),
                 "{tier:?} mono {mono} ascii {ascii}"
             );
             assert_eq!(
-                line.style,
+                line.spans[1].style,
                 look.role(|roles| roles.turn_text),
                 "{tier:?} mono {mono} ascii {ascii}"
             );
         }
     }
 
-    /// A reply opens on the reply bullet, a failed reply's mark stands on the failed chip where
+    /// A reply opens on the reply dot, a failed reply's mark stands on the failed chip where
     /// the look draws one, and a needs-you reply's mark carries that state's own ink, so the glyph
     /// and the word tell the states apart even where no chip draws.
     #[test]
@@ -346,7 +392,7 @@ mod tests {
             (
                 Role::Bot,
                 "Three merges landed.",
-                "\u{2022} ",
+                "\u{25cf} ",
                 look.role(|roles| roles.turn_text),
             ),
             (

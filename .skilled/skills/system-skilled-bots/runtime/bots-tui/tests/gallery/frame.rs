@@ -14,7 +14,7 @@ use ratatui::text::Line;
 use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 
-use bots_tui::components::pane_frame::{paint, Body, Composer, Pane};
+use bots_tui::components::pane_frame::{paint, paint_open, Body, Composer, Pane};
 use bots_tui::components::pane_title::{chat_title, filtered_title, rule_title, stale_title};
 use bots_tui::components::{footer_keys, header, rule, sidebar, status_line, too_small};
 use bots_tui::ids::{BotId, ItemId, Surface, Tab};
@@ -255,6 +255,7 @@ pub fn entries() -> Vec<Entry> {
                 caret_row: 0,
                 caret: 2,
                 bottom: Some(Line::from(divider.repeat(usize::from(area.width)))),
+                status: None,
             };
             paint(frame, area, look, body, Some(composer), false, true);
         }),
@@ -287,6 +288,13 @@ pub fn entries() -> Vec<Entry> {
                 kind: PaneKind::Chat,
             };
             paint(frame, area, look, body, None, false, true);
+        }),
+        // The chat pane stands open on the page, and a send that failed reads its reason in the
+        // error role above the input.
+        entry("pane_frame", "open chat", 80, 22, |frame, area, look| {
+            let state = chat_support::frame_state("Chat, failed with its reason", 80, 24);
+            let (body, composer) = bots_tui::screens::chat::chat_pane(&state, look, area);
+            paint_open(frame, area, look, body, composer, false, true);
         }),
         entry("pane_title", "plain", 48, 1, |frame, area, look| {
             let mut state = chat_support::base(80, 24);

@@ -14,7 +14,7 @@ use crate::ids::{Surface, Tab};
 use crate::model::{InboxItem, ItemState, Role};
 use crate::state::{
     chat_held_step_words, chat_queued_line, file_list_matches, history_matches, is_notice,
-    ChatMode, NoticeKey, PaneState, Source, State, StatusLine,
+    ChatFailed, ChatMode, NoticeKey, PaneState, Source, State, StatusLine,
 };
 use crate::style::metrics::{CHAT_ASK_ROWS, COMPOSER_FRAMED_ROWS, COMPOSER_MAX_ROWS};
 use crate::text::draft::wrap_draft;
@@ -43,11 +43,12 @@ pub struct TextLine {
 /// One display line of the chat transcript, before the view styles it.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ChatLine {
-    /// The marker for the messages above the window, holding how many there are.
-    Earlier(usize),
-    /// The marker for the window that stands under part of the first message alone, holding no
-    /// count because no whole message is above it.
-    EarlierLines,
+    /// The chip for what stands above the window: how many whole messages are above it, which name
+    /// the operator line it shows, and how many display lines, which it counts.
+    Earlier(usize, usize),
+    /// The chip for the window that stands under part of the first message alone, holding how many
+    /// display lines are above it, since no whole message is.
+    EarlierLines(usize),
     /// The marker for the messages below the window, holding how many there are.
     Newer(usize),
     /// The marker under a turn too tall for the window, holding how many of its lines are below.
@@ -58,6 +59,10 @@ pub enum ChatLine {
     Meta(usize),
     /// The line under the newest human message while its send is in flight.
     Working,
+    /// One line of the text of a send the CLI refused, drawn as the operator's own line.
+    FailedText(String),
+    /// The line under a refused send: why it did not go out and the key that sends it again.
+    FailedNote,
     /// The note a stale transcript draws under its messages.
     StaleNote,
     /// An empty line.
@@ -135,6 +140,26 @@ pub fn chat_held_step(state: &State) -> Option<&'static str> {
         return None;
     }
     chat_held_step_words(state)
+}
+
+/// The refused send the shown conversation keeps as a failed turn, absent when none is kept or
+/// the one kept belongs to another conversation.
+pub fn chat_failed_turn(state: &State) -> Option<&ChatFailed> {
+    state.chat_view.failed.as_ref().filter(|failed| {
+        state.chat_view.bot.as_ref() == Some(&failed.bot)
+            && state.chat_view.conversation == failed.conversation
+    })
+}
+
+/// Whether the notice row draws above the composer. A refusal the transcript already shows as a
+/// failed turn says its reason there, so the row above the input does not say it a second time.
+pub fn chat_notice_row(state: &State) -> bool {
+    let Some((line, _)) = chat_notice(state) else {
+        return false;
+    };
+    let told = chat_failed_turn(state)
+        .is_some_and(|failed| line.source == Source::ChatSend && failed.reason == line.text);
+    !told
 }
 
 /// The chat failure the Chat pane draws on its notice row, directly above the composer's top rule,
@@ -231,7 +256,7 @@ pub fn chat_search_line(state: &State) -> Option<String> {
 /// that dock above the composer. The caption stands on the pane's rule and takes none.
 pub(super) fn chat_head_rows(state: &State) -> usize {
     usize::from(chat_ask_item(state).is_some())
-        + usize::from(chat_notice(state).is_some())
+        + usize::from(chat_notice_row(state))
         + usize::from(chat_held_step(state).is_some())
         + usize::from(chat_search_line(state).is_some())
         + usize::from(chat_queued_line(state).is_some())
@@ -257,11 +282,15 @@ pub fn chat_file_list_rows(state: &State) -> usize {
     files.max(1) + 1
 }
 
-/// The rows the composer takes with a one-row draft: its two rules and the line between them, or
-/// its one bare row under the height the rules need.
+/// The rows the framed composer takes beside its draft rows: the frame's two edges and the status
+/// line under it.
+pub const COMPOSER_FRAME_ROWS: usize = 3;
+
+/// The rows the composer takes with a one-row draft: its frame, the line inside it and the status
+/// line under it, or its one bare row under the height the frame needs.
 pub(super) fn chat_composer_rows(state: &State) -> usize {
     if chat_composer_framed(state) {
-        3
+        1 + COMPOSER_FRAME_ROWS
     } else {
         1
     }
@@ -271,7 +300,7 @@ pub(super) fn chat_composer_rows(state: &State) -> usize {
 /// folded ask.
 pub fn chat_transcript_rows(state: &State) -> usize {
     let composer = if chat_composer_framed(state) {
-        chat_draft_drawn_rows(state) + 2
+        chat_draft_drawn_rows(state) + COMPOSER_FRAME_ROWS
     } else {
         1
     };
@@ -300,9 +329,19 @@ pub(super) fn chat_window_rows_one_row(state: &State) -> usize {
     rows.max(1)
 }
 
-/// The columns one draft row holds: the composer width less the two the prompt takes.
+/// The columns the framed input's sides and their padding take from a row: a side and a blank at
+/// each end.
+pub const COMPOSER_FRAME_COLUMNS: usize = 4;
+
+/// The columns one draft row holds: the composer width less the two the prompt takes, and less the
+/// frame's sides and padding where the input draws its frame.
 pub fn chat_draft_width(state: &State) -> usize {
-    chat_width(state).saturating_sub(2).max(1)
+    let frame = if chat_composer_framed(state) {
+        COMPOSER_FRAME_COLUMNS
+    } else {
+        0
+    };
+    chat_width(state).saturating_sub(2 + frame).max(1)
 }
 
 /// The draft's rows at the composer width, top first.
@@ -417,6 +456,17 @@ pub fn chat_lines(state: &State, width: usize) -> Vec<ChatLine> {
         );
         lines.push(ChatLine::Meta(index));
     }
+    if let Some(failed) = chat_failed_turn(state) {
+        if !lines.is_empty() {
+            lines.push(ChatLine::Blank);
+        }
+        lines.extend(
+            chat_text_rows(&failed.text, width)
+                .into_iter()
+                .map(|(line, _)| ChatLine::FailedText(line)),
+        );
+        lines.push(ChatLine::FailedNote);
+    }
     if state.chat_view.sending_to_chosen().is_some() {
         if !lines.is_empty() {
             lines.push(ChatLine::Blank);
@@ -493,16 +543,16 @@ fn scroll_limit(rows: usize, len: usize) -> usize {
     }
 }
 
-/// The row above a window: the count of the messages wholly above it, a line naming the earlier
-/// lines where only part of the first message is above, or a blank where nothing is above.
+/// The row above a window: the chip counting the display lines above it, with the count of the
+/// messages wholly above it where there are any, or a blank where nothing is above.
 ///
 /// A blank row is the honest first row at the top of the conversation, where a count of zero would
-/// claim there are earlier messages to page up to.
-fn earlier_row(earlier: usize, lines_above: bool) -> ChatLine {
+/// claim there are earlier lines to page up to.
+fn earlier_row(earlier: usize, lines_above: usize) -> ChatLine {
     match (earlier, lines_above) {
-        (0, false) => ChatLine::Blank,
-        (0, true) => ChatLine::EarlierLines,
-        (count, _) => ChatLine::Earlier(count),
+        (0, 0) => ChatLine::Blank,
+        (0, lines) => ChatLine::EarlierLines(lines),
+        (count, lines) => ChatLine::Earlier(count, lines),
     }
 }
 
@@ -529,7 +579,7 @@ fn scrolled_window(lines: &[ChatLine], rows: usize, scroll: usize) -> Vec<ChatLi
         .iter()
         .filter(|line| matches!(line, ChatLine::Text(TextLine { first: true, .. })))
         .count();
-    let mut window = vec![earlier_row(earlier, start > 0), ChatLine::Blank];
+    let mut window = vec![earlier_row(earlier, start), ChatLine::Blank];
     window.extend(lines[start..end].iter().cloned());
     if blank {
         window.push(ChatLine::Blank);
@@ -615,7 +665,7 @@ fn rest_lines(lines: &[ChatLine], rows: usize) -> Vec<ChatLine> {
             .count();
         // A first turn taller than the window fills it from its own start, so nothing stands above
         // that window and its first row is a blank rather than a count of nothing.
-        window.push(earlier_row(above, rest.start > 0));
+        window.push(earlier_row(above, rest.start));
         window.push(ChatLine::Blank);
     }
     window.extend(lines[rest.start..rest.end].iter().cloned());
@@ -668,7 +718,12 @@ pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
         let keeps = |line: &ChatLine| {
             matches!(
                 line,
-                ChatLine::Text(_) | ChatLine::Meta(_) | ChatLine::Working | ChatLine::StaleNote
+                ChatLine::Text(_)
+                    | ChatLine::Meta(_)
+                    | ChatLine::Working
+                    | ChatLine::StaleNote
+                    | ChatLine::FailedText(_)
+                    | ChatLine::FailedNote
             )
         };
         if let Some(first) = lines.iter().position(keeps) {

@@ -6448,28 +6448,28 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on chat 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
- ╭────────────────────────────────────────────────────────────────────────────╮
- │Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat    │
- │↑↓ scroll               Scroll the text one row up or down                  │
- │Enter type              Start typing a message to the bot                   │
- │/ commands              Open the command menu for the tab you are on        │
- │? help                  Open this list of keys for the tab you are on       │
- │b bot                   Choose which bot the chat talks to                  │
- │t title                 Rename the conversation on screen                   │
- │Ctrl+D exit             Press twice to leave the screen, the second press   │
- │                        quits                                               │
- │[ ] cycle               Go to the previous or the next tab                  │
- │Ctrl+P commands         Open the command menu for the tab you are on        │
- │r refresh               Read the tab's data again now                       │
- │PgUp/PgDn page          Move up or down one page                            │
- │Ctrl+F search           Search the transcript, then n and N to step         │
- │Ctrl+O transcript       Read the whole transcript full screen               │
- │Home End jump           Jump to the first or the newest message             │
- │Ctrl+C exit             Press twice to leave the screen                     │
- │ ───────────────────────────────────────────────────────────────── hello ── │
- │ ❯ Enter to type                                                            │
- │ ────────────────────────────────────────────────────────────────────────── │
- ╰────────────────────────────────────────────────────────────────────────────╯
+  ────────────────────────────────────────────────────────────────────────────
+  Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
+  ↑↓ scroll               Scroll the text one row up or down
+  Enter type              Start typing a message to the bot
+  / commands              Open the command menu for the tab you are on
+  ? help                  Open this list of keys for the tab you are on
+  b bot                   Choose which bot the chat talks to
+  t title                 Rename the conversation on screen
+  Ctrl+D exit             Press twice to leave the screen, the second press
+                          quits
+  [ ] cycle               Go to the previous or the next tab
+  Ctrl+P commands         Open the command menu for the tab you are on
+  r refresh               Read the tab's data again now
+  PgUp/PgDn page          Move up or down one page
+  Ctrl+F search           Search the transcript, then n and N to step
+  Ctrl+O transcript       Read the whole transcript full screen
+  Home End jump           Jump to the first or the newest message
+  Ctrl+C exit             Press twice to leave the screen
+   │ ❯ Enter to type                                                        │
+   ╰────────────────────────────────────────────────────────────────────────╯
+     0 messages
+
  ↑↓ scroll   Esc/? close   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
@@ -6482,53 +6482,12 @@ style 0:43-43 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:44-44 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:45-50 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:68-78 fg=Reset bg=Reset mod=DIM
-style 1:1-1 fg=Reset bg=Reset mod=DIM
 style 1:2-77 fg=LightBlue bg=Reset mod=BOLD
-style 1:78-78 fg=Reset bg=Reset mod=DIM
-style 2:1-1 fg=Reset bg=Reset mod=DIM
-style 2:78-78 fg=Reset bg=Reset mod=DIM
-style 3:1-1 fg=Reset bg=Reset mod=DIM
-style 3:78-78 fg=Reset bg=Reset mod=DIM
-style 4:1-1 fg=Reset bg=Reset mod=DIM
-style 4:78-78 fg=Reset bg=Reset mod=DIM
-style 5:1-1 fg=Reset bg=Reset mod=DIM
-style 5:78-78 fg=Reset bg=Reset mod=DIM
-style 6:1-1 fg=Reset bg=Reset mod=DIM
-style 6:78-78 fg=Reset bg=Reset mod=DIM
-style 7:1-1 fg=Reset bg=Reset mod=DIM
-style 7:78-78 fg=Reset bg=Reset mod=DIM
-style 8:1-1 fg=Reset bg=Reset mod=DIM
-style 8:78-78 fg=Reset bg=Reset mod=DIM
-style 9:1-1 fg=Reset bg=Reset mod=DIM
-style 9:78-78 fg=Reset bg=Reset mod=DIM
-style 10:1-1 fg=Reset bg=Reset mod=DIM
-style 10:78-78 fg=Reset bg=Reset mod=DIM
-style 11:1-1 fg=Reset bg=Reset mod=DIM
-style 11:78-78 fg=Reset bg=Reset mod=DIM
-style 12:1-1 fg=Reset bg=Reset mod=DIM
-style 12:78-78 fg=Reset bg=Reset mod=DIM
-style 13:1-1 fg=Reset bg=Reset mod=DIM
-style 13:78-78 fg=Reset bg=Reset mod=DIM
-style 14:1-1 fg=Reset bg=Reset mod=DIM
-style 14:78-78 fg=Reset bg=Reset mod=DIM
-style 15:1-1 fg=Reset bg=Reset mod=DIM
-style 15:78-78 fg=Reset bg=Reset mod=DIM
-style 16:1-1 fg=Reset bg=Reset mod=DIM
-style 16:78-78 fg=Reset bg=Reset mod=DIM
-style 17:1-1 fg=Reset bg=Reset mod=DIM
-style 17:78-78 fg=Reset bg=Reset mod=DIM
-style 18:1-1 fg=Reset bg=Reset mod=DIM
-style 18:78-78 fg=Reset bg=Reset mod=DIM
-style 19:1-1 fg=Reset bg=Reset mod=DIM
-style 19:3-76 fg=Reset bg=Reset mod=DIM
-style 19:78-78 fg=Reset bg=Reset mod=DIM
-style 20:1-1 fg=Reset bg=Reset mod=DIM
-style 20:3-17 fg=Reset bg=Reset mod=DIM
-style 20:78-78 fg=Reset bg=Reset mod=DIM
-style 21:1-1 fg=Reset bg=Reset mod=DIM
-style 21:3-76 fg=Reset bg=Reset mod=DIM
-style 21:78-78 fg=Reset bg=Reset mod=DIM
-style 22:1-78 fg=Reset bg=Reset mod=DIM
+style 19:3-4 fg=LightBlue bg=Reset mod=NONE
+style 19:5-19 fg=Reset bg=Reset mod=DIM
+style 19:75-76 fg=LightBlue bg=Reset mod=NONE
+style 20:3-76 fg=LightBlue bg=Reset mod=NONE
+style 21:3-14 fg=Reset bg=Reset mod=DIM
 style 23:1-2 fg=LightBlue bg=Reset mod=BOLD
 style 23:3-9 fg=Reset bg=Reset mod=DIM
 style 23:13-17 fg=LightBlue bg=Reset mod=BOLD
@@ -6538,28 +6497,28 @@ style 23:33-37 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on chat 80x24 mono
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
- ╭────────────────────────────────────────────────────────────────────────────╮
- │Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat    │
- │↑↓ scroll               Scroll the text one row up or down                  │
- │Enter type              Start typing a message to the bot                   │
- │/ commands              Open the command menu for the tab you are on        │
- │? help                  Open this list of keys for the tab you are on       │
- │b bot                   Choose which bot the chat talks to                  │
- │t title                 Rename the conversation on screen                   │
- │Ctrl+D exit             Press twice to leave the screen, the second press   │
- │                        quits                                               │
- │[ ] cycle               Go to the previous or the next tab                  │
- │Ctrl+P commands         Open the command menu for the tab you are on        │
- │r refresh               Read the tab's data again now                       │
- │PgUp/PgDn page          Move up or down one page                            │
- │Ctrl+F search           Search the transcript, then n and N to step         │
- │Ctrl+O transcript       Read the whole transcript full screen               │
- │Home End jump           Jump to the first or the newest message             │
- │Ctrl+C exit             Press twice to leave the screen                     │
- │ ───────────────────────────────────────────────────────────────── hello ── │
- │ ❯ Enter to type                                                            │
- │ ────────────────────────────────────────────────────────────────────────── │
- ╰────────────────────────────────────────────────────────────────────────────╯
+  ────────────────────────────────────────────────────────────────────────────
+  Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
+  ↑↓ scroll               Scroll the text one row up or down
+  Enter type              Start typing a message to the bot
+  / commands              Open the command menu for the tab you are on
+  ? help                  Open this list of keys for the tab you are on
+  b bot                   Choose which bot the chat talks to
+  t title                 Rename the conversation on screen
+  Ctrl+D exit             Press twice to leave the screen, the second press
+                          quits
+  [ ] cycle               Go to the previous or the next tab
+  Ctrl+P commands         Open the command menu for the tab you are on
+  r refresh               Read the tab's data again now
+  PgUp/PgDn page          Move up or down one page
+  Ctrl+F search           Search the transcript, then n and N to step
+  Ctrl+O transcript       Read the whole transcript full screen
+  Home End jump           Jump to the first or the newest message
+  Ctrl+C exit             Press twice to leave the screen
+   │ ❯ Enter to type                                                        │
+   ╰────────────────────────────────────────────────────────────────────────╯
+     0 messages
+
  ↑↓ scroll   Esc/? close   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
@@ -6572,53 +6531,9 @@ style 0:43-43 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:44-44 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:45-50 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:68-78 fg=Reset bg=Reset mod=DIM
-style 1:1-1 fg=Reset bg=Reset mod=DIM
 style 1:2-77 fg=Reset bg=Reset mod=BOLD
-style 1:78-78 fg=Reset bg=Reset mod=DIM
-style 2:1-1 fg=Reset bg=Reset mod=DIM
-style 2:78-78 fg=Reset bg=Reset mod=DIM
-style 3:1-1 fg=Reset bg=Reset mod=DIM
-style 3:78-78 fg=Reset bg=Reset mod=DIM
-style 4:1-1 fg=Reset bg=Reset mod=DIM
-style 4:78-78 fg=Reset bg=Reset mod=DIM
-style 5:1-1 fg=Reset bg=Reset mod=DIM
-style 5:78-78 fg=Reset bg=Reset mod=DIM
-style 6:1-1 fg=Reset bg=Reset mod=DIM
-style 6:78-78 fg=Reset bg=Reset mod=DIM
-style 7:1-1 fg=Reset bg=Reset mod=DIM
-style 7:78-78 fg=Reset bg=Reset mod=DIM
-style 8:1-1 fg=Reset bg=Reset mod=DIM
-style 8:78-78 fg=Reset bg=Reset mod=DIM
-style 9:1-1 fg=Reset bg=Reset mod=DIM
-style 9:78-78 fg=Reset bg=Reset mod=DIM
-style 10:1-1 fg=Reset bg=Reset mod=DIM
-style 10:78-78 fg=Reset bg=Reset mod=DIM
-style 11:1-1 fg=Reset bg=Reset mod=DIM
-style 11:78-78 fg=Reset bg=Reset mod=DIM
-style 12:1-1 fg=Reset bg=Reset mod=DIM
-style 12:78-78 fg=Reset bg=Reset mod=DIM
-style 13:1-1 fg=Reset bg=Reset mod=DIM
-style 13:78-78 fg=Reset bg=Reset mod=DIM
-style 14:1-1 fg=Reset bg=Reset mod=DIM
-style 14:78-78 fg=Reset bg=Reset mod=DIM
-style 15:1-1 fg=Reset bg=Reset mod=DIM
-style 15:78-78 fg=Reset bg=Reset mod=DIM
-style 16:1-1 fg=Reset bg=Reset mod=DIM
-style 16:78-78 fg=Reset bg=Reset mod=DIM
-style 17:1-1 fg=Reset bg=Reset mod=DIM
-style 17:78-78 fg=Reset bg=Reset mod=DIM
-style 18:1-1 fg=Reset bg=Reset mod=DIM
-style 18:78-78 fg=Reset bg=Reset mod=DIM
-style 19:1-1 fg=Reset bg=Reset mod=DIM
-style 19:3-76 fg=Reset bg=Reset mod=DIM
-style 19:78-78 fg=Reset bg=Reset mod=DIM
-style 20:1-1 fg=Reset bg=Reset mod=DIM
-style 20:3-17 fg=Reset bg=Reset mod=DIM
-style 20:78-78 fg=Reset bg=Reset mod=DIM
-style 21:1-1 fg=Reset bg=Reset mod=DIM
-style 21:3-76 fg=Reset bg=Reset mod=DIM
-style 21:78-78 fg=Reset bg=Reset mod=DIM
-style 22:1-78 fg=Reset bg=Reset mod=DIM
+style 19:5-19 fg=Reset bg=Reset mod=DIM
+style 21:3-14 fg=Reset bg=Reset mod=DIM
 style 23:1-2 fg=Reset bg=Reset mod=BOLD
 style 23:3-9 fg=Reset bg=Reset mod=DIM
 style 23:13-17 fg=Reset bg=Reset mod=BOLD
@@ -6628,28 +6543,28 @@ style 23:33-37 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on chat 80x24 ascii
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
- +----------------------------------------------------------------------------+
- |Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat    |
- |^v scroll               Scroll the text one row up or down                  |
- |Enter type              Start typing a message to the bot                   |
- |/ commands              Open the command menu for the tab you are on        |
- |? help                  Open this list of keys for the tab you are on       |
- |b bot                   Choose which bot the chat talks to                  |
- |t title                 Rename the conversation on screen                   |
- |Ctrl+D exit             Press twice to leave the screen, the second press   |
- |                        quits                                               |
- |[ ] cycle               Go to the previous or the next tab                  |
- |Ctrl+P commands         Open the command menu for the tab you are on        |
- |r refresh               Read the tab's data again now                       |
- |PgUp/PgDn page          Move up or down one page                            |
- |Ctrl+F search           Search the transcript, then n and N to step         |
- |Ctrl+O transcript       Read the whole transcript full screen               |
- |Home End jump           Jump to the first or the newest message             |
- |Ctrl+C exit             Press twice to leave the screen                     |
- | ----------------------------------------------------------------- hello -- |
- | > Enter to type                                                            |
- | -------------------------------------------------------------------------- |
- +----------------------------------------------------------------------------+
+  ----------------------------------------------------------------------------
+  Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
+  ^v scroll               Scroll the text one row up or down
+  Enter type              Start typing a message to the bot
+  / commands              Open the command menu for the tab you are on
+  ? help                  Open this list of keys for the tab you are on
+  b bot                   Choose which bot the chat talks to
+  t title                 Rename the conversation on screen
+  Ctrl+D exit             Press twice to leave the screen, the second press
+                          quits
+  [ ] cycle               Go to the previous or the next tab
+  Ctrl+P commands         Open the command menu for the tab you are on
+  r refresh               Read the tab's data again now
+  PgUp/PgDn page          Move up or down one page
+  Ctrl+F search           Search the transcript, then n and N to step
+  Ctrl+O transcript       Read the whole transcript full screen
+  Home End jump           Jump to the first or the newest message
+  Ctrl+C exit             Press twice to leave the screen
+   | > Enter to type                                                        |
+   +------------------------------------------------------------------------+
+     0 messages
+
  ^v scroll   Esc/? close   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
@@ -6662,53 +6577,12 @@ style 0:43-43 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:44-44 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:45-50 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:68-78 fg=Reset bg=Reset mod=DIM
-style 1:1-1 fg=Reset bg=Reset mod=DIM
 style 1:2-77 fg=LightBlue bg=Reset mod=BOLD
-style 1:78-78 fg=Reset bg=Reset mod=DIM
-style 2:1-1 fg=Reset bg=Reset mod=DIM
-style 2:78-78 fg=Reset bg=Reset mod=DIM
-style 3:1-1 fg=Reset bg=Reset mod=DIM
-style 3:78-78 fg=Reset bg=Reset mod=DIM
-style 4:1-1 fg=Reset bg=Reset mod=DIM
-style 4:78-78 fg=Reset bg=Reset mod=DIM
-style 5:1-1 fg=Reset bg=Reset mod=DIM
-style 5:78-78 fg=Reset bg=Reset mod=DIM
-style 6:1-1 fg=Reset bg=Reset mod=DIM
-style 6:78-78 fg=Reset bg=Reset mod=DIM
-style 7:1-1 fg=Reset bg=Reset mod=DIM
-style 7:78-78 fg=Reset bg=Reset mod=DIM
-style 8:1-1 fg=Reset bg=Reset mod=DIM
-style 8:78-78 fg=Reset bg=Reset mod=DIM
-style 9:1-1 fg=Reset bg=Reset mod=DIM
-style 9:78-78 fg=Reset bg=Reset mod=DIM
-style 10:1-1 fg=Reset bg=Reset mod=DIM
-style 10:78-78 fg=Reset bg=Reset mod=DIM
-style 11:1-1 fg=Reset bg=Reset mod=DIM
-style 11:78-78 fg=Reset bg=Reset mod=DIM
-style 12:1-1 fg=Reset bg=Reset mod=DIM
-style 12:78-78 fg=Reset bg=Reset mod=DIM
-style 13:1-1 fg=Reset bg=Reset mod=DIM
-style 13:78-78 fg=Reset bg=Reset mod=DIM
-style 14:1-1 fg=Reset bg=Reset mod=DIM
-style 14:78-78 fg=Reset bg=Reset mod=DIM
-style 15:1-1 fg=Reset bg=Reset mod=DIM
-style 15:78-78 fg=Reset bg=Reset mod=DIM
-style 16:1-1 fg=Reset bg=Reset mod=DIM
-style 16:78-78 fg=Reset bg=Reset mod=DIM
-style 17:1-1 fg=Reset bg=Reset mod=DIM
-style 17:78-78 fg=Reset bg=Reset mod=DIM
-style 18:1-1 fg=Reset bg=Reset mod=DIM
-style 18:78-78 fg=Reset bg=Reset mod=DIM
-style 19:1-1 fg=Reset bg=Reset mod=DIM
-style 19:3-76 fg=Reset bg=Reset mod=DIM
-style 19:78-78 fg=Reset bg=Reset mod=DIM
-style 20:1-1 fg=Reset bg=Reset mod=DIM
-style 20:3-17 fg=Reset bg=Reset mod=DIM
-style 20:78-78 fg=Reset bg=Reset mod=DIM
-style 21:1-1 fg=Reset bg=Reset mod=DIM
-style 21:3-76 fg=Reset bg=Reset mod=DIM
-style 21:78-78 fg=Reset bg=Reset mod=DIM
-style 22:1-78 fg=Reset bg=Reset mod=DIM
+style 19:3-4 fg=LightBlue bg=Reset mod=NONE
+style 19:5-19 fg=Reset bg=Reset mod=DIM
+style 19:75-76 fg=LightBlue bg=Reset mod=NONE
+style 20:3-76 fg=LightBlue bg=Reset mod=NONE
+style 21:3-14 fg=Reset bg=Reset mod=DIM
 style 23:1-2 fg=LightBlue bg=Reset mod=BOLD
 style 23:3-9 fg=Reset bg=Reset mod=DIM
 style 23:13-17 fg=LightBlue bg=Reset mod=BOLD
@@ -6853,20 +6727,20 @@ style 23:33-37 fg=Reset bg=Reset mod=DIM
 
 === chat: the fields panel leaves the input its rows 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
- ╭─ hello · 0 messages ───────────────────────────────────────────────────────╮
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                            hello · 0 bots ready                            │
- │                                 No run yet                                 │
- │                                                                            │
- │                   type + Enter   send to hello                             │
- │ ───────────────────────────────────────────────────────────────── hello ── │
- │ ❯ Enter to type                                                            │
- │ ────────────────────────────────────────────────────────────────────────── │
- ╰────────────────────────────────────────────────────────────────────────────╯
+   hello · 0 messages
+
+
+
+
+                              hello · 0 bots ready
+                                   No run yet
+
+                     type + Enter   send to hello
+   ╭─ hello ────────────────────────────────────────────────────────────────╮
+   │ ❯ Enter to type                                                        │
+   ╰────────────────────────────────────────────────────────────────────────╯
+     0 messages
+
   ────────────────────────────────────────────────────────────────────────────
   Detail
 
@@ -6887,41 +6761,19 @@ style 0:43-43 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:44-44 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:45-50 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:68-78 fg=Reset bg=Reset mod=DIM
-style 1:1-3 fg=LightBlue bg=Reset mod=NONE
-style 1:4-21 fg=LightBlue bg=Reset mod=BOLD
-style 1:22-78 fg=LightBlue bg=Reset mod=NONE
-style 2:1-1 fg=LightBlue bg=Reset mod=NONE
-style 2:78-78 fg=LightBlue bg=Reset mod=NONE
-style 3:1-1 fg=LightBlue bg=Reset mod=NONE
-style 3:78-78 fg=LightBlue bg=Reset mod=NONE
-style 4:1-1 fg=LightBlue bg=Reset mod=NONE
-style 4:78-78 fg=LightBlue bg=Reset mod=NONE
-style 5:1-1 fg=LightBlue bg=Reset mod=NONE
-style 5:78-78 fg=LightBlue bg=Reset mod=NONE
-style 6:1-1 fg=LightBlue bg=Reset mod=NONE
-style 6:78-78 fg=LightBlue bg=Reset mod=NONE
-style 7:1-1 fg=LightBlue bg=Reset mod=NONE
-style 7:30-34 fg=Reset bg=Reset mod=BOLD
-style 7:35-49 fg=Reset bg=Reset mod=DIM
-style 7:78-78 fg=LightBlue bg=Reset mod=NONE
-style 8:1-1 fg=LightBlue bg=Reset mod=NONE
-style 8:35-44 fg=Reset bg=Reset mod=DIM
-style 8:78-78 fg=LightBlue bg=Reset mod=NONE
-style 9:1-1 fg=LightBlue bg=Reset mod=NONE
-style 9:78-78 fg=LightBlue bg=Reset mod=NONE
-style 10:1-1 fg=LightBlue bg=Reset mod=NONE
-style 10:36-48 fg=Reset bg=Reset mod=DIM
-style 10:78-78 fg=LightBlue bg=Reset mod=NONE
-style 11:1-1 fg=LightBlue bg=Reset mod=NONE
-style 11:3-76 fg=Reset bg=Reset mod=DIM
-style 11:78-78 fg=LightBlue bg=Reset mod=NONE
-style 12:1-1 fg=LightBlue bg=Reset mod=NONE
-style 12:3-17 fg=Reset bg=Reset mod=DIM
-style 12:78-78 fg=LightBlue bg=Reset mod=NONE
-style 13:1-1 fg=LightBlue bg=Reset mod=NONE
-style 13:3-76 fg=Reset bg=Reset mod=DIM
-style 13:78-78 fg=LightBlue bg=Reset mod=NONE
-style 14:1-78 fg=LightBlue bg=Reset mod=NONE
+style 1:3-20 fg=LightBlue bg=Reset mod=BOLD
+style 6:30-34 fg=Reset bg=Reset mod=BOLD
+style 6:35-49 fg=Reset bg=Reset mod=DIM
+style 7:35-44 fg=Reset bg=Reset mod=DIM
+style 9:36-48 fg=Reset bg=Reset mod=DIM
+style 10:3-4 fg=LightBlue bg=Reset mod=NONE
+style 10:5-11 fg=LightBlue bg=Reset mod=BOLD
+style 10:12-76 fg=LightBlue bg=Reset mod=NONE
+style 11:3-4 fg=LightBlue bg=Reset mod=NONE
+style 11:5-19 fg=Reset bg=Reset mod=DIM
+style 11:75-76 fg=LightBlue bg=Reset mod=NONE
+style 12:3-76 fg=LightBlue bg=Reset mod=NONE
+style 13:3-14 fg=Reset bg=Reset mod=DIM
 style 15:2-77 fg=LightBlue bg=Reset mod=BOLD
 style 23:1-5 fg=LightBlue bg=Reset mod=BOLD
 style 23:6-11 fg=Reset bg=Reset mod=DIM
@@ -6930,7 +6782,7 @@ style 23:21-25 fg=Reset bg=Reset mod=DIM
 
 === chat: the fields panel leaves the input its rows 92x12 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                              read 0s ago
- ╭─ hello · 0 messages ───────────────────────────────────────────────────────────────────╮
+   hello · 0 messages
   ────────────────────────────────────────────────────────────────────────────────────────
   Detail
 
@@ -6938,8 +6790,8 @@ style 23:21-25 fg=Reset bg=Reset mod=DIM
   default bot   hello
   messages      0
   file          conversations/hello.jsonl
- │ ❯ Enter to type                                                                        │
- ╰────────────────────────────────────────────────────────────────────────────────────────╯
+   ❯ Enter to type
+
  d/Esc close   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
@@ -6952,14 +6804,9 @@ style 0:43-43 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:44-44 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:45-50 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:80-90 fg=Reset bg=Reset mod=DIM
-style 1:1-3 fg=LightBlue bg=Reset mod=NONE
-style 1:4-21 fg=LightBlue bg=Reset mod=BOLD
-style 1:22-90 fg=LightBlue bg=Reset mod=NONE
+style 1:3-20 fg=LightBlue bg=Reset mod=BOLD
 style 2:2-89 fg=LightBlue bg=Reset mod=BOLD
-style 9:1-1 fg=LightBlue bg=Reset mod=NONE
 style 9:3-17 fg=Reset bg=Reset mod=DIM
-style 9:90-90 fg=LightBlue bg=Reset mod=NONE
-style 10:1-90 fg=LightBlue bg=Reset mod=NONE
 style 11:1-5 fg=LightBlue bg=Reset mod=BOLD
 style 11:6-11 fg=Reset bg=Reset mod=DIM
 style 11:15-20 fg=LightBlue bg=Reset mod=BOLD
@@ -6973,8 +6820,8 @@ style 11:21-25 fg=Reset bg=Reset mod=DIM
   conversation  hello
   default bot   hello
   messages      0
- │ ❯ Enter to type                                                            │
- ╰────────────────────────────────────────────────────────────────────────────╯
+   ❯ Enter to type
+
  d/Esc close   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
@@ -6988,10 +6835,7 @@ style 0:44-44 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:45-50 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:2-77 fg=LightBlue bg=Reset mod=BOLD
-style 7:1-1 fg=LightBlue bg=Reset mod=NONE
 style 7:3-17 fg=Reset bg=Reset mod=DIM
-style 7:78-78 fg=LightBlue bg=Reset mod=NONE
-style 8:1-78 fg=LightBlue bg=Reset mod=NONE
 style 9:1-5 fg=LightBlue bg=Reset mod=BOLD
 style 9:6-11 fg=Reset bg=Reset mod=DIM
 style 9:15-20 fg=LightBlue bg=Reset mod=BOLD
@@ -6999,20 +6843,20 @@ style 9:21-25 fg=Reset bg=Reset mod=DIM
 
 === chat: the fields panel leaves the input its rows 80x24 ascii
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
- +- hello - 0 messages -------------------------------------------------------+
- |                                                                            |
- |                                                                            |
- |                                                                            |
- |                                                                            |
- |                                                                            |
- |                            hello - 0 bots ready                            |
- |                                 No run yet                                 |
- |                                                                            |
- |                   type + Enter   send to hello                             |
- | ----------------------------------------------------------------- hello -- |
- | > Enter to type                                                            |
- | -------------------------------------------------------------------------- |
- +----------------------------------------------------------------------------+
+   hello - 0 messages
+
+
+
+
+                              hello - 0 bots ready
+                                   No run yet
+
+                     type + Enter   send to hello
+   +- hello ----------------------------------------------------------------+
+   | > Enter to type                                                        |
+   +------------------------------------------------------------------------+
+     0 messages
+
   ----------------------------------------------------------------------------
   Detail
 
@@ -7033,41 +6877,19 @@ style 0:43-43 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:44-44 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:45-50 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:68-78 fg=Reset bg=Reset mod=DIM
-style 1:1-3 fg=LightBlue bg=Reset mod=NONE
-style 1:4-21 fg=LightBlue bg=Reset mod=BOLD
-style 1:22-78 fg=LightBlue bg=Reset mod=NONE
-style 2:1-1 fg=LightBlue bg=Reset mod=NONE
-style 2:78-78 fg=LightBlue bg=Reset mod=NONE
-style 3:1-1 fg=LightBlue bg=Reset mod=NONE
-style 3:78-78 fg=LightBlue bg=Reset mod=NONE
-style 4:1-1 fg=LightBlue bg=Reset mod=NONE
-style 4:78-78 fg=LightBlue bg=Reset mod=NONE
-style 5:1-1 fg=LightBlue bg=Reset mod=NONE
-style 5:78-78 fg=LightBlue bg=Reset mod=NONE
-style 6:1-1 fg=LightBlue bg=Reset mod=NONE
-style 6:78-78 fg=LightBlue bg=Reset mod=NONE
-style 7:1-1 fg=LightBlue bg=Reset mod=NONE
-style 7:30-34 fg=Reset bg=Reset mod=BOLD
-style 7:35-49 fg=Reset bg=Reset mod=DIM
-style 7:78-78 fg=LightBlue bg=Reset mod=NONE
-style 8:1-1 fg=LightBlue bg=Reset mod=NONE
-style 8:35-44 fg=Reset bg=Reset mod=DIM
-style 8:78-78 fg=LightBlue bg=Reset mod=NONE
-style 9:1-1 fg=LightBlue bg=Reset mod=NONE
-style 9:78-78 fg=LightBlue bg=Reset mod=NONE
-style 10:1-1 fg=LightBlue bg=Reset mod=NONE
-style 10:36-48 fg=Reset bg=Reset mod=DIM
-style 10:78-78 fg=LightBlue bg=Reset mod=NONE
-style 11:1-1 fg=LightBlue bg=Reset mod=NONE
-style 11:3-76 fg=Reset bg=Reset mod=DIM
-style 11:78-78 fg=LightBlue bg=Reset mod=NONE
-style 12:1-1 fg=LightBlue bg=Reset mod=NONE
-style 12:3-17 fg=Reset bg=Reset mod=DIM
-style 12:78-78 fg=LightBlue bg=Reset mod=NONE
-style 13:1-1 fg=LightBlue bg=Reset mod=NONE
-style 13:3-76 fg=Reset bg=Reset mod=DIM
-style 13:78-78 fg=LightBlue bg=Reset mod=NONE
-style 14:1-78 fg=LightBlue bg=Reset mod=NONE
+style 1:3-20 fg=LightBlue bg=Reset mod=BOLD
+style 6:30-34 fg=Reset bg=Reset mod=BOLD
+style 6:35-49 fg=Reset bg=Reset mod=DIM
+style 7:35-44 fg=Reset bg=Reset mod=DIM
+style 9:36-48 fg=Reset bg=Reset mod=DIM
+style 10:3-4 fg=LightBlue bg=Reset mod=NONE
+style 10:5-11 fg=LightBlue bg=Reset mod=BOLD
+style 10:12-76 fg=LightBlue bg=Reset mod=NONE
+style 11:3-4 fg=LightBlue bg=Reset mod=NONE
+style 11:5-19 fg=Reset bg=Reset mod=DIM
+style 11:75-76 fg=LightBlue bg=Reset mod=NONE
+style 12:3-76 fg=LightBlue bg=Reset mod=NONE
+style 13:3-14 fg=Reset bg=Reset mod=DIM
 style 15:2-77 fg=LightBlue bg=Reset mod=BOLD
 style 23:1-5 fg=LightBlue bg=Reset mod=BOLD
 style 23:6-11 fg=Reset bg=Reset mod=DIM
@@ -7076,16 +6898,16 @@ style 23:21-25 fg=Reset bg=Reset mod=DIM
 
 === chat: the menu docks above the input on a short body 92x12 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                              read 0s ago
- ╭────────────────────────────────────────────────────────────────────────────────────────╮
- │Commands                                                                         1 of 20│
- │                                                                                        │
- │/                                                                                       │
- │                                                                                        │
- │❯ run                bots run -- hello                                                  │
- │  stop               bots stop -- hello                                                 │
- │  pause              bots pause -- hello                                                │
- │ ❯ Enter to type                                                                        │
- ╰────────────────────────────────────────────────────────────────────────────────────────╯
+  ────────────────────────────────────────────────────────────────────────────────────────
+  Commands                                                                         1 of 20
+
+  /
+
+  ❯ run                bots run -- hello
+    stop               bots stop -- hello
+    pause              bots pause -- hello
+   ❯ Enter to type
+
  ↑↓ select   type to filter   Bksp delete   Enter select   Esc close   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
@@ -7098,32 +6920,14 @@ style 0:43-43 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:44-44 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:45-50 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:80-90 fg=Reset bg=Reset mod=DIM
-style 1:1-1 fg=Reset bg=Reset mod=DIM
 style 1:2-89 fg=LightBlue bg=Reset mod=BOLD
-style 1:90-90 fg=Reset bg=Reset mod=DIM
-style 2:1-1 fg=Reset bg=Reset mod=DIM
 style 2:2-9 fg=Reset bg=Reset mod=BOLD
-style 2:83-90 fg=Reset bg=Reset mod=DIM
-style 3:1-1 fg=Reset bg=Reset mod=DIM
-style 3:90-90 fg=Reset bg=Reset mod=DIM
-style 4:1-1 fg=Reset bg=Reset mod=DIM
-style 4:90-90 fg=Reset bg=Reset mod=DIM
-style 5:1-1 fg=Reset bg=Reset mod=DIM
-style 5:90-90 fg=Reset bg=Reset mod=DIM
-style 6:1-1 fg=Reset bg=Reset mod=DIM
+style 2:83-89 fg=Reset bg=Reset mod=DIM
 style 6:2-3 fg=Reset bg=Reset mod=BOLD
 style 6:23-39 fg=Reset bg=Reset mod=DIM
-style 6:90-90 fg=Reset bg=Reset mod=DIM
-style 7:1-1 fg=Reset bg=Reset mod=DIM
 style 7:23-40 fg=Reset bg=Reset mod=DIM
-style 7:90-90 fg=Reset bg=Reset mod=DIM
-style 8:1-1 fg=Reset bg=Reset mod=DIM
 style 8:23-41 fg=Reset bg=Reset mod=DIM
-style 8:90-90 fg=Reset bg=Reset mod=DIM
-style 9:1-1 fg=Reset bg=Reset mod=DIM
 style 9:3-17 fg=Reset bg=Reset mod=DIM
-style 9:90-90 fg=Reset bg=Reset mod=DIM
-style 10:1-90 fg=Reset bg=Reset mod=DIM
 style 11:1-2 fg=LightBlue bg=Reset mod=BOLD
 style 11:3-9 fg=Reset bg=Reset mod=DIM
 style 11:13-16 fg=LightBlue bg=Reset mod=BOLD
@@ -7139,14 +6943,14 @@ style 11:77-81 fg=Reset bg=Reset mod=DIM
 
 === chat: the menu docks above the input on a short body 80x10 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
- ╭────────────────────────────────────────────────────────────────────────────╮
- │Commands                                                             1 of 20│
- │                                                                            │
- │/                                                                           │
- │                                                                            │
- │❯ run                bots run -- hello                                      │
- │ ❯ Enter to type                                                            │
- ╰────────────────────────────────────────────────────────────────────────────╯
+  ────────────────────────────────────────────────────────────────────────────
+  Commands                                                             1 of 20
+
+  /
+
+  ❯ run                bots run -- hello
+   ❯ Enter to type
+
  ↑↓ select  type to filter  Bksp delete  Enter select  Esc close  Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
@@ -7159,26 +6963,12 @@ style 0:43-43 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:44-44 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:45-50 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:68-78 fg=Reset bg=Reset mod=DIM
-style 1:1-1 fg=Reset bg=Reset mod=DIM
 style 1:2-77 fg=LightBlue bg=Reset mod=BOLD
-style 1:78-78 fg=Reset bg=Reset mod=DIM
-style 2:1-1 fg=Reset bg=Reset mod=DIM
 style 2:2-9 fg=Reset bg=Reset mod=BOLD
-style 2:71-78 fg=Reset bg=Reset mod=DIM
-style 3:1-1 fg=Reset bg=Reset mod=DIM
-style 3:78-78 fg=Reset bg=Reset mod=DIM
-style 4:1-1 fg=Reset bg=Reset mod=DIM
-style 4:78-78 fg=Reset bg=Reset mod=DIM
-style 5:1-1 fg=Reset bg=Reset mod=DIM
-style 5:78-78 fg=Reset bg=Reset mod=DIM
-style 6:1-1 fg=Reset bg=Reset mod=DIM
+style 2:71-77 fg=Reset bg=Reset mod=DIM
 style 6:2-3 fg=Reset bg=Reset mod=BOLD
 style 6:23-39 fg=Reset bg=Reset mod=DIM
-style 6:78-78 fg=Reset bg=Reset mod=DIM
-style 7:1-1 fg=Reset bg=Reset mod=DIM
 style 7:3-17 fg=Reset bg=Reset mod=DIM
-style 7:78-78 fg=Reset bg=Reset mod=DIM
-style 8:1-78 fg=Reset bg=Reset mod=DIM
 style 9:1-2 fg=LightBlue bg=Reset mod=BOLD
 style 9:3-9 fg=Reset bg=Reset mod=DIM
 style 9:12-15 fg=LightBlue bg=Reset mod=BOLD
@@ -7194,16 +6984,16 @@ style 9:72-76 fg=Reset bg=Reset mod=DIM
 
 === chat: help docks above the input on a short body 92x12 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                              read 0s ago
- ╭────────────────────────────────────────────────────────────────────────────────────────╮
- │Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat                │
- │↑↓ scroll               Scroll the text one row up or down                              │
- │Enter type              Start typing a message to the bot                               │
- │/ commands              Open the command menu for the tab you are on                    │
- │? help                  Open this list of keys for the tab you are on                   │
- │b bot                   Choose which bot the chat talks to                              │
- │t title                 Rename the conversation on screen                               │
- │ ❯ Enter to type                                                                        │
- ╰────────────────────────────────────────────────────────────────────────────────────────╯
+  ────────────────────────────────────────────────────────────────────────────────────────
+  Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
+  ↑↓ scroll               Scroll the text one row up or down
+  Enter type              Start typing a message to the bot
+  / commands              Open the command menu for the tab you are on
+  ? help                  Open this list of keys for the tab you are on
+  b bot                   Choose which bot the chat talks to
+  t title                 Rename the conversation on screen
+   ❯ Enter to type
+
  ↑↓ scroll   Esc/? close   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
@@ -7216,27 +7006,8 @@ style 0:43-43 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:44-44 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:45-50 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:80-90 fg=Reset bg=Reset mod=DIM
-style 1:1-1 fg=Reset bg=Reset mod=DIM
 style 1:2-89 fg=LightBlue bg=Reset mod=BOLD
-style 1:90-90 fg=Reset bg=Reset mod=DIM
-style 2:1-1 fg=Reset bg=Reset mod=DIM
-style 2:90-90 fg=Reset bg=Reset mod=DIM
-style 3:1-1 fg=Reset bg=Reset mod=DIM
-style 3:90-90 fg=Reset bg=Reset mod=DIM
-style 4:1-1 fg=Reset bg=Reset mod=DIM
-style 4:90-90 fg=Reset bg=Reset mod=DIM
-style 5:1-1 fg=Reset bg=Reset mod=DIM
-style 5:90-90 fg=Reset bg=Reset mod=DIM
-style 6:1-1 fg=Reset bg=Reset mod=DIM
-style 6:90-90 fg=Reset bg=Reset mod=DIM
-style 7:1-1 fg=Reset bg=Reset mod=DIM
-style 7:90-90 fg=Reset bg=Reset mod=DIM
-style 8:1-1 fg=Reset bg=Reset mod=DIM
-style 8:90-90 fg=Reset bg=Reset mod=DIM
-style 9:1-1 fg=Reset bg=Reset mod=DIM
 style 9:3-17 fg=Reset bg=Reset mod=DIM
-style 9:90-90 fg=Reset bg=Reset mod=DIM
-style 10:1-90 fg=Reset bg=Reset mod=DIM
 style 11:1-2 fg=LightBlue bg=Reset mod=BOLD
 style 11:3-9 fg=Reset bg=Reset mod=DIM
 style 11:13-17 fg=LightBlue bg=Reset mod=BOLD
@@ -7246,14 +7017,14 @@ style 11:33-37 fg=Reset bg=Reset mod=DIM
 
 === chat: help docks above the input on a short body 80x10 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
- ╭────────────────────────────────────────────────────────────────────────────╮
- │Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat    │
- │↑↓ scroll               Scroll the text one row up or down                  │
- │Enter type              Start typing a message to the bot                   │
- │/ commands              Open the command menu for the tab you are on        │
- │? help                  Open this list of keys for the tab you are on       │
- │ ❯ Enter to type                                                            │
- ╰────────────────────────────────────────────────────────────────────────────╯
+  ────────────────────────────────────────────────────────────────────────────
+  Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
+  ↑↓ scroll               Scroll the text one row up or down
+  Enter type              Start typing a message to the bot
+  / commands              Open the command menu for the tab you are on
+  ? help                  Open this list of keys for the tab you are on
+   ❯ Enter to type
+
  ↑↓ scroll   Esc/? close   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
@@ -7266,23 +7037,8 @@ style 0:43-43 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:44-44 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:45-50 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:68-78 fg=Reset bg=Reset mod=DIM
-style 1:1-1 fg=Reset bg=Reset mod=DIM
 style 1:2-77 fg=LightBlue bg=Reset mod=BOLD
-style 1:78-78 fg=Reset bg=Reset mod=DIM
-style 2:1-1 fg=Reset bg=Reset mod=DIM
-style 2:78-78 fg=Reset bg=Reset mod=DIM
-style 3:1-1 fg=Reset bg=Reset mod=DIM
-style 3:78-78 fg=Reset bg=Reset mod=DIM
-style 4:1-1 fg=Reset bg=Reset mod=DIM
-style 4:78-78 fg=Reset bg=Reset mod=DIM
-style 5:1-1 fg=Reset bg=Reset mod=DIM
-style 5:78-78 fg=Reset bg=Reset mod=DIM
-style 6:1-1 fg=Reset bg=Reset mod=DIM
-style 6:78-78 fg=Reset bg=Reset mod=DIM
-style 7:1-1 fg=Reset bg=Reset mod=DIM
 style 7:3-17 fg=Reset bg=Reset mod=DIM
-style 7:78-78 fg=Reset bg=Reset mod=DIM
-style 8:1-78 fg=Reset bg=Reset mod=DIM
 style 9:1-2 fg=LightBlue bg=Reset mod=BOLD
 style 9:3-9 fg=Reset bg=Reset mod=DIM
 style 9:13-17 fg=LightBlue bg=Reset mod=BOLD

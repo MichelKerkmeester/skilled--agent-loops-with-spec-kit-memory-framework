@@ -285,24 +285,26 @@ fn draft_row(drawn: &[String]) -> usize {
         .expect("the composer draws the draft")
 }
 
-/// In a body of eight rows or more the composer sits between two rules, the top one naming the
-/// bot at its right end.
+/// In a body of nine rows or more the composer sits in a rounded frame whose top edge names the
+/// bot after its corner. The frame stands in the pane's text columns, so the draft's prompt stands
+/// two cells in from the frame's side.
 #[test]
-fn ui_25_the_composer_sits_between_two_rules_titled_with_the_bot() {
+fn ui_25_the_composer_sits_in_a_rounded_frame_titled_with_the_bot() {
     let state = composer_state(80, 24);
     let drawn = draw_frame(&state, 80, 24, Options::default());
     let row = draft_row(&drawn);
     assert!(
-        in_pane(&drawn[row]).starts_with(" \u{276f} zq7"),
-        "the composer row does not start with the prompt: {:?}",
+        drawn[row].starts_with("   \u{2502} \u{276f} zq7"),
+        "the composer row does not start with the frame's side and the prompt: {:?}",
         drawn[row]
     );
-    // The composer keeps the pane's padding column at each side, so the rule spans the text and
-    // names the bot in its last cells rather than its first ones.
-    let top = format!(" {} hello \u{2500}\u{2500}", "\u{2500}".repeat(65));
-    assert_eq!(in_pane(&drawn[row - 1]), top, "the top rule");
-    let bottom = format!(" {}", "\u{2500}".repeat(74));
-    assert_eq!(in_pane(&drawn[row + 1]), bottom, "the bottom rule");
+    let top = format!(
+        "   \u{256d}\u{2500} hello {}\u{256e}",
+        "\u{2500}".repeat(64)
+    );
+    assert_eq!(drawn[row - 1].trim_end(), top, "the top edge");
+    let bottom = format!("   \u{2570}{}\u{256f}", "\u{2500}".repeat(72));
+    assert_eq!(drawn[row + 1].trim_end(), bottom, "the bottom edge");
 
     // Under --ascii the same three rows draw with the fallback glyph and no byte at or above 0x80.
     let ascii = Options {
@@ -312,12 +314,8 @@ fn ui_25_the_composer_sits_between_two_rules_titled_with_the_bot() {
     let drawn = draw_frame(&state, 80, 24, ascii);
     let row = draft_row(&drawn);
     assert!(
-        drawn[row - 1]
-            .trim_end()
-            .trim_end_matches('|')
-            .trim_end()
-            .ends_with(" hello --"),
-        "the ascii top rule: {:?}",
+        drawn[row - 1].trim().starts_with("+- hello -") && drawn[row - 1].trim().ends_with('+'),
+        "the ascii top edge: {:?}",
         drawn[row - 1]
     );
     for line in &drawn[row - 1..=row + 1] {
@@ -327,27 +325,27 @@ fn ui_25_the_composer_sits_between_two_rules_titled_with_the_bot() {
         );
     }
 
-    // A body of four rows keeps the bare row and draws no rule.
+    // A body of four rows keeps the bare row and draws no frame.
     let state = composer_state(24, 8);
     let drawn = draw_frame(&state, 24, 8, Options::default());
     let row = draft_row(&drawn);
     assert!(
-        in_pane(&drawn[row]).starts_with(" \u{276f} zq7"),
+        drawn[row].starts_with("   \u{276f} zq7"),
         "the short body does not keep the bare composer row: {:?}",
         drawn[row]
     );
 }
 
-/// The composer's rules start at a body of nine rows, so a body of eight keeps the bare row.
+/// The composer's frame starts at a body of nine rows, so a body of eight keeps the bare row.
 #[test]
-fn ui_25_the_rules_start_at_a_body_of_nine_rows() {
-    // The body is the terminal's rows less the two strips and the pane's two rules.
+fn ui_25_the_frame_starts_at_a_body_of_nine_rows() {
+    // The body is the terminal's rows less the two strips and the pane's top and bottom rows.
     let state = composer_state(80, 12);
     assert_eq!(state.body_rows(), 8, "80x12 leaves a body of eight rows");
     let drawn = draw_frame(&state, 80, 12, Options::default());
     let row = draft_row(&drawn);
     assert!(
-        in_pane(&drawn[row]).starts_with(" \u{276f} zq7"),
+        drawn[row].starts_with("   \u{276f} zq7"),
         "a body of eight rows does not keep the bare composer row: {:?}",
         drawn[row]
     );
@@ -357,13 +355,13 @@ fn ui_25_the_rules_start_at_a_body_of_nine_rows() {
     let drawn = draw_frame(&state, 80, 13, Options::default());
     let row = draft_row(&drawn);
     assert!(
-        in_pane(&drawn[row]).starts_with(" \u{276f} zq7"),
+        drawn[row].starts_with("   \u{2502} \u{276f} zq7"),
         "a body of nine rows does not frame the composer: {:?}",
         drawn[row]
     );
     assert!(
-        in_pane(&drawn[row - 1]).ends_with(" hello \u{2500}\u{2500}"),
-        "the row above the composer is not the titled top rule: {:?}",
+        drawn[row - 1].trim().starts_with("\u{256d}\u{2500} hello "),
+        "the row above the composer is not the titled top edge: {:?}",
         drawn[row - 1]
     );
 }
@@ -383,7 +381,7 @@ fn io_32_f113_a_one_row_body_draws_no_pane_title() {
         "the pane draws its transcript, not the composer's typing state"
     );
 
-    // The composer stands on the last text row inside the pane, above its bottom rule.
+    // The composer stands on the last text row of the pane.
     let drawn = draw_frame(&state, 24, 8, Options::default());
     let body = &drawn[5];
     assert!(
@@ -401,8 +399,8 @@ fn io_32_f113_a_one_row_body_draws_no_pane_title() {
     state.size = Size { cols: 80, rows: 8 };
     let drawn = draw_frame(&state, 80, 8, Options::default());
     assert_eq!(
-        in_pane(&drawn[5]),
-        " \u{276f} Enter to type",
+        drawn[5].trim_end(),
+        "   \u{276f} Enter to type",
         "the composer's row keeps a cell of the pane title beside it"
     );
 }
@@ -1293,9 +1291,6 @@ fn vr_08_first_run_names_the_next_command() {
 
 // The approval, question, command menu and help panels dock under one bold rule with no box.
 
-/// The mark a bot's reply opens with.
-const REPLY_MARK: char = '\u{2022}';
-
 /// The glyph that hangs a command under the check it closes.
 const NESTED: char = '\u{23bf}';
 
@@ -1306,15 +1301,17 @@ const FOCUS: char = '\u{276f}';
 const PANE_CORNERS: [char; 4] = ['\u{256d}', '\u{256e}', '\u{2570}', '\u{256f}'];
 const PANE_SIDE: char = '\u{2502}';
 
-/// The glyphs the redesign draws, each with the stand-in an ASCII terminal draws instead.
-const STAND_INS: [(char, char); 8] = [
+/// The glyphs the redesign draws, each with the stand-in an ASCII terminal draws instead. The
+/// reply's dot is left out: it is the needs-you mark's glyph too, with another stand-in, so a cell's
+/// symbol alone cannot name which of the two stand-ins it owes. The gallery proves each key's
+/// stand-in reaches a cell.
+const STAND_INS: [(char, char); 7] = [
     (FOCUS, '>'),
     (PANE_CORNERS[0], '+'),
     (PANE_CORNERS[1], '+'),
     (PANE_CORNERS[2], '+'),
     (PANE_CORNERS[3], '+'),
     (PANE_SIDE, '|'),
-    (REPLY_MARK, '+'),
     (NESTED, '\\'),
 ];
 

@@ -87,9 +87,10 @@ impl Body {
     }
 }
 
-/// The chat composer's rows and, in a tall body, the two rules that frame them.
+/// The chat composer's rows and, in a tall body, the frame around them and the status line under
+/// it.
 pub struct Composer {
-    /// The rule above the composer, titled with the bot id, drawn only in a tall body.
+    /// The frame's top edge, titled with the bot id, drawn only in a tall body.
     pub top: Option<Line<'static>>,
     /// The composer's own rows.
     pub lines: Vec<Line<'static>>,
@@ -97,8 +98,18 @@ pub struct Composer {
     pub caret_row: usize,
     /// The column the caret sits at on its row, one cell per display cell before it.
     pub caret: usize,
-    /// The rule below the composer, drawn only in a tall body.
+    /// The frame's bottom edge, drawn only in a tall body.
     pub bottom: Option<Line<'static>>,
+    /// The status line under the frame, drawn only with the frame.
+    pub status: Option<Line<'static>>,
+}
+
+impl Composer {
+    /// The rows the composer takes under its own text rows where it draws its frame: the bottom
+    /// edge and the status line under it when it has one.
+    pub fn rows_under(&self) -> usize {
+        usize::from(self.bottom.is_some()) + usize::from(self.status.is_some())
+    }
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -219,7 +230,7 @@ fn link_cells(frame: &mut Frame, rect: Rect, look: &Look) {
     }
 }
 
-/// Draws one pane body and returns the number of list lines it built.
+/// Draws one pane body inside its rule and returns the number of list lines it built.
 ///
 /// The composer keeps the body's last row at every height, so the rows above it give way to it.
 /// A caret names the cell the terminal cursor sits on, inside the composer's own rows.
@@ -232,6 +243,38 @@ pub fn paint(
     caret: bool,
     focused: bool,
 ) -> usize {
+    paint_framed(frame, area, look, body, composer, caret, focused, true)
+}
+
+/// Draws one pane body open on the page, with its caption on the pane's first row and no rule
+/// around it, and returns the number of list lines it built.
+///
+/// The text keeps the rectangle a ruled pane gives it, so every row and column the keys and the
+/// clicks measure stays where it was and only the rule's cells stand empty.
+pub fn paint_open(
+    frame: &mut Frame,
+    area: Rect,
+    look: &Look,
+    body: Body,
+    composer: Option<Composer>,
+    caret: bool,
+    focused: bool,
+) -> usize {
+    paint_framed(frame, area, look, body, composer, caret, focused, false)
+}
+
+/// Draws one pane body, inside its rule when `ruled` and open on the page otherwise.
+#[allow(clippy::too_many_arguments)]
+fn paint_framed(
+    frame: &mut Frame,
+    area: Rect,
+    look: &Look,
+    body: Body,
+    composer: Option<Composer>,
+    caret: bool,
+    focused: bool,
+    ruled: bool,
+) -> usize {
     let Body {
         title,
         lines,
@@ -243,7 +286,7 @@ pub fn paint(
     // The composer and the list share the text rows inside the pane's rule.
     let inner = g.list;
     let has_composer = composer.is_some();
-    // A framed composer takes its own rows and the two rules around them.
+    // A framed composer takes its own rows, the frame's two edges and the status line under it.
     let framed = composer
         .as_ref()
         .is_some_and(|composer| composer.top.is_some());
@@ -251,15 +294,17 @@ pub fn paint(
         .as_ref()
         .map_or(0, |composer| composer.lines.len())
         .max(1);
-    // A pane a docked panel left too short for the rules draws the composer's rows alone, so no
-    // rule and no row of it lands above the pane, on the top bar.
-    let framed = framed && usize::from(inner.height) >= rows + 2;
+    let under = composer.as_ref().map_or(0, Composer::rows_under);
+    // A pane a docked panel left too short for the frame draws the composer's rows alone, so no
+    // edge and no row of it lands above the pane, on the top bar.
+    let framed = framed && usize::from(inner.height) >= rows + 1 + under;
+    let under = if framed { under } else { 0 };
     let rows = rows.min(usize::from(inner.height).max(1));
-    let taken = rows + if framed { 2 } else { 0 };
+    let taken = rows + if framed { 1 + under } else { 0 };
     let composer_row = inner
         .y
         .saturating_add(inner.height.saturating_sub(1))
-        .saturating_sub(u16::from(framed));
+        .saturating_sub(u16::try_from(under).unwrap_or(u16::MAX));
     let mut list = list_rect(area, kind, true);
     if has_composer {
         list.height = list
@@ -269,7 +314,21 @@ pub fn paint(
     // Each pane stands on the page in its own thin rule with its title on the top edge, and the
     // pane that holds the keys draws its rule in the accent.
     // A pane a docked panel left with no text row draws no rule, so two edges never stack empty.
-    if g.frame.height >= crate::layout::pane::RULED_FROM_ROWS {
+    if !ruled {
+        // An open pane names itself on its first row in the text's own columns, where its rule's
+        // title stood, so the caption costs the transcript no row.
+        if g.frame.height >= crate::layout::pane::RULED_FROM_ROWS {
+            let caption = crate::components::rule::caption_line(
+                usize::from(g.list.width),
+                &title,
+                focused,
+                look,
+            );
+            frame
+                .buffer_mut()
+                .set_line(g.list.x, g.frame.y, &caption, g.list.width);
+        }
+    } else if g.frame.height >= crate::layout::pane::RULED_FROM_ROWS {
         crate::components::rule::draw(frame, g.frame, &title, focused, look);
     }
     if let Some(detail_frame) = g.detail_frame {
@@ -360,6 +419,7 @@ pub fn paint(
             caret_row,
             caret: column,
             bottom,
+            status,
         } = composer;
         let height = u16::try_from(rows).unwrap_or(u16::MAX).max(1);
         // Rows that do not fit the pane are the ones above the caret's, so the caret stays drawn.
@@ -381,6 +441,12 @@ pub fn paint(
             frame.render_widget(
                 Paragraph::new(bottom),
                 Rect::new(g.list.x, composer_row.saturating_add(1), g.list.width, 1),
+            );
+        }
+        if let Some(status) = status.filter(|_| framed) {
+            frame.render_widget(
+                Paragraph::new(status),
+                Rect::new(g.list.x, composer_row.saturating_add(2), g.list.width, 1),
             );
         }
         // A caret with no cell of its own stays hidden, so it never lands on another pane's row.
@@ -663,6 +729,7 @@ mod tests {
             caret_row: 0,
             caret: 0,
             bottom: None,
+            status: None,
         };
         terminal
             .draw(|frame| {
@@ -701,6 +768,7 @@ mod tests {
             caret_row: 3,
             caret: 5,
             bottom: Some(Line::from("bottom rule")),
+            status: None,
         };
         terminal
             .draw(|frame| {

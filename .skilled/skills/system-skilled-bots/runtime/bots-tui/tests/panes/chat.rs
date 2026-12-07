@@ -26,7 +26,7 @@ fn chat_body_draws_the_first_message() {
             "the body draws the first turn's facts at {cols}x{rows}: {body}"
         );
         assert!(
-            body.contains("\u{276f} what changed on main since yesterday?"),
+            body.contains("\u{258e} what changed on main since yesterday?"),
             "the body draws the first message at {cols}x{rows}: {body}"
         );
         assert!(

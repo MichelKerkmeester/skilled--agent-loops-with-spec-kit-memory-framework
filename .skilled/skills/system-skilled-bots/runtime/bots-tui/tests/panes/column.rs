@@ -43,16 +43,14 @@ fn from_107_columns_the_compact_column_draws() {
     for cols in [107u16, 120, 131] {
         let state = landed(cols, 30);
         let drawn = draw_frame(&state, cols, 30, Options::default());
-        let corner: String = drawn[1].chars().skip(1).take(6).collect();
-        assert_eq!(
-            corner, "\u{256d}\u{2500}\u{2500}\u{2500}\u{2500}\u{256e}",
-            "{cols}: {drawn:#?}"
-        );
+        // The column draws no box: its first row is blank up to the thin rule at its right edge.
+        let top: String = drawn[1].chars().skip(1).take(6).collect();
+        assert_eq!(top, "     \u{2502}", "{cols}: {drawn:#?}");
         let first: String = drawn[2].chars().skip(1).take(6).collect();
         // The bot the main pane shows takes the bracketed tile where the tier draws no band.
-        assert_eq!(first, "\u{2502}[H]\u{25cf}\u{2502}", "{cols}: {drawn:#?}");
+        assert_eq!(first, " [H]\u{25cf}\u{2502}", "{cols}: {drawn:#?}");
         let second: String = drawn[3].chars().skip(1).take(6).collect();
-        assert_eq!(second, "\u{2502} D \u{25cf}\u{2502}", "{cols}: {drawn:#?}");
+        assert_eq!(second, "  D \u{25cf}\u{2502}", "{cols}: {drawn:#?}");
         // The detail pane still stands beside the list, so the column costs no detail.
         assert!(
             drawn[1].contains(" hello \u{b7} 1 needs you "),
@@ -84,7 +82,12 @@ fn every_defined_bot_is_listed_and_a_new_one_stands_last() {
     land(&mut state, Payload::Status(status_defining_a_new_bot()));
     let drawn = draw_frame(&state, 140, 40, Options::default());
     assert!(drawn[1].contains(" Bots 5 "), "{drawn:#?}");
-    let column: Vec<String> = drawn.iter().map(|row| in_pane(row)).collect();
+    // The column's own cells, past the body's margin and the blank a box's side once took, up to
+    // its thin rule.
+    let column: Vec<String> = drawn
+        .iter()
+        .map(|row| row.chars().skip(2).take(28).collect())
+        .collect();
     let row_of = |bot: &str| {
         column
             .iter()
@@ -103,7 +106,7 @@ fn every_defined_bot_is_listed_and_a_new_one_stands_last() {
         "the new bot has no idle mark: {column:#?}"
     );
     assert!(
-        drawn.iter().any(|row| in_pane(row).contains("No run yet")),
+        column.iter().any(|row| row.contains("No run yet")),
         "{drawn:#?}"
     );
 }

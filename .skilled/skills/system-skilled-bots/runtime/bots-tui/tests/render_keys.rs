@@ -171,20 +171,16 @@ fn inbox_with_item() -> State {
 }
 
 /// The shell bands at 80x24, the rows the panes do not own: the tab strip with the read age at its
-/// right end, the pane's top and bottom rules, and the status bar of keys.
+/// right end, the blank rows the open chat pane leaves where a box's edges stood, and the status
+/// bar of keys.
 const SHELL_80X24: [(usize, &str); 4] = [
     (
         0,
         " bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago",
     ),
-    (
-        1,
-        " ╭────────────────────────────────────────────────────────────────────────────╮",
-    ),
-    (
-        22,
-        " ╰────────────────────────────────────────────────────────────────────────────╯",
-    ),
+    // The chat pane stands open on the page, so the rows its box once took stay blank.
+    (1, ""),
+    (22, ""),
     (
         23,
         " Alt+1..4 tabs  ↑↓ scroll  Enter type  / commands  ? help  b bot  Ctrl+D exit",
@@ -198,14 +194,10 @@ const SHELL_120X40: [(usize, &str); 4] = [
         0,
         " bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                          read 0s ago",
     ),
-    (
-        1,
-        " ╭────╮ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮",
-    ),
-    (
-        38,
-        " ╰────╯ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯",
-    ),
+    // The compact column stands behind its one thin rule and the chat pane stands open, so the
+    // rows their boxes once took draw the rule alone.
+    (1, "      │"),
+    (38, "      │"),
     (
         39,
         " Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit",
@@ -4597,8 +4589,8 @@ fn tx_26_a_chat_failure_draws_on_the_notice_row() {
         });
         let frame = draw(&send, cols, 24);
         let notice = above_composer(&frame);
-        assert!(frame[notice].contains("Enter send again"), "{cols}");
-        let (column, row) = cell_of(&frame, notice, "Enter send again");
+        assert!(frame[notice].contains("Enter sends it again"), "{cols}");
+        let (column, row) = cell_of(&frame, notice, "Enter sends it again");
         click(&mut send, column, row);
         assert!(
             send.chat_view.sending.is_some(),

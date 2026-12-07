@@ -99,7 +99,7 @@ pub const COMPOSER_FRAMED_ROWS: usize = 9;
 pub const CHAT_ASK_ROWS: usize = 28;
 
 /// The rows the composer grows to at most, read by the key logic to size the transcript window.
-pub const COMPOSER_MAX_ROWS: usize = 5;
+pub const COMPOSER_MAX_ROWS: usize = 6;
 
 /// The columns one help label holds, read by the key logic to fit the labels into a row.
 pub const HELP_CELL: usize = 24;

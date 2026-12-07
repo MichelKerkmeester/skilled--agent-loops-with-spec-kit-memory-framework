@@ -13,7 +13,7 @@ use ratatui::layout::Rect;
 use ratatui::Frame;
 
 use crate::components::first_run::first_run_body;
-use crate::components::pane_frame::paint;
+use crate::components::pane_frame::{paint, paint_open};
 use crate::ids::Tab;
 use crate::screens::activity::activity_pane;
 use crate::screens::chat::chat_pane;
@@ -55,5 +55,11 @@ pub fn draw(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) -> usiz
         && state.palette.is_none()
         && state.help.is_none()
         && state.themes.is_none();
-    paint(frame, area, look, body, composer, caret, focused)
+    // The chat reads as one open page of turns, so its pane draws no box, while the list tabs keep
+    // the rule that sets their rows apart.
+    if state.active_tab == Tab::Chat {
+        paint_open(frame, area, look, body, composer, caret, focused)
+    } else {
+        paint(frame, area, look, body, composer, caret, focused)
+    }
 }

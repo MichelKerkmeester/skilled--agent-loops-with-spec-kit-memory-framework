@@ -58,9 +58,10 @@ use bots_tui::style::sheet::SHEET;
 /// The state count of each component, alphabetical, so a component cannot lose a state unnoticed.
 ///
 /// A component is a file under `src/components`, named without its `.rs`, and its count is the
-/// number of gallery entries it holds. The counts add up to the library's 151 states.
-const STATES: [(&str, usize); 34] = [
+/// number of gallery entries it holds. The counts add up to the library's 159 states.
+const STATES: [(&str, usize); 35] = [
     ("activity_row", 12),
+    ("chat_status", 3),
     ("composer", 7),
     ("detail_block", 6),
     ("empty_state", 8),
@@ -78,7 +79,7 @@ const STATES: [(&str, usize); 34] = [
     ("palette_confirm", 2),
     ("palette_panel", 5),
     ("panel", 4),
-    ("pane_frame", 3),
+    ("pane_frame", 4),
     ("pane_title", 3),
     ("picker_row", 4),
     ("routine_row", 2),
@@ -320,7 +321,7 @@ fn every_ink() -> [Line<Colour, Inks>; 21] {
 }
 
 /// Every role line of the sheet, destructured so a role the sheet gains fails to compile here.
-fn every_role() -> [Line<Role, Roles>; 57] {
+fn every_role() -> [Line<Role, Roles>; 60] {
     let Roles {
         app_title,
         flag_failed,
@@ -355,6 +356,9 @@ fn every_role() -> [Line<Role, Roles>; 57] {
         mark_recurring,
         mark_unknown,
         turn_text,
+        turn_failed,
+        composer_frame,
+        turn_bar,
         composer,
         composer_rule,
         composer_rule_typing,
@@ -380,7 +384,7 @@ fn every_role() -> [Line<Role, Roles>; 57] {
         code_added,
         code_removed,
     } = SHEET.roles;
-    let lines: [Line<Role, Roles>; 57] = [
+    let lines: [Line<Role, Roles>; 60] = [
         ("app_title", app_title, |roles| &mut roles.app_title),
         ("flag_failed", flag_failed, |roles| &mut roles.flag_failed),
         ("flag_stale", flag_stale, |roles| &mut roles.flag_stale),
@@ -438,6 +442,11 @@ fn every_role() -> [Line<Role, Roles>; 57] {
             &mut roles.mark_unknown
         }),
         ("turn_text", turn_text, |roles| &mut roles.turn_text),
+        ("turn_failed", turn_failed, |roles| &mut roles.turn_failed),
+        ("composer_frame", composer_frame, |roles| {
+            &mut roles.composer_frame
+        }),
+        ("turn_bar", turn_bar, |roles| &mut roles.turn_bar),
         ("composer", composer, |roles| &mut roles.composer),
         ("composer_rule", composer_rule, |roles| {
             &mut roles.composer_rule
@@ -484,7 +493,7 @@ fn every_role() -> [Line<Role, Roles>; 57] {
 }
 
 /// Every glyph line of the sheet, destructured so a glyph the sheet gains fails to compile here.
-fn every_glyph() -> [Line<Glyph, Glyphs>; 29] {
+fn every_glyph() -> [Line<Glyph, Glyphs>; 31] {
     let Glyphs {
         needs_you,
         working,
@@ -515,8 +524,10 @@ fn every_glyph() -> [Line<Glyph, Glyphs>; 29] {
         corner_top_right,
         corner_bottom_left,
         corner_bottom_right,
+        bot,
+        branch,
     } = SHEET.glyphs;
-    let lines: [Line<Glyph, Glyphs>; 29] = [
+    let lines: [Line<Glyph, Glyphs>; 31] = [
         ("needs_you", needs_you, |glyphs| &mut glyphs.needs_you),
         ("working", working, |glyphs| &mut glyphs.working),
         ("scheduled", scheduled, |glyphs| &mut glyphs.scheduled),
@@ -558,6 +569,8 @@ fn every_glyph() -> [Line<Glyph, Glyphs>; 29] {
         ("corner_bottom_right", corner_bottom_right, |glyphs| {
             &mut glyphs.corner_bottom_right
         }),
+        ("bot", bot, |glyphs| &mut glyphs.bot),
+        ("branch", branch, |glyphs| &mut glyphs.branch),
     ];
     pick_reaches(&lines, SHEET.glyphs);
     lines
@@ -1097,7 +1110,7 @@ fn composer_surroundings_keep_their_order_and_the_cursor_in_the_composer() {
                 );
                 if framed {
                     assert!(
-                        drawn.rows[want - 1].contains("chat ref"),
+                        drawn.rows[want - 1].contains("bots-ui: chat"),
                         "notice above the queued line at {cols}x{rows}:\n{}",
                         drawn.rows.join("\n")
                     );
@@ -1107,7 +1120,7 @@ fn composer_surroundings_keep_their_order_and_the_cursor_in_the_composer() {
                 let at = drawn
                     .rows
                     .iter()
-                    .position(|row| row.contains("chat ref"))
+                    .position(|row| row.contains("bots-ui: chat"))
                     .unwrap_or_else(|| {
                         panic!("no notice at {cols}x{rows}:\n{}", drawn.rows.join("\n"))
                     });

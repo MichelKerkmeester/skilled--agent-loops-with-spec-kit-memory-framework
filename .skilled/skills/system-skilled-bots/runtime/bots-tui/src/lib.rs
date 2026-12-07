@@ -122,6 +122,8 @@ pub struct Args {
     /// Draw the working mark still and keep the loop on its one-second clock, for a slow link or a
     /// screen reader, where each spinner step is a redraw.
     pub no_motion: bool,
+    /// Draw the Nerd Font icons. The font is never detected, so only the flag turns them on.
+    pub nerd_font: bool,
     /// The theme the screen opens in.
     pub theme: ThemeName,
     /// Print the version line and leave.
@@ -149,6 +151,8 @@ pub struct Options {
     pub ground: Ground,
     /// The working mark stands still and the loop never ticks faster for it.
     pub no_motion: bool,
+    /// The terminal has a Nerd Font, so the marks that carry an icon draw it.
+    pub nerd_font: bool,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -168,6 +172,7 @@ impl Args {
             theme: self.theme,
             ground: Ground::default(),
             no_motion: self.no_motion,
+            nerd_font: self.nerd_font,
         }
     }
 
@@ -320,6 +325,7 @@ pub fn parse_args(argv: &[String]) -> Result<Args, String> {
             "--mono" => args.mono = true,
             "--ascii" => args.ascii = true,
             "--no-motion" => args.no_motion = true,
+            "--nerd-font" => args.nerd_font = true,
             "--bell" => args.bell = true,
             "--bell-failed" => {
                 args.bell = true;
@@ -572,7 +578,7 @@ pub fn main_with_env(argv: &[String], env: &Env) -> i32 {
         Err(message) => {
             eprintln!("bots-ui: {message}");
             eprintln!(
-                "usage: bots-ui --repo <path> --skilled-tree <path> [--mono] [--ascii] [--bell] [--bell-failed] [--no-mouse] [--no-motion] [--theme system|dark|light|mono] | --version"
+                "usage: bots-ui --repo <path> --skilled-tree <path> [--mono] [--ascii] [--bell] [--bell-failed] [--no-mouse] [--no-motion] [--nerd-font] [--theme system|dark|light|mono] | --version"
             );
             2
         }
@@ -652,6 +658,26 @@ mod args {
         let options = parsed.options();
         assert!(options.ascii);
         assert!(style::Theme::new(&options).ascii);
+    }
+
+    /// `--nerd-font` turns the icon tier on and reaches the theme, and a screen without the flag
+    /// keeps the icons off.
+    #[test]
+    fn nerd_font_flag_turns_the_icons_on() {
+        let parsed = parse_args(&strings(&[
+            "--repo",
+            "/r",
+            "--skilled-tree",
+            "/s",
+            "--nerd-font",
+        ]))
+        .expect("the flags parse");
+        let options = parsed.options();
+        assert!(options.nerd_font);
+        assert!(style::Theme::new(&options).nerd_font);
+        let plain = parse_args(&strings(&["--repo", "/r", "--skilled-tree", "/s"]))
+            .expect("the flags parse");
+        assert!(!plain.options().nerd_font);
     }
 
     #[test]

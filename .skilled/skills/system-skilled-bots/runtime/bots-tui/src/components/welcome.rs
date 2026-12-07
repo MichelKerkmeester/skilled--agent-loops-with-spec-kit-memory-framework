@@ -226,7 +226,7 @@ fn heading(state: &State, look: &Look, form: &Form) -> Vec<Vec<(String, Kind)>> 
         ],
         Form::Loading(bot) => vec![
             vec![
-                (printable(&bot_name(state, bot)), Kind::Strong),
+                (named(look, &bot_name(state, bot)), Kind::Strong),
                 (count, Kind::Quiet),
             ],
             vec![("Loading the conversation.".to_string(), Kind::Quiet)],
@@ -240,11 +240,22 @@ fn heading(state: &State, look: &Look, form: &Form) -> Vec<Vec<(String, Kind)>> 
         }
         Form::Ready(bot) => vec![
             vec![
-                (printable(&bot_name(state, bot)), Kind::Strong),
+                (named(look, &bot_name(state, bot)), Kind::Strong),
                 (count, Kind::Quiet),
             ],
             last_run(state, bot),
         ],
+    }
+}
+
+/// The bot's name as the heading draws it: after the bot's icon and two blanks under the Nerd
+/// Font, alone without it, since the bot's mark is an icon and nothing else.
+fn named(look: &Look, name: &str) -> String {
+    let icon = look.glyph(|glyphs| glyphs.bot);
+    if icon.is_empty() {
+        printable(name)
+    } else {
+        format!("{icon}  {}", printable(name))
     }
 }
 
@@ -356,6 +367,28 @@ mod tests {
             .expect("the tab line");
         assert_eq!(tabs.1.len(), 3);
         assert!(text.iter().any(|row| row.contains("click")), "{text:?}");
+    }
+
+    /// Under the Nerd Font the empty chat's heading opens on the bot's icon, and without the font
+    /// it opens on the bot's name alone.
+    #[test]
+    fn the_heading_opens_on_the_bot_icon_under_the_nerd_font() {
+        let state = State::default();
+        let plain = Look::new(&SHEET, Tier::C256, false, false);
+        let heading = |look: &Look| {
+            welcome_rows(&state, look, &Form::Ready("hello".to_string()), 60, 12)
+                .iter()
+                .map(|(line, _)| words(line).trim().to_string())
+                .find(|row| row.contains("hello"))
+                .expect("the heading names the bot")
+        };
+        assert!(
+            heading(&plain).starts_with("hello · "),
+            "{}",
+            heading(&plain)
+        );
+        let font = heading(&plain.with_nerd_font(true));
+        assert!(font.starts_with("\u{f06a9}  hello · "), "{font}");
     }
 
     /// Two rows fold the block to one line, `? help`, which opens help.

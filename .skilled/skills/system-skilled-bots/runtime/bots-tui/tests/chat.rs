@@ -98,11 +98,11 @@ fn body_lines(state: &State, look: &Look) -> Vec<Line<'static>> {
     chat_pane(state, look, body_rect(state)).0.lines
 }
 
-/// The first line of the operator's turn, as the pane draws it.
+/// The first line of the operator's turn, as the pane draws it behind its bar.
 fn turn_line(state: &State, look: &Look) -> Line<'static> {
     body_lines(state, look)
         .into_iter()
-        .find(|line| words(line).starts_with("\u{276f} "))
+        .find(|line| words(line).starts_with("\u{258e} "))
         .expect("the operator's turn is drawn")
 }
 
@@ -142,13 +142,13 @@ fn ten_turns() -> Transcript {
     }
 }
 
-/// The row the composer's top rule draws, which names the bot at its right end.
+/// The row the input frame's top edge draws, which names the bot after its corner.
 fn top_rule_row(frame: &[String]) -> usize {
-    let tail = format!(" {} \u{2500}\u{2500}", support::HELLO);
+    let head = format!("\u{256d}\u{2500} {} ", support::HELLO);
     frame
         .iter()
-        .position(|row| support::inner(row).ends_with(tail.trim_start()))
-        .expect("the composer's top rule is drawn")
+        .position(|row| support::inner(row).starts_with(&head))
+        .expect("the input frame's top edge is drawn")
 }
 
 /// The last row above the composer's block that draws something inside the pane, which is the
@@ -175,7 +175,7 @@ fn pane_row(state: &State, frame: &[String], row: usize) -> String {
 }
 
 /// The operator's turn is plain text on the page at every tier and under mono: no cell of the
-/// turn carries a background, so the prompt mark alone names it. A band that came back at a rich
+/// turn carries a background, so the bar alone names it. A band that came back at a rich
 /// tier would pass a case that read the words alone.
 #[test]
 fn vr_09_operator_turn_is_plain_text_on_the_page() {
@@ -202,7 +202,7 @@ fn vr_09_reply_metadata_is_one_muted_line_after_the_text() {
     let lines = body_lines(&state, &look);
     let reply = lines
         .iter()
-        .position(|line| words(line).starts_with("\u{2022} "))
+        .position(|line| words(line).starts_with("\u{25cf} "))
         .expect("the reply is drawn");
     let facts = lines.get(reply + 1).expect("the reply keeps a facts line");
     let separator = look.glyph(|glyphs| glyphs.separator);
@@ -229,13 +229,14 @@ fn vr_09_reply_metadata_is_one_muted_line_after_the_text() {
 }
 
 /// The composer's prompt takes the typing weight while a draft is written and the resting weight
-/// when it is not, and the two rules keep one weight in both. A prompt that stayed bold once the
-/// draft was sent would read as a line still being written, and a rule that took the typing weight
-/// would redraw the frame while the text inside it changed.
+/// when it is not, and the frame keeps one role in both. A prompt that stayed bold once the draft
+/// was sent would read as a line still being written, and a frame that took the typing weight
+/// would redraw while the text inside it changed. The prompt stands two cells in, past the frame's
+/// side and the blank inside it.
 #[test]
 fn vr_09_composer_mark_turns_bold_while_typing() {
     let look = Look::new(&SHEET, Tier::C256, false, false);
-    let rule = look.role(|roles| roles.composer_rule);
+    let rule = look.role(|roles| roles.composer_frame);
     let hint = look.role(|roles| roles.hint);
     let typing = look.role(|roles| roles.composer_rule_typing);
 
@@ -243,12 +244,12 @@ fn vr_09_composer_mark_turns_bold_while_typing() {
     let at_rest = composer_at(&state, &look);
     let mark = drawn_line(at_rest.lines[0].clone(), 80);
     assert_eq!(
-        mark[(0, 0)].modifier,
+        mark[(2, 0)].modifier,
         hint.add_modifier,
         "the prompt at rest takes no muted weight"
     );
     assert!(
-        !mark[(0, 0)].modifier.contains(Modifier::BOLD),
+        !mark[(2, 0)].modifier.contains(Modifier::BOLD),
         "the prompt draws bold at rest"
     );
     for drawn in [
@@ -268,12 +269,12 @@ fn vr_09_composer_mark_turns_bold_while_typing() {
     let writing = composer_at(&state, &look);
     let mark = drawn_line(writing.lines[0].clone(), 80);
     assert_eq!(
-        mark[(0, 0)].modifier,
+        mark[(2, 0)].modifier,
         typing.add_modifier,
         "the prompt takes no typing weight while a draft is written"
     );
     assert!(
-        mark[(0, 0)].modifier.contains(Modifier::BOLD),
+        mark[(2, 0)].modifier.contains(Modifier::BOLD),
         "the prompt draws no bold while a draft is written"
     );
     for drawn in [
@@ -391,7 +392,7 @@ fn vr_09_transcript_starts_at_the_top_on_a_desktop() {
     assert!(
         pane_row(&state, &drawn, caption + 1)
             .trim_start()
-            .starts_with("\u{276f} what changed on main since yesterday?"),
+            .starts_with("\u{258e} what changed on main since yesterday?"),
         "the first turn is not the first row inside the rule: {:?}",
         drawn[caption + 1]
     );
@@ -471,7 +472,7 @@ fn vr_09_a_desktop_window_that_cannot_hold_the_conversation_ends_on_its_last_row
     let state = chat_state_at(100, 30, turns_of_different_heights());
     let drawn = draw_frame(&state, 100, 30);
     assert!(
-        drawn.iter().any(|row| row.contains("3 earlier messages")),
+        drawn.iter().any(|row| row.contains("lines above")),
         "the window holds the whole conversation, so its cut leaves no air: {drawn:#?}"
     );
     let rule = top_rule_row(&drawn);
@@ -1206,14 +1207,14 @@ fn tx_11_enter_still_sends_without_a_backslash_and_elsewhere() {
     assert_eq!(shifted.chat_view.bot, plain.chat_view.bot);
 }
 
-/// The row of a drawn frame that holds the composer's top rule, the one that names the bot.
+/// The row of a drawn frame that holds the input frame's top edge, the one that names the bot.
 fn composer_top_rule(frame: &[String]) -> String {
     frame
         .iter()
         .rev()
-        .find(|row| row.contains("── hello ──"))
+        .find(|row| row.contains("╭─ hello "))
         .cloned()
-        .unwrap_or_else(|| panic!("no composer rule names the bot: {frame:#?}"))
+        .unwrap_or_else(|| panic!("no input frame names the bot: {frame:#?}"))
 }
 
 /// Ctrl+S sets the draft aside and draws the stash mark in the composer's top rule, and a second
@@ -1230,7 +1231,7 @@ fn tx_13_ctrl_s_stashes_the_draft_and_brings_it_back() {
     assert_eq!(state.chat_view.caret, 0);
     assert_eq!(state.chat_view.stash, "run the report");
     let stashed = composer_top_rule(&draw_frame(&state, 80, 24));
-    assert!(stashed.contains(" stash ── hello ──"), "{stashed}");
+    assert!(stashed.trim_end().ends_with(" stash ─╮"), "{stashed}");
 
     update(&mut state, Msg::Key(Key::Ctrl('s')));
     assert_eq!(state.chat_view.draft, "run the report");
@@ -1810,7 +1811,7 @@ fn turns_at_four_heights() -> Transcript {
 fn rows_between_the_markers(window: &[ChatLine]) -> Vec<ChatLine> {
     let head = window
         .iter()
-        .position(|line| matches!(line, ChatLine::Earlier(_) | ChatLine::EarlierLines))
+        .position(|line| matches!(line, ChatLine::Earlier(..) | ChatLine::EarlierLines(_)))
         .unwrap_or(0);
     let tail = window
         .iter()
@@ -1834,8 +1835,8 @@ fn earlier_count(window: &[ChatLine]) -> usize {
     window
         .iter()
         .find_map(|line| match line {
-            ChatLine::Earlier(n) => Some(*n),
-            ChatLine::EarlierLines => Some(0),
+            ChatLine::Earlier(n, _) => Some(*n),
+            ChatLine::EarlierLines(_) => Some(0),
             _ => None,
         })
         .unwrap_or(0)
@@ -1952,8 +1953,8 @@ fn run_at(all: &[ChatLine], rows: &[ChatLine]) -> usize {
 /// a blank of the conversation, since the transcript opens on a line of its first message.
 fn rest_run(all: &[ChatLine], window: &[ChatLine]) -> std::ops::Range<usize> {
     let head = match window {
-        [ChatLine::Earlier(_), ChatLine::Blank, ..]
-        | [ChatLine::EarlierLines, ChatLine::Blank, ..]
+        [ChatLine::Earlier(..), ChatLine::Blank, ..]
+        | [ChatLine::EarlierLines(_), ChatLine::Blank, ..]
         | [ChatLine::Blank, ChatLine::Blank, ..] => 2,
         _ => 0,
     };
@@ -2324,7 +2325,7 @@ fn tx_26_a_scrolled_window_never_counts_zero_earlier_messages() {
         .expect("no notch cuts inside the first message");
     state.chat_view.scroll_from_bottom = cut;
     let top = words(&body_lines(&state, &look)[0]);
-    assert!(top.contains("Earlier lines"), "scroll {cut} draws {top:?}");
+    assert!(top.contains("line above"), "scroll {cut} draws {top:?}");
     assert!(top.contains("PgUp"), "scroll {cut} draws {top:?}");
 }
 
@@ -2640,10 +2641,10 @@ fn tx_26_a_click_on_a_transcript_marker_jumps_to_that_end() {
         let frame = frame_rows(&state, cols, 24);
         let earlier = frame
             .iter()
-            .position(|row| row.contains("earlier message"))
+            .position(|row| row.contains("lines above"))
             .unwrap_or_else(|| panic!("{cols}: no earlier marker:\n{}", frame.join("\n")));
         let column = frame[earlier]
-            .find("earlier")
+            .find("lines above")
             .map(|at| frame[earlier][..at].chars().count());
         let column = column.expect("the marker's words") as u16;
         // The blank row under the marker moves nothing.
@@ -3525,15 +3526,16 @@ fn tx_22_the_earlier_marker_names_the_operator_line_above_the_window() {
         let drawn = frame_and_cursor(&state, cols, rows).0;
         let top = drawn
             .iter()
-            .find(|row| row.contains("earlier"))
+            .find(|row| row.contains("lines above"))
             .unwrap_or_else(|| panic!("no earlier marker:\n{}", drawn.join("\n")));
         let named = if cols >= 80 { "run triage 中" } else { "run" };
         assert!(top.contains(named), "{cols}: {top}");
         assert!(!top.contains("status of every"), "{cols}: only the newest");
-        // The clipped marker leaves the pane's right rule on its own cell, one in from the edge.
+        // The clipped marker stays inside the pane's text columns, so the cell one in from the
+        // edge, where a box's side once stood, stays blank.
         assert_eq!(
             top.chars().nth(usize::from(cols) - 2),
-            Some('\u{2502}'),
+            Some(' '),
             "{cols}: {top}"
         );
     }
@@ -3541,7 +3543,7 @@ fn tx_22_the_earlier_marker_names_the_operator_line_above_the_window() {
     let drawn = frame_and_cursor(&state, 80, 24).0;
     let top = drawn
         .iter()
-        .find(|row| row.contains("earlier"))
+        .find(|row| row.contains("lines above"))
         .expect("a marker");
     assert!(
         support::inner(top).ends_with("PgUp"),
@@ -3584,7 +3586,7 @@ fn reply(state: &mut State, code: i32, warning: Option<&str>) -> Vec<Effect> {
 }
 
 /// A send whose run failed after the message was appended puts the line back in the draft, so the
-/// notice's `Enter send again` sends it, and a send that went through with a stray stderr line
+/// notice's `Enter sends it again` sends it, and a send that went through with a stray stderr line
 /// never offers a resend that would send nothing.
 #[test]
 fn tx_00_a_failed_send_offers_enter_send_again_only_with_its_text_back() {
@@ -3595,7 +3597,7 @@ fn tx_00_a_failed_send_offers_enter_send_again_only_with_its_text_back() {
         Some("bots: chat --message exited 1: run failed"),
     );
     let drawn = draw_frame(&state, 80, 24).join("\n");
-    assert!(drawn.contains("Enter send again"), "{drawn}");
+    assert!(drawn.contains("Enter sends it again"), "{drawn}");
     assert_eq!(
         state.chat_view.draft, "hi",
         "the failed line is back to send again"
@@ -4015,13 +4017,17 @@ fn tx_06_the_quit_hint_names_a_queued_line_it_drops() {
 #[test]
 fn tx_06_another_conversation_draws_no_queued_line() {
     let mut state = hello_sent();
-    type_text(&mut state, "waiting");
+    // The queued words are ones no other part of the frame draws, so the case reads the queued
+    // row alone.
+    type_text(&mut state, "parked-line");
     update(&mut state, Msg::Key(Key::Enter));
-    assert!(draw_frame(&state, 80, 24).join("\n").contains("waiting"));
+    assert!(draw_frame(&state, 80, 24)
+        .join("\n")
+        .contains("parked-line"));
     state.chat_view.conversation = Some("other".to_string());
     let drawn = draw_frame(&state, 80, 24).join("\n");
     assert!(
-        !drawn.contains("queued ·") && !drawn.contains("waiting"),
+        !drawn.contains("queued ·") && !drawn.contains("parked-line"),
         "{drawn}"
     );
 }

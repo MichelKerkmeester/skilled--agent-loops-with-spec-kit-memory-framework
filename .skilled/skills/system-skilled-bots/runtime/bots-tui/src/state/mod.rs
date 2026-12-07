@@ -54,14 +54,16 @@ pub use attention::{
 pub use chat::{
     chat_bots, chat_held, chat_held_step_words, chat_queued_line, chat_unanswered,
     file_list_filter, file_list_matches, file_list_passes, history_matches, notice_key_label,
-    picker_highlighted_row, picker_rows, print_text, refusal_of, refusal_words, ChatMode,
-    ChatQueued, ChatSending, ChatView, FileList, HistorySearch, NoticeKey, PickerRow,
+    picker_highlighted_row, picker_rows, print_text, refusal_of, refusal_words, ChatFailed,
+    ChatMode, ChatQueued, ChatSending, ChatView, FileList, HistorySearch, NoticeKey, PickerRow,
     TranscriptSearch,
 };
 
 pub(crate) use chat::history_preview;
 
-pub use context::{chat_fields_open, cond, context_stack, exit_hint_text, ExitHint, EXIT_HINT_MS};
+pub use context::{
+    chat_fields_open, cond, context_stack, exit_hint_text, read_branch, ExitHint, EXIT_HINT_MS,
+};
 
 use context::{cond_with, help_stack, stack_of};
 pub(crate) use context::{detail_open, selected_row};
@@ -291,6 +293,9 @@ pub struct State {
     pub answered: Vec<AnsweredRow>,
     /// The checkout passed as `--repo`, which names this screen's own identity.
     pub checkout: Option<String>,
+    /// The branch the checkout has out, read once a read cycle on the read worker, absent outside
+    /// a git checkout, on a detached head or when git could not be read.
+    pub branch: Option<String>,
     /// The key the terminal takes to select text while the mouse is captured.
     pub select: crate::keys::SelectKey,
     /// The screen has just opened on the Chat tab, so the first status read chooses a bot and
@@ -384,6 +389,7 @@ impl Default for State {
             pending_verbs: Default::default(),
             answered: Default::default(),
             checkout: Default::default(),
+            branch: None,
             select: Default::default(),
             start_on_chat: Default::default(),
             own_identity: Default::default(),

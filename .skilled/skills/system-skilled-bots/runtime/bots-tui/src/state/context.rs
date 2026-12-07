@@ -2,11 +2,14 @@
 // MODULE: Context
 // ───────────────────────────────────────────────────────────────────
 
-//! The key contexts the screen is in, the conditions a key row reads and the exit hint.
+//! The key contexts the screen is in, the conditions a key row reads, the exit hint and the
+//! checkout's branch the chat's status line names.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
+
+use std::path::Path;
 
 use unicode_width::UnicodeWidthStr;
 
@@ -199,5 +202,118 @@ pub(crate) fn selected_row(state: &State) -> bool {
         Tab::Inbox => state.inbox_view.selected.is_some(),
         Tab::Routines => state.routines_view.selected.is_some(),
         Tab::Chat => false,
+    }
+}
+
+/// How long the branch read waits for git before it gives up and draws no branch, short because a
+/// local `rev-parse` answers in a few milliseconds and a hung one must not hold a read cycle.
+const BRANCH_READ_MS: u64 = 500;
+
+/// How often the branch read looks at whether git has finished.
+const BRANCH_POLL_MS: u64 = 5;
+
+/// The branch the checkout has out, read with `git rev-parse --abbrev-ref HEAD` in the checkout.
+///
+/// The argv is fixed and no shell runs, so no part of the path or the branch is ever parsed as a
+/// command. A folder with no `.git` is not read at all. A git that is missing, fails, prints
+/// nothing, names a detached head or outlives the short wait gives no branch, so the status line
+/// drops the branch and draws no error. The read starts a process, so it runs on the read worker
+/// once per read cycle and never while a frame draws.
+pub fn read_branch(checkout: &Path) -> Option<String> {
+    use std::process::{Command, Stdio};
+    use std::time::{Duration, Instant};
+
+    if !checkout.join(".git").exists() {
+        return None;
+    }
+    let mut child = Command::new("git")
+        .args(["rev-parse", "--abbrev-ref", "HEAD"])
+        .current_dir(checkout)
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::null())
+        .spawn()
+        .ok()?;
+    let deadline = Instant::now() + Duration::from_millis(BRANCH_READ_MS);
+    loop {
+        match child.try_wait() {
+            Ok(Some(_)) => break,
+            Ok(None) if Instant::now() < deadline => {
+                std::thread::sleep(Duration::from_millis(BRANCH_POLL_MS));
+            }
+            // A git that outlives the wait, or one whose state cannot be read, is stopped and
+            // reaped, so no process is left behind.
+            _ => {
+                let _ = child.kill();
+                let _ = child.wait();
+                return None;
+            }
+        }
+    }
+    let output = child.wait_with_output().ok()?;
+    if !output.status.success() {
+        return None;
+    }
+    let name = String::from_utf8(output.stdout).ok()?;
+    let name = name.trim();
+    // `rev-parse` names a detached head `HEAD`, which is no branch.
+    (!name.is_empty() && name != "HEAD").then(|| name.to_string())
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 4. TESTS
+// ───────────────────────────────────────────────────────────────────
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    use std::path::PathBuf;
+    use std::process::Command;
+
+    /// A fresh folder under the system's temporary folder, named for one case so two cases never
+    /// share one.
+    fn folder(case: &str) -> PathBuf {
+        let path = std::env::temp_dir().join(format!("bots-ui-{case}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&path);
+        std::fs::create_dir_all(&path).expect("the case folder is made");
+        path
+    }
+
+    /// Runs one git command in a folder with a fixed identity, so the case needs no git config.
+    fn git(path: &Path, args: &[&str]) -> bool {
+        Command::new("git")
+            .args([
+                "-c",
+                "user.name=bots",
+                "-c",
+                "user.email=bots@example.invalid",
+            ])
+            .args(args)
+            .current_dir(path)
+            .output()
+            .is_ok_and(|output| output.status.success())
+    }
+
+    /// A checkout with a branch out names it, a detached head names none, and a folder with no
+    /// `.git` names none without running git at all.
+    #[test]
+    fn the_branch_is_read_only_where_a_branch_is_out() {
+        let bare = folder("no-git");
+        assert_eq!(read_branch(&bare), None, "a folder with no .git");
+        let _ = std::fs::remove_dir_all(&bare);
+
+        let repo = folder("branch");
+        // A machine with no git has nothing to read, and the read then draws no branch, which the
+        // folder case above already holds.
+        if !git(&repo, &["init", "-q", "-b", "trunk"]) {
+            let _ = std::fs::remove_dir_all(&repo);
+            return;
+        }
+        assert!(git(&repo, &["commit", "-q", "--allow-empty", "-m", "one"]));
+        assert_eq!(read_branch(&repo), Some("trunk".to_string()));
+        assert!(git(&repo, &["checkout", "-q", "--detach"]));
+        assert_eq!(read_branch(&repo), None, "a detached head");
+        let _ = std::fs::remove_dir_all(&repo);
     }
 }

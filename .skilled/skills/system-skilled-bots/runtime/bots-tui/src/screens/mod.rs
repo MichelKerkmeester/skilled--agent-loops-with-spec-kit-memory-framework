@@ -314,10 +314,12 @@ fn draw_sidebar(frame: &mut Frame, column: Option<Rect>, state: &State, look: &L
     let Some(pane) = column else {
         return;
     };
-    // The compact column is a pane too narrow for a title or a name: its rule holds a tile and a
-    // state glyph for each bot, with no blank column inside the sides.
+    // The column stands open on the page, its own cells where a box once stood, behind one thin
+    // rule at its right edge that sets it off from the pane beside it on every tab.
+    divider(frame, pane, look);
+    // The compact column is too narrow for a title or a name: it holds a tile and a state glyph
+    // for each bot, with no blank column inside its edges.
     if state.compact_column() {
-        rule::draw(frame, pane, &Line::default(), false, look);
         let area = crate::layout::pane::compact_inset(pane);
         let lines = sidebar::compact_lines(
             state,
@@ -329,9 +331,20 @@ fn draw_sidebar(frame: &mut Frame, column: Option<Rect>, state: &State, look: &L
         frame.render_widget(Paragraph::new(lines), area);
         return;
     }
-    // The column is a pane of its own that never holds the keys, titled with its count.
-    rule::draw(frame, pane, &sidebar::title(state, look), false, look);
     let area = crate::layout::pane::inset(pane);
+    // The column never holds the keys, and its count names it on its first row, in the text's
+    // own columns, where a box's title stood.
+    if pane.height >= crate::layout::pane::RULED_FROM_ROWS {
+        let caption = rule::caption_line(
+            usize::from(area.width),
+            &sidebar::title(state, look),
+            false,
+            look,
+        );
+        frame
+            .buffer_mut()
+            .set_line(area.x, pane.y, &caption, area.width);
+    }
     // The shell's own column keeps every tile, because the design names a bot by it wherever the
     // column has the width to spend on one.
     let lines = sidebar::sidebar_lines_with_tiles(
@@ -344,6 +357,22 @@ fn draw_sidebar(frame: &mut Frame, column: Option<Rect>, state: &State, look: &L
     );
     crate::components::pane_frame::band(frame, area, &lines, look);
     frame.render_widget(Paragraph::new(lines), area);
+}
+
+/// Draws the thin rule down the right edge of the bots column, in the divider's quiet role.
+fn divider(frame: &mut Frame, pane: Rect, look: &Look) {
+    let Some(column) = pane.right().checked_sub(1) else {
+        return;
+    };
+    let glyph = look.glyph(|glyphs| glyphs.divider);
+    let style = look.role(|roles| roles.divider);
+    let buffer = frame.buffer_mut();
+    for row in pane.y..pane.bottom() {
+        if let Some(cell) = buffer.cell_mut((column, row)) {
+            cell.set_symbol(glyph);
+            cell.set_style(style);
+        }
+    }
 }
 
 /// Replaces every non-ASCII cell symbol in the frame area with its ASCII fallback.
@@ -501,6 +530,54 @@ mod tests {
             rows_with(&state, &ascii, 80, 24)[1],
             format!(" +{}+ ", "-".repeat(76))
         );
+    }
+
+    /// A state that has seen one resize and whose status read names two bots, so the frame draws
+    /// the column of bots beside the pane.
+    fn with_bots(width: u16, height: u16, tab: crate::ids::Tab) -> State {
+        let mut state = sized(width, height);
+        state.active_tab = tab;
+        state.status.rows.rows = ["digest", "hello"]
+            .iter()
+            .map(|id| crate::model::StatusRow {
+                kind: "bot".to_string(),
+                bot_id: (*id).to_string(),
+                ..crate::model::StatusRow::default()
+            })
+            .collect();
+        state
+    }
+
+    /// The bot list draws no box on any tab, the full column and the compact one alike: its title
+    /// stands on its first row as plain text, and one thin rule at its right edge sets it off from
+    /// the pane beside it.
+    #[test]
+    fn the_bot_list_draws_no_box_and_stands_behind_one_rule() {
+        use crate::ids::Tab;
+        // The full column takes 30 columns from column 1, the compact one six.
+        for (width, right) in [(140u16, 30usize), (120, 6)] {
+            for tab in [Tab::Activity, Tab::Inbox, Tab::Routines, Tab::Chat] {
+                let drawn = rows(&with_bots(width, 30, tab), width, 30);
+                let cell = |y: usize, x: usize| drawn[y].chars().nth(x);
+                if width == 140 {
+                    assert!(
+                        drawn[1]
+                            .chars()
+                            .take(right)
+                            .collect::<String>()
+                            .contains("Bots 2"),
+                        "the title on {tab:?}: {}",
+                        drawn[1]
+                    );
+                }
+                for y in 1..29 {
+                    assert_eq!(cell(y, right), Some('│'), "the rule at row {y} on {tab:?}");
+                    assert_ne!(cell(y, 1), Some('│'), "a left side at row {y} on {tab:?}");
+                    assert_ne!(cell(y, 1), Some('╭'), "a corner at row {y} on {tab:?}");
+                    assert_ne!(cell(y, 1), Some('╰'), "a corner at row {y} on {tab:?}");
+                }
+            }
+        }
     }
 
     /// The command menu docks under one rule at the bottom of the main area, under the pane it

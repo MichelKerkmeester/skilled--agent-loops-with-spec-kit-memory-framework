@@ -78,6 +78,9 @@ pub const SHEET: Sheet = Sheet {
         mark_unknown: role(Unknown),
         // The transcript reads plain on the page, so the operator's turn carries no band.
         turn_text: role(Text),
+        turn_failed: role(Error),
+        composer_frame: role(Accent),
+        turn_bar: role(Accent),
         composer: role(Text),
         composer_rule: role(Dim).dim16(),
         composer_rule_typing: role(Accent).bold(),
@@ -117,7 +120,7 @@ pub const SHEET: Sheet = Sheet {
         focus_mark: glyph("❯", ">"),
         overlay_mark: glyph("❯", ">"),
         composer_prompt: glyph("❯", ">"),
-        reply: glyph("•", "+"),
+        reply: glyph("●", "+"),
         rule: glyph("─", "-"),
         divider: glyph("│", "|"),
         separator: glyph("·", "-"),
@@ -135,6 +138,10 @@ pub const SHEET: Sheet = Sheet {
         corner_top_right: glyph("╮", "+"),
         corner_bottom_left: glyph("╰", "+"),
         corner_bottom_right: glyph("╯", "+"),
+        // Nerd Font icons, drawn only under --nerd-font. Each is an icon alone, so a terminal
+        // without the font and every ASCII frame draw nothing in its place.
+        bot: icon("\u{f06a9}"),
+        branch: icon("\u{e0a0}"),
     },
 
     // Spinner: the working mark's frames, then their --ascii stand-ins.
@@ -258,7 +265,7 @@ mod tests {
     use crate::style::look::{Glyph, Glyphs, Look, Role, Roles, Tier};
 
     /// Every glyph line of the sheet with its name, so a sweep cannot miss one.
-    fn every_glyph() -> [(&'static str, Glyph); 29] {
+    fn every_glyph() -> [(&'static str, Glyph); 31] {
         let Glyphs {
             needs_you,
             working,
@@ -289,6 +296,8 @@ mod tests {
             corner_top_right,
             corner_bottom_left,
             corner_bottom_right,
+            bot,
+            branch,
         } = SHEET.glyphs;
         [
             ("needs_you", needs_you),
@@ -320,11 +329,13 @@ mod tests {
             ("corner_top_right", corner_top_right),
             ("corner_bottom_left", corner_bottom_left),
             ("corner_bottom_right", corner_bottom_right),
+            ("bot", bot),
+            ("branch", branch),
         ]
     }
 
     /// Every role line of the sheet with its name, so a sweep cannot miss one.
-    fn every_role() -> [(&'static str, Role); 57] {
+    fn every_role() -> [(&'static str, Role); 60] {
         let Roles {
             app_title,
             flag_failed,
@@ -359,6 +370,9 @@ mod tests {
             mark_recurring,
             mark_unknown,
             turn_text,
+            turn_failed,
+            composer_frame,
+            turn_bar,
             composer,
             composer_rule,
             composer_rule_typing,
@@ -418,6 +432,9 @@ mod tests {
             ("mark_recurring", mark_recurring),
             ("mark_unknown", mark_unknown),
             ("turn_text", turn_text),
+            ("turn_failed", turn_failed),
+            ("composer_frame", composer_frame),
+            ("turn_bar", turn_bar),
             ("composer", composer),
             ("composer_rule", composer_rule),
             ("composer_rule_typing", composer_rule_typing),
@@ -445,10 +462,23 @@ mod tests {
         ]
     }
 
+    /// Whether a glyph is an icon alone: no mark and no stand-in, so only the font draws it.
+    fn icon_only(glyph: &Glyph) -> bool {
+        glyph.icon.is_some() && glyph.glyph.is_empty() && glyph.stand_in.is_empty()
+    }
+
     /// A glyph draws exactly one cell and an empty one draws none, so a column never shifts.
     #[test]
     fn sheet_glyphs_are_one_cell() {
         for (name, glyph) in every_glyph() {
+            if let Some(icon) = glyph.icon {
+                let width = UnicodeWidthStr::width(icon);
+                assert_eq!(width, 1, "the {name} icon {icon:?} draws {width} cell(s)");
+            }
+            // A mark that is an icon alone draws nothing without the font, so its glyph is empty.
+            if icon_only(&glyph) {
+                continue;
+            }
             let width = UnicodeWidthStr::width(glyph.glyph);
             assert_eq!(
                 width, 1,
@@ -462,6 +492,9 @@ mod tests {
     #[test]
     fn sheet_stand_ins_are_ascii() {
         for (name, glyph) in every_glyph() {
+            if icon_only(&glyph) {
+                continue;
+            }
             assert!(
                 glyph.stand_in.is_ascii(),
                 "the {name} stand-in {:?} is not ASCII",

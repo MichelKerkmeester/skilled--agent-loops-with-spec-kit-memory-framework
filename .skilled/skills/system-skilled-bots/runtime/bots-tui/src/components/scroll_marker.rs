@@ -2,9 +2,9 @@
 // MODULE: Scroll Marker
 // ───────────────────────────────────────────────────────────────────
 
-//! The markers a transcript draws: the count hidden above a scrolled window, the earlier lines
-//! above it where no whole message is, the count hidden below it, and the lines of a turn too tall
-//! for the window left below its last row, each naming the key that reaches what it hides.
+//! The markers a transcript draws: the count of lines hidden above a scrolled window, the count
+//! hidden below it, and the lines of a turn too tall for the window left below its last row, each
+//! naming the key that reaches what it hides.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
@@ -50,16 +50,19 @@ pub fn newer_marker(n: usize, width: usize, look: &Look) -> String {
         .unwrap_or_else(|| format!("  {down}"))
 }
 
-/// The line naming the messages above the scrolled window, with the key that returns to them.
-pub fn earlier_line(n: usize, width: usize, look: &Look) -> Line<'static> {
-    earlier_line_naming(n, None, width, look)
+/// The chip counting the lines above the scrolled window, with the key that returns to them.
+pub fn earlier_line(lines: usize, width: usize, look: &Look) -> Line<'static> {
+    earlier_line_naming(lines, None, width, look)
 }
 
-/// The earlier marker naming the newest operator line above the window after the count, in the
+/// The earlier chip naming the newest operator line above the window after the count, in the
 /// muted ink of a row's facts, so a scrolled reader knows which question the turns below answer.
 /// The line is clipped to the row and drawn on its first line only.
+///
+/// The chip counts display lines rather than messages, because one notch of the scroll moves the
+/// window by one line, so the count says how far up the conversation's start still is.
 pub fn earlier_line_naming(
-    n: usize,
+    lines: usize,
     above: Option<&str>,
     width: usize,
     look: &Look,
@@ -69,7 +72,7 @@ pub fn earlier_line_naming(
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let text = format!(
         "  {up} {} {separator} PgUp",
-        count(n, "earlier message", "earlier messages")
+        count(lines, "line above", "lines above")
     );
     let Some(above) = above else {
         return Line::styled(clip(&text, width, ellipsis), look.role(|roles| roles.note));
@@ -86,20 +89,20 @@ pub fn earlier_line_naming(
     )
 }
 
-/// The line naming the earlier lines above a scrolled window that holds no whole message, with the
-/// key that pages up to them and no count, shortened to the longest form that fits.
+/// The chip counting the lines above a scrolled window that holds no whole message above it, with
+/// the key that pages up to them, shortened to the longest form that fits.
 ///
-/// Only part of the first message stands above such a window, so it names the lines rather than a
-/// count, and it names no operator line because none of them is wholly above. A frame too narrow
-/// for the full form drops the key and then the noun, so the marker never wraps and never ends
-/// mid-word.
-pub fn earlier_lines_line(width: usize, look: &Look) -> Line<'static> {
+/// Only part of the first message stands above such a window, so the chip names no operator line,
+/// because none of them is wholly above. A frame too narrow for the full form drops the key and
+/// then the noun, so the chip never wraps and never ends mid-word.
+pub fn earlier_lines_line(lines: usize, width: usize, look: &Look) -> Line<'static> {
     let up = look.glyph(|glyphs| glyphs.arrow_up);
     let separator = look.glyph(|glyphs| glyphs.separator);
+    let counted = count(lines, "line above", "lines above");
     let forms = [
-        format!("  {up} Earlier lines {separator} PgUp"),
-        format!("  {up} Earlier lines"),
-        format!("  {up} Earlier"),
+        format!("  {up} {counted} {separator} PgUp"),
+        format!("  {up} {counted}"),
+        format!("  {up} {lines}"),
     ];
     let text = forms
         .into_iter()
@@ -134,4 +137,47 @@ pub fn below_line(n: usize, width: usize, look: &Look) -> Line<'static> {
         .find(|form| UnicodeWidthStr::width(form.as_str()) <= width)
         .unwrap_or_else(|| format!("  {down}"));
     Line::styled(text, look.role(|roles| roles.note))
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 3. TESTS
+// ───────────────────────────────────────────────────────────────────
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    use crate::style::look::Tier;
+    use crate::style::sheet::SHEET;
+
+    /// The words of one drawn line.
+    fn words(line: &Line<'static>) -> String {
+        line.spans
+            .iter()
+            .map(|span| span.content.as_ref())
+            .collect()
+    }
+
+    /// The chip above a scrolled window counts the lines above it, one line in the singular, and
+    /// names the key that pages up to them, whether whole messages or part of one stand there.
+    #[test]
+    fn the_earlier_chip_counts_the_lines_above() {
+        let look = Look::new(&SHEET, Tier::C16, false, false);
+        assert_eq!(
+            words(&earlier_line(19, 80, &look)),
+            "  ↑ 19 lines above · PgUp"
+        );
+        assert_eq!(
+            words(&earlier_line(1, 80, &look)),
+            "  ↑ 1 line above · PgUp"
+        );
+        assert_eq!(
+            words(&earlier_lines_line(3, 80, &look)),
+            "  ↑ 3 lines above · PgUp"
+        );
+        assert_eq!(
+            words(&earlier_line_naming(4, Some("what changed?"), 80, &look)),
+            "  ↑ 4 lines above · PgUp · what changed?"
+        );
+    }
 }

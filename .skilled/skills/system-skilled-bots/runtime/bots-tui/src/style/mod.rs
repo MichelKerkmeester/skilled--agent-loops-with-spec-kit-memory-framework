@@ -66,6 +66,8 @@ pub struct Theme {
     pub links: bool,
     /// The working mark stands still.
     pub still: bool,
+    /// The terminal has a Nerd Font, so a glyph with an icon draws the icon.
+    pub nerd_font: bool,
 }
 
 /// One colour per meaning the screen draws.
@@ -123,6 +125,7 @@ impl Theme {
             ground: opts.ground,
             links: opts.links,
             still: opts.no_motion,
+            nerd_font: opts.nerd_font,
         }
     }
 
@@ -168,6 +171,7 @@ impl Theme {
         )
         .linked(self.links)
         .stilled(self.still)
+        .with_nerd_font(self.nerd_font)
         .grounded(ground)
     }
 
@@ -241,6 +245,7 @@ mod tests {
             ground: Ground::default(),
             links: false,
             still: false,
+            nerd_font: false,
         }
         .colors();
         let pairs = [
@@ -284,6 +289,7 @@ mod tests {
             ground: Ground::default(),
             links: false,
             still: false,
+            nerd_font: false,
         }
         .colors();
         let fields = [

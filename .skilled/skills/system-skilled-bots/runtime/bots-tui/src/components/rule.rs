@@ -87,6 +87,23 @@ pub fn top_line(width: usize, title: &Line<'static>, focused: bool, look: &Look)
     Line::from(spans)
 }
 
+/// A pane's caption with no rule around it, clipped to `width`: the title in the title's role, a
+/// span that styles itself keeping its own ink, for a pane that stands open on the page.
+pub fn caption_line(
+    width: usize,
+    title: &Line<'static>,
+    focused: bool,
+    look: &Look,
+) -> Line<'static> {
+    let (_, title_style) = styles(focused, look);
+    let styled: Vec<Span<'static>> = title
+        .spans
+        .iter()
+        .map(|span| Span::styled(span.content.clone(), title_style.patch(span.style)))
+        .collect();
+    clip_spans(styled, width, look.glyph(|glyphs| glyphs.ellipsis))
+}
+
 /// Draws the rounded rule around `area` with `title` on its top edge, leaving the cells inside the
 /// rule as they are.
 pub fn draw(frame: &mut Frame, area: Rect, title: &Line<'static>, focused: bool, look: &Look) {

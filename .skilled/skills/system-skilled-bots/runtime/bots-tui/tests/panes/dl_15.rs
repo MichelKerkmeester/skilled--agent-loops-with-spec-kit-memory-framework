@@ -181,7 +181,10 @@ fn composer_rows(size: &str, input: Input, state: &State, body: Rect) -> Rows {
     // The composer stands at the foot of the text inside the pane's rule.
     let body = bots_tui::layout::pane::inset(body);
     let lines = block.lines.len().max(1);
-    let framed = block.top.is_some() && usize::from(body.height) >= lines + 2;
+    // A framed input keeps its bottom edge and the status line under its own rows.
+    let under = block.rows_under();
+    let framed = block.top.is_some() && usize::from(body.height) >= lines + 1 + under;
+    let under = if framed { under } else { 0 };
     let height = u16::try_from(lines)
         .unwrap_or(u16::MAX)
         .min(body.height.max(1));
@@ -189,7 +192,7 @@ fn composer_rows(size: &str, input: Input, state: &State, body: Rect) -> Rows {
         .y
         .saturating_add(body.height)
         .saturating_sub(1)
-        .saturating_sub(u16::from(framed));
+        .saturating_sub(u16::try_from(under).unwrap_or(u16::MAX));
     let first = last.saturating_sub(height.saturating_sub(1));
     Rows {
         first,

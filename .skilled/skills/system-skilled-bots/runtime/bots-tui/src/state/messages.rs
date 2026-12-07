@@ -160,6 +160,12 @@ pub enum Msg {
         /// The payload or the composed failure.
         outcome: Result<Read, ReadError>,
     },
+    /// The checkout's branch the read worker found after a status read, sent only when it differs
+    /// from the last one sent.
+    Branch {
+        /// The branch, absent outside a git checkout, on a detached head or when git failed.
+        name: Option<String>,
+    },
     /// The input or worker thread died.
     ThreadLost {
         /// The thread's name.

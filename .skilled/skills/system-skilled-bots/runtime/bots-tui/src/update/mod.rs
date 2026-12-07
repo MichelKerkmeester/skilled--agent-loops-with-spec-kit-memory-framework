@@ -75,11 +75,24 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
     );
     let effects = reduce(state, msg);
     close_stale_rename(state);
+    drop_stale_failed_turn(state);
     if status_read {
         crate::state::baseline_seen(state);
     }
     crate::state::note_seen(state);
     effects
+}
+
+/// Drops the failed turn once the pane shows another conversation, whatever moved it, so a refused
+/// line never stands in a transcript it was not written for.
+fn drop_stale_failed_turn(state: &mut State) {
+    let stale = state.chat_view.failed.as_ref().is_some_and(|failed| {
+        state.chat_view.bot.as_ref() != Some(&failed.bot)
+            || state.chat_view.conversation != failed.conversation
+    });
+    if stale {
+        state.chat_view.failed = None;
+    }
 }
 
 /// Closes the rename prompt once the Chat tab no longer shows the conversation it was opened for,
@@ -284,6 +297,10 @@ fn reduce(state: &mut State, msg: Msg) -> Vec<Effect> {
             Vec::new()
         }
         Msg::Tick { now } => on_tick(state, now),
+        Msg::Branch { name } => {
+            state.branch = name;
+            Vec::new()
+        }
         Msg::InputClosed => vec![Effect::Quit { code: 0 }],
         Msg::Terminate { signal } => vec![Effect::Quit { code: 128 + signal }],
         Msg::Fetched {
@@ -1152,6 +1169,23 @@ mod tests {
             update(&mut state, Msg::ThreadLost { thread: "input" }),
             vec![Effect::Quit { code: 1 }]
         );
+    }
+
+    /// The branch the read worker found replaces the one the state held, and a read that found
+    /// none clears it, so the status line drops a branch that is gone.
+    #[test]
+    fn a_branch_read_replaces_the_branch() {
+        let mut state = State::default();
+        let effects = update(
+            &mut state,
+            Msg::Branch {
+                name: Some("main".to_string()),
+            },
+        );
+        assert!(effects.is_empty());
+        assert_eq!(state.branch.as_deref(), Some("main"));
+        update(&mut state, Msg::Branch { name: None });
+        assert_eq!(state.branch, None);
     }
 
     #[test]

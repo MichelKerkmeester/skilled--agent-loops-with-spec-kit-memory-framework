@@ -32,6 +32,22 @@ pub struct ChatSending {
     pub started_at: EpochMs,
 }
 
+/// A send the CLI refused, kept on screen as a turn at the foot of its conversation's transcript.
+///
+/// The conversation file never holds it, because nothing was appended: the screen alone remembers
+/// the text and the reason, so the reader sees what did not go out where the line would have stood.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ChatFailed {
+    /// The bot the refused send went to.
+    pub bot: BotId,
+    /// The named conversation the send was written for, absent for the bot's own.
+    pub conversation: Option<String>,
+    /// The text the send carried, which went back into the input.
+    pub text: String,
+    /// The CLI's line that says why the send did not go out, the one the notice carries.
+    pub reason: String,
+}
+
 /// A line typed while a send was out, held until that send returns and then sent as typed to the
 /// bot and conversation it was written for.
 #[derive(Clone, Debug, PartialEq)]
@@ -100,6 +116,9 @@ pub struct ChatView {
     pub sending: Option<ChatSending>,
     /// The line queued behind the send in flight, absent when none is held.
     pub queued: Option<ChatQueued>,
+    /// The last send the CLI refused in the shown conversation, drawn as a failed turn until a
+    /// later send lands, another line is sent or the conversation changes.
+    pub failed: Option<ChatFailed>,
     /// The highlighted bot, by id, absent when no bot is listed.
     pub picker_selected: Option<BotId>,
     /// The highlighted conversation row, absent while a bot row is highlighted.
@@ -467,7 +486,7 @@ pub fn chat_held_step_words(state: &State) -> Option<&'static str> {
 pub fn notice_key_label(state: &State, key: NoticeKey) -> &'static str {
     let typing = state.chat_view.mode == ChatMode::Typing;
     match (key, typing) {
-        (NoticeKey::Resend, true) => "Enter send again",
+        (NoticeKey::Resend, true) => "Enter sends it again",
         (NoticeKey::Resend, false) => "Enter type",
         (NoticeKey::Retry, true) => "Esc r retry",
         (NoticeKey::Retry, false) => "r retry",

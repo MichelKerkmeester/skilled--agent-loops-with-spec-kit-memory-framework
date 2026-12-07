@@ -170,8 +170,9 @@ const BOT: &str = "hello";
 /// The column the bots' pane closes its rule on: the body's margin, then the column's own width.
 const DIVIDER: usize = SIDEBAR_WIDTH as usize;
 
-/// The corner the bots' pane closes its top rule with.
-const CORNER: char = '\u{256e}';
+/// The cell the column's thin rule draws on its title row, the same rule as on every other row,
+/// since the column draws no box.
+const CORNER: char = '\u{2502}';
 
 /// The glyph of a bot at work, which no read too old to describe the screen may draw.
 const WORKING: char = '\u{25d1}';
@@ -229,9 +230,10 @@ fn land_working(state: &mut State, age_ms: i64) {
     state.now = now;
 }
 
-/// The text the column of bots draws in one frame row, inside its pane's rule.
+/// The text the column of bots draws in one frame row: its cells from the one after the body's
+/// margin and the blank where a box's side once stood, up to its thin rule.
 fn column(row: &str) -> String {
-    in_pane(row)
+    row.chars().skip(2).take(DIVIDER - 2).collect()
 }
 
 /// The cell the top rule draws where the bots' pane closes, a corner where the column draws.
@@ -288,8 +290,8 @@ fn vr_14_sidebar_draws_from_132_columns_and_takes_no_key() {
         assert!(state.sidebar(), "{cols} columns draws the column of bots");
         let drawn = draw_frame(&state, cols, 40, Options::default());
         assert!(
-            drawn[TITLE].starts_with(&format!(" \u{256d}\u{2500} Bots {bots} ")),
-            "the column's rule at {cols} columns names the count: {:?}",
+            drawn[TITLE].starts_with(&format!("   Bots {bots} ")),
+            "the column's title at {cols} columns names the count: {:?}",
             drawn[TITLE]
         );
         for (y, row) in body_rows(&drawn, LAST_WIDE) {

@@ -2,7 +2,8 @@
 // MODULE: Chat Gallery Entries
 // ───────────────────────────────────────────────────────────────────
 
-//! The chat tab: `composer`, `highlight`, `markdown`, `picker_row`, `scroll_marker`, `turn` and `working_line`.
+//! The chat tab: `chat_status`, `composer`, `highlight`, `markdown`, `picker_row`, `scroll_marker`,
+//! `turn` and `working_line`.
 //! Every entry hands the component the area it draws in, so an entry at the size a part needs
 //! reads the way the pane reads it.
 
@@ -15,6 +16,7 @@ use ratatui::text::Line;
 use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 
+use bots_tui::components::chat_status::status_line;
 use bots_tui::components::composer::chat_composer_block;
 use bots_tui::components::highlight::code_spans;
 use bots_tui::components::markdown::md_spans;
@@ -59,11 +61,18 @@ const PICKER_ROWS: u16 = 2;
 /// The columns the composer draws in at the width the mockups use.
 const COMPOSER_COLS: u16 = 80;
 
-/// The rows a framed composer takes: its two rules and the one row a draft of one row needs.
-const COMPOSER_ROWS: u16 = 3;
+/// The rows a framed composer takes: its frame's two edges, the one row a draft of one row needs
+/// and the status line under the frame.
+const COMPOSER_ROWS: u16 = 4;
 
-/// The rows a framed composer takes when its draft needs more rows than the five it draws.
-const COMPOSER_SCROLLED_ROWS: u16 = 7;
+/// The rows a framed composer takes when its draft needs more rows than the six it draws.
+const COMPOSER_SCROLLED_ROWS: u16 = 9;
+
+/// The columns the status line draws in beside the bots column at a 132-column terminal.
+const STATUS_WIDE_COLS: u16 = 96;
+
+/// The columns the status line draws in at an 80-column terminal.
+const STATUS_NARROW_COLS: u16 = 74;
 
 /// The columns a newer marker's full form needs.
 const NEWER_FULL_COLS: u16 = 40;
@@ -306,7 +315,8 @@ fn composer_sending() -> State {
     state
 }
 
-/// A composer state, drawn with its two rules in a body tall enough to hold them.
+/// A composer state, drawn in its frame with the status line under it in a body tall enough to
+/// hold them.
 fn composer_entry(name: &'static str, state: State, rows: u16) -> Entry {
     entry(
         "composer",
@@ -321,6 +331,7 @@ fn composer_entry(name: &'static str, state: State, rows: u16) -> Entry {
             drawn.extend(block.top);
             drawn.extend(block.lines);
             drawn.extend(block.bottom);
+            drawn.extend(block.status);
             lines(frame, area, drawn);
         },
     )
@@ -341,7 +352,37 @@ pub fn entries() -> Vec<Entry> {
     entries.push(working_entry());
     entries.extend(welcome_entries());
     entries.extend(composer_entries());
+    entries.extend(status_entries());
     entries
+}
+
+/// A chat on `main` at one terminal width, with the transcript and the inbox the frame fixtures
+/// land, so the status line has a branch, a count and items that wait to name.
+fn status_state(cols: u16, branch: Option<&str>) -> State {
+    let mut state = chat_support::frame_state("Chat, loaded", cols, 30);
+    state.branch = branch.map(str::to_string);
+    state
+}
+
+/// One status line state, drawn at the width the pane gives it.
+fn status_entry(name: &'static str, state: State, cols: u16) -> Entry {
+    entry("chat_status", name, cols, 1, move |frame, area, look| {
+        lines(
+            frame,
+            area,
+            vec![status_line(&state, look, usize::from(area.width))],
+        );
+    })
+}
+
+/// The status line's states: wide enough for the keys, too narrow for them, and outside a git
+/// checkout, where the branch drops.
+fn status_entries() -> Vec<Entry> {
+    vec![
+        status_entry("wide", status_state(132, Some("main")), STATUS_WIDE_COLS),
+        status_entry("narrow", status_state(80, Some("main")), STATUS_NARROW_COLS),
+        status_entry("no branch", status_state(80, None), STATUS_NARROW_COLS),
+    ]
 }
 
 /// Lines of one block tagged `tag`, each drawn with its runs coloured by kind.

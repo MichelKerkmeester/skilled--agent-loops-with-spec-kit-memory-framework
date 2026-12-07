@@ -24,9 +24,9 @@ use crate::components::working_line;
 use crate::ids::{BotId, Tab};
 use crate::layout::chat::{
     chat_ask_item, chat_composer_framed, chat_draft_drawn_rows, chat_draft_rows, chat_draft_width,
-    chat_file_list_rows, chat_held_step, chat_max_scroll, chat_notice, chat_search_line,
-    chat_transcript_rows, chat_window, chat_window_rows, file_list_window, rename_line,
-    viewer_lines, viewer_max, viewer_rows, viewer_width, ChatLine,
+    chat_failed_turn, chat_file_list_rows, chat_held_step, chat_max_scroll, chat_notice,
+    chat_notice_row, chat_search_line, chat_transcript_rows, chat_window, chat_window_rows,
+    file_list_window, rename_line, viewer_lines, viewer_max, viewer_rows, viewer_width, ChatLine,
 };
 use crate::layout::pane::{geometry, PaneKind};
 use crate::state::{
@@ -65,22 +65,27 @@ fn chat_line(
     width: usize,
 ) -> Line<'static> {
     match line {
-        ChatLine::Earlier(n) => {
-            // The newest operator line among the messages wholly above the window, the ones the
-            // marker counts. A turn the window cut in half is on screen, so it names nothing.
+        ChatLine::Earlier(n, lines) => {
+            // The newest operator line among the messages wholly above the window. A turn the
+            // window cut in half is on screen, so it names nothing.
             let above = state.chat.rows.messages[..(*n).min(state.chat.rows.messages.len())]
                 .iter()
                 .rev()
                 .find(|message| matches!(message.role, crate::model::Role::Human))
                 .map(|message| message.text.as_str());
-            scroll_marker::earlier_line_naming(*n, above, width, look)
+            scroll_marker::earlier_line_naming(*lines, above, width, look)
         }
-        ChatLine::EarlierLines => scroll_marker::earlier_lines_line(width, look),
+        ChatLine::EarlierLines(lines) => scroll_marker::earlier_lines_line(*lines, width, look),
         ChatLine::Newer(n) => scroll_marker::newer_line(*n, width, look),
         ChatLine::Below(n) => scroll_marker::below_line(*n, width, look),
         ChatLine::Text(text) => turn::text_line(state, look, text, width),
         ChatLine::Meta(index) => turn::meta_line(state, look, *index, width),
         ChatLine::Working => working_line::line(state, look, bot, width),
+        ChatLine::FailedText(text) => turn::failed_text_line(text, look, width),
+        ChatLine::FailedNote => match chat_failed_turn(state) {
+            Some(failed) => turn::failed_note_line(&failed.reason, look, width),
+            None => Line::from(""),
+        },
         ChatLine::StaleNote => note_line(look, STALE_NOTE, width),
         ChatLine::Blank => Line::from(""),
     }
@@ -218,7 +223,7 @@ pub fn marker_at(state: &State, look: &Look, area: Rect, column: u16, row: u16) 
         let end = match line {
             // The marker that stands under part of the first message still has lines above it to
             // page up to, while the blank row at the top of the conversation carries no key at all.
-            ChatLine::Earlier(_) | ChatLine::EarlierLines => true,
+            ChatLine::Earlier(..) | ChatLine::EarlierLines(_) => true,
             ChatLine::Newer(_) => false,
             _ => continue,
         };
@@ -318,6 +323,9 @@ fn notice_line(
     look: &Look,
     width: usize,
 ) -> Option<(Line<'static>, Option<KeyCells>)> {
+    if !chat_notice_row(state) {
+        return None;
+    }
     let (line, key) = chat_notice(state)?;
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let separator = look.glyph(|glyphs| glyphs.separator);
@@ -340,7 +348,14 @@ fn notice_line(
         ellipsis,
     );
     used += unicode_width::UnicodeWidthStr::width(text.as_str());
-    spans.push(Span::styled(text, look.role(|roles| roles.status_failed)));
+    // A failure the row marks reads in the error role, so the send that did not go out stands
+    // apart from the transcript above it, while a notice that reports no failure stays plain.
+    let reason = if key.is_some() {
+        look.role(|roles| roles.turn_failed)
+    } else {
+        look.role(|roles| roles.status_failed)
+    };
+    spans.push(Span::styled(text, reason));
     let mut range = None;
     if let Some((label, key)) = label {
         spans.push(Span::styled(
@@ -491,7 +506,10 @@ pub fn composer_index_at(
     // The composer stands at the foot of the text inside the pane's rule, not of the whole pane.
     let g = geometry(area, body.kind);
     let text = g.list;
-    let framed = composer.top.is_some() && usize::from(text.height) >= composer.lines.len() + 2;
+    let under = composer.rows_under();
+    let framed =
+        composer.top.is_some() && usize::from(text.height) >= composer.lines.len() + 1 + under;
+    let under = if framed { under } else { 0 };
     let height = composer
         .lines
         .len()
@@ -499,7 +517,7 @@ pub fn composer_index_at(
     let last = text
         .y
         .checked_add(text.height)?
-        .checked_sub(1 + u16::from(framed))?;
+        .checked_sub(1 + u16::try_from(under).ok()?)?;
     let first = last.checked_sub(u16::try_from(height - 1).ok()?)?;
     if row < first || row > last {
         return None;
@@ -515,8 +533,14 @@ pub fn composer_index_at(
     } else {
         draft_caret(draft, width, state.chat_view.caret).0
     };
-    // The prompt and its space take the row's first two cells.
-    let cell = usize::from(column - g.list.x).saturating_sub(2);
+    // The prompt and its space take the row's first two cells, after the frame's side and the
+    // blank inside it where the input draws its frame.
+    let lead = if framed {
+        2 + crate::layout::chat::COMPOSER_FRAME_COLUMNS / 2
+    } else {
+        2
+    };
+    let cell = usize::from(column - g.list.x).saturating_sub(lead);
     let at = start + usize::from(row - first);
     Some(draft_index_at(draft, width, at, cell))
 }
@@ -555,8 +579,8 @@ pub fn transcript_rows(
             let kind = match line {
                 ChatLine::Text(text) => Some((from, text.join)),
                 ChatLine::Meta(_)
-                | ChatLine::Earlier(_)
-                | ChatLine::EarlierLines
+                | ChatLine::Earlier(..)
+                | ChatLine::EarlierLines(_)
                 | ChatLine::Newer(_)
                 | ChatLine::Below(_) => None,
                 _ => return None,
@@ -839,8 +863,216 @@ mod tests {
         assert_eq!(words(&body.title), "hello \u{b7} 2 messages");
         assert_eq!(
             words(&body.lines[0]),
-            "\u{276f} what changed on main since yesterday?"
+            "\u{258e} what changed on main since yesterday?"
         );
+    }
+
+    /// Your line stands behind the bar in the accent with who sent it and when on the row under it
+    /// in the quiet ink, and a reply opens on the dot in the page's own ink with its text two cells
+    /// in, so the two voices part by their marks alone.
+    #[test]
+    fn your_line_stands_behind_the_bar_and_a_reply_behind_the_dot() {
+        let (state, area) = state_at(140, 40);
+        let look = look();
+        let body = pane(&state, &look, area);
+        let drawn = rows(&body);
+        assert_eq!(drawn[0], "▎ what changed on main since yesterday?");
+        assert_eq!(drawn[1], "  ada → hello · now");
+        assert_eq!(
+            drawn[3],
+            "● Three merges: the lint fix, the changelog and the CI cache bump."
+        );
+        assert_eq!(
+            body.lines[0].spans[0].style,
+            look.role(|roles| roles.turn_bar),
+            "the bar draws in the accent role"
+        );
+        assert_eq!(
+            body.lines[0].spans[1].style,
+            look.role(|roles| roles.turn_text),
+            "your words draw in the transcript's own ink"
+        );
+        assert_eq!(
+            body.lines[1].style,
+            look.role(|roles| roles.hint),
+            "who sent it and when draw in the quiet role"
+        );
+        assert_eq!(
+            body.lines[3].spans[0].style,
+            look.role(|roles| roles.turn_text),
+            "the reply's dot draws in the terminal's own foreground"
+        );
+    }
+
+    /// The chat pane draws no box: its caption stands on the pane's first row as plain text and no
+    /// corner or side rule frames the transcript.
+    #[test]
+    fn the_chat_pane_draws_no_box() {
+        let (state, _) = state_at(80, 24);
+        let mut terminal = ratatui::Terminal::new(ratatui::backend::TestBackend::new(80, 24))
+            .expect("the test terminal opens");
+        terminal
+            .draw(|frame| crate::screens::draw(frame, &state, &crate::Options::default()))
+            .expect("the frame draws");
+        let buffer = terminal.backend().buffer();
+        let row = |y: u16| -> String { (0..80).map(|x| buffer[(x, y)].symbol()).collect() };
+        assert_eq!(row(1).trim(), "hello · 2 messages", "the caption row");
+        // The pane's box stood on columns 1 and 78, the input's own frame stands inside them.
+        for y in 1..23 {
+            let drawn: Vec<char> = row(y).chars().collect();
+            for x in [1, 78] {
+                assert!(
+                    !"│╭╮╰╯".contains(drawn[x]),
+                    "a box cell at row {y} column {x}: {}",
+                    row(y)
+                );
+            }
+        }
+    }
+
+    /// The status line stands on the row under the input's frame, the pane's last text row, and a
+    /// click on the frame's text row still lands the caret in the draft.
+    #[test]
+    fn the_status_line_stands_under_the_input_frame() {
+        let (mut state, area) = state_at(80, 24);
+        state.branch = Some("main".to_string());
+        state.chat_view.mode = ChatMode::Typing;
+        state.chat_view.draft = "hello there".to_string();
+        state.chat_view.caret = 11;
+        let mut terminal = ratatui::Terminal::new(ratatui::backend::TestBackend::new(80, 24))
+            .expect("the test terminal opens");
+        terminal
+            .draw(|frame| crate::screens::draw(frame, &state, &crate::Options::default()))
+            .expect("the frame draws");
+        let buffer = terminal.backend().buffer();
+        let row = |y: u16| -> String { (0..80).map(|x| buffer[(x, y)].symbol()).collect() };
+        let bottom = (0..24)
+            .find(|y| row(*y).trim_start().starts_with('╰'))
+            .expect("the frame's bottom edge draws");
+        let status = row(bottom + 1);
+        assert!(
+            status.trim_start().starts_with("main  ·  2 messages"),
+            "{status}"
+        );
+        assert!(
+            status.trim_end().ends_with("● 1 waiting on you"),
+            "{status}"
+        );
+        // The row under it is the one the box's bottom edge stood on, left blank above the footer.
+        assert_eq!(
+            bottom + 1,
+            21,
+            "the status line is the pane's last text row"
+        );
+        assert_eq!(row(22).trim(), "", "the blank row above the footer");
+        assert_eq!(
+            row(bottom - 1).trim(),
+            format!("│ ❯ hello there{}│", " ".repeat(58)),
+            "the draft row inside the frame"
+        );
+        // A click on the draft's sixth character puts the caret before it.
+        let list = crate::layout::pane::geometry(area, crate::layout::pane::PaneKind::Chat).list;
+        let at = composer_index_at(&state, &look(), area, list.x + 4 + 5, bottom - 1);
+        assert_eq!(at, Some(5));
+    }
+
+    /// A failed send stays above the input marked in the error role with its reason, and while
+    /// its words wait in the input the row's key reads `Enter sends it again`.
+    #[test]
+    fn a_failed_send_reads_in_the_error_role_and_offers_to_send_it_again() {
+        let (mut state, area) = state_at(80, 24);
+        state.chat_view.mode = ChatMode::Typing;
+        state.chat_view.draft = "@digest summarize the open review threads".to_string();
+        state.last_error = Some(crate::state::StatusLine {
+            source: crate::state::Source::ChatSend,
+            text: "Not sent: the bots listener is not running".to_string(),
+        });
+        let look = look();
+        let body = pane(&state, &look, area);
+        let notice = body
+            .lines
+            .iter()
+            .find(|line| words(line).contains("Not sent"))
+            .expect("the failed send draws its row");
+        assert_eq!(
+            words(notice),
+            "✗ Not sent: the bots listener is not running · Enter sends it again"
+        );
+        assert_eq!(notice.spans[0].style, look.role(|roles| roles.mark_failed));
+        assert_eq!(
+            notice.spans[1].style,
+            look.role(|roles| roles.turn_failed),
+            "the reason reads in the error role"
+        );
+    }
+
+    /// A refused send stands at the bottom of the transcript as the operator's own turn, with the
+    /// reason and the key that sends it again under it in the error role, and the notice row above
+    /// the input does not say it a second time.
+    #[test]
+    fn a_failed_send_stands_as_a_turn_with_its_reason_and_the_hint() {
+        let (mut state, area) = state_at(80, 24);
+        let text = "@digest summarize the open review threads";
+        let reason = "Not sent: the bots listener is not running";
+        state.chat_view.mode = ChatMode::Typing;
+        state.chat_view.draft = text.to_string();
+        state.chat_view.caret = text.chars().count();
+        state.last_error = Some(crate::state::StatusLine {
+            source: crate::state::Source::ChatSend,
+            text: reason.to_string(),
+        });
+        state.chat_view.failed = Some(crate::state::ChatFailed {
+            bot: hello(),
+            conversation: None,
+            text: text.to_string(),
+            reason: reason.to_string(),
+        });
+        let look = look();
+        let body = pane(&state, &look, area);
+        let drawn = rows(&body);
+        let at = drawn
+            .iter()
+            .position(|row| row == &format!("\u{258e} {text}"))
+            .unwrap_or_else(|| panic!("no failed turn: {drawn:#?}"));
+        let under = &drawn[at + 1];
+        assert!(
+            under.starts_with(&format!("  \u{2717} {reason}")),
+            "{under:?}"
+        );
+        assert!(under.ends_with("Enter sends it again"), "{under:?}");
+        assert_eq!(
+            drawn.iter().filter(|row| row.contains(reason)).count(),
+            1,
+            "the reason is said once: {drawn:#?}"
+        );
+        let line = &body.lines[at + 1];
+        assert!(
+            line.spans
+                .iter()
+                .filter(|span| !span.content.trim().is_empty())
+                .all(|span| span.style == look.role(|roles| roles.turn_failed)),
+            "the reason and the hint read in the error role"
+        );
+    }
+
+    /// A reply taller than the window, scrolled up a few lines, draws the chip that counts the
+    /// lines above the window rather than the messages.
+    #[test]
+    fn a_tall_reply_scrolled_counts_the_lines_above() {
+        let (mut state, area) = state_at(80, 24);
+        let tall: String = (1..=40)
+            .map(|n| format!("{n}. a merge"))
+            .collect::<Vec<_>>()
+            .join("\n");
+        state.chat.rows.messages[1].text = tall;
+        state.chat_view.scroll_from_bottom = 5;
+        let drawn = rows(&pane(&state, &look(), area));
+        let chip = drawn
+            .iter()
+            .find(|row| row.contains("lines above"))
+            .unwrap_or_else(|| panic!("no chip counts the lines: {drawn:#?}"));
+        assert!(chip.trim_start().starts_with("↑ "), "{chip}");
+        assert!(chip.contains("lines above · PgUp"), "{chip}");
     }
 
     /// A send in flight adds one word to the caption, so the count keeps its place and the reader
@@ -865,19 +1097,19 @@ mod tests {
         let (state, area) = state_at(140, 40);
         let body = pane(&state, &look(), area);
         let drawn = rows(&body);
-        assert_eq!(drawn[0], "❯ what changed on main since yesterday?");
+        assert_eq!(drawn[0], "▎ what changed on main since yesterday?");
         assert_eq!(drawn[1], "  ada → hello · now");
         assert_eq!(drawn[2], "");
         assert_eq!(
             drawn[3],
-            "• Three merges: the lint fix, the changelog and the CI cache bump."
+            "● Three merges: the lint fix, the changelog and the CI cache bump."
         );
         assert_eq!(drawn[4], "  hello · now");
-        for (at, row) in drawn.iter().enumerate().skip(5).take(27) {
+        for (at, row) in drawn.iter().enumerate().skip(5).take(26) {
             assert_eq!(row, "", "the empty row at {at}");
         }
-        assert_eq!(drawn[32], "● hello asks: Ship the release? · Alt+2 → inbox");
-        assert_eq!(body.lines.len(), 33, "the rows the composer leaves");
+        assert_eq!(drawn[31], "● hello asks: Ship the release? · Alt+2 → inbox");
+        assert_eq!(body.lines.len(), 32, "the rows the composer leaves");
     }
 
     /// A narrow body keeps its newest rows at the bottom, right above the composer, so the reply a
@@ -887,13 +1119,13 @@ mod tests {
         let (state, area) = state_at(80, 24);
         let body = pane(&state, &look(), area);
         let drawn = rows(&body);
-        for (at, row) in drawn.iter().enumerate().take(11) {
+        for (at, row) in drawn.iter().enumerate().take(10) {
             assert_eq!(row, "", "the empty row at {at}");
         }
-        assert_eq!(drawn[11], "❯ what changed on main since yesterday?");
-        assert_eq!(drawn[15], "  hello · now");
-        assert_eq!(drawn[16], "", "the blank row above the composer");
-        assert_eq!(body.lines.len(), 17, "the rows the composer leaves");
+        assert_eq!(drawn[10], "▎ what changed on main since yesterday?");
+        assert_eq!(drawn[14], "  hello · now");
+        assert_eq!(drawn[15], "", "the blank row above the composer");
+        assert_eq!(body.lines.len(), 16, "the rows the composer leaves");
     }
 
     /// The folded ask draws on the row above the composer's rule, and only where the status row
@@ -955,9 +1187,9 @@ mod tests {
             ),
             "{drawn:#?}"
         );
-        assert_eq!(drawn[31], "", "the blank row under the empty page");
-        assert_eq!(drawn[32], "● hello asks: Ship the release? · Alt+2 → inbox");
-        assert_eq!(body.lines.len(), 33, "the rows the composer leaves");
+        assert_eq!(drawn[30], "", "the blank row under the empty page");
+        assert_eq!(drawn[31], "● hello asks: Ship the release? · Alt+2 → inbox");
+        assert_eq!(body.lines.len(), 32, "the rows the composer leaves");
         let composer = body_composer(&state, &look(), area);
         assert!(composer.top.is_some(), "the composer keeps its rules");
     }
@@ -969,7 +1201,7 @@ mod tests {
         let (state, area) = state_at(92, 11);
         let body = pane(&state, &look(), area);
         let drawn = rows(&body);
-        assert_eq!(drawn[0], "❯ what changed on main since yesterday?");
+        assert_eq!(drawn[0], "▎ what changed on main since yesterday?");
         assert_eq!(drawn[4], "  hello · now");
         assert_eq!(drawn[5], "", "the blank row above the composer");
         assert_eq!(body.lines.len(), 6);
