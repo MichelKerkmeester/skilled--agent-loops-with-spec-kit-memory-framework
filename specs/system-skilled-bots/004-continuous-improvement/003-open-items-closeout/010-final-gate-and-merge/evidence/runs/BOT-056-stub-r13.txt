@@ -1,0 +1,44 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub bash /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/BOT-056-stub-r13/block.sh (tmux -L bp-BOT-056-stub-r13, detached)
+ENV:
+COLORTERM=truecolor
+EXECUTOR=stub
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-056-stub-r13,16488,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.CuDFKgCv7f
+bots: entry 1 in /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.CuDFKgCv7f/state/memory/shared.md (1 of 60 entries, 95 of 3600 bytes)
+exit=0
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-skill run 20261207T065635Z-e75a4580 completed
+exit=0
+20261207T065635Z-e75a4580.json :: tag true label true folder true heading true instruction true
+20261207T065635Z-e75a4580.json memory=548 skill=974 body=1799
+bots: pb-missing refused before dispatch (skill-unknown): pb-absent
+exit=4
+PASS: config: bots/config.json reads cleanly
+PASS: identity: local/bots-playbook (from config)
+PASS: definition: bots/pb-missing/BOT.md parses as pb-missing
+PASS: executor-bounds: bots/pb-missing/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/pb-missing/BOT.md: shared
+PASS: posture: bots/pb-missing/BOT.md: cli-codex honors sandbox workspace-write
+FAIL: skills-unknown: pb-missing: pb-absent
+PASS: definition: bots/pb-skill/BOT.md parses as pb-skill
+PASS: executor-bounds: bots/pb-skill/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/pb-skill/BOT.md: shared
+PASS: posture: bots/pb-skill/BOT.md: cli-codex honors sandbox workspace-write
+FAIL: skills-unknown: pb-skill: pb-notes
+exit=1
+1
+SCENARIO-DONE exit=0

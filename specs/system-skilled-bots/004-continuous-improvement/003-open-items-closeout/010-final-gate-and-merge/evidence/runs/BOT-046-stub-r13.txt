@@ -1,0 +1,45 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub bash /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/BOT-046-stub-r13/block.sh (tmux -L bp-BOT-046-stub-r13, detached)
+ENV:
+COLORTERM=truecolor
+EXECUTOR=stub
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-046-stub-r13,73090,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.6OvG2fnZ92
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-shared run 20261207T065318Z-4abc8d91 completed
+exit=0
+20261207T065318Z-4abc8d91.json :: Your working place is /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.6OvG2fnZ92/checkout on branch main. This run's folder is /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.6OvG2fnZ92/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261207T065318Z-4abc8d91.
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-tree run 20261207T065319Z-a825dcdb completed
+exit=0
+20261207T065318Z-4abc8d91.json :: Your working place is /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.6OvG2fnZ92/checkout on branch main. This run's folder is /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.6OvG2fnZ92/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261207T065318Z-4abc8d91.
+20261207T065319Z-a825dcdb.json :: Your working place is /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.6OvG2fnZ92/trees/001-bot-pb-tree on branch worktrees/001-bot-pb-tree. This run's folder is /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.6OvG2fnZ92/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261207T065319Z-a825dcdb.
+20261207T065318Z-4abc8d91 | pb-shared | main | null
+20261207T065319Z-a825dcdb | pb-tree | worktrees/001-bot-pb-tree | /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.6OvG2fnZ92/trees/001-bot-pb-tree
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-shared run 20261207T065320Z-fdc050e3 completed
+exit=0
+20261207T065318Z-4abc8d91.json :: Your working place is /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.6OvG2fnZ92/checkout on branch main. This run's folder is /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.6OvG2fnZ92/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261207T065318Z-4abc8d91.
+20261207T065319Z-a825dcdb.json :: Your working place is /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.6OvG2fnZ92/trees/001-bot-pb-tree on branch worktrees/001-bot-pb-tree. This run's folder is /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.6OvG2fnZ92/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261207T065319Z-a825dcdb.
+20261207T065320Z-fdc050e3.json :: Your working place is /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.6OvG2fnZ92/checkout. This run's folder is /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.6OvG2fnZ92/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261207T065320Z-fdc050e3.
+20261207T065318Z-4abc8d91 | pb-shared | main | null
+20261207T065319Z-a825dcdb | pb-tree | worktrees/001-bot-pb-tree | /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.6OvG2fnZ92/trees/001-bot-pb-tree
+20261207T065320Z-fdc050e3 | pb-shared | null | null
+2
+folder ok: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.6OvG2fnZ92/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261207T065318Z-4abc8d91
+folder ok: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.6OvG2fnZ92/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261207T065319Z-a825dcdb
+folder ok: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.6OvG2fnZ92/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261207T065320Z-fdc050e3
+SCENARIO-DONE exit=0

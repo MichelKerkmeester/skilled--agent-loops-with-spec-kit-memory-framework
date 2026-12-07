@@ -1,0 +1,133 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub bash /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/BOT-039-stub-r13/block.sh (tmux -L bp-BOT-039-stub-r13, detached)
+ENV:
+COLORTERM=truecolor
+EXECUTOR=stub
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-039-stub-r13,42042,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.0FwzDX1tbH
+run 1 exit=1
+run 2 exit=1
+run 3 exit=1
+run 4 exit=1
+run 5 exit=1
+run 6 exit=1
+run 7 exit=1
+run 8 exit=1
+run 9 exit=1
+run 10 exit=1
+20261207T065105Z-3e9fbc50 | pb-fail | crash | environment | null
+20261207T065109Z-0d6a628a | pb-fail | crash | environment | null
+20261207T065110Z-504fde7c | pb-fail | crash | environment | null
+20261207T065110Z-e612686b | pb-fail | crash | environment | null
+20261207T065111Z-8626dab8 | pb-fail | crash | environment | null
+20261207T065112Z-5848c4a6 | pb-fail | crash | environment | null
+20261207T065113Z-90909e7d | pb-fail | crash | environment | null
+20261207T065114Z-3ae5fd7a | pb-fail | crash | environment | null
+20261207T065115Z-4f4cb23e | pb-fail | crash | environment | null
+20261207T065116Z-c6b68452 | pb-fail | crash | environment | null
+{
+  "version": 1,
+  "routines": [
+    {
+      "botId": "pb-fail",
+      "what": "Fail every time.",
+      "starts": [
+        {
+          "kind": "manual",
+          "summary": "by hand"
+        }
+      ],
+      "does": "act",
+      "until": null,
+      "untilMetAt": null,
+      "failureStreak": 10,
+      "nextFireAt": null,
+      "lastRun": {
+        "runId": "20261207T065116Z-c6b68452",
+        "at": "2026-12-07T06:51:16.274Z",
+        "outcome": "failed"
+      },
+      "lastFire": null,
+      "missed": null,
+      "switch": "fatigued"
+    }
+  ]
+}
+exit=0
+open	20261207T065105Z-3e9fbc50	pb-fail	send	kind	-	created 2026-12-07T06:51:09.055Z	expires 2026-12-14T06:51:09.055Z
+	Bot pb-fail failed with crash in run 20261207T065105Z-3e9fbc50. Reply dismiss once you have looked.
+open	20261207T065116Z-c6b68452	pb-fail	other	bot	-	created 2026-12-07T06:51:16.673Z	expires 2026-12-14T06:51:16.673Z
+	This bot failed 10 runs in a row, most often crash. Enable it again?
+exit=0
+bots: pb-fail refused before dispatch (routine-fatigued)
+exit=4
+bots: warning: no installed schedule found for pb-fail; only the run-layer switch applies. If a schedule should exist, check bots/config.json stateRoot and XDG_STATE_HOME
+bots: pb-fail no longer disabled
+exit=0
+open	20261207T065105Z-3e9fbc50	pb-fail	send	kind	-	created 2026-12-07T06:51:09.055Z	expires 2026-12-14T06:51:09.055Z
+	Bot pb-fail failed with crash in run 20261207T065105Z-3e9fbc50. Reply dismiss once you have looked.
+exit=0
+open	20261207T065105Z-3e9fbc50	pb-fail	send	kind	-	created 2026-12-07T06:51:09.055Z	expires 2026-12-14T06:51:09.055Z
+	Bot pb-fail failed with crash in run 20261207T065105Z-3e9fbc50. Reply dismiss once you have looked.
+answered	20261207T065116Z-c6b68452	pb-fail	other	bot	once	created 2026-12-07T06:51:16.673Z	expires 2026-12-14T06:51:16.673Z
+	This bot failed 10 runs in a row, most often crash. Enable it again?
+	answered 2026-12-07T06:51:17.355Z by michelkerkmeester scope once
+exit=0
+{
+  "version": 1,
+  "routines": [
+    {
+      "botId": "pb-fail",
+      "what": "Fail every time.",
+      "starts": [
+        {
+          "kind": "manual",
+          "summary": "by hand"
+        }
+      ],
+      "does": "act",
+      "until": null,
+      "untilMetAt": null,
+      "failureStreak": 0,
+      "nextFireAt": null,
+      "lastRun": {
+        "runId": "20261207T065116Z-c6b68452",
+        "at": "2026-12-07T06:51:16.274Z",
+        "outcome": "failed"
+      },
+      "lastFire": null,
+      "missed": null,
+      "switch": "enabled"
+    }
+  ]
+}
+exit=0
+[executor-audit] child stdout 0 bytes, not echoed
+bots: pb-fail run 20261207T065117Z-98812766 failed: crash (class environment)
+exit=1
+20261207T065105Z-3e9fbc50 | pb-fail | crash | environment | null
+20261207T065109Z-0d6a628a | pb-fail | crash | environment | null
+20261207T065110Z-504fde7c | pb-fail | crash | environment | null
+20261207T065110Z-e612686b | pb-fail | crash | environment | null
+20261207T065111Z-8626dab8 | pb-fail | crash | environment | null
+20261207T065112Z-5848c4a6 | pb-fail | crash | environment | null
+20261207T065113Z-90909e7d | pb-fail | crash | environment | null
+20261207T065114Z-3ae5fd7a | pb-fail | crash | environment | null
+20261207T065115Z-4f4cb23e | pb-fail | crash | environment | null
+20261207T065116Z-c6b68452 | pb-fail | crash | environment | null
+20261207T065117Z-41874e2c | pb-fail | routine-fatigued | null | [object Object]
+20261207T065117Z-98812766 | pb-fail | crash | environment | null
+SCENARIO-DONE exit=0
