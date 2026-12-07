@@ -1,7 +1,7 @@
 ---
 title: "BOT-095 -- The seven main screens captured by hand from a real terminal window"
 description: "This scenario proves that the seven main screens of the terminal screen can be shot by hand from a 140 by 40 macOS Terminal window, that each of the seven frames holds the rows its published picture holds, and that the seven pictures land in the skill's capture set under the window- prefix the set's index gives a real-window shot."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-095 -- The seven main screens captured by hand from a real terminal window
@@ -46,7 +46,7 @@ Taking it by hand costs a second check, because a hand-taken picture can be of t
 
 > **The operator's window only.** Turns 1 to 4 are the operator's, because a run never opens, sizes or drives a Terminal window. Step 3 needs no window, so an unattended run records it as its own result and marks the four turns SKIP with the blocker `operator window only`.
 
-> **A real terminal for the block.** Run this from a real interactive terminal, never from inside an AI runtime session, because the recursion guard refuses a run or a chat send whose process ancestry names an executor. That refusal exits `3`.
+> **A real terminal for the block.** Run this from a real interactive terminal, never from inside an AI runtime session, because the recursion guard fails a run or a chat send whose process ancestry names an executor. A run reports that with exit `3`, and a chat send reports it as a failed run with exit `1`.
 
 > **Executor stand-in.** `EXECUTOR=stub`, the default, puts the shipped test executor first on `PATH`, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model: the asking bot parks on its decision line and the chat bot answers `stub done`. `EXECUTOR=pi` gives the chat bot `runtime: {kind: cli-pi, model: glm-5.3-flash}` with the budget line the live chat scenario carries, leaves `HOME` exactly as it is so the child authenticates from the operator's own Pi config, and prints the three `pi` preconditions before the park. The asking bot stays on the stub either way, so the parked item is one frame whatever the chat bot's route is. Under `pi` the world's `PATH` also carries the `pi` binary's own folder, because a send inherits that `PATH` and would not find the command otherwise.
 

@@ -1,7 +1,7 @@
 ---
 title: "BOT-074 -- A modified click opens a reply's link and a missing opener says why"
 description: "This scenario proves that a Cmd-click on macOS, or a Ctrl-click elsewhere, opens an `https` link from a reply in the browser, that a plain click on the link selects nothing, that a double-click selects the link as one word and copies it on release, that a modified click on a file path opens nothing, and that a screen whose `PATH` holds no opener reads `Open failed:` with the reason on the status bar."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-074 -- A modified click opens a reply's link and a missing opener says why
@@ -173,7 +173,7 @@ Copy the whole frame at five moments: after Turn 1, where the operator's row and
 7. `Copy failed:` where `Copied` was expected in Turn 4: the machine has no clipboard tool, which is the copy's business and not the selection's. Read the tools the row names, install one, or read the reversed selection as the turn's subject.
 8. The failing opener turn opens the browser anyway: the node directory on this machine also holds `open` or `xdg-open`, so the restricted `PATH` still finds one. Nothing is broken; run the turn on a machine whose node dir holds no opener, and read this machine's reason as the proof of shape.
 9. The send draws no turn and the composer keeps the line: the send appended nothing, which is exit 2 or 4. Read the notice row for the exit line, then send the kept line again.
-10. The send is refused as `bots-ui: chat --message exited 3`: the recursion guard refused it because the screen ran inside an AI session. Run it from a plain terminal.
+10. The send fails with `chat --message exited 1` and a failed reply that names `recursion-guard`: the recursion guard failed the run because the screen ran inside an AI session, and a chat send reports that as a failed run, never as exit 3. Run it from a plain terminal.
 
 ---
 

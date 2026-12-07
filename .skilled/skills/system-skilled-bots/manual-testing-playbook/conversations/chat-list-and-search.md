@@ -1,7 +1,7 @@
 ---
 title: "BOT-115 -- Chat list names each conversation's channel and search finds stored text literally"
 description: "This scenario validates the conversations for `BOT-115`. It holds one Telegram exchange through the local stand-in and one shell exchange, then proves `bots chat --list` names each conversation with its channel and `bots chat --search` finds stored messages literally, ignoring case, newest first, within a second, on the stub executor and on pi GLM 5.3 Flash."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-115 -- Chat list names each conversation's channel and search finds stored text literally
@@ -132,7 +132,7 @@ The setup, send, drain and shell send lines, the list, the search rows, the two 
 
 - **Pass**: the list names both channels, the search finds both human lines literally, the timing is under a second and the in-run search is open.
 - **Fail**: a missing or wrong channel, a missing hit, any pattern hit, a search over a second, or a refused in-run search.
-- **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard refused a command with exit 3, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker.
+- **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard failed a run, which a drain or a chat send reports as a failed run and never as exit 3, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker.
 
 ### Failure Triage
 

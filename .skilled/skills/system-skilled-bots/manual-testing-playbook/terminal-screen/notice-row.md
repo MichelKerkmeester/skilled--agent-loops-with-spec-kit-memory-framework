@@ -1,7 +1,7 @@
 ---
 title: "BOT-063 -- The notice row above the composer names a failed send and a failed read"
 description: "This scenario proves that a chat send which appends a failed turn draws its exit line and `Enter send again` on the notice row above the composer, that the failed send keeps its line in the draft so `Enter` sends it again, that a send whose only stderr line is the executor's audit note clears the row instead of drawing it, and that a failed conversation read draws the row with `r retry`, or `Esc r retry` while typing, until the file is readable again."
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # BOT-063 -- The notice row above the composer names a failed send and a failed read
@@ -155,7 +155,7 @@ Copy the whole frame at five decisive moments: after Turn 1, where the failed tu
 1. `error: manifest path ... does not exist`: the crate is missing. Read the crate list in the phase 003 spec before running any turn.
 2. No notice row, and the status bar carries the failure instead: the body is under `COMPOSER_FRAMED_ROWS` rows, so the composer draws no rules and the row has nowhere to stand. Resize to 30 rows and repeat the turn.
 3. The transcript gains no turn and the row names a refusal: the send appended nothing, which is exit 2 or 4, so the text came back to the draft. Read the sentence, then press `Enter` to send the kept line again.
-4. The row reads `bots: chat --message exited 3: ` and no turn lands: the recursion guard refused the send because the screen ran inside an AI session. Run it from a plain terminal.
+4. The row reads `bots: chat --message exited 1` and the reply is a failed line that names `recursion-guard`: the recursion guard failed the run because the screen ran inside an AI session, and a chat send reports that as a failed run, never as exit 3. Run it from a plain terminal.
 5. The stub send still fails after the stand-in is removed: the `rm` did not remove the file the screen resolves, or it ran in another shell. The stand-in carries the program name the bot's `runtime.kind` resolves, which is `codex` for `cli-codex`, so a bot moved to another runtime needs its stand-in under that runtime's program name. Run `ls "$W/bin"` while the screen is suspended, remove the entry there, then resume and send again.
 6. The row reads a stale line that names no step you just took: the screen keeps one error line and the newest send or read replaces it, so compare the sentence with the file and the exit it names before reading it as this turn's result.
 7. `chmod 000` does not fail the read: a `000` file denies its own owner too, so only a session running as root reads it. Keep the screen on your own user, and check the file the runtime's error names against `$W/state/local%2Fbots-playbook/conversations/pb-chat.jsonl`.

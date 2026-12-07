@@ -1,7 +1,7 @@
 ---
 title: "BOT-146 -- With drainLanes set, a quick bot runs beside a slow one instead of waiting for it"
 description: "This scenario validates run control and recovery for `BOT-146`. It focuses on `drainLanes` in the bots config letting one drain pass run bots that cannot collide side by side, capped at the count."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-146 -- With drainLanes set, a quick bot runs beside a slow one instead of waiting for it
@@ -115,7 +115,7 @@ Both drains with their lines and exits, both gap lines and the `records` rows.
 
 - **Pass**: the lanes pass dispatches both runs within 5 seconds and the serial pass dispatches the second only after the first ends.
 - **Fail**: the lanes pass waits for the slow run, or the serial pass overlaps them.
-- **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard refused a command with exit 3, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker. External: when the slow model call finishes in under 5 seconds, the comparison proves nothing and the run is a SKIP for timing.
+- **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard failed a run, which a drain or a chat send reports as a failed run and never as exit 3, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker. External: when the slow model call finishes in under 5 seconds, the comparison proves nothing and the run is a SKIP for timing.
 
 ### Failure Triage
 

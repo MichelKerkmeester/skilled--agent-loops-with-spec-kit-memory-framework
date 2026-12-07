@@ -1,7 +1,7 @@
 ---
 title: "BOT-059 -- Start-up opens on Chat with the composer focused"
 description: "This scenario proves that the screen opens on the Chat tab with `pb-chat · 1 bot ready`, `No run yet`, the five key lines `type + Enter`, `Alt+1 2 3`, `?`, `Esc /` and `click`, and `Message pb-chat` in the composer, that typing `1 2 3 ?` keeps every character in the draft with no tab change and no help panel, that Ctrl+U clears the draft and `?` then opens the key list with the `Ctrl+U clear` row, that Esc closes help and Esc again leaves typing to `Enter to type`, that a bare `1` outside typing resolves to no action, and that Ctrl+D twice exits."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-059 -- Start-up opens on Chat with the composer focused
@@ -161,7 +161,7 @@ Each turn's screen text as it appeared: the launch frame in full, the composer r
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/tab_bar.rs` | The four tabs and the active cell |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/help_panel.rs` | Draws the key list the `?` opens |
 
-The four tabs, the bracket pair and `Ctrl+D` are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/spec.md:205]. Digits picking only inside an overlay is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/spec.md:206]. The start-up state is [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/mod.rs:459], the typing choice at start-up is [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:251], and the exit hint is [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/context.rs:42].
+The four tabs, the bracket pair and `Ctrl+D` are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/spec.md:205]. Digits picking only inside an overlay is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/spec.md:206]. The start-up state is [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/mod.rs:549], the typing choice at start-up is [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:322], and the exit hint is [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/context.rs:42].
 
 ---
 

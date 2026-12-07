@@ -1,7 +1,7 @@
 ---
 title: "BOT-090 -- A long link costs one OSC 8 pair per row, not one per cell"
 description: "This scenario proves that a chat reply holding six links of about 100 characters, drawn on a terminal that takes links, reaches the terminal with every OSC 8 open matched by a close, no pair wrapping a single character, and at most one open per link row per frame, so a redraw pays a link's target once per row instead of once per cell."
-version: 1.0.0.1
+version: 1.0.1.0
 ---
 
 # BOT-090 -- A long link costs one OSC 8 pair per row, not one per cell
@@ -133,7 +133,7 @@ Copy the frame with the six link rows. Copy the count line and its exit line. Na
 1. `opens=0`: the screen wrote no link. Check that `TERM_PROGRAM=WezTerm` reached the screen and that `--ascii` and `NO_COLOR` are not set.
 2. `single` above `0` and `opens` near the link length times the rows: the screen drew through a backend that sends every cell's own pair. Read `pane_frame::LinkRuns` and the backend `lib.rs` builds the terminal with.
 3. `opens` above `closes`: an open went out with no close, which leaves the terminal's link state open. Read `coalesce_links` in `pane_frame.rs`.
-4. The send fails with `exited 3`: the recursion guard refused it because the screen ran inside an AI session. Start it from a plain terminal or a clean tmux session.
+4. The send fails with `exited 1` and a failed reply that names `recursion-guard`: the recursion guard failed the run because the screen ran inside an AI session, and a chat send reports that as a failed run, never as exit 3. Start it from a plain terminal or a clean tmux session.
 
 ---
 

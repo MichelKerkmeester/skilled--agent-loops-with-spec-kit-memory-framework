@@ -1,7 +1,7 @@
 ---
 title: "BOT-116 -- Chat delete removes one conversation and prune removes only the old ones"
 description: "This scenario validates the conversations for `BOT-116`. It holds two shell conversations and seeds one 400 days old, proves `--prune` refuses a missing or bad day count with exit 2 before anything is removed and a bot run may not prune, then removes only the old conversation with `--older-than 30` and one named conversation with `--delete`, on the stub executor and on pi GLM 5.3 Flash."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-116 -- Chat delete removes one conversation and prune removes only the old ones
@@ -137,7 +137,7 @@ Both sends, the first list, every refusal line with its exit, the file count, th
 
 - **Pass**: every refusal exits 2 before any remove, the in-run prune is refused, and the prune and the delete remove exactly what they name.
 - **Fail**: a refused prune removes a file, a bot run prunes, a fresh conversation is pruned, or a delete removes the wrong conversation.
-- **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard refused a command with exit 3, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker.
+- **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard failed a run, which a drain or a chat send reports as a failed run and never as exit 3, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker.
 
 ### Failure Triage
 

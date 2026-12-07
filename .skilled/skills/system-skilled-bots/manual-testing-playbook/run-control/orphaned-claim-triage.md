@@ -1,7 +1,7 @@
 ---
 title: "BOT-143 -- A claim whose drain died is retried when it never dispatched and set aside when it may have"
 description: "This scenario validates run control and recovery for `BOT-143`. It focuses on an orphaned claim with no dispatch evidence going back to the inbox, and one whose run left a lease side file going to quarantine."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-143 -- A claim whose drain died is retried when it never dispatched and set aside when it may have
@@ -116,7 +116,7 @@ The two ids, the drain lines with the exit, the three folder listings and both r
 
 - **Pass**: the first orphan is retried with one attempt and the second is quarantined naming the lease side file.
 - **Fail**: the first is quarantined, the second is retried, or either is left in `claimed/`.
-- **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard refused a command with exit 3, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker.
+- **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard failed a run, which a drain or a chat send reports as a failed run and never as exit 3, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker.
 
 ### Failure Triage
 

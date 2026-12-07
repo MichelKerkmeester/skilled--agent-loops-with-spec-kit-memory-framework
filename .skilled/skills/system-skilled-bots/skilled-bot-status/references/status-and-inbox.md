@@ -7,7 +7,7 @@ trigger_phrases:
   - "which bots are installed"
 importance_tier: normal
 contextType: reference
-version: 1.0.13.0
+version: 1.0.14.0
 ---
 
 # Bot Status and Inbox
@@ -110,4 +110,4 @@ An inbox that cannot be listed is not an empty inbox, so that read exits 1 with 
 
 ## 3. BOUNDARY
 
-The four read verbs read the consumer checkout and the state root, and none of them writes. `--rebuild` rewrites the status index under the user-level state root, and `--unregister <owner/name>` hides an identity's rows and deletes nothing. `--unregister` prints `bots: <owner/name> unregistered: <n> row(s) hidden from status; nothing was deleted`, and the count comes from the same rows a status read draws, so an installed bot that never ran counts too. With no status index yet it prints `bots: <owner/name> unregistered: its rows are hidden from status; no status index exists yet, so none were counted; nothing was deleted`. Neither flag is run from the status mode. Answering an inbox item is a run action: use `bots answer` through the run mode.
+The four read verbs read the consumer checkout and the state root, and none of them writes. `--rebuild` rewrites the status index under the user-level state root and applies retention, which deletes run folders and closed needs-you items past their bounds, and `--unregister <owner/name>` hides an identity's rows and deletes nothing. `--unregister` prints `bots: <owner/name> unregistered: <n> row(s) hidden from status; nothing was deleted`, and the count comes from the same rows a status read draws, so an installed bot that never ran counts too. With no status index yet it prints `bots: <owner/name> unregistered: its rows are hidden from status; no status index exists yet, so none were counted; nothing was deleted`. Neither flag is run from the status mode. Answering an inbox item is a run action: use `bots answer` through the run mode.

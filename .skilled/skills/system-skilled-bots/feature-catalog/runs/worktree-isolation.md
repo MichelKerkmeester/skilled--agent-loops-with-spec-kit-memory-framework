@@ -6,7 +6,7 @@ trigger_phrases:
   - "bot worktree"
   - "isolation worktree"
   - "kept bot worktree"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Worktree isolation
@@ -21,7 +21,7 @@ An unattended run with `isolation: worktree` edits in a tree of its own, so it n
 
 ## 2. HOW IT WORKS
 
-The tree comes from sk-git's numbering script, which allocates the number under a lock and creates the branch, because a bot must never create a branch with git primitives and two concurrent runs must never share a number. It is placed under the configured worktree base, outside the checkout and outside the Skilled tree. It gets the launcher's shared paths, or the repository's `worktreeSharedPaths`, as links instead of a full install, so setup needs no network. The runner creates the tree just before dispatch, after every refusal but the executor's own.
+The tree comes from sk-git's numbering script, which allocates the number under a lock and creates the branch, because a bot must never create a branch with git primitives and two concurrent runs must never share a number. It is placed under the configured worktree base, outside the checkout and outside the Skilled tree. It gets the repository's `worktreeSharedPaths`, else the paths in `SPECKIT_WORKTREE_SHARED_PATHS`, else the launcher's shared paths, as links instead of a full install, so setup needs no network. The runner creates the tree just before dispatch, after every refusal but the executor's own.
 
 Every link made is recorded, and a tree is removed only after each recorded link is unlinked as a link and never followed, so a removal cannot walk into the main checkout's dependencies. A tree is removed only when it is clean, still at its base commit and has no stash. Clean includes gitignored files, because removing the tree deletes them and a bot's report or build output often lands in an ignored folder: a tree whose only changes are ignored is kept as `ignored-changes`, and one with other changes as `dirty`. Anything else is kept and reported with its path and branch, and git's own refusal is a reason to keep it. A killed run's tree is never removed by the reclaim.
 

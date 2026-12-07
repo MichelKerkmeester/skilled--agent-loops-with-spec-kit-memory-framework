@@ -1,7 +1,7 @@
 ---
 title: "BOT-117 -- A chat message queued behind a running one sees that run's reply"
 description: "This scenario validates the conversations for `BOT-117`. It sends a second Telegram line through the local stand-in while the first line's run still holds the bot, then proves the second run is handed the first line, the first reply and its own line last, because the drain renders the conversation at dispatch, on the stub executor and on pi GLM 5.3 Flash."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-117 -- A chat message queued behind a running one sees that run's reply
@@ -176,7 +176,7 @@ The setup and both send lines, the holder line, the background drain log, both `
 
 - **Pass**: the second line was stored while the first run worked and its run saw the first reply before its own line, two lines sent before any run were answered in send order, and a line sent while the bot was busy was answered before the later line of its chat.
 - **Fail**: the second run lacks the first reply, its own line is not last, a request runs twice or is quarantined.
-- **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard refused a command with exit 3, when the external holder had already finished before the second send, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker.
+- **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard failed a run, which a drain or a chat send reports as a failed run and never as exit 3, when the external holder had already finished before the second send, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker.
 
 ### Failure Triage
 

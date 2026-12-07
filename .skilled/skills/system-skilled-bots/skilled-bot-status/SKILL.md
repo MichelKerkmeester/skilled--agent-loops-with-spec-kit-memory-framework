@@ -72,7 +72,7 @@ The machine router, its intent signals and its resource map live in
 
 ### ESCALATE IF
 
-- The status index looks stale. Name `bots status --rebuild` as the operator's step, because it rewrites the index under the state root.
+- The status index looks stale. Name `bots status --rebuild` as the operator's step, because it rewrites the index under the state root and applies retention, which can delete old run folders and closed needs-you items.
 - A row reports a missing checkout.
 
 ---

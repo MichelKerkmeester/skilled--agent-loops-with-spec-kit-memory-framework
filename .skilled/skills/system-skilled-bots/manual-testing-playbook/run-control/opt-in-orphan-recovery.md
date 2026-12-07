@@ -1,7 +1,7 @@
 ---
 title: "BOT-154 -- A bot that opts in runs an interrupted request again as a recovery that checks what already happened"
 description: "This scenario validates run control and recovery for `BOT-154`. It focuses on `recovery: true` turning an orphan that had started into a re-queued recovery run whose prompt names the interrupted run, at most twice a day."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-154 -- A bot that opts in runs an interrupted request again as a recovery that checks what already happened
@@ -139,7 +139,7 @@ The two ids, both drain lines with exits, the folder listings, the recovery fiel
 
 - **Pass**: the opted-in request comes back naming the interrupted run, its run is told it recovers it, the plain bot's request is quarantined, and the request whose child works stays claimed until the child is gone.
 - **Fail**: the opted-in request is quarantined, the record has no `recoveryOf`, the prompt has no recovery line, the plain request is re-run, or the held request leaves `claimed/` while its child works.
-- **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard refused a command with exit 3, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker. External: an answer of `FIRST RUN` is model compliance, a SKIP naming it, when the record still names `recoveryOf r-interrupted`.
+- **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard failed a run, which a drain or a chat send reports as a failed run and never as exit 3, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker. External: an answer of `FIRST RUN` is model compliance, a SKIP naming it, when the record still names `recoveryOf r-interrupted`.
 
 ### Failure Triage
 

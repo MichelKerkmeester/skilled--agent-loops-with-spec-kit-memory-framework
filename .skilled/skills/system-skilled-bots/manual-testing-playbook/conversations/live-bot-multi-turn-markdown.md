@@ -1,7 +1,7 @@
 ---
 title: "BOT-088 -- A live bot draws a markdown reply, the follow-up carries the turn before and the drag copies the code block"
 description: "This scenario proves that a live GLM 5.3 Flash reply through llmgateway lands on the Chat tab drawn as markdown with the sheet's list glyph and a coloured bash block that Alt+H strips and restores, that the second send carries the first exchange to the model so the follow-up answer refers back to the list, that a drag over the block's lines copies them with a Copied N characters toast, and that every send stayed inside the scratch state root under the route llmgateway/glm-5.3-flash."
-version: 1.0.11.0
+version: 1.0.12.0
 ---
 
 # BOT-088 -- A live bot draws a markdown reply, the follow-up carries the turn before and the drag copies the code block
@@ -113,7 +113,7 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 4 -- the follow-up answer refers back to the list
 
 - Action: type `Which of those three is the most common? Answer in one sentence.` and press `Enter`. Wait for the reply.
-- Expected: the reply is one short sentence that names one of the three uses of the first turn. The expectation is sourced, not guessed: the drain renders each chat run's prompt from the conversation file just before the run, as a `<conversation>` block that holds the stored messages with the run's own message last (request-drain.ts:301, conversation.ts:657), so the earlier turns are sent to the model on every send, and two exchanges sit far under the block's cap of the newest 40 messages or 8,000 characters (conversation.ts:36, conversation.ts:39, spec.md:164), so no part of the first exchange can be cut.
+- Expected: the reply is one short sentence that names one of the three uses of the first turn. The expectation is sourced, not guessed: the drain renders each chat run's prompt from the conversation file just before the run, as a `<conversation>` block that holds the stored messages with the run's own message last (request-drain.ts:301, conversation.ts:657), so the earlier turns are sent to the model on every send, and two exchanges sit far under the block's cap of the newest 40 messages or 8,000 characters (conversation.ts:39, conversation.ts:42, spec.md:164), so no part of the first exchange can be cut.
 - Expected: the title on the pane's top rule reads `pb-live · Reply with one short sentence: what is a terminal UI? · 6 messages` once the reply lands, the same conversation's title and the count of the six messages the two turns appended.
 
 ### Turn 5 -- a drag over the block lines copies them

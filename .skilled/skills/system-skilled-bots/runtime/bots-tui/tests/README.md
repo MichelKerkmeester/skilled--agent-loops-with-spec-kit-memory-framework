@@ -71,7 +71,7 @@ The redesign tests that each target root holds, the send-outcome tests the libra
 
 | Target | Test | What it proves |
 |---|---|---|
-| `panes` | `vr_02_bands_give_the_body_every_row_the_chrome_leaves` | The body takes every row the chrome leaves at 80x24, 140x40, a 46x36 phone and the 24x8 floor, where it keeps three rows. |
+| `panes` | `vr_02_bands_give_the_body_every_row_the_chrome_leaves` | The body takes every row the chrome leaves at 80x24, 140x40, a 46x36 phone and the 24x8 floor, where it keeps six body rows, four of them text rows. |
 | `panes` | `vr_03_top_bar_marks_the_active_tab_with_glyphs_alone` | The active tab reads from its bold label and the heavy run in the rule under it, and a mono frame drops every colour of that bar and that rule while the label keeps its weight. |
 | `panes` | `vr_04_the_activity_title_holds_the_counts_the_bar_drops` | The Activity pane's title carries the needs-you and working counts, and the status bar repeats neither on any tab. |
 | `panes` | `vr_04_the_strip_gives_the_age_of_an_old_activity_read` | The tab strip's right end names the read's age, past the freshness window too, and the status bar names no age. |

@@ -1,7 +1,7 @@
 ---
 title: "BOT-069 -- A reply's markdown and fenced code draw as structure, and Alt+H drops the code colour"
 description: "This scenario proves that a reply's headings draw without their hashes, that its bullets draw on the sheet's `◦`, that bold, italic and inline code take their own look, that a nested list, a numbered list, a rust, a python and a diff fence, an untagged fence, a table, a blockquote and a link each draw as the screen reads them, and that `Alt+H` turns the block colouring off and back on with every character unchanged, while the operator's own line draws as it was typed."
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # BOT-069 -- A reply's markdown and fenced code draw as structure, and Alt+H drops the code colour
@@ -179,7 +179,7 @@ Copy the whole frame at three moments: after Turn 1, where every mark and every 
 8. Only the bottom of the reply is on screen: the body is shorter than the reply and the pane keeps the newest rows. Press `↑` to scroll back, or resize to 45 rows and read it whole.
 9. The send draws no turn and the composer keeps the line: the send appended nothing, which is exit 2 or 4. Read the notice row for the exit line, then send the kept line again.
 10. The send appends a turn whose text is `stub done`: `$W/bin/codex` did not win on `PATH`, so the shipped stub answered. Run `ls "$W/bin"` and rewrite the stand-in.
-11. The send is refused as `bots: chat --message exited 3`: the recursion guard refused it because the screen ran inside an AI session. Run it from a plain terminal.
+11. The send fails as `bots: chat --message exited 1` with a failed reply that names `recursion-guard`: the recursion guard failed the run because the screen ran inside an AI session, and a chat send reports that as a failed run, never as exit 3. Run it from a plain terminal.
 
 ---
 

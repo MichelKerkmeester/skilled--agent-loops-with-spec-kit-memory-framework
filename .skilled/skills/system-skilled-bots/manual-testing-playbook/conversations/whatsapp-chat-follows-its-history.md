@@ -1,7 +1,7 @@
 ---
 title: "BOT-113 -- A WhatsApp chat follows its own conversation across three turns"
 description: "This scenario validates the conversations for `BOT-113`. It sends a three-line fixture conversation through the WhatsApp transport's local stand-in, runs each line with the real drain on the stub executor and on pi GLM 5.3 Flash, and proves each later run was handed the earlier lines and their replies."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-113 -- A WhatsApp chat follows its own conversation across three turns
@@ -140,7 +140,7 @@ The setup and send lines, each drain line with its exit, each `roles:` line, the
 
 - **Pass**: three answered pairs in one conversation, with the stub counts 3 and 2, or live replies that name teal and Ada, and no quarantine.
 - **Fail**: a send that prints no `conversation=` or no `requests=`, a drain that quarantines, a roles line other than three answered pairs, a stub count below 3 or 2, or a live reply that ignores the earlier turn while the stub variant passed.
-- **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard refused a command with exit 3, or, for the external variant, when `pi` is missing or its llmgateway login lists no `glm-5.3-flash`, naming that blocker.
+- **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard failed a run, which a drain or a chat send reports as a failed run and never as exit 3, or, for the external variant, when `pi` is missing or its llmgateway login lists no `glm-5.3-flash`, naming that blocker.
 
 ### Failure Triage
 
@@ -148,7 +148,7 @@ The setup and send lines, each drain line with its exit, each `roles:` line, the
 2. The send prints `requests=0` and no receipt: the chat is not linked or its actor is not on the roster. Read the setup line.
 3. The stub count `prompts holding a reply` reads `0`: the drain ran on the send-time block. Read `promptAtDispatch` in `runtime/lib/request-drain.ts`.
 4. A drain prints `quarantined`: read the reason, then the run record under `$W/state`.
-5. Exit 3 on a drain: the recursion guard fired. Start the block from a clean shell.
+5. A drain line reads `<request-id> quarantined: recursion-guard-<layer>`: the recursion guard failed the run, which a drain reports as a failed run and never as exit 3. Start the block from a clean shell.
 6. External, `No API key found for llmgateway`: the login is missing. Judge the run by its text, never by its exit alone.
 
 ---

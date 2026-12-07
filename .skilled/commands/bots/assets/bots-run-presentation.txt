@@ -17,7 +17,7 @@ For `:auto`, resolve the inputs from `$ARGUMENTS` and defaults. Ask only for a r
 | `item_id` | Yes | Required for answer, read from bots inbox. |
 | `answer_text` | Yes | Required for answer. |
 | `source` | Yes | Required for enqueue. The event source name, passed as --source <name>. |
-| `key` | Yes | Required for enqueue. The dedupe key, passed as --key <key>. The CLI also accepts --event-id <id> in its place. |
+| `key` | Yes | Required for enqueue. The dedupe key, passed as --key <key>. This route always passes --key; to dedupe on a source event id, give the key as <source>:<event-id>, which is the key --event-id would derive. |
 | `message` | Yes | Required for chat, passed as --message <text>. A value of - reads the text from stdin. |
 | `channel_args` | Yes | Required for channel. The subverb and its operands, passed after channel: setup, link, unlink, roster, list, send, drain or listen. channel setup asks a typed yes before each install, so without a terminal run it with --check, which only reports. |
 | `fact` | Yes | Required for remember. The fact to add, passed as the first argument. |
