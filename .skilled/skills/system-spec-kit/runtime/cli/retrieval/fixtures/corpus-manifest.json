@@ -1,5 +1,5 @@
 {
-  "corpusHash": "4d80583f44d85cb285230227dba12d611ce3a200badcbf120314813cb03f5b8e",
+  "corpusHash": "7efd3e6ec1e01f0344f1001c62a1830da69a527973629a500400bd05c0991774",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 30922,
+  "includedPathCount": 30923,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -21947,6 +21947,7 @@
     "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/007-terminal-visual-recommendations/spec.md",
     "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/007-terminal-visual-recommendations/tasks.md",
     "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/008-other-recommendations/acceptance-criteria.md",
+    "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/008-other-recommendations/decision-record.md",
     "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/008-other-recommendations/evidence/scenario-runs.md",
     "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/008-other-recommendations/goal.md",
     "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/008-other-recommendations/implementation-summary.md",
@@ -30954,7 +30955,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "6cf6225c46d408a1182e18f49fa861556b28b9b1f57bc71d41c26e88bdba5b03",
+  "manifestHash": "1359a73334e8c9791fcdfedae84c7f3290426a15c1050efbce4a7031f8658ccc",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [

@@ -1,5 +1,5 @@
 {
-  "manifestHash": "6cf6225c46d408a1182e18f49fa861556b28b9b1f57bc71d41c26e88bdba5b03",
+  "manifestHash": "1359a73334e8c9791fcdfedae84c7f3290426a15c1050efbce4a7031f8658ccc",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -17793,6 +17793,9 @@
     ],
     "bots ui release publish hold": [
       "bots ui release publish hold"
+    ],
+    "bots ui release waiver": [
+      "bots ui release waiver"
     ],
     "bots ui screen": [
       "bots ui screen"
@@ -55602,6 +55605,9 @@
     "first overlay setup": [
       "first overlay setup"
     ],
+    "first publish waived": [
+      "first publish waived"
+    ],
     "first rule in a repository": [
       "first rule in a repository"
     ],
@@ -85087,6 +85093,9 @@
     ],
     "other recommendations acceptance": [
       "other recommendations acceptance"
+    ],
+    "other recommendations decision record": [
+      "other recommendations decision record"
     ],
     "other recommendations goal": [
       "other recommendations goal"
