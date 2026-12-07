@@ -38,7 +38,7 @@ _memory:
 
 **Packet:** system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/003-own-window-and-font
 **Level:** 2
-**Status:** Draft
+**Status:** Complete
 **Date:** 2026-12-07
 <!-- /ANCHOR:metadata -->
 
@@ -51,15 +51,15 @@ One row per criterion. `AC-ID` is stable once written: supersede a criterion, ne
 
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 |-------|-----|---------------------|--------------|--------|--------|
-| AC-001 | REQ-001 | Given Ghostty installed and a desktop TTY, When `bots ui` runs, Then the argv starts Ghostty in `JetBrainsMono NF` running `bots ui --terminal here --nerd-font` and the verb exits 0 | The ui-window test | Unmet | - |
-| AC-002 | REQ-002 | Given each of the four terminals as the first one found, When the argv is built, Then it matches the flags cited from that terminal's docs | The argv tests and `scratch/terminal-flags.md` | Unmet | - |
-| AC-003 | REQ-003 | Given each in-place case, When `bots ui` runs, Then it runs the binary in place as today | The in-place tests | Unmet | - |
-| AC-004 | REQ-004 | Given a font folder with and without the font, When `bots setup --check --json` runs, Then the `font` row passes, or warns with the brew command | The setup test and the row on this Mac | Unmet | - |
-| AC-005 | REQ-005 | Given the runtime suite, When `npm test` and `npm run typecheck` run, Then both exit 0 | The suite output with its count | Unmet | - |
-| AC-006 | REQ-006 | Given `--terminal kitty` with no kitty, When `bots ui` runs, Then it exits 2 and names the terminals found | The flag test | Unmet | - |
-| AC-007 | REQ-007 | Given no TTY, When the install step runs, Then it runs nothing and says what it would run | The install step test | Unmet | - |
-| AC-008 | REQ-008 | Given the doctor doc, When it is read, Then it reports the font row with its next step | `rg -n "font" .skilled/commands/doctor/bots.md` | Unmet | - |
-| AC-009 | REQ-009 | Given the window and font scenarios, When an external executor CLI runs them, Then each verdict is PASS and recorded | The executor run logs and `goal.md` section 4 | Unmet | - |
+| AC-001 | REQ-001 | Given Ghostty installed and a desktop TTY, When `bots ui` runs, Then the argv starts Ghostty in `JetBrainsMono NF` running `bots ui --terminal here --nerd-font` and the verb exits 0 | .skilled/skills/system-skilled-bots/runtime/tests/ui-window.vitest.ts:39, .skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts:558. `tests/ui-window.vitest.ts` "opens Ghostty in the font with the marker and the caller PATH" passes; `uiOpenWindow` returns 0 in `cli-ui.vitest.ts`; live, `bots ui` printed `opened the screen in a new ghostty window` and exited 0 | Met | - |
+| AC-002 | REQ-002 | Given each of the four terminals as the first one found, When the argv is built, Then it matches the flags cited from that terminal's docs | .skilled/skills/system-skilled-bots/runtime/tests/ui-window.vitest.ts:67, .skilled/skills/system-skilled-bots/runtime/tests/ui-window.vitest.ts:85, .skilled/skills/system-skilled-bots/runtime/tests/ui-window.vitest.ts:94. four argv tests in `tests/ui-window.vitest.ts` pass, each matching its row in `scratch/terminal-flags.md`; Ghostty and Terminal.app tried live, WezTerm and kitty from their docs | Met | - |
+| AC-003 | REQ-003 | Given each in-place case, When `bots ui` runs, Then it runs the binary in place as today | .skilled/skills/system-skilled-bots/runtime/tests/ui-window.vitest.ts:133, .skilled/skills/.state/vibe-runs/c002-003-188-189/188.log:2. nine in-place tests in `tests/ui-window.vitest.ts` pass; BOT-188 turns 1, 2, 4 and 5 exit 7 on the cli-pi run | Met | - |
+| AC-004 | REQ-004 | Given a font folder with and without the font, When `bots setup --check --json` runs, Then the `font` row passes, or warns with the brew command | .skilled/skills/system-skilled-bots/runtime/tests/first-run-setup.vitest.ts:1956, .skilled/skills/system-skilled-bots/runtime/tests/first-run-setup.vitest.ts:1966, .skilled/skills/.state/vibe-runs/c002-003-188-189/189.log:3. five font-row tests in `tests/first-run-setup.vitest.ts` pass; on this Mac the row reads `"state": "done"`; BOT-189 read `missing brew install --cask font-jetbrains-mono-nerd-font` and `done` | Met | - |
+| AC-005 | REQ-005 | Given the runtime suite, When `npm test` and `npm run typecheck` run, Then both exit 0 | scratch/baseline.txt:10. clean env: 102 files, 1926 passed of 1926, typecheck exit 0 | Met | - |
+| AC-006 | REQ-006 | Given `--terminal kitty` with no kitty, When `bots ui` runs, Then it exits 2 and names the terminals found | .skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts:581, .skilled/skills/.state/vibe-runs/c002-003-188-189/188.log:9. `cli-ui.vitest.ts` "exits 2 naming the terminals found" passes; BOT-188 turn 6 printed `ui-terminal-missing: kitty is not installed; found ghostty, terminal` and `missing: exit=2` | Met | - |
+| AC-007 | REQ-007 | Given no TTY, When the install step runs, Then it runs nothing and says what it would run | .skilled/skills/system-skilled-bots/runtime/tests/first-run-setup.vitest.ts:1997, .skilled/skills/.state/vibe-runs/c002-003-188-189/189.log:5. BOT-189 turn 2: `setup: exit=4`, the brew command printed, `setup-needs-tty: nothing changed`, `fonts after setup: 0`; the declined-answer tests run no command | Met | - |
+| AC-008 | REQ-008 | Given the doctor doc, When it is read, Then it reports the font row with its next step | .skilled/commands/doctor/bots.md:73. `rg -n "font" .skilled/commands/doctor/bots.md` prints the row with `brew install --cask font-jetbrains-mono-nerd-font` as its next step | Met | - |
+| AC-009 | REQ-009 | Given the window and font scenarios, When an external executor CLI runs them, Then each verdict is PASS and recorded | .skilled/skills/.state/vibe-runs/c002-003-188-189/verdict.md:19, .skilled/skills/.state/vibe-runs/c002-003-188-189/verdict.md:20. `.skilled/skills/.state/vibe-runs/c002-003-188-189/verdict.md`: BOT-188 PASS, BOT-189 PASS on cli-pi `llmgateway/deepseek-v4.1-flash-1017`, model read from the pi session record; recorded in `goal.md` section 4 | Met | - |
 
 ### Status values
 
@@ -84,7 +84,7 @@ waiver is treated as an unmet criterion rather than as a pass.
 <!-- ANCHOR:closure -->
 ## 3. CLOSURE STATEMENT
 
-**Closeable:** No
+**Closeable:** Yes
 
-Nothing is built yet. Every row is Unmet.
+Every row is Met with observed evidence. The operator's on-screen look at the Ghostty window (SC-001, task T010) is a success criterion, not an acceptance row, and waits on the macOS Gatekeeper prompt.
 <!-- /ANCHOR:closure -->

@@ -37,12 +37,12 @@ The pick and the argv live in one new runtime module, so a test drives them with
 ### Definition of Ready
 - [x] Problem statement clear and scope documented: `spec.md` sections 2 and 3
 - [x] Success criteria measurable: `spec.md` section 5
-- [ ] Dependencies identified and checked: `ghostty +list-fonts --family='JetBrainsMono NF'` lists Regular and Bold
+- [x] Dependencies identified and checked: `ghostty +list-fonts --family='JetBrainsMono NF'` resolves the family (`scratch/terminal-flags.md`)
 
 ### Definition of Done
-- [ ] All acceptance criteria met
-- [ ] `npm test` and `npm run typecheck` exit 0
-- [ ] Docs updated (spec/plan/tasks)
+- [x] All acceptance criteria met: 9 of 9 Met
+- [x] `npm test` and `npm run typecheck` exit 0: 1926 passed
+- [x] Docs updated (spec/plan/tasks)
 <!-- /ANCHOR:quality-gates -->
 
 ---
@@ -56,7 +56,7 @@ Pure pick, thin launcher.
 ### Key Components
 - **`runtime/lib/ui-window.ts`**: decides in place or window from the platform, the env and the TTYs, picks the first installed terminal, and builds its argv with the font and `--terminal here --nerd-font`.
 - **`bots.cjs` `uiVerb`**: parses `--terminal`, calls the module, spawns the window detached with no shell, or runs in place.
-- **`runtime/lib/setup-steps.ts`**: the `font` row: looks for a JetBrainsMono Nerd Font file in the two font folders, and an install step gated on a yes.
+- **`runtime/lib/first-run-setup.ts`** (amended from `setup-steps.ts`, which holds only the step engine): the `font` row: looks for a JetBrainsMono Nerd Font file in the two font folders, and an install step gated on a yes.
 
 ### Data Flow
 `bots ui` reads its flags and env. The module returns in place, or a terminal and an argv. The verb spawns that terminal detached, which runs `bots ui --terminal here --nerd-font` with a marker in its env, so the inner run stays in place. The setup check reads the two font folders and reports the row.

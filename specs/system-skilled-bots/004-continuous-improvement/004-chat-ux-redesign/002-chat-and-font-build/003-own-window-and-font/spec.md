@@ -21,7 +21,7 @@ contextType: "implementation"
 |-------|-------|
 | **Level** | 2 |
 | **Priority** | P1 |
-| **Status** | Draft |
+| **Status** | Complete |
 | **Created** | 2026-12-07 |
 | **Branch** | `worktrees/661-openbot-chat-ux-redesign` |
 | **Parent Spec** | ../spec.md |
@@ -101,7 +101,7 @@ The setup check has no font row, and `bots ui` runs the binary in the terminal t
 |-----------|-------------|-------------|
 | `.skilled/bin/bots.cjs` | Modify | The window launch in `uiVerb`, the `--terminal` flag and its usage text |
 | `.skilled/skills/system-skilled-bots/runtime/lib/ui-window.ts` | Create | Pick the terminal and build its argv, apart from the verb so a test can drive it with a fake filesystem and env |
-| `.skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts` | Modify | The font row and its install step |
+| `.skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts` | Modify | The font row and its install step. Amended from `setup-steps.ts`, which holds only the step engine: every setup row is built in `firstRunSteps` here |
 | `.skilled/skills/system-skilled-bots/runtime/tests/` | Modify | Tests for the pick, each argv, the in-place cases and the font row |
 | `.skilled/commands/doctor/bots.md` and its runtime mirrors | Modify | The font row in the doctor's report |
 | `manual-testing-playbook/` | Create | Scenarios for the window and the font row |

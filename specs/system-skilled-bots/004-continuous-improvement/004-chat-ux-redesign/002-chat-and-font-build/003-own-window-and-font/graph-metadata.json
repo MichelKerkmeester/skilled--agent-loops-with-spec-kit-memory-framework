@@ -38,7 +38,7 @@
       "criteria"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -47,8 +47,12 @@
       "goal.md",
       "implementation-summary.md",
       ".skilled/bin/bots.cjs",
-      ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts",
-      ".skilled/commands/doctor/bots.md"
+      ".skilled/commands/doctor/bots.md",
+      "scratch/terminal-flags.md",
+      ".skilled/skills/.state/vibe-runs/c002-003-188-189/verdict.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/ui-window.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
+      "scratch/baseline.txt"
     ],
     "entities": [
       {
@@ -94,15 +98,39 @@
         "source": "derived"
       },
       {
-        "name": "setup-steps.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts",
-        "source": "derived"
-      },
-      {
         "name": "bots.md",
         "kind": "doc",
         "path": ".skilled/commands/doctor/bots.md",
+        "source": "derived"
+      },
+      {
+        "name": "terminal-flags.md",
+        "kind": "doc",
+        "path": "scratch/terminal-flags.md",
+        "source": "derived"
+      },
+      {
+        "name": "verdict.md",
+        "kind": "doc",
+        "path": ".skilled/skills/.state/vibe-runs/c002-003-188-189/verdict.md",
+        "source": "derived"
+      },
+      {
+        "name": "ui-window.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/ui-window.ts",
+        "source": "derived"
+      },
+      {
+        "name": "first-run-setup.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
+        "source": "derived"
+      },
+      {
+        "name": "baseline.txt",
+        "kind": "file",
+        "path": "scratch/baseline.txt",
         "source": "derived"
       },
       {
@@ -170,35 +198,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Notation",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Read Ghostty",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Completion Criteria",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "A terminal app cannot pick its font, so `bots ui` draws in whatever font its terminal uses and the Nerd Font icons cannot be relied on",
     "created_at": "2026-12-07T15:20:43Z",
-    "last_save_at": "2026-12-07T15:30:36.639Z",
+    "last_save_at": "2026-12-07T18:46:39.709Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -209,13 +213,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:736d9c0ef1e6a1cbadf1a1b1d99a2036bc66b852488363c42d35e14ce82e10ac",
+    "source_fingerprint": "sha256:9747b059b986dadcbdc73568466da88aca032195ecdb4c117f922e62e1106f5c",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "50a3414b8f1569310d56010124a4b3dc2b49a2beaf00dd8cc464ec4f1f73287e",
-      "plan.md": "3163ef6fc4b84e50b345987ab3065796f222c0809129f1efba9f3bea82884859",
-      "tasks.md": "38ae2910b887d80b7fbefe3bbdc7ed14ded122c21a766ec805dcb3e27b0856ff",
-      "implementation-summary.md": "d3de4237487d1855f0b47aa42a49c738a1e41b04cc90c5b5d931684c32129a01"
+      "spec.md": "046befe5b49f4d891843f20e446bb4ca4e5d90607943756bb04539517d3ea5a7",
+      "plan.md": "6cac6e73fc0e7f823b6f7a7841107afaaafb6e7a5ba235879b690be9b9c4d453",
+      "tasks.md": "396dc1b3c0ad6d75fc9c3fa3f26c8b43f6f77daf9b3d96e8712b1a6dd64dc23d",
+      "implementation-summary.md": "7e9bc359f601d7363965498022d06e5943ac80bb954020cc4b61a507a707225d"
     },
     "last_active_at": null
   }

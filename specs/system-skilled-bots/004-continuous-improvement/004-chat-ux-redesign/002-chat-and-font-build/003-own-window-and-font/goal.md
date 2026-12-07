@@ -76,10 +76,20 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Phase planned | Done | `validate.sh --strict` printed `RESULT: PASSED` on the plan |
+| Window launch and `--terminal` | Done | `tests/ui-window.vitest.ts` 20 passed, `tests/cli-ui.vitest.ts` 6 new passed |
+| Font row and its install | Done | `tests/first-run-setup.vitest.ts` 11 new passed; `bots setup --check --json \| jq -e '.steps[] \| select(.id=="font")'` exit 0, `"state": "done"` on this Mac |
+| Runtime suite | Done | Clean env: 102 files, 1926 passed of 1926, typecheck exit 0 (1889 at the start) |
+| BOT-188 on cli-pi `llmgateway/deepseek-v4.1-flash-1017` | PASS | `.skilled/skills/.state/vibe-runs/c002-003-188-189/verdict.md` and `188.log`; model read from the pi session record |
+| BOT-189 on the same worker | PASS | Same `verdict.md` and `189.log` |
+| Playbook validator | PASS | `scenarios=165 … violations=0` |
+| Operator's look at the window | Waiting | Ghostty opened with the built argv and sat at the macOS Gatekeeper prompt for its quarantined cask |
 
 ### Deviations and findings
 
 | Item | Note |
 |------|------|
-| None yet | None |
+| The plan named `setup-steps.ts` for the font row | That file holds only the step engine; every row is built in `firstRunSteps` in `first-run-setup.ts`, so the row went there. The spec's file table is amended to match |
+| Launch Services gives a window launchd's PATH | Found on the live run's design check: the screen runs `node` and the executor CLIs by name, so PATH travels beside the marker for Ghostty and Terminal.app |
+| Ghostty kept one idle instance per closed window | Found on the live run: `--quit-after-last-window-closed=true` added, per Ghostty's bundled reference |
+| The suite fails one chat test inside an AI session | `cli-chat` "one step line per new event type" exits 1 with `recursion-guard-ancestry` when run under Claude Code; the clean-env tmux run passes it. Environmental, not a code fault |
 <!-- /ANCHOR:log -->

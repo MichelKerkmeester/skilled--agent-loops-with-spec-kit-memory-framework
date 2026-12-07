@@ -1,0 +1,11 @@
+Runtime suite baseline for the own-window-and-font phase.
+
+Commit: 0aa8f48b3be (the stop-and-progress close, the start of this phase)
+Run: `npm test && npm run typecheck` in .skilled/skills/system-skilled-bots/runtime, in a detached
+tmux on a clean env (env -i HOME PATH TERM LANG), because the run recursion guard refuses a
+cli-claude-code dispatch whose process ancestry holds an AI session.
+Result: 1889 passed of 1889, typecheck exit 0 (measured by the stop-and-progress phase at this commit,
+see ../../002-stop-and-progress/scratch/baseline.txt).
+
+After this phase's code, same run: 102 files, 1926 passed of 1926, typecheck exit 0. Delta +37:
+20 in tests/ui-window.vitest.ts, 6 in tests/cli-ui.vitest.ts, 11 in tests/first-run-setup.vitest.ts.

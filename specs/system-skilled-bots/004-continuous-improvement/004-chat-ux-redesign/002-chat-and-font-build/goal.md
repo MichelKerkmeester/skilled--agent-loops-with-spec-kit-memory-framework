@@ -99,13 +99,14 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Three phase children scaffolded and planned | Done | `create.sh --phase --parent` exited 0, and `validate.sh --recursive --strict` passed the children |
-| Phase 001 claude-code-look | Pending |  |
-| Phase 002 stop-and-progress | Pending |  |
-| Phase 003 own-window-and-font | Pending |  |
+| Phase 001 claude-code-look | Done | Code `5410f26f5b3`, `6c716df5ac5`, `21db36c29b2`, `1f4d9886cd8`; closed in `e878cc348d2` |
+| Phase 002 stop-and-progress | Done | Code `b179b35245d`; closed in `0aa8f48b3be`; BOT-186 and BOT-187 PASS on cli-pi |
+| Phase 003 own-window-and-font | Done but the operator's look | Code `d8cb8205547`; BOT-188 and BOT-189 PASS on cli-pi `llmgateway/deepseek-v4.1-flash-1017`; the Ghostty window waits on the macOS Gatekeeper prompt |
 
 ### Deviations and findings
 
 | Item | Note |
 |------|------|
+| The font row lives in `first-run-setup.ts` | Phase 003's plan named `setup-steps.ts`, which holds only the step engine. The child spec's file table is amended, so D2 holds against the amended table |
 | Split into three phases | The level helper scored the build Level 3 with a phase score of 30 of 50, threshold 25, so it became a phase parent. Its template-only plan, tasks, criteria and summary were removed. |
 <!-- /ANCHOR:log -->
