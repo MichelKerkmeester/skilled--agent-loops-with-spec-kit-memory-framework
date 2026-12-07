@@ -1,5 +1,5 @@
 {
-  "corpusHash": "7efd3e6ec1e01f0344f1001c62a1830da69a527973629a500400bd05c0991774",
+  "corpusHash": "921727466aa0d66b842ef9ef8dee60afed68eea7ce06f56df4a30a28e4f488a0",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 30923,
+  "includedPathCount": 30963,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -8736,6 +8736,9 @@
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/activity-fold.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/banner-and-overlay.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/bots-column-attention-order.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/chat-send-progress.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/chat-stop-send.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/claude-code-look.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/compact-bots-column.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/compact-tile-prefix.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/composer-editing-and-stash.md",
@@ -8765,6 +8768,7 @@
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/run-progress-elsewhere-and-stop.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/screen-refuses-without-binary.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/selection-and-copy-paths.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/setup-font-row.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/short-and-narrow-terminals.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/startup-chat-first.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/startup-welcome-and-last-bot.md",
@@ -8773,6 +8777,7 @@
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/theme-follow.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/themes-and-theme-list.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/ui-download-verified-release.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/ui-own-window.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/unseen-run-mark.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/vault/secret-in-output-redacted.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/vault/secret-reaches-child.md",
@@ -21991,6 +21996,41 @@
     "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/goal.md",
     "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/spec.md",
     "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/timeline.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/001-references-and-mockups/acceptance-criteria.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/001-references-and-mockups/goal.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/001-references-and-mockups/implementation-summary.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/001-references-and-mockups/plan.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/001-references-and-mockups/spec.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/001-references-and-mockups/tasks.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/001-claude-code-look/acceptance-criteria.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/001-claude-code-look/goal.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/001-claude-code-look/implementation-summary.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/001-claude-code-look/plan.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/001-claude-code-look/spec.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/001-claude-code-look/tasks.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/002-stop-and-progress/acceptance-criteria.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/002-stop-and-progress/goal.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/002-stop-and-progress/implementation-summary.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/002-stop-and-progress/plan.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/002-stop-and-progress/spec.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/002-stop-and-progress/tasks.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/003-own-window-and-font/acceptance-criteria.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/003-own-window-and-font/goal.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/003-own-window-and-font/implementation-summary.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/003-own-window-and-font/plan.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/003-own-window-and-font/spec.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/003-own-window-and-font/tasks.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/goal.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/spec.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/003-docs-pictures-and-merge/acceptance-criteria.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/003-docs-pictures-and-merge/goal.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/003-docs-pictures-and-merge/implementation-summary.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/003-docs-pictures-and-merge/plan.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/003-docs-pictures-and-merge/spec.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/003-docs-pictures-and-merge/tasks.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/decision-record.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/goal.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/spec.md",
     "specs/system-skilled-bots/004-continuous-improvement/acceptance-criteria.md",
     "specs/system-skilled-bots/004-continuous-improvement/cycles.md",
     "specs/system-skilled-bots/004-continuous-improvement/decision-record.md",
@@ -30955,7 +30995,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "1359a73334e8c9791fcdfedae84c7f3290426a15c1050efbce4a7031f8658ccc",
+  "manifestHash": "89a34bec945ad4790f9916c8b0cd0ff09f862b5d9311a1abf18aa5ac8bf442f3",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -40939,6 +40979,34 @@
     },
     {
       "path": "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/001-references-and-mockups/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/001-claude-code-look/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/002-stop-and-progress/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/003-own-window-and-font/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/003-docs-pictures-and-merge/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/scratch",
       "reason": "excluded directory"
     },
     {

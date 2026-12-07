@@ -1,5 +1,5 @@
 {
-  "manifestHash": "1359a73334e8c9791fcdfedae84c7f3290426a15c1050efbce4a7031f8658ccc",
+  "manifestHash": "89a34bec945ad4790f9916c8b0cd0ff09f862b5d9311a1abf18aa5ac8bf442f3",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -17581,6 +17581,9 @@
     "bots schedule install": [
       "bots schedule install"
     ],
+    "bots screen claude code palette": [
+      "bots screen claude code palette"
+    ],
     "bots secret": [
       "bots secret"
     ],
@@ -17772,6 +17775,9 @@
     ],
     "bots ui new keys": [
       "bots ui new keys"
+    ],
+    "bots ui own window": [
+      "bots ui own window"
     ],
     "bots ui parity frames": [
       "bots ui parity frames"
@@ -21357,6 +21363,12 @@
     "charts dataview excalidraw git outliner minimal": [
       "charts dataview excalidraw git outliner minimal"
     ],
+    "chat and font build": [
+      "chat and font build"
+    ],
+    "chat and font build phase parent": [
+      "chat and font build phase parent"
+    ],
     "chat answer evidence": [
       "chat answer evidence"
     ],
@@ -21444,6 +21456,9 @@
     "chat placeholder": [
       "chat placeholder"
     ],
+    "chat progress feed": [
+      "chat progress feed"
+    ],
     "chat question detection": [
       "chat question detection"
     ],
@@ -21515,6 +21530,15 @@
     ],
     "chat ux plan": [
       "chat ux plan"
+    ],
+    "chat ux redesign decision record": [
+      "chat ux redesign decision record"
+    ],
+    "chat ux redesign operator decisions": [
+      "chat ux redesign operator decisions"
+    ],
+    "chat ux redesign phase parent spec": [
+      "chat ux redesign phase parent spec"
     ],
     "chatgpt oauth sign in": [
       "chatgpt oauth sign-in"
@@ -23346,6 +23370,21 @@
     ],
     "claude code json schema output": [
       "claude code json schema output"
+    ],
+    "claude code look": [
+      "claude code look"
+    ],
+    "claude code look acceptance criteria": [
+      "claude code look acceptance criteria"
+    ],
+    "claude code look implementation summary": [
+      "claude code look implementation summary"
+    ],
+    "claude code look plan": [
+      "claude code look plan"
+    ],
+    "claude code look tasks": [
+      "claude code look tasks"
     ],
     "claude code model overrides": [
       "claude code model overrides"
@@ -45084,6 +45123,9 @@
     "directexecutor quoted guard removal": [
       "directExecutor quoted guard removal"
     ],
+    "direction c build": [
+      "direction c build"
+    ],
     "directive capsule decision": [
       "directive capsule decision"
     ],
@@ -46289,6 +46331,24 @@
     ],
     "docs impact remediation": [
       "docs impact remediation"
+    ],
+    "docs pictures and merge": [
+      "docs pictures and merge"
+    ],
+    "docs pictures and merge acceptance criteria": [
+      "docs pictures and merge acceptance criteria"
+    ],
+    "docs pictures and merge goal": [
+      "docs pictures and merge goal"
+    ],
+    "docs pictures and merge implementation summary": [
+      "docs pictures and merge implementation summary"
+    ],
+    "docs pictures and merge plan": [
+      "docs pictures and merge plan"
+    ],
+    "docs pictures and merge tasks": [
+      "docs pictures and merge tasks"
     ],
     "docs playbooks alignment": [
       "docs playbooks alignment"
@@ -51496,6 +51556,9 @@
     ],
     "error handling with fallbacks": [
       "error handling with fallbacks"
+    ],
+    "esc stops a chat send": [
+      "esc stops a chat send"
     ],
     "escalate to prompt improver": [
       "escalate to prompt improver"
@@ -67374,6 +67437,9 @@
     ],
     "javascript typescript migration": [
       "javascript typescript migration"
+    ],
+    "jetbrains mono nerd font default": [
+      "jetbrains mono nerd font default"
     ],
     "jev advisor census first slice": [
       "jev advisor census first slice"
@@ -85601,6 +85667,21 @@
     "own chrome attach routing lift": [
       "own chrome attach routing lift"
     ],
+    "own window and font": [
+      "own window and font"
+    ],
+    "own window and font acceptance criteria": [
+      "own window and font acceptance criteria"
+    ],
+    "own window and font implementation summary": [
+      "own window and font implementation summary"
+    ],
+    "own window and font plan": [
+      "own window and font plan"
+    ],
+    "own window and font tasks": [
+      "own window and font tasks"
+    ],
     "owned assets presentation boundary": [
       "owned assets presentation boundary"
     ],
@@ -89510,6 +89591,9 @@
     "phase 2 rebuild fanout removal tasks": [
       "phase 2 rebuild fanout removal tasks"
     ],
+    "phase 2 references and mockups": [
+      "phase 2 references and mockups"
+    ],
     "phase 2 remaining references": [
       "phase 2 remaining references"
     ],
@@ -90472,6 +90556,9 @@
     ],
     "phase 4 dispatch guard and vitest": [
       "phase 4 dispatch guard and vitest"
+    ],
+    "phase 4 docs pictures and merge": [
+      "phase 4 docs pictures and merge"
     ],
     "phase 4 doctor playbook": [
       "phase 4 doctor playbook"
@@ -100539,6 +100626,24 @@
     ],
     "reference template debt phase parent spec": [
       "reference template debt phase parent spec"
+    ],
+    "references and mockups": [
+      "references and mockups"
+    ],
+    "references and mockups acceptance criteria": [
+      "references and mockups acceptance criteria"
+    ],
+    "references and mockups goal": [
+      "references and mockups goal"
+    ],
+    "references and mockups implementation summary": [
+      "references and mockups implementation summary"
+    ],
+    "references and mockups plan": [
+      "references and mockups plan"
+    ],
+    "references and mockups tasks": [
+      "references and mockups tasks"
     ],
     "references block beyond adrs": [
       "references block beyond adrs"
@@ -130610,6 +130715,21 @@
     "stop allowed stop blocked": [
       "STOP_ALLOWED STOP_BLOCKED",
       "stop allowed stop blocked"
+    ],
+    "stop and progress": [
+      "stop and progress"
+    ],
+    "stop and progress acceptance criteria": [
+      "stop and progress acceptance criteria"
+    ],
+    "stop and progress implementation summary": [
+      "stop and progress implementation summary"
+    ],
+    "stop and progress plan": [
+      "stop and progress plan"
+    ],
+    "stop and progress tasks": [
+      "stop and progress tasks"
     ],
     "stop arm deferred stamp": [
       "stop arm deferred stamp"
