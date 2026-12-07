@@ -60,7 +60,7 @@ contextType: "implementation"
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [B] T014 Rerun `/local-doc-alignment system-skilled-bots`. Verify: the report lists 0 open findings. Blocked: runs 2 to 4 each found fewer new drifts, all fixed, and run 5 hit the provider's daily cap.
+- [x] T014 Rerun `/local-doc-alignment system-skilled-bots`. Verify: the report lists 0 open findings. Runs 2 to 11 found 24, 13, 9, none read, 33, 18, 9, 9, 99 and 36 findings, all fixed; no run came back clean, and AC-001 is waived under Q180 (ADR-004).
 - [x] T015 Run the CI doc checks (`gates.sh`). Verify: each of the 14 exits 0.
 - [x] T016 Run `npm test`, `npm run typecheck`, `cargo test`, `cargo fmt --check` and `cargo clippy -D warnings`. Verify: each exits 0.
 - [x] T017 Run `validate.sh` on this phase with `--strict`. Verify: `RESULT: PASSED`.
@@ -71,10 +71,10 @@ contextType: "implementation"
 <!-- ANCHOR:completion -->
 ## Completion Criteria
 
-- [ ] All tasks marked `[x]`
-- [ ] No `[B]` blocked tasks remaining: T014 is blocked on the provider cap
+- [x] All tasks marked `[x]`
+- [x] No `[B]` blocked tasks remaining: T014 closed by the Q180 waiver
 - [x] Manual verification passed: BOT-184 on two executors
-- [ ] The child commit holds every change and no parent document
+- [x] The child commits hold every change and no parent document: none of the 13 commits with this child's trailer touches a parent document
 <!-- /ANCHOR:completion -->
 
 ---
@@ -124,7 +124,7 @@ A blocked P1 names its reason in `implementation-summary.md`.
 <!-- ANCHOR:testing -->
 ## Testing Checklist
 
-- [ ] CHK-020 [P0] All acceptance criteria met, the review row aside.
+- [x] CHK-020 [P0] All acceptance criteria met, the review row aside: ten rows Met, AC-001 Waived under Q180 (ADR-004).
 - [x] CHK-021 [P0] Manual testing complete: BOT-184 PASS on the stub and on pi.
 - [x] CHK-022 [P1] Edge cases tested: a lone backtick and a blank line, per the plan's invariant, read in the regex `` /`([^`]+)`/g ``.
 - [x] CHK-023 [P1] Error scenarios validated: no terminal prints the plan, BOT-184 triage step 2.
@@ -139,7 +139,7 @@ A blocked P1 names its reason in `implementation-summary.md`.
 - [x] CHK-FIX-004 [P0] Adversarial cases: N/A, the line is display text and reaches no path, parser or secret.
 - [x] CHK-FIX-005 [P1] Matrix axes: one sheet line, two executors for the scenario.
 - [x] CHK-FIX-006 [P1] Hostile env variant: the scenario runs under `env -i`.
-- [ ] CHK-FIX-007 [P1] Evidence pinned to the child commit.
+- [x] CHK-FIX-007 [P1] Evidence pinned to the child commit: the sheet fix's red and green files and BOT-184's run logs sit in this child's `evidence/`, committed with it.
 <!-- /ANCHOR:fix-completeness -->
 
 <!-- ANCHOR:security -->

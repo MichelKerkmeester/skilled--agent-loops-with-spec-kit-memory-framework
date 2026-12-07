@@ -8,10 +8,10 @@ contextType: "implementation"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/003-open-items-closeout/009-docs-refresh"
-    last_updated_at: "2026-12-06T15:00:00Z"
+    last_updated_at: "2026-12-07T09:00:00Z"
     last_updated_by: "docs-refresh-lane"
-    recent_action: "Fixed the docs, the sheet and the pictures, ran BOT-184 twice"
-    next_safe_action: "Coordinator review"
+    recent_action: "Fixed the findings of alignment runs 10 and 11 and waived AC-001 under Q180"
+    next_safe_action: "Merge into the integration branch with the close-out gate"
     blockers: []
     key_files:
       - ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts"
@@ -21,7 +21,7 @@ _memory:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "docs-refresh-009"
       parent_session_id: null
-    completion_pct: 90
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -39,7 +39,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 009-docs-refresh |
-| **Completed** | In progress, 2026-12-06 |
+| **Completed** | 2026-12-07 |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
@@ -105,7 +105,7 @@ The sheet fix went test first: the new case failed on the backticked line, then 
 | BOT-184 stub and pi | PASS, `evidence/scenario-runs.md` |
 | Contact sheet count | PASS, 162 `<img>` sources and 162 PNG files |
 | Capture runs | PASS, 101 settled and 11 nosettle desktop, 16 settled phone |
-| Alignment runs | 33, 24, 13 and 9 findings across runs 1 to 4, all fixed. Run 5 read no doc, provider daily cap |
+| Alignment runs | Eleven runs: 33, 24, 13, 9, none read, 33, 18, 9, 9, 99 and 36 findings, all fixed. Run 5 read no doc, provider daily cap. AC-001 waived under Q180 (ADR-004) |
 | Close gate | `npm test` 1885 of 1885 (baseline 1884), typecheck, `cargo test`, fmt and clippy `-D warnings` all exit 0 |
 | CI doc checks | All 14 of `gates.sh` exit 0, playbook `scenarios=160 violations=0` |
 | Scenario runs | BOT-184 twice, BOT-040, BOT-043 and BOT-057 once each, all PASS |
@@ -116,7 +116,7 @@ The sheet fix went test first: the new case failed on the backticked line, then 
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **No clean alignment run yet.** Each run sampled new drifts, 33, 24, 13 and 9, and all were fixed. The run meant to confirm zero hit the provider's daily cap and read nothing, so a rerun after 19:49 UTC on 2026-12-06 closes AC-001.
+1. **No clean alignment run.** Eleven runs each read a fresh split of 354 docs and found new drift, and every finding was fixed. AC-001 is waived under Q180 after run 11 (ADR-004). Run 11's critic listed 77 docs no lane read closely, mostly fixture `BOT.md` files and crate subfolder READMEs, so a later run may still find drift there.
 2. **Help and command menu scenario.** Its counts now follow a probe frame of the screen, and no worker has run the interactive scenario since. A run from a real terminal confirms them.
 3. **A stale crate comment.** `src/ids.rs` still says the screen opens on Activity. It opens on Chat. The crate lane owns the file.
 4. **Component roles.** The component index's states and counts come from the gallery at the head. Its Inputs and Roles columns were kept, not re-derived.
