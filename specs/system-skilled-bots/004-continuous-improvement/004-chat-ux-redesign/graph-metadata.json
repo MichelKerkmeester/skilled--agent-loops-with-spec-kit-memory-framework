@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign",
+  "spec_folder": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign",
+  "parent_id": "system-skilled-bots/004-continuous-improvement",
+  "children_ids": [
+    "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/001-validation-phase-PROVIDE-DESCRIPTIVE-SLUG",
+    "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/001-references-and-mockups",
+    "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build",
+    "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/003-docs-pictures-and-merge"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "chat ux redesign phase parent spec",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding",
+      "chat ux redesign decision record",
+      "chat ux redesign operator decisions"
+    ],
+    "key_topics": [
+      "chat",
+      "redesign",
+      "phase",
+      "parent",
+      "spec",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria",
+      "binding"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "goal.md",
+      "decision-record.md",
+      ".skilled/bin/bots.cjs",
+      "001-references-and-mockups/goal.md",
+      "002-chat-and-font-build/goal.md",
+      "003-docs-pictures-and-merge/goal.md",
+      "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/decision-record.md",
+      "002-chat-and-font-build/spec.md",
+      "001-references-and-mockups/spec.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Claude Code",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Mono Nerd Font",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Progress",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decisions Frozen",
+        "kind": "proper_noun",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "Nerd Font",
+        "kind": "proper_noun",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "JetBrains Mono Nerd Font",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "today",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decision Record",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "Operator Decisions",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "Verbatim Operator Answers",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The bots chat still reads like a log, not like the agent apps the operator uses every day",
+    "created_at": "2026-12-07T10:56:57Z",
+    "last_save_at": "2026-12-07T10:59:13.065Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "goal.md",
+      "decision-record.md"
+    ],
+    "source_fingerprint": "sha256:c22a20f09a075eb6ee6a2a50bcde66d31977daccfa215d0736ae38ca201e05ab",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "049175fb0bd10df6872ccdf559f90c286dd76a450aad8bc5bd85d466a6a91cb6",
+      "decision-record.md": "b99b846a175f32ffec738a59cd045872d903ede9c5f3fc52c1a5f8204da172ed"
+    },
+    "last_active_at": null
+  }
+}

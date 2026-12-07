@@ -1,0 +1,27 @@
+{
+  "specFolder": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign",
+  "description": "Chat UX redesign closer to Claude Code and Warp, with JetBrains Mono Nerd Font by default",
+  "keywords": [
+    "chat",
+    "redesign",
+    "closer",
+    "claude",
+    "code",
+    "warp",
+    "jetbrains",
+    "mono",
+    "nerd",
+    "font",
+    "default"
+  ],
+  "lastUpdated": "2026-12-07T10:56:58.009Z",
+  "specId": "004",
+  "folderSlug": "chat-ux-redesign",
+  "parentChain": [
+    "system-skilled-bots",
+    "004-continuous-improvement"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

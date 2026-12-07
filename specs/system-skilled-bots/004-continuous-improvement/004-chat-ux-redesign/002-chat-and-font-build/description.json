@@ -1,0 +1,19 @@
+{
+  "specFolder": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build",
+  "description": "Phase 3: chat-and-font-build",
+  "keywords": [
+    "phase",
+    "chat-and-font-build"
+  ],
+  "lastUpdated": "2026-12-07T10:57:01.810Z",
+  "specId": "003",
+  "folderSlug": "chat-and-font-build",
+  "parentChain": [
+    "system-skilled-bots",
+    "004-continuous-improvement",
+    "004-chat-ux-redesign"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}
