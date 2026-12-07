@@ -10,32 +10,36 @@ pub const SHEET: Sheet = Sheet {
     // THIRD-PARTY-NOTICES.md.
     colors: Inks {
         text: DEFAULT,
-        dim: tiers(DEFAULT, idx(244), hex("#808080")),
-        // The accent marks focus alone: the pane that holds the keys, its title, the active tab and
-        // a key on the status bar. This blue clears the rule floor on a dark and a light page.
-        accent: tiers(BLUE, idx(32), hex("#0087d7")),
+        // The quiet inks take one soft grey, the secondary text of the agent apps this screen is
+        // modelled on, light enough to read on a dark page. The light page darkens them.
+        dim: tiers(DEFAULT, idx(145), hex("#afafaf")),
+        // The accent marks focus alone: the pane that holds the keys, its title, its rules, the
+        // input frame and a key on the status bar, in one pale blue.
+        accent: tiers(LIGHT_BLUE, idx(153), hex("#afd7ff")),
         stale: YELLOW,
         error: tiers(RED, idx(160), hex("#e40014")),
-        needs_you: tiers(YELLOW, idx(166), hex("#ea580c")),
-        working: tiers(YELLOW, idx(136), hex("#be8104")),
-        scheduled: tiers(DEFAULT, idx(244), hex("#808080")),
-        done: tiers(DEFAULT, idx(244), hex("#808080")),
-        stopped: tiers(DEFAULT, idx(244), hex("#808080")),
+        // Salmon for what waits on you. The sixteen words hold no salmon, so that tier keeps
+        // yellow and the roles add bold there.
+        needs_you: tiers(YELLOW, idx(174), hex("#d78787")),
+        // A run at work shares the accent's pale blue, as the working line does.
+        working: tiers(LIGHT_BLUE, idx(153), hex("#afd7ff")),
+        scheduled: tiers(DEFAULT, idx(145), hex("#afafaf")),
+        done: tiers(DEFAULT, idx(145), hex("#afafaf")),
+        stopped: tiers(DEFAULT, idx(145), hex("#afafaf")),
         failed: tiers(RED, idx(160), hex("#e40014")),
-        recurring: tiers(DEFAULT, idx(244), hex("#808080")),
+        recurring: tiers(DEFAULT, idx(145), hex("#afafaf")),
         unknown: DEFAULT,
         tile_ink: tiers(BLACK, idx(16), hex("#000000")),
-        tile_band: tiers(DEFAULT, idx(153), hex("#b3dbf4")),
-        // The band behind an operator turn, with no 16-colour value, so the prompt mark alone
-        // marks the turn there.
+        // The picked bot's tile, in lavender.
+        tile_band: tiers(DEFAULT, idx(189), hex("#d7d7ff")),
         code: tiers(CYAN, idx(31), hex("#0087af")),
         keyword: tiers(MAGENTA, idx(133), hex("#af5faf")),
         literal: tiers(GREEN, idx(64), hex("#5f8700")),
         added: tiers(GREEN, idx(28), hex("#008700")),
-        // The two state chips: a fill and the glyph ink on it, with no 16-colour value, so the glyph alone draws there.
-        // The active tab's chip, with no 16-colour value, so the tab draws in reverse there.
-        tab_ink: tiers(DEFAULT, idx(16), hex("#000000")),
-        tab_fill: tiers(DEFAULT, idx(32), hex("#0087d7")),
+        // The active tab's chip: white on a grey fill. It has no 16-colour value, so the tab
+        // draws in reverse there.
+        tab_ink: tiers(DEFAULT, idx(231), hex("#ffffff")),
+        tab_fill: tiers(DEFAULT, idx(59), hex("#5f5f5f")),
     },
 
     // Roles: the ink a part is drawn in, then its weights.
@@ -205,43 +209,40 @@ pub const SHEET: Sheet = Sheet {
     },
 };
 
-// Dark: the sheet with its quiet inks lifted, so secondary text reads on a dark background.
-pub const DARK: Sheet = Sheet {
-    colors: Inks {
-        dim: tiers(GRAY, idx(248), hex("#a8a8a8")),
-        stopped: tiers(GRAY, idx(248), hex("#a8a8a8")),
-        accent: tiers(LIGHT_BLUE, idx(110), hex("#84bfeb")),
-        tab_fill: tiers(DEFAULT, idx(110), hex("#84bfeb")),
-        tab_ink: tiers(DEFAULT, idx(234), hex("#1e1e1e")),
-        ..SHEET.colors
-    },
-    ..SHEET
-};
+// Dark: the system sheet as written, which is chosen for a dark page.
+pub const DARK: Sheet = SHEET;
 
-// Light: the sheet for a light background. Quiet inks darken, the accent and the working mark
-// take blue, a stale reading takes magenta, and the operator's band takes its light pair. The
-// needs-you mark keeps its orange and no quiet state takes blue.
+// Light: the sheet for a light background. The same roles take darker inks, because the pale blue,
+// soft grey and lavender of the dark page vanish on a light one: a mid grey for quiet text, blue for
+// focus and work, a deep salmon for what waits on you, magenta for a stale reading and a light grey
+// chip for the active tab.
 pub const LIGHT: Sheet = Sheet {
     colors: Inks {
         dim: tiers(BLACK, idx(241), hex("#636363")),
+        scheduled: tiers(BLACK, idx(241), hex("#636363")),
+        done: tiers(BLACK, idx(241), hex("#636363")),
         stopped: tiers(BLACK, idx(241), hex("#636363")),
+        recurring: tiers(BLACK, idx(241), hex("#636363")),
         accent: tiers(BLUE, idx(25), hex("#1d6fb8")),
-        tab_fill: tiers(DEFAULT, idx(25), hex("#1d6fb8")),
-        tab_ink: tiers(DEFAULT, idx(231), hex("#ffffff")),
-        working: BLUE,
+        working: tiers(BLUE, idx(25), hex("#1d6fb8")),
+        needs_you: tiers(YELLOW, idx(131), hex("#af5f5f")),
+        tile_band: tiers(DEFAULT, idx(147), hex("#afafff")),
+        tab_fill: tiers(DEFAULT, idx(252), hex("#d0d0d0")),
+        tab_ink: tiers(DEFAULT, idx(232), hex("#080808")),
         stale: MAGENTA,
         ..SHEET.colors
     },
     ..SHEET
 };
 
-/// The sheet a theme draws with. Mono draws the system sheet, because the look drops its every
-/// colour after the sheet is read.
-pub const fn sheet_for(name: ThemeName) -> &'static Sheet {
-    match name {
-        ThemeName::System | ThemeName::Mono => &SHEET,
-        ThemeName::Dark => &DARK,
-        ThemeName::Light => &LIGHT,
+/// The sheet a theme draws with on the page the terminal reported. The system theme follows the
+/// page, so its pale dark-page inks never land on a light background, and silence reads as dark.
+/// Mono draws the system sheet, because the look drops its every colour after the sheet is read.
+pub const fn sheet_for(name: ThemeName, page: Polarity) -> &'static Sheet {
+    match (name, page) {
+        (ThemeName::System, Polarity::Light) | (ThemeName::Light, _) => &LIGHT,
+        (ThemeName::System, Polarity::Dark) | (ThemeName::Mono, _) => &SHEET,
+        (ThemeName::Dark, _) => &DARK,
     }
 }
 
@@ -581,5 +582,67 @@ mod tests {
             let chars = frame.chars().count();
             assert_eq!(chars, 1, "the frame {frame:?} is {chars} long");
         }
+    }
+
+    /// The dark page draws the colour roles of the agent apps the screen is modelled on: soft grey
+    /// for secondary text, pale blue for rules, focus and work, lavender for the picked bot's tile,
+    /// salmon for what waits on you and a grey chip for the active tab. A line that drifts fails
+    /// here with the ink's name.
+    #[test]
+    fn dark_page_inks_hold_the_agent_app_roles() {
+        use ratatui::style::Color;
+
+        let inks = super::SHEET.colors;
+        for (name, ink, c256, rgb) in [
+            ("dim", inks.dim, 145, (175, 175, 175)),
+            ("scheduled", inks.scheduled, 145, (175, 175, 175)),
+            ("done", inks.done, 145, (175, 175, 175)),
+            ("stopped", inks.stopped, 145, (175, 175, 175)),
+            ("recurring", inks.recurring, 145, (175, 175, 175)),
+            ("accent", inks.accent, 153, (175, 215, 255)),
+            ("working", inks.working, 153, (175, 215, 255)),
+            ("needs_you", inks.needs_you, 174, (215, 135, 135)),
+            ("tile_band", inks.tile_band, 189, (215, 215, 255)),
+            ("tab_fill", inks.tab_fill, 59, (95, 95, 95)),
+            ("tab_ink", inks.tab_ink, 231, (255, 255, 255)),
+        ] {
+            assert_eq!(ink.c256, Color::Indexed(c256), "{name} at 256 colours");
+            assert_eq!(
+                ink.rgb,
+                Color::Rgb(rgb.0, rgb.1, rgb.2),
+                "{name} at truecolor"
+            );
+        }
+        assert_eq!(
+            super::DARK.colors,
+            super::SHEET.colors,
+            "the dark theme draws the dark page's inks"
+        );
+    }
+
+    /// The system theme follows the page the terminal reported, so the pale inks of the dark page
+    /// never land on a light one. Silence reads as dark, and Mono keeps the system sheet.
+    #[test]
+    fn system_theme_takes_the_sheet_for_its_page() {
+        use super::{sheet_for, DARK, LIGHT};
+        use crate::style::look::{Polarity, ThemeName};
+
+        for (name, page, want) in [
+            (ThemeName::System, Polarity::Dark, SHEET.colors),
+            (ThemeName::System, Polarity::Light, LIGHT.colors),
+            (ThemeName::Mono, Polarity::Light, SHEET.colors),
+            (ThemeName::Dark, Polarity::Light, DARK.colors),
+            (ThemeName::Light, Polarity::Dark, LIGHT.colors),
+        ] {
+            assert_eq!(
+                sheet_for(name, page).colors,
+                want,
+                "{name:?} on a {page:?} page"
+            );
+        }
+        assert_ne!(
+            LIGHT.colors, SHEET.colors,
+            "the light page has inks of its own"
+        );
     }
 }

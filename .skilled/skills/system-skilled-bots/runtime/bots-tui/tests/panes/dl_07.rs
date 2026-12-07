@@ -59,7 +59,7 @@ enum Placement {
 
 /// The two state chips' fills: a needs-you or failed glyph keeps its own one-cell chip wherever it
 /// stands, so a cell carrying one is the glyph's and not the surface's.
-const CHIPS: [Color; 2] = [Color::Rgb(0xea, 0x58, 0x0c), Color::Rgb(0xe4, 0x00, 0x14)];
+const CHIPS: [Color; 2] = [Color::Rgb(0xd7, 0x87, 0x87), Color::Rgb(0xe4, 0x00, 0x14)];
 
 /// Draws the whole shell at the state's own size with the given options and returns its buffer.
 fn shell(state: &State, options: &Options) -> Buffer {

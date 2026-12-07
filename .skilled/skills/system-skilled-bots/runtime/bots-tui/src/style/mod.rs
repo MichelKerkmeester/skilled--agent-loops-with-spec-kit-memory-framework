@@ -161,7 +161,7 @@ impl Theme {
                 .filter(|_| self.ground.polarity == polarity),
         };
         Look::new(
-            sheet_for(self.name),
+            sheet_for(self.name, polarity),
             self.tier,
             self.draws_mono(),
             self.ascii,
@@ -179,7 +179,7 @@ impl Theme {
         if self.draws_mono() {
             return NO_COLOUR;
         }
-        let inks = sheet_for(self.name).colors;
+        let inks = sheet_for(self.name, self.ground.polarity).colors;
         Colors {
             text: at_tier(inks.text, self.tier),
             dim: at_tier(inks.dim, self.tier),

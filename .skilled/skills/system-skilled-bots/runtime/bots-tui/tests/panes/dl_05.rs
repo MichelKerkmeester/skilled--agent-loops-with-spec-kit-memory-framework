@@ -18,7 +18,7 @@ use bots_tui::style::look::Tier;
 use bots_tui::Options;
 
 /// The active tab's chip fill at truecolor on the dark pairs.
-const CHIP: Color = Color::Rgb(0x00, 0x87, 0xd7);
+const CHIP: Color = Color::Rgb(0x5f, 0x5f, 0x5f);
 
 /// The two sizes the run is read at: the mockup frame and the portrait one.
 const SIZES: [(u16, u16); 2] = [(80, 24), (46, 36)];

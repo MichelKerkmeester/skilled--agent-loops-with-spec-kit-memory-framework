@@ -2371,10 +2371,11 @@ fn tx_17_a_switch_while_a_reply_is_sending_keeps_the_working_line() {
     assert!(drawn.join("").is_ascii());
 }
 
-/// The dark theme lifts its quiet inks to grey at 16 colours and to 248 at 256 colours.
+/// The dark theme draws its quiet inks in the soft grey at 256 colours and in the terminal's own
+/// foreground at 16, where no grey of the sixteen words reads as the same quiet step.
 #[test]
-fn tx_17_dark_lifts_its_quiet_inks_at_16_and_256_colours() {
-    for (tier, want) in [(Tier::C16, Color::Gray), (Tier::C256, Color::Indexed(248))] {
+fn tx_17_dark_draws_its_quiet_inks_in_soft_grey() {
+    for (tier, want) in [(Tier::C16, Color::Reset), (Tier::C256, Color::Indexed(145))] {
         let options = Options {
             tier,
             theme: ThemeName::Dark,
