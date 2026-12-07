@@ -46,6 +46,21 @@ BAND = (52, 52, 58)
 FIELD = (28, 46, 62)
 CHIP = (60, 60, 66)
 TAB_ON = (0, 135, 215)
+TAB_ON_INK = (255, 255, 255)
+REPLY_MARK = (110, 180, 235)
+SEL_LETTER = (179, 219, 244)
+
+# Claude Code's own colour roles, read from the captured panes (xterm 256 indexes in brackets):
+# secondary text grey (145), rules and the working verb pale blue (153), your line on a grey band
+# (59), the reply mark in the terminal's own foreground, the selected row lavender (189) and the
+# logo salmon (174) as the one warm colour. Direction C is drawn in these.
+CLAUDE_CODE = {
+    'SUB': (175, 175, 175), 'MUTED': (175, 175, 175), 'FAINT': (118, 118, 118),
+    'ACCENT': (175, 215, 255), 'ACCENT_SOFT': (175, 215, 255), 'RULE': (175, 215, 255),
+    'WORK': (175, 215, 255), 'NEED': (215, 135, 135), 'BAND': (95, 95, 95),
+    'TAB_ON': (95, 95, 95), 'TAB_ON_INK': (255, 255, 255), 'REPLY_MARK': (212, 212, 212),
+    'SEL_LETTER': (215, 215, 255), 'INK': (255, 255, 255),
+}
 
 # The Nerd Font marks and the mark each falls back to where no Nerd Font is drawn.
 ICON_BOT = ('\U000f06a9', '@')
@@ -106,10 +121,10 @@ TALL_REPLY = ['Here is every merge since the v4.0.2 tag, newest first:', ''] + [
 ] + ['', 'Thirty merges in all. The release branch takes the first twelve.']
 
 SIDEBAR = [
-    ('H', 'hello', '●', NEED, '11d ago', '● Ship the release?', NEED, True),
-    ('D', 'digest', '●', NEED, '11d ago', '● Which channel?', NEED, False),
-    ('N', 'nightly-report', '◑', WORK, 'now', '◑ Working', WORK, False),
-    ('A', 'archive', '', None, '', 'Run ended 11d ago', MUTED, False),
+    ('H', 'hello', '●', 'NEED', '11d ago', '● Ship the release?', 'NEED', True),
+    ('D', 'digest', '●', 'NEED', '11d ago', '● Which channel?', 'NEED', False),
+    ('N', 'nightly-report', '◑', 'WORK', 'now', '◑ Working', 'WORK', False),
+    ('A', 'archive', '', None, '', 'Run ended 11d ago', 'MUTED', False),
 ]
 
 # ───────────────────────────────────────────────────────────────
@@ -208,7 +223,7 @@ def header(c, pills=False):
         on = name.endswith('Chat')
         label = ' %s ' % name
         if on:
-            x = c.put(x, 0, label, fg=(255, 255, 255), bg=TAB_ON, bold=True)
+            x = c.put(x, 0, label, fg=TAB_ON_INK, bg=TAB_ON, bold=True)
         else:
             x = c.put(x, 0, label, fg=SUB)
         if count:
@@ -244,12 +259,15 @@ def sidebar(c, x0, y0, w, h, style):
         top = y0 + 2
         bg = 'keep'
     for i, (letter, name, mark, mark_fg, when, sub, sub_fg, sel) in enumerate(SIDEBAR):
+        # The colours are named, not stored, so a direction's palette reaches the list too.
+        mark_fg = globals()[mark_fg] if mark_fg else None
+        sub_fg = globals()[sub_fg]
         y = top + i * 3
         if sel:
             c.fill(x0 + 1, y, w - 2, 2, BAND)
         rowbg = BAND if sel else bg
         c.put(x0 + 2, y, ' %s ' % letter, fg=(0, 0, 0) if sel and not c.ascii else (INK if sel else MUTED),
-              bg=(179, 219, 244) if sel else rowbg, bold=sel)
+              bg=SEL_LETTER if sel else rowbg, bold=sel)
         x = c.put(x0 + 6, y, name, fg=INK, bg=rowbg, bold=sel)
         if mark:
             c.put(x + 1, y, mark, fg=mark_fg, bg=rowbg)
@@ -307,7 +325,7 @@ def rows_open(c, w, state, bar):
             for para in body:
                 for line in wrap(para, w - 4) if para else ['']:
                     mark = '●' if first else ' '
-                    out.append([(0, mark, ACCENT_SOFT, None), (2, line, INK, None)])
+                    out.append([(0, mark, REPLY_MARK, None), (2, line, INK, None)])
                     first = False
             out.append([(2, '✻ ' + meta, MUTED, None)])
     if working:
@@ -521,6 +539,17 @@ KEYS = [('Alt+1..4', 'tabs'), ('↑↓', 'scroll'), ('b', 'bot'), ('t', 'title')
 
 
 def frame(direction, cols, rows, state):
+    """Draws one frame, in Claude Code's colours for direction c and the sheet's for a and b."""
+    saved = {name: globals()[name] for name in CLAUDE_CODE}
+    if direction == 'c':
+        globals().update(CLAUDE_CODE)
+    try:
+        return draw_frame(direction, cols, rows, state)
+    finally:
+        globals().update(saved)
+
+
+def draw_frame(direction, cols, rows, state):
     c = Canvas(cols, rows, ascii_only=(state == 'ascii'))
     st = 'main' if state == 'ascii' else state
     wide = cols >= 120

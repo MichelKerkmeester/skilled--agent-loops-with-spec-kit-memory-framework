@@ -50,7 +50,8 @@
       "003-docs-pictures-and-merge/goal.md",
       "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/decision-record.md",
       "002-chat-and-font-build/spec.md",
-      "001-references-and-mockups/spec.md"
+      "001-references-and-mockups/spec.md",
+      "001-references-and-mockups/scratch/mockups/C-claude-code-colours.png"
     ],
     "entities": [
       {
@@ -75,6 +76,12 @@
         "name": "bots.cjs",
         "kind": "file",
         "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "C-claude-code-colours.png",
+        "kind": "file",
+        "path": "001-references-and-mockups/scratch/mockups/C-claude-code-colours.png",
         "source": "derived"
       },
       {
@@ -158,7 +165,7 @@
     ],
     "causal_summary": "The bots chat still reads like a log, not like the agent apps the operator uses every day",
     "created_at": "2026-12-07T10:56:57Z",
-    "last_save_at": "2026-12-07T11:42:25.699Z",
+    "last_save_at": "2026-12-07T11:45:56.338Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -166,11 +173,11 @@
       "goal.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:a4bc74b65ba4f997e6a5966960d2384e77d52591b1a4e7d1ba225f04318a7333",
+    "source_fingerprint": "sha256:ce5c5689eb913949ac645b6de510d3fd09914f590fe1423af3acc4425d0ce043",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "049175fb0bd10df6872ccdf559f90c286dd76a450aad8bc5bd85d466a6a91cb6",
-      "decision-record.md": "bd9f6261de76c9c4886effaf277a66abcded7c80f60fd09ea2beb96d8d69746c"
+      "decision-record.md": "eece7a6a6b64ed63ebad60cfbf5eae95294da9a03910da8b41738ad7bf9e3c97"
     },
     "last_active_at": null
   }

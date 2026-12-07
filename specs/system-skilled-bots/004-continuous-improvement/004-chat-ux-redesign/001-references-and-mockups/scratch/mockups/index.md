@@ -30,6 +30,8 @@ Trade-off: the most app-like, and the biggest step away from the look the operat
 
 The transcript is A's, with one change: your line gets an accent bar on its left edge instead of a band, and its sender and time sit on the row under it. The working line is A's. The input is a rounded frame in the accent colour with the target bot named in its top edge, so it reads as the place you type, the way earlier Claude Code builds drew it. A status line under the frame carries the branch, the message count and the keys, with what waits on you in orange at its right end.
 
+Colours (Q187): C is drawn in Claude Code's own colour roles, read from the captures. Secondary text is one soft grey, the rules, the input frame and the working line are pale blue, the reply mark takes the terminal's own foreground, the selected bot is lavender and what waits on you is Claude Code's salmon. `C-claude-code-colours.png` sets C beside a live Claude Code pane. A and B keep the app's current palette.
+
 References: Claude Code's working line and gutter marks, Warp's bordered input and its one-row status line (`references/index.md`).
 
 Row cost: the same 19 and 13 transcript rows. The sample takes 14, because each of your messages spends a row on its sender line.
