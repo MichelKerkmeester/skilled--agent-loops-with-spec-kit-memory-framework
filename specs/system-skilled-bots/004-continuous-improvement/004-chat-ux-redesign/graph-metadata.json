@@ -165,7 +165,7 @@
     ],
     "causal_summary": "The bots chat still reads like a log, not like the agent apps the operator uses every day",
     "created_at": "2026-12-07T10:56:57Z",
-    "last_save_at": "2026-12-07T12:01:36.856Z",
+    "last_save_at": "2026-12-07T15:30:36.398Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -173,10 +173,10 @@
       "goal.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:14623453755d1e5595c497f162d6dc0ad9b673a061423c03ebc5d5cda205272f",
+    "source_fingerprint": "sha256:1eabbb5622fe741773ea32a8c009ba90d673f5f0496b6ff0d699d6c465bf7f32",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "049175fb0bd10df6872ccdf559f90c286dd76a450aad8bc5bd85d466a6a91cb6",
+      "spec.md": "e18322f9850aed49eb3d6845ac232e6a06b7d4e208000129344255d05d2ffe9a",
       "decision-record.md": "285832fce17f741b6eea8e0c17040583af94e4515d470685c80f3cf6ea610d54"
     },
     "last_active_at": null

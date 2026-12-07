@@ -1,0 +1,20 @@
+{
+  "specFolder": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/001-claude-code-look",
+  "description": "Phase 1: claude-code-look",
+  "keywords": [
+    "phase",
+    "claude-code-look"
+  ],
+  "lastUpdated": "2026-12-07T15:20:42.504Z",
+  "specId": "001",
+  "folderSlug": "claude-code-look",
+  "parentChain": [
+    "system-skilled-bots",
+    "004-continuous-improvement",
+    "004-chat-ux-redesign",
+    "002-chat-and-font-build"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

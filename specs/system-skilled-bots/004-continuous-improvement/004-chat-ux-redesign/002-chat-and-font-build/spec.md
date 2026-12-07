@@ -1,197 +1,124 @@
 ---
-title: "Feature Specification: Phase 3: chat-and-font-build"
-description: "[YOUR_VALUE_HERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]"
+title: "Feature Specification: Chat and font build"
+description: "Builds direction C in Claude Code's colours, a stop and a progress text for a chat send, and the bots screen's own window in JetBrainsMono Nerd Font, as three phases on separate parts of the code."
 trigger_phrases:
   - "chat and font build"
-  - "phase 3 chat and font build"
-importance_tier: "normal"
-contextType: "general"
+  - "chat and font build phase parent"
+importance_tier: "important"
+contextType: "implementation"
 ---
-<!-- SPECKIT_TEMPLATE_SOURCE: spec-core | v2.4 -->
-# Feature Specification: Phase 3: chat-and-font-build
+<!-- SPECKIT_TEMPLATE_SOURCE: phase-parent-spec | v2.3 -->
 
 <!-- SPECKIT_LEVEL: 2 -->
----
+
+# Feature Specification: Chat and font build
 
 <!-- ANCHOR:metadata -->
 ## 1. METADATA
-<!-- FILL: Fill every row: level, priority, status, date and branch. Use the real branch name. GOOD: Priority P1. Status Draft. Branch `feat/rotate-logs-keep`. WEAK: Priority TBD. Status maybe. -->
 
 | Field | Value |
 |-------|-------|
 | **Level** | 2 |
-| **Priority** | [YOUR_VALUE_HERE: P0/P1/P2] |
-| **Status** | Draft |
+| **Priority** | P1 |
+| **Status** | In Progress |
 | **Created** | 2026-12-07 |
-| **Branch** | `scaffold/002-chat-and-font-build` |
-| **Parent Spec** | ../spec.md |
-| **Phase** | 3 of 4 |
+| **Branch** | `worktrees/661-openbot-chat-ux-redesign` |
+| **Parent Spec** | `../spec.md` |
+| **Parent Packet** | 004-chat-ux-redesign |
 | **Predecessor** | 001-references-and-mockups |
 | **Successor** | 003-docs-pictures-and-merge |
-| **Handoff Criteria** | [To be defined during planning] |
+| **Handoff Criteria** | All three phases close with their suites green and a review that leaves no P0 or P1 |
 <!-- /ANCHOR:metadata -->
-
----
-
-<!-- ANCHOR:phase-context -->
-## Phase Context
-
-This is **Phase 3** of the Chat UX redesign specification.
-
-**Scope Boundary**: [To be defined during planning]
-
-**Dependencies**:
-- [To be defined during planning]
-
-**Deliverables**:
-- [To be defined during planning]
-<!-- /ANCHOR:phase-context -->
 
 ---
 
 <!-- ANCHOR:problem -->
 ## 2. PROBLEM & PURPOSE
-<!-- FILL: State the problem in two sentences: what breaks, and for whom. GOOD: The rotate-logs script never deletes old archives, so a host that copies `logs/archive` fills its disk. WEAK: The script has issues with output. -->
 
 ### Problem Statement
-[YOUR_VALUE_HERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]
+The operator picked direction C and Claude Code's colours (Q186, Q187) and ruled on its scope (Q188), but the bots screen still draws today's boxed chat in the sheet's own inks. A chat send cannot be stopped, its working line carries only seconds, and `bots ui` runs in whatever terminal and font started it.
 
 ### Purpose
-[YOUR_VALUE_HERE: One-sentence outcome statement. What does success look like?]
-<!-- /ANCHOR:problem -->
+Build what Q184 and Q186 to Q188 decided, test first, in three phases that each touch their own part of the code.
 
-<!-- ANCHOR:measured-behavior -->
-### Measured Behavior
-<!-- FILL: Run the command this change affects and paste the command and its verbatim output. Quote every number the spec states about current behavior from this block. Write `N/A:` and a reason when no command applies. GOOD: `bash scripts/rotate-logs.sh` with 10 archives, then `ls logs/archive | wc -l` prints 10. WEAK: The script deletes old logs. -->
-```text
-[YOUR_VALUE_HERE: command and its verbatim output]
-```
-<!-- /ANCHOR:measured-behavior -->
+> **Phase-parent note:** This spec.md is the only authored planning document at this level. Plans, tasks, criteria and continuity live in the three phase children below.
+<!-- /ANCHOR:problem -->
 
 ---
 
 <!-- ANCHOR:scope -->
 ## 3. SCOPE
-<!-- FILL: List three to five things this change does, each starting with a verb. Before you list a new file, module, option, layer or dependency, name what fails today without it, or drop it. GOOD: Add a `--keep <n>` option that deletes all but the newest n archives in `logs/archive/`. WEAK: Update the script and docs. -->
 
 ### In Scope
-- [YOUR_VALUE_HERE: Deliverable 1]
-- [YOUR_VALUE_HERE: Deliverable 2]
-- [YOUR_VALUE_HERE: Deliverable 3]
+- The look of direction C in Claude Code's colours across all four tabs, the bot list behind one thin rule, the framed input, the status line with the branch, and Nerd Font icons with today's marks as the fallback
+- Esc stops a pending chat send, and the working line shows a short progress text the bots CLI reports
+- `bots ui` opens its own window in Ghostty, WezTerm, kitty or Terminal.app in JetBrainsMono Nerd Font, and the setup check names the font and offers its install
 
 ### Out of Scope
-- [YOUR_VALUE_HERE: Excluded item 1] - [YOUR_VALUE_HERE: why]
-- [YOUR_VALUE_HERE: Excluded item 2] - [YOUR_VALUE_HERE: why]
+- Docs, published pictures and the merge: phase 003 of the parent packet owns them
+- The `/` command menu, `@` pickers, input history and paste folding: Q186 to Q188 did not put them in this build
+- Installing the font on any machine without the operator's yes (parent D6)
 
 ### Files to Change
+Summary across phases. Each child's plan.md holds the detail.
 
-| File Path | Change Type | Description |
-|-----------|-------------|-------------|
-| [YOUR_VALUE_HERE: path/to/file.js] | [YOUR_VALUE_HERE: Modify/Create/Delete] | [YOUR_VALUE_HERE: Brief description] |
+| File Path | Change Type | Phase | Description |
+|-----------|-------------|-------|-------------|
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/`, `components/`, `screens/`, `layout/` | Modify | 001-claude-code-look | Palette, chat layout, input frame, status line, bot list rule, icon tier |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/`, `keys/`, `update/` | Modify | 002-stop-and-progress | Esc stop and the progress text in the working line |
+| `.skilled/bin/bots.cjs` | Modify | 002, 003 | The progress lines of a chat send, the window launch and the font check |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/` | Create | 001, 002, 003 | One scenario per changed behaviour |
 <!-- /ANCHOR:scope -->
 
 ---
 
-<!-- ANCHOR:requirements -->
-## 4. REQUIREMENTS
-<!-- FILL: Write one testable requirement per row. Name the exact command or output. GOOD: With 10 archives, `bash scripts/rotate-logs.sh --keep 3` exits 0 and `ls logs/archive | wc -l` prints 3. WEAK: The option should work well. -->
-REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes the highest REQ id plus one. validate.sh does not link ids between files.
+<!-- ANCHOR:phase-map -->
+## PHASE DOCUMENTATION MAP
 
-### P0 - Blockers (MUST complete)
+> This spec uses phased decomposition. Each phase is an independently executable child spec folder. All implementation details (plan, tasks, verification, decisions, continuity) live inside the phase children.
 
-| ID | Requirement |
-|----|-------------|
-| REQ-001 | [YOUR_VALUE_HERE: Requirement description] |
+| Phase | Folder | Focus | Status |
+|-------|--------|-------|--------|
+| 1 | 001-claude-code-look/ | Direction C in Claude Code's colours: palette, transcript marks, framed input, status line with the branch, bot list rule, icon tier | Pending |
+| 2 | 002-stop-and-progress/ | Esc stops a pending chat send, and the working line shows the progress text the bots CLI reports | Pending |
+| 3 | 003-own-window-and-font/ | `bots ui` in its own window in JetBrainsMono Nerd Font in one of four terminals, and the font row in the setup check | Pending |
 
-### P1 - Required (complete OR user-approved deferral)
+### Phase Transition Rules
 
-| ID | Requirement |
-|----|-------------|
-| REQ-002 | [YOUR_VALUE_HERE: Requirement description] |
+- Each phase MUST pass `validate.sh` independently before the next phase begins
+- Parent spec tracks aggregate progress via this map
+- Use `/speckit:resume [parent-folder]/[NNN-phase]/` to resume a specific phase
+- Run `validate.sh --recursive` on parent to validate all phases as integrated unit
 
-> Acceptance criteria for these requirements live in `acceptance-criteria.md`,
-> which is the document that decides whether this packet may close.
-<!-- /ANCHOR:requirements -->
+### Phase Handoff Criteria
 
----
-
-<!-- ANCHOR:success-criteria -->
-## 5. SUCCESS CRITERIA
-<!-- FILL: Write one measurable outcome per line. A command can prove it. GOOD: With 10 archives in `logs/archive`, `bash scripts/rotate-logs.sh --keep 3` leaves 3. WEAK: The feature is successful. -->
-
-- **SC-001**: [YOUR_VALUE_HERE: Primary measurable outcome]
-- **SC-002**: [YOUR_VALUE_HERE: Secondary measurable outcome]
-<!-- /ANCHOR:success-criteria -->
-
----
-
-<!-- ANCHOR:risks -->
-## 6. RISKS & DEPENDENCIES
-<!-- FILL: Name one dependency and one risk. Give each a concrete mitigation. GOOD: A script that reads `--keep` with no value could delete every archive. Mitigation: reject a missing value with exit 2 and test it. WEAK: There may be some risk. -->
-
-| Type | Item | Impact | Mitigation |
-|------|------|--------|------------|
-| Dependency | [YOUR_VALUE_HERE: System/API] | [YOUR_VALUE_HERE: What if blocked] | [YOUR_VALUE_HERE: Fallback plan] |
-| Risk | [YOUR_VALUE_HERE: Risk description] | [YOUR_VALUE_HERE: High/Med/Low] | [YOUR_VALUE_HERE: Mitigation strategy] |
-<!-- /ANCHOR:risks -->
-
----
-
-
----
-
-<!-- ANCHOR:nfr -->
-## L2: NON-FUNCTIONAL REQUIREMENTS
-<!-- FILL: Name one measurable limit per line. Write `N/A` and one reason when the packet runs no service, or delete the whole section. GOOD: The option adds under 5 ms to a run. WEAK: Performance is good. -->
-<!-- /ANCHOR:nfr -->
-
-### Performance
-- **NFR-P01**: [YOUR_VALUE_HERE: Response time target - e.g., <200ms p95]
-- **NFR-P02**: [YOUR_VALUE_HERE: Throughput target - e.g., 100 req/sec]
-
-### Security
-- **NFR-S01**: [YOUR_VALUE_HERE: Auth requirement - e.g., JWT tokens required]
-- **NFR-S02**: [YOUR_VALUE_HERE: Data protection - e.g., TLS + encrypted at rest]
-
-### Reliability
-- **NFR-R01**: [YOUR_VALUE_HERE: Uptime target - e.g., 99.9%]
-- **NFR-R02**: [YOUR_VALUE_HERE: Error rate - e.g., <1%]
-
----
-
-<!-- ANCHOR:edge-cases -->
-## L2: EDGE CASES
-<!-- FILL: Name the empty input, the maximum input and the failure path. One line each. Write `N/A` with one reason, or delete the whole section. GOOD: Empty input: an empty `logs/archive/` deletes nothing and exits 0. Maximum: `--keep 3` over 10,000 archives keeps the newest 3. Failure path: a missing `--keep` value exits 2 with usage. WEAK: Handle edge cases. -->
-
-- Empty input: [YOUR_VALUE_HERE: How system handles]
-- Maximum input: [YOUR_VALUE_HERE: Limit and behavior]
-- Failure path: [YOUR_VALUE_HERE: Exit code and message]
-<!-- /ANCHOR:edge-cases -->
-
----
-
-<!-- ANCHOR:complexity -->
-## L2: COMPLEXITY ASSESSMENT
-<!-- FILL: Score each row with the number the change earns. The total must match the level. Write `N/A` with one reason, or delete the whole section. GOOD: Scope 6/25: one option in `scripts/rotate-logs.sh`. Total 18/100. WEAK: Complexity is medium. -->
-
-| Dimension | Score | Notes |
-|-----------|-------|-------|
-| Scope | [YOUR_VALUE_HERE: /25] | [YOUR_VALUE_HERE: Files, LOC, systems] |
-| Risk | [YOUR_VALUE_HERE: /25] | [YOUR_VALUE_HERE: Auth, API, breaking changes] |
-| Research | [YOUR_VALUE_HERE: /20] | [YOUR_VALUE_HERE: Investigation needs] |
-| **Total** | **[YOUR_VALUE_HERE: /70]** | **Level 2** |
-<!-- /ANCHOR:complexity -->
+| From | To | Criteria | Verification |
+|------|-----|----------|--------------|
+| 001-claude-code-look | 002-stop-and-progress | The look is in the crate with goldens rewritten and its suites green | `cargo test --locked` exits 0, the phase validates strictly |
+| 002-stop-and-progress | 003-own-window-and-font | Esc stops a send and the working line shows the CLI's progress text, with both suites green | `npm test` and `cargo test --locked` exit 0, the phase validates strictly |
+<!-- /ANCHOR:phase-map -->
 
 ---
 
 <!-- ANCHOR:questions -->
-## 10. OPEN QUESTIONS
-<!-- FILL: Write each open question as one line. Write `None` when nothing blocks. GOOD: Does a missing `--keep` value delete every archive? Decision: no, a missing value exits 2. WEAK: Edge cases are unclear. -->
+## 4. OPEN QUESTIONS
 
-- [YOUR_VALUE_HERE: Question 1 requiring clarification]
-- [YOUR_VALUE_HERE: Question 2 requiring clarification]
+- None at this level. Each child names its own.
 <!-- /ANCHOR:questions -->
 
 ---
 
+## RELATED DOCUMENTS
 
+- **Phase children**: See sub-folders `[0-9][0-9][0-9]-*/` for per-phase spec.md, plan.md, tasks.md
+- **Parent Spec**: See `../spec.md`
+- **Rulings**: `../decision-record.md` Q184 and Q186 to Q188
+- **Mockups**: `../001-references-and-mockups/scratch/mockups/`
+
+---
+
+<!-- ANCHOR:requirements -->
+## 5. REQUIREMENTS
+
+- The phase parent tracks the three build phases of the chat redesign and the font default. Each child owns its requirements.
+<!-- /ANCHOR:requirements -->

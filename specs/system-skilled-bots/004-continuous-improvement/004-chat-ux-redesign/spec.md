@@ -107,8 +107,8 @@ Summary across phases; each child's plan.md holds the detail.
 
 | Phase | Folder | Focus | Status |
 |-------|--------|-------|--------|
-| 1 | 001-references-and-mockups/ | Capture Claude Code and study Warp; mock up the chat, input, working line and typing in JetBrains Mono NF; the operator picks | Pending |
-| 2 | 002-chat-and-font-build/ | Build the chosen look and logic, the font default, the own window and the setup check, tests red first | Pending |
+| 1 | 001-references-and-mockups/ | Capture Claude Code and study Warp; mock up the chat, input, working line and typing in JetBrains Mono NF; the operator picks | Complete |
+| 2 | 002-chat-and-font-build/ | Build the chosen look and logic, the font default, the own window and the setup check, tests red first, as three phases: the look, stop and progress, the window and font | In Progress |
 | 3 | 003-docs-pictures-and-merge/ | Scenario runs, docs, pictures in the new font, gate and the merge into `main` | Pending |
 
 ### Phase Transition Rules
@@ -131,7 +131,7 @@ Summary across phases; each child's plan.md holds the detail.
 <!-- ANCHOR:questions -->
 ## 4. OPEN QUESTIONS
 
-- Which terminal hosts the own window: Ghostty, WezTerm or kitty, and what happens on a host with none of them. Settled in 001 with the mockups.
+- None open. The terminal question was settled by Q186: the first installed of Ghostty, WezTerm, kitty and Terminal.app.
 <!-- /ANCHOR:questions -->
 
 ---

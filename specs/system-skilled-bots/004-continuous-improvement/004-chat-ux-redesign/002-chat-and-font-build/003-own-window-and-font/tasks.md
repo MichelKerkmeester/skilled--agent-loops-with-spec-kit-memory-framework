@@ -1,13 +1,13 @@
 ---
-title: "Tasks: Phase 3: chat-and-font-build"
+title: "Tasks: The bots screen in its own window in JetBrainsMono Nerd Font"
 description: "Task Format: T### [P?] Description (file path). Verify: <command> prints <expected output>"
 trigger_phrases:
-  - "chat and font build tasks"
+  - "own window and font tasks"
 importance_tier: "normal"
 contextType: "general"
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: tasks-core | v2.4 -->
-# Tasks: Phase 3: chat-and-font-build
+# Tasks: The bots screen in its own window in JetBrainsMono Nerd Font
 
 <!-- SPECKIT_LEVEL: 2 -->
 
@@ -15,7 +15,6 @@ contextType: "general"
 
 <!-- ANCHOR:notation -->
 ## Task Notation
-<!-- FILL: Keep the prefix table and add the two shell variables this task list uses. GOOD: `R` is `scripts/rotate-logs.sh`. `A` is `logs/archive/`. WEAK: Variables are defined below. -->
 
 | Prefix | Meaning |
 |--------|---------|
@@ -31,52 +30,49 @@ contextType: "general"
 
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
-<!-- FILL: Replace the sample tasks with the real setup steps. Each task names a file and a verify command. GOOD: T001 Confirm `logs/archive/` holds 10 archives. Verify: `ls logs/archive | wc -l` prints 10. WEAK: T001 Set up the project. -->
 
-- [ ] T001 Create project structure (`<folder>`). Verify: `ls <folder>` lists it.
-- [ ] T002 Install dependencies (`<manifest>`). Verify: `<install command>` exits 0.
-- [ ] T003 [P] Configure development tools (`<config>`). Verify: `<tool> --version` exits 0.
+- [ ] T001 Record the baseline test count of the runtime suite (`scratch/baseline.txt`). Verify: `npm test` exits 0 and its count is in the file.
+- [ ] T002 Read Ghostty's, WezTerm's, kitty's and Terminal.app's docs for opening a window that runs a command in a named font, and cite each (`scratch/terminal-flags.md`). Verify: the file has one row per terminal with its doc link and the argv.
+- [ ] T003 Try the Ghostty argv and the Terminal.app route for real on this Mac (`scratch/terminal-flags.md`). Verify: both windows show JetBrainsMono NF, recorded with the command that opened each.
 <!-- /ANCHOR:phase-1 -->
 
 ---
 
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
-<!-- FILL: Write one implementation task per file change. Add a `Verify:` line with the command and its expected output. GOOD: T002 Add the `--keep <n>` branch. Verify: `--keep 3` leaves 3 archives. WEAK: T002 Implement the feature. -->
 
-- [ ] T004 [YOUR_VALUE_HERE: Implement core feature 1]
-- [ ] T005 [YOUR_VALUE_HERE: Implement core feature 2]
-- [ ] T006 [YOUR_VALUE_HERE: Implement core feature 3]
-- [ ] T007 [YOUR_VALUE_HERE: Add error handling]
+- [ ] T004 Write failing tests for the pick and each argv, then add the module (`runtime/lib/ui-window.ts`). Verify: the pick follows Ghostty, WezTerm, kitty, Terminal.app and each argv matches `scratch/terminal-flags.md`.
+- [ ] T005 Write failing tests for each in-place case, then add the rules (`runtime/lib/ui-window.ts`). Verify: off macOS, SSH, tmux or screen, no TTY, `--terminal here` and the window marker each run in place.
+- [ ] T006 Write failing tests for `--terminal`, then wire the module and the flag into the verb and its usage text (`.skilled/bin/bots.cjs`). Verify: a missing terminal exits 2 with the ones found, and the window is spawned detached with no shell.
+- [ ] T007 Write failing tests for the font row on a fake folder, then add the row and its gated install step (`runtime/lib/setup-steps.ts`). Verify: the row passes with the font file, warns without it with the brew command, and the install runs only after a yes.
+- [ ] T008 Add the font row to the doctor's report and sync the runtime mirrors (`.skilled/commands/doctor/bots.md`). Verify: `rg -n "font" .skilled/commands/doctor/bots.md` prints the row and the mirror check passes.
 <!-- /ANCHOR:phase-2 -->
 
 ---
 
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
-<!-- FILL: Write one verification task per requirement. Each one runs a command. GOOD: T003 Run both invocations. Verify: `ls logs/archive | wc -l` prints 3 and 10. WEAK: T003 Test everything. -->
 
-- [ ] T008 Test happy path manually (`<file>`). Verify: `<command>` prints <expected output>.
-- [ ] T009 Test edge cases (`<test>`). Verify: `<test command>` exits 0.
-- [ ] T010 Update documentation (`<doc>`). Verify: `rg -n '<term>' <doc>` prints one line.
+- [ ] T009 Run the suite and the typecheck (`runtime/`). Verify: both exit 0 and the count is above the T001 count.
+- [ ] T010 Open `bots ui` from Terminal.app on this Mac and ask the operator to look (`scratch/captures/`). Verify: a Ghostty window shows the screen in JetBrainsMono NF with the icons, and the operator confirms.
+- [ ] T011 Write the window and font scenarios and run them on an external executor CLI (`manual-testing-playbook/`). Verify: the playbook validator prints `PASS` and both verdicts are recorded in `goal.md`.
+- [ ] T012 Validate this phase (`validate.sh --strict`). Verify: `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
 
 <!-- ANCHOR:completion -->
 ## Completion Criteria
-<!-- FILL: Keep the three completion lines and add the one artifact that proves the phase is done. GOOD: `--keep 3` leaves 3 archives and the suite passes. WEAK: Work is complete. -->
 
 - [ ] All tasks marked `[x]`
 - [ ] No `[B]` blocked tasks remaining
-- [ ] Manual verification passed
+- [ ] Manual verification passed: the live run on this Mac and the executor scenarios
 <!-- /ANCHOR:completion -->
 
 ---
 
 <!-- ANCHOR:cross-refs -->
 ## Cross-References
-<!-- FILL: Name the spec and plan files. Add the decision record when the packet has one. GOOD: Specification: `spec.md`. Plan: `plan.md`. WEAK: See the other docs. -->
 
 - **Specification**: See `spec.md`
 - **Plan**: See `plan.md`
@@ -85,11 +81,9 @@ contextType: "general"
 ---
 
 ## Verification Checklist
-<!-- FILL: Fill each checklist section below. GOOD: Each CHK line names the command that answers it. WEAK: The checklist is done. -->
 
 <!-- ANCHOR:protocol -->
 ## Verification Protocol
-<!-- FILL: Keep the three rows and add the rule this packet uses for a blocked task. GOOD: P0 blocks close. P1 needs a recorded reason. WEAK: Follow the priorities. -->
 
 | Priority | Handling | Completion Impact |
 |----------|----------|-------------------|
@@ -102,7 +96,6 @@ contextType: "general"
 
 <!-- ANCHOR:pre-impl -->
 ## Pre-Implementation
-<!-- FILL: Write one check per setup fact, each with a command. GOOD: CHK-001 [P0] The start commit is in `goal.md` section 4. WEAK: Setup is ready. -->
 
 - [ ] CHK-001 [P0] Requirements documented in spec.md
 - [ ] CHK-002 [P0] Technical approach defined in plan.md
@@ -113,7 +106,6 @@ contextType: "general"
 
 <!-- ANCHOR:code-quality -->
 ## Code Quality
-<!-- FILL: Write one check per file rule. A command must answer it. GOOD: CHK-010 [P0] `bash -n scripts/rotate-logs.sh` exits 0. WEAK: Code is clean. -->
 
 - [ ] CHK-010 [P0] Code passes lint/format checks
 - [ ] CHK-011 [P0] No console errors or warnings
@@ -125,7 +117,6 @@ contextType: "general"
 
 <!-- ANCHOR:testing -->
 ## Testing Checklist
-<!-- FILL: Write one check per acceptance criterion. GOOD: CHK-020 [P0] `--keep 3` leaves 3 archives. WEAK: Tests pass. -->
 
 - [ ] CHK-020 [P0] All acceptance criteria met
 - [ ] CHK-021 [P0] Manual testing complete
@@ -137,7 +128,6 @@ contextType: "general"
 
 <!-- ANCHOR:fix-completeness -->
 ## FIX ADDENDUM: FIX COMPLETENESS
-<!-- FILL: Write this section when the packet fixes a reported finding. Delete it otherwise. GOOD: CHK-FIX-001 [P0] Every finding names one class. WEAK: All findings handled. -->
 
 - [ ] CHK-FIX-001 [P0] Each actionable finding has a finding class: `instance-only`, `class-of-bug`, `cross-consumer`, `algorithmic`, `matrix/evidence`, or `test-isolation`.
 - [ ] CHK-FIX-002 [P0] Same-class producer inventory completed, or instance-only status proven by grep.
@@ -152,18 +142,15 @@ contextType: "general"
 
 <!-- ANCHOR:security -->
 ## Security
-<!-- FILL: Write one check per security surface. Write `N/A` with a reason when none applies. GOOD: CHK-030 [P0] `scripts/rotate-logs.sh` reads no credential. WEAK: Security is fine. -->
 
-- [ ] CHK-030 [P0] No hardcoded secrets
-- [ ] CHK-031 [P0] Input validation implemented
-- [ ] CHK-032 [P1] Auth/authz working correctly
+- [ ] CHK-030 [P0] Every launch is an argv with no shell: `rg -n "shell: true|exec\(" runtime/lib/ui-window.ts .skilled/bin/bots.cjs` finds none in the launch path.
+- [ ] CHK-031 [P0] Nothing is installed without a yes: the install step test with no TTY runs no command.
 <!-- /ANCHOR:security -->
 
 ---
 
 <!-- ANCHOR:docs -->
 ## Documentation
-<!-- FILL: Write one check per document that must agree. GOOD: CHK-040 [P1] `spec.md` and `tasks.md` both name `--keep <n>`. WEAK: Docs are updated. -->
 
 - [ ] CHK-040 [P1] Spec/plan/tasks synchronized
 - [ ] CHK-041 [P1] Code comments adequate
@@ -174,7 +161,6 @@ contextType: "general"
 
 <!-- ANCHOR:file-org -->
 ## File Organization
-<!-- FILL: Write one check per file location rule. GOOD: CHK-050 [P1] Test copies live under `scratch/test/`. WEAK: Files are organized. -->
 
 - [ ] CHK-050 [P1] Temp files in scratch/ only
 - [ ] CHK-051 [P1] scratch/ cleaned before completion
@@ -184,13 +170,12 @@ contextType: "general"
 
 <!-- ANCHOR:summary -->
 ## Verification Summary
-<!-- FILL: Count the boxes by priority and write the three totals. GOOD: P0 12, P1 13, P2 1. WEAK: Most items done. -->
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| P0 Items | [X] | [ ]/[X] |
-| P1 Items | [Y] | [ ]/[Y] |
-| P2 Items | [Z] | [ ]/[Z] |
+| P0 Items | 12 | 0/12 |
+| P1 Items | 12 | 0/12 |
+| P2 Items | 1 | 0/1 |
 
 **Verification Date**: 2026-12-07
 <!-- /ANCHOR:summary -->

@@ -102,10 +102,13 @@ and findings belong here.
 |------|-------|----------|
 | Packet scaffolded with three children in worktree 661 | Done | `create.sh --level phase-parent` and `--phase --phases 3` exited 0 on 2026-12-07 |
 | Rulings Q184 and Q185 recorded, Q182 carried | Done | `decision-record.md` |
+| Phase 001 closed, direction C picked (Q186), colours and scope ruled (Q187, Q188) | Done | `665c12cdf22`, `68f6fd8c18a`, `164d7c60536` |
+| Phase 002 planned as three phases with goals | Done | `002-chat-and-font-build/goal.md`, `check-goal.cjs` passed on all four goals |
 
 ### Deviations and findings
 
 | Item | Note |
 |------|------|
+| Phase 002 split into three phases | The level helper scored the build Level 3 with a phase score of 30 of 50, so `002-chat-and-font-build` became a phase parent with `001-claude-code-look`, `002-stop-and-progress` and `003-own-window-and-font`. Its binding row here is unchanged |
 | Placeholder child removed | The phase-parent scaffold made `001-validation-phase-PROVIDE-DESCRIPTIVE-SLUG`; it was deleted and the three named phases renumbered 001 to 003 |
 <!-- /ANCHOR:log -->
