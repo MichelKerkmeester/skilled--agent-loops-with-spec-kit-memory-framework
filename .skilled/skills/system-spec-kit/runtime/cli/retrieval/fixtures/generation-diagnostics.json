@@ -1,11 +1,11 @@
 {
   "counts": {
     "duplicate-phrase": 49,
-    "missing-frontmatter": 7693,
+    "missing-frontmatter": 7700,
     "ok": 21592,
     "valid-empty-list": 1581
   },
-  "documentsScanned": 30915,
+  "documentsScanned": 30922,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -27,7 +27,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "c14181c3e0b11a76b874d7d09c66d015c7191149734b20ebee4c296307360e6f",
+  "manifestHash": "6cf6225c46d408a1182e18f49fa861556b28b9b1f57bc71d41c26e88bdba5b03",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -45,7 +45,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 48218,
+      "ok": 48219,
       "prose-sentence": 23,
       "single-token": 154,
       "stop-word-only": 1,
@@ -46283,6 +46283,18 @@
     {
       "category": "missing-frontmatter",
       "line": 1,
+      "path": "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/009-docs-refresh/evidence/alignment/run10-report.md",
+      "reason": "no opening frontmatter delimiter"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 1,
+      "path": "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/009-docs-refresh/evidence/alignment/run11-report.md",
+      "reason": "no opening frontmatter delimiter"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 1,
       "path": "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/009-docs-refresh/evidence/alignment/run2-report.md",
       "reason": "no opening frontmatter delimiter"
     },
@@ -46307,7 +46319,37 @@
     {
       "category": "missing-frontmatter",
       "line": 1,
+      "path": "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/009-docs-refresh/evidence/alignment/run6-report.md",
+      "reason": "no opening frontmatter delimiter"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 1,
+      "path": "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/009-docs-refresh/evidence/alignment/run7-report.md",
+      "reason": "no opening frontmatter delimiter"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 1,
+      "path": "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/009-docs-refresh/evidence/alignment/run8-report.md",
+      "reason": "no opening frontmatter delimiter"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 1,
+      "path": "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/009-docs-refresh/evidence/alignment/run9-report.md",
+      "reason": "no opening frontmatter delimiter"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 1,
       "path": "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/009-docs-refresh/evidence/scenario-runs.md",
+      "reason": "no opening frontmatter delimiter"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 1,
+      "path": "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/010-final-gate-and-merge/evidence/scenario-runs.md",
       "reason": "no opening frontmatter delimiter"
     },
     {
@@ -67626,10 +67668,6 @@
     {
       "path": "specs/system-skilled-bots/004-continuous-improvement/scratch",
       "reason": "excluded directory"
-    },
-    {
-      "path": "specs/system-skilled-bots/context",
-      "reason": "symlink not followed"
     },
     {
       "path": "specs/system-skilled-doctor/001-skill-and-overlay-build/001-skill-and-tag-move/scratch",

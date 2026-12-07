@@ -1,5 +1,5 @@
 {
-  "manifestHash": "c14181c3e0b11a76b874d7d09c66d015c7191149734b20ebee4c296307360e6f",
+  "manifestHash": "6cf6225c46d408a1182e18f49fa861556b28b9b1f57bc71d41c26e88bdba5b03",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -58272,6 +58272,9 @@
     ],
     "full page capture tasks": [
       "full page capture tasks"
+    ],
+    "full playbook scenario run": [
+      "full playbook scenario run"
     ],
     "full plugin runtime": [
       "full plugin runtime"

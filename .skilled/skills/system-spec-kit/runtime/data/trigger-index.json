@@ -1,5 +1,5 @@
 {
-  "manifestHash": "c14181c3e0b11a76b874d7d09c66d015c7191149734b20ebee4c296307360e6f",
+  "manifestHash": "6cf6225c46d408a1182e18f49fa861556b28b9b1f57bc71d41c26e88bdba5b03",
   "normalization": {
     "case": "lower",
     "maxPhraseLength": 120,
@@ -83740,6 +83740,9 @@
     ],
     "full page capture tasks": [
       9372
+    ],
+    "full playbook scenario run": [
+      14326
     ],
     "full plugin runtime": [
       454
