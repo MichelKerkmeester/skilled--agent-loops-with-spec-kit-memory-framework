@@ -102,7 +102,7 @@ and findings belong here.
 | Phase 001 claude-code-look | Done | Code `5410f26f5b3`, `6c716df5ac5`, `21db36c29b2`, `1f4d9886cd8`; closed in `e878cc348d2` |
 | Phase 002 stop-and-progress | Done | Code `b179b35245d`; closed in `0aa8f48b3be`; BOT-186 and BOT-187 PASS on cli-pi |
 | Build review | Done | `scratch/review.md`: 2 P1 and 3 P2 fixed with tests, 5 P2 open, 1 pre-existing P1-class defect outside the build's diff. After the fixes: runtime 1932 of 1932, typecheck 0, cargo test all ok, clippy and fmt 0 |
-| Phase 003 own-window-and-font | Done but the operator's look | Code `d8cb8205547`; BOT-188 and BOT-189 PASS on cli-pi `llmgateway/deepseek-v4.1-flash-1017`; the Ghostty window waits on the macOS Gatekeeper prompt |
+| Phase 003 own-window-and-font | Done | Code `d8cb8205547`; BOT-188 and BOT-189 PASS on cli-pi `llmgateway/deepseek-v4.1-flash-1017`; the Ghostty window shows the font and the icons, `003-own-window-and-font/scratch/captures/ui-window-nerd-font.png` |
 
 ### Deviations and findings
 

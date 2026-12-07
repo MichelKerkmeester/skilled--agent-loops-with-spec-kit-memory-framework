@@ -45,7 +45,8 @@
       "001-claude-code-look/goal.md",
       "002-stop-and-progress/goal.md",
       "003-own-window-and-font/goal.md",
-      "scratch/review.md"
+      "scratch/review.md",
+      "003-own-window-and-font/scratch/captures/ui-window-nerd-font.png"
     ],
     "entities": [
       {
@@ -70,6 +71,12 @@
         "name": "review.md",
         "kind": "doc",
         "path": "scratch/review.md",
+        "source": "derived"
+      },
+      {
+        "name": "ui-window-nerd-font.png",
+        "kind": "file",
+        "path": "003-own-window-and-font/scratch/captures/ui-window-nerd-font.png",
         "source": "derived"
       },
       {
@@ -135,14 +142,14 @@
     ],
     "causal_summary": "The operator picked direction C and Claude Code's colours (Q186, Q187) and ruled on its scope (Q188), but the bots screen still draws today's boxed chat in the sheet's own inks",
     "created_at": "2026-12-07T10:57:00Z",
-    "last_save_at": "2026-12-07T19:21:56.651Z",
+    "last_save_at": "2026-12-07T19:37:02.612Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:80c8b4e6c5466e72b4b3d88c4973109ad560aa3cb797eacb35427526986feb59",
+    "source_fingerprint": "sha256:7d05f538d80a4dc51c9563c4d255b46c9145129341c8eef24f795f5d5a535f0f",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "d294a0b33a3367e77b8a26270d751ee741bede83c9042e087964978c635a10da"

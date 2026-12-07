@@ -82,7 +82,7 @@ and findings belong here.
 | BOT-188 on cli-pi `llmgateway/deepseek-v4.1-flash-1017` | PASS | `.skilled/skills/.state/vibe-runs/c002-003-188-189/verdict.md` and `188.log`; model read from the pi session record |
 | BOT-189 on the same worker | PASS | Same `verdict.md` and `189.log` |
 | Playbook validator | PASS | `scenarios=165 … violations=0` |
-| Operator's look at the window | Waiting | Ghostty opened with the built argv and sat at the macOS Gatekeeper prompt for its quarantined cask |
+| Operator's look at the window | Done | `scratch/captures/ui-window-nerd-font.png`: Ghostty with `--font-family=JetBrainsMono NF`, robot and branch icons drawn; the operator asked the session to check it by screenshot |
 
 ### Deviations and findings
 

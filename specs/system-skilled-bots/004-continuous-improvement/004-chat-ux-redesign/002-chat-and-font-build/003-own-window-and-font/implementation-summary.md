@@ -8,10 +8,10 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build/003-own-window-and-font"
-    last_updated_at: "2026-12-07T19:50:00Z"
+    last_updated_at: "2026-12-07T19:40:00Z"
     last_updated_by: "claude-opus"
-    recent_action: "Built the window launch and the font row, ran BOT-188 and BOT-189 on a cli-pi worker"
-    next_safe_action: "Operator approves the Ghostty Gatekeeper prompt and looks at the window"
+    recent_action: "Checked the live Ghostty window: the font and the Nerd Font icons draw"
+    next_safe_action: "None in this phase; the docs follow in parent phase 003"
     blockers: []
     key_files:
       - ".skilled/skills/system-skilled-bots/runtime/lib/ui-window.ts"
@@ -39,7 +39,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 003-own-window-and-font |
-| **Completed** | 2026-12-07, except the operator's look at the window |
+| **Completed** | 2026-12-07 |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
@@ -102,7 +102,8 @@ Each part got its failing test first: the pick and the argv rows, the in-place c
 | `sync-runtime-mirrors.cjs --check` | `PASS: 271 mirrors across 10 trees are in sync` |
 | Playbook validator | `PASS … scenarios=165 … violations=0` |
 | BOT-188 and BOT-189 on cli-pi `llmgateway/deepseek-v4.1-flash-1017` | Both PASS, `.skilled/skills/.state/vibe-runs/c002-003-188-189/verdict.md`; model read from the pi session record |
-| Live `bots ui` from Terminal.app | Ghostty started with `--font-family=JetBrainsMono NF -e … ui --terminal here --nerd-font`; the window then sat at the macOS Gatekeeper prompt for the quarantined Ghostty cask |
+| Live `bots ui` from Terminal.app | Ghostty started with `--font-family=JetBrainsMono NF -e … ui --terminal here --nerd-font`; the first window sat at the macOS Gatekeeper prompt |
+| Live `bots ui` on a checkout with bots | Ghostty pid 62461 with `--font-family=JetBrainsMono NF`; `scratch/captures/ui-window-nerd-font.png` shows the robot and branch icons drawn, checked by the session at the operator's direction |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -110,7 +111,7 @@ Each part got its failing test first: the pick and the argv rows, the in-place c
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **The on-screen look waits for the operator.** Ghostty carries `com.apple.quarantine`, so its first launch shows the Gatekeeper prompt and the command inside does not start until someone clicks Open. After that, `bots ui` from Terminal.app should show the screen in the font, and the operator confirms it (SC-001).
+1. **A first Ghostty launch stops at Gatekeeper.** A Homebrew Ghostty carries `com.apple.quarantine`, so its first launch shows the Gatekeeper prompt and the command inside does not start until someone clicks Open. Once approved, the window shows the screen in the font with the icons (SC-001, `scratch/captures/ui-window-nerd-font.png`).
 2. **WezTerm and kitty argv are inferred.** Each part is in their docs, but neither is installed here, so neither was opened.
 3. **Only named variables reach a Ghostty or Terminal.app window.** PATH, the state root, `XDG_STATE_HOME`, `NO_COLOR`, `BOTS_NO_MOTION`, `BOTS_NO_BG_QUERY`, `EDITOR` and `VISUAL` are carried. A credential an executor CLI reads only from the environment is not, so such a CLI needs its key in its own config or the shell profile the window loads.
 4. **`--nerd-font` goes to every window**, as REQ-001 asks. Terminal.app has no symbol fallback, so without the font it draws the icons as boxes until the setup row's install runs.

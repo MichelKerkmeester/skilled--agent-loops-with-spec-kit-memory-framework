@@ -86,5 +86,5 @@ waiver is treated as an unmet criterion rather than as a pass.
 
 **Closeable:** Yes
 
-Every row is Met with observed evidence. The operator's on-screen look at the Ghostty window (SC-001, task T010) is a success criterion, not an acceptance row, and waits on the macOS Gatekeeper prompt.
+Every row is Met with observed evidence. The on-screen look at the Ghostty window (SC-001, task T010) is a success criterion, not an acceptance row. It is met: the capture `scratch/captures/ui-window-nerd-font.png` shows the font and the icons, checked by the session at the operator's direction.
 <!-- /ANCHOR:closure -->

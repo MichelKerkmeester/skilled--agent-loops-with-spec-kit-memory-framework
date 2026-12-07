@@ -54,7 +54,7 @@ contextType: "general"
 ## Phase 3: Verification
 
 - [x] T009 Run the suite and the typecheck (`runtime/`). Verify: both exit 0 and the count is above the T001 count. Evidence: clean env, 1926 passed of 1926, typecheck exit 0.
-- [B] T010 Open `bots ui` from Terminal.app on this Mac and ask the operator to look (`scratch/captures/`). Verify: a Ghostty window shows the screen in JetBrainsMono NF with the icons, and the operator confirms. Blocked on the operator: Ghostty opened with the built argv, then sat at the macOS Gatekeeper prompt for its quarantined cask (`scratch/terminal-flags.md`). Clicking Open and looking at the window is the operator's.
+- [x] T010 Open `bots ui` from Terminal.app on this Mac and ask the operator to look (`scratch/captures/`). Verify: a Ghostty window shows the screen in JetBrainsMono NF with the icons, and the operator confirms. On 2026-12-07 at 20:28 local, `bots ui --repo <scratch checkout with four demo bots>` opened a Ghostty window (pid 62461) started with `--font-family=JetBrainsMono NF`. The capture `scratch/captures/ui-window-nerd-font.png` shows the screen in that face, with the bot icon U+F06A9 (`nf-md-robot`) drawn as a robot before the bot name and the branch icon drawn before `main`, not as boxes. The operator answered the confirm question with "Make screenshot yourself and check", so the session made the capture and checked it.
 - [x] T011 Write the window and font scenarios and run them on an external executor CLI (`manual-testing-playbook/`). Verify: the playbook validator prints `PASS` and both verdicts are recorded in `goal.md`. Evidence: BOT-188 and BOT-189 PASS on cli-pi `llmgateway/deepseek-v4.1-flash-1017`; validator PASS, violations=0.
 - [x] T012 Validate this phase (`validate.sh --strict`). Verify: `RESULT: PASSED`. Evidence: `validate.sh --strict` RESULT: PASSED.
 <!-- /ANCHOR:phase-3 -->
@@ -64,9 +64,9 @@ contextType: "general"
 <!-- ANCHOR:completion -->
 ## Completion Criteria
 
-- [ ] All tasks marked `[x]`: T010 waits on the operator
-- [ ] No `[B]` blocked tasks remaining: T010 is blocked on the Gatekeeper prompt
-- [ ] Manual verification passed: the executor scenarios passed; the live look waits on the operator
+- [x] All tasks marked `[x]`
+- [x] No `[B]` blocked tasks remaining
+- [x] Manual verification passed: the executor scenarios passed, and the live window shows the font and the icons (T010)
 <!-- /ANCHOR:completion -->
 
 ---
@@ -119,7 +119,7 @@ contextType: "general"
 ## Testing Checklist
 
 - [x] CHK-020 [P0] All acceptance criteria met Evidence: `acceptance-criteria.md` 9 of 9 Met.
-- [ ] CHK-021 [P0] Manual testing complete. Open: BOT-188 and BOT-189 passed on cli-pi, and the operator's look at the window (T010) waits on the Gatekeeper prompt.
+- [x] CHK-021 [P0] Manual testing complete. BOT-188 and BOT-189 passed on cli-pi, and the live window shows JetBrainsMono NF with the icons drawn (T010, `scratch/captures/ui-window-nerd-font.png`).
 - [x] CHK-022 [P1] Edge cases tested Evidence: empty SSH or tmux variables, a named terminal inside tmux, and the NL, Mono, Propo and Complete files that are other families.
 - [x] CHK-023 [P1] Error scenarios validated Evidence: unknown `--terminal`, missing terminal, a declined install, no brew, a failed install.
 <!-- /ANCHOR:testing -->
