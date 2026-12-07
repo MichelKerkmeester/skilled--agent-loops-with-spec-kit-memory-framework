@@ -7,7 +7,7 @@ trigger_phrases:
   - "which bots are installed"
 importance_tier: normal
 contextType: reference
-version: 1.0.12.0
+version: 1.0.13.0
 ---
 
 # Bot Status and Inbox
@@ -51,7 +51,7 @@ Give the status mode the four read verbs and the flags that change what they sho
 | `bots runs --json` | The same runs as one document with `version`, `runs` and `skipped` | No: the same grant, so name it for the operator |
 | `bots ui` | The interactive terminal screen, drawn from the four read verbs' payloads | No: the operator runs it in a terminal |
 
-Each verb takes `--repo <path>` for the consumer checkout. A row can also report a missing checkout, a changed runner path that needs a reinstall, or a run folder that vanished. `bots status` and `bots activity` bring the index up to date on every read with no retention, so a run that ended after the build shows without `--rebuild`.
+Each verb takes `--repo <path>` for the consumer checkout. A row can also report a missing checkout, a changed runner path that needs a reinstall, or a run folder that vanished. `bots status` and `bots activity` bring the index up to date on every read, so a run that ended after the build shows without `--rebuild`. A read of an existing index applies no retention, but the first read on a state root with no index builds it and applies retention the way `bots status --rebuild` does.
 
 `bots runs` writes nothing and stays open inside a bot run. An unknown cost reads `cost -` and never `$0`, a record that does not read is named on stderr as `bots: <path> did not read and was left out`, and with no run it prints `bots: no runs recorded` and `A run appears here once a bot has run.`
 

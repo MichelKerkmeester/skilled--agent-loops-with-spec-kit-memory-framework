@@ -1,7 +1,7 @@
 ---
 title: "BOT-049 -- The memory block reaches the prompt and a false flag keeps it out"
 description: "This scenario proves that `buildBotPrompt` inserts the shared file's block and then the bot's file's block at the memory position, each inside one `<memory file=\"<path>\">` block, that a bot with `memory: false` receives neither, that any other value is refused `memory-invalid`, and that a bot with no memory file of its own receives the shared block alone because a block is omitted for an empty file."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-049 -- The memory block reaches the prompt and a false flag keeps it out
@@ -38,7 +38,7 @@ A fact the operator recorded and the bot never sees is a fact they will record a
 
 - Prompt: `Show me my notes reaching my bot, then show me a bot that is told to ignore them.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. The stub writes the whole prompt it received to `$HOME/stub-receipts/<run id>.json`, which is how the block is read without a model.
 

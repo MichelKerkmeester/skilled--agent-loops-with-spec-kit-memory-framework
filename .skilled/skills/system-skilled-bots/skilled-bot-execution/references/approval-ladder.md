@@ -7,7 +7,7 @@ trigger_phrases:
   - "grant scope"
 importance_tier: normal
 contextType: reference
-version: 1.0.10.0
+version: 1.0.11.0
 ---
 
 # Bot Runs: The Approval Ladder
@@ -93,7 +93,7 @@ A NO records `deny`. A text of `deny`, `no`, `n` or `reject`, trimmed and in any
 
 Rung 2 is not implemented, because no rule store supplies a rule. The rule is written so the order is complete.
 
-When more than one rule matches one action, the strictest rule wins, so a deny rule beats an allow rule. A standing allow attaches to a kind of action and never to a phrase, so the same words in another context do not inherit it. A standing allow on an action whose kind is `other` would be refused `grant-kind-unknown`, because there is no kind to attach it to. The standing grant of section 6 follows the same rule and refuses that kind `grant-kind-too-wide`.
+When more than one rule matches one action, the strictest rule wins, so a deny rule beats an allow rule. A standing allow attaches to a kind of action and never to a phrase, so the same words in another context do not inherit it. A standing allow on an action whose kind is `other` is refused `grant-kind-too-wide`, because there is no narrower kind to attach it to; the standing grant of section 6 uses the same refusal.
 
 ---
 

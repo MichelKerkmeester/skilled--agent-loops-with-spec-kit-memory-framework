@@ -1,7 +1,7 @@
 ---
 title: "BOT-051 -- A bot's apps filter the run's utcp config and reach the child"
 description: "This scenario proves that `apps:` parses into `Posture.apps`, that every run writes `<runFolder>/utcp.json` holding the repository config with `manual_call_templates` filtered to the honored names, that the run record carries `posture.apps`, and that the child environment carries `UTCP_CONFIG_FILE` naming that file."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-051 -- A bot's apps filter the run's utcp config and reach the child
@@ -38,7 +38,7 @@ A bot that can call every server in the repository can call the one that sends m
 
 - Prompt: `Show me my bot only gets the two servers it asked for, and show me the file it actually reads.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. The stub writes the environment it received to `$HOME/stub-receipts/<run id>.json`, which is how `UTCP_CONFIG_FILE` is read without a model.
 

@@ -1,7 +1,7 @@
 ---
 title: "BOT-046 -- The prompt names the working place, its branch and the run folder"
 description: "This scenario proves that `buildBotPrompt` emits one working-place line naming the directory the child starts in, its branch and the run folder, that a worktree run names the tree rather than the checkout, that a detached HEAD drops the branch clause, and that the record's `evidence.branch` agrees with the line."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-046 -- The prompt names the working place, its branch and the run folder
@@ -38,7 +38,7 @@ A child that is told it works in the checkout while it actually works in a tree 
 
 - Prompt: `Show me what my bot is told about where it works, for a shared run, a worktree run and a detached checkout.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. The stub writes the whole prompt it received to `$HOME/stub-receipts/<run id>.json`, which is how the line is read without a model.
 

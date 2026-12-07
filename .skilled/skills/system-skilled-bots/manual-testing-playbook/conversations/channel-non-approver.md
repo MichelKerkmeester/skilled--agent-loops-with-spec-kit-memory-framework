@@ -1,7 +1,7 @@
 ---
 title: "BOT-034 -- A chat whose actor left the roster cannot answer an item"
 description: "This scenario proves that `bots channel roster` is the only writer of `operators.json`, that removing the last owner is refused `channel-roster-owner`, and that a terminal chat whose actor is no longer on the roster is refused `answer-not-approver` with reply M14, the item unchanged and no resume queued."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-034 -- A chat whose actor left the roster cannot answer an item
@@ -40,7 +40,7 @@ The terminal transport answers with the OS user as its actor, because a stdin li
 
 - Prompt: `I removed myself from the channel roster. Show me my chat can no longer answer my bot, and that the bot is still waiting.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. `STUB:decide=` makes it print the decision marker, and each `STUB:option=` adds one choice.
 

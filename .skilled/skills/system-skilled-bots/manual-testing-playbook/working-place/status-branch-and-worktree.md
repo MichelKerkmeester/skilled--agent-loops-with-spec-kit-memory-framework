@@ -1,7 +1,7 @@
 ---
 title: "BOT-047 -- Status prints the branch and the worktree the last run recorded"
 description: "This scenario proves that `bots status` prints `branch <name>` for a run that recorded a branch and `worktree <path>` for a run that recorded a tree, that `bots status --json` carries `lastRun.branch` and `lastRun.worktreePath` as a string or null, and that a row whose last run recorded neither prints neither."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-047 -- Status prints the branch and the worktree the last run recorded
@@ -38,7 +38,7 @@ A status row that names no branch leaves the operator unable to tell which tree 
 
 - Prompt: `Show me which branch and which tree each of my bots last ran on, including the one that never ran.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model.
 

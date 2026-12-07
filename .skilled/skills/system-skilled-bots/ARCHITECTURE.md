@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.99.0
+version: 1.0.100.0
 ---
 
 # Architecture: system-skilled-bots
@@ -602,7 +602,7 @@ The queue is a set of sibling folders, and every state change is one rename (`ru
 - **Injection scan.** `buildRequest` reads every request's text for an attempt to redirect the bot and writes the rules it trips as `injectionWarnings` on the request: `override-instructions`, `prompt-exfiltration`, `fake-role-tag` and `remote-exec` at high, `role-hijack` and `conceal-from-operator` at medium (`runtime/lib/request-record.ts:258`, `runtime/lib/injection-scan.ts:85`). It is audit only and refuses nothing, because the roster and the signature check decide who may send and the false alarm rate on real traffic is not yet known. The drain carries the list to the runner, the record keeps it as `request.injectionWarnings` and `bots runs show` prints it on a `warning` line (`runtime/lib/run-record.ts:142`, `runtime/lib/run-history.ts:186`) `[built: other-recommendations]`.
 - **Held bots.** A request for a bot with an open question is quarantined with the reason `held-needs-you`. It is not replayed when the question is answered. The answer's own resume request continues the work (`runtime/lib/request-drain.ts:130`).
 - **Provider waits.** A run recorded `provider-unavailable` defers its request with `waitCause` and a not-before time at least ten minutes on, with no attempt counted (`PROVIDER_WAIT_MIN_MS`). Only a queued or resumed run is kept out of the streak and its targets for this reason; a scheduled or manual run has no retry, so it counts and tells (`streakExempt`).
-- **Lanes.** `drainLanes` in `bots/config.json`, 1 to 8, lets one pass run that many bots at once through `runInLanes`. A bot in its own worktree or under a read-only sandbox gets a lane of its own, every other bot shares one serial lane, and one bot's requests always run in turn. A bot worktree still links the shared paths (`node_modules`, `dist` or `worktreeSharedPaths`), so lanes are not isolated there: two worktree bots can write that shared output at once. Without the key a pass is serial.
+- **Lanes.** `drainLanes` in `bots/config.json`, 1 to 8, lets one pass run that many bots at once through `runInLanes`. A bot in its own worktree or under a read-only sandbox gets a lane of its own, every other bot shares one serial lane, and one bot's requests always run in turn. A bot worktree still links the shared paths (the `worktreeSharedPaths` list, else `SPECKIT_WORKTREE_SHARED_PATHS`, else the launcher's default list of system-spec-kit `node_modules` and `dist` folders), so lanes are not isolated there: two worktree bots can write that shared output at once. Without the key a pass is serial.
 - **Back-off.** The scheduled drain backs off after a setup fault, so a broken setup does not spin (`runtime/lib/installer.ts:1955`). A start with an empty inbox clears the back-off and returns without loading the drain (`runtime/lib/installer.ts:1968`).
 
 The drain runs the chain hook described in section 3 `[built: declared-chain]`. A chain run is capped at eight steps and a step runs at most once. The drain process queues the next step. The bot child never does, because `bots enqueue` and `bots drain` stay refused inside a bot run.

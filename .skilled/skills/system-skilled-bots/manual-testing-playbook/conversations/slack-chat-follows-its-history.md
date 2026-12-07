@@ -1,7 +1,7 @@
 ---
 title: "BOT-111 -- A Slack chat follows its own conversation across three turns"
 description: "This scenario validates the conversations for `BOT-111`. It sends a three-line fixture conversation through the Slack transport's local stand-in, runs each line with the real drain on the stub executor and on pi GLM 5.3 Flash, and proves each later run was handed the earlier lines and their replies."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-111 -- A Slack chat follows its own conversation across three turns
@@ -40,7 +40,7 @@ Operators run the exact prompt and command sequence for `BOT-111` and confirm th
 
 - Prompt: `I talk to my bot on Slack. When I ask a follow-up, it should remember what I said a moment ago in the same chat.`
 
-> **Recursion guard.** The command line of `bots drain` and `bots chat` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Start the block from a plain terminal or a detached tmux session with a clean environment, never from inside an AI runtime session, and record a refusal as a SKIP with its blocker.
+> **Recursion guard.** The command line of `bots drain` and `bots chat` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Start the block from a plain terminal or a detached tmux session with a clean environment, never from inside an AI runtime session, and record a refusal as a SKIP with its blocker.
 
 > **The transport's local stand-in.** `standin` runs `runtime/tests/fixtures/chat-standin.ts`, which links one chat and feeds each typed line through the transport's own inbound path with the platform replaced in process, so no call leaves loopback and no chat account is needed. It prints `conversation=<id>`, `requests=<n>` and one `chat-hears=<text>` line per reply queued for the chat. The run itself is the real `bots drain`.
 

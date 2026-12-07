@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.70.0
+version: 1.2.71.0
 ---
 
 # Skilled Bots User Guide
@@ -1084,7 +1084,7 @@ Four other job ids install a job of their own. Each is held disabled on a first 
 
 The channel is `telegram`, `slack`, `signal` or `whatsapp`, and the provider is `clickup`, `github` or `linear`. `bots channel setup signal` installs the daemon job and `bots channel setup whatsapp` installs the tunnel job, because each needs its host tool and the channel's own settings first.
 
-One pass runs one request at a time by default, so a long run holds every other bot's request. `"drainLanes": <n>` in `bots/config.json`, from 1 to 8, lets a pass run up to that many bots at once. A bot that works in its own worktree or under a read-only sandbox gets a lane of its own, and every bot that writes the shared checkout shares one lane, so two such bots never edit the checkout at once. A bot worktree still links the shared paths into the checkout, `node_modules` and `dist` by default or the `worktreeSharedPaths` list, so two worktree bots in different lanes can write those at once. Leave `drainLanes` unset when your bots build or install into them. One bot's requests always run one after another.
+One pass runs one request at a time by default, so a long run holds every other bot's request. `"drainLanes": <n>` in `bots/config.json`, from 1 to 8, lets a pass run up to that many bots at once. A bot that works in its own worktree or under a read-only sandbox gets a lane of its own, and every bot that writes the shared checkout shares one lane, so two such bots never edit the checkout at once. A bot worktree still links the shared paths into the checkout: the `worktreeSharedPaths` list when set, else `SPECKIT_WORKTREE_SHARED_PATHS`, else the launcher's six system-spec-kit `node_modules` and `dist` folders, so two worktree bots in different lanes can write those at once. Leave `drainLanes` unset when your bots build or install into them. One bot's requests always run one after another.
 
 A drain that died after it claimed a request leaves the request claimed. The next pass looks for a sign the request was dispatched: a lease side file that names it, or a run record of it. With none, the request goes back to the queue and counts one attempt. With one, it goes to quarantine as `claim-orphaned` with that sign in its detail, because running it again could repeat what the run already did. A bot that says `recovery: true` in its `BOT.md` gets such a request run again instead, at most twice per request in 24 hours, and the drain line reads `<request id> retry`. A recovery spends none of the request's attempts, so the day's cap is what bounds it: the third orphan within the day is quarantined with `recovered twice in the last day` in its detail. The run's prompt names the run it recovers and tells it to check what that run already did, such as files, commits or messages, before it acts. When the sign names no run, such as a side file that does not read, the prompt says the run id is unknown and no session is reopened. A `cli-pi` or `cli-claude-code` recovery reopens the interrupted run's harness session when the harness still holds it.
 
@@ -2734,7 +2734,7 @@ Every row below is a line the CLI prints or an exit code it returns. Find your l
 | `bots: <id> refused before dispatch (read-only-unconfined)` | a read-only OpenCode child would run a write action the repository's config does not deny | change the repository's OpenCode config |
 | `bots: <id> refused before dispatch (result-ledger-unbound)` | the result ledger could not be opened, and the detail names the reason | check the state root's authority folder |
 | `bots: <id> refused before dispatch (worktree-refused)` | the worktree could not be made and nothing was kept, and the detail names the reason | check the worktree base in `bots/config.json` |
-| `bots: <id> refused before dispatch (worktree-setup-failed)` | the worktree was half made and kept, and the detail names the reason | reclaim the kept tree with `.skilled/bin/worktree-reaper.sh` |
+| `bots: <id> refused before dispatch (worktree-setup-failed)` | the worktree was half made and kept, and the detail names the reason | reclaim the kept tree with `.skilled/bin/worktree-reaper.sh --numbered` |
 | `bots: <id> refused before dispatch (parked-worktree-missing)` | the tree a parked run kept is gone, or was not kept for its answer | answer the item again, or remove it |
 | `bots: <id> refused before dispatch (resume-posture-changed)` | the isolation a resume would run differs from the parked run's, and the detail says which way | put `isolation` back, or run the bot by hand |
 | `bots: <id> refused before dispatch (schedule-stale)` | the fired slot could not be accounted, and the detail names the reason | `bots schedule install <id>` again |

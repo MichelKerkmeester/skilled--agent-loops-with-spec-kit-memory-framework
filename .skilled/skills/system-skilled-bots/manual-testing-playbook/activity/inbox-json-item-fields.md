@@ -1,7 +1,7 @@
 ---
 title: "BOT-041 -- The JSON inbox carries eleven fields and hides an answered item until all is asked"
 description: "This scenario proves that `bots inbox --json` prints each open and expired item with its eleven fields, that an answered item is absent until `--all` is passed, and that an item whose expiry has passed reads `expired`."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-041 -- The JSON inbox carries eleven fields and hides an answered item until all is asked
@@ -38,7 +38,7 @@ A reader that cannot see the answer an item carries cannot tell an approval from
 
 - Prompt: `Show me my open questions as JSON, then show me the one I answered, then show me one that timed out.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. `STUB:decide=` makes it print the decision marker, and each `STUB:option=` adds one choice.
 

@@ -1,7 +1,7 @@
 ---
 title: "BOT-054 -- A named secret reaches the child environment and the record names it"
 description: "This scenario proves that `secrets:` names one store entry, that the runner resolves the name before dispatch, that the value reaches the child environment only under `SKILLED_BOT_SECRET_<NAME>`, that `posture.secretsUsed` records the names and never the values, that a name the store does not hold is refused `secret-unknown` with exit 4, and that a name outside the grammar is refused `secret-name-invalid` at parse time."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-054 -- A named secret reaches the child environment and the record names it
@@ -38,7 +38,7 @@ A child started without the value it was promised fails in a way that looks like
 
 - Prompt: `Give my bot its token, show me it arrived, and show me the record names the token without holding it.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. The stub writes the environment it received to `$HOME/stub-receipts/<run id>.json`, which is how the prefixed key is read without a model.
 

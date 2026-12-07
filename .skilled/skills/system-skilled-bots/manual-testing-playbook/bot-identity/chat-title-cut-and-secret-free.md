@@ -1,7 +1,7 @@
 ---
 title: "BOT-162 -- A long first message is cut to a short title and a secret never becomes one"
 description: "This scenario proves that a long first message lists as a title of at most 60 characters ending in an ellipsis, that a conversation whose first message holds a value later stored in the vault lists no title, and that a rename holding that value is refused `title-secret`. It also proves the chat loop's opening line shows no such title, and that a list with an unreadable vault answers with every title withheld."
-version: 1.1.0.0
+version: 1.1.1.0
 ---
 
 # BOT-162 -- A long first message is cut to a short title and a secret never becomes one
@@ -38,7 +38,7 @@ A title shows in every listing and on the screen, so it must stay one short line
 
 - Prompt: `Keep my session names short and never show a secret in one.`
 
-> **Recursion guard.** The command line of `bots run`, `bots drain` and `bots chat` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Start the block in bash from a plain terminal or a detached tmux session with a clean environment, never from inside an AI runtime session, and record a refusal as a SKIP with its blocker.
+> **Recursion guard.** The command line of `bots run`, `bots drain` and `bots chat` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Start the block in bash from a plain terminal or a detached tmux session with a clean environment, never from inside an AI runtime session, and record a refusal as a SKIP with its blocker.
 
 > **Two executors.** Run the block once as it stands (`VARIANT=stub`), where `pbots` puts the shipped test executor first on PATH so `runtime: {kind: cli-codex}` answers `stub done` without a model, and once with `VARIANT=external`, where `mkbot` gives each bot `runtime: {kind: cli-pi, model: glm-5.3-flash}` and `sandbox: read-only`, the cli-pi builder composes `llmgateway/glm-5.3-flash`, and each run is one short model call. The external run keeps `HOME`, because `pi` reads its llmgateway login from there. Its two checks after the world is built must print a path and `1`, or the external run is a SKIP naming the missing login. Judge a live run by its output text, never by an exit code alone, and never grade the wording of a model's reply beyond what Expected names.
 

@@ -1,7 +1,7 @@
 ---
 title: "BOT-052 -- An unknown app name is refused by name and the checker fails on it"
 description: "This scenario proves that a declared name which is not a `manual_call_templates[].name` is refused `apps-unknown-server` with every unknown name in the detail, that the checker reports it as a hard invariant with one `FAIL:` line and exit 1, that a non-list or an empty-string entry is refused `apps-invalid`, and that a run with no worktree declaring apps is refused `apps-unenforceable`."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-052 -- An unknown app name is refused by name and the checker fails on it
@@ -38,7 +38,7 @@ A name the config does not hold is a typo the operator will not find by reading 
 
 - Prompt: `I typed the server names wrong. Show me every name you cannot find, and show me the checker catches it before the bot runs.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. Every bot here is refused before dispatch, so no executor starts at all.
 

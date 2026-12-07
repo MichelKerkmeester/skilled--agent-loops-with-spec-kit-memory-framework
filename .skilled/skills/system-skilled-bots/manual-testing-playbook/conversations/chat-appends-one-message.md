@@ -1,7 +1,7 @@
 ---
 title: "BOT-026 -- A chat message appends one human and one bot message"
 description: "This scenario proves that `bots chat --message` appends one human message, dispatches exactly one run and appends one bot message, so the conversation file holds two lines and the run record holds one."
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # BOT-026 -- A chat message appends one human and one bot message
@@ -38,7 +38,7 @@ A chat that appends a message and dispatches nothing looks like a working chat u
 
 - Prompt: `Send my bot a message and show me it answered, with the conversation saved.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. The stub prints `stub done` and leaves one receipt under the world's account folder.
 

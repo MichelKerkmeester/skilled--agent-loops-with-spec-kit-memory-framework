@@ -1,7 +1,7 @@
 ---
 title: "BOT-117 -- A chat message queued behind a running one sees that run's reply"
 description: "This scenario validates the conversations for `BOT-117`. It sends a second Telegram line through the local stand-in while the first line's run still holds the bot, then proves the second run is handed the first line, the first reply and its own line last, because the drain renders the conversation at dispatch, on the stub executor and on pi GLM 5.3 Flash."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-117 -- A chat message queued behind a running one sees that run's reply
@@ -40,7 +40,7 @@ Operators run the exact prompt and command sequence for `BOT-117` and confirm th
 
 - Prompt: `I asked my bot something and sent a follow-up before it answered. The follow-up should be answered knowing the first answer.`
 
-> **Recursion guard.** The command line of `bots drain` and `bots chat` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Start the block from a plain terminal or a detached tmux session with a clean environment, never from inside an AI runtime session, and record a refusal as a SKIP with its blocker.
+> **Recursion guard.** The command line of `bots drain` and `bots chat` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Start the block from a plain terminal or a detached tmux session with a clean environment, never from inside an AI runtime session, and record a refusal as a SKIP with its blocker.
 
 > **The transport's local stand-in.** `standin` runs `runtime/tests/fixtures/chat-standin.ts`, which links one chat and feeds each typed line through the transport's own inbound path with the platform replaced in process, so no call leaves loopback and no chat account is needed. It prints `conversation=<id>`, `requests=<n>` and one `chat-hears=<text>` line per reply queued for the chat. The run itself is the real `bots drain`.
 

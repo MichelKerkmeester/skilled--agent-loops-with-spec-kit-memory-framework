@@ -1,7 +1,7 @@
 ---
 title: "BOT-066 -- The d key draws the row's detail three ways and docks the Chat fields"
 description: "This scenario proves that at 90x30 with a row selected `d` covers the whole body with the row's detail and `d` or Esc closes it, that from 100 columns the detail pane already draws beside the list and `d` does nothing, that from 28 text rows the list docks four detail lines under a rule at the pane's bottom, and that on the Chat tab with no draft `d` docks the conversation's fields panel under the transcript and `d` or Esc closes it."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-066 -- The d key draws the row's detail three ways and docks the Chat fields
@@ -168,14 +168,14 @@ Each turn's screen text as it appeared: the Activity list with the parked row in
 1. `error: manifest path ... does not exist`: the crate is absent. Read the crate list in the phase 003 spec before running any turn.
 2. The park prints an exit other than 5: the stub did not park the ask. Read the `STUB:decide` and `STUB:option` lines in the bot's body and the decision marker the drain reads.
 3. The Activity list reads `Loading activity…`: the first read has not landed. Wait for the next frame.
-4. `d` opens nothing at 90x30: the list holds no selected row, and a list with no selected row has no detail to show. Press `Down` once and read `selected_row` in `state.rs`.
-5. The page draws beside the list instead of over it: the pane is 100 columns wide or the bots sidebar is drawn, so the column stands and the page never opens. Read the terminal's width and `detail_column` in `state.rs`.
+4. `d` opens nothing at 90x30: the list holds no selected row, and a list with no selected row has no detail to show. Press `Down` once and read `selected_row` in `src/state/context.rs`.
+5. The page draws beside the list instead of over it: the pane is 100 columns wide or the bots sidebar is drawn, so the column stands and the page never opens. Read the terminal's width and `detail_column` in `src/state/mod.rs`.
 6. The dock is missing at 90x40: the body is under 28 rows. Read `DOCK_FROM_ROWS` in `metrics.rs` and resize taller.
 7. The dock holds fewer than four lines and pulls the ones under it up: a line the row has nothing for stayed blank in the source but not on screen. Read `docked` in `detail_block.rs`.
 8. `d` opens the page at 110 columns: the row lost its `NoDetailColumn` condition or the width test reads the wrong constant. Read the list's `d` row in `keys.rs` and `DETAIL_FROM` in `metrics.rs`.
 9. The fields panel does not open on Chat: the draft holds text, so `d` typed a letter into it. Leave typing with Esc and read the Chat tab's `d` row in `keys.rs`.
-10. The fields panel names another bot: the start-up choice picked the other bot of the checkout. Read `start_bot` in `state.rs` and the last chat the checkout records.
-11. Esc leaves the screen instead of closing the page or the panel: the context stack resolved to the main context, so the Detail rows never matched. Read `detail_open` in `state.rs`.
+10. The fields panel names another bot: the start-up choice picked the other bot of the checkout. Read `start_bot` in `src/update/chat.rs` and the last chat the checkout records.
+11. Esc leaves the screen instead of closing the page or the panel: the context stack resolved to the main context, so the Detail rows never matched. Read `detail_open` in `src/state/context.rs`.
 12. The frame draws `>` in place of `❯` and `-` in place of `─`: the screen is in mono or ASCII form, so the glyph falls back. Run at a colour terminal without `--ascii`.
 
 ---

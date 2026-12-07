@@ -1,7 +1,7 @@
 ---
 title: "BOT-080 -- A send to a disabled bot draws the refused run's turn and the send's exit line, and the next send after enable works"
 description: "This scenario proves that a chat send to a bot a disabled switch holds is refused by the run and not by the verb, so the line lands and the refusal comes back as the turn `✗ failed: disabled` with the send's exit line beside `Enter send again` on the notice row, and that after `pbots enable` and a refresh the next send lands `• stub done` while the file after exit holds four messages."
-version: 1.0.2.2
+version: 1.0.3.0
 ---
 
 # BOT-080 -- A send to a disabled bot draws the refused run's turn and the send's exit line, and the next send after enable works
@@ -229,7 +229,7 @@ Copy the first landed frame with the pane's title on its top rule and the compos
 
 1. `error: manifest path ... does not exist`: the crate is missing. Read the crate table in the 020 terminal UX build spec before running any turn.
 2. No notice row, and the status bar's right end carries the failure instead: the pane holds 8 text rows or fewer, so the composer is one bare row with no rules and a failure has no row of its own above it. Resize to 24 rows and repeat the send.
-3. The row reads `bots: chat --message exited 3: ` and no turn lands: the recursion guard refused the send because the screen ran inside an AI session. Run it from a plain terminal.
+3. The row reads `bots: chat --message exited 1: ` and the turn lands as `failed:`: the recursion guard failed the dispatch because the screen ran inside an AI session, and a chat send reports that as a failed run, never as exit 3. Run it from a plain terminal.
 4. The turn reads `failed: paused`: the bot was paused rather than disabled, so the word names the switch that holds it. The screen flow is the same either way; only the reason word differs.
 5. The turn reads another reason than `disabled`, such as `routine-fatigued`: a bot the fatigue threshold switched off reports its own cause. Read the reason word against the switch that is set in the world's state root.
 6. The pane stays on `pb-chat · 0 messages` and the row names a refusal sentence: the send appended nothing, which is exit 2 or 4, so the text came straight back to the draft. Read the sentence, then press `Enter` to send the kept line again without recalling it.

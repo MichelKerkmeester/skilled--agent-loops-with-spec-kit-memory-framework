@@ -1,7 +1,7 @@
 ---
 title: "BOT-016 -- A worktree bot runs in its own tree and the clean tree is removed"
 description: "This scenario validates worktree isolation for `BOT-016`. It focuses on a run happening in a numbered tree outside the checkout and that tree being removed after a clean run."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-016 -- A worktree bot runs in its own tree and the clean tree is removed
@@ -40,7 +40,7 @@ Operators run the exact prompt and command sequence for `BOT-016` and confirm th
 
 - Prompt: `Run my bot in its own worktree so it cannot touch my checkout, and clean up after.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model and writes nothing into its working folder, so the tree stays clean.
 

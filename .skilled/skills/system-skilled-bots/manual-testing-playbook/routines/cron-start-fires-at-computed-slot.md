@@ -1,7 +1,7 @@
 ---
 title: "BOT-036 -- A cron start fires at the slot computed from the current clock"
 description: "This scenario proves that a cron start two minutes from now parses into a summary, installs as a launchd job held disabled until it is enabled, fires once at that slot and writes a run record, and that a cron whose shortest period is under 900 seconds is refused by the checker with `routine-floor-15-minutes` and by the install's preflight with `routine-floor-15-minutes`."
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # BOT-036 -- A cron start fires at the slot computed from the current clock
@@ -38,7 +38,7 @@ A cron start that parses but never fires is a routine the operator believes is r
 
 - Prompt: `Set my bot to run two minutes from now, wait for it, and show me it actually ran. Then show me why a one-minute schedule is rejected.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Real schedule, real wait.** The schedule verbs use the logged-in account's launchd, so this scenario installs a real job and waits for it. The job's `--repo` points at the throwaway checkout and its `--skilled-tree` at the world's own run tree, because the schedule verbs default the run tree to the repository the CLI lives in and refuse a linked worktree. The fire writes its record under the throwaway state root, so nothing touches the operator's own state. The wait is two minutes plus a poll. Run it on macOS as the logged-in user.
 

@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots activity"
   - "what every bot is doing"
   - "activity groups"
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # Activity report (bots activity)
@@ -59,7 +59,7 @@ A name is one leading letter or digit, then up to 63 more of letters, digits, do
 
 The text form prints one heading line per group, then one tab-separated line per row. A null actor or run id prints `-`, and `schedule`, `reason` and `detail` print only when they are set. `bots activity --explain <bot>` prints that bot's rows as sentences that say why each is where it is, and `bots: no activity for <bot>` when it has none. `bots activity --json` prints one document with a `version` of `1` and a `groups` array, each group carrying its `id`, its `title` and its `rows`.
 
-The read refreshes the status index on the way, so a run that ended after the last build shows at once and no rebuild is needed. A read deletes nothing.
+The read refreshes the status index on the way, so a run that ended after the last build shows at once and no rebuild is needed. A read deletes nothing of its own; the one exception is the first read on a state root with no index, which builds the index and applies retention the way `bots status --rebuild` does.
 
 `bots activity` takes no id and no `--all`, and either one is refused at exit 2. An index refusal exits 1 and names the rebuild. A repository config refusal exits 4.
 

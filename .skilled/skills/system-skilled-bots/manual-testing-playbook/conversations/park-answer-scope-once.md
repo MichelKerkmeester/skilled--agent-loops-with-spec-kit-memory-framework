@@ -1,7 +1,7 @@
 ---
 title: "BOT-028 -- A parked chat run is answered with scope once and the resume replies"
 description: "This scenario proves that a chat run which parks a question appends a bot message carrying the item id, and that answering the item with `--scope once` queues one resume whose reply is appended to the same conversation."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-028 -- A parked chat run is answered with scope once and the resume replies
@@ -38,7 +38,7 @@ A parked chat run that appends nothing leaves the operator waiting for an answer
 
 - Prompt: `My bot asked me something in chat. Answer it and let it finish, then show me the whole exchange.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. `STUB:park-edit=parked-note.txt` writes that file and asks on the first run. On a run whose prompt carries the answer, it checks the file is still there and writes `parked-note.txt.resumed`.
 

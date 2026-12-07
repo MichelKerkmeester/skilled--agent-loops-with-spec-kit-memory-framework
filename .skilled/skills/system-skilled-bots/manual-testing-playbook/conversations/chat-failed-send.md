@@ -1,7 +1,7 @@
 ---
 title: "BOT-081 -- A failed chat send draws the failed turn and the notice row, and the resend lands the reply"
 description: "This scenario proves that a chat send whose executor prints `partial output` to stderr and exits 1 draws the failed turn `✗ failed: crash` with its facts line, puts the send's exit line beside `Enter send again` on the notice row above the composer's top rule, keeps the sent line in the draft and in the history, so a `Ctrl+U` clear followed by `Up` brings it back, and that the resend against a succeeding stand-in lands `• The report is ready.` while the file after exit holds four messages with the failed reply and the good reply both kept."
-version: 1.0.3.1
+version: 1.0.4.0
 ---
 
 # BOT-081 -- A failed chat send draws the failed turn and the notice row, and the resend lands the reply
@@ -233,7 +233,7 @@ Copy the first landed frame with the pane's title on its top rule and the compos
 
 1. `error: manifest path ... does not exist`: the crate is missing. Read the crate table in the 020 terminal UX build spec before running any turn.
 2. No notice row, and the status bar's right end carries the failure instead: the body is under `COMPOSER_FRAMED_ROWS` rows, so the composer draws no rules and the row has nowhere to stand. Resize to 30 rows and repeat the send.
-3. The row reads `bots: chat --message exited 3: ` and no turn lands: the recursion guard refused the send because the screen ran inside an AI session. Run it from a plain terminal.
+3. The row reads `bots: chat --message exited 1: ` and the turn lands as `failed:`: the recursion guard failed the dispatch because the screen ran inside an AI session, and a chat send reports that as a failed run, never as exit 3. Run it from a plain terminal.
 4. The transcript gains no turn and the row names a refusal: the send appended nothing, which is exit 2 or 4, so the text came straight back to the draft. Read the sentence, then press `Enter` to send the kept line again without recalling it.
 5. The row reads `✗ bots: chat --message exited 1 · Enter send again`, with no colon and no sentence after it: every line the send wrote to stderr was one the screen drops, so the stand-in printed nothing of its own to its stderr. Check that the stand-in is the one the send resolved with `ls -l "$W/bin/codex"`.
 6. The turn reads another reason than `crash`: the audit recorded a different failure for the dispatch, such as a timeout or an unavailable executor. Read the reason word against the audit's own failure rows in the world's state root.
