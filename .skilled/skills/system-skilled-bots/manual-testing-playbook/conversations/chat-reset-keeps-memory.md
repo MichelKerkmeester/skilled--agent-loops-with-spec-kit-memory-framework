@@ -1,7 +1,7 @@
 ---
 title: "BOT-114 -- A chat reset clears its conversation and keeps the bot's memory"
 description: "This scenario validates the conversations for `BOT-114`. It holds one Telegram exchange through the local stand-in, writes one memory fact, sends `/reset` from the chat and `bots chat --reset` from the shell, and proves each removes only the conversation file while the memory file keeps its bytes, on the stub executor and on pi GLM 5.3 Flash."
-version: 1.0.2.0
+version: 1.0.4.0
 ---
 
 # BOT-114 -- A chat reset clears its conversation and keeps the bot's memory
@@ -40,7 +40,7 @@ Operators run the exact prompt and command sequence for `BOT-114` and confirm th
 
 - Prompt: `Clear what I said to my bot in this chat and start over, but keep what it remembers about me.`
 
-> **Recursion guard.** The command line of `bots drain` and `bots chat` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Start the block from a plain terminal or a detached tmux session with a clean environment, never from inside an AI runtime session, and record a refusal as a SKIP with its blocker.
+> **Recursion guard.** The command line of `bots drain` and `bots chat` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Start the block from a plain terminal or a detached tmux session with a clean environment, never from inside an AI runtime session, and record a refusal as a SKIP with its blocker.
 
 > **The transport's local stand-in.** `standin` runs `runtime/tests/fixtures/chat-standin.ts`, which links one chat and feeds each typed line through the transport's own inbound path with the platform replaced in process, so no call leaves loopback and no chat account is needed. It prints `conversation=<id>`, `requests=<n>` and one `chat-hears=<text>` line per reply queued for the chat. The run itself is the real `bots drain`.
 
@@ -164,14 +164,14 @@ The setup and send lines, each drain and exit, each `roles:` line, the conversat
 
 - **Pass**: both resets remove the conversation and only it, the next exchange starts fresh, the in-run reset is refused, the memory digest is unchanged, and a reset sent while a run works leaves the conversation empty.
 - **Fail**: a reset leaves its file or removes another, a run starts on `/reset`, the memory digest changes, or a reset runs inside a bot run.
-- **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard refused a command with exit 3, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker.
+- **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard failed a run, which a drain or a chat send reports as a failed run and never as exit 3, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker.
 
 ### Failure Triage
 
 1. `chat-hears=This message names no bot` after `/reset`: the reset branch did not match. Read `resetCommand` in `runtime/lib/conversation.ts`.
 2. `memory unchanged` missing: something wrote the memory file. Read `removeConversation`, which touches one conversation file.
 3. The in-run reset exits 0: the chat bar in `.skilled/bin/bots.cjs` no longer lists the reset as a write.
-4. Exit 3 on a drain: the recursion guard fired. Start the block from a clean shell.
+4. A drain line reads `<request-id> quarantined: recursion-guard-<layer>`: the recursion guard failed the run, which a drain reports as a failed run and never as exit 3. Start the block from a clean shell.
 
 ---
 

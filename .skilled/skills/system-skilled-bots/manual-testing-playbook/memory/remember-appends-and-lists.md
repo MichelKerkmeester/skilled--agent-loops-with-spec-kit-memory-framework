@@ -1,7 +1,7 @@
 ---
 title: "BOT-048 -- Remember appends one line, lists it and forgets it by id"
 description: "This scenario proves that `bots remember` appends one five-field line to the shared file and prints its 1-based index, that `--bot` appends to that bot's file, that `--list` prints every entry with its counts and `--json` prints the seven-key object, that `--forget <entry-id>` removes the one entry with that 8-hex id while the later indices shift down, and that an id naming no entry is refused `memory-entry-unknown` with exit 2."
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # BOT-048 -- Remember appends one line, lists it and forgets it by id
@@ -38,7 +38,7 @@ A memory file the operator cannot read back is a file they cannot correct. A for
 
 - Prompt: `Remember two things for me, show me the list, then forget the first one and show me the list again.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **No model.** The remember verb writes a file and reads it back. No executor starts, so the shipped stub is only there to keep the helper uniform.
 

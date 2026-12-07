@@ -1,7 +1,7 @@
 ---
 title: "BOT-084 -- A copied reply returns through the composer as text or as one chip"
 description: "This scenario proves that a triple click copies the reply's own text and a double click the file path inside it as one word, each leaving `Copied N characters with pbcopy` on the status bar while `pbpaste` in a second shell prints what was taken, that a short paste lands in the composer as its text and a paste over ten lines lands as one chip that one `Backspace` takes whole, and that the send draws the pasted text as typed under its sender line with the stand-in reply under it, and the read after exit holds four messages, human, bot, human, bot."
-version: 1.0.3.2
+version: 1.0.4.0
 ---
 
 # BOT-084 -- A copied reply returns through the composer as text or as one chip
@@ -106,7 +106,7 @@ rm -rf "$W" && unset -f penv pbots pui
 ```
 
 - Expected: `<account>` is the operator's own account name, the name the conversation records in the message's `by` key, so the line reads the login of whoever ran the screen and not a fixed word. The ages read `now` because a turn under a minute old never counts seconds.
-- Expected: watch the notice row, the row directly above the composer's top rule. A send that exited 0 keeps its first stderr line as that send's warning, and a chat dispatch echoes no executor stdout, so the row may read `✗ [executor-audit] child stdout 79 bytes, not echoed · Enter send again` after a send that appended both messages. Record which of the two states the run draws. The row reports an audit line and not a refusal, so it leaves the two messages and the count as they are, and a press of `Enter` there sends nothing because the draft is empty.
+- Expected: watch the notice row, the row directly above the composer's top rule. `bots-ui` drops the executor's audit note, `[executor-audit] child stdout 79 bytes, not echoed`, before it picks a warning, and on a send that exits 0 a notice may carry only a line the bots CLI wrote itself, marked `bots: `, so after a send that appended both messages the row stands empty and the two messages and the count stay as they are.
 
 ### Turn 2 -- the triple click copies the reply row whole
 

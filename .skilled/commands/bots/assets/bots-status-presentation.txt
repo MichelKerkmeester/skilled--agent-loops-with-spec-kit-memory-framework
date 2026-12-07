@@ -76,7 +76,7 @@ STATUS=FAIL ERROR="[named cause]"
 |-----------|-------------------|--------|
 | An open needs-you item is listed | `/bots:run answer <item-id> <text>` | Answer it so the run continues |
 | A row needs a reinstall | `/bots:schedule install <bot-id>` | Install the schedule again |
-| The index looks stale | `bots status --rebuild` | Operator step: this rewrites the status index |
+| The index looks stale | `bots status --rebuild` | Operator step: this rewrites the status index and applies retention, which can delete old run folders and closed needs-you items |
 | The reader wants the live screen | `bots ui` | Operator step: the screen needs a terminal, so this command never runs it |
 
 End interactive presentations with a single next-step prompt.

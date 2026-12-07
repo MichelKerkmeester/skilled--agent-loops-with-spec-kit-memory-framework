@@ -1,7 +1,7 @@
 ---
 title: "BOT-031 -- A remember line becomes a proposal and only confirm appends it"
 description: "This scenario proves that a `[REMEMBER]` line in a clean run's answer writes a `memory-proposal` item under the `memory-proposals` sentinel, that an answer other than `confirm` or `reject` is refused `review-answer-invalid` with exit 4, that `confirm` appends the fact with its actor and source, and that `reject` appends nothing."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-031 -- A remember line becomes a proposal and only confirm appends it
@@ -38,7 +38,7 @@ A bot that writes its own memory is a bot that can be talked into remembering an
 
 - Prompt: `My bot wants to remember something. Show me the proposal, refuse a bad answer, then let me confirm one and reject another.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** This scenario writes its own three-line executor at `$W/bin/codex`, ahead of the shipped stub on PATH, because the shipped stub has no `[REMEMBER]` directive. The stand-in reads the prompt from stdin, discards it and prints one `[REMEMBER]` line, so no model is called.
 

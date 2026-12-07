@@ -1,7 +1,7 @@
 ---
 title: "BOT-057 -- Both byte caps refuse before the prompt is built"
 description: "This scenario proves the two byte caps on skill bodies, 16,384 bytes for one body and 20,480 bytes for the list, that neither cap truncates, that the list cap names the skill that crossed the line, that a duplicate name and a name outside the grammar are refused at parse time, and that the checker reports the two budget invariants without a run."
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # BOT-057 -- Both byte caps refuse before the prompt is built
@@ -38,7 +38,7 @@ A cap that truncates is worse than no cap, because a truncated body reads as a c
 
 - Prompt: `Show me the skill size caps refusing, tell me which skill crossed the list cap, and show me a duplicate name refused.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. The stub writes the prompt it received to `$HOME/stub-receipts/<run id>.json`, which is how the accepted case is told from a refusal.
 

@@ -1,7 +1,7 @@
 ---
 title: "BOT-115 -- Chat list names each conversation's channel and search finds stored text literally"
 description: "This scenario validates the conversations for `BOT-115`. It holds one Telegram exchange through the local stand-in and one shell exchange, then proves `bots chat --list` names each conversation with its channel and `bots chat --search` finds stored messages literally, ignoring case, newest first, within a second, on the stub executor and on pi GLM 5.3 Flash."
-version: 1.0.1.0
+version: 1.0.3.0
 ---
 
 # BOT-115 -- Chat list names each conversation's channel and search finds stored text literally
@@ -40,7 +40,7 @@ Operators run the exact prompt and command sequence for `BOT-115` and confirm th
 
 - Prompt: `Which of my bot's chats mentioned the deploy? Show me the lines, from Telegram and from the shell.`
 
-> **Recursion guard.** The command line of `bots drain` and `bots chat` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Start the block from a plain terminal or a detached tmux session with a clean environment, never from inside an AI runtime session, and record a refusal as a SKIP with its blocker.
+> **Recursion guard.** The command line of `bots drain` and `bots chat` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Start the block from a plain terminal or a detached tmux session with a clean environment, never from inside an AI runtime session, and record a refusal as a SKIP with its blocker.
 
 > **The transport's local stand-in.** `standin` runs `runtime/tests/fixtures/chat-standin.ts`, which links one chat and feeds each typed line through the transport's own inbound path with the platform replaced in process, so no call leaves loopback and no chat account is needed. It prints `conversation=<id>`, `requests=<n>` and one `chat-hears=<text>` line per reply queued for the chat. The run itself is the real `bots drain`.
 
@@ -132,7 +132,7 @@ The setup, send, drain and shell send lines, the list, the search rows, the two 
 
 - **Pass**: the list names both channels, the search finds both human lines literally, the timing is under a second and the in-run search is open.
 - **Fail**: a missing or wrong channel, a missing hit, any pattern hit, a search over a second, or a refused in-run search.
-- **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard refused a command with exit 3, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker.
+- **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard failed a run, which a drain or a chat send reports as a failed run and never as exit 3, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker.
 
 ### Failure Triage
 

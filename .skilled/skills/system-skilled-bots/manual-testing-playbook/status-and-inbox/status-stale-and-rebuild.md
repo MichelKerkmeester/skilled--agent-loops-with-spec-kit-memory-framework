@@ -1,7 +1,7 @@
 ---
 title: "BOT-022 -- Status says when its index is stale and a rebuild catches up"
 description: "This scenario validates the status index for `BOT-022`. It focuses on status building its index on first read, refreshing it on a later read, saying it is stale when that refresh cannot complete and showing the newer run after a rebuild."
-version: 1.0.2.0
+version: 1.0.4.0
 ---
 
 # BOT-022 -- Status says when its index is stale and a rebuild catches up
@@ -40,9 +40,9 @@ Operators run the exact prompt and command sequence for `BOT-022` and confirm th
 
 - Prompt: `Show me what my bot did last, and tell me if that answer is out of date.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
-> **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. The stub converges, so no needs-you item is written and the needs-you folder stays empty. `--rebuild` writes only the index under the world's state root.
+> **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. The stub converges, so no needs-you item is written and the needs-you folder stays empty. `--rebuild` rebuilds the index and applies retention, so run folders and closed needs-you items past their bounds are deleted under the world's state root.
 
 ### Commands
 

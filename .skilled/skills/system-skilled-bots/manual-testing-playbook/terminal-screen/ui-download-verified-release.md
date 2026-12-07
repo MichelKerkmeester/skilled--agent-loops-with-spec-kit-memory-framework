@@ -1,7 +1,7 @@
 ---
 title: "BOT-182 -- bots ui --download installs a verified release binary after a typed yes, and refuses a tampered one with nothing installed"
 description: "This scenario proves that bots ui --download, at a real terminal, names what it will download, check and install, reads a typed yes, installs the binary only when the release speaks the CLI's contract, its SHA-256 matches the release manifest and gh attestation verify ties it to the release workflow, refuses a tampered binary, a failed attestation and a missing gh with nothing installed, and refuses without a terminal."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-182 -- bots ui --download installs a verified release binary after a typed yes, and refuses a tampered one with nothing installed
@@ -38,7 +38,7 @@ A host without cargo could not run the screen. The download is a supply chain st
 
 - Prompt: `Get me the terminal screen without installing Rust.`
 
-> **Recursion guard.** The command line of `bots run`, `bots drain` and `bots chat` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Start the block in bash from a plain terminal or a detached tmux session with a clean environment, never from inside an AI runtime session, and record a refusal as a SKIP with its blocker.
+> **Recursion guard.** The command line of `bots run`, `bots drain` and `bots chat` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Start the block in bash from a plain terminal or a detached tmux session with a clean environment, never from inside an AI runtime session, and record a refusal as a SKIP with its blocker.
 
 > **Two executors.** Run the block once as it stands (`VARIANT=stub`), where `pbots` puts the shipped test executor first on PATH so `runtime: {kind: cli-codex}` answers `stub done` without a model, and once with `VARIANT=external`, where `mkbot` gives the bot `runtime: {kind: cli-pi, model: glm-5.3-flash}` and `sandbox: read-only` and the last run is one short model call. The download steps are the same in both. The external run keeps `HOME`, because `pi` reads its llmgateway login from there. Its two checks must print a path and `1`, or the external run is a SKIP naming the missing login. Judge a live run by its output text, never by an exit code alone, and never grade the wording of a model's reply.
 

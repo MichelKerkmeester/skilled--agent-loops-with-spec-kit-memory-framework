@@ -1,7 +1,7 @@
 ---
 title: "BOT-050 -- The memory file refuses a sixty-first entry, a long text and an unsafe bot id"
 description: "This scenario proves that an append past 60 entries or 3,600 bytes is refused `memory-full` with exit 4 and leaves the file byte for byte unchanged, that a text over 400 characters is refused `memory-entry-too-long` with exit 2 before any file is read, that both files are created owner-only, and that a bot id which is not a safe segment is refused by name."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-050 -- The memory file refuses a sixty-first entry, a long text and an unsafe bot id
@@ -38,7 +38,7 @@ A memory file with no bound grows until it fills the prompt budget, and a refusa
 
 - Prompt: `Fill my notes to the limit, show me the next one is refused, and show me the file is private.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **No model.** The remember verb writes a file and reads it back. No executor starts, so the shipped stub is only there to keep the helper uniform.
 

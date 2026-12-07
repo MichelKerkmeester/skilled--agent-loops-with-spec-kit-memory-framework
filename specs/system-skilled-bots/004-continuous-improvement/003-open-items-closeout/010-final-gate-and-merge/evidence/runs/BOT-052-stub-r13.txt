@@ -1,0 +1,50 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub bash /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/BOT-052-stub-r13/block.sh (tmux -L bp-BOT-052-stub-r13, detached)
+ENV:
+COLORTERM=truecolor
+EXECUTOR=stub
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-052-stub-r13,9222,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.S1SU301xtz
+bots: pb-typo refused before dispatch (apps-refused): apps-unknown-server: notse, serach
+exit=4
+PASS: config: bots/config.json reads cleanly
+PASS: identity: local/bots-playbook (from config)
+FAIL: definition.apps-invalid: bots/pb-blank/BOT.md: apps-invalid (apps: entry 1 is not a non-empty string)
+FAIL: definition.apps-invalid: bots/pb-scalar/BOT.md: apps-invalid (apps: expected a list of server names)
+PASS: definition: bots/pb-shared/BOT.md parses as pb-shared
+PASS: executor-bounds: bots/pb-shared/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/pb-shared/BOT.md: shared
+PASS: posture: bots/pb-shared/BOT.md: cli-codex honors sandbox workspace-write
+PASS: definition: bots/pb-typo/BOT.md parses as pb-typo
+PASS: executor-bounds: bots/pb-typo/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/pb-typo/BOT.md: worktree
+PASS: posture: bots/pb-typo/BOT.md: cli-codex honors sandbox workspace-write
+PASS: worktree-shared-paths: bots/pb-typo/BOT.md: links 6 shared paths from launcher
+FAIL: apps-unknown-server: bots/pb-typo/BOT.md: notse, serach
+exit=1
+1
+bots: pb-scalar refused before dispatch (definition-malformed): apps-invalid
+exit=4
+bots: pb-blank refused before dispatch (definition-malformed): apps-invalid
+exit=4
+bots: pb-shared refused before dispatch (apps-unenforceable): apps is declared and isolation is shared, so a filtered config needs a worktree
+exit=4
+pb-blank | definition-malformed | definition-malformed
+pb-scalar | definition-malformed | definition-malformed
+pb-typo | apps-refused | apps-refused
+pb-shared | apps-unenforceable | apps-unenforceable
+ls: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.S1SU301xtz/acct/stub-receipts: No such file or directory
+SCENARIO-DONE exit=0

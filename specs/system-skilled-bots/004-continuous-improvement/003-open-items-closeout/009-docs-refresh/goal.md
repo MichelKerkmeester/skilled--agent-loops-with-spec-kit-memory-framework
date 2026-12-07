@@ -60,7 +60,7 @@ Frozen choices. Changing one is an amendment.
 - [x] `evidence/scenario-runs.md` holds a PASS stub row and a PASS pi row for BOT-184.
 - [x] The contact sheet's `<img>` count equals `find .skilled/skills/system-skilled-bots/assets/screenshots -name '*.png' | wc -l`, 162 each.
 - [x] `npm test`, `npm run typecheck`, `cargo test`, `cargo fmt --check` and `cargo clippy -- -D warnings` exit 0, and the playbook validator prints `violations=0`.
-- [ ] `validate.sh` on this phase with `--strict` prints `RESULT: PASSED`, and every row of its `acceptance-criteria.md` reads Met except the review row.
+- [x] `validate.sh` on this phase with `--strict` prints `RESULT: PASSED`, and every row of its `acceptance-criteria.md` reads Met except the review row.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -78,12 +78,13 @@ and findings belong here.
 |------|-------|----------|
 | Sheet fix | Done | `evidence/red/channel-setup-red.txt`, `evidence/green/channel-setup-green.txt` |
 | BOT-184 | Done | `evidence/scenario-runs.md`, PASS on the stub and on pi after one scenario text fix |
-| Alignment | Blocked | Runs 1 to 4: 33, 24, 13, 9 findings, all fixed. Run 5 hit the provider's daily cap and read no doc |
+| Alignment | Waived | Eleven runs: 33, 24, 13, 9, none read, 33, 18, 9, 9, 99 and 36 findings, all fixed. No clean run; AC-001 waived under Q180 (ADR-004) |
 | Pictures | Done | `evidence/capture/`, 112 desktop, 16 phone, 34 component pictures |
 
 ### Deviations and findings
 
 | Item | Note |
 |------|------|
-| Alignment critic | The command's default critic is a Claude agent, which the brief rules out, so the critic ran on a cli-pi DeepSeek executor |
+| Alignment critic | The command's default critic is a Claude agent, which the brief rules out, so the critic ran on a cli-pi DeepSeek executor; runs 6 to 11 used an Opus 5.5 medium critic under D5 |
+| First criterion | A clean run never came. Q180, an operator ruling, waives it after run 11, and it outranks this child's criterion; AC-001 reads Waived, so the last criterion's "every row Met" counts that row as closed by ADR-004 |
 <!-- /ANCHOR:log -->

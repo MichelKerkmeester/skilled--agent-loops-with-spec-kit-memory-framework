@@ -1,7 +1,7 @@
 ---
 title: "BOT-020 -- Pause and disable stop a bot's runs until lifted"
 description: "This scenario validates the run-layer switches for `BOT-020`. It focuses on a paused or disabled bot being refused before dispatch, and a lifted switch letting the next run complete."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-020 -- Pause and disable stop a bot's runs until lifted
@@ -40,7 +40,7 @@ Operators run the exact prompt and command sequence for `BOT-020` and confirm th
 
 - Prompt: `Stop my bot from running for now, then let it run again.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. The throwaway identity has no launchd job, so `disable` and `enable` only read the scheduler and change nothing in it.
 

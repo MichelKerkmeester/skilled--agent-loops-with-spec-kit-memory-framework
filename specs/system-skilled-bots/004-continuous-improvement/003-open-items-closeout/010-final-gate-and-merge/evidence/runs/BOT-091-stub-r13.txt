@@ -1,0 +1,64 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub bash /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/BOT-091-stub-r13/block.sh (tmux -L bp-BOT-091-stub-r13, detached)
+ENV:
+COLORTERM=truecolor
+EXECUTOR=stub
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-091-stub-r13,19881,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.I2bG1Hlf6q
+bots: warning: no installed schedule found for pb-busy; only the run-layer switch applies. If a schedule should exist, check bots/config.json stateRoot and XDG_STATE_HOME
+bots: pb-busy no longer disabled
+exit=0
+bots: enqueued rq-becf32909ee16131a03970f6be724c52
+exit=0
+rq-becf32909ee16131a03970f6be724c52 deferred
+bots: 1 request(s) remain in the watched folder for the next pass
+exit=1
+{
+  "schemaVersion": 1,
+  "id": "rq-becf32909ee16131a03970f6be724c52",
+  "kind": "run",
+  "workflowId": "pb-busy",
+  "prompt": "",
+  "source": "webhook",
+  "origin": null,
+  "enqueuedAt": "2026-12-07T07:05:27.934Z",
+  "target": {
+    "identity": "local/bots-playbook",
+    "path": "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.I2bG1Hlf6q/checkout"
+  },
+  "firedSlot": null,
+  "idempotencyKey": "webhook:evt-busy",
+  "delivery": null,
+  "attempts": 0,
+  "deferrals": 1,
+  "notBefore": "2026-12-07T07:05:58.124Z",
+  "waitCause": "lease-held"
+}
+bots: 1 request(s) remain in the watched folder for the next pass
+exit=1
+[executor-audit] child stdout 10 bytes, not echoed
+rq-becf32909ee16131a03970f6be724c52 ran
+exit=0
+/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.I2bG1Hlf6q/state/local%2Fbots-playbook/requests/done:
+rq-becf32909ee16131a03970f6be724c52.json
+
+/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.I2bG1Hlf6q/state/local%2Fbots-playbook/requests/inbox:
+
+/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.I2bG1Hlf6q/state/local%2Fbots-playbook/requests/quarantine:
+20261207T070524Z-9adbc1a2 | pb-busy | converged | null | [{"channel":"local-only","target":"local","state":"not-attempted","evidence":null}] | null | null
+20261207T070528Z-413c89fa | pb-busy | lease-held | null | [{"channel":"local-only","target":"local","state":"not-attempted","evidence":null}] | null | null
+20261207T070620Z-17f7d829 | pb-busy | converged | null | [{"channel":"local-only","target":"local","state":"not-attempted","evidence":null}] | null | null
+SCENARIO-DONE exit=0

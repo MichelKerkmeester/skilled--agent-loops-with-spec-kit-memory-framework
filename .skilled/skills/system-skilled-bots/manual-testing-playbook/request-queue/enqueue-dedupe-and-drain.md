@@ -1,7 +1,7 @@
 ---
 title: "BOT-018 -- An event queued twice runs once when the queue drains"
 description: "This scenario validates the request queue for `BOT-018`. It focuses on a repeated event staying one request and the drain running that request once and emptying the watched folder."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-018 -- An event queued twice runs once when the queue drains
@@ -40,7 +40,7 @@ Operators run the exact prompt and command sequence for `BOT-018` and confirm th
 
 - Prompt: `Queue a run for my bot from this event, and make sure a resent event does not run it twice.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. The drain dispatches the queued run, so this applies to it. Keep those words out of bot ids, temp paths, sources, event ids and prompts, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. The drain dispatches the queued run, so this applies to it. Keep those words out of bot ids, temp paths, sources, event ids and prompts, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model.
 

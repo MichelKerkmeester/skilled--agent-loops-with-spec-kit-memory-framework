@@ -1,0 +1,50 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub bash /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/BOT-154-stub-r14/block.sh (tmux -L bp-BOT-154-stub-r14, detached)
+ENV:
+COLORTERM=truecolor
+EXECUTOR=stub
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-154-stub-r14,22738,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+variant: stub
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.7nKmUaclsA
+a: rq-314145b45acd795f2e0692a57e4ba19f
+b: rq-40a8fb23bb25f33dc919733d8b8e5759
+bots: rq-40a8fb23bb25f33dc919733d8b8e5759.json was already claimed when this pass began; it is not redispatched
+rq-314145b45acd795f2e0692a57e4ba19f retry
+rq-40a8fb23bb25f33dc919733d8b8e5759 quarantined: claim-orphaned
+bots: 1 request(s) remain in the watched folder for the next pass
+exit=1
+/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.7nKmUaclsA/state/local%2Fbots-playbook/requests/inbox:
+rq-314145b45acd795f2e0692a57e4ba19f.json
+
+/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.7nKmUaclsA/state/local%2Fbots-playbook/requests/quarantine:
+rq-40a8fb23bb25f33dc919733d8b8e5759.json
+rq-40a8fb23bb25f33dc919733d8b8e5759.json.reason.json
+recovery: {"runId":"r-interrupted","at":["2026-12-07T07:35:14.549Z"]}
+[executor-audit] child stdout 10 bytes, not echoed
+rq-314145b45acd795f2e0692a57e4ba19f ran
+exit=0
+pb-recover | converged | recoveryOf r-interrupted
+This run recovers run r-interrupted
+c: rq-6f620b73a28ca14154d64286d1fc6c59
+bots: rq-6f620b73a28ca14154d64286d1fc6c59.json was already claimed when this pass began; it is not redispatched
+rq-6f620b73a28ca14154d64286d1fc6c59 deferred
+exit=0
+1
+child group alive
+rq-6f620b73a28ca14154d64286d1fc6c59 retry
+bots: 1 request(s) remain in the watched folder for the next pass
+exit=1
+SCENARIO-DONE exit=0

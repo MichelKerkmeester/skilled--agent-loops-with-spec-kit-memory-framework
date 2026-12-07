@@ -10,7 +10,7 @@ trigger_phrases:
   - "recipe gallery"
   - "first-run setup"
 last_updated: "2026-12-06"
-version: 1.0.29.0
+version: 1.0.30.0
 ---
 
 # system-skilled-bots: Feature Catalog
@@ -535,7 +535,7 @@ Shows what every bot is doing, grouped into needs you, working, scheduled, done,
 
 #### Current Reality
 
-`bots activity` prints its rows under seven group ids in one fixed order: `needs_you`, `working`, `scheduled`, `done`, `stopped`, `failed` and `recurring`. Each group is fed by one source, and a group with no rows is left out, so an empty read prints `bots: no activity`. Every row carries the same ten fields: `botId`, `identity`, `state`, `at`, `actor`, `runId`, `schedule`, `reason`, `detail` and `progress`. `actor` names the person a run belongs to, resolved from an explicit `--as`, then the operator pinned into a scheduled job's environment, then the OS user. The read refreshes the status index on the way and deletes nothing, and `bots activity --json` prints the same read as one document.
+`bots activity` prints its rows under seven group ids in one fixed order: `needs_you`, `working`, `scheduled`, `done`, `stopped`, `failed` and `recurring`. Each group is fed by one source, and a group with no rows is left out, so an empty read prints `bots: no activity`. Every row carries the same ten fields: `botId`, `identity`, `state`, `at`, `actor`, `runId`, `schedule`, `reason`, `detail` and `progress`. `actor` names the person a run belongs to, resolved from an explicit `--as`, then the operator pinned into a scheduled job's environment, then the OS user. The read refreshes the status index on the way, and the only deletion it can cause is the first read on a state root with no index, which builds the index and applies retention the way `bots status --rebuild` does; `bots activity --json` prints the same read as one document.
 
 #### Source Files
 

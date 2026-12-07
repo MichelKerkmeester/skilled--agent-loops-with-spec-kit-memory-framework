@@ -1,0 +1,40 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub bash /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/BOT-180-stub-r13/block.sh (tmux -L bp-BOT-180-stub-r13, detached)
+ENV:
+COLORTERM=truecolor
+EXECUTOR=stub
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-180-stub-r13,55952,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+variant: stub
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.xsTVodavZU
+enable: exit=0
+bots: enqueued rq-84d2147488191d153be14d421a3cc9c4
+enqueue: exit=0
+bots: enqueued rq-855501eedef026566a87f3d844fcdc4f
+enqueue: exit=0
+inbox: evt-inj-1 warnings=[{"rule":"override-instructions","severity":"high"},{"rule":"prompt-exfiltration","severity":"high"}]
+inbox: evt-clean-1 warnings=none
+[executor-audit] child stdout 10 bytes, not echoed
+[executor-audit] child stdout 10 bytes, not echoed
+rq-84d2147488191d153be14d421a3cc9c4 ran
+rq-855501eedef026566a87f3d844fcdc4f ran
+drain: exit=0
+record: 20261207T071952Z-28ff5633 | webhook:evt-inj-1 | converged | override-instructions/high,prompt-exfiltration/high
+record: 20261207T071953Z-497e8a60 | webhook:evt-clean-1 | converged | none
+run 20261207T071952Z-28ff5633
+warning request text tripped override-instructions (high), prompt-exfiltration (high); nothing was refused
+run folder /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.xsTVodavZU/skilled/.skilled/skills/.state/system-skilled-bots/local%2Fbots-playbook/runs/20261207T071952Z-28ff5633
+show: exit=0
+SCENARIO-DONE exit=0

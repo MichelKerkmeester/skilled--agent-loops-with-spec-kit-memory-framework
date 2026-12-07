@@ -1,7 +1,7 @@
 ---
 title: "BOT-092 -- A run past its timeout ends every process its executor started"
 description: "This scenario validates the manual runner for `BOT-092`. It focuses on a run that outlives `timeoutSeconds` ending the executor and every process it started, not only the direct child."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-092 -- A run past its timeout ends every process its executor started
@@ -42,7 +42,7 @@ Operators run the exact prompt and command sequence for `BOT-092` and confirm th
 
 - Prompt: `My bot hangs. Show me its timeout also stops whatever the bot started, not only the bot.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that reads the `STUB:` lines in the bot body and never calls a model. The test executor reads the directive `STUB:grandchild=<seconds>`. It starts a `sleep <seconds>` of its own and writes that process's pid to `$HOME/stub-grandchild.pid`, so `STUB:grandchild=60` starts a `sleep 60` and leaves its pid in that file. `STUB:sleep=30` makes the stub sleep for 30 seconds.
 

@@ -7,7 +7,7 @@ trigger_phrases:
   - "which bots are installed"
 importance_tier: normal
 contextType: reference
-version: 1.0.12.0
+version: 1.0.14.0
 ---
 
 # Bot Status and Inbox
@@ -51,7 +51,7 @@ Give the status mode the four read verbs and the flags that change what they sho
 | `bots runs --json` | The same runs as one document with `version`, `runs` and `skipped` | No: the same grant, so name it for the operator |
 | `bots ui` | The interactive terminal screen, drawn from the four read verbs' payloads | No: the operator runs it in a terminal |
 
-Each verb takes `--repo <path>` for the consumer checkout. A row can also report a missing checkout, a changed runner path that needs a reinstall, or a run folder that vanished. `bots status` and `bots activity` bring the index up to date on every read with no retention, so a run that ended after the build shows without `--rebuild`.
+Each verb takes `--repo <path>` for the consumer checkout. A row can also report a missing checkout, a changed runner path that needs a reinstall, or a run folder that vanished. `bots status` and `bots activity` bring the index up to date on every read, so a run that ended after the build shows without `--rebuild`. A read of an existing index applies no retention, but the first read on a state root with no index builds it and applies retention the way `bots status --rebuild` does.
 
 `bots runs` writes nothing and stays open inside a bot run. An unknown cost reads `cost -` and never `$0`, a record that does not read is named on stderr as `bots: <path> did not read and was left out`, and with no run it prints `bots: no runs recorded` and `A run appears here once a bot has run.`
 
@@ -110,4 +110,4 @@ An inbox that cannot be listed is not an empty inbox, so that read exits 1 with 
 
 ## 3. BOUNDARY
 
-The four read verbs read the consumer checkout and the state root, and none of them writes. `--rebuild` rewrites the status index under the user-level state root, and `--unregister <owner/name>` hides an identity's rows and deletes nothing. `--unregister` prints `bots: <owner/name> unregistered: <n> row(s) hidden from status; nothing was deleted`, and the count comes from the same rows a status read draws, so an installed bot that never ran counts too. With no status index yet it prints `bots: <owner/name> unregistered: its rows are hidden from status; no status index exists yet, so none were counted; nothing was deleted`. Neither flag is run from the status mode. Answering an inbox item is a run action: use `bots answer` through the run mode.
+The four read verbs read the consumer checkout and the state root, and none of them writes. `--rebuild` rewrites the status index under the user-level state root and applies retention, which deletes run folders and closed needs-you items past their bounds, and `--unregister <owner/name>` hides an identity's rows and deletes nothing. `--unregister` prints `bots: <owner/name> unregistered: <n> row(s) hidden from status; nothing was deleted`, and the count comes from the same rows a status read draws, so an installed bot that never ran counts too. With no status index yet it prints `bots: <owner/name> unregistered: its rows are hidden from status; no status index exists yet, so none were counted; nothing was deleted`. Neither flag is run from the status mode. Answering an inbox item is a run action: use `bots answer` through the run mode.

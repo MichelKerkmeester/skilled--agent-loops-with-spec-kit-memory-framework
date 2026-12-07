@@ -1,7 +1,7 @@
 ---
 title: "BOT-144 -- An answered run reopens the harness session its question was asked in"
 description: "This scenario validates run control and recovery for `BOT-144`. It focuses on a cli-claude-code or cli-pi run starting with a session id and its resume reopening that same session once the question is answered."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-144 -- An answered run reopens the harness session its question was asked in
@@ -40,7 +40,7 @@ Operators run the exact prompt and command sequence for `BOT-144` and confirm th
 
 - Prompt: `When I answer my bot's question it should continue where it stopped, not start over.`
 
-> **Recursion guard.** The command line of `bots run`, `bots drain` and `bots chat` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Start the block in bash from a plain terminal or a detached tmux session with a clean environment, never from inside an AI runtime session, and record a refusal as a SKIP with its blocker.
+> **Recursion guard.** The command line of `bots run`, `bots drain` and `bots chat` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Start the block in bash from a plain terminal or a detached tmux session with a clean environment, never from inside an AI runtime session, and record a refusal as a SKIP with its blocker.
 
 > **Two executors.** Run the block once as it stands (`VARIANT=stub`), where `pbots` puts the shipped test executor first on PATH and the `STUB:` lines in a bot body steer it without a model, and once with `VARIANT=external`, where `mkbot` gives the bot `runtime: {kind: cli-pi, model: glm-5.3-flash}` and `sandbox: read-only`, the cli-pi builder composes `llmgateway/glm-5.3-flash`, and each run is one short model call. The external run keeps `HOME`, because `pi` reads its llmgateway login from there. The two checks after the world is built must print a path and `1`, or the external run is a SKIP naming the missing login. Judge a live run by its output text, never by an exit code alone.
 

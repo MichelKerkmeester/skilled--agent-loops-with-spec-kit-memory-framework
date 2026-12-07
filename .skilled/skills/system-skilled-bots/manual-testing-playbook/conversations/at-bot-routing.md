@@ -1,7 +1,7 @@
 ---
 title: "BOT-027 -- An at-bot address routes the message and an unknown bot is refused"
 description: "This scenario proves that `@<bot-id>` at the start of a message routes it to that bot, and that a message naming a bot with no BOT.md is refused `bot-unknown` with nothing appended."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-027 -- An at-bot address routes the message and an unknown bot is refused
@@ -38,7 +38,7 @@ A conversation that ignores the address sends every message to one bot, and the 
 
 - Prompt: `Send this to my other bot, and tell me when I name a bot that does not exist.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model.
 

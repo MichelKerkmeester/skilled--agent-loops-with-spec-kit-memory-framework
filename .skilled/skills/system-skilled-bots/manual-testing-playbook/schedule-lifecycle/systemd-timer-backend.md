@@ -1,7 +1,7 @@
 ---
 title: "BOT-181 -- A schedule installed through the Linux seams writes a persistent systemd timer, fires its service command and is removed"
 description: "This scenario proves that the installer's systemd seams hold a first install with no unit written, write a service and a timer with Persistent=true on enable through systemctl --user, run the bot when the service's command is started as systemd would start it, and remove the units on disable and the job file on uninstall, all against a fake systemctl so nothing reaches the host."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-181 -- A schedule installed through the Linux seams writes a persistent systemd timer, fires its service command and is removed
@@ -38,7 +38,7 @@ Schedules were macOS only. A Linux host now gets systemd user timers behind the 
 
 - Prompt: `Run my bot on a schedule on my Linux box.`
 
-> **Recursion guard.** The command line of `bots run`, `bots drain` and `bots chat` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Start the block in bash from a plain terminal or a detached tmux session with a clean environment, never from inside an AI runtime session, and record a refusal as a SKIP with its blocker.
+> **Recursion guard.** The command line of `bots run`, `bots drain` and `bots chat` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Start the block in bash from a plain terminal or a detached tmux session with a clean environment, never from inside an AI runtime session, and record a refusal as a SKIP with its blocker.
 
 > **Two executors.** Run the block once as it stands (`VARIANT=stub`), where the shipped test executor is first on PATH, so the install pins it and the fired `runtime: {kind: cli-codex}` run answers `stub done` without a model, and once with `VARIANT=external`, where the bot is `runtime: {kind: cli-pi, model: glm-5.3-flash}` with `sandbox: read-only`, the install pins the `pi` it finds and the fired run is one short model call. The external run keeps `HOME` as the job's home, because `pi` reads its llmgateway login from there. Its two checks must print a path and `1`, or the external run is a SKIP naming the missing login. Judge a live run by its output text, never by an exit code alone, and never grade the wording of a model's reply.
 

@@ -1,0 +1,73 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub bash /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/BOT-057-adapted-r13/block.sh (tmux -L bp-BOT-057-adapted-r13, detached)
+ENV:
+COLORTERM=truecolor
+EXECUTOR=stub
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-057-adapted-r13,29213,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+pi: /Users/michelkerkmeester/.local/bin/pi
+1
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.JSmwQe1YAZ
+pi shim: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.JSmwQe1YAZ/pibin/pi
+pb-exact 16384
+pb-over 16385
+pb-sum-a 10240
+pb-sum-b 10241
+pb-sum-c 10240
+[executor-audit] child stdout 1736 bytes, not echoed
+Warning: No project session found with id '28030336-367c-4088-b992-b7a8eee6d0c4'; creating a new session with that id.
+Warning: No models match pattern "opencode-go/hy4-flash-free"
+bots: pb-exact run 20261207T065711Z-c192e9c1 completed
+exit=0
+bots: pb-over refused before dispatch (skill-too-large): pb-over is 16385 bytes, over 16384
+exit=4
+1
+[executor-audit] child stdout 2335 bytes, not echoed
+Warning: No project session found with id 'e893f47c-a560-49b8-a168-76f8a746f6a5'; creating a new session with that id.
+Warning: No models match pattern "opencode-go/hy4-flash-free"
+bots: pb-sum-exact run 20261207T065729Z-90ce697b completed
+exit=0
+bots: pb-sum refused before dispatch (skills-over-budget): pb-sum-b takes the list to 20481 bytes, over 20480
+exit=4
+1
+bots: pb-dup refused before dispatch (definition-malformed): skills-duplicate
+exit=4
+bots: pb-badname refused before dispatch (definition-malformed): skills-name-invalid
+exit=4
+PASS: config: bots/config.json reads cleanly
+PASS: identity: local/tool (from config)
+PASS: definition: bots/nightly-digest/BOT.md parses as nightly-digest
+PASS: executor-bounds: bots/nightly-digest/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/nightly-digest/BOT.md: shared
+PASS: posture: bots/nightly-digest/BOT.md: cli-codex honors sandbox workspace-write
+FAIL: skills-too-large: nightly-digest: sk-git is 33589 bytes, over 16384
+PASS: schedule: bots/nightly-digest/BOT.md: "0 9 * * *" translates to 1 calendar dictionaries
+PASS: routine-floor-15-minutes: bots/nightly-digest/BOT.md: "0 9 * * *" fires at most every 15 minutes
+PASS: label: bots/nightly-digest/BOT.md: com.skilled.bots.local_2ftool.nightly-digest.0
+exit=1
+1
+PASS: config: bots/config.json reads cleanly
+PASS: identity: local/tool (from config)
+PASS: definition: bots/nightly-digest/BOT.md parses as nightly-digest
+PASS: executor-bounds: bots/nightly-digest/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/nightly-digest/BOT.md: shared
+PASS: posture: bots/nightly-digest/BOT.md: cli-codex honors sandbox workspace-write
+FAIL: skills-over-budget: nightly-digest: sk-doc takes the list to 27074 bytes, over 20480
+PASS: schedule: bots/nightly-digest/BOT.md: "0 9 * * *" translates to 1 calendar dictionaries
+PASS: routine-floor-15-minutes: bots/nightly-digest/BOT.md: "0 9 * * *" fires at most every 15 minutes
+PASS: label: bots/nightly-digest/BOT.md: com.skilled.bots.local_2ftool.nightly-digest.0
+exit=1
+1
+SCENARIO-DONE exit=0

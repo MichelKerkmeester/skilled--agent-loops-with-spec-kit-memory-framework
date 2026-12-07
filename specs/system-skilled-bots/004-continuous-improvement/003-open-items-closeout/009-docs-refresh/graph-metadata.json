@@ -39,7 +39,7 @@
       "tasks"
     ],
     "importance_tier": "important",
-    "status": "in_progress",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -190,12 +190,6 @@
         "source": "derived"
       },
       {
-        "name": "In Progress",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
         "name": "Parent Spec",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -206,11 +200,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The close-out's children changed the CLI, the runtime and the screen faster than the docs followed",
     "created_at": "2026-12-05T14:20:24Z",
-    "last_save_at": "2026-12-07T01:04:42.240Z",
+    "last_save_at": "2026-12-07T07:27:48.788Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:c9005b6d08e1162076c47b21e67b478b534fde434c0abfc5e1f88817fe029ae6",
+    "source_fingerprint": "sha256:bb4a28ea57243c8bfde6d553276423fc629f89c696acc862643123e9eb1ceac9",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "061a905d560dd391c1c85e7d367aeeccae172b927e7e08d38b6b5d8e7450b533",
+      "spec.md": "93f6ed67f107383ac16a7b4c5ab03ac1b960381cd0d620347f76d638afde8a28",
       "plan.md": "a2b88f60434c9df391ae070e049b7eef1e41ee91aa9c6020891cff83305a8668",
-      "tasks.md": "9d0af7d2bc3941c88c664df5798e887bf4bbfbbaacbef16d1825e5f1e690abd8",
-      "decision-record.md": "f035c0b042fb60ddbe8e2023ce08f54f96ebf18a4a65558e85f1692898961132",
-      "implementation-summary.md": "cca16708e0fd7aabdabae1c4e0b2a8150672e244f37c8d155986819c5441aeb0"
+      "tasks.md": "91caec8c3cd6de9574ca7d8781ca1d7461a2e98da57cdea9a2c0065d0859b88c",
+      "decision-record.md": "14423886ea96976704442ba3ba6c4ad058b8c6b0676e81b3a833d11f849e285a",
+      "implementation-summary.md": "0a47f08ce74ce492d40ec39da51b4e190592ac9518b05ea1fbd55b538762e6f6"
     },
     "last_active_at": null
   }

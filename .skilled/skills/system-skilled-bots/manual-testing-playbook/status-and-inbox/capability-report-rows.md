@@ -1,7 +1,7 @@
 ---
 title: "BOT-183 -- The capability report reads pass only when every listed test passed, fail on a failure and not run otherwise"
 description: "This scenario proves that scripts/capability-report.cjs joins the shipped feature catalog to a real vitest JSON report and a cargo test log, prints pass for a feature whose listed tests all passed, fail for one with a failed test and not run for one whose tests did not run, exits 1 on a failure, and reads every feature as not run with no results."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-183 -- The capability report reads pass only when every listed test passed, fail on a failure and not run otherwise
@@ -38,7 +38,7 @@ The catalog names tests per feature and the playbook names manual scenarios, but
 
 - Prompt: `Which of my bot features actually have passing tests right now?`
 
-> **Recursion guard.** The command line of `bots run`, `bots drain` and `bots chat` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Start the block in bash from a plain terminal or a detached tmux session with a clean environment, never from inside an AI runtime session, and record a refusal as a SKIP with its blocker.
+> **Recursion guard.** The command line of `bots run`, `bots drain` and `bots chat` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Start the block in bash from a plain terminal or a detached tmux session with a clean environment, never from inside an AI runtime session, and record a refusal as a SKIP with its blocker.
 
 > **Two executors.** Run the block once as it stands (`VARIANT=stub`), where `pbots` puts the shipped test executor first on PATH so `runtime: {kind: cli-codex}` answers `stub done` without a model, and once with `VARIANT=external`, where the bot is `runtime: {kind: cli-pi, model: glm-5.3-flash}` with `sandbox: read-only` and the last run is one short model call. The report steps are the same in both. The external run keeps `HOME`, because `pi` reads its llmgateway login from there. Its two checks must print a path and `1`, or the external run is a SKIP naming the missing login. Judge a live run by its output text, never by an exit code alone, and never grade the wording of a model's reply.
 

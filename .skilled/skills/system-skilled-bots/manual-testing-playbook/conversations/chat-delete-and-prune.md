@@ -1,7 +1,7 @@
 ---
 title: "BOT-116 -- Chat delete removes one conversation and prune removes only the old ones"
 description: "This scenario validates the conversations for `BOT-116`. It holds two shell conversations and seeds one 400 days old, proves `--prune` refuses a missing or bad day count with exit 2 before anything is removed and a bot run may not prune, then removes only the old conversation with `--older-than 30` and one named conversation with `--delete`, on the stub executor and on pi GLM 5.3 Flash."
-version: 1.0.1.0
+version: 1.0.3.0
 ---
 
 # BOT-116 -- Chat delete removes one conversation and prune removes only the old ones
@@ -40,7 +40,7 @@ Operators run the exact prompt and command sequence for `BOT-116` and confirm th
 
 - Prompt: `Delete my standup chat with the bot, and clear out any of its conversations older than a month.`
 
-> **Recursion guard.** The command line of `bots drain` and `bots chat` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Start the block from a plain terminal or a detached tmux session with a clean environment, never from inside an AI runtime session, and record a refusal as a SKIP with its blocker.
+> **Recursion guard.** The command line of `bots drain` and `bots chat` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Start the block from a plain terminal or a detached tmux session with a clean environment, never from inside an AI runtime session, and record a refusal as a SKIP with its blocker.
 
 > **The transport's local stand-in.** `standin` runs `runtime/tests/fixtures/chat-standin.ts`, which links one chat and feeds each typed line through the transport's own inbound path with the platform replaced in process, so no call leaves loopback and no chat account is needed. It prints `conversation=<id>`, `requests=<n>` and one `chat-hears=<text>` line per reply queued for the chat. The run itself is the real `bots drain`.
 
@@ -137,7 +137,7 @@ Both sends, the first list, every refusal line with its exit, the file count, th
 
 - **Pass**: every refusal exits 2 before any remove, the in-run prune is refused, and the prune and the delete remove exactly what they name.
 - **Fail**: a refused prune removes a file, a bot run prunes, a fresh conversation is pruned, or a delete removes the wrong conversation.
-- **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard refused a command with exit 3, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker.
+- **Skip**: only when node, git or the runtime dependencies are missing, when the recursion guard failed a run, which a drain or a chat send reports as a failed run and never as exit 3, or, for the external variant, when `pi` or its llmgateway login is missing, naming that blocker.
 
 ### Failure Triage
 

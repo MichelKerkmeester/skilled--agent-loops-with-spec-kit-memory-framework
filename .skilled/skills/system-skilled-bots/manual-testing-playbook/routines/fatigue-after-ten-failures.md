@@ -1,7 +1,7 @@
 ---
 title: "BOT-039 -- Ten consecutive failures fatigue a bot and one enable brings it back"
 description: "This scenario proves that ten consecutive failed runs set the `disabled` switch, record `fatiguedAt` and raise the fatigue item under the bot's own id, that a later run is refused `routine-fatigued`, and that `bots enable` answers the item, clears the record and restarts the count."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-039 -- Ten consecutive failures fatigue a bot and one enable brings it back
@@ -38,7 +38,7 @@ A bot that fails every minute forever is a bot that fills the state root with re
 
 - Prompt: `My bot keeps failing. Show me it stops after ten tries, then turn it back on and show me it runs again.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** This scenario writes its own three-line executor at `$W/bin/codex`, ahead of the shipped stub on PATH, because the shipped stub always succeeds. The stand-in reads the prompt from stdin, discards it and exits 1, so every dispatched run fails and no model is called.
 

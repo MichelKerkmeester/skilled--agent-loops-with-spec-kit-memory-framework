@@ -1,7 +1,7 @@
 ---
 title: "BOT-037 -- An until check sets completed only when it exits zero"
 description: "This scenario proves that a completed run runs `until_check`, that a non-zero check records `met: false` and leaves the bot enabled, that a zero check records `untilMetAt` and sets the `completed` switch, that a later run is refused `routine-completed`. It also proves that two malformed until blocks are refused by name and that an until with no check runs and never completes."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-037 -- An until check sets completed only when it exits zero
@@ -38,7 +38,7 @@ An outcome that never completes is a routine that runs forever, and an outcome t
 
 - Prompt: `My bot should stop once its summary exists. Run it until that happens, then show me it refuses to run again.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. The loop is three runs with no wait, so the whole scenario finishes in seconds.
 

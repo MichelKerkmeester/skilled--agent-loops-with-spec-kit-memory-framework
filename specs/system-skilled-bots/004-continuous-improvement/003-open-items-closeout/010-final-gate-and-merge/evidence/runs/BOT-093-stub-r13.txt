@@ -1,0 +1,44 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=stub EXECUTOR=stub bash /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/BOT-093-stub-r13/block.sh (tmux -L bp-BOT-093-stub-r13, detached)
+ENV:
+COLORTERM=truecolor
+EXECUTOR=stub
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-093-stub-r13,44727,0
+TMUX_PANE=%0
+VARIANT=stub
+_=/usr/bin/env
+---
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.SI3z8idrnh
+bots: warning: no installed schedule found for pb-reuse; only the run-layer switch applies. If a schedule should exist, check bots/config.json stateRoot and XDG_STATE_HOME
+bots: pb-reuse no longer disabled
+exit=0
+bots: enqueued rq-c0e224377ea30689c20cbe99f36357fe
+exit=0
+bots: rq-c0e224377ea30689c20cbe99f36357fe.json was already claimed when this pass began; it is not redispatched
+rq-c0e224377ea30689c20cbe99f36357fe quarantined: claim-orphaned
+exit=0
+rq-c0e224377ea30689c20cbe99f36357fe.json
+rq-c0e224377ea30689c20cbe99f36357fe.json.reason.json
+{
+  "name": "rq-c0e224377ea30689c20cbe99f36357fe.json",
+  "requestId": "rq-c0e224377ea30689c20cbe99f36357fe",
+  "reason": "claim-orphaned",
+  "detail": "pid 44809; lease side file pb-reuse.lock.run.json",
+  "quarantinedAt": "2026-12-07T07:07:51.615Z"
+}
+[executor-audit] child stdout 10 bytes, not echoed
+bots: pb-reuse run 20261207T070756Z-1352eaaa completed
+exit=0
+bots: pb-reuse refused before dispatch (lease-held): held by pid 44809
+exit=4
+/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/BOT-093-stub-r13/block.sh: line 42: 44809 Terminated: 15          sleep 600
+SCENARIO-DONE exit=0

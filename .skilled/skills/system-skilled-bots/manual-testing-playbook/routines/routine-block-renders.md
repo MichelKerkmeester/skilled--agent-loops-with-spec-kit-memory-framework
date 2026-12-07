@@ -1,7 +1,7 @@
 ---
 title: "BOT-035 -- A routine block renders on the routines verb and its conflicts are refused"
 description: "This scenario proves that `bots routines` and `bots routines --json` list every bot carrying a routine block with its what, its parsed start, its does, its until and its switch, and that a routine beside a trigger and a tell beside a delivery target are each refused by name."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-035 -- A routine block renders on the routines verb and its conflicts are refused
@@ -38,7 +38,7 @@ A routine is the one place a bot says when it runs and what done means, so a sec
 
 - Prompt: `Show me every routine in this repo with what it does and when it runs, then tell me why these two bots are rejected.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. The two conflicting bots are refused before dispatch, so no executor starts for them at all.
 

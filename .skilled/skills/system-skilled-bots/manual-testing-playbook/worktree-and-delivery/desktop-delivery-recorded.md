@@ -1,7 +1,7 @@
 ---
 title: "BOT-017 -- A desktop delivery target sends one notice and records it"
 description: "This scenario validates delivery for `BOT-017`. It focuses on a completed run sending one macOS desktop notice and recording that send as attempted."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-017 -- A desktop delivery target sends one notice and records it
@@ -40,7 +40,7 @@ Operators run the exact prompt and command sequence for `BOT-017` and confirm th
 
 - Prompt: `Have my bot pop up a desktop notice when it finishes, and show me it was sent.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. The notice itself is real: it goes through `osascript`.
 

@@ -1,7 +1,7 @@
 ---
 title: "BOT-044 -- The inbox pane answers with y and n and a closed input writes nothing"
 description: "This scenario proves that the inbox pane lists every open and expired item, that `y` writes `bots answer --scope once` and `n` writes `bots answer --scope deny` with no other key denying, and that a closed input while an item is selected writes no answer and leaves the item open."
-version: 1.0.6.0
+version: 1.0.7.0
 ---
 
 # BOT-044 -- The inbox pane answers with y and n and a closed input writes nothing
@@ -122,7 +122,7 @@ The whole `cargo test` output with its exit, the argv log path and its answer li
 
 1. `error: manifest path ... does not exist`: phase 003 has not landed. Read the crate list in the phase 003 spec.
 2. `no test target named answer_flow`: the test file is missing. Read the phase 003 file table.
-3. The test fails on the `y` case: the approve key writes another scope. Read the key map in `state.rs`.
+3. The test fails on the `y` case: the approve key writes another scope. Read the key map under `src/keys/`.
 4. The test fails on the `n` case: the deny key writes another scope. Read the same map and confirm `n` is the only denying key.
 5. The test fails on the closed-input case: the loop answers on end of input. Read the event source and confirm a closed input is one event that writes no effect.
 6. The item reads answered after the closed-input case: the fixture recorded an answer. Read the argv log and find the call.

@@ -1,7 +1,7 @@
 ---
 title: "BOT-040 -- Activity prints its rows under the seven ids in one fixed order"
 description: "This scenario proves that `bots activity` prints its run and item rows under the seven ids `needs_you`, `working`, `scheduled`, `done`, `stopped`, `failed` and `recurring` in that order, leaves out a group with no rows, and that `bots activity --json` prints the same groups with their titles and their ten-field rows."
-version: 1.0.3.1
+version: 1.0.4.0
 ---
 
 # BOT-040 -- Activity prints its rows under the seven ids in one fixed order
@@ -38,7 +38,7 @@ A screen that reorders its groups between runs is a screen the operator has to r
 
 - Prompt: `Show me everything my bots are doing, grouped, and in the same order every time.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. `STUB:decide=` makes it print the decision marker, and `STUB:exit=1` makes it exit non-zero.
 

@@ -1,7 +1,7 @@
 ---
 title: "BOT-082 -- Several chat turns, the history walk and the clear that keeps its line"
 description: "This scenario proves that three sends stack six messages under a climbing title and push the oldest line under the earlier marker, that Up in the empty composer recalls `three` then `two` and Down returns to `three`, that an edited recall sends as the new turn `three again`, that Ctrl+U clears a typed draft and the history keeps it as its newest line for Up to bring back, that the first page up from the window at rest ends on the line that window opened on and the second reaches the top of the conversation, that a Ctrl+J draft of two lines sends as one turn with its line feeds kept, and that the read after exit counts ten messages with the two-line text stored whole."
-version: 1.0.5.1
+version: 1.0.6.0
 ---
 
 # BOT-082 -- Several chat turns, the history walk and the clear that keeps its line
@@ -46,7 +46,7 @@ A conversation is more than one send, and a screen that only appends turns the s
 
 > **A send is fast.** The stub answers in well under a second, so the working line `⠋ pb-chat is working… 0s`, where the mark is one of `⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏` stepping every 250 ms, and the working word the pane's title adds stand for a frame at most. The landed rows, the title and the read are the pass; the working line is read from the frame that catches it.
 
-> **The notice row may speak.** `bots-ui` keeps the first stderr line of a send that exited 0 as that send's warning, and a chat dispatch echoes no executor stdout, so the row above the composer's rule may read `✗ [executor-audit] child stdout N bytes, not echoed · Enter send again` after a send that appended its two messages. The row reports an audit line and not a refusal, so it leaves the counts as they are, and a press of `Enter` there sends nothing while the draft is empty.
+> **The notice row stays empty.** A send that exits 0 still writes the executor's audit line, `[executor-audit] child stdout N bytes, not echoed`, to its own stderr, but `bots-ui` drops every audit note before it picks a warning, and on a send that exits 0 a notice may carry only the first line the bots CLI wrote itself, marked `bots: `, so a send that appended its two messages draws no notice row and leaves the counts as they are.
 
 ### Commands
 
@@ -288,7 +288,7 @@ Copy the first landed frame with the pane's title and the composer row. Copy the
 5. The walk recalls the wrong line or skips one: the history holds a line this scenario did not send, for example a line a paste left or an earlier run in the same world. Read `seed_history` and the pushes a send and a clear make; the world is throwaway, so rebuild it.
 6. `three again` lands as two turns, or the ninth text loses its line feed: the line feed did not reach the draft. Check the key the terminal sends for `Ctrl+J`, then read `wrap_draft` and `chat_text_lines` for the split the screen draws and `SendText` for the trim the send makes.
 7. The earlier marker never draws: the terminal is not 80 by 24, so the window holds more rows. Read `chat_window_rows` for the size the marker math needs and resize the terminal.
-8. The notice row reads `✗ [executor-audit] child stdout N bytes, not echoed · Enter send again` after a send that appended both messages: the send's own stderr line became its warning. Do not press `Enter` to send again, because the messages are already there and the empty draft sends nothing.
+8. The notice row reads `✗ [executor-audit] child stdout N bytes, not echoed · Enter send again` after a send that appended both messages: the screen picked an audit note as a warning, which it should drop. Do not press `Enter` to send again, because the messages are already there and the empty draft sends nothing, and report the row against `without_progress` in `src/cli/write.rs`.
 9. `bots: bot-unknown: pb-chat`: the checkout does not define the bot the config read names. Read `$W/checkout/bots/pb-chat/BOT.md` and the `exit=` of the enable step.
 
 ---

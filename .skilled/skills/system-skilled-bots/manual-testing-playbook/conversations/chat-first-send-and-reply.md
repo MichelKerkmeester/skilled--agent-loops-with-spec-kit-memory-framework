@@ -1,7 +1,7 @@
 ---
 title: "BOT-077 -- The first chat send draws the human turn, the working line and the reply"
 description: "This scenario proves that a first chat send from the composer draws the operator's turn `❯ hello there` with its sender line, the working line `⠋ pb-chat is working… 0s` while the send is out, the reply `• stub done` with `pb-chat · now` under the pane's title `pb-chat · hello there · 2 messages`, and that the transcript read after exit holds two messages, `human` then `bot`."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-077 -- The first chat send draws the human turn, the working line and the reply
@@ -122,7 +122,7 @@ pb-chat · hello there · 2 messages
 
 - Expected: `<account>` is the operator's own account name, the name `bots` records in the message's `by` key, so the line reads the login of whoever ran the screen and not a fixed word. The age reads `now` because a turn under a minute old never counts seconds.
 - Expected: a body this short keeps its newest rows at the bottom of the transcript, so these rows stand just above the composer rather than at the top of the pane.
-- Expected: watch the notice row, the row directly above the composer's top rule. `bots-ui` keeps the first stderr line of a send that exited 0 as that send's warning, and a chat dispatch echoes no executor stdout, so the row may read `✗ [executor-audit] child stdout 10 bytes, not echoed · Enter send again` after a send that appended both messages. Record which of the two states the run draws. The row reports an audit line and not a refusal, so it leaves the two messages and the count as they are, and a press of `Enter` there sends nothing because the draft is empty.
+- Expected: watch the notice row, the row directly above the composer's top rule. `bots-ui` drops the executor's audit note, `[executor-audit] child stdout 10 bytes, not echoed`, before it picks a warning, and on a send that exits 0 a notice may carry only a line the bots CLI wrote itself, marked `bots: `, so after a send that appended both messages the row stands empty and the two messages and the count stay as they are.
 
 ### Turn 3 -- the screen is left and the conversation is read
 

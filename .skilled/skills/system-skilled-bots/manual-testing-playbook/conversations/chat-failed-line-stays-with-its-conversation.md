@@ -1,7 +1,7 @@
 ---
 title: "BOT-089 -- A failed send's line returns only to the conversation it was sent from"
 description: "This scenario proves that a chat line whose run fails after the operator moved to another conversation of the same bot goes into no draft there, so the composer of conversation `side` still reads `❯   Message pb-chat` and the notice row names the failure, that `Up` there still recalls `❯ run the report` from the bot's history, and that both conversation files keep what each send appended."
-version: 1.0.0.1
+version: 1.0.1.0
 ---
 
 # BOT-089 -- A failed send's line returns only to the conversation it was sent from
@@ -150,7 +150,7 @@ Copy the frame right after the switch with the pane's title and the seeded line.
 
 1. `run the report` appears in the composer on `side`: the send's reply did not carry its conversation, so the line returned to the conversation on screen. Read `on_chat_sent` and `restore_failed_text` in `update/chat.rs`.
 2. The picker shows no `side` row: the conversation list had not landed. Close the picker with `Esc`, press `b` again and wait for the row.
-3. The notice row reads `exited 3`: the recursion guard refused the send because the screen ran inside an AI session or with an executor word in its environment. Start it from a plain terminal or a clean tmux session.
+3. The notice row reads `exited 1`: the recursion guard failed the chat send because the screen ran inside an AI session or with an executor word in its environment, and a chat send reports the guard as a failed run, never as exit 3. Start it from a plain terminal or a clean tmux session.
 4. The external run answers instead of failing: the model wrote its answer inside the four second budget. Lower `timeoutSeconds` to 2 and run again.
 5. `Enter` right after the typed line sends nothing: a driver that types faster than a person can have its `Enter` taken as part of a paste burst. A driver such as `tmux send-keys` waits a quarter second between the text and `Enter`.
 6. After the switch `Up` scrolls instead of recalling: choosing from the picker leaves the composer at rest, `❯ Enter to type`. Press `Enter` once to focus it, as Turn 3 says.

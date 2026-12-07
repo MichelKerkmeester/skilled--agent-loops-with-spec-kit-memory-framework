@@ -1,7 +1,7 @@
 ---
 title: "BOT-038 -- A cron under fifteen minutes is refused by the checker and by the install"
 description: "This scenario proves that a cron start whose shortest period is under 900 seconds is refused by the checker with `routine-floor-15-minutes` and by the schedule installer's preflight, that a fifteen-minute cron is accepted and that a fourteen-minute cron is refused."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-038 -- A cron under fifteen minutes is refused by the checker and by the install
@@ -38,7 +38,7 @@ A bot on a five-minute cron spends the operator's quota faster than they can rea
 
 - Prompt: `Show me the shortest schedule my bot is allowed to have, and that anything faster is rejected before it is installed.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. Keep those words out of bot ids, temp paths and arguments, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` and `sbots` put the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. Every bot here is refused or installed before a run is dispatched, so no executor starts.
 

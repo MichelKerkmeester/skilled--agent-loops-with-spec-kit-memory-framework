@@ -1,0 +1,71 @@
+LAUNCH: env -i HOME PATH TERM LLMGATEWAY_API_KEY=<redacted> VARIANT=external EXECUTOR=pi bash /Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate/.skilled/skills/.state/vibe-runs/010-runs/work/BOT-182-external-r13/block.sh (tmux -L bp-BOT-182-external-r13, detached)
+ENV:
+COLORTERM=truecolor
+EXECUTOR=pi
+HOME=/Users/michelkerkmeester
+LLMGATEWAY_API_KEY=<redacted>
+OLDPWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+PATH=/Users/michelkerkmeester/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/michelkerkmeester/.local/bin:/Applications/Orca.app/Contents/Resources/bin:/Users/michelkerkmeester/Library/Python/3.9/bin:/Users/michelkerkmeester/.antigravity/antigravity/bin:/Users/michelkerkmeester/bin:/Users/michelkerkmeester/.bun/bin:/Users/michelkerkmeester/.cargo/bin:/Users/michelkerkmeester/.lmstudio/bin:/Users/michelkerkmeester/.nvm/versions/node/v26.13.0/bin:/Users/michelkerkmeester/.volta/bin:/Users/michelkerkmeester/.asdf/shims:/Users/michelkerkmeester/.fnm/aliases/default/bin:/Users/michelkerkmeester/.local/share/mise/shims:/Users/michelkerkmeester/Library/pnpm:/Users/michelkerkmeester/.yarn/bin:/opt/homebrew/sbin:/usr/local/sbin:/nix/var/nix/profiles/default/bin:/Users/michelkerkmeester/.nix-profile/bin:/Users/michelkerkmeester/.opencode/bin:/Users/michelkerkmeester/.vite-plus/bin:/Users/michelkerkmeester/.grok/bin
+PWD=/Users/michelkerkmeester/worktrees/public/656-openbot-closeout-crate
+SHELL=/bin/zsh
+SHLVL=1
+TERM=tmux-256color
+TERM_PROGRAM=tmux
+TERM_PROGRAM_VERSION=3.8
+TMUX=/private/tmp/tmux-501/bp-BOT-182-external-r13,59665,0
+TMUX_PANE=%0
+VARIANT=external
+_=/usr/bin/env
+---
+variant: external
+Darwin
+/usr/bin/expect
+expect: exit=0
+world: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.QPYydLrmc2
+contract: 1
+target: aarch64-apple-darwin
+wrote /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.QPYydLrmc2/rel/bots-ui-manifest.json for aarch64-apple-darwin
+manifest: exit=0
+gh without a stand-in: none
+  download /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.QPYydLrmc2/rel/bots-ui-manifest.json and /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.QPYydLrmc2/rel/bots-ui-aarch64-apple-darwin
+  check its SHA-256 against the manifest and its contract against 1
+  check its build attestation with gh attestation verify --repo MichelKerkmeester/skilled-agent-harness_spec-driven-loops --signer-workflow MichelKerkmeester/skilled-agent-harness_spec-driven-loops/.github/workflows/bots-ui-release.yml --source-ref refs/heads/main
+  install it at /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.QPYydLrmc2/skilled/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui
+bots: bots-ui 0.1.0 (contract 1, aarch64-apple-darwin) verified sha256 fa0cce8ab923e5f9befab6c4772a21ac3c46c2f1eb5b9bb7ec913c321b8fa0cb, installed at /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.QPYydLrmc2/skilled/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui
+exit=0
+gh called with: attestation verify <private copy>/bots-ui-aarch64-apple-darwin --repo MichelKerkmeester/skilled-agent-harness_spec-driven-loops --signer-workflow MichelKerkmeester/skilled-agent-harness_spec-driven-loops/.github/workflows/bots-ui-release.yml --source-ref refs/heads/main
+installed: bots-ui 0.1.0 contract 1
+  download /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.QPYydLrmc2/rel2/bots-ui-manifest.json and /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.QPYydLrmc2/rel2/bots-ui-aarch64-apple-darwin
+  check its SHA-256 against the manifest and its contract against 1
+  check its build attestation with gh attestation verify --repo MichelKerkmeester/skilled-agent-harness_spec-driven-loops --signer-workflow MichelKerkmeester/skilled-agent-harness_spec-driven-loops/.github/workflows/bots-ui-release.yml --source-ref refs/heads/main
+  install it at /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.QPYydLrmc2/skilled2/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui
+bots: ui-checksum-mismatch: aarch64-apple-darwin hashes to 5e0808d1d79f056ee1df4d205293afbb1be68b6e4c01422576fa3d7140af2d19, the manifest says fa0cce8ab923e5f9befab6c4772a21ac3c46c2f1eb5b9bb7ec913c321b8fa0cb; nothing installed
+exit=4
+skilled2 target: absent
+gh calls so far: 1
+  download /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.QPYydLrmc2/rel/bots-ui-manifest.json and /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.QPYydLrmc2/rel/bots-ui-aarch64-apple-darwin
+  check its SHA-256 against the manifest and its contract against 1
+  check its build attestation with gh attestation verify --repo MichelKerkmeester/skilled-agent-harness_spec-driven-loops --signer-workflow MichelKerkmeester/skilled-agent-harness_spec-driven-loops/.github/workflows/bots-ui-release.yml --source-ref refs/heads/main
+  install it at /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.QPYydLrmc2/skilled3/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui
+bots: ui-attestation-failed: gh attestation verify did not verify the binary against MichelKerkmeester/skilled-agent-harness_spec-driven-loops/.github/workflows/bots-ui-release.yml: X Failed to verify: no attestations matched the signer workflow; nothing installed
+exit=4
+skilled3 target: absent
+  download /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.QPYydLrmc2/rel/bots-ui-manifest.json and /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.QPYydLrmc2/rel/bots-ui-aarch64-apple-darwin
+  check its SHA-256 against the manifest and its contract against 1
+  check its build attestation with gh attestation verify --repo MichelKerkmeester/skilled-agent-harness_spec-driven-loops --signer-workflow MichelKerkmeester/skilled-agent-harness_spec-driven-loops/.github/workflows/bots-ui-release.yml --source-ref refs/heads/main
+  install it at /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.QPYydLrmc2/skilled4/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui
+bots: ui-attestation-unavailable: gh is not on PATH, so the build attestation cannot be checked; install the GitHub CLI and sign in with gh auth login; nothing installed
+exit=4
+skilled4 target: absent
+bots: ui-download-needs-terminal: run bots ui --download at a terminal, where you can type yes; nothing downloaded
+no terminal: exit=4
+/Users/michelkerkmeester/.local/bin/pi
+pi: exit=0
+1
+models: exit=0
+[executor-audit] child stdout 6 bytes, not echoed
+Warning: No project session found with id '494ebe59-b386-49b2-a570-a5ccb2d0c829'; creating a new session with that id.
+Warning: No models match pattern "opencode-go/hy4-flash-free"
+bots: pb-ui run 20261207T072021Z-f30897de completed
+run: exit=0
+SCENARIO-DONE exit=0

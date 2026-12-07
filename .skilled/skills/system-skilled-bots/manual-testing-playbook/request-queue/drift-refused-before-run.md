@@ -1,7 +1,7 @@
 ---
 title: "BOT-024 -- A request for a bot whose BOT.md changed after approval is quarantined, not run"
 description: "This scenario validates the request queue for `BOT-024`. It focuses on the drain refusing a queued run whose definition changed since the operator approved it, and on a fresh approval letting the next request run."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-024 -- A request for a bot whose BOT.md changed after approval is quarantined, not run
@@ -40,7 +40,7 @@ Operators run the exact prompt and command sequence for `BOT-024` and confirm th
 
 - Prompt: `Someone edited my bot's definition. Make sure a queued run does not use the change until I have approved it.`
 
-> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and refuses with exit 3 on a match. The drain dispatches the queued run, so this applies to it. Keep those words out of bot ids, temp paths, sources, event ids and the edited body, and start the commands from a plain terminal, not from inside an AI runtime session.
+> **Recursion guard.** The command line of `bots run` and `bots drain` must never contain an executor word: `claude`, `codex`, `opencode` or `vibe`. The runner's recursion guard reads the command lines of every ancestor process and fails the run on a match; `bots run` reports that with exit 3, while `bots drain` and `bots chat` report it as a failed run and never exit 3. The drain dispatches the queued run, so this applies to it. Keep those words out of bot ids, temp paths, sources, event ids and the edited body, and start the commands from a plain terminal, not from inside an AI runtime session.
 
 > **Executor stand-in.** `pbots` puts the shipped test executor first on PATH, so `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. It must not run for the first request.
 

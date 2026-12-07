@@ -306,3 +306,76 @@ The component index says every picture is a gallery render, and `assets/screensh
 **How to roll back**: `git checkout <base> -- .skilled/skills/system-skilled-bots/assets/screenshots/components/desktop/banner.png` and restore the row.
 <!-- /ANCHOR:adr-003-impl -->
 <!-- /ANCHOR:adr-003 -->
+
+---
+
+<!-- ANCHOR:adr-004 -->
+## ADR-004: AC-001 closes by waiver after eleven alignment runs, under operator ruling Q180
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-07 |
+| **Deciders** | The operator (Q180 in the parent decision record), recorded by the coordinator |
+
+---
+
+<!-- ANCHOR:adr-004-context -->
+### Context
+
+AC-001 asks for a rerun of `/local-doc-alignment system-skilled-bots` whose report lists no open finding. The topic covers 354 docs, and each run splits them into three lanes afresh, so each run reads a different sample closely. Eleven runs found 33, 24, 13, 9, none read, 33, 18, 9, 9, 99 and 36 findings. Run 5 hit the provider's daily cap and read no doc. Run 10's 99 came mostly from one wrong sentence copied into 82 scenarios, which its critic swept as one class. Every finding of every run was fixed after its cited code was read.
+
+### Constraints
+
+- Q180: "Two more rounds, then waive": runs 10 and 11 were those rounds, so the row closes on a clean run or by waiver.
+<!-- /ANCHOR:adr-004-context -->
+
+---
+
+<!-- ANCHOR:adr-004-decision -->
+### Decision
+
+**We chose**: to waive AC-001 after run 11, which found 36 findings, all fixed.
+
+**How it works**: the row reads Waived and names this record. The fixes of runs 10 and 11 are committed (`6196ab64be3`, `7f740f39556`), the playbook validator prints `violations=0 warnings=0` after each, and every variant of each scenario file the fixes touched was rerun on an external executor.
+<!-- /ANCHOR:adr-004-decision -->
+
+---
+
+<!-- ANCHOR:adr-004-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Waive after run 11, per Q180** | Follows the ruling; every finding found is fixed | A later run will likely find more drift in docs no lane read closely | 8/10 |
+| Iterate until a clean run | Meets the row as written | The operator declined it in Q180; counts do not fall to zero with a fresh sample each run | 3/10 |
+<!-- /ANCHOR:adr-004-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-004-consequences -->
+### Consequences
+
+**What it costs**:
+- Run 11's critic listed 77 docs no lane read, mostly fixture `BOT.md` files and crate subfolder READMEs, and about 30 screen scenario skip lines it did not judge. They may still drift from the code.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A doc still states something the code does not do | L | The topic stays in `topics.json`, so any later run of the command reads it again |
+<!-- /ANCHOR:adr-004-consequences -->
+
+---
+
+<!-- ANCHOR:adr-004-impl -->
+### Implementation
+
+**What changes**:
+- `acceptance-criteria.md` AC-001 reads Waived with this record in its Waiver cell.
+
+**How to roll back**: set the row back to Unmet and run the command again.
+<!-- /ANCHOR:adr-004-impl -->
+<!-- /ANCHOR:adr-004 -->
