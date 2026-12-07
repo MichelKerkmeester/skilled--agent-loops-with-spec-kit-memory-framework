@@ -277,10 +277,30 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       │   hello · 4 messages
-  [H]●│   ▎ what changed on main since yesterday?
-   D ●│     ada → hello · 11m ago
+  [H]●│
+   D ●│
    N ✗│
-   A  │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+   A  │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │   ▎ what changed on main since yesterday?
+      │     ada → hello · 11m ago
+      │
+      │   ● Three merges: the lint fix, the changelog and the CI cache bump.
       │     hello · 10m ago
       │
       │   ▎ @digest summarize the open review threads
@@ -288,26 +308,6 @@ Each section names the state, then draws it at 80x24 and at 120x40.
       │
       │   ● Two threads wait on you: the release notes and the cache key.
       │     digest · 9m ago
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
       │
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
       │   │ ❯ Enter to type                                                                                         │
@@ -353,10 +353,30 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       │   hello · 4 messages
-  [H]●│   ▎ what changed on main since yesterday?
-   D ●│     ada → hello · 11m ago
+  [H]●│
+   D ●│
    N ✗│
-   A  │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+   A  │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │   ▎ what changed on main since yesterday?
+      │     ada → hello · 11m ago
+      │
+      │   ● Three merges: the lint fix, the changelog and the CI cache bump.
       │     hello · 10m ago
       │
       │   ▎ @digest summarize the open review threads
@@ -364,26 +384,6 @@ Each section names the state, then draws it at 80x24 and at 120x40.
       │
       │   ● Two threads wait on you: the release notes and the cache key.
       │     digest · 9m ago
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
       │
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
       │   │ ❯ is the release ready?                                                                                 │
@@ -429,10 +429,25 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       │   hello · 5 messages · working
-  [H]●│   ▎ what changed on main since yesterday?
-   D ●│     ada → hello · 11m ago
+  [H]●│
+   D ●│
    N ✗│
-   A  │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+   A  │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │   ▎ what changed on main since yesterday?
+      │     ada → hello · 11m ago
+      │
+      │   ● Three merges: the lint fix, the changelog and the CI cache bump.
       │     hello · 10m ago
       │
       │   ▎ @digest summarize the open review threads
@@ -445,21 +460,6 @@ Each section names the state, then draws it at 80x24 and at 120x40.
       │     ada → hello · 2m ago
       │
       │   ⠦ hello is working… 3s
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
       │
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
       │   │ ❯                                                                                                       │
@@ -505,10 +505,24 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       │   hello · 6 messages
-  [H]●│   ▎ what changed on main since yesterday?
-   D ●│     ada → hello · 11m ago
+  [H]●│
+   D ●│
    N ✗│
-   A  │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+   A  │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │   ▎ what changed on main since yesterday?
+      │     ada → hello · 11m ago
+      │
+      │   ● Three merges: the lint fix, the changelog and the CI cache bump.
       │     hello · 10m ago
       │
       │   ▎ @digest summarize the open review threads
@@ -522,20 +536,6 @@ Each section names the state, then draws it at 80x24 and at 120x40.
       │
       │   ● Yes. CI is green and the changelog is merged.
       │     hello · now
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
       │
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
       │   │ ❯ Enter to type                                                                                         │
@@ -581,10 +581,24 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       │   hello · 6 messages
-  [H]●│   ▎ what changed on main since yesterday?
-   D ●│     ada → hello · 11m ago
+  [H]●│
+   D ●│
    N ✗│
-   A  │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+   A  │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │   ▎ what changed on main since yesterday?
+      │     ada → hello · 11m ago
+      │
+      │   ● Three merges: the lint fix, the changelog and the CI cache bump.
       │     hello · 10m ago
       │
       │   ▎ @digest summarize the open review threads
@@ -598,20 +612,6 @@ Each section names the state, then draws it at 80x24 and at 120x40.
       │
       │   ● needs you: Ship the release? (item 20261125T211204Z-7c1e9a40)
       │     hello · 1m ago
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
       │
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
       │   │ ❯ Enter to type                                                                                         │
@@ -657,10 +657,23 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       │   hello · 6 messages
-  [H]●│   ▎ what changed on main since yesterday?
-   D ●│     ada → hello · 11m ago
+  [H]●│
+   D ●│
    N ✗│
-   A  │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+   A  │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │   ▎ what changed on main since yesterday?
+      │     ada → hello · 11m ago
+      │
+      │   ● Three merges: the lint fix, the changelog and the CI cache bump.
       │     hello · 10m ago
       │
       │   ▎ @digest summarize the open review threads
@@ -674,19 +687,6 @@ Each section names the state, then draws it at 80x24 and at 120x40.
       │
       │   ✗ failed: executor exited 1
       │     hello · 1m ago
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
       │
       │   ✗ bots: chat --message exited 1: executor exited 1 · Enter type
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -733,10 +733,24 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       │   hello · 6 messages
-  [H]●│   ▎ what changed on main since yesterday?
-   D ●│     ada → hello · 11m ago
+  [H]●│
+   D ●│
    N ✗│
-   A  │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+   A  │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │   ▎ what changed on main since yesterday?
+      │     ada → hello · 11m ago
+      │
+      │   ● Three merges: the lint fix, the changelog and the CI cache bump.
       │     hello · 10m ago
       │
       │   ▎ @digest summarize the open review threads
@@ -750,20 +764,6 @@ Each section names the state, then draws it at 80x24 and at 120x40.
       │
       │   ● It is [redacted: release-token], kept in the vault.
       │     hello · now
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
       │
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
       │   │ ❯ Enter to type                                                                                         │
@@ -809,10 +809,27 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       │   hello · 5 messages
-  [H]●│   ▎ what changed on main since yesterday?
-   D ●│     ada → hello · 11m ago
+  [H]●│
+   D ●│
    N ✗│
-   A  │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+   A  │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │   ▎ what changed on main since yesterday?
+      │     ada → hello · 11m ago
+      │
+      │   ● Three merges: the lint fix, the changelog and the CI cache bump.
       │     hello · 10m ago
       │
       │   ▎ @digest summarize the open review threads
@@ -823,23 +840,6 @@ Each section names the state, then draws it at 80x24 and at 120x40.
       │
       │   ▎ is the release ready?
       │     ada → hello · 2m ago · no reply yet
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
       │
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
       │   │ ❯ Enter to type                                                                                         │
@@ -885,10 +885,27 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       │   hello · 4 messages · stale 2m
-  [H]●│   ▎ what changed on main since yesterday?
-   D ●│     ada → hello · 11m ago
+  [H]●│
+   D ●│
    N ✗│
-   A  │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+   A  │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │   ▎ what changed on main since yesterday?
+      │     ada → hello · 11m ago
+      │
+      │   ● Three merges: the lint fix, the changelog and the CI cache bump.
       │     hello · 10m ago
       │
       │   ▎ @digest summarize the open review threads
@@ -898,23 +915,6 @@ Each section names the state, then draws it at 80x24 and at 120x40.
       │     digest · 9m ago
       │
       │     Messages from the last successful read stay on screen.
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
       │
       │   ✗ bots: chat --transcript --json exited 1: conversation file unreadable · r retry
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮

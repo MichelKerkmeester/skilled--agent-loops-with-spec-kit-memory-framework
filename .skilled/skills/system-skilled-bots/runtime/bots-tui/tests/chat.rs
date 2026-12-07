@@ -122,9 +122,14 @@ fn composer_at(state: &State, look: &Look) -> Composer {
         .expect("the pane keeps a composer")
 }
 
-/// A conversation of ten short turns, so a desktop window has more lines than it can draw.
+/// A conversation of ten short turns.
 fn ten_turns() -> Transcript {
-    let messages = (1..=10)
+    short_turns(10)
+}
+
+/// A conversation of `count` short turns, so a test can pick a length that fills its window.
+fn short_turns(count: usize) -> Transcript {
+    let messages = (1..=count)
         .map(|index| {
             let role = if index % 2 == 1 {
                 Role::Human
@@ -371,11 +376,11 @@ fn vr_09_folded_ask_draws_from_28_body_rows() {
     );
 }
 
-/// A desktop body reads from the first row inside the pane's rule, while a narrow or a short body
-/// keeps its newest turn above the composer. A window that fills up on a desktop keeps that same
-/// bottom edge, so the next turn lands where the reader is already looking rather than below it.
+/// Every body keeps its newest turn above the input, a desktop one as much as a phone one, so the
+/// conversation meets the place the reader types and the air stands above the first turn. A window
+/// that fills up keeps that same bottom edge.
 #[test]
-fn vr_09_transcript_starts_at_the_top_on_a_desktop() {
+fn vr_09_newest_turn_meets_the_input_at_every_size() {
     let caption_of = |frame: &[String]| {
         frame
             .iter()
@@ -383,26 +388,7 @@ fn vr_09_transcript_starts_at_the_top_on_a_desktop() {
             .expect("the caption is drawn")
     };
 
-    let state = chat_state_at(140, 40, fresh_transcript());
-    let drawn = draw_frame(&state, 140, 40);
-    let caption = caption_of(&drawn);
-    // The caption is the pane's title on its top rule, and the first turn stands on the first
-    // row inside the rule.
-    assert_eq!(caption, 1, "the caption is not on the pane's top rule");
-    assert!(
-        pane_row(&state, &drawn, caption + 1)
-            .trim_start()
-            .starts_with("\u{258e} what changed on main since yesterday?"),
-        "the first turn is not the first row inside the rule: {:?}",
-        drawn[caption + 1]
-    );
-    assert_eq!(
-        pane_row(&state, &drawn, newest_turn_row(&state, &drawn)).trim(),
-        format!("{} \u{b7} now", support::HELLO),
-        "the newest facts line is not the last turn row the pane drew"
-    );
-
-    for (cols, rows) in [(80u16, 24u16), (46u16, 36u16)] {
+    for (cols, rows) in [(140u16, 40u16), (80u16, 24u16), (46u16, 36u16)] {
         let state = chat_state_at(cols, rows, fresh_transcript());
         let drawn = draw_frame(&state, cols, rows);
         let caption = caption_of(&drawn);
@@ -414,17 +400,12 @@ fn vr_09_transcript_starts_at_the_top_on_a_desktop() {
         assert_eq!(
             pane_row(&state, &drawn, newest_turn_row(&state, &drawn)).trim(),
             format!("{} \u{b7} now", support::HELLO),
-            "the newest facts line is not the last row above the composer at {cols}x{rows}"
+            "the newest facts line is not the last turn row at {cols}x{rows}"
         );
     }
 
-    let state = chat_state_at(140, 40, ten_turns());
+    let state = chat_state_at(140, 40, short_turns(14));
     let drawn = draw_frame(&state, 140, 40);
-    let caption = caption_of(&drawn);
-    assert!(
-        !pane_row(&state, &drawn, caption + 1).is_empty(),
-        "a window that fills up leaves the first row inside the rule blank"
-    );
     assert_eq!(
         pane_row(&state, &drawn, newest_turn_row(&state, &drawn)).trim(),
         format!("{} \u{b7} now", support::HELLO),

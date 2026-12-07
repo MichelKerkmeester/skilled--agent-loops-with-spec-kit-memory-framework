@@ -2009,7 +2009,7 @@ mod tests {
         );
         assert_eq!(
             look.fill(Surface::Selection),
-            Some(Color::Rgb(0x3a, 0x3a, 0x3a)),
+            Some(Color::Rgb(0x4e, 0x4e, 0x4e)),
             "the fixed selection grey"
         );
     }

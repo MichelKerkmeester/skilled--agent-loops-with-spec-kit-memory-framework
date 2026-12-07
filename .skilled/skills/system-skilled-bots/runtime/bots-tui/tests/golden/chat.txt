@@ -1280,10 +1280,30 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
 === Chat, loaded 120x40 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       │   hello · 4 messages
-  [H]●│   ▎ what changed on main since yesterday?
-   D ●│     ada → hello · 11m ago
+  [H]●│
+   D ●│
    N ✗│
-   A  │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+   A  │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │   ▎ what changed on main since yesterday?
+      │     ada → hello · 11m ago
+      │
+      │   ● Three merges: the lint fix, the changelog and the CI cache bump.
       │     hello · 10m ago
       │
       │   ▎ @digest summarize the open review threads
@@ -1291,26 +1311,6 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
       │
       │   ● Two threads wait on you: the release notes and the cache key.
       │     digest · 9m ago
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
       │
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
       │   │ ❯ Enter to type                                                                                         │
@@ -1335,24 +1335,18 @@ style 1:10-27 fg=LightBlue bg=Reset mod=BOLD
 style 2:2-4 fg=Reset bg=Reset mod=BOLD
 style 2:5-5 fg=Yellow bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
-style 2:10-11 fg=LightBlue bg=Reset mod=NONE
 style 3:5-5 fg=Yellow bg=Reset mod=BOLD
 style 3:6-6 fg=Reset bg=Reset mod=DIM
-style 3:10-32 fg=Reset bg=Reset mod=DIM
 style 4:5-5 fg=Red bg=Reset mod=NONE
 style 4:6-6 fg=Reset bg=Reset mod=DIM
 style 5:6-6 fg=Reset bg=Reset mod=DIM
 style 6:6-6 fg=Reset bg=Reset mod=DIM
-style 6:10-26 fg=Reset bg=Reset mod=DIM
 style 7:6-6 fg=Reset bg=Reset mod=DIM
 style 8:6-6 fg=Reset bg=Reset mod=DIM
-style 8:10-11 fg=LightBlue bg=Reset mod=NONE
 style 9:6-6 fg=Reset bg=Reset mod=DIM
-style 9:10-32 fg=Reset bg=Reset mod=DIM
 style 10:6-6 fg=Reset bg=Reset mod=DIM
 style 11:6-6 fg=Reset bg=Reset mod=DIM
 style 12:6-6 fg=Reset bg=Reset mod=DIM
-style 12:10-26 fg=Reset bg=Reset mod=DIM
 style 13:6-6 fg=Reset bg=Reset mod=DIM
 style 14:6-6 fg=Reset bg=Reset mod=DIM
 style 15:6-6 fg=Reset bg=Reset mod=DIM
@@ -1363,16 +1357,22 @@ style 19:6-6 fg=Reset bg=Reset mod=DIM
 style 20:6-6 fg=Reset bg=Reset mod=DIM
 style 21:6-6 fg=Reset bg=Reset mod=DIM
 style 22:6-6 fg=Reset bg=Reset mod=DIM
+style 22:10-11 fg=LightBlue bg=Reset mod=NONE
 style 23:6-6 fg=Reset bg=Reset mod=DIM
+style 23:10-32 fg=Reset bg=Reset mod=DIM
 style 24:6-6 fg=Reset bg=Reset mod=DIM
 style 25:6-6 fg=Reset bg=Reset mod=DIM
 style 26:6-6 fg=Reset bg=Reset mod=DIM
+style 26:10-26 fg=Reset bg=Reset mod=DIM
 style 27:6-6 fg=Reset bg=Reset mod=DIM
 style 28:6-6 fg=Reset bg=Reset mod=DIM
+style 28:10-11 fg=LightBlue bg=Reset mod=NONE
 style 29:6-6 fg=Reset bg=Reset mod=DIM
+style 29:10-32 fg=Reset bg=Reset mod=DIM
 style 30:6-6 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
 style 32:6-6 fg=Reset bg=Reset mod=DIM
+style 32:10-26 fg=Reset bg=Reset mod=DIM
 style 33:6-6 fg=Reset bg=Reset mod=DIM
 style 34:6-6 fg=Reset bg=Reset mod=DIM
 style 34:10-11 fg=LightBlue bg=Reset mod=NONE
@@ -1561,10 +1561,30 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
 === Chat, loaded 120x40 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       │   hello · 4 messages
-  [H]●│   ▎ what changed on main since yesterday?
-   D ●│     ada → hello · 11m ago
+  [H]●│
+   D ●│
    N ✗│
-   A  │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+   A  │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │   ▎ what changed on main since yesterday?
+      │     ada → hello · 11m ago
+      │
+      │   ● Three merges: the lint fix, the changelog and the CI cache bump.
       │     hello · 10m ago
       │
       │   ▎ @digest summarize the open review threads
@@ -1572,26 +1592,6 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
       │
       │   ● Two threads wait on you: the release notes and the cache key.
       │     digest · 9m ago
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
       │
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
       │   │ ❯ Enter to type                                                                                         │
@@ -1617,19 +1617,15 @@ style 2:2-5 fg=Reset bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
 style 3:5-5 fg=Reset bg=Reset mod=BOLD
 style 3:6-6 fg=Reset bg=Reset mod=DIM
-style 3:10-32 fg=Reset bg=Reset mod=DIM
 style 4:6-6 fg=Reset bg=Reset mod=DIM
 style 5:6-6 fg=Reset bg=Reset mod=DIM
 style 6:6-6 fg=Reset bg=Reset mod=DIM
-style 6:10-26 fg=Reset bg=Reset mod=DIM
 style 7:6-6 fg=Reset bg=Reset mod=DIM
 style 8:6-6 fg=Reset bg=Reset mod=DIM
 style 9:6-6 fg=Reset bg=Reset mod=DIM
-style 9:10-32 fg=Reset bg=Reset mod=DIM
 style 10:6-6 fg=Reset bg=Reset mod=DIM
 style 11:6-6 fg=Reset bg=Reset mod=DIM
 style 12:6-6 fg=Reset bg=Reset mod=DIM
-style 12:10-26 fg=Reset bg=Reset mod=DIM
 style 13:6-6 fg=Reset bg=Reset mod=DIM
 style 14:6-6 fg=Reset bg=Reset mod=DIM
 style 15:6-6 fg=Reset bg=Reset mod=DIM
@@ -1641,15 +1637,19 @@ style 20:6-6 fg=Reset bg=Reset mod=DIM
 style 21:6-6 fg=Reset bg=Reset mod=DIM
 style 22:6-6 fg=Reset bg=Reset mod=DIM
 style 23:6-6 fg=Reset bg=Reset mod=DIM
+style 23:10-32 fg=Reset bg=Reset mod=DIM
 style 24:6-6 fg=Reset bg=Reset mod=DIM
 style 25:6-6 fg=Reset bg=Reset mod=DIM
 style 26:6-6 fg=Reset bg=Reset mod=DIM
+style 26:10-26 fg=Reset bg=Reset mod=DIM
 style 27:6-6 fg=Reset bg=Reset mod=DIM
 style 28:6-6 fg=Reset bg=Reset mod=DIM
 style 29:6-6 fg=Reset bg=Reset mod=DIM
+style 29:10-32 fg=Reset bg=Reset mod=DIM
 style 30:6-6 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
 style 32:6-6 fg=Reset bg=Reset mod=DIM
+style 32:10-26 fg=Reset bg=Reset mod=DIM
 style 33:6-6 fg=Reset bg=Reset mod=DIM
 style 34:6-6 fg=Reset bg=Reset mod=DIM
 style 34:12-18 fg=Reset bg=Reset mod=BOLD
@@ -1680,10 +1680,30 @@ style 39:88-92 fg=Reset bg=Reset mod=DIM
 === Chat, loaded 120x40 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       |   hello - 4 messages
-  [H]!|   | what changed on main since yesterday?
-   D !|     ada > hello - 11m ago
+  [H]!|
+   D !|
    N x|
-   A  |   + Three merges: the lint fix, the changelog and the CI cache bump.
+   A  |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |   | what changed on main since yesterday?
+      |     ada > hello - 11m ago
+      |
+      |   + Three merges: the lint fix, the changelog and the CI cache bump.
       |     hello - 10m ago
       |
       |   | @digest summarize the open review threads
@@ -1691,26 +1711,6 @@ style 39:88-92 fg=Reset bg=Reset mod=DIM
       |
       |   + Two threads wait on you: the release notes and the cache key.
       |     digest - 9m ago
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
       |
       |   +- hello -------------------------------------------------------------------------------------------------+
       |   | > Enter to type                                                                                         |
@@ -1735,24 +1735,18 @@ style 1:10-27 fg=LightBlue bg=Reset mod=BOLD
 style 2:2-4 fg=Reset bg=Reset mod=BOLD
 style 2:5-5 fg=Yellow bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
-style 2:10-11 fg=LightBlue bg=Reset mod=NONE
 style 3:5-5 fg=Yellow bg=Reset mod=BOLD
 style 3:6-6 fg=Reset bg=Reset mod=DIM
-style 3:10-32 fg=Reset bg=Reset mod=DIM
 style 4:5-5 fg=Red bg=Reset mod=NONE
 style 4:6-6 fg=Reset bg=Reset mod=DIM
 style 5:6-6 fg=Reset bg=Reset mod=DIM
 style 6:6-6 fg=Reset bg=Reset mod=DIM
-style 6:10-26 fg=Reset bg=Reset mod=DIM
 style 7:6-6 fg=Reset bg=Reset mod=DIM
 style 8:6-6 fg=Reset bg=Reset mod=DIM
-style 8:10-11 fg=LightBlue bg=Reset mod=NONE
 style 9:6-6 fg=Reset bg=Reset mod=DIM
-style 9:10-32 fg=Reset bg=Reset mod=DIM
 style 10:6-6 fg=Reset bg=Reset mod=DIM
 style 11:6-6 fg=Reset bg=Reset mod=DIM
 style 12:6-6 fg=Reset bg=Reset mod=DIM
-style 12:10-26 fg=Reset bg=Reset mod=DIM
 style 13:6-6 fg=Reset bg=Reset mod=DIM
 style 14:6-6 fg=Reset bg=Reset mod=DIM
 style 15:6-6 fg=Reset bg=Reset mod=DIM
@@ -1763,16 +1757,22 @@ style 19:6-6 fg=Reset bg=Reset mod=DIM
 style 20:6-6 fg=Reset bg=Reset mod=DIM
 style 21:6-6 fg=Reset bg=Reset mod=DIM
 style 22:6-6 fg=Reset bg=Reset mod=DIM
+style 22:10-11 fg=LightBlue bg=Reset mod=NONE
 style 23:6-6 fg=Reset bg=Reset mod=DIM
+style 23:10-32 fg=Reset bg=Reset mod=DIM
 style 24:6-6 fg=Reset bg=Reset mod=DIM
 style 25:6-6 fg=Reset bg=Reset mod=DIM
 style 26:6-6 fg=Reset bg=Reset mod=DIM
+style 26:10-26 fg=Reset bg=Reset mod=DIM
 style 27:6-6 fg=Reset bg=Reset mod=DIM
 style 28:6-6 fg=Reset bg=Reset mod=DIM
+style 28:10-11 fg=LightBlue bg=Reset mod=NONE
 style 29:6-6 fg=Reset bg=Reset mod=DIM
+style 29:10-32 fg=Reset bg=Reset mod=DIM
 style 30:6-6 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
 style 32:6-6 fg=Reset bg=Reset mod=DIM
+style 32:10-26 fg=Reset bg=Reset mod=DIM
 style 33:6-6 fg=Reset bg=Reset mod=DIM
 style 34:6-6 fg=Reset bg=Reset mod=DIM
 style 34:10-11 fg=LightBlue bg=Reset mod=NONE
@@ -1871,10 +1871,30 @@ cursor 7,19
 === Chat, composing 120x40 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       │   hello · 4 messages
-  [H]●│   ▎ what changed on main since yesterday?
-   D ●│     ada → hello · 11m ago
+  [H]●│
+   D ●│
    N ✗│
-   A  │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+   A  │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │   ▎ what changed on main since yesterday?
+      │     ada → hello · 11m ago
+      │
+      │   ● Three merges: the lint fix, the changelog and the CI cache bump.
       │     hello · 10m ago
       │
       │   ▎ @digest summarize the open review threads
@@ -1882,26 +1902,6 @@ cursor 7,19
       │
       │   ● Two threads wait on you: the release notes and the cache key.
       │     digest · 9m ago
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
       │
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
       │   │ ❯ is the release ready?                                                                                 │
@@ -1926,24 +1926,18 @@ style 1:10-27 fg=LightBlue bg=Reset mod=BOLD
 style 2:2-4 fg=Reset bg=Reset mod=BOLD
 style 2:5-5 fg=Yellow bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
-style 2:10-11 fg=LightBlue bg=Reset mod=NONE
 style 3:5-5 fg=Yellow bg=Reset mod=BOLD
 style 3:6-6 fg=Reset bg=Reset mod=DIM
-style 3:10-32 fg=Reset bg=Reset mod=DIM
 style 4:5-5 fg=Red bg=Reset mod=NONE
 style 4:6-6 fg=Reset bg=Reset mod=DIM
 style 5:6-6 fg=Reset bg=Reset mod=DIM
 style 6:6-6 fg=Reset bg=Reset mod=DIM
-style 6:10-26 fg=Reset bg=Reset mod=DIM
 style 7:6-6 fg=Reset bg=Reset mod=DIM
 style 8:6-6 fg=Reset bg=Reset mod=DIM
-style 8:10-11 fg=LightBlue bg=Reset mod=NONE
 style 9:6-6 fg=Reset bg=Reset mod=DIM
-style 9:10-32 fg=Reset bg=Reset mod=DIM
 style 10:6-6 fg=Reset bg=Reset mod=DIM
 style 11:6-6 fg=Reset bg=Reset mod=DIM
 style 12:6-6 fg=Reset bg=Reset mod=DIM
-style 12:10-26 fg=Reset bg=Reset mod=DIM
 style 13:6-6 fg=Reset bg=Reset mod=DIM
 style 14:6-6 fg=Reset bg=Reset mod=DIM
 style 15:6-6 fg=Reset bg=Reset mod=DIM
@@ -1954,16 +1948,22 @@ style 19:6-6 fg=Reset bg=Reset mod=DIM
 style 20:6-6 fg=Reset bg=Reset mod=DIM
 style 21:6-6 fg=Reset bg=Reset mod=DIM
 style 22:6-6 fg=Reset bg=Reset mod=DIM
+style 22:10-11 fg=LightBlue bg=Reset mod=NONE
 style 23:6-6 fg=Reset bg=Reset mod=DIM
+style 23:10-32 fg=Reset bg=Reset mod=DIM
 style 24:6-6 fg=Reset bg=Reset mod=DIM
 style 25:6-6 fg=Reset bg=Reset mod=DIM
 style 26:6-6 fg=Reset bg=Reset mod=DIM
+style 26:10-26 fg=Reset bg=Reset mod=DIM
 style 27:6-6 fg=Reset bg=Reset mod=DIM
 style 28:6-6 fg=Reset bg=Reset mod=DIM
+style 28:10-11 fg=LightBlue bg=Reset mod=NONE
 style 29:6-6 fg=Reset bg=Reset mod=DIM
+style 29:10-32 fg=Reset bg=Reset mod=DIM
 style 30:6-6 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
 style 32:6-6 fg=Reset bg=Reset mod=DIM
+style 32:10-26 fg=Reset bg=Reset mod=DIM
 style 33:6-6 fg=Reset bg=Reset mod=DIM
 style 34:6-6 fg=Reset bg=Reset mod=DIM
 style 34:10-11 fg=LightBlue bg=Reset mod=NONE
@@ -2136,10 +2136,30 @@ cursor 7,19
 === Chat, composing 120x40 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       │   hello · 4 messages
-  [H]●│   ▎ what changed on main since yesterday?
-   D ●│     ada → hello · 11m ago
+  [H]●│
+   D ●│
    N ✗│
-   A  │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+   A  │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │   ▎ what changed on main since yesterday?
+      │     ada → hello · 11m ago
+      │
+      │   ● Three merges: the lint fix, the changelog and the CI cache bump.
       │     hello · 10m ago
       │
       │   ▎ @digest summarize the open review threads
@@ -2147,26 +2167,6 @@ cursor 7,19
       │
       │   ● Two threads wait on you: the release notes and the cache key.
       │     digest · 9m ago
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
       │
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
       │   │ ❯ is the release ready?                                                                                 │
@@ -2192,19 +2192,15 @@ style 2:2-5 fg=Reset bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
 style 3:5-5 fg=Reset bg=Reset mod=BOLD
 style 3:6-6 fg=Reset bg=Reset mod=DIM
-style 3:10-32 fg=Reset bg=Reset mod=DIM
 style 4:6-6 fg=Reset bg=Reset mod=DIM
 style 5:6-6 fg=Reset bg=Reset mod=DIM
 style 6:6-6 fg=Reset bg=Reset mod=DIM
-style 6:10-26 fg=Reset bg=Reset mod=DIM
 style 7:6-6 fg=Reset bg=Reset mod=DIM
 style 8:6-6 fg=Reset bg=Reset mod=DIM
 style 9:6-6 fg=Reset bg=Reset mod=DIM
-style 9:10-32 fg=Reset bg=Reset mod=DIM
 style 10:6-6 fg=Reset bg=Reset mod=DIM
 style 11:6-6 fg=Reset bg=Reset mod=DIM
 style 12:6-6 fg=Reset bg=Reset mod=DIM
-style 12:10-26 fg=Reset bg=Reset mod=DIM
 style 13:6-6 fg=Reset bg=Reset mod=DIM
 style 14:6-6 fg=Reset bg=Reset mod=DIM
 style 15:6-6 fg=Reset bg=Reset mod=DIM
@@ -2216,15 +2212,19 @@ style 20:6-6 fg=Reset bg=Reset mod=DIM
 style 21:6-6 fg=Reset bg=Reset mod=DIM
 style 22:6-6 fg=Reset bg=Reset mod=DIM
 style 23:6-6 fg=Reset bg=Reset mod=DIM
+style 23:10-32 fg=Reset bg=Reset mod=DIM
 style 24:6-6 fg=Reset bg=Reset mod=DIM
 style 25:6-6 fg=Reset bg=Reset mod=DIM
 style 26:6-6 fg=Reset bg=Reset mod=DIM
+style 26:10-26 fg=Reset bg=Reset mod=DIM
 style 27:6-6 fg=Reset bg=Reset mod=DIM
 style 28:6-6 fg=Reset bg=Reset mod=DIM
 style 29:6-6 fg=Reset bg=Reset mod=DIM
+style 29:10-32 fg=Reset bg=Reset mod=DIM
 style 30:6-6 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
 style 32:6-6 fg=Reset bg=Reset mod=DIM
+style 32:10-26 fg=Reset bg=Reset mod=DIM
 style 33:6-6 fg=Reset bg=Reset mod=DIM
 style 34:6-6 fg=Reset bg=Reset mod=DIM
 style 34:12-18 fg=Reset bg=Reset mod=BOLD
@@ -2248,10 +2248,30 @@ cursor 14,35
 === Chat, composing 120x40 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       |   hello - 4 messages
-  [H]!|   | what changed on main since yesterday?
-   D !|     ada > hello - 11m ago
+  [H]!|
+   D !|
    N x|
-   A  |   + Three merges: the lint fix, the changelog and the CI cache bump.
+   A  |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |   | what changed on main since yesterday?
+      |     ada > hello - 11m ago
+      |
+      |   + Three merges: the lint fix, the changelog and the CI cache bump.
       |     hello - 10m ago
       |
       |   | @digest summarize the open review threads
@@ -2259,26 +2279,6 @@ cursor 14,35
       |
       |   + Two threads wait on you: the release notes and the cache key.
       |     digest - 9m ago
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
       |
       |   +- hello -------------------------------------------------------------------------------------------------+
       |   | > is the release ready?                                                                                 |
@@ -2303,24 +2303,18 @@ style 1:10-27 fg=LightBlue bg=Reset mod=BOLD
 style 2:2-4 fg=Reset bg=Reset mod=BOLD
 style 2:5-5 fg=Yellow bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
-style 2:10-11 fg=LightBlue bg=Reset mod=NONE
 style 3:5-5 fg=Yellow bg=Reset mod=BOLD
 style 3:6-6 fg=Reset bg=Reset mod=DIM
-style 3:10-32 fg=Reset bg=Reset mod=DIM
 style 4:5-5 fg=Red bg=Reset mod=NONE
 style 4:6-6 fg=Reset bg=Reset mod=DIM
 style 5:6-6 fg=Reset bg=Reset mod=DIM
 style 6:6-6 fg=Reset bg=Reset mod=DIM
-style 6:10-26 fg=Reset bg=Reset mod=DIM
 style 7:6-6 fg=Reset bg=Reset mod=DIM
 style 8:6-6 fg=Reset bg=Reset mod=DIM
-style 8:10-11 fg=LightBlue bg=Reset mod=NONE
 style 9:6-6 fg=Reset bg=Reset mod=DIM
-style 9:10-32 fg=Reset bg=Reset mod=DIM
 style 10:6-6 fg=Reset bg=Reset mod=DIM
 style 11:6-6 fg=Reset bg=Reset mod=DIM
 style 12:6-6 fg=Reset bg=Reset mod=DIM
-style 12:10-26 fg=Reset bg=Reset mod=DIM
 style 13:6-6 fg=Reset bg=Reset mod=DIM
 style 14:6-6 fg=Reset bg=Reset mod=DIM
 style 15:6-6 fg=Reset bg=Reset mod=DIM
@@ -2331,16 +2325,22 @@ style 19:6-6 fg=Reset bg=Reset mod=DIM
 style 20:6-6 fg=Reset bg=Reset mod=DIM
 style 21:6-6 fg=Reset bg=Reset mod=DIM
 style 22:6-6 fg=Reset bg=Reset mod=DIM
+style 22:10-11 fg=LightBlue bg=Reset mod=NONE
 style 23:6-6 fg=Reset bg=Reset mod=DIM
+style 23:10-32 fg=Reset bg=Reset mod=DIM
 style 24:6-6 fg=Reset bg=Reset mod=DIM
 style 25:6-6 fg=Reset bg=Reset mod=DIM
 style 26:6-6 fg=Reset bg=Reset mod=DIM
+style 26:10-26 fg=Reset bg=Reset mod=DIM
 style 27:6-6 fg=Reset bg=Reset mod=DIM
 style 28:6-6 fg=Reset bg=Reset mod=DIM
+style 28:10-11 fg=LightBlue bg=Reset mod=NONE
 style 29:6-6 fg=Reset bg=Reset mod=DIM
+style 29:10-32 fg=Reset bg=Reset mod=DIM
 style 30:6-6 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
 style 32:6-6 fg=Reset bg=Reset mod=DIM
+style 32:10-26 fg=Reset bg=Reset mod=DIM
 style 33:6-6 fg=Reset bg=Reset mod=DIM
 style 34:6-6 fg=Reset bg=Reset mod=DIM
 style 34:10-11 fg=LightBlue bg=Reset mod=NONE
@@ -2437,10 +2437,25 @@ cursor 7,19
 === Chat, sending 120x40 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       │   hello · 5 messages · working
-  [H]●│   ▎ what changed on main since yesterday?
-   D ●│     ada → hello · 11m ago
+  [H]●│
+   D ●│
    N ✗│
-   A  │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+   A  │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │   ▎ what changed on main since yesterday?
+      │     ada → hello · 11m ago
+      │
+      │   ● Three merges: the lint fix, the changelog and the CI cache bump.
       │     hello · 10m ago
       │
       │   ▎ @digest summarize the open review threads
@@ -2453,21 +2468,6 @@ cursor 7,19
       │     ada → hello · 2m ago
       │
       │   ⠦ hello is working… 3s
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
       │
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
       │   │ ❯                                                                                                       │
@@ -2492,48 +2492,48 @@ style 1:10-37 fg=LightBlue bg=Reset mod=BOLD
 style 2:2-4 fg=Reset bg=Reset mod=BOLD
 style 2:5-5 fg=Yellow bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
-style 2:10-11 fg=LightBlue bg=Reset mod=NONE
 style 3:5-5 fg=Yellow bg=Reset mod=BOLD
 style 3:6-6 fg=Reset bg=Reset mod=DIM
-style 3:10-32 fg=Reset bg=Reset mod=DIM
 style 4:5-5 fg=Red bg=Reset mod=NONE
 style 4:6-6 fg=Reset bg=Reset mod=DIM
 style 5:6-6 fg=Reset bg=Reset mod=DIM
 style 6:6-6 fg=Reset bg=Reset mod=DIM
-style 6:10-26 fg=Reset bg=Reset mod=DIM
 style 7:6-6 fg=Reset bg=Reset mod=DIM
 style 8:6-6 fg=Reset bg=Reset mod=DIM
-style 8:10-11 fg=LightBlue bg=Reset mod=NONE
 style 9:6-6 fg=Reset bg=Reset mod=DIM
-style 9:10-32 fg=Reset bg=Reset mod=DIM
 style 10:6-6 fg=Reset bg=Reset mod=DIM
 style 11:6-6 fg=Reset bg=Reset mod=DIM
 style 12:6-6 fg=Reset bg=Reset mod=DIM
-style 12:10-26 fg=Reset bg=Reset mod=DIM
 style 13:6-6 fg=Reset bg=Reset mod=DIM
 style 14:6-6 fg=Reset bg=Reset mod=DIM
-style 14:10-11 fg=LightBlue bg=Reset mod=NONE
 style 15:6-6 fg=Reset bg=Reset mod=DIM
-style 15:10-31 fg=Reset bg=Reset mod=DIM
 style 16:6-6 fg=Reset bg=Reset mod=DIM
 style 17:6-6 fg=Reset bg=Reset mod=DIM
 style 17:10-11 fg=LightBlue bg=Reset mod=NONE
-style 17:12-31 fg=Reset bg=Reset mod=DIM
 style 18:6-6 fg=Reset bg=Reset mod=DIM
+style 18:10-32 fg=Reset bg=Reset mod=DIM
 style 19:6-6 fg=Reset bg=Reset mod=DIM
 style 20:6-6 fg=Reset bg=Reset mod=DIM
 style 21:6-6 fg=Reset bg=Reset mod=DIM
+style 21:10-26 fg=Reset bg=Reset mod=DIM
 style 22:6-6 fg=Reset bg=Reset mod=DIM
 style 23:6-6 fg=Reset bg=Reset mod=DIM
+style 23:10-11 fg=LightBlue bg=Reset mod=NONE
 style 24:6-6 fg=Reset bg=Reset mod=DIM
+style 24:10-32 fg=Reset bg=Reset mod=DIM
 style 25:6-6 fg=Reset bg=Reset mod=DIM
 style 26:6-6 fg=Reset bg=Reset mod=DIM
 style 27:6-6 fg=Reset bg=Reset mod=DIM
+style 27:10-26 fg=Reset bg=Reset mod=DIM
 style 28:6-6 fg=Reset bg=Reset mod=DIM
 style 29:6-6 fg=Reset bg=Reset mod=DIM
+style 29:10-11 fg=LightBlue bg=Reset mod=NONE
 style 30:6-6 fg=Reset bg=Reset mod=DIM
+style 30:10-31 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
 style 32:6-6 fg=Reset bg=Reset mod=DIM
+style 32:10-11 fg=LightBlue bg=Reset mod=NONE
+style 32:12-31 fg=Reset bg=Reset mod=DIM
 style 33:6-6 fg=Reset bg=Reset mod=DIM
 style 34:6-6 fg=Reset bg=Reset mod=DIM
 style 34:10-11 fg=LightBlue bg=Reset mod=NONE
@@ -2718,10 +2718,25 @@ cursor 7,19
 === Chat, sending 120x40 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       │   hello · 5 messages · working
-  [H]●│   ▎ what changed on main since yesterday?
-   D ●│     ada → hello · 11m ago
+  [H]●│
+   D ●│
    N ✗│
-   A  │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+   A  │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │   ▎ what changed on main since yesterday?
+      │     ada → hello · 11m ago
+      │
+      │   ● Three merges: the lint fix, the changelog and the CI cache bump.
       │     hello · 10m ago
       │
       │   ▎ @digest summarize the open review threads
@@ -2734,21 +2749,6 @@ cursor 7,19
       │     ada → hello · 2m ago
       │
       │   ⠦ hello is working… 3s
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
       │
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
       │   │ ❯                                                                                                       │
@@ -2774,41 +2774,41 @@ style 2:2-5 fg=Reset bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
 style 3:5-5 fg=Reset bg=Reset mod=BOLD
 style 3:6-6 fg=Reset bg=Reset mod=DIM
-style 3:10-32 fg=Reset bg=Reset mod=DIM
 style 4:6-6 fg=Reset bg=Reset mod=DIM
 style 5:6-6 fg=Reset bg=Reset mod=DIM
 style 6:6-6 fg=Reset bg=Reset mod=DIM
-style 6:10-26 fg=Reset bg=Reset mod=DIM
 style 7:6-6 fg=Reset bg=Reset mod=DIM
 style 8:6-6 fg=Reset bg=Reset mod=DIM
 style 9:6-6 fg=Reset bg=Reset mod=DIM
-style 9:10-32 fg=Reset bg=Reset mod=DIM
 style 10:6-6 fg=Reset bg=Reset mod=DIM
 style 11:6-6 fg=Reset bg=Reset mod=DIM
 style 12:6-6 fg=Reset bg=Reset mod=DIM
-style 12:10-26 fg=Reset bg=Reset mod=DIM
 style 13:6-6 fg=Reset bg=Reset mod=DIM
 style 14:6-6 fg=Reset bg=Reset mod=DIM
 style 15:6-6 fg=Reset bg=Reset mod=DIM
-style 15:10-31 fg=Reset bg=Reset mod=DIM
 style 16:6-6 fg=Reset bg=Reset mod=DIM
 style 17:6-6 fg=Reset bg=Reset mod=DIM
-style 17:12-31 fg=Reset bg=Reset mod=DIM
 style 18:6-6 fg=Reset bg=Reset mod=DIM
+style 18:10-32 fg=Reset bg=Reset mod=DIM
 style 19:6-6 fg=Reset bg=Reset mod=DIM
 style 20:6-6 fg=Reset bg=Reset mod=DIM
 style 21:6-6 fg=Reset bg=Reset mod=DIM
+style 21:10-26 fg=Reset bg=Reset mod=DIM
 style 22:6-6 fg=Reset bg=Reset mod=DIM
 style 23:6-6 fg=Reset bg=Reset mod=DIM
 style 24:6-6 fg=Reset bg=Reset mod=DIM
+style 24:10-32 fg=Reset bg=Reset mod=DIM
 style 25:6-6 fg=Reset bg=Reset mod=DIM
 style 26:6-6 fg=Reset bg=Reset mod=DIM
 style 27:6-6 fg=Reset bg=Reset mod=DIM
+style 27:10-26 fg=Reset bg=Reset mod=DIM
 style 28:6-6 fg=Reset bg=Reset mod=DIM
 style 29:6-6 fg=Reset bg=Reset mod=DIM
 style 30:6-6 fg=Reset bg=Reset mod=DIM
+style 30:10-31 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
 style 32:6-6 fg=Reset bg=Reset mod=DIM
+style 32:12-31 fg=Reset bg=Reset mod=DIM
 style 33:6-6 fg=Reset bg=Reset mod=DIM
 style 34:6-6 fg=Reset bg=Reset mod=DIM
 style 34:12-18 fg=Reset bg=Reset mod=BOLD
@@ -2834,10 +2834,25 @@ cursor 14,35
 === Chat, sending 120x40 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       |   hello - 5 messages - working
-  [H]!|   | what changed on main since yesterday?
-   D !|     ada > hello - 11m ago
+  [H]!|
+   D !|
    N x|
-   A  |   + Three merges: the lint fix, the changelog and the CI cache bump.
+   A  |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |   | what changed on main since yesterday?
+      |     ada > hello - 11m ago
+      |
+      |   + Three merges: the lint fix, the changelog and the CI cache bump.
       |     hello - 10m ago
       |
       |   | @digest summarize the open review threads
@@ -2850,21 +2865,6 @@ cursor 14,35
       |     ada > hello - 2m ago
       |
       |   | hello is working... 3s
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
       |
       |   +- hello -------------------------------------------------------------------------------------------------+
       |   | >                                                                                                       |
@@ -2889,48 +2889,48 @@ style 1:10-37 fg=LightBlue bg=Reset mod=BOLD
 style 2:2-4 fg=Reset bg=Reset mod=BOLD
 style 2:5-5 fg=Yellow bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
-style 2:10-11 fg=LightBlue bg=Reset mod=NONE
 style 3:5-5 fg=Yellow bg=Reset mod=BOLD
 style 3:6-6 fg=Reset bg=Reset mod=DIM
-style 3:10-32 fg=Reset bg=Reset mod=DIM
 style 4:5-5 fg=Red bg=Reset mod=NONE
 style 4:6-6 fg=Reset bg=Reset mod=DIM
 style 5:6-6 fg=Reset bg=Reset mod=DIM
 style 6:6-6 fg=Reset bg=Reset mod=DIM
-style 6:10-26 fg=Reset bg=Reset mod=DIM
 style 7:6-6 fg=Reset bg=Reset mod=DIM
 style 8:6-6 fg=Reset bg=Reset mod=DIM
-style 8:10-11 fg=LightBlue bg=Reset mod=NONE
 style 9:6-6 fg=Reset bg=Reset mod=DIM
-style 9:10-32 fg=Reset bg=Reset mod=DIM
 style 10:6-6 fg=Reset bg=Reset mod=DIM
 style 11:6-6 fg=Reset bg=Reset mod=DIM
 style 12:6-6 fg=Reset bg=Reset mod=DIM
-style 12:10-26 fg=Reset bg=Reset mod=DIM
 style 13:6-6 fg=Reset bg=Reset mod=DIM
 style 14:6-6 fg=Reset bg=Reset mod=DIM
-style 14:10-11 fg=LightBlue bg=Reset mod=NONE
 style 15:6-6 fg=Reset bg=Reset mod=DIM
-style 15:10-31 fg=Reset bg=Reset mod=DIM
 style 16:6-6 fg=Reset bg=Reset mod=DIM
 style 17:6-6 fg=Reset bg=Reset mod=DIM
 style 17:10-11 fg=LightBlue bg=Reset mod=NONE
-style 17:12-33 fg=Reset bg=Reset mod=DIM
 style 18:6-6 fg=Reset bg=Reset mod=DIM
+style 18:10-32 fg=Reset bg=Reset mod=DIM
 style 19:6-6 fg=Reset bg=Reset mod=DIM
 style 20:6-6 fg=Reset bg=Reset mod=DIM
 style 21:6-6 fg=Reset bg=Reset mod=DIM
+style 21:10-26 fg=Reset bg=Reset mod=DIM
 style 22:6-6 fg=Reset bg=Reset mod=DIM
 style 23:6-6 fg=Reset bg=Reset mod=DIM
+style 23:10-11 fg=LightBlue bg=Reset mod=NONE
 style 24:6-6 fg=Reset bg=Reset mod=DIM
+style 24:10-32 fg=Reset bg=Reset mod=DIM
 style 25:6-6 fg=Reset bg=Reset mod=DIM
 style 26:6-6 fg=Reset bg=Reset mod=DIM
 style 27:6-6 fg=Reset bg=Reset mod=DIM
+style 27:10-26 fg=Reset bg=Reset mod=DIM
 style 28:6-6 fg=Reset bg=Reset mod=DIM
 style 29:6-6 fg=Reset bg=Reset mod=DIM
+style 29:10-11 fg=LightBlue bg=Reset mod=NONE
 style 30:6-6 fg=Reset bg=Reset mod=DIM
+style 30:10-31 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
 style 32:6-6 fg=Reset bg=Reset mod=DIM
+style 32:10-11 fg=LightBlue bg=Reset mod=NONE
+style 32:12-33 fg=Reset bg=Reset mod=DIM
 style 33:6-6 fg=Reset bg=Reset mod=DIM
 style 34:6-6 fg=Reset bg=Reset mod=DIM
 style 34:10-11 fg=LightBlue bg=Reset mod=NONE
@@ -3030,10 +3030,24 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
 === Chat, reply arrived 120x40 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       │   hello · 6 messages
-  [H]●│   ▎ what changed on main since yesterday?
-   D ●│     ada → hello · 11m ago
+  [H]●│
+   D ●│
    N ✗│
-   A  │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+   A  │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │   ▎ what changed on main since yesterday?
+      │     ada → hello · 11m ago
+      │
+      │   ● Three merges: the lint fix, the changelog and the CI cache bump.
       │     hello · 10m ago
       │
       │   ▎ @digest summarize the open review threads
@@ -3047,20 +3061,6 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
       │
       │   ● Yes. CI is green and the changelog is merged.
       │     hello · now
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
       │
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
       │   │ ❯ Enter to type                                                                                         │
@@ -3085,47 +3085,47 @@ style 1:10-27 fg=LightBlue bg=Reset mod=BOLD
 style 2:2-4 fg=Reset bg=Reset mod=BOLD
 style 2:5-5 fg=Yellow bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
-style 2:10-11 fg=LightBlue bg=Reset mod=NONE
 style 3:5-5 fg=Yellow bg=Reset mod=BOLD
 style 3:6-6 fg=Reset bg=Reset mod=DIM
-style 3:10-32 fg=Reset bg=Reset mod=DIM
 style 4:5-5 fg=Red bg=Reset mod=NONE
 style 4:6-6 fg=Reset bg=Reset mod=DIM
 style 5:6-6 fg=Reset bg=Reset mod=DIM
 style 6:6-6 fg=Reset bg=Reset mod=DIM
-style 6:10-26 fg=Reset bg=Reset mod=DIM
 style 7:6-6 fg=Reset bg=Reset mod=DIM
 style 8:6-6 fg=Reset bg=Reset mod=DIM
-style 8:10-11 fg=LightBlue bg=Reset mod=NONE
 style 9:6-6 fg=Reset bg=Reset mod=DIM
-style 9:10-32 fg=Reset bg=Reset mod=DIM
 style 10:6-6 fg=Reset bg=Reset mod=DIM
 style 11:6-6 fg=Reset bg=Reset mod=DIM
 style 12:6-6 fg=Reset bg=Reset mod=DIM
-style 12:10-26 fg=Reset bg=Reset mod=DIM
 style 13:6-6 fg=Reset bg=Reset mod=DIM
 style 14:6-6 fg=Reset bg=Reset mod=DIM
-style 14:10-11 fg=LightBlue bg=Reset mod=NONE
 style 15:6-6 fg=Reset bg=Reset mod=DIM
-style 15:10-31 fg=Reset bg=Reset mod=DIM
 style 16:6-6 fg=Reset bg=Reset mod=DIM
+style 16:10-11 fg=LightBlue bg=Reset mod=NONE
 style 17:6-6 fg=Reset bg=Reset mod=DIM
+style 17:10-32 fg=Reset bg=Reset mod=DIM
 style 18:6-6 fg=Reset bg=Reset mod=DIM
-style 18:10-22 fg=Reset bg=Reset mod=DIM
 style 19:6-6 fg=Reset bg=Reset mod=DIM
 style 20:6-6 fg=Reset bg=Reset mod=DIM
+style 20:10-26 fg=Reset bg=Reset mod=DIM
 style 21:6-6 fg=Reset bg=Reset mod=DIM
 style 22:6-6 fg=Reset bg=Reset mod=DIM
+style 22:10-11 fg=LightBlue bg=Reset mod=NONE
 style 23:6-6 fg=Reset bg=Reset mod=DIM
+style 23:10-32 fg=Reset bg=Reset mod=DIM
 style 24:6-6 fg=Reset bg=Reset mod=DIM
 style 25:6-6 fg=Reset bg=Reset mod=DIM
 style 26:6-6 fg=Reset bg=Reset mod=DIM
+style 26:10-26 fg=Reset bg=Reset mod=DIM
 style 27:6-6 fg=Reset bg=Reset mod=DIM
 style 28:6-6 fg=Reset bg=Reset mod=DIM
+style 28:10-11 fg=LightBlue bg=Reset mod=NONE
 style 29:6-6 fg=Reset bg=Reset mod=DIM
+style 29:10-31 fg=Reset bg=Reset mod=DIM
 style 30:6-6 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
 style 32:6-6 fg=Reset bg=Reset mod=DIM
+style 32:10-22 fg=Reset bg=Reset mod=DIM
 style 33:6-6 fg=Reset bg=Reset mod=DIM
 style 34:6-6 fg=Reset bg=Reset mod=DIM
 style 34:10-11 fg=LightBlue bg=Reset mod=NONE
@@ -3316,10 +3316,24 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
 === Chat, reply arrived 120x40 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       │   hello · 6 messages
-  [H]●│   ▎ what changed on main since yesterday?
-   D ●│     ada → hello · 11m ago
+  [H]●│
+   D ●│
    N ✗│
-   A  │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+   A  │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │   ▎ what changed on main since yesterday?
+      │     ada → hello · 11m ago
+      │
+      │   ● Three merges: the lint fix, the changelog and the CI cache bump.
       │     hello · 10m ago
       │
       │   ▎ @digest summarize the open review threads
@@ -3333,20 +3347,6 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
       │
       │   ● Yes. CI is green and the changelog is merged.
       │     hello · now
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
       │
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
       │   │ ❯ Enter to type                                                                                         │
@@ -3372,41 +3372,41 @@ style 2:2-5 fg=Reset bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
 style 3:5-5 fg=Reset bg=Reset mod=BOLD
 style 3:6-6 fg=Reset bg=Reset mod=DIM
-style 3:10-32 fg=Reset bg=Reset mod=DIM
 style 4:6-6 fg=Reset bg=Reset mod=DIM
 style 5:6-6 fg=Reset bg=Reset mod=DIM
 style 6:6-6 fg=Reset bg=Reset mod=DIM
-style 6:10-26 fg=Reset bg=Reset mod=DIM
 style 7:6-6 fg=Reset bg=Reset mod=DIM
 style 8:6-6 fg=Reset bg=Reset mod=DIM
 style 9:6-6 fg=Reset bg=Reset mod=DIM
-style 9:10-32 fg=Reset bg=Reset mod=DIM
 style 10:6-6 fg=Reset bg=Reset mod=DIM
 style 11:6-6 fg=Reset bg=Reset mod=DIM
 style 12:6-6 fg=Reset bg=Reset mod=DIM
-style 12:10-26 fg=Reset bg=Reset mod=DIM
 style 13:6-6 fg=Reset bg=Reset mod=DIM
 style 14:6-6 fg=Reset bg=Reset mod=DIM
 style 15:6-6 fg=Reset bg=Reset mod=DIM
-style 15:10-31 fg=Reset bg=Reset mod=DIM
 style 16:6-6 fg=Reset bg=Reset mod=DIM
 style 17:6-6 fg=Reset bg=Reset mod=DIM
+style 17:10-32 fg=Reset bg=Reset mod=DIM
 style 18:6-6 fg=Reset bg=Reset mod=DIM
-style 18:10-22 fg=Reset bg=Reset mod=DIM
 style 19:6-6 fg=Reset bg=Reset mod=DIM
 style 20:6-6 fg=Reset bg=Reset mod=DIM
+style 20:10-26 fg=Reset bg=Reset mod=DIM
 style 21:6-6 fg=Reset bg=Reset mod=DIM
 style 22:6-6 fg=Reset bg=Reset mod=DIM
 style 23:6-6 fg=Reset bg=Reset mod=DIM
+style 23:10-32 fg=Reset bg=Reset mod=DIM
 style 24:6-6 fg=Reset bg=Reset mod=DIM
 style 25:6-6 fg=Reset bg=Reset mod=DIM
 style 26:6-6 fg=Reset bg=Reset mod=DIM
+style 26:10-26 fg=Reset bg=Reset mod=DIM
 style 27:6-6 fg=Reset bg=Reset mod=DIM
 style 28:6-6 fg=Reset bg=Reset mod=DIM
 style 29:6-6 fg=Reset bg=Reset mod=DIM
+style 29:10-31 fg=Reset bg=Reset mod=DIM
 style 30:6-6 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
 style 32:6-6 fg=Reset bg=Reset mod=DIM
+style 32:10-22 fg=Reset bg=Reset mod=DIM
 style 33:6-6 fg=Reset bg=Reset mod=DIM
 style 34:6-6 fg=Reset bg=Reset mod=DIM
 style 34:12-18 fg=Reset bg=Reset mod=BOLD
@@ -3437,10 +3437,24 @@ style 39:88-92 fg=Reset bg=Reset mod=DIM
 === Chat, reply arrived 120x40 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       |   hello - 6 messages
-  [H]!|   | what changed on main since yesterday?
-   D !|     ada > hello - 11m ago
+  [H]!|
+   D !|
    N x|
-   A  |   + Three merges: the lint fix, the changelog and the CI cache bump.
+   A  |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |   | what changed on main since yesterday?
+      |     ada > hello - 11m ago
+      |
+      |   + Three merges: the lint fix, the changelog and the CI cache bump.
       |     hello - 10m ago
       |
       |   | @digest summarize the open review threads
@@ -3454,20 +3468,6 @@ style 39:88-92 fg=Reset bg=Reset mod=DIM
       |
       |   + Yes. CI is green and the changelog is merged.
       |     hello - now
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
       |
       |   +- hello -------------------------------------------------------------------------------------------------+
       |   | > Enter to type                                                                                         |
@@ -3492,47 +3492,47 @@ style 1:10-27 fg=LightBlue bg=Reset mod=BOLD
 style 2:2-4 fg=Reset bg=Reset mod=BOLD
 style 2:5-5 fg=Yellow bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
-style 2:10-11 fg=LightBlue bg=Reset mod=NONE
 style 3:5-5 fg=Yellow bg=Reset mod=BOLD
 style 3:6-6 fg=Reset bg=Reset mod=DIM
-style 3:10-32 fg=Reset bg=Reset mod=DIM
 style 4:5-5 fg=Red bg=Reset mod=NONE
 style 4:6-6 fg=Reset bg=Reset mod=DIM
 style 5:6-6 fg=Reset bg=Reset mod=DIM
 style 6:6-6 fg=Reset bg=Reset mod=DIM
-style 6:10-26 fg=Reset bg=Reset mod=DIM
 style 7:6-6 fg=Reset bg=Reset mod=DIM
 style 8:6-6 fg=Reset bg=Reset mod=DIM
-style 8:10-11 fg=LightBlue bg=Reset mod=NONE
 style 9:6-6 fg=Reset bg=Reset mod=DIM
-style 9:10-32 fg=Reset bg=Reset mod=DIM
 style 10:6-6 fg=Reset bg=Reset mod=DIM
 style 11:6-6 fg=Reset bg=Reset mod=DIM
 style 12:6-6 fg=Reset bg=Reset mod=DIM
-style 12:10-26 fg=Reset bg=Reset mod=DIM
 style 13:6-6 fg=Reset bg=Reset mod=DIM
 style 14:6-6 fg=Reset bg=Reset mod=DIM
-style 14:10-11 fg=LightBlue bg=Reset mod=NONE
 style 15:6-6 fg=Reset bg=Reset mod=DIM
-style 15:10-31 fg=Reset bg=Reset mod=DIM
 style 16:6-6 fg=Reset bg=Reset mod=DIM
+style 16:10-11 fg=LightBlue bg=Reset mod=NONE
 style 17:6-6 fg=Reset bg=Reset mod=DIM
+style 17:10-32 fg=Reset bg=Reset mod=DIM
 style 18:6-6 fg=Reset bg=Reset mod=DIM
-style 18:10-22 fg=Reset bg=Reset mod=DIM
 style 19:6-6 fg=Reset bg=Reset mod=DIM
 style 20:6-6 fg=Reset bg=Reset mod=DIM
+style 20:10-26 fg=Reset bg=Reset mod=DIM
 style 21:6-6 fg=Reset bg=Reset mod=DIM
 style 22:6-6 fg=Reset bg=Reset mod=DIM
+style 22:10-11 fg=LightBlue bg=Reset mod=NONE
 style 23:6-6 fg=Reset bg=Reset mod=DIM
+style 23:10-32 fg=Reset bg=Reset mod=DIM
 style 24:6-6 fg=Reset bg=Reset mod=DIM
 style 25:6-6 fg=Reset bg=Reset mod=DIM
 style 26:6-6 fg=Reset bg=Reset mod=DIM
+style 26:10-26 fg=Reset bg=Reset mod=DIM
 style 27:6-6 fg=Reset bg=Reset mod=DIM
 style 28:6-6 fg=Reset bg=Reset mod=DIM
+style 28:10-11 fg=LightBlue bg=Reset mod=NONE
 style 29:6-6 fg=Reset bg=Reset mod=DIM
+style 29:10-31 fg=Reset bg=Reset mod=DIM
 style 30:6-6 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
 style 32:6-6 fg=Reset bg=Reset mod=DIM
+style 32:10-22 fg=Reset bg=Reset mod=DIM
 style 33:6-6 fg=Reset bg=Reset mod=DIM
 style 34:6-6 fg=Reset bg=Reset mod=DIM
 style 34:10-11 fg=LightBlue bg=Reset mod=NONE
@@ -3638,10 +3638,24 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
 === Chat, parked with its item id 120x40 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       │   hello · 6 messages
-  [H]●│   ▎ what changed on main since yesterday?
-   D ●│     ada → hello · 11m ago
+  [H]●│
+   D ●│
    N ✗│
-   A  │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+   A  │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │   ▎ what changed on main since yesterday?
+      │     ada → hello · 11m ago
+      │
+      │   ● Three merges: the lint fix, the changelog and the CI cache bump.
       │     hello · 10m ago
       │
       │   ▎ @digest summarize the open review threads
@@ -3655,20 +3669,6 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
       │
       │   ● needs you: Ship the release? (item 20261125T211204Z-7c1e9a40)
       │     hello · 1m ago
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
       │
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
       │   │ ❯ Enter to type                                                                                         │
@@ -3693,48 +3693,48 @@ style 1:10-27 fg=LightBlue bg=Reset mod=BOLD
 style 2:2-4 fg=Reset bg=Reset mod=BOLD
 style 2:5-5 fg=Yellow bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
-style 2:10-11 fg=LightBlue bg=Reset mod=NONE
 style 3:5-5 fg=Yellow bg=Reset mod=BOLD
 style 3:6-6 fg=Reset bg=Reset mod=DIM
-style 3:10-32 fg=Reset bg=Reset mod=DIM
 style 4:5-5 fg=Red bg=Reset mod=NONE
 style 4:6-6 fg=Reset bg=Reset mod=DIM
 style 5:6-6 fg=Reset bg=Reset mod=DIM
 style 6:6-6 fg=Reset bg=Reset mod=DIM
-style 6:10-26 fg=Reset bg=Reset mod=DIM
 style 7:6-6 fg=Reset bg=Reset mod=DIM
 style 8:6-6 fg=Reset bg=Reset mod=DIM
-style 8:10-11 fg=LightBlue bg=Reset mod=NONE
 style 9:6-6 fg=Reset bg=Reset mod=DIM
-style 9:10-32 fg=Reset bg=Reset mod=DIM
 style 10:6-6 fg=Reset bg=Reset mod=DIM
 style 11:6-6 fg=Reset bg=Reset mod=DIM
 style 12:6-6 fg=Reset bg=Reset mod=DIM
-style 12:10-26 fg=Reset bg=Reset mod=DIM
 style 13:6-6 fg=Reset bg=Reset mod=DIM
 style 14:6-6 fg=Reset bg=Reset mod=DIM
-style 14:10-11 fg=LightBlue bg=Reset mod=NONE
 style 15:6-6 fg=Reset bg=Reset mod=DIM
-style 15:10-31 fg=Reset bg=Reset mod=DIM
 style 16:6-6 fg=Reset bg=Reset mod=DIM
+style 16:10-11 fg=LightBlue bg=Reset mod=NONE
 style 17:6-6 fg=Reset bg=Reset mod=DIM
-style 17:10-11 fg=Yellow bg=Reset mod=BOLD
+style 17:10-32 fg=Reset bg=Reset mod=DIM
 style 18:6-6 fg=Reset bg=Reset mod=DIM
-style 18:10-25 fg=Reset bg=Reset mod=DIM
 style 19:6-6 fg=Reset bg=Reset mod=DIM
 style 20:6-6 fg=Reset bg=Reset mod=DIM
+style 20:10-26 fg=Reset bg=Reset mod=DIM
 style 21:6-6 fg=Reset bg=Reset mod=DIM
 style 22:6-6 fg=Reset bg=Reset mod=DIM
+style 22:10-11 fg=LightBlue bg=Reset mod=NONE
 style 23:6-6 fg=Reset bg=Reset mod=DIM
+style 23:10-32 fg=Reset bg=Reset mod=DIM
 style 24:6-6 fg=Reset bg=Reset mod=DIM
 style 25:6-6 fg=Reset bg=Reset mod=DIM
 style 26:6-6 fg=Reset bg=Reset mod=DIM
+style 26:10-26 fg=Reset bg=Reset mod=DIM
 style 27:6-6 fg=Reset bg=Reset mod=DIM
 style 28:6-6 fg=Reset bg=Reset mod=DIM
+style 28:10-11 fg=LightBlue bg=Reset mod=NONE
 style 29:6-6 fg=Reset bg=Reset mod=DIM
+style 29:10-31 fg=Reset bg=Reset mod=DIM
 style 30:6-6 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
+style 31:10-11 fg=Yellow bg=Reset mod=BOLD
 style 32:6-6 fg=Reset bg=Reset mod=DIM
+style 32:10-25 fg=Reset bg=Reset mod=DIM
 style 33:6-6 fg=Reset bg=Reset mod=DIM
 style 34:6-6 fg=Reset bg=Reset mod=DIM
 style 34:10-11 fg=LightBlue bg=Reset mod=NONE
@@ -3927,10 +3927,24 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
 === Chat, parked with its item id 120x40 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       │   hello · 6 messages
-  [H]●│   ▎ what changed on main since yesterday?
-   D ●│     ada → hello · 11m ago
+  [H]●│
+   D ●│
    N ✗│
-   A  │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+   A  │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │   ▎ what changed on main since yesterday?
+      │     ada → hello · 11m ago
+      │
+      │   ● Three merges: the lint fix, the changelog and the CI cache bump.
       │     hello · 10m ago
       │
       │   ▎ @digest summarize the open review threads
@@ -3944,20 +3958,6 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
       │
       │   ● needs you: Ship the release? (item 20261125T211204Z-7c1e9a40)
       │     hello · 1m ago
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
       │
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
       │   │ ❯ Enter to type                                                                                         │
@@ -3983,42 +3983,42 @@ style 2:2-5 fg=Reset bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
 style 3:5-5 fg=Reset bg=Reset mod=BOLD
 style 3:6-6 fg=Reset bg=Reset mod=DIM
-style 3:10-32 fg=Reset bg=Reset mod=DIM
 style 4:6-6 fg=Reset bg=Reset mod=DIM
 style 5:6-6 fg=Reset bg=Reset mod=DIM
 style 6:6-6 fg=Reset bg=Reset mod=DIM
-style 6:10-26 fg=Reset bg=Reset mod=DIM
 style 7:6-6 fg=Reset bg=Reset mod=DIM
 style 8:6-6 fg=Reset bg=Reset mod=DIM
 style 9:6-6 fg=Reset bg=Reset mod=DIM
-style 9:10-32 fg=Reset bg=Reset mod=DIM
 style 10:6-6 fg=Reset bg=Reset mod=DIM
 style 11:6-6 fg=Reset bg=Reset mod=DIM
 style 12:6-6 fg=Reset bg=Reset mod=DIM
-style 12:10-26 fg=Reset bg=Reset mod=DIM
 style 13:6-6 fg=Reset bg=Reset mod=DIM
 style 14:6-6 fg=Reset bg=Reset mod=DIM
 style 15:6-6 fg=Reset bg=Reset mod=DIM
-style 15:10-31 fg=Reset bg=Reset mod=DIM
 style 16:6-6 fg=Reset bg=Reset mod=DIM
 style 17:6-6 fg=Reset bg=Reset mod=DIM
-style 17:10-11 fg=Reset bg=Reset mod=BOLD
+style 17:10-32 fg=Reset bg=Reset mod=DIM
 style 18:6-6 fg=Reset bg=Reset mod=DIM
-style 18:10-25 fg=Reset bg=Reset mod=DIM
 style 19:6-6 fg=Reset bg=Reset mod=DIM
 style 20:6-6 fg=Reset bg=Reset mod=DIM
+style 20:10-26 fg=Reset bg=Reset mod=DIM
 style 21:6-6 fg=Reset bg=Reset mod=DIM
 style 22:6-6 fg=Reset bg=Reset mod=DIM
 style 23:6-6 fg=Reset bg=Reset mod=DIM
+style 23:10-32 fg=Reset bg=Reset mod=DIM
 style 24:6-6 fg=Reset bg=Reset mod=DIM
 style 25:6-6 fg=Reset bg=Reset mod=DIM
 style 26:6-6 fg=Reset bg=Reset mod=DIM
+style 26:10-26 fg=Reset bg=Reset mod=DIM
 style 27:6-6 fg=Reset bg=Reset mod=DIM
 style 28:6-6 fg=Reset bg=Reset mod=DIM
 style 29:6-6 fg=Reset bg=Reset mod=DIM
+style 29:10-31 fg=Reset bg=Reset mod=DIM
 style 30:6-6 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
+style 31:10-11 fg=Reset bg=Reset mod=BOLD
 style 32:6-6 fg=Reset bg=Reset mod=DIM
+style 32:10-25 fg=Reset bg=Reset mod=DIM
 style 33:6-6 fg=Reset bg=Reset mod=DIM
 style 34:6-6 fg=Reset bg=Reset mod=DIM
 style 34:12-18 fg=Reset bg=Reset mod=BOLD
@@ -4049,10 +4049,24 @@ style 39:88-92 fg=Reset bg=Reset mod=DIM
 === Chat, parked with its item id 120x40 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       |   hello - 6 messages
-  [H]!|   | what changed on main since yesterday?
-   D !|     ada > hello - 11m ago
+  [H]!|
+   D !|
    N x|
-   A  |   + Three merges: the lint fix, the changelog and the CI cache bump.
+   A  |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |   | what changed on main since yesterday?
+      |     ada > hello - 11m ago
+      |
+      |   + Three merges: the lint fix, the changelog and the CI cache bump.
       |     hello - 10m ago
       |
       |   | @digest summarize the open review threads
@@ -4066,20 +4080,6 @@ style 39:88-92 fg=Reset bg=Reset mod=DIM
       |
       |   ! needs you: Ship the release? (item 20261125T211204Z-7c1e9a40)
       |     hello - 1m ago
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
       |
       |   +- hello -------------------------------------------------------------------------------------------------+
       |   | > Enter to type                                                                                         |
@@ -4104,48 +4104,48 @@ style 1:10-27 fg=LightBlue bg=Reset mod=BOLD
 style 2:2-4 fg=Reset bg=Reset mod=BOLD
 style 2:5-5 fg=Yellow bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
-style 2:10-11 fg=LightBlue bg=Reset mod=NONE
 style 3:5-5 fg=Yellow bg=Reset mod=BOLD
 style 3:6-6 fg=Reset bg=Reset mod=DIM
-style 3:10-32 fg=Reset bg=Reset mod=DIM
 style 4:5-5 fg=Red bg=Reset mod=NONE
 style 4:6-6 fg=Reset bg=Reset mod=DIM
 style 5:6-6 fg=Reset bg=Reset mod=DIM
 style 6:6-6 fg=Reset bg=Reset mod=DIM
-style 6:10-26 fg=Reset bg=Reset mod=DIM
 style 7:6-6 fg=Reset bg=Reset mod=DIM
 style 8:6-6 fg=Reset bg=Reset mod=DIM
-style 8:10-11 fg=LightBlue bg=Reset mod=NONE
 style 9:6-6 fg=Reset bg=Reset mod=DIM
-style 9:10-32 fg=Reset bg=Reset mod=DIM
 style 10:6-6 fg=Reset bg=Reset mod=DIM
 style 11:6-6 fg=Reset bg=Reset mod=DIM
 style 12:6-6 fg=Reset bg=Reset mod=DIM
-style 12:10-26 fg=Reset bg=Reset mod=DIM
 style 13:6-6 fg=Reset bg=Reset mod=DIM
 style 14:6-6 fg=Reset bg=Reset mod=DIM
-style 14:10-11 fg=LightBlue bg=Reset mod=NONE
 style 15:6-6 fg=Reset bg=Reset mod=DIM
-style 15:10-31 fg=Reset bg=Reset mod=DIM
 style 16:6-6 fg=Reset bg=Reset mod=DIM
+style 16:10-11 fg=LightBlue bg=Reset mod=NONE
 style 17:6-6 fg=Reset bg=Reset mod=DIM
-style 17:10-11 fg=Yellow bg=Reset mod=BOLD
+style 17:10-32 fg=Reset bg=Reset mod=DIM
 style 18:6-6 fg=Reset bg=Reset mod=DIM
-style 18:10-25 fg=Reset bg=Reset mod=DIM
 style 19:6-6 fg=Reset bg=Reset mod=DIM
 style 20:6-6 fg=Reset bg=Reset mod=DIM
+style 20:10-26 fg=Reset bg=Reset mod=DIM
 style 21:6-6 fg=Reset bg=Reset mod=DIM
 style 22:6-6 fg=Reset bg=Reset mod=DIM
+style 22:10-11 fg=LightBlue bg=Reset mod=NONE
 style 23:6-6 fg=Reset bg=Reset mod=DIM
+style 23:10-32 fg=Reset bg=Reset mod=DIM
 style 24:6-6 fg=Reset bg=Reset mod=DIM
 style 25:6-6 fg=Reset bg=Reset mod=DIM
 style 26:6-6 fg=Reset bg=Reset mod=DIM
+style 26:10-26 fg=Reset bg=Reset mod=DIM
 style 27:6-6 fg=Reset bg=Reset mod=DIM
 style 28:6-6 fg=Reset bg=Reset mod=DIM
+style 28:10-11 fg=LightBlue bg=Reset mod=NONE
 style 29:6-6 fg=Reset bg=Reset mod=DIM
+style 29:10-31 fg=Reset bg=Reset mod=DIM
 style 30:6-6 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
+style 31:10-11 fg=Yellow bg=Reset mod=BOLD
 style 32:6-6 fg=Reset bg=Reset mod=DIM
+style 32:10-25 fg=Reset bg=Reset mod=DIM
 style 33:6-6 fg=Reset bg=Reset mod=DIM
 style 34:6-6 fg=Reset bg=Reset mod=DIM
 style 34:10-11 fg=LightBlue bg=Reset mod=NONE
@@ -4253,10 +4253,23 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
 === Chat, failed with its reason 120x40 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       │   hello · 6 messages
-  [H]●│   ▎ what changed on main since yesterday?
-   D ●│     ada → hello · 11m ago
+  [H]●│
+   D ●│
    N ✗│
-   A  │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+   A  │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │   ▎ what changed on main since yesterday?
+      │     ada → hello · 11m ago
+      │
+      │   ● Three merges: the lint fix, the changelog and the CI cache bump.
       │     hello · 10m ago
       │
       │   ▎ @digest summarize the open review threads
@@ -4270,19 +4283,6 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
       │
       │   ✗ failed: executor exited 1
       │     hello · 1m ago
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
       │
       │   ✗ bots: chat --message exited 1: executor exited 1 · Enter type
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -4308,47 +4308,47 @@ style 1:10-27 fg=LightBlue bg=Reset mod=BOLD
 style 2:2-4 fg=Reset bg=Reset mod=BOLD
 style 2:5-5 fg=Yellow bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
-style 2:10-11 fg=LightBlue bg=Reset mod=NONE
 style 3:5-5 fg=Yellow bg=Reset mod=BOLD
 style 3:6-6 fg=Reset bg=Reset mod=DIM
-style 3:10-32 fg=Reset bg=Reset mod=DIM
 style 4:5-5 fg=Red bg=Reset mod=NONE
 style 4:6-6 fg=Reset bg=Reset mod=DIM
 style 5:6-6 fg=Reset bg=Reset mod=DIM
 style 6:6-6 fg=Reset bg=Reset mod=DIM
-style 6:10-26 fg=Reset bg=Reset mod=DIM
 style 7:6-6 fg=Reset bg=Reset mod=DIM
 style 8:6-6 fg=Reset bg=Reset mod=DIM
-style 8:10-11 fg=LightBlue bg=Reset mod=NONE
 style 9:6-6 fg=Reset bg=Reset mod=DIM
-style 9:10-32 fg=Reset bg=Reset mod=DIM
 style 10:6-6 fg=Reset bg=Reset mod=DIM
 style 11:6-6 fg=Reset bg=Reset mod=DIM
 style 12:6-6 fg=Reset bg=Reset mod=DIM
-style 12:10-26 fg=Reset bg=Reset mod=DIM
 style 13:6-6 fg=Reset bg=Reset mod=DIM
 style 14:6-6 fg=Reset bg=Reset mod=DIM
-style 14:10-11 fg=LightBlue bg=Reset mod=NONE
 style 15:6-6 fg=Reset bg=Reset mod=DIM
-style 15:10-31 fg=Reset bg=Reset mod=DIM
+style 15:10-11 fg=LightBlue bg=Reset mod=NONE
 style 16:6-6 fg=Reset bg=Reset mod=DIM
+style 16:10-32 fg=Reset bg=Reset mod=DIM
 style 17:6-6 fg=Reset bg=Reset mod=DIM
-style 17:10-11 fg=Red bg=Reset mod=NONE
 style 18:6-6 fg=Reset bg=Reset mod=DIM
-style 18:10-25 fg=Reset bg=Reset mod=DIM
 style 19:6-6 fg=Reset bg=Reset mod=DIM
+style 19:10-26 fg=Reset bg=Reset mod=DIM
 style 20:6-6 fg=Reset bg=Reset mod=DIM
 style 21:6-6 fg=Reset bg=Reset mod=DIM
+style 21:10-11 fg=LightBlue bg=Reset mod=NONE
 style 22:6-6 fg=Reset bg=Reset mod=DIM
+style 22:10-32 fg=Reset bg=Reset mod=DIM
 style 23:6-6 fg=Reset bg=Reset mod=DIM
 style 24:6-6 fg=Reset bg=Reset mod=DIM
 style 25:6-6 fg=Reset bg=Reset mod=DIM
+style 25:10-26 fg=Reset bg=Reset mod=DIM
 style 26:6-6 fg=Reset bg=Reset mod=DIM
 style 27:6-6 fg=Reset bg=Reset mod=DIM
+style 27:10-11 fg=LightBlue bg=Reset mod=NONE
 style 28:6-6 fg=Reset bg=Reset mod=DIM
+style 28:10-31 fg=Reset bg=Reset mod=DIM
 style 29:6-6 fg=Reset bg=Reset mod=DIM
 style 30:6-6 fg=Reset bg=Reset mod=DIM
+style 30:10-11 fg=Red bg=Reset mod=NONE
 style 31:6-6 fg=Reset bg=Reset mod=DIM
+style 31:10-25 fg=Reset bg=Reset mod=DIM
 style 32:6-6 fg=Reset bg=Reset mod=DIM
 style 33:6-6 fg=Reset bg=Reset mod=DIM
 style 33:10-59 fg=Red bg=Reset mod=NONE
@@ -4543,10 +4543,23 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
 === Chat, failed with its reason 120x40 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       │   hello · 6 messages
-  [H]●│   ▎ what changed on main since yesterday?
-   D ●│     ada → hello · 11m ago
+  [H]●│
+   D ●│
    N ✗│
-   A  │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+   A  │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │   ▎ what changed on main since yesterday?
+      │     ada → hello · 11m ago
+      │
+      │   ● Three merges: the lint fix, the changelog and the CI cache bump.
       │     hello · 10m ago
       │
       │   ▎ @digest summarize the open review threads
@@ -4560,19 +4573,6 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
       │
       │   ✗ failed: executor exited 1
       │     hello · 1m ago
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
       │
       │   ✗ bots: chat --message exited 1: executor exited 1 · Enter type
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -4599,40 +4599,40 @@ style 2:2-5 fg=Reset bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
 style 3:5-5 fg=Reset bg=Reset mod=BOLD
 style 3:6-6 fg=Reset bg=Reset mod=DIM
-style 3:10-32 fg=Reset bg=Reset mod=DIM
 style 4:6-6 fg=Reset bg=Reset mod=DIM
 style 5:6-6 fg=Reset bg=Reset mod=DIM
 style 6:6-6 fg=Reset bg=Reset mod=DIM
-style 6:10-26 fg=Reset bg=Reset mod=DIM
 style 7:6-6 fg=Reset bg=Reset mod=DIM
 style 8:6-6 fg=Reset bg=Reset mod=DIM
 style 9:6-6 fg=Reset bg=Reset mod=DIM
-style 9:10-32 fg=Reset bg=Reset mod=DIM
 style 10:6-6 fg=Reset bg=Reset mod=DIM
 style 11:6-6 fg=Reset bg=Reset mod=DIM
 style 12:6-6 fg=Reset bg=Reset mod=DIM
-style 12:10-26 fg=Reset bg=Reset mod=DIM
 style 13:6-6 fg=Reset bg=Reset mod=DIM
 style 14:6-6 fg=Reset bg=Reset mod=DIM
 style 15:6-6 fg=Reset bg=Reset mod=DIM
-style 15:10-31 fg=Reset bg=Reset mod=DIM
 style 16:6-6 fg=Reset bg=Reset mod=DIM
+style 16:10-32 fg=Reset bg=Reset mod=DIM
 style 17:6-6 fg=Reset bg=Reset mod=DIM
 style 18:6-6 fg=Reset bg=Reset mod=DIM
-style 18:10-25 fg=Reset bg=Reset mod=DIM
 style 19:6-6 fg=Reset bg=Reset mod=DIM
+style 19:10-26 fg=Reset bg=Reset mod=DIM
 style 20:6-6 fg=Reset bg=Reset mod=DIM
 style 21:6-6 fg=Reset bg=Reset mod=DIM
 style 22:6-6 fg=Reset bg=Reset mod=DIM
+style 22:10-32 fg=Reset bg=Reset mod=DIM
 style 23:6-6 fg=Reset bg=Reset mod=DIM
 style 24:6-6 fg=Reset bg=Reset mod=DIM
 style 25:6-6 fg=Reset bg=Reset mod=DIM
+style 25:10-26 fg=Reset bg=Reset mod=DIM
 style 26:6-6 fg=Reset bg=Reset mod=DIM
 style 27:6-6 fg=Reset bg=Reset mod=DIM
 style 28:6-6 fg=Reset bg=Reset mod=DIM
+style 28:10-31 fg=Reset bg=Reset mod=DIM
 style 29:6-6 fg=Reset bg=Reset mod=DIM
 style 30:6-6 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
+style 31:10-25 fg=Reset bg=Reset mod=DIM
 style 32:6-6 fg=Reset bg=Reset mod=DIM
 style 33:6-6 fg=Reset bg=Reset mod=DIM
 style 33:60-62 fg=Reset bg=Reset mod=DIM
@@ -4665,10 +4665,23 @@ style 39:88-92 fg=Reset bg=Reset mod=DIM
 === Chat, failed with its reason 120x40 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       |   hello - 6 messages
-  [H]!|   | what changed on main since yesterday?
-   D !|     ada > hello - 11m ago
+  [H]!|
+   D !|
    N x|
-   A  |   + Three merges: the lint fix, the changelog and the CI cache bump.
+   A  |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |   | what changed on main since yesterday?
+      |     ada > hello - 11m ago
+      |
+      |   + Three merges: the lint fix, the changelog and the CI cache bump.
       |     hello - 10m ago
       |
       |   | @digest summarize the open review threads
@@ -4682,19 +4695,6 @@ style 39:88-92 fg=Reset bg=Reset mod=DIM
       |
       |   x failed: executor exited 1
       |     hello - 1m ago
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
       |
       |   x bots: chat --message exited 1: executor exited 1 - Enter type
       |   +- hello -------------------------------------------------------------------------------------------------+
@@ -4720,47 +4720,47 @@ style 1:10-27 fg=LightBlue bg=Reset mod=BOLD
 style 2:2-4 fg=Reset bg=Reset mod=BOLD
 style 2:5-5 fg=Yellow bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
-style 2:10-11 fg=LightBlue bg=Reset mod=NONE
 style 3:5-5 fg=Yellow bg=Reset mod=BOLD
 style 3:6-6 fg=Reset bg=Reset mod=DIM
-style 3:10-32 fg=Reset bg=Reset mod=DIM
 style 4:5-5 fg=Red bg=Reset mod=NONE
 style 4:6-6 fg=Reset bg=Reset mod=DIM
 style 5:6-6 fg=Reset bg=Reset mod=DIM
 style 6:6-6 fg=Reset bg=Reset mod=DIM
-style 6:10-26 fg=Reset bg=Reset mod=DIM
 style 7:6-6 fg=Reset bg=Reset mod=DIM
 style 8:6-6 fg=Reset bg=Reset mod=DIM
-style 8:10-11 fg=LightBlue bg=Reset mod=NONE
 style 9:6-6 fg=Reset bg=Reset mod=DIM
-style 9:10-32 fg=Reset bg=Reset mod=DIM
 style 10:6-6 fg=Reset bg=Reset mod=DIM
 style 11:6-6 fg=Reset bg=Reset mod=DIM
 style 12:6-6 fg=Reset bg=Reset mod=DIM
-style 12:10-26 fg=Reset bg=Reset mod=DIM
 style 13:6-6 fg=Reset bg=Reset mod=DIM
 style 14:6-6 fg=Reset bg=Reset mod=DIM
-style 14:10-11 fg=LightBlue bg=Reset mod=NONE
 style 15:6-6 fg=Reset bg=Reset mod=DIM
-style 15:10-31 fg=Reset bg=Reset mod=DIM
+style 15:10-11 fg=LightBlue bg=Reset mod=NONE
 style 16:6-6 fg=Reset bg=Reset mod=DIM
+style 16:10-32 fg=Reset bg=Reset mod=DIM
 style 17:6-6 fg=Reset bg=Reset mod=DIM
-style 17:10-11 fg=Red bg=Reset mod=NONE
 style 18:6-6 fg=Reset bg=Reset mod=DIM
-style 18:10-25 fg=Reset bg=Reset mod=DIM
 style 19:6-6 fg=Reset bg=Reset mod=DIM
+style 19:10-26 fg=Reset bg=Reset mod=DIM
 style 20:6-6 fg=Reset bg=Reset mod=DIM
 style 21:6-6 fg=Reset bg=Reset mod=DIM
+style 21:10-11 fg=LightBlue bg=Reset mod=NONE
 style 22:6-6 fg=Reset bg=Reset mod=DIM
+style 22:10-32 fg=Reset bg=Reset mod=DIM
 style 23:6-6 fg=Reset bg=Reset mod=DIM
 style 24:6-6 fg=Reset bg=Reset mod=DIM
 style 25:6-6 fg=Reset bg=Reset mod=DIM
+style 25:10-26 fg=Reset bg=Reset mod=DIM
 style 26:6-6 fg=Reset bg=Reset mod=DIM
 style 27:6-6 fg=Reset bg=Reset mod=DIM
+style 27:10-11 fg=LightBlue bg=Reset mod=NONE
 style 28:6-6 fg=Reset bg=Reset mod=DIM
+style 28:10-31 fg=Reset bg=Reset mod=DIM
 style 29:6-6 fg=Reset bg=Reset mod=DIM
 style 30:6-6 fg=Reset bg=Reset mod=DIM
+style 30:10-11 fg=Red bg=Reset mod=NONE
 style 31:6-6 fg=Reset bg=Reset mod=DIM
+style 31:10-25 fg=Reset bg=Reset mod=DIM
 style 32:6-6 fg=Reset bg=Reset mod=DIM
 style 33:6-6 fg=Reset bg=Reset mod=DIM
 style 33:10-59 fg=Red bg=Reset mod=NONE
@@ -4868,10 +4868,24 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
 === Chat, redacted reply 120x40 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       │   hello · 6 messages
-  [H]●│   ▎ what changed on main since yesterday?
-   D ●│     ada → hello · 11m ago
+  [H]●│
+   D ●│
    N ✗│
-   A  │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+   A  │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │   ▎ what changed on main since yesterday?
+      │     ada → hello · 11m ago
+      │
+      │   ● Three merges: the lint fix, the changelog and the CI cache bump.
       │     hello · 10m ago
       │
       │   ▎ @digest summarize the open review threads
@@ -4885,20 +4899,6 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
       │
       │   ● It is [redacted: release-token], kept in the vault.
       │     hello · now
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
       │
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
       │   │ ❯ Enter to type                                                                                         │
@@ -4923,47 +4923,47 @@ style 1:10-27 fg=LightBlue bg=Reset mod=BOLD
 style 2:2-4 fg=Reset bg=Reset mod=BOLD
 style 2:5-5 fg=Yellow bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
-style 2:10-11 fg=LightBlue bg=Reset mod=NONE
 style 3:5-5 fg=Yellow bg=Reset mod=BOLD
 style 3:6-6 fg=Reset bg=Reset mod=DIM
-style 3:10-32 fg=Reset bg=Reset mod=DIM
 style 4:5-5 fg=Red bg=Reset mod=NONE
 style 4:6-6 fg=Reset bg=Reset mod=DIM
 style 5:6-6 fg=Reset bg=Reset mod=DIM
 style 6:6-6 fg=Reset bg=Reset mod=DIM
-style 6:10-26 fg=Reset bg=Reset mod=DIM
 style 7:6-6 fg=Reset bg=Reset mod=DIM
 style 8:6-6 fg=Reset bg=Reset mod=DIM
-style 8:10-11 fg=LightBlue bg=Reset mod=NONE
 style 9:6-6 fg=Reset bg=Reset mod=DIM
-style 9:10-32 fg=Reset bg=Reset mod=DIM
 style 10:6-6 fg=Reset bg=Reset mod=DIM
 style 11:6-6 fg=Reset bg=Reset mod=DIM
 style 12:6-6 fg=Reset bg=Reset mod=DIM
-style 12:10-26 fg=Reset bg=Reset mod=DIM
 style 13:6-6 fg=Reset bg=Reset mod=DIM
 style 14:6-6 fg=Reset bg=Reset mod=DIM
-style 14:10-11 fg=LightBlue bg=Reset mod=NONE
 style 15:6-6 fg=Reset bg=Reset mod=DIM
-style 15:10-31 fg=Reset bg=Reset mod=DIM
 style 16:6-6 fg=Reset bg=Reset mod=DIM
+style 16:10-11 fg=LightBlue bg=Reset mod=NONE
 style 17:6-6 fg=Reset bg=Reset mod=DIM
+style 17:10-32 fg=Reset bg=Reset mod=DIM
 style 18:6-6 fg=Reset bg=Reset mod=DIM
-style 18:10-22 fg=Reset bg=Reset mod=DIM
 style 19:6-6 fg=Reset bg=Reset mod=DIM
 style 20:6-6 fg=Reset bg=Reset mod=DIM
+style 20:10-26 fg=Reset bg=Reset mod=DIM
 style 21:6-6 fg=Reset bg=Reset mod=DIM
 style 22:6-6 fg=Reset bg=Reset mod=DIM
+style 22:10-11 fg=LightBlue bg=Reset mod=NONE
 style 23:6-6 fg=Reset bg=Reset mod=DIM
+style 23:10-32 fg=Reset bg=Reset mod=DIM
 style 24:6-6 fg=Reset bg=Reset mod=DIM
 style 25:6-6 fg=Reset bg=Reset mod=DIM
 style 26:6-6 fg=Reset bg=Reset mod=DIM
+style 26:10-26 fg=Reset bg=Reset mod=DIM
 style 27:6-6 fg=Reset bg=Reset mod=DIM
 style 28:6-6 fg=Reset bg=Reset mod=DIM
+style 28:10-11 fg=LightBlue bg=Reset mod=NONE
 style 29:6-6 fg=Reset bg=Reset mod=DIM
+style 29:10-31 fg=Reset bg=Reset mod=DIM
 style 30:6-6 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
 style 32:6-6 fg=Reset bg=Reset mod=DIM
+style 32:10-22 fg=Reset bg=Reset mod=DIM
 style 33:6-6 fg=Reset bg=Reset mod=DIM
 style 34:6-6 fg=Reset bg=Reset mod=DIM
 style 34:10-11 fg=LightBlue bg=Reset mod=NONE
@@ -5154,10 +5154,24 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
 === Chat, redacted reply 120x40 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       │   hello · 6 messages
-  [H]●│   ▎ what changed on main since yesterday?
-   D ●│     ada → hello · 11m ago
+  [H]●│
+   D ●│
    N ✗│
-   A  │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+   A  │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │   ▎ what changed on main since yesterday?
+      │     ada → hello · 11m ago
+      │
+      │   ● Three merges: the lint fix, the changelog and the CI cache bump.
       │     hello · 10m ago
       │
       │   ▎ @digest summarize the open review threads
@@ -5171,20 +5185,6 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
       │
       │   ● It is [redacted: release-token], kept in the vault.
       │     hello · now
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
       │
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
       │   │ ❯ Enter to type                                                                                         │
@@ -5210,41 +5210,41 @@ style 2:2-5 fg=Reset bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
 style 3:5-5 fg=Reset bg=Reset mod=BOLD
 style 3:6-6 fg=Reset bg=Reset mod=DIM
-style 3:10-32 fg=Reset bg=Reset mod=DIM
 style 4:6-6 fg=Reset bg=Reset mod=DIM
 style 5:6-6 fg=Reset bg=Reset mod=DIM
 style 6:6-6 fg=Reset bg=Reset mod=DIM
-style 6:10-26 fg=Reset bg=Reset mod=DIM
 style 7:6-6 fg=Reset bg=Reset mod=DIM
 style 8:6-6 fg=Reset bg=Reset mod=DIM
 style 9:6-6 fg=Reset bg=Reset mod=DIM
-style 9:10-32 fg=Reset bg=Reset mod=DIM
 style 10:6-6 fg=Reset bg=Reset mod=DIM
 style 11:6-6 fg=Reset bg=Reset mod=DIM
 style 12:6-6 fg=Reset bg=Reset mod=DIM
-style 12:10-26 fg=Reset bg=Reset mod=DIM
 style 13:6-6 fg=Reset bg=Reset mod=DIM
 style 14:6-6 fg=Reset bg=Reset mod=DIM
 style 15:6-6 fg=Reset bg=Reset mod=DIM
-style 15:10-31 fg=Reset bg=Reset mod=DIM
 style 16:6-6 fg=Reset bg=Reset mod=DIM
 style 17:6-6 fg=Reset bg=Reset mod=DIM
+style 17:10-32 fg=Reset bg=Reset mod=DIM
 style 18:6-6 fg=Reset bg=Reset mod=DIM
-style 18:10-22 fg=Reset bg=Reset mod=DIM
 style 19:6-6 fg=Reset bg=Reset mod=DIM
 style 20:6-6 fg=Reset bg=Reset mod=DIM
+style 20:10-26 fg=Reset bg=Reset mod=DIM
 style 21:6-6 fg=Reset bg=Reset mod=DIM
 style 22:6-6 fg=Reset bg=Reset mod=DIM
 style 23:6-6 fg=Reset bg=Reset mod=DIM
+style 23:10-32 fg=Reset bg=Reset mod=DIM
 style 24:6-6 fg=Reset bg=Reset mod=DIM
 style 25:6-6 fg=Reset bg=Reset mod=DIM
 style 26:6-6 fg=Reset bg=Reset mod=DIM
+style 26:10-26 fg=Reset bg=Reset mod=DIM
 style 27:6-6 fg=Reset bg=Reset mod=DIM
 style 28:6-6 fg=Reset bg=Reset mod=DIM
 style 29:6-6 fg=Reset bg=Reset mod=DIM
+style 29:10-31 fg=Reset bg=Reset mod=DIM
 style 30:6-6 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
 style 32:6-6 fg=Reset bg=Reset mod=DIM
+style 32:10-22 fg=Reset bg=Reset mod=DIM
 style 33:6-6 fg=Reset bg=Reset mod=DIM
 style 34:6-6 fg=Reset bg=Reset mod=DIM
 style 34:12-18 fg=Reset bg=Reset mod=BOLD
@@ -5275,10 +5275,24 @@ style 39:88-92 fg=Reset bg=Reset mod=DIM
 === Chat, redacted reply 120x40 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       |   hello - 6 messages
-  [H]!|   | what changed on main since yesterday?
-   D !|     ada > hello - 11m ago
+  [H]!|
+   D !|
    N x|
-   A  |   + Three merges: the lint fix, the changelog and the CI cache bump.
+   A  |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |   | what changed on main since yesterday?
+      |     ada > hello - 11m ago
+      |
+      |   + Three merges: the lint fix, the changelog and the CI cache bump.
       |     hello - 10m ago
       |
       |   | @digest summarize the open review threads
@@ -5292,20 +5306,6 @@ style 39:88-92 fg=Reset bg=Reset mod=DIM
       |
       |   + It is [redacted: release-token], kept in the vault.
       |     hello - now
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
       |
       |   +- hello -------------------------------------------------------------------------------------------------+
       |   | > Enter to type                                                                                         |
@@ -5330,47 +5330,47 @@ style 1:10-27 fg=LightBlue bg=Reset mod=BOLD
 style 2:2-4 fg=Reset bg=Reset mod=BOLD
 style 2:5-5 fg=Yellow bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
-style 2:10-11 fg=LightBlue bg=Reset mod=NONE
 style 3:5-5 fg=Yellow bg=Reset mod=BOLD
 style 3:6-6 fg=Reset bg=Reset mod=DIM
-style 3:10-32 fg=Reset bg=Reset mod=DIM
 style 4:5-5 fg=Red bg=Reset mod=NONE
 style 4:6-6 fg=Reset bg=Reset mod=DIM
 style 5:6-6 fg=Reset bg=Reset mod=DIM
 style 6:6-6 fg=Reset bg=Reset mod=DIM
-style 6:10-26 fg=Reset bg=Reset mod=DIM
 style 7:6-6 fg=Reset bg=Reset mod=DIM
 style 8:6-6 fg=Reset bg=Reset mod=DIM
-style 8:10-11 fg=LightBlue bg=Reset mod=NONE
 style 9:6-6 fg=Reset bg=Reset mod=DIM
-style 9:10-32 fg=Reset bg=Reset mod=DIM
 style 10:6-6 fg=Reset bg=Reset mod=DIM
 style 11:6-6 fg=Reset bg=Reset mod=DIM
 style 12:6-6 fg=Reset bg=Reset mod=DIM
-style 12:10-26 fg=Reset bg=Reset mod=DIM
 style 13:6-6 fg=Reset bg=Reset mod=DIM
 style 14:6-6 fg=Reset bg=Reset mod=DIM
-style 14:10-11 fg=LightBlue bg=Reset mod=NONE
 style 15:6-6 fg=Reset bg=Reset mod=DIM
-style 15:10-31 fg=Reset bg=Reset mod=DIM
 style 16:6-6 fg=Reset bg=Reset mod=DIM
+style 16:10-11 fg=LightBlue bg=Reset mod=NONE
 style 17:6-6 fg=Reset bg=Reset mod=DIM
+style 17:10-32 fg=Reset bg=Reset mod=DIM
 style 18:6-6 fg=Reset bg=Reset mod=DIM
-style 18:10-22 fg=Reset bg=Reset mod=DIM
 style 19:6-6 fg=Reset bg=Reset mod=DIM
 style 20:6-6 fg=Reset bg=Reset mod=DIM
+style 20:10-26 fg=Reset bg=Reset mod=DIM
 style 21:6-6 fg=Reset bg=Reset mod=DIM
 style 22:6-6 fg=Reset bg=Reset mod=DIM
+style 22:10-11 fg=LightBlue bg=Reset mod=NONE
 style 23:6-6 fg=Reset bg=Reset mod=DIM
+style 23:10-32 fg=Reset bg=Reset mod=DIM
 style 24:6-6 fg=Reset bg=Reset mod=DIM
 style 25:6-6 fg=Reset bg=Reset mod=DIM
 style 26:6-6 fg=Reset bg=Reset mod=DIM
+style 26:10-26 fg=Reset bg=Reset mod=DIM
 style 27:6-6 fg=Reset bg=Reset mod=DIM
 style 28:6-6 fg=Reset bg=Reset mod=DIM
+style 28:10-11 fg=LightBlue bg=Reset mod=NONE
 style 29:6-6 fg=Reset bg=Reset mod=DIM
+style 29:10-31 fg=Reset bg=Reset mod=DIM
 style 30:6-6 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
 style 32:6-6 fg=Reset bg=Reset mod=DIM
+style 32:10-22 fg=Reset bg=Reset mod=DIM
 style 33:6-6 fg=Reset bg=Reset mod=DIM
 style 34:6-6 fg=Reset bg=Reset mod=DIM
 style 34:10-11 fg=LightBlue bg=Reset mod=NONE
@@ -5476,10 +5476,27 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
 === Chat, unanswered message 120x40 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       │   hello · 5 messages
-  [H]●│   ▎ what changed on main since yesterday?
-   D ●│     ada → hello · 11m ago
+  [H]●│
+   D ●│
    N ✗│
-   A  │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+   A  │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │   ▎ what changed on main since yesterday?
+      │     ada → hello · 11m ago
+      │
+      │   ● Three merges: the lint fix, the changelog and the CI cache bump.
       │     hello · 10m ago
       │
       │   ▎ @digest summarize the open review threads
@@ -5490,23 +5507,6 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
       │
       │   ▎ is the release ready?
       │     ada → hello · 2m ago · no reply yet
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
       │
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
       │   │ ❯ Enter to type                                                                                         │
@@ -5531,46 +5531,46 @@ style 1:10-27 fg=LightBlue bg=Reset mod=BOLD
 style 2:2-4 fg=Reset bg=Reset mod=BOLD
 style 2:5-5 fg=Yellow bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
-style 2:10-11 fg=LightBlue bg=Reset mod=NONE
 style 3:5-5 fg=Yellow bg=Reset mod=BOLD
 style 3:6-6 fg=Reset bg=Reset mod=DIM
-style 3:10-32 fg=Reset bg=Reset mod=DIM
 style 4:5-5 fg=Red bg=Reset mod=NONE
 style 4:6-6 fg=Reset bg=Reset mod=DIM
 style 5:6-6 fg=Reset bg=Reset mod=DIM
 style 6:6-6 fg=Reset bg=Reset mod=DIM
-style 6:10-26 fg=Reset bg=Reset mod=DIM
 style 7:6-6 fg=Reset bg=Reset mod=DIM
 style 8:6-6 fg=Reset bg=Reset mod=DIM
-style 8:10-11 fg=LightBlue bg=Reset mod=NONE
 style 9:6-6 fg=Reset bg=Reset mod=DIM
-style 9:10-32 fg=Reset bg=Reset mod=DIM
 style 10:6-6 fg=Reset bg=Reset mod=DIM
 style 11:6-6 fg=Reset bg=Reset mod=DIM
 style 12:6-6 fg=Reset bg=Reset mod=DIM
-style 12:10-26 fg=Reset bg=Reset mod=DIM
 style 13:6-6 fg=Reset bg=Reset mod=DIM
 style 14:6-6 fg=Reset bg=Reset mod=DIM
-style 14:10-11 fg=LightBlue bg=Reset mod=NONE
 style 15:6-6 fg=Reset bg=Reset mod=DIM
-style 15:10-46 fg=Reset bg=Reset mod=DIM
 style 16:6-6 fg=Reset bg=Reset mod=DIM
 style 17:6-6 fg=Reset bg=Reset mod=DIM
 style 18:6-6 fg=Reset bg=Reset mod=DIM
 style 19:6-6 fg=Reset bg=Reset mod=DIM
+style 19:10-11 fg=LightBlue bg=Reset mod=NONE
 style 20:6-6 fg=Reset bg=Reset mod=DIM
+style 20:10-32 fg=Reset bg=Reset mod=DIM
 style 21:6-6 fg=Reset bg=Reset mod=DIM
 style 22:6-6 fg=Reset bg=Reset mod=DIM
 style 23:6-6 fg=Reset bg=Reset mod=DIM
+style 23:10-26 fg=Reset bg=Reset mod=DIM
 style 24:6-6 fg=Reset bg=Reset mod=DIM
 style 25:6-6 fg=Reset bg=Reset mod=DIM
+style 25:10-11 fg=LightBlue bg=Reset mod=NONE
 style 26:6-6 fg=Reset bg=Reset mod=DIM
+style 26:10-32 fg=Reset bg=Reset mod=DIM
 style 27:6-6 fg=Reset bg=Reset mod=DIM
 style 28:6-6 fg=Reset bg=Reset mod=DIM
 style 29:6-6 fg=Reset bg=Reset mod=DIM
+style 29:10-26 fg=Reset bg=Reset mod=DIM
 style 30:6-6 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
+style 31:10-11 fg=LightBlue bg=Reset mod=NONE
 style 32:6-6 fg=Reset bg=Reset mod=DIM
+style 32:10-46 fg=Reset bg=Reset mod=DIM
 style 33:6-6 fg=Reset bg=Reset mod=DIM
 style 34:6-6 fg=Reset bg=Reset mod=DIM
 style 34:10-11 fg=LightBlue bg=Reset mod=NONE
@@ -5763,10 +5763,27 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
 === Chat, unanswered message 120x40 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       │   hello · 5 messages
-  [H]●│   ▎ what changed on main since yesterday?
-   D ●│     ada → hello · 11m ago
+  [H]●│
+   D ●│
    N ✗│
-   A  │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+   A  │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │   ▎ what changed on main since yesterday?
+      │     ada → hello · 11m ago
+      │
+      │   ● Three merges: the lint fix, the changelog and the CI cache bump.
       │     hello · 10m ago
       │
       │   ▎ @digest summarize the open review threads
@@ -5777,23 +5794,6 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
       │
       │   ▎ is the release ready?
       │     ada → hello · 2m ago · no reply yet
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
       │
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
       │   │ ❯ Enter to type                                                                                         │
@@ -5819,40 +5819,40 @@ style 2:2-5 fg=Reset bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
 style 3:5-5 fg=Reset bg=Reset mod=BOLD
 style 3:6-6 fg=Reset bg=Reset mod=DIM
-style 3:10-32 fg=Reset bg=Reset mod=DIM
 style 4:6-6 fg=Reset bg=Reset mod=DIM
 style 5:6-6 fg=Reset bg=Reset mod=DIM
 style 6:6-6 fg=Reset bg=Reset mod=DIM
-style 6:10-26 fg=Reset bg=Reset mod=DIM
 style 7:6-6 fg=Reset bg=Reset mod=DIM
 style 8:6-6 fg=Reset bg=Reset mod=DIM
 style 9:6-6 fg=Reset bg=Reset mod=DIM
-style 9:10-32 fg=Reset bg=Reset mod=DIM
 style 10:6-6 fg=Reset bg=Reset mod=DIM
 style 11:6-6 fg=Reset bg=Reset mod=DIM
 style 12:6-6 fg=Reset bg=Reset mod=DIM
-style 12:10-26 fg=Reset bg=Reset mod=DIM
 style 13:6-6 fg=Reset bg=Reset mod=DIM
 style 14:6-6 fg=Reset bg=Reset mod=DIM
 style 15:6-6 fg=Reset bg=Reset mod=DIM
-style 15:10-46 fg=Reset bg=Reset mod=DIM
 style 16:6-6 fg=Reset bg=Reset mod=DIM
 style 17:6-6 fg=Reset bg=Reset mod=DIM
 style 18:6-6 fg=Reset bg=Reset mod=DIM
 style 19:6-6 fg=Reset bg=Reset mod=DIM
 style 20:6-6 fg=Reset bg=Reset mod=DIM
+style 20:10-32 fg=Reset bg=Reset mod=DIM
 style 21:6-6 fg=Reset bg=Reset mod=DIM
 style 22:6-6 fg=Reset bg=Reset mod=DIM
 style 23:6-6 fg=Reset bg=Reset mod=DIM
+style 23:10-26 fg=Reset bg=Reset mod=DIM
 style 24:6-6 fg=Reset bg=Reset mod=DIM
 style 25:6-6 fg=Reset bg=Reset mod=DIM
 style 26:6-6 fg=Reset bg=Reset mod=DIM
+style 26:10-32 fg=Reset bg=Reset mod=DIM
 style 27:6-6 fg=Reset bg=Reset mod=DIM
 style 28:6-6 fg=Reset bg=Reset mod=DIM
 style 29:6-6 fg=Reset bg=Reset mod=DIM
+style 29:10-26 fg=Reset bg=Reset mod=DIM
 style 30:6-6 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
 style 32:6-6 fg=Reset bg=Reset mod=DIM
+style 32:10-46 fg=Reset bg=Reset mod=DIM
 style 33:6-6 fg=Reset bg=Reset mod=DIM
 style 34:6-6 fg=Reset bg=Reset mod=DIM
 style 34:12-18 fg=Reset bg=Reset mod=BOLD
@@ -5883,10 +5883,27 @@ style 39:88-92 fg=Reset bg=Reset mod=DIM
 === Chat, unanswered message 120x40 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       |   hello - 5 messages
-  [H]!|   | what changed on main since yesterday?
-   D !|     ada > hello - 11m ago
+  [H]!|
+   D !|
    N x|
-   A  |   + Three merges: the lint fix, the changelog and the CI cache bump.
+   A  |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |   | what changed on main since yesterday?
+      |     ada > hello - 11m ago
+      |
+      |   + Three merges: the lint fix, the changelog and the CI cache bump.
       |     hello - 10m ago
       |
       |   | @digest summarize the open review threads
@@ -5897,23 +5914,6 @@ style 39:88-92 fg=Reset bg=Reset mod=DIM
       |
       |   | is the release ready?
       |     ada > hello - 2m ago - no reply yet
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
       |
       |   +- hello -------------------------------------------------------------------------------------------------+
       |   | > Enter to type                                                                                         |
@@ -5938,46 +5938,46 @@ style 1:10-27 fg=LightBlue bg=Reset mod=BOLD
 style 2:2-4 fg=Reset bg=Reset mod=BOLD
 style 2:5-5 fg=Yellow bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
-style 2:10-11 fg=LightBlue bg=Reset mod=NONE
 style 3:5-5 fg=Yellow bg=Reset mod=BOLD
 style 3:6-6 fg=Reset bg=Reset mod=DIM
-style 3:10-32 fg=Reset bg=Reset mod=DIM
 style 4:5-5 fg=Red bg=Reset mod=NONE
 style 4:6-6 fg=Reset bg=Reset mod=DIM
 style 5:6-6 fg=Reset bg=Reset mod=DIM
 style 6:6-6 fg=Reset bg=Reset mod=DIM
-style 6:10-26 fg=Reset bg=Reset mod=DIM
 style 7:6-6 fg=Reset bg=Reset mod=DIM
 style 8:6-6 fg=Reset bg=Reset mod=DIM
-style 8:10-11 fg=LightBlue bg=Reset mod=NONE
 style 9:6-6 fg=Reset bg=Reset mod=DIM
-style 9:10-32 fg=Reset bg=Reset mod=DIM
 style 10:6-6 fg=Reset bg=Reset mod=DIM
 style 11:6-6 fg=Reset bg=Reset mod=DIM
 style 12:6-6 fg=Reset bg=Reset mod=DIM
-style 12:10-26 fg=Reset bg=Reset mod=DIM
 style 13:6-6 fg=Reset bg=Reset mod=DIM
 style 14:6-6 fg=Reset bg=Reset mod=DIM
-style 14:10-11 fg=LightBlue bg=Reset mod=NONE
 style 15:6-6 fg=Reset bg=Reset mod=DIM
-style 15:10-46 fg=Reset bg=Reset mod=DIM
 style 16:6-6 fg=Reset bg=Reset mod=DIM
 style 17:6-6 fg=Reset bg=Reset mod=DIM
 style 18:6-6 fg=Reset bg=Reset mod=DIM
 style 19:6-6 fg=Reset bg=Reset mod=DIM
+style 19:10-11 fg=LightBlue bg=Reset mod=NONE
 style 20:6-6 fg=Reset bg=Reset mod=DIM
+style 20:10-32 fg=Reset bg=Reset mod=DIM
 style 21:6-6 fg=Reset bg=Reset mod=DIM
 style 22:6-6 fg=Reset bg=Reset mod=DIM
 style 23:6-6 fg=Reset bg=Reset mod=DIM
+style 23:10-26 fg=Reset bg=Reset mod=DIM
 style 24:6-6 fg=Reset bg=Reset mod=DIM
 style 25:6-6 fg=Reset bg=Reset mod=DIM
+style 25:10-11 fg=LightBlue bg=Reset mod=NONE
 style 26:6-6 fg=Reset bg=Reset mod=DIM
+style 26:10-32 fg=Reset bg=Reset mod=DIM
 style 27:6-6 fg=Reset bg=Reset mod=DIM
 style 28:6-6 fg=Reset bg=Reset mod=DIM
 style 29:6-6 fg=Reset bg=Reset mod=DIM
+style 29:10-26 fg=Reset bg=Reset mod=DIM
 style 30:6-6 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
+style 31:10-11 fg=LightBlue bg=Reset mod=NONE
 style 32:6-6 fg=Reset bg=Reset mod=DIM
+style 32:10-46 fg=Reset bg=Reset mod=DIM
 style 33:6-6 fg=Reset bg=Reset mod=DIM
 style 34:6-6 fg=Reset bg=Reset mod=DIM
 style 34:10-11 fg=LightBlue bg=Reset mod=NONE
@@ -6083,10 +6083,27 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
 === Chat, stale with the rows kept 120x40 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       │   hello · 4 messages · stale 2m
-  [H]●│   ▎ what changed on main since yesterday?
-   D ●│     ada → hello · 11m ago
+  [H]●│
+   D ●│
    N ✗│
-   A  │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+   A  │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │   ▎ what changed on main since yesterday?
+      │     ada → hello · 11m ago
+      │
+      │   ● Three merges: the lint fix, the changelog and the CI cache bump.
       │     hello · 10m ago
       │
       │   ▎ @digest summarize the open review threads
@@ -6096,23 +6113,6 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
       │     digest · 9m ago
       │
       │     Messages from the last successful read stay on screen.
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
       │
       │   ✗ bots: chat --transcript --json exited 1: conversation file unreadable · r retry
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -6138,24 +6138,18 @@ style 1:10-38 fg=LightBlue bg=Reset mod=BOLD
 style 2:2-4 fg=Reset bg=Reset mod=BOLD
 style 2:5-5 fg=Yellow bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
-style 2:10-11 fg=LightBlue bg=Reset mod=NONE
 style 3:5-5 fg=Yellow bg=Reset mod=BOLD
 style 3:6-6 fg=Reset bg=Reset mod=DIM
-style 3:10-32 fg=Reset bg=Reset mod=DIM
 style 4:5-5 fg=Red bg=Reset mod=NONE
 style 4:6-6 fg=Reset bg=Reset mod=DIM
 style 5:6-6 fg=Reset bg=Reset mod=DIM
 style 6:6-6 fg=Reset bg=Reset mod=DIM
-style 6:10-26 fg=Reset bg=Reset mod=DIM
 style 7:6-6 fg=Reset bg=Reset mod=DIM
 style 8:6-6 fg=Reset bg=Reset mod=DIM
-style 8:10-11 fg=LightBlue bg=Reset mod=NONE
 style 9:6-6 fg=Reset bg=Reset mod=DIM
-style 9:10-32 fg=Reset bg=Reset mod=DIM
 style 10:6-6 fg=Reset bg=Reset mod=DIM
 style 11:6-6 fg=Reset bg=Reset mod=DIM
 style 12:6-6 fg=Reset bg=Reset mod=DIM
-style 12:10-26 fg=Reset bg=Reset mod=DIM
 style 13:6-6 fg=Reset bg=Reset mod=DIM
 style 14:6-6 fg=Reset bg=Reset mod=DIM
 style 15:6-6 fg=Reset bg=Reset mod=DIM
@@ -6163,16 +6157,22 @@ style 16:6-6 fg=Reset bg=Reset mod=DIM
 style 17:6-6 fg=Reset bg=Reset mod=DIM
 style 18:6-6 fg=Reset bg=Reset mod=DIM
 style 19:6-6 fg=Reset bg=Reset mod=DIM
+style 19:10-11 fg=LightBlue bg=Reset mod=NONE
 style 20:6-6 fg=Reset bg=Reset mod=DIM
+style 20:10-32 fg=Reset bg=Reset mod=DIM
 style 21:6-6 fg=Reset bg=Reset mod=DIM
 style 22:6-6 fg=Reset bg=Reset mod=DIM
 style 23:6-6 fg=Reset bg=Reset mod=DIM
+style 23:10-26 fg=Reset bg=Reset mod=DIM
 style 24:6-6 fg=Reset bg=Reset mod=DIM
 style 25:6-6 fg=Reset bg=Reset mod=DIM
+style 25:10-11 fg=LightBlue bg=Reset mod=NONE
 style 26:6-6 fg=Reset bg=Reset mod=DIM
+style 26:10-32 fg=Reset bg=Reset mod=DIM
 style 27:6-6 fg=Reset bg=Reset mod=DIM
 style 28:6-6 fg=Reset bg=Reset mod=DIM
 style 29:6-6 fg=Reset bg=Reset mod=DIM
+style 29:10-26 fg=Reset bg=Reset mod=DIM
 style 30:6-6 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
 style 32:6-6 fg=Reset bg=Reset mod=DIM
@@ -6365,10 +6365,27 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
 === Chat, stale with the rows kept 120x40 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       │   hello · 4 messages · stale 2m
-  [H]●│   ▎ what changed on main since yesterday?
-   D ●│     ada → hello · 11m ago
+  [H]●│
+   D ●│
    N ✗│
-   A  │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+   A  │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │
+      │   ▎ what changed on main since yesterday?
+      │     ada → hello · 11m ago
+      │
+      │   ● Three merges: the lint fix, the changelog and the CI cache bump.
       │     hello · 10m ago
       │
       │   ▎ @digest summarize the open review threads
@@ -6378,23 +6395,6 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
       │     digest · 9m ago
       │
       │     Messages from the last successful read stay on screen.
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
-      │
       │
       │   ✗ bots: chat --transcript --json exited 1: conversation file unreadable · r retry
       │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -6421,19 +6421,15 @@ style 2:2-5 fg=Reset bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
 style 3:5-5 fg=Reset bg=Reset mod=BOLD
 style 3:6-6 fg=Reset bg=Reset mod=DIM
-style 3:10-32 fg=Reset bg=Reset mod=DIM
 style 4:6-6 fg=Reset bg=Reset mod=DIM
 style 5:6-6 fg=Reset bg=Reset mod=DIM
 style 6:6-6 fg=Reset bg=Reset mod=DIM
-style 6:10-26 fg=Reset bg=Reset mod=DIM
 style 7:6-6 fg=Reset bg=Reset mod=DIM
 style 8:6-6 fg=Reset bg=Reset mod=DIM
 style 9:6-6 fg=Reset bg=Reset mod=DIM
-style 9:10-32 fg=Reset bg=Reset mod=DIM
 style 10:6-6 fg=Reset bg=Reset mod=DIM
 style 11:6-6 fg=Reset bg=Reset mod=DIM
 style 12:6-6 fg=Reset bg=Reset mod=DIM
-style 12:10-26 fg=Reset bg=Reset mod=DIM
 style 13:6-6 fg=Reset bg=Reset mod=DIM
 style 14:6-6 fg=Reset bg=Reset mod=DIM
 style 15:6-6 fg=Reset bg=Reset mod=DIM
@@ -6442,15 +6438,19 @@ style 17:6-6 fg=Reset bg=Reset mod=DIM
 style 18:6-6 fg=Reset bg=Reset mod=DIM
 style 19:6-6 fg=Reset bg=Reset mod=DIM
 style 20:6-6 fg=Reset bg=Reset mod=DIM
+style 20:10-32 fg=Reset bg=Reset mod=DIM
 style 21:6-6 fg=Reset bg=Reset mod=DIM
 style 22:6-6 fg=Reset bg=Reset mod=DIM
 style 23:6-6 fg=Reset bg=Reset mod=DIM
+style 23:10-26 fg=Reset bg=Reset mod=DIM
 style 24:6-6 fg=Reset bg=Reset mod=DIM
 style 25:6-6 fg=Reset bg=Reset mod=DIM
 style 26:6-6 fg=Reset bg=Reset mod=DIM
+style 26:10-32 fg=Reset bg=Reset mod=DIM
 style 27:6-6 fg=Reset bg=Reset mod=DIM
 style 28:6-6 fg=Reset bg=Reset mod=DIM
 style 29:6-6 fg=Reset bg=Reset mod=DIM
+style 29:10-26 fg=Reset bg=Reset mod=DIM
 style 30:6-6 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
 style 32:6-6 fg=Reset bg=Reset mod=DIM
@@ -6485,10 +6485,27 @@ style 39:88-92 fg=Reset bg=Reset mod=DIM
 === Chat, stale with the rows kept 120x40 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
       |   hello - 4 messages - stale 2m
-  [H]!|   | what changed on main since yesterday?
-   D !|     ada > hello - 11m ago
+  [H]!|
+   D !|
    N x|
-   A  |   + Three merges: the lint fix, the changelog and the CI cache bump.
+   A  |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |
+      |   | what changed on main since yesterday?
+      |     ada > hello - 11m ago
+      |
+      |   + Three merges: the lint fix, the changelog and the CI cache bump.
       |     hello - 10m ago
       |
       |   | @digest summarize the open review threads
@@ -6498,23 +6515,6 @@ style 39:88-92 fg=Reset bg=Reset mod=DIM
       |     digest - 9m ago
       |
       |     Messages from the last successful read stay on screen.
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
-      |
       |
       |   x bots: chat --transcript --json exited 1: conversation file unreadable - r retry
       |   +- hello -------------------------------------------------------------------------------------------------+
@@ -6540,24 +6540,18 @@ style 1:10-38 fg=LightBlue bg=Reset mod=BOLD
 style 2:2-4 fg=Reset bg=Reset mod=BOLD
 style 2:5-5 fg=Yellow bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
-style 2:10-11 fg=LightBlue bg=Reset mod=NONE
 style 3:5-5 fg=Yellow bg=Reset mod=BOLD
 style 3:6-6 fg=Reset bg=Reset mod=DIM
-style 3:10-32 fg=Reset bg=Reset mod=DIM
 style 4:5-5 fg=Red bg=Reset mod=NONE
 style 4:6-6 fg=Reset bg=Reset mod=DIM
 style 5:6-6 fg=Reset bg=Reset mod=DIM
 style 6:6-6 fg=Reset bg=Reset mod=DIM
-style 6:10-26 fg=Reset bg=Reset mod=DIM
 style 7:6-6 fg=Reset bg=Reset mod=DIM
 style 8:6-6 fg=Reset bg=Reset mod=DIM
-style 8:10-11 fg=LightBlue bg=Reset mod=NONE
 style 9:6-6 fg=Reset bg=Reset mod=DIM
-style 9:10-32 fg=Reset bg=Reset mod=DIM
 style 10:6-6 fg=Reset bg=Reset mod=DIM
 style 11:6-6 fg=Reset bg=Reset mod=DIM
 style 12:6-6 fg=Reset bg=Reset mod=DIM
-style 12:10-26 fg=Reset bg=Reset mod=DIM
 style 13:6-6 fg=Reset bg=Reset mod=DIM
 style 14:6-6 fg=Reset bg=Reset mod=DIM
 style 15:6-6 fg=Reset bg=Reset mod=DIM
@@ -6565,16 +6559,22 @@ style 16:6-6 fg=Reset bg=Reset mod=DIM
 style 17:6-6 fg=Reset bg=Reset mod=DIM
 style 18:6-6 fg=Reset bg=Reset mod=DIM
 style 19:6-6 fg=Reset bg=Reset mod=DIM
+style 19:10-11 fg=LightBlue bg=Reset mod=NONE
 style 20:6-6 fg=Reset bg=Reset mod=DIM
+style 20:10-32 fg=Reset bg=Reset mod=DIM
 style 21:6-6 fg=Reset bg=Reset mod=DIM
 style 22:6-6 fg=Reset bg=Reset mod=DIM
 style 23:6-6 fg=Reset bg=Reset mod=DIM
+style 23:10-26 fg=Reset bg=Reset mod=DIM
 style 24:6-6 fg=Reset bg=Reset mod=DIM
 style 25:6-6 fg=Reset bg=Reset mod=DIM
+style 25:10-11 fg=LightBlue bg=Reset mod=NONE
 style 26:6-6 fg=Reset bg=Reset mod=DIM
+style 26:10-32 fg=Reset bg=Reset mod=DIM
 style 27:6-6 fg=Reset bg=Reset mod=DIM
 style 28:6-6 fg=Reset bg=Reset mod=DIM
 style 29:6-6 fg=Reset bg=Reset mod=DIM
+style 29:10-26 fg=Reset bg=Reset mod=DIM
 style 30:6-6 fg=Reset bg=Reset mod=DIM
 style 31:6-6 fg=Reset bg=Reset mod=DIM
 style 32:6-6 fg=Reset bg=Reset mod=DIM
@@ -9480,27 +9480,27 @@ cursor 7,19
 === chat: the main chat at the mockup size 132x30 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                  read 0s ago
    Bots 4                     │   hello · 5 messages · working
-   [H] hello ●         2m ago │   ▎ what changed on main since yesterday?
-       ● Ship the release?    │     ada → hello · 11m ago
+   [H] hello ●         2m ago │
+       ● Ship the release?    │
                               │
-    D  digest ●        9m ago │   ● Three merges: the lint fix, the changelog and the CI cache bump.
-       ● Which channel?       │     hello · 10m ago
+    D  digest ●        9m ago │
+       ● Which channel?       │
+                              │   ▎ what changed on main since yesterday?
+    N  nightly-report ✗       │     ada → hello · 11m ago
+       ✗ Run failed 4m ago    │
+                              │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+    A  archive                │     hello · 10m ago
+       Run ended 1h ago       │
+                              │   ▎ @digest summarize the open review threads
+                              │     ada → digest · 9m ago
                               │
-    N  nightly-report ✗       │   ▎ @digest summarize the open review threads
-       ✗ Run failed 4m ago    │     ada → digest · 9m ago
-                              │
-    A  archive                │   ● Two threads wait on you: the release notes and the cache key.
-       Run ended 1h ago       │     digest · 9m ago
+                              │   ● Two threads wait on you: the release notes and the cache key.
+                              │     digest · 9m ago
                               │
                               │   ▎ is the release ready?
                               │     ada → hello · 2m ago
                               │
                               │   ⠦ hello is working… 3s
-                              │
-                              │
-                              │
-                              │
-                              │
                               │
                               │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────╮
                               │   │ ❯ and which of those threads block the release?                                             │
@@ -9526,11 +9526,9 @@ style 2:3-5 fg=Reset bg=Reset mod=BOLD
 style 2:13-13 fg=Yellow bg=Reset mod=BOLD
 style 2:14-28 fg=Reset bg=Reset mod=DIM
 style 2:30-30 fg=Reset bg=Reset mod=DIM
-style 2:34-35 fg=LightBlue bg=Reset mod=NONE
 style 3:7-7 fg=Yellow bg=Reset mod=BOLD
 style 3:9-25 fg=Reset bg=Reset mod=DIM
 style 3:30-30 fg=Reset bg=Reset mod=DIM
-style 3:34-56 fg=Reset bg=Reset mod=DIM
 style 4:30-30 fg=Reset bg=Reset mod=DIM
 style 5:14-14 fg=Yellow bg=Reset mod=BOLD
 style 5:15-28 fg=Reset bg=Reset mod=DIM
@@ -9538,34 +9536,36 @@ style 5:30-30 fg=Reset bg=Reset mod=DIM
 style 6:7-7 fg=Yellow bg=Reset mod=BOLD
 style 6:9-22 fg=Reset bg=Reset mod=DIM
 style 6:30-30 fg=Reset bg=Reset mod=DIM
-style 6:34-50 fg=Reset bg=Reset mod=DIM
 style 7:30-30 fg=Reset bg=Reset mod=DIM
+style 7:34-35 fg=LightBlue bg=Reset mod=NONE
 style 8:22-22 fg=Red bg=Reset mod=NONE
 style 8:30-30 fg=Reset bg=Reset mod=DIM
-style 8:34-35 fg=LightBlue bg=Reset mod=NONE
+style 8:34-56 fg=Reset bg=Reset mod=DIM
 style 9:7-7 fg=Red bg=Reset mod=NONE
 style 9:9-25 fg=Reset bg=Reset mod=DIM
 style 9:30-30 fg=Reset bg=Reset mod=DIM
-style 9:34-56 fg=Reset bg=Reset mod=DIM
 style 10:30-30 fg=Reset bg=Reset mod=DIM
 style 11:30-30 fg=Reset bg=Reset mod=DIM
+style 11:34-50 fg=Reset bg=Reset mod=DIM
 style 12:7-22 fg=Reset bg=Reset mod=DIM
 style 12:30-30 fg=Reset bg=Reset mod=DIM
-style 12:34-50 fg=Reset bg=Reset mod=DIM
 style 13:30-30 fg=Reset bg=Reset mod=DIM
+style 13:34-35 fg=LightBlue bg=Reset mod=NONE
 style 14:30-30 fg=Reset bg=Reset mod=DIM
-style 14:34-35 fg=LightBlue bg=Reset mod=NONE
+style 14:34-56 fg=Reset bg=Reset mod=DIM
 style 15:30-30 fg=Reset bg=Reset mod=DIM
-style 15:34-55 fg=Reset bg=Reset mod=DIM
 style 16:30-30 fg=Reset bg=Reset mod=DIM
 style 17:30-30 fg=Reset bg=Reset mod=DIM
-style 17:34-35 fg=LightBlue bg=Reset mod=NONE
-style 17:36-55 fg=Reset bg=Reset mod=DIM
+style 17:34-50 fg=Reset bg=Reset mod=DIM
 style 18:30-30 fg=Reset bg=Reset mod=DIM
 style 19:30-30 fg=Reset bg=Reset mod=DIM
+style 19:34-35 fg=LightBlue bg=Reset mod=NONE
 style 20:30-30 fg=Reset bg=Reset mod=DIM
+style 20:34-55 fg=Reset bg=Reset mod=DIM
 style 21:30-30 fg=Reset bg=Reset mod=DIM
 style 22:30-30 fg=Reset bg=Reset mod=DIM
+style 22:34-35 fg=LightBlue bg=Reset mod=NONE
+style 22:36-55 fg=Reset bg=Reset mod=DIM
 style 23:30-30 fg=Reset bg=Reset mod=DIM
 style 24:30-30 fg=Reset bg=Reset mod=DIM
 style 24:34-35 fg=LightBlue bg=Reset mod=NONE
@@ -9660,27 +9660,27 @@ cursor 52,19
 === chat: the main chat at the mockup size 132x30 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                  read 0s ago
    Bots 4                     |   hello - 5 messages - working
-   [H] hello !         2m ago |   | what changed on main since yesterday?
-       ! Ship the release?    |     ada > hello - 11m ago
+   [H] hello !         2m ago |
+       ! Ship the release?    |
                               |
-    D  digest !        9m ago |   + Three merges: the lint fix, the changelog and the CI cache bump.
-       ! Which channel?       |     hello - 10m ago
+    D  digest !        9m ago |
+       ! Which channel?       |
+                              |   | what changed on main since yesterday?
+    N  nightly-report x       |     ada > hello - 11m ago
+       x Run failed 4m ago    |
+                              |   + Three merges: the lint fix, the changelog and the CI cache bump.
+    A  archive                |     hello - 10m ago
+       Run ended 1h ago       |
+                              |   | @digest summarize the open review threads
+                              |     ada > digest - 9m ago
                               |
-    N  nightly-report x       |   | @digest summarize the open review threads
-       x Run failed 4m ago    |     ada > digest - 9m ago
-                              |
-    A  archive                |   + Two threads wait on you: the release notes and the cache key.
-       Run ended 1h ago       |     digest - 9m ago
+                              |   + Two threads wait on you: the release notes and the cache key.
+                              |     digest - 9m ago
                               |
                               |   | is the release ready?
                               |     ada > hello - 2m ago
                               |
                               |   | hello is working... 3s
-                              |
-                              |
-                              |
-                              |
-                              |
                               |
                               |   +- hello -------------------------------------------------------------------------------------+
                               |   | > and which of those threads block the release?                                             |
@@ -9706,11 +9706,9 @@ style 2:3-5 fg=Reset bg=Reset mod=BOLD
 style 2:13-13 fg=Yellow bg=Reset mod=BOLD
 style 2:14-28 fg=Reset bg=Reset mod=DIM
 style 2:30-30 fg=Reset bg=Reset mod=DIM
-style 2:34-35 fg=LightBlue bg=Reset mod=NONE
 style 3:7-7 fg=Yellow bg=Reset mod=BOLD
 style 3:9-25 fg=Reset bg=Reset mod=DIM
 style 3:30-30 fg=Reset bg=Reset mod=DIM
-style 3:34-56 fg=Reset bg=Reset mod=DIM
 style 4:30-30 fg=Reset bg=Reset mod=DIM
 style 5:14-14 fg=Yellow bg=Reset mod=BOLD
 style 5:15-28 fg=Reset bg=Reset mod=DIM
@@ -9718,34 +9716,36 @@ style 5:30-30 fg=Reset bg=Reset mod=DIM
 style 6:7-7 fg=Yellow bg=Reset mod=BOLD
 style 6:9-22 fg=Reset bg=Reset mod=DIM
 style 6:30-30 fg=Reset bg=Reset mod=DIM
-style 6:34-50 fg=Reset bg=Reset mod=DIM
 style 7:30-30 fg=Reset bg=Reset mod=DIM
+style 7:34-35 fg=LightBlue bg=Reset mod=NONE
 style 8:22-22 fg=Red bg=Reset mod=NONE
 style 8:30-30 fg=Reset bg=Reset mod=DIM
-style 8:34-35 fg=LightBlue bg=Reset mod=NONE
+style 8:34-56 fg=Reset bg=Reset mod=DIM
 style 9:7-7 fg=Red bg=Reset mod=NONE
 style 9:9-25 fg=Reset bg=Reset mod=DIM
 style 9:30-30 fg=Reset bg=Reset mod=DIM
-style 9:34-56 fg=Reset bg=Reset mod=DIM
 style 10:30-30 fg=Reset bg=Reset mod=DIM
 style 11:30-30 fg=Reset bg=Reset mod=DIM
+style 11:34-50 fg=Reset bg=Reset mod=DIM
 style 12:7-22 fg=Reset bg=Reset mod=DIM
 style 12:30-30 fg=Reset bg=Reset mod=DIM
-style 12:34-50 fg=Reset bg=Reset mod=DIM
 style 13:30-30 fg=Reset bg=Reset mod=DIM
+style 13:34-35 fg=LightBlue bg=Reset mod=NONE
 style 14:30-30 fg=Reset bg=Reset mod=DIM
-style 14:34-35 fg=LightBlue bg=Reset mod=NONE
+style 14:34-56 fg=Reset bg=Reset mod=DIM
 style 15:30-30 fg=Reset bg=Reset mod=DIM
-style 15:34-55 fg=Reset bg=Reset mod=DIM
 style 16:30-30 fg=Reset bg=Reset mod=DIM
 style 17:30-30 fg=Reset bg=Reset mod=DIM
-style 17:34-35 fg=LightBlue bg=Reset mod=NONE
-style 17:36-57 fg=Reset bg=Reset mod=DIM
+style 17:34-50 fg=Reset bg=Reset mod=DIM
 style 18:30-30 fg=Reset bg=Reset mod=DIM
 style 19:30-30 fg=Reset bg=Reset mod=DIM
+style 19:34-35 fg=LightBlue bg=Reset mod=NONE
 style 20:30-30 fg=Reset bg=Reset mod=DIM
+style 20:34-55 fg=Reset bg=Reset mod=DIM
 style 21:30-30 fg=Reset bg=Reset mod=DIM
 style 22:30-30 fg=Reset bg=Reset mod=DIM
+style 22:34-35 fg=LightBlue bg=Reset mod=NONE
+style 22:36-57 fg=Reset bg=Reset mod=DIM
 style 23:30-30 fg=Reset bg=Reset mod=DIM
 style 24:30-30 fg=Reset bg=Reset mod=DIM
 style 24:34-35 fg=LightBlue bg=Reset mod=NONE
@@ -9774,27 +9774,27 @@ cursor 83,25
 === chat: a refused send at the mockup size 132x30 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                  read 0s ago
    Bots 4                     │   hello · 4 messages
-   [H] hello ●         2m ago │   ▎ what changed on main since yesterday?
-       ● Ship the release?    │     ada → hello · 11m ago
+   [H] hello ●         2m ago │
+       ● Ship the release?    │
                               │
-    D  digest ●        9m ago │   ● Three merges: the lint fix, the changelog and the CI cache bump.
-       ● Which channel?       │     hello · 10m ago
+    D  digest ●        9m ago │
+       ● Which channel?       │
                               │
-    N  nightly-report ✗       │   ▎ @digest summarize the open review threads
-       ✗ Run failed 4m ago    │     ada → digest · 9m ago
+    N  nightly-report ✗       │
+       ✗ Run failed 4m ago    │   ▎ what changed on main since yesterday?
+                              │     ada → hello · 11m ago
+    A  archive                │
+       Run ended 1h ago       │   ● Three merges: the lint fix, the changelog and the CI cache bump.
+                              │     hello · 10m ago
                               │
-    A  archive                │   ● Two threads wait on you: the release notes and the cache key.
-       Run ended 1h ago       │     digest · 9m ago
+                              │   ▎ @digest summarize the open review threads
+                              │     ada → digest · 9m ago
+                              │
+                              │   ● Two threads wait on you: the release notes and the cache key.
+                              │     digest · 9m ago
                               │
                               │   ▎ @digest summarize the open review threads
                               │     ✗ Not sent: the bots listener is not running         back in the input · Enter sends it again
-                              │
-                              │
-                              │
-                              │
-                              │
-                              │
-                              │
                               │
                               │   ╭─ hello ─────────────────────────────────────────────────────────────────────────────────────╮
                               │   │ ❯ @digest summarize the open review threads                                                 │
@@ -9820,11 +9820,9 @@ style 2:3-5 fg=Reset bg=Reset mod=BOLD
 style 2:13-13 fg=Yellow bg=Reset mod=BOLD
 style 2:14-28 fg=Reset bg=Reset mod=DIM
 style 2:30-30 fg=Reset bg=Reset mod=DIM
-style 2:34-35 fg=LightBlue bg=Reset mod=NONE
 style 3:7-7 fg=Yellow bg=Reset mod=BOLD
 style 3:9-25 fg=Reset bg=Reset mod=DIM
 style 3:30-30 fg=Reset bg=Reset mod=DIM
-style 3:34-56 fg=Reset bg=Reset mod=DIM
 style 4:30-30 fg=Reset bg=Reset mod=DIM
 style 5:14-14 fg=Yellow bg=Reset mod=BOLD
 style 5:15-28 fg=Reset bg=Reset mod=DIM
@@ -9832,32 +9830,34 @@ style 5:30-30 fg=Reset bg=Reset mod=DIM
 style 6:7-7 fg=Yellow bg=Reset mod=BOLD
 style 6:9-22 fg=Reset bg=Reset mod=DIM
 style 6:30-30 fg=Reset bg=Reset mod=DIM
-style 6:34-50 fg=Reset bg=Reset mod=DIM
 style 7:30-30 fg=Reset bg=Reset mod=DIM
 style 8:22-22 fg=Red bg=Reset mod=NONE
 style 8:30-30 fg=Reset bg=Reset mod=DIM
-style 8:34-35 fg=LightBlue bg=Reset mod=NONE
 style 9:7-7 fg=Red bg=Reset mod=NONE
 style 9:9-25 fg=Reset bg=Reset mod=DIM
 style 9:30-30 fg=Reset bg=Reset mod=DIM
-style 9:34-56 fg=Reset bg=Reset mod=DIM
+style 9:34-35 fg=LightBlue bg=Reset mod=NONE
 style 10:30-30 fg=Reset bg=Reset mod=DIM
+style 10:34-56 fg=Reset bg=Reset mod=DIM
 style 11:30-30 fg=Reset bg=Reset mod=DIM
 style 12:7-22 fg=Reset bg=Reset mod=DIM
 style 12:30-30 fg=Reset bg=Reset mod=DIM
-style 12:34-50 fg=Reset bg=Reset mod=DIM
 style 13:30-30 fg=Reset bg=Reset mod=DIM
+style 13:34-50 fg=Reset bg=Reset mod=DIM
 style 14:30-30 fg=Reset bg=Reset mod=DIM
-style 14:34-35 fg=LightBlue bg=Reset mod=NONE
 style 15:30-30 fg=Reset bg=Reset mod=DIM
-style 15:34-128 fg=Red bg=Reset mod=NONE
+style 15:34-35 fg=LightBlue bg=Reset mod=NONE
 style 16:30-30 fg=Reset bg=Reset mod=DIM
+style 16:34-56 fg=Reset bg=Reset mod=DIM
 style 17:30-30 fg=Reset bg=Reset mod=DIM
 style 18:30-30 fg=Reset bg=Reset mod=DIM
 style 19:30-30 fg=Reset bg=Reset mod=DIM
+style 19:34-50 fg=Reset bg=Reset mod=DIM
 style 20:30-30 fg=Reset bg=Reset mod=DIM
 style 21:30-30 fg=Reset bg=Reset mod=DIM
+style 21:34-35 fg=LightBlue bg=Reset mod=NONE
 style 22:30-30 fg=Reset bg=Reset mod=DIM
+style 22:34-128 fg=Red bg=Reset mod=NONE
 style 23:30-30 fg=Reset bg=Reset mod=DIM
 style 24:30-30 fg=Reset bg=Reset mod=DIM
 style 24:34-35 fg=LightBlue bg=Reset mod=NONE
@@ -9951,27 +9951,27 @@ cursor 48,19
 === chat: a refused send at the mockup size 132x30 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                  read 0s ago
    Bots 4                     |   hello - 4 messages
-   [H] hello !         2m ago |   | what changed on main since yesterday?
-       ! Ship the release?    |     ada > hello - 11m ago
+   [H] hello !         2m ago |
+       ! Ship the release?    |
                               |
-    D  digest !        9m ago |   + Three merges: the lint fix, the changelog and the CI cache bump.
-       ! Which channel?       |     hello - 10m ago
+    D  digest !        9m ago |
+       ! Which channel?       |
                               |
-    N  nightly-report x       |   | @digest summarize the open review threads
-       x Run failed 4m ago    |     ada > digest - 9m ago
+    N  nightly-report x       |
+       x Run failed 4m ago    |   | what changed on main since yesterday?
+                              |     ada > hello - 11m ago
+    A  archive                |
+       Run ended 1h ago       |   + Three merges: the lint fix, the changelog and the CI cache bump.
+                              |     hello - 10m ago
                               |
-    A  archive                |   + Two threads wait on you: the release notes and the cache key.
-       Run ended 1h ago       |     digest - 9m ago
+                              |   | @digest summarize the open review threads
+                              |     ada > digest - 9m ago
+                              |
+                              |   + Two threads wait on you: the release notes and the cache key.
+                              |     digest - 9m ago
                               |
                               |   | @digest summarize the open review threads
                               |     x Not sent: the bots listener is not running         back in the input - Enter sends it again
-                              |
-                              |
-                              |
-                              |
-                              |
-                              |
-                              |
                               |
                               |   +- hello -------------------------------------------------------------------------------------+
                               |   | > @digest summarize the open review threads                                                 |
@@ -9997,11 +9997,9 @@ style 2:3-5 fg=Reset bg=Reset mod=BOLD
 style 2:13-13 fg=Yellow bg=Reset mod=BOLD
 style 2:14-28 fg=Reset bg=Reset mod=DIM
 style 2:30-30 fg=Reset bg=Reset mod=DIM
-style 2:34-35 fg=LightBlue bg=Reset mod=NONE
 style 3:7-7 fg=Yellow bg=Reset mod=BOLD
 style 3:9-25 fg=Reset bg=Reset mod=DIM
 style 3:30-30 fg=Reset bg=Reset mod=DIM
-style 3:34-56 fg=Reset bg=Reset mod=DIM
 style 4:30-30 fg=Reset bg=Reset mod=DIM
 style 5:14-14 fg=Yellow bg=Reset mod=BOLD
 style 5:15-28 fg=Reset bg=Reset mod=DIM
@@ -10009,32 +10007,34 @@ style 5:30-30 fg=Reset bg=Reset mod=DIM
 style 6:7-7 fg=Yellow bg=Reset mod=BOLD
 style 6:9-22 fg=Reset bg=Reset mod=DIM
 style 6:30-30 fg=Reset bg=Reset mod=DIM
-style 6:34-50 fg=Reset bg=Reset mod=DIM
 style 7:30-30 fg=Reset bg=Reset mod=DIM
 style 8:22-22 fg=Red bg=Reset mod=NONE
 style 8:30-30 fg=Reset bg=Reset mod=DIM
-style 8:34-35 fg=LightBlue bg=Reset mod=NONE
 style 9:7-7 fg=Red bg=Reset mod=NONE
 style 9:9-25 fg=Reset bg=Reset mod=DIM
 style 9:30-30 fg=Reset bg=Reset mod=DIM
-style 9:34-56 fg=Reset bg=Reset mod=DIM
+style 9:34-35 fg=LightBlue bg=Reset mod=NONE
 style 10:30-30 fg=Reset bg=Reset mod=DIM
+style 10:34-56 fg=Reset bg=Reset mod=DIM
 style 11:30-30 fg=Reset bg=Reset mod=DIM
 style 12:7-22 fg=Reset bg=Reset mod=DIM
 style 12:30-30 fg=Reset bg=Reset mod=DIM
-style 12:34-50 fg=Reset bg=Reset mod=DIM
 style 13:30-30 fg=Reset bg=Reset mod=DIM
+style 13:34-50 fg=Reset bg=Reset mod=DIM
 style 14:30-30 fg=Reset bg=Reset mod=DIM
-style 14:34-35 fg=LightBlue bg=Reset mod=NONE
 style 15:30-30 fg=Reset bg=Reset mod=DIM
-style 15:34-128 fg=Red bg=Reset mod=NONE
+style 15:34-35 fg=LightBlue bg=Reset mod=NONE
 style 16:30-30 fg=Reset bg=Reset mod=DIM
+style 16:34-56 fg=Reset bg=Reset mod=DIM
 style 17:30-30 fg=Reset bg=Reset mod=DIM
 style 18:30-30 fg=Reset bg=Reset mod=DIM
 style 19:30-30 fg=Reset bg=Reset mod=DIM
+style 19:34-50 fg=Reset bg=Reset mod=DIM
 style 20:30-30 fg=Reset bg=Reset mod=DIM
 style 21:30-30 fg=Reset bg=Reset mod=DIM
+style 21:34-35 fg=LightBlue bg=Reset mod=NONE
 style 22:30-30 fg=Reset bg=Reset mod=DIM
+style 22:34-128 fg=Red bg=Reset mod=NONE
 style 23:30-30 fg=Reset bg=Reset mod=DIM
 style 24:30-30 fg=Reset bg=Reset mod=DIM
 style 24:34-35 fg=LightBlue bg=Reset mod=NONE

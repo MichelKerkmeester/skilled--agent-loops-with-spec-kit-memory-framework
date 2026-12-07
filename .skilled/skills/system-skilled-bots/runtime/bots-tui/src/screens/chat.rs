@@ -24,9 +24,9 @@ use crate::components::working_line;
 use crate::ids::{BotId, Tab};
 use crate::layout::chat::{
     chat_ask_item, chat_composer_framed, chat_draft_drawn_rows, chat_draft_rows, chat_draft_width,
-    chat_failed_turn, chat_file_list_rows, chat_held_step, chat_max_scroll, chat_notice,
-    chat_notice_row, chat_search_line, chat_transcript_rows, chat_window, chat_window_rows,
-    file_list_window, rename_line, viewer_lines, viewer_max, viewer_rows, viewer_width, ChatLine,
+    chat_failed_turn, chat_file_list_rows, chat_held_step, chat_notice, chat_notice_row,
+    chat_search_line, chat_transcript_rows, chat_window, chat_window_rows, file_list_window,
+    rename_line, viewer_lines, viewer_max, viewer_rows, viewer_width, ChatLine,
 };
 use crate::layout::pane::{geometry, PaneKind};
 use crate::state::{
@@ -43,14 +43,6 @@ use crate::text::{clip, printable};
 
 /// The note a stale transcript draws under its messages.
 const STALE_NOTE: &str = "  Messages from the last successful read stay on screen.";
-
-/// The columns from which a transcript starts at the top of its pane, read beside `TOP_ROWS` so a
-/// wide body reads from the top where a narrow one keeps its newest rows above the composer.
-const TOP_COLS: u16 = 80;
-
-/// The body rows from which a transcript starts at the top of its pane, past the 20 a classic
-/// 80x24 terminal holds, so that frame keeps its newest rows above the composer.
-const TOP_ROWS: usize = 22;
 
 // ───────────────────────────────────────────────────────────────────
 // 3. CORE LOGIC
@@ -91,16 +83,6 @@ fn chat_line(
     }
 }
 
-/// Whether the transcript starts at the top of its pane rather than above the composer.
-///
-/// A wide and tall body reads from the top like a page, which is the shape a reader of a
-/// conversation on a desktop already knows, and its window scrolls once the turns outgrow it. A
-/// narrow or short body keeps its newest rows above the composer, so a reply lands where a phone
-/// reader is looking instead of below the fold.
-fn from_the_top(state: &State) -> bool {
-    state.size.cols >= TOP_COLS && state.body_rows() >= TOP_ROWS
-}
-
 /// The first open ask of the chat's bot, folded onto the row above the composer's rule: the
 /// needs-you mark, the question the bot waits on and the key that reaches it.
 ///
@@ -136,24 +118,17 @@ fn chat_ask(state: &State, look: &Look, bot: &BotId, width: usize) -> Option<Lin
 /// The empty rows above the transcript's lines, out of the rows its window draws in and the lines
 /// the window holds.
 ///
-/// A transcript that reads from the top and fits its window whole starts on the window's first row,
-/// so its air stands under its lines and the page ends where its text does. One that cannot fit,
-/// because the window dropped whole turns, keeps the air above its lines instead, so its last line
-/// stands on the window's last row. A body that keeps its newest turn above the composer keeps the
-/// air above the lines at every length. A scrolled window fills every row it has, so it asks for no
-/// air at all and its lines start on the window's first row.
-fn transcript_pad(state: &State, rows: usize, drawn: usize) -> usize {
-    if from_the_top(state) && chat_max_scroll(state) == 0 {
-        return 0;
-    }
+/// The air always stands above the lines, so the newest turn sits on the input at every size, the
+/// way a reader of an agent app expects the conversation to meet the place they type. A scrolled
+/// window fills every row it has, so it asks for no air at all.
+fn transcript_pad(rows: usize, drawn: usize) -> usize {
     rows.saturating_sub(drawn)
 }
 
 /// The transcript's lines, filled out to the rows its window draws in.
 ///
-/// The air stands under the lines of a transcript that fits its window whole and reads from the
-/// top, and above them once the window drops turns the conversation cannot fit, so the anchor
-/// decides where the air stands while the composer stays where the body puts it either way.
+/// The air stands above the lines, so the last turn meets the input while the composer stays where
+/// the body puts it.
 fn transcript_lines(
     state: &State,
     look: &Look,
@@ -167,7 +142,7 @@ fn transcript_lines(
         .iter()
         .map(|line| chat_line(state, look, line, bot, width))
         .collect();
-    let mut padded = vec![Line::from(""); transcript_pad(state, rows, lines.len())];
+    let mut padded = vec![Line::from(""); transcript_pad(rows, lines.len())];
     padded.extend(lines);
     padded.resize(rows, Line::from(""));
     padded
@@ -217,7 +192,7 @@ pub fn marker_at(state: &State, look: &Look, area: Rect, column: u16, row: u16) 
     let width = geometry(area, kind).width;
     let rows = chat_window_rows(state);
     let window = chat_window(state, width, rows);
-    let pad = transcript_pad(state, rows, window.len());
+    let pad = transcript_pad(rows, window.len());
     let mut keys: Vec<Option<bool>> = vec![None; body.lines.len()];
     for (at, line) in window.iter().enumerate() {
         let end = match line {
@@ -570,7 +545,7 @@ pub fn transcript_rows(
     let width = geometry(area, kind).width;
     let rows = chat_window_rows(state);
     let window = chat_window(state, width, rows);
-    let pad = transcript_pad(state, rows, window.len());
+    let pad = transcript_pad(rows, window.len());
     let from = list.x.saturating_add(2);
     window
         .iter()
@@ -854,16 +829,17 @@ mod tests {
         (state, area)
     }
 
-    /// The caption is the pane's title on its top rule, so the transcript starts on the first row
-    /// inside the pane and the tab bar's own name is never repeated over a turn.
+    /// The caption is the pane's title on its top rule, so the tab bar's own name is never repeated
+    /// over a turn, and the first line under it is the first turn.
     #[test]
     fn the_caption_names_the_bot_and_its_messages() {
         let (state, area) = state_at(140, 40);
         let body = pane(&state, &look(), area);
         assert_eq!(words(&body.title), "hello \u{b7} 2 messages");
+        let first = body.lines.iter().map(words).find(|row| !row.is_empty());
         assert_eq!(
-            words(&body.lines[0]),
-            "\u{258e} what changed on main since yesterday?"
+            first.as_deref(),
+            Some("\u{258e} what changed on main since yesterday?")
         );
     }
 
@@ -876,29 +852,33 @@ mod tests {
         let look = look();
         let body = pane(&state, &look, area);
         let drawn = rows(&body);
-        assert_eq!(drawn[0], "▎ what changed on main since yesterday?");
-        assert_eq!(drawn[1], "  ada → hello · now");
+        let top = drawn
+            .iter()
+            .position(|row| !row.is_empty())
+            .expect("the transcript draws a turn");
+        assert_eq!(drawn[top], "▎ what changed on main since yesterday?");
+        assert_eq!(drawn[top + 1], "  ada → hello · now");
         assert_eq!(
-            drawn[3],
+            drawn[top + 3],
             "● Three merges: the lint fix, the changelog and the CI cache bump."
         );
         assert_eq!(
-            body.lines[0].spans[0].style,
+            body.lines[top].spans[0].style,
             look.role(|roles| roles.turn_bar),
             "the bar draws in the accent role"
         );
         assert_eq!(
-            body.lines[0].spans[1].style,
+            body.lines[top].spans[1].style,
             look.role(|roles| roles.turn_text),
             "your words draw in the transcript's own ink"
         );
         assert_eq!(
-            body.lines[1].style,
+            body.lines[top + 1].style,
             look.role(|roles| roles.hint),
             "who sent it and when draw in the quiet role"
         );
         assert_eq!(
-            body.lines[3].spans[0].style,
+            body.lines[top + 3].spans[0].style,
             look.role(|roles| roles.turn_text),
             "the reply's dot draws in the terminal's own foreground"
         );
@@ -1090,26 +1070,25 @@ mod tests {
         assert_eq!(words(&body.title), "hello · 2 messages · working");
     }
 
-    /// A wide and tall body starts its transcript on the first row inside the pane and leaves the
-    /// empty rows between the last turn and the folded ask.
+    /// A wide and tall body keeps its newest rows on the input too, with the air above the first
+    /// turn, so the conversation sits where the reader types at every size.
     #[test]
-    fn a_wide_and_tall_body_starts_the_transcript_at_the_top() {
+    fn a_wide_and_tall_body_keeps_the_newest_rows_above_the_input() {
         let (state, area) = state_at(140, 40);
         let body = pane(&state, &look(), area);
         let drawn = rows(&body);
-        assert_eq!(drawn[0], "▎ what changed on main since yesterday?");
-        assert_eq!(drawn[1], "  ada → hello · now");
-        assert_eq!(drawn[2], "");
-        assert_eq!(
-            drawn[3],
-            "● Three merges: the lint fix, the changelog and the CI cache bump."
-        );
-        assert_eq!(drawn[4], "  hello · now");
-        for (at, row) in drawn.iter().enumerate().skip(5).take(26) {
+        assert_eq!(body.lines.len(), 32, "the rows the composer leaves");
+        for (at, row) in drawn.iter().enumerate().take(25) {
             assert_eq!(row, "", "the empty row at {at}");
         }
+        assert_eq!(drawn[25], "▎ what changed on main since yesterday?");
+        assert_eq!(drawn[26], "  ada → hello · now");
+        assert_eq!(
+            drawn[28],
+            "● Three merges: the lint fix, the changelog and the CI cache bump."
+        );
+        assert_eq!(drawn[29], "  hello · now");
         assert_eq!(drawn[31], "● hello asks: Ship the release? · Alt+2 → inbox");
-        assert_eq!(body.lines.len(), 32, "the rows the composer leaves");
     }
 
     /// A narrow body keeps its newest rows at the bottom, right above the composer, so the reply a
