@@ -19,7 +19,7 @@ use unicode_width::UnicodeWidthStr;
 use crate::components::clip_spans;
 use crate::keys::{FooterLine, Row};
 use crate::state::State;
-use crate::style::look::{Look, Surface, Tier};
+use crate::style::look::{Look, Tier};
 use crate::style::sheet::SHEET;
 
 // ───────────────────────────────────────────────────────────────────
@@ -267,16 +267,13 @@ fn split_label(label: &str) -> (&str, &str) {
     }
 }
 
-/// Draws the status bar: the chrome strip, the keys from its left edge and the status line at its
-/// right end.
+/// Draws the status bar on the page itself, with no band behind it: the keys from its left edge and
+/// the status line at its right end.
 pub fn draw(frame: &mut Frame, area: Rect, state: &State, look: &Look, status: &[(String, Style)]) {
     if area.height == 0 {
         return;
     }
     let bar = Rect::new(area.x, area.y, area.width, 1);
-    let strip = look.on(Surface::Chrome);
-    let fill = look.surface_style(Surface::Chrome);
-    frame.buffer_mut().set_style(bar, fill);
     let width = keys_width(bar, status);
     let gap = bar_gap(state, width);
     let mut spans: Vec<Span<'static>> = vec![Span::raw(" ")];
@@ -287,14 +284,14 @@ pub fn draw(frame: &mut Frame, area: Rect, state: &State, look: &Look, status: &
         let (key, words) = split_label(row.label);
         spans.push(Span::styled(
             key.to_string(),
-            strip.role(|roles| roles.footer_key),
+            look.role(|roles| roles.footer_key),
         ));
         spans.push(Span::styled(
             words.to_string(),
-            strip.role(|roles| roles.footer),
+            look.role(|roles| roles.footer),
         ));
     }
-    frame.render_widget(Paragraph::new(Line::from(spans)).style(fill), bar);
+    frame.render_widget(Paragraph::new(Line::from(spans)), bar);
     let status_width: usize = status
         .iter()
         .map(|(text, _)| UnicodeWidthStr::width(text.as_str()))
@@ -311,7 +308,7 @@ pub fn draw(frame: &mut Frame, area: Rect, state: &State, look: &Look, status: &
     let line = clip_spans(
         status
             .iter()
-            .map(|(text, style)| Span::styled(text.clone(), fill.patch(*style)))
+            .map(|(text, style)| Span::styled(text.clone(), *style))
             .collect(),
         room,
         look.glyph(|glyphs| glyphs.ellipsis),

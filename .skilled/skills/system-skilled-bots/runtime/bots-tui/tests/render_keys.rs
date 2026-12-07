@@ -534,8 +534,8 @@ fn chat_footer_draws_the_four_lines() {
 }
 
 /// The status bar draws each key in the accent, bold, and the words after it in the one quiet
-/// footer weight, all on the chrome strip, so a reader finds the keys first and no label comes out
-/// lighter or heavier than its neighbour.
+/// footer weight, so a reader finds the keys first and no label comes out lighter or heavier than
+/// its neighbour.
 #[test]
 fn vr_05_footer_keeps_every_label_in_one_muted_weight() {
     let mut state = State {
@@ -546,9 +546,8 @@ fn vr_05_footer_keeps_every_label_in_one_muted_weight() {
     state.chat_view.mode = ChatMode::Typing;
 
     let look = Theme::new(&Options::default()).look();
-    let strip = look.on(bots_tui::style::look::Surface::Chrome);
-    let key = strip.role(|roles| roles.footer_key);
-    let words = strip.role(|roles| roles.footer);
+    let key = look.role(|roles| roles.footer_key);
+    let words = look.role(|roles| roles.footer);
     assert!(key.add_modifier.contains(Modifier::BOLD), "{key:?}");
     assert!(!words.add_modifier.contains(Modifier::BOLD), "{words:?}");
 

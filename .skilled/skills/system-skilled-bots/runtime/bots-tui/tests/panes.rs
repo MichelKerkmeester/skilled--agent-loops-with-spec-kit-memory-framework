@@ -2205,7 +2205,7 @@ fn tx_17_the_theme_flag_takes_four_values_and_defaults_to_system() {
 }
 
 /// The light theme draws no cell in DarkGray at any tier, draws its quiet text in black at the
-/// 16-colour tier and gives the operator's band its light pair at the 256-colour tier.
+/// 16-colour tier and gives the picked row's band its light pair at the 256-colour tier.
 #[test]
 fn tx_17_light_draws_no_dark_gray_and_takes_its_own_quiet_ink() {
     for tab in [Tab::Activity, Tab::Chat] {
@@ -2229,15 +2229,15 @@ fn tx_17_light_draws_no_dark_gray_and_takes_its_own_quiet_ink() {
         ..Options::default()
     };
     assert!(colours(&themed_buffer(&activity, &light16)).contains(&Color::Black));
-    let chat = themed_state(Tab::Chat);
     let light256 = Options {
         tier: Tier::C256,
         theme: ThemeName::Light,
         ..Options::default()
     };
-    let drawn = colours(&themed_buffer(&chat, &light256));
-    assert!(drawn.contains(&Color::Indexed(253)), "the light band");
-    assert!(!drawn.contains(&Color::Indexed(237)), "the dark band");
+    let drawn = colours(&themed_buffer(&activity, &light256));
+    // The picked row's quiet ink is the light selection pair's own, which no dark sheet draws.
+    assert!(drawn.contains(&Color::Indexed(238)), "the light band");
+    assert!(!drawn.contains(&Color::Indexed(239)), "the dark band");
 }
 
 /// `NO_COLOR=1` with `--theme light` draws no cell with a colour, at the richest tier too.

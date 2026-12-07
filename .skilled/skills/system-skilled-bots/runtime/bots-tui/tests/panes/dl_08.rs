@@ -247,8 +247,8 @@ fn assert_band_only_here(
 ) {
     let (cols, rows) = (state.size.cols, state.size.rows);
     let sidebar = sidebar_of(state);
-    // The tab strip's quiet chips stand on the same fill, so the rows the band may stray onto are
-    // the body's, under the strip.
+    // The active tab's chip shares the band's fill on a light page, so the rows the band may stray
+    // onto are the body's, under the strip.
     for y in 1..rows {
         for x in 0..cols {
             if cells[(x, y)].bg != fill {

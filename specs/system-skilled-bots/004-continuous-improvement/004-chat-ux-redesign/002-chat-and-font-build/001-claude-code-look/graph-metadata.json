@@ -195,7 +195,7 @@
     ],
     "causal_summary": "The bots screen draws its chat inside a box, its input between two quiet rules capped at five rows, and every role in the sheet's own blue, grey and orange inks",
     "created_at": "2026-12-07T15:20:41Z",
-    "last_save_at": "2026-12-07T15:30:36.638Z",
+    "last_save_at": "2026-12-07T16:59:52.671Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,10 +206,10 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:6f951d1890aa945c26b2a9c8f6f65f24734543f2fbdc80b5eef480c4d9702de6",
+    "source_fingerprint": "sha256:4773956dc44a20cb49e7e9f993a455a6f9127742fd11987c32bdb63cbaddd951",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "b58b3c753499961e3700c0b3e722c511915b3fa620ddcd22fd9e3ca7e6fccc0e",
+      "spec.md": "3ea5e964438f94d497400bf4f542f4a8f7d5f4b16125709b5e74d80462af6784",
       "plan.md": "6185417ccc050adc85110d459a9940d7204b44033a3983d75b635ba8a07fef51",
       "tasks.md": "262a30b62442d1726cc3050f1a7300670238d0411cec1449bf1a1e35dbc94114",
       "implementation-summary.md": "c031eaa93671b4d55ded43004fee1499b2e2cb6bde3669c7dcbc774ba2347a72"

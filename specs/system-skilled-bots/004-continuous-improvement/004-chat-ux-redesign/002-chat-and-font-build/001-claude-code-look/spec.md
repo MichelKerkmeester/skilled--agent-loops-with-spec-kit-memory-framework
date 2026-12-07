@@ -91,6 +91,7 @@ $ grep -n -E '^ +(dim|accent|needs_you|working|tab_fill): tiers' src/style/sheet
 - Draw the chat as direction C: no box, your line behind a `▎` accent bar with its sender and time on the row under it, a reply behind a `●` mark with its text indented two cells.
 - Draw the input as a rounded frame naming the bot in its top edge, growing to six rows and then scrolling with an `↑ N more lines` mark, and a status line under it: the branch, the message count, the keys from width 90 up, and what waits on you at its right end.
 - Draw the bot list with no box, behind one thin rule, on every tab.
+- Draw the tab strip and the key row on the page with no band, and only the active tab on a chip.
 - Add a Nerd Font icon to the glyphs that have one, drawn only when the screen is told the font is there, with today's mark otherwise.
 
 ### Out of Scope
@@ -109,6 +110,7 @@ $ grep -n -E '^ +(dim|accent|needs_you|working|tab_fill): tiers' src/style/sheet
 | `bots-tui/src/screens/chat.rs`, `layout/chat.rs` | Modify | Lay the frame and status line out and give the transcript the rows that are left |
 | `bots-tui/src/state/context.rs` | Modify | Read the checkout's branch once a read cycle |
 | `bots-tui/src/app.rs`, `main.rs` | Modify | The `--nerd-font` flag |
+| `bots-tui/src/components/header.rs`, `tab_bar.rs`, `footer_keys.rs`, `screens/mod.rs` | Modify | The tab strip and the key row on the page itself, with a fill on the active tab alone, as the C frames draw them (amendment approved by the operator after the T012 capture) |
 | `bots-tui/tests/golden/`, `tests/gallery/` | Modify | Rewritten frames |
 | `manual-testing-playbook/` | Create | One scenario for the look |
 <!-- /ANCHOR:scope -->

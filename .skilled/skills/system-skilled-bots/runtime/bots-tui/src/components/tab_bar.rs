@@ -107,8 +107,6 @@ pub struct Row {
     pub right: Option<u16>,
     /// The active tab's span: the column before its digit and the column after its last cell.
     pub active: (u16, u16),
-    /// The columns of the chip behind each tab the row is not showing, one blank past each end.
-    pub chips: Vec<(u16, u16)>,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -160,14 +158,13 @@ pub fn row(state: &State, width: u16) -> Row {
         form = Form::FullBare;
         crumb = true;
     }
-    let (runs, active, chips) = layout(state, form, crumb);
+    let (runs, active) = layout(state, form, crumb);
     let drawn = form.holds_right();
     Row {
         form,
         runs,
         right: drawn.then(|| width.saturating_sub(EDGE + right_width)),
         active,
-        chips,
     }
 }
 
@@ -184,8 +181,8 @@ fn fits(state: &State, form: Form, width: u16, right_width: u16, crumb: bool) ->
     }
 }
 
-/// The runs of one form, the columns the active tab covers and the spans of the quiet chips.
-type Laid = (Vec<Run>, (u16, u16), Vec<(u16, u16)>);
+/// The runs of one form and the columns the active tab covers.
+type Laid = (Vec<Run>, (u16, u16));
 
 /// The runs of one form and the columns the active tab covers, its own cell on each side included.
 ///
@@ -196,7 +193,6 @@ fn layout(state: &State, form: Form, crumb: bool) -> Laid {
     let count = open_count(state);
     let mut runs: Vec<Run> = Vec::new();
     let mut active = (0, 0);
-    let mut chips: Vec<(u16, u16)> = Vec::new();
     let mut at = MARGIN;
     if form.full() {
         runs.push(Run {
@@ -273,8 +269,6 @@ fn layout(state: &State, form: Form, crumb: bool) -> Laid {
         }
         if tab == state.active_tab {
             active = (digit_at.saturating_sub(1), at + 1);
-        } else {
-            chips.push((digit_at.saturating_sub(1), at + 1));
         }
     }
     // After a drill the bar names the tab it left, the one Esc returns to, as a short muted crumb.
@@ -293,7 +287,7 @@ fn layout(state: &State, form: Form, crumb: bool) -> Laid {
             role: RoleName::Tab,
         });
     }
-    (runs, active, chips)
+    (runs, active)
 }
 
 /// The tab whose digit or label sits under a column of the bar at a width, as the bar draws it.

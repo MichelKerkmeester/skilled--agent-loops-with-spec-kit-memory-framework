@@ -593,14 +593,9 @@ fn title_row(frame: &mut Frame, area: Rect, title: &str, look: &Look) {
     );
 }
 
-/// The status bar as the shell draws it: the keys at its left and the bar end at its right, with
-/// the bar end's inks chosen against the chrome fill.
+/// The status bar as the shell draws it: the keys at its left and the bar end at its right, both on
+/// the page itself.
 fn bar(frame: &mut Frame, area: Rect, state: &State, look: &Look) {
-    let status = status_line::bar_parts(
-        state,
-        &look.on(bots_tui::style::look::Surface::Chrome),
-        usize::from(area.width),
-        None,
-    );
+    let status = status_line::bar_parts(state, look, usize::from(area.width), None);
     footer_keys::draw(frame, area, state, look, &status);
 }

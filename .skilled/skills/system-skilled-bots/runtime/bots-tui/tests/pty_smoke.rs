@@ -3394,16 +3394,17 @@ fn dl_02_a_pty_that_answers_gets_the_light_pairs() {
     wait_top_tab(&session.output, "Activity");
     let bytes = quit_and_read(session);
 
-    // Crossterm joins the ink and the fill into one sequence, so the fill is matched without its
-    // escape prefix.
+    // Crossterm joins the ink and the fill into one sequence, so the active tab's chip is matched
+    // without its escape prefix. The chip draws on the first frame, before any read lands, and
+    // its pair is the light sheet's own, which the dark sheet never draws.
     assert!(
-        find(&bytes, b"48;5;253m").is_some(),
-        "the answering terminal drew no light chrome fill. Wrote:\n{}",
+        find(&bytes, b"38;5;232;48;5;252m").is_some(),
+        "the answering terminal drew no light tab chip. Wrote:\n{}",
         String::from_utf8_lossy(&bytes)
     );
     assert!(
-        find(&bytes, b"48;5;236m").is_none(),
-        "the answering terminal also drew the dark chrome fill. Wrote:\n{}",
+        find(&bytes, b"48;5;59m").is_none(),
+        "the answering terminal also drew the dark tab chip. Wrote:\n{}",
         String::from_utf8_lossy(&bytes)
     );
 

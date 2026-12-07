@@ -1,9 +1,9 @@
 // ───────────────────────────────────────────────────────────────────
-// MODULE: Chrome Top Bar Tests
+// MODULE: Open Top Bar Tests
 // ───────────────────────────────────────────────────────────────────
 
-//! The top bar row stands on the chrome fill at every width, so the strip reads as the window's
-//! own chrome, and a screen whose look draws no fill keeps the row exactly as it drew before.
+//! The top bar and the key row stand on the page itself at every width and tier, as the agent
+//! apps this screen follows draw them, so the active tab's chip is the only fill either row holds.
 
 use ratatui::backend::TestBackend;
 use ratatui::buffer::Buffer;
@@ -16,15 +16,6 @@ use bots_tui::ids::Tab;
 use bots_tui::state::{Payload, State};
 use bots_tui::style::look::{Ground, Polarity, Tier};
 use bots_tui::Options;
-
-/// The dark chrome fill at truecolor.
-const DARK: Color = Color::Rgb(0x30, 0x30, 0x30);
-
-/// The dark chrome fill at the 256-colour table.
-const DARK_256: Color = Color::Indexed(236);
-
-/// The light chrome fill at truecolor.
-const LIGHT: Color = Color::Rgb(0xda, 0xda, 0xda);
 
 /// Draws the shell at one size with the given options and returns its state and its buffer.
 fn shell(cols: u16, rows: u16, opts: &Options) -> (State, Buffer) {
@@ -39,75 +30,47 @@ fn shell(cols: u16, rows: u16, opts: &Options) -> (State, Buffer) {
     (state, buffer)
 }
 
-/// Every column of the top row but the span a later cut-out takes stands on the chrome pair, and
-/// a mono screen keeps the row it drew before, so the strip moves no glyph in those frames.
+/// Every column of the top row but the active tab's chip, and every column of the key row, draws
+/// no fill at truecolor, at the 256-colour table, on a light page and in mono, and the active
+/// tab's chip keeps its fill wherever the tier holds one.
 #[test]
-fn dl_04_top_bar_row_carries_the_chrome_fill() {
-    for (cols, rows) in [(80u16, 24u16), (120, 40), (46, 36), (92, 12)] {
-        let size = format!("{cols}x{rows}");
-
-        let dark = Options {
-            tier: Tier::Rgb,
-            ..Options::default()
-        };
-        let (state, cells) = shell(cols, rows, &dark);
-        // The active tab's chip and the quiet chips behind the other tabs draw their own fills, so
-        // the strip's fill is read on every other column.
-        let (start, length) = tab_bar::underline_span(&state, cols);
-        let chips = tab_bar::row(&state, cols).chips;
-        let skip = |x: &u16| {
-            (start..start + length).contains(x)
-                || chips.iter().any(|&(from, to)| (from..to).contains(x))
-        };
-        for x in 0..cols {
-            if skip(&x) {
-                continue;
+fn dl_04_top_bar_and_key_row_draw_no_band() {
+    let light = Ground {
+        polarity: Polarity::Light,
+        page: None,
+    };
+    let looks = [
+        ("truecolor dark", Tier::Rgb, Ground::default(), false),
+        ("c256 dark", Tier::C256, Ground::default(), false),
+        ("truecolor light", Tier::Rgb, light, false),
+        ("mono", Tier::Rgb, Ground::default(), true),
+    ];
+    for (cols, rows) in [(80u16, 24u16), (120, 40), (46, 36), (92, 12), (132, 30)] {
+        for (name, tier, ground, mono) in looks {
+            let opts = Options {
+                tier,
+                ground,
+                mono,
+                ..Options::default()
+            };
+            let (state, cells) = shell(cols, rows, &opts);
+            let (start, end) = tab_bar::row(&state, cols).active;
+            let chip = start..end;
+            for x in 0..cols {
+                let top = cells[(x, 0)].bg;
+                match chip.contains(&x) {
+                    true if !mono => {
+                        assert_ne!(top, Color::Reset, "{cols}x{rows} {name} chip col {x}");
+                    }
+                    true => {}
+                    false => assert_eq!(top, Color::Reset, "{cols}x{rows} {name} top col {x}"),
+                }
+                assert_eq!(
+                    cells[(x, rows - 1)].bg,
+                    Color::Reset,
+                    "{cols}x{rows} {name} key row col {x}"
+                );
             }
-            let cell = &cells[(x, 0)];
-            assert_eq!(cell.bg, DARK, "{size} truecolor dark col {x}");
-            // A blank draws no glyph, so only the fill shows there and its foreground stays the
-            // cell's own. Every cell that draws a word carries the chrome pair's ink.
-            if cell.symbol() != " " {
-                assert_ne!(cell.fg, Color::Reset, "{size} truecolor dark col {x}");
-            }
-        }
-
-        let table = Options {
-            tier: Tier::C256,
-            ..Options::default()
-        };
-        let (_, cells) = shell(cols, rows, &table);
-        for x in 0..cols {
-            if skip(&x) {
-                continue;
-            }
-            assert_eq!(cells[(x, 0)].bg, DARK_256, "{size} c256 col {x}");
-        }
-
-        let light = Options {
-            tier: Tier::Rgb,
-            ground: Ground {
-                polarity: Polarity::Light,
-                page: None,
-            },
-            ..Options::default()
-        };
-        let (_, cells) = shell(cols, rows, &light);
-        for x in 0..cols {
-            if skip(&x) {
-                continue;
-            }
-            assert_eq!(cells[(x, 0)].bg, LIGHT, "{size} truecolor light col {x}");
-        }
-
-        let mono = Options {
-            mono: true,
-            tier: Tier::Rgb,
-            ..Options::default()
-        };
-        let (_, cells) = shell(cols, rows, &mono);
-        for x in 0..cols {
-            assert_eq!(cells[(x, 0)].bg, Color::Reset, "{size} mono col {x}");
         }
     }
 }

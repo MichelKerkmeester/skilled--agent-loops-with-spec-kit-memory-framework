@@ -3350,7 +3350,7 @@ fn surface_inks(tier: Tier) -> Vec<Color> {
     .map(|colour| ink_at(tier, colour))
     .collect();
     // A theme sheet carries its own accent and tab pair, which the keys on the status bar and the
-    // active tab's chip draw on the chrome strip whichever theme is shown or previewed.
+    // active tab's chip draw whichever theme is shown or previewed.
     for sheet in [
         &bots_tui::style::sheet::DARK,
         &bots_tui::style::sheet::LIGHT,

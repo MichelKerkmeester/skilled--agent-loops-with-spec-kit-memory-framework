@@ -18,7 +18,7 @@ use unicode_width::UnicodeWidthStr;
 use crate::components::tab_bar;
 use crate::model::parse_utc;
 use crate::state::{bot_count, State};
-use crate::style::look::{Look, Surface, Tier};
+use crate::style::look::{Look, Tier};
 use crate::style::sheet::SHEET;
 use crate::text::age::{age_label, stale_label};
 use crate::text::printable;
@@ -239,27 +239,17 @@ pub fn top_bar(state: &State, width: u16, look: &Look) -> TopBar {
     }
 }
 
-/// Draws the tab strip: the chrome fill across the row, the brand, a quiet chip behind every tab
-/// and the solid accent chip behind the active one, and the warning or the read age at the right
-/// end. It returns the warning the row had no room for, which the status bar draws instead.
+/// Draws the tab strip on the page itself: the brand, the tabs and the warning or the read age at
+/// the right end, with one solid chip behind the active tab. No band runs behind the row and no
+/// chip sits behind the other tabs, so the active tab is the strip's only fill, as the agent apps
+/// this screen follows draw their headers. It returns the warning the row had no room for, which
+/// the status bar draws instead.
 pub fn draw_top_bar(frame: &mut Frame, area: Rect, state: &State, look: &Look) -> Option<String> {
-    let strip = look.on(Surface::Chrome);
-    let bar = top_bar(state, area.width, &strip);
-    let row = Paragraph::new(Line::from(bar.spans)).style(look.surface_style(Surface::Chrome));
-    frame.render_widget(row, area);
+    let bar = top_bar(state, area.width, look);
+    frame.render_widget(Paragraph::new(Line::from(bar.spans)), area);
     let tabs = tab_bar::row(state, area.width);
-    // A quiet chip behind each tab the strip is not showing, on the selection plane so it lifts
-    // one step off the strip, and none where the look draws no surface.
-    if let Some(chip) = look.fill(Surface::Selection) {
-        for &(start, end) in &tabs.chips {
-            for x in start.min(area.width)..end.min(area.width) {
-                let column = area.x.saturating_add(x);
-                frame.buffer_mut()[(column, area.y)].set_bg(chip);
-            }
-        }
-    }
-    // The active tab is a solid chip in the accent with its words in the chip's own ink, and in
-    // reverse where the tier holds no fill.
+    // The active tab is a solid chip with its words in the chip's own ink, and in reverse where
+    // the tier holds no fill.
     let chip = look.role(|roles| roles.tab_chip);
     let (start, end) = tabs.active;
     for x in start.min(area.width)..end.min(area.width) {

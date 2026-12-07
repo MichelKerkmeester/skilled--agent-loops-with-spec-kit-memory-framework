@@ -163,10 +163,9 @@ fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     let overflow = header::draw_top_bar(frame, b.top, state, &look);
     // The status bar holds the keys at its left and the status line at its right, so the line is
     // measured first and the keys take the room it leaves.
-    // The status line stands on the chrome strip, so its inks are the ones chosen against it.
     let status = status_line::bar_parts(
         state,
-        &look.on(crate::style::look::Surface::Chrome),
+        &look,
         usize::from(b.footer.width),
         overflow.as_deref(),
     );
