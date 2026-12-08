@@ -106,18 +106,18 @@
     ],
     "causal_summary": "`repin --stage` copies the whole live tree root into the stage folder through `copyTreeForStage` (`.skilled/commands/doctor/scripts/overlay-engine.cjs:7475`, called at `:7577`)",
     "created_at": "2026-12-08T07:50:12Z",
-    "last_save_at": "2026-12-08T08:33:21.335Z",
+    "last_save_at": "2026-12-08T09:00:27.788Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md"
     ],
-    "source_fingerprint": "sha256:73c6e97e242abf25c2537f38e0cb0ce48f5394f222433b3a6cdd8c3cacffcfbd",
+    "source_fingerprint": "sha256:89108ea2c7d1e66dc575afce1f2e57fc722af4d008d5f52552e710cdebcfc8ed",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "d49f22034d55f8dfa0061ce303b80208b8cd5e95eaa5c6a6d35735ec6ecbd074"
+      "spec.md": "e1045c77c65e16fb113622ba42bf2c80c6a4f7d15e5ac0fc20fed96e2f4e678e"
     },
-    "last_active_child_id": "system-skilled-doctor/009-flat-consumer-layout/001-stage-allow-list",
-    "last_active_at": "2026-12-08T08:32:54.205Z"
+    "last_active_child_id": "system-skilled-doctor/009-flat-consumer-layout/002-docs-and-release",
+    "last_active_at": "2026-12-08T09:00:16.278Z"
   }
 }

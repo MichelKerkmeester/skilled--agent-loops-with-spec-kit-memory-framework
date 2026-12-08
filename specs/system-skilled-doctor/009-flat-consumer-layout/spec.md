@@ -99,7 +99,7 @@ This table is an audit summary only. Each child's `plan.md` holds the per-phase 
 | Phase | Folder | Focus | Status |
 |-------|--------|-------|--------|
 | 1 | 001-stage-allow-list/ | Runs in Skilled. The stage copies `repin.roots`, `rootFiles`, the top level of every overlay destination, the setting file and the overlay folder without `repin-runs/`. A new test stages a flat root | Complete |
-| 2 | 002-docs-and-release/ | Runs in Skilled. Docs and release note for the flat layout, then the push whose commit Barter pins | Pending |
+| 2 | 002-docs-and-release/ | Runs in Skilled. Docs and release note for the flat layout, then the push whose commit Barter pins | Complete |
 | 3 | 003-leave-out-expander/ | Runs in Skilled after ai-speckit's `overlays/checks/leave-out.cjs` exists. Expands `leaveOut` at manifest load | Pending |
 
 ### Phase Transition Rules

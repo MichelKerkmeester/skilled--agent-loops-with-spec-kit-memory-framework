@@ -33,7 +33,7 @@
       "skilled"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -42,6 +42,7 @@
       ".skilled/commands/doctor/overlay.md",
       ".skilled/skills/system-skilled-doctor/references/overlays.md",
       ".skilled/skills/system-skilled-doctor/SKILL.md",
+      ".skilled/skills/system-skilled-doctor/changelog/v1.3.1.0.md",
       ".skilled/commands/doctor/scripts/overlay-engine.cjs"
     ],
     "entities": [
@@ -85,6 +86,12 @@
         "name": "SKILL.md",
         "kind": "doc",
         "path": ".skilled/skills/system-skilled-doctor/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "v1.3.1.0.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-doctor/changelog/v1.3.1.0.md",
         "source": "derived"
       },
       {
@@ -182,18 +189,12 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
-      },
-      {
-        "name": "Phase 1: Setup",
-        "kind": "heading",
-        "path": "tasks.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "`.skilled/commands/doctor/overlay.md` describes `repin --stage` as staging the tree, which after phase 001 is no longer what it copies",
     "created_at": "2026-12-08T07:50:14Z",
-    "last_save_at": "2026-12-08T07:54:46.583Z",
-    "save_lineage": "graph_only",
+    "last_save_at": "2026-12-08T09:00:16.260Z",
+    "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
@@ -201,13 +202,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:38f3d3a4c1bf2f71df2088534d85bd147958fb73abb6b3817734015a718f5565",
+    "source_fingerprint": "sha256:54a5e9aa8a2382b61cf3657711ecc445714d14b5fd34c243835ab5201c3cc7ad",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "84f988c3185908c8efbdd1961137f23ad56e89314c05eb8cd9c70d1fd1d7c6c3",
+      "spec.md": "3f3a0a03d35d3238eed403faf8f3aa597772aed3003ff8306dc6f5ab7bdd188d",
       "plan.md": "5d4cb5856b1c0014270dc7e8f4a55d2cae11dcf5acb198b156293a4de691fab0",
-      "tasks.md": "0d9cfefd79e792bfd58653a5753679eba05feeda1e1f1467a0dd7565923d62cc",
-      "implementation-summary.md": "83b171e4bd2e23de8eb2750b054bbfa084e564a8fa625bdd9db7faa8495ae364"
+      "tasks.md": "cd0066cd001adbf9900596061821aee4c81281c5ad68a7bf72e9f5e61cffbf29",
+      "implementation-summary.md": "214abc6c77b0e7123bd9cce36f898a9d0dca73773c55d552b20dde1c9dc83662"
     },
     "last_active_at": null
   }
