@@ -1699,3 +1699,65 @@ test('repin --stage with a sibling overlay folder refuses the workspace holding 
   assert.equal(treeDigest(fixture.tree), treeBefore);
   assert.equal(treeDigest(fixture.overlayDir), overlayBefore);
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 10. A TREE THAT IS THE PROJECT'S REPOSITORY ROOT
+// ─────────────────────────────────────────────────────────────────────────────
+
+// A project that vendors upstream at its repository root keeps its own folders
+// beside the vendored ones. The stage must copy only what a re-pin reads, yet
+// report the same changes the live run reports.
+const FLAT_OPENCODE_UPSTREAM = '{"model": "upstream"}\n';
+
+function createFlatRootFixture(t) {
+  const fixture = createRepinFixture(t, {
+    oldEntries: { 'opencode.json': FLAT_OPENCODE_UPSTREAM },
+    newEntries: { 'repo-rules/new-rule.md': 'rule\n', 'specs/notes.md': 'notes\n' },
+  });
+  // An overlay whose destination is a root file outside the copied roots and outside rootFiles.
+  writeFile(fixture.overlayDir, 'files/opencode.json', '{"model": "project"}\n');
+  fixture.manifest.overlays.push({
+    id: 'opencode-model',
+    scope: 'file',
+    source: 'files/opencode.json',
+    destination: 'opencode.json',
+    pinnedSha256: sha256(Buffer.from(FLAT_OPENCODE_UPSTREAM)),
+  });
+  writeManifest(fixture);
+  const seeded = fixture.run(['apply']);
+  assert.equal(seeded.code, 0, seeded.output);
+  // Project folders a re-pin never reads, and an earlier run record.
+  writeFile(fixture.tree, '.git/HEAD', 'ref: refs/heads/main\n');
+  writeFile(fixture.tree, 'specs/track/spec.md', 'project spec\n');
+  writeFile(fixture.tree, 'tests/run-all.sh', '#!/bin/sh\n');
+  writeFile(fixture.tree, 'repo-rules/local.md', 'local rule\n');
+  writeFile(fixture.runsDir, 'old-run/report.json', '{}\n');
+  return fixture;
+}
+
+test('repin --stage at a repository root copies only what a re-pin reads and reports what the live run reports', (t) => {
+  const staged = createFlatRootFixture(t);
+  const live = createFlatRootFixture(t);
+  const stageDir = path.join(staged.workspace, 'stage');
+
+  const stageRun = staged.repin(['--stage', stageDir, '--json']);
+  assert.equal(stageRun.code, 0, stageRun.output);
+  const stageReport = JSON.parse(stageRun.stdout);
+  assert.equal(stageReport.result, 'STAGED', stageRun.output);
+
+  for (const projectPath of ['.git', 'specs/track', 'tests', 'repo-rules/local.md', 'skilled-overlays/repin-runs/old-run']) {
+    assert.equal(fs.existsSync(path.join(stageDir, projectPath)), false, projectPath + ' was staged');
+  }
+  // A folder upstream changes but the re-pin does not copy keeps its kind, so the not-copied list still names it.
+  assert.equal(fs.lstatSync(path.join(stageDir, 'repo-rules')).isDirectory(), true);
+  assert.equal(read(stageDir, 'opencode.json'), '{"model": "project"}\n');
+
+  const liveRun = live.repin(['--json']);
+  assert.equal(liveRun.code, 0, liveRun.output);
+  const liveReport = JSON.parse(liveRun.stdout);
+  for (const key of ['notCopied', 'rootFiles', 'upstreamLost', 'copy', 'delete']) {
+    assert.deepEqual(stageReport[key], liveReport[key], key);
+  }
+  assert.ok(stageReport.notCopied.includes('repo-rules/new-rule.md'), stageReport.notCopied.join('\n'));
+  assert.ok(stageReport.notCopied.includes('specs/notes.md'), stageReport.notCopied.join('\n'));
+});

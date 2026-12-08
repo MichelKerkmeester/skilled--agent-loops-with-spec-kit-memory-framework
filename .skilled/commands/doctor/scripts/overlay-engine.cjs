@@ -7470,9 +7470,12 @@ function stageFolderProblem(root, stageDir, overlayRoot) {
  * @param {string} source Live tree root.
  * @param {string} destination Empty stage folder.
  * @param {string} lockPath The live lock file.
+ * @param {((relativePath: string) => 'all'|'kind'|'none')|null} [select] How much of
+ *   each path, relative to the source, the copy takes: all of it, only its kind
+ *   (a folder copied empty), or nothing. With no select the copy takes everything.
  * @returns {number} Number of .env files left out.
  */
-function copyTreeForStage(source, destination, lockPath) {
+function copyTreeForStage(source, destination, lockPath, select = null) {
   let skipped = 0;
   fs.mkdirSync(destination, { recursive: true });
   const pending = [''];
@@ -7483,12 +7486,14 @@ function copyTreeForStage(source, destination, lockPath) {
       const fromPath = path.join(source, childPath);
       const toPath = path.join(destination, childPath);
       if (path.resolve(fromPath) === path.resolve(lockPath)) continue;
+      const choice = select ? select(toPosix(childPath)) : 'all';
+      if (choice === 'none') continue;
       const stats = fs.lstatSync(fromPath);
       if (stats.isSymbolicLink()) {
         fs.symlinkSync(fs.readlinkSync(fromPath), toPath);
       } else if (stats.isDirectory()) {
         fs.mkdirSync(toPath);
-        pending.push(childPath);
+        if (choice === 'all') pending.push(childPath);
       } else if (stats.isFile()) {
         if (isEnvName(fromPath)) {
           skipped += 1;
@@ -7500,6 +7505,46 @@ function copyTreeForStage(source, destination, lockPath) {
     }
   }
   return skipped;
+}
+
+/**
+ * Choose what a stage copies from the live tree. The tree root may be a project's
+ * repository root, which also holds .git and the project's own folders, and a
+ * re-pin reads none of them. It reads the copied roots, the root files, the
+ * setting file, the overlay folder and every path the manifest names, so each of
+ * those top-level entries is copied whole. A top-level entry upstream changed that
+ * the re-pin does not copy keeps only its kind, a folder copied empty, because the
+ * not-copied list asks only whether the tree holds a real entry there. Past run
+ * records in the overlay folder are never read, so they stay out too.
+ * @param {object} liveCtx Engine context of the live tree.
+ * @param {object} manifest Loaded overlay manifest.
+ * @param {object} job Re-pin job with its settings and both commits.
+ * @returns {(relativePath: string) => 'all'|'kind'|'none'} Select for copyTreeForStage.
+ */
+function stageSelection(liveCtx, manifest, job) {
+  const topOf = (relativePath) => path.posix.normalize(toPosix(relativePath)).split('/')[0];
+  const named = [...job.settings.roots, ...job.settings.rootFiles, SETTING_FILE];
+  for (const entry of manifest.overlays || []) {
+    if (!entry) continue;
+    named.push(entry.destination, ...(Array.isArray(entry.paths) ? entry.paths : []));
+  }
+  for (const link of manifest.layoutLinks || []) {
+    if (link) named.push(link.path, link.replaces && link.replaces.path);
+  }
+  let runsPath = null;
+  if (!liveCtx.overlayOutside) {
+    named.push(liveCtx.overlayLabel);
+    runsPath = toPosix(path.join(liveCtx.overlayLabel, RUNS_FOLDER));
+  }
+  const whole = new Set(named.filter((item) => typeof item === 'string' && item !== '').map(topOf));
+  const changed = diffNames(job.upstream, job.oldCommit, job.newCommit, 'AMTD', []).map(topOf);
+  const kindOnly = new Set(changed.filter((top) => !whole.has(top)));
+  return (relativePath) => {
+    if (relativePath === runsPath) return 'none';
+    // A deeper path is reached only through a top-level entry copied whole.
+    if (relativePath.includes('/') || whole.has(relativePath)) return 'all';
+    return kindOnly.has(relativePath) ? 'kind' : 'none';
+  };
 }
 
 /**
@@ -7554,7 +7599,7 @@ function repinRun(liveCtx, options, report) {
     const problem = stageFolderProblem(liveCtx.root, stageDir, overlayOutside ? liveCtx.overlayRoot : null);
     if (problem) {
       return refuseRepin([problem,
-        '  a stage is a full copy of the tree, written only into an empty folder outside the tree and the overlay folder',
+        '  a stage is a copy of what the re-pin reads, written only into an empty folder outside the tree and the overlay folder',
         '  ' + nextEngine(liveCtx.root, `repin --upstream ${shellPath(upstream)} --to ${shellPath(options.to)} ` +
           '--stage <empty folder outside the tree>')]);
     }
@@ -7574,9 +7619,10 @@ function repinRun(liveCtx, options, report) {
       console.log('note: the overlay lock belongs to a run that has ended: ' + owner);
     }
     const stagedRoot = overlayOutside ? path.join(stageDir, path.basename(liveCtx.root)) : stageDir;
-    let skipped = copyTreeForStage(liveCtx.root, stagedRoot, liveCtx.lockPath);
+    let skipped = copyTreeForStage(liveCtx.root, stagedRoot, liveCtx.lockPath, stageSelection(liveCtx, manifest, job));
     if (overlayOutside) {
-      skipped += copyTreeForStage(liveCtx.overlayRoot, path.join(stageDir, path.basename(liveCtx.overlayRoot)), liveCtx.lockPath);
+      skipped += copyTreeForStage(liveCtx.overlayRoot, path.join(stageDir, path.basename(liveCtx.overlayRoot)), liveCtx.lockPath,
+        (relativePath) => (relativePath === RUNS_FOLDER ? 'none' : 'all'));
     }
     console.log('staged a copy of the tree in ' + stageDir + (skipped > 0 ? ` (${skipped} .env file(s) left out)` : ''));
     // The stage folder then holds two copies and no setting file, so a later
