@@ -1761,3 +1761,93 @@ test('repin --stage at a repository root copies only what a re-pin reads and rep
   assert.ok(stageReport.notCopied.includes('repo-rules/new-rule.md'), stageReport.notCopied.join('\n'));
   assert.ok(stageReport.notCopied.includes('specs/notes.md'), stageReport.notCopied.join('\n'));
 });
+
+// A link inside a copied entry can point at a top-level folder the manifest never
+// names. The stage has to copy that folder too, or the link dangles in the stage
+// and the staged re-pin blocks on a path the live re-pin finds.
+function assertStageEndsLikeLive(t, addLinkedFolder, fixtureOptions = {}) {
+  const make = () => {
+    const fixture = createRepinFixture(t, fixtureOptions);
+    addLinkedFolder(fixture);
+    writeManifest(fixture);
+    const applied = fixture.run(['apply']);
+    assert.equal(applied.code, 0, applied.output);
+    writeFile(fixture.tree, 'unrelated/notes.md', 'project\n');
+    return fixture;
+  };
+  const staged = make();
+  const live = make();
+  const stageDir = path.join(staged.workspace, 'stage');
+
+  const stageRun = staged.repin(['--stage', stageDir]);
+  assert.equal(stageRun.code, 0, stageRun.output);
+  assert.match(stageRun.output, /^RESULT: STAGED$/m);
+  // Only a folder a copied link reaches joins the stage.
+  assert.equal(fs.existsSync(path.join(stageDir, 'unrelated')), false, 'a folder no link reaches was staged');
+
+  const liveRun = live.repin([]);
+  assert.equal(liveRun.code, 0, liveRun.output);
+  assert.match(liveRun.output, /^RESULT: PASSED$/m);
+  return stageDir;
+}
+
+test('repin --stage copies the folder a layout link points to, so the stage ends as the live re-pin ends', (t) => {
+  const stageDir = assertStageEndsLikeLive(t, (fixture) => {
+    writeFile(fixture.tree, 'project-docs/keep.md', 'project\n');
+    writeFile(fixture.overlayDir, 'files/tool.md', 'tool\n');
+    fixture.manifest.layoutLinks.push({ path: 'docs', target: 'project-docs' });
+    fixture.manifest.overlays.push({ id: 'tool', scope: 'file', source: 'files/tool.md', destination: 'docs/tool.md' });
+  });
+  assert.equal(read(stageDir, 'project-docs/keep.md'), 'project\n');
+  assert.equal(read(stageDir, 'docs/tool.md'), 'tool\n');
+});
+
+test('repin --stage copies the folder a project link points to, so the stage ends as the live re-pin ends', (t) => {
+  const stageDir = assertStageEndsLikeLive(t, (fixture) => {
+    writeFile(fixture.tree, 'proj-skills/mine/SKILL.md', 'mine\n');
+    fs.symlinkSync('../../proj-skills/mine', path.join(fixture.tree, '.skilled/skills/mine'));
+    writeFile(fixture.overlayDir, 'files/mine.md', 'overlay mine\n');
+    fixture.manifest.overlays.push({
+      id: 'mine', scope: 'file', source: 'files/mine.md', destination: '.skilled/skills/mine/SKILL.md',
+    });
+  });
+  assert.equal(read(stageDir, '.skilled/skills/mine/SKILL.md'), 'overlay mine\n');
+});
+
+test('repin --stage with a sibling overlay folder leaves its past run records out of the stage', (t) => {
+  const fixture = createRepinFixture(t, SIBLING);
+  writeFile(fixture.runsDir, 'old-run/report.json', '{}\n');
+  const stageDir = path.join(fixture.workspace, 'stage');
+
+  const staged = fixture.repin(['--stage', stageDir]);
+  assert.equal(staged.code, 0, staged.output);
+  const roots = stagedRoots(fixture, stageDir);
+  assert.equal(fs.existsSync(path.join(roots.overlay, 'overlay-manifest.json')), true);
+  // The staged re-pin writes its own run record there, so only the old one must be absent.
+  assert.equal(fs.existsSync(path.join(roots.overlay, 'repin-runs', 'old-run')), false, 'a past run record was staged');
+  assert.equal(read(fixture.runsDir, 'old-run/report.json'), '{}\n');
+});
+
+// A top-level entry upstream changed is kept by kind. When a copied link reaches
+// it, a folder kept empty still needs its contents, links inside it included,
+// while a file or link kept that way is already whole and must not be copied again.
+test('repin --stage fills a folder kept by kind that a link reaches, and follows the links inside it', (t) => {
+  const stageDir = assertStageEndsLikeLive(t, (fixture) => {
+    writeFile(fixture.tree, 'shared/mine/SKILL.md', 'mine\n');
+    writeFile(fixture.tree, 'deep/notes.md', 'deep\n');
+    fs.symlinkSync('../../deep', path.join(fixture.tree, 'shared/mine/deep'));
+    fs.symlinkSync('../../shared/mine', path.join(fixture.tree, '.skilled/skills/mine'));
+  }, { newEntries: { 'shared/up.md': 'upstream\n' } });
+  assert.equal(read(stageDir, 'shared/mine/SKILL.md'), 'mine\n');
+  assert.equal(read(stageDir, 'deep/notes.md'), 'deep\n');
+});
+
+test('repin --stage keeps a top-level link kept by kind once when another link reaches it', (t) => {
+  const stageDir = assertStageEndsLikeLive(t, (fixture) => {
+    writeFile(fixture.tree, 'proj-shared/mine/SKILL.md', 'mine\n');
+    fs.symlinkSync('proj-shared', path.join(fixture.tree, 'shared'));
+    fs.symlinkSync('../../shared/mine', path.join(fixture.tree, '.skilled/skills/mine'));
+  }, { newEntries: { shared: 'upstream shared\n' } });
+  assert.equal(fs.readlinkSync(path.join(stageDir, 'shared')), 'proj-shared');
+  assert.equal(read(stageDir, '.skilled/skills/mine/SKILL.md'), 'mine\n');
+});

@@ -7467,6 +7467,13 @@ function stageFolderProblem(root, stageDir, overlayRoot) {
 /**
  * Copy a tree byte for byte, links kept as links. The lock file and .env files
  * are left out: the copy takes its own lock, and a .env file is never read.
+ * A copied link has to resolve in the copy the way it resolves in the tree, or
+ * the re-pin of the copy reports a path the live re-pin finds. So when a link
+ * lands inside the tree on a top-level entry the select leaves out or keeps by
+ * kind, the copy takes that entry whole after the walk, and the links inside it
+ * are followed the same way. A link outranks the select, so a link into a
+ * top-level entry the select leaves out by name, such as past run records, brings
+ * that entry in too.
  * @param {string} source Live tree root.
  * @param {string} destination Empty stage folder.
  * @param {string} lockPath The live lock file.
@@ -7479,30 +7486,61 @@ function copyTreeForStage(source, destination, lockPath, select = null) {
   let skipped = 0;
   fs.mkdirSync(destination, { recursive: true });
   const pending = [''];
-  while (pending.length > 0) {
-    const relativePath = pending.pop();
-    for (const dirent of fs.readdirSync(path.join(source, relativePath), { withFileTypes: true })) {
-      const childPath = path.join(relativePath, dirent.name);
-      const fromPath = path.join(source, childPath);
-      const toPath = path.join(destination, childPath);
-      if (path.resolve(fromPath) === path.resolve(lockPath)) continue;
-      const choice = select ? select(toPosix(childPath)) : 'all';
-      if (choice === 'none') continue;
-      const stats = fs.lstatSync(fromPath);
-      if (stats.isSymbolicLink()) {
-        fs.symlinkSync(fs.readlinkSync(fromPath), toPath);
-      } else if (stats.isDirectory()) {
-        fs.mkdirSync(toPath);
-        if (choice === 'all') pending.push(childPath);
-      } else if (stats.isFile()) {
-        if (isEnvName(fromPath)) {
-          skipped += 1;
-          continue;
-        }
-        fs.copyFileSync(fromPath, toPath);
-        fs.chmodSync(toPath, stats.mode & 0o7777);
+  // Top-level entries copied whole, and those a copied link reaches that still wait.
+  const wholeTops = new Set();
+  const linkedTops = [];
+  const choose = (relativePath) => {
+    if (!select) return 'all';
+    if (!relativePath.includes('/') && wholeTops.has(relativePath)) return 'all';
+    return select(relativePath);
+  };
+  const followLink = (fromPath) => {
+    if (!select) return;
+    const inTree = path.relative(source, path.resolve(path.dirname(fromPath), fs.readlinkSync(fromPath)));
+    if (inTree === '' || inTree === '..' || inTree.startsWith('..' + path.sep) || path.isAbsolute(inTree)) return;
+    const top = inTree.split(path.sep)[0];
+    if (!wholeTops.has(top) && select(top) !== 'all') linkedTops.push(top);
+  };
+  const copyEntry = (childPath, choice) => {
+    const fromPath = path.join(source, childPath);
+    const toPath = path.join(destination, childPath);
+    if (path.resolve(fromPath) === path.resolve(lockPath)) return;
+    const stats = fs.lstatSync(fromPath);
+    if (stats.isSymbolicLink()) {
+      fs.symlinkSync(fs.readlinkSync(fromPath), toPath);
+      followLink(fromPath);
+    } else if (stats.isDirectory()) {
+      fs.mkdirSync(toPath);
+      if (choice === 'all') pending.push(childPath);
+    } else if (stats.isFile()) {
+      if (isEnvName(fromPath)) {
+        skipped += 1;
+        return;
+      }
+      fs.copyFileSync(fromPath, toPath);
+      fs.chmodSync(toPath, stats.mode & 0o7777);
+    }
+  };
+  for (;;) {
+    while (pending.length > 0) {
+      const relativePath = pending.pop();
+      for (const dirent of fs.readdirSync(path.join(source, relativePath), { withFileTypes: true })) {
+        const childPath = path.join(relativePath, dirent.name);
+        const choice = choose(toPosix(childPath));
+        if (choice === 'none') continue;
+        if (relativePath === '' && choice === 'all') wholeTops.add(childPath);
+        copyEntry(childPath, choice);
       }
     }
+    const top = linkedTops.shift();
+    if (top === undefined) break;
+    if (wholeTops.has(top) || !pathExists(path.join(source, top))) continue;
+    wholeTops.add(top);
+    // Kept by kind, a folder is in the copy empty, so only its contents follow. A
+    // file or link kept by kind is already whole, and its own link was followed then.
+    const kept = path.join(destination, top);
+    if (isDirectory(kept)) pending.push(top);
+    else if (!pathExists(kept)) copyEntry(top, 'all');
   }
   return skipped;
 }
