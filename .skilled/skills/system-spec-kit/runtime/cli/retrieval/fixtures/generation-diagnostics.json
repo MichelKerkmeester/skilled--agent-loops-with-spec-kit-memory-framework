@@ -2,10 +2,10 @@
   "counts": {
     "duplicate-phrase": 49,
     "missing-frontmatter": 7705,
-    "ok": 21642,
+    "ok": 21647,
     "valid-empty-list": 1581
   },
-  "documentsScanned": 30977,
+  "documentsScanned": 30982,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -27,7 +27,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "770fd4b8620017e3ef8ff73a96739e8080825dc10204cac5722bdb816e55e7e3",
+  "manifestHash": "a9dec16048cb66b69b71206fded1bbd75b979d4a668fbe0121ee3039f5d8988d",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -45,7 +45,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 48286,
+      "ok": 48294,
       "prose-sentence": 23,
       "single-token": 154,
       "stop-word-only": 1,
@@ -67957,6 +67957,10 @@
     },
     {
       "path": "specs/system-skilled-doctor/009-flat-consumer-layout/003-leave-out-expander/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/scratch",
       "reason": "excluded directory"
     },
     {
