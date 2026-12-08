@@ -2,10 +2,10 @@
   "counts": {
     "duplicate-phrase": 49,
     "missing-frontmatter": 7728,
-    "ok": 21649,
+    "ok": 21666,
     "valid-empty-list": 1581
   },
-  "documentsScanned": 31007,
+  "documentsScanned": 31024,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -27,7 +27,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "15982178934485d6ae2a4e117e95fdb502c355b86e6d1d5733aa0d7da28484f8",
+  "manifestHash": "d3066230c905d1f1faee7078418e85b5d67c8f59f6e0ad9c3da7e74c117c1251",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -45,7 +45,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 48295,
+      "ok": 48326,
       "prose-sentence": 23,
       "single-token": 154,
       "stop-word-only": 1,
@@ -68099,6 +68099,22 @@
     },
     {
       "path": "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/001-capture-state-write/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/002-capture-guard-and-validators/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/003-overlay-docs/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/004-open-items/scratch",
       "reason": "excluded directory"
     },
     {

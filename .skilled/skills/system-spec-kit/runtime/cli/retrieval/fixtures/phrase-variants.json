@@ -1,5 +1,5 @@
 {
-  "manifestHash": "15982178934485d6ae2a4e117e95fdb502c355b86e6d1d5733aa0d7da28484f8",
+  "manifestHash": "d3066230c905d1f1faee7078418e85b5d67c8f59f6e0ad9c3da7e74c117c1251",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -19286,11 +19286,29 @@
     "capture detection guard": [
       "capture detection guard"
     ],
+    "capture drops keys regeneratepending": [
+      "capture drops keys regeneratePending"
+    ],
+    "capture drops sync state keys": [
+      "capture drops sync state keys"
+    ],
     "capture folders detection": [
       "capture folders detection"
     ],
     "capture folders untracked": [
       "capture folders untracked"
+    ],
+    "capture guard and validators": [
+      "capture guard and validators"
+    ],
+    "capture guard and validators implementation summary": [
+      "capture guard and validators implementation summary"
+    ],
+    "capture guard and validators plan": [
+      "capture guard and validators plan"
+    ],
+    "capture guard and validators tasks": [
+      "capture guard and validators tasks"
     ],
     "capture interaction states": [
       "capture interaction states"
@@ -19306,6 +19324,21 @@
     ],
     "capture page screenshot cli": [
       "capture page screenshot cli"
+    ],
+    "capture state write": [
+      "capture state write"
+    ],
+    "capture state write implementation summary": [
+      "capture state write implementation summary"
+    ],
+    "capture state write plan": [
+      "capture state write plan"
+    ],
+    "capture state write tasks": [
+      "capture state write tasks"
+    ],
+    "capture token guard ancestor folder": [
+      "capture token guard ancestor folder"
     ],
     "capture website css": [
       "capture website css"
@@ -42330,6 +42363,12 @@
     "deep review sealed artifacts tasks": [
       "deep review sealed artifacts tasks"
     ],
+    "deep review selfcheck stdin": [
+      "deep review selfcheck stdin"
+    ],
+    "deep review selfcheck stdin repin routing": [
+      "deep review selfcheck stdin repin routing"
+    ],
     "deep review sequence": [
       "deep review sequence"
     ],
@@ -62145,6 +62184,9 @@
     ],
     "guard order disjoint": [
       "guard order disjoint"
+    ],
+    "guard pre commit entry points docs": [
+      "guard pre-commit entry points docs"
     ],
     "guard retirement notes": [
       "guard retirement notes"
@@ -83348,6 +83390,9 @@
     "open horizons check": [
       "open horizons check"
     ],
+    "open items": [
+      "open items"
+    ],
     "open items and alignment": [
       "open items and alignment"
     ],
@@ -83375,6 +83420,9 @@
     "open items closeout timeline": [
       "open items closeout timeline"
     ],
+    "open items implementation summary": [
+      "open items implementation summary"
+    ],
     "open items ledger": [
       "open items ledger"
     ],
@@ -83387,6 +83435,9 @@
     "open items ledger tasks": [
       "open items ledger tasks"
     ],
+    "open items plan": [
+      "open items plan"
+    ],
     "open items research": [
       "open items research"
     ],
@@ -83398,6 +83449,9 @@
     ],
     "open items research tasks": [
       "open items research tasks"
+    ],
+    "open items tasks": [
+      "open items tasks"
     ],
     "open knowledge format": [
       "open knowledge format"
@@ -85481,8 +85535,20 @@
     "overlay apply failure state record": [
       "overlay apply failure state record"
     ],
+    "overlay docs": [
+      "overlay docs"
+    ],
     "overlay docs and release shipped": [
       "overlay docs and release shipped"
+    ],
+    "overlay docs implementation summary": [
+      "overlay docs implementation summary"
+    ],
+    "overlay docs plan": [
+      "overlay docs plan"
+    ],
+    "overlay docs tasks": [
+      "overlay docs tasks"
     ],
     "overlay engine": [
       "overlay engine"
@@ -85495,6 +85561,9 @@
     ],
     "overlay engine decision record": [
       "overlay engine decision record"
+    ],
+    "overlay engine deep review findings": [
+      "overlay engine deep review findings"
     ],
     "overlay engine goal": [
       "overlay engine goal"
@@ -85519,6 +85588,9 @@
     ],
     "overlay engine relayout target": [
       "overlay engine relayout target"
+    ],
+    "overlay engine review remediation": [
+      "overlay engine review remediation"
     ],
     "overlay engine stale lock takeover": [
       "overlay engine stale lock takeover"
@@ -88259,6 +88331,9 @@
     "phase 1 broken references": [
       "phase 1 broken references"
     ],
+    "phase 1 capture state write": [
+      "phase 1 capture state write"
+    ],
     "phase 1 carried by rule": [
       "phase 1 carried by rule"
     ],
@@ -89459,6 +89534,9 @@
     "phase 2 builtin runner": [
       "phase 2 builtin runner"
     ],
+    "phase 2 capture guard and validators": [
+      "phase 2 capture guard and validators"
+    ],
     "phase 2 check plumbing": [
       "phase 2 check plumbing"
     ],
@@ -90299,6 +90377,9 @@
     "phase 3 orchestrate task package agent names": [
       "phase 3 orchestrate task package agent names"
     ],
+    "phase 3 overlay docs": [
+      "phase 3 overlay docs"
+    ],
     "phase 3 plain chat command reach": [
       "phase 3 plain chat command reach"
     ],
@@ -90700,6 +90781,9 @@
     ],
     "phase 4 offer lookup at claim": [
       "phase 4 offer lookup at claim"
+    ],
+    "phase 4 open items": [
+      "phase 4 open items"
     ],
     "phase 4 opencode devin live capture": [
       "phase 4 opencode devin live capture"
@@ -97149,6 +97233,9 @@
     ],
     "protected workflow set": [
       "protected workflow set"
+    ],
+    "protectedpaths backslash null byte": [
+      "protectedPaths backslash null byte"
     ],
     "protocol and catalog alignment": [
       "protocol and catalog alignment"
@@ -103864,6 +103951,9 @@
     "repin stage report": [
       "repin stage report"
     ],
+    "repin stage routing sk git": [
+      "repin stage routing sk-git"
+    ],
     "repin stage with a sibling overlay folder": [
       "repin stage with a sibling overlay folder"
     ],
@@ -104341,6 +104431,9 @@
     ],
     "repository quality json": [
       "repository/quality.json"
+    ],
+    "repository root repin stage scenario": [
+      "repository root repin stage scenario"
     ],
     "repository root resolution": [
       "repository root resolution"

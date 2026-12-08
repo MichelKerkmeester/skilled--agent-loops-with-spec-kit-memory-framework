@@ -1,5 +1,5 @@
 {
-  "corpusHash": "455889edcc68219593a4196e6a6af12f416505f89fdfb466e9c0d5ded30a9808",
+  "corpusHash": "b9af4a6d19dbe44c6cf3f582b99fb74d197a101a71590396095d9456377a7b4d",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 31007,
+  "includedPathCount": 31024,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -22354,6 +22354,23 @@
     "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/review-report.md",
     "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/spec.md",
     "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/tasks.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/001-capture-state-write/implementation-summary.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/001-capture-state-write/plan.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/001-capture-state-write/spec.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/001-capture-state-write/tasks.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/002-capture-guard-and-validators/implementation-summary.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/002-capture-guard-and-validators/plan.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/002-capture-guard-and-validators/spec.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/002-capture-guard-and-validators/tasks.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/003-overlay-docs/implementation-summary.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/003-overlay-docs/plan.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/003-overlay-docs/spec.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/003-overlay-docs/tasks.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/004-open-items/implementation-summary.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/004-open-items/plan.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/004-open-items/spec.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/004-open-items/tasks.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/spec.md",
     "specs/system-skilled-doctor/009-flat-consumer-layout/spec.md",
     "specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/000-release-and-program-cleanup/001-release-readiness/001-fix-additional-release-readiness-findings/__tier2-h-deferred.md",
     "specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/000-release-and-program-cleanup/001-release-readiness/001-fix-additional-release-readiness-findings/implementation-summary.md",
@@ -31039,7 +31056,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "15982178934485d6ae2a4e117e95fdb502c355b86e6d1d5733aa0d7da28484f8",
+  "manifestHash": "d3066230c905d1f1faee7078418e85b5d67c8f59f6e0ad9c3da7e74c117c1251",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -41315,6 +41332,22 @@
     },
     {
       "path": "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/001-capture-state-write/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/002-capture-guard-and-validators/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/003-overlay-docs/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/004-open-items/scratch",
       "reason": "excluded directory"
     },
     {
