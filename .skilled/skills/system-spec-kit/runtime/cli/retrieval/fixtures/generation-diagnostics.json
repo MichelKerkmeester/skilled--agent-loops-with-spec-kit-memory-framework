@@ -2,10 +2,10 @@
   "counts": {
     "duplicate-phrase": 49,
     "missing-frontmatter": 7705,
-    "ok": 21628,
+    "ok": 21642,
     "valid-empty-list": 1581
   },
-  "documentsScanned": 30963,
+  "documentsScanned": 30977,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -27,7 +27,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "e45f13f6009228d2aed7863420583937097495f0cf2a9d71711054582be350b1",
+  "manifestHash": "770fd4b8620017e3ef8ff73a96739e8080825dc10204cac5722bdb816e55e7e3",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -45,7 +45,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 48263,
+      "ok": 48286,
       "prose-sentence": 23,
       "single-token": 154,
       "stop-word-only": 1,
@@ -67945,6 +67945,18 @@
     },
     {
       "path": "specs/system-skilled-doctor/008-own-all-doctor-commands/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/001-stage-allow-list/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/002-docs-and-release/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/003-leave-out-expander/scratch",
       "reason": "excluded directory"
     },
     {

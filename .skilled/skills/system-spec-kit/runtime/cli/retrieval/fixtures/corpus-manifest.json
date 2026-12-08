@@ -1,5 +1,5 @@
 {
-  "corpusHash": "c4d6a038f298b4b68b398c181c9003ce973d03d3d57b1000fe37557f23fc89c8",
+  "corpusHash": "444290d5d3ca6ccbdf78bb4f1b28cd678fae3fb45ea2b2362ed746be4541c6b6",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 30963,
+  "includedPathCount": 30977,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -8851,6 +8851,7 @@
     ".skilled/skills/system-skilled-doctor/changelog/v1.1.8.0.md",
     ".skilled/skills/system-skilled-doctor/changelog/v1.2.0.0.md",
     ".skilled/skills/system-skilled-doctor/changelog/v1.3.0.0.md",
+    ".skilled/skills/system-skilled-doctor/changelog/v1.3.1.0.md",
     ".skilled/skills/system-skilled-doctor/manual-testing-playbook/doctor-commands/README.md",
     ".skilled/skills/system-skilled-doctor/manual-testing-playbook/doctor-commands/doctor-agents-md-block-devin-quote.md",
     ".skilled/skills/system-skilled-doctor/manual-testing-playbook/doctor-commands/doctor-agents-md-check.md",
@@ -22311,6 +22312,19 @@
     "specs/system-skilled-doctor/008-own-all-doctor-commands/003-alignment-fixes/spec.md",
     "specs/system-skilled-doctor/008-own-all-doctor-commands/003-alignment-fixes/tasks.md",
     "specs/system-skilled-doctor/008-own-all-doctor-commands/spec.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/001-stage-allow-list/implementation-summary.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/001-stage-allow-list/plan.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/001-stage-allow-list/spec.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/001-stage-allow-list/tasks.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/002-docs-and-release/implementation-summary.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/002-docs-and-release/plan.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/002-docs-and-release/spec.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/002-docs-and-release/tasks.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/003-leave-out-expander/implementation-summary.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/003-leave-out-expander/plan.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/003-leave-out-expander/spec.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/003-leave-out-expander/tasks.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/spec.md",
     "specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/000-release-and-program-cleanup/001-release-readiness/001-fix-additional-release-readiness-findings/__tier2-h-deferred.md",
     "specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/000-release-and-program-cleanup/001-release-readiness/001-fix-additional-release-readiness-findings/implementation-summary.md",
     "specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/000-release-and-program-cleanup/001-release-readiness/001-fix-additional-release-readiness-findings/plan.md",
@@ -30995,7 +31009,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "e45f13f6009228d2aed7863420583937097495f0cf2a9d71711054582be350b1",
+  "manifestHash": "770fd4b8620017e3ef8ff73a96739e8080825dc10204cac5722bdb816e55e7e3",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -41255,6 +41269,18 @@
     },
     {
       "path": "specs/system-skilled-doctor/008-own-all-doctor-commands/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/001-stage-allow-list/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/002-docs-and-release/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/003-leave-out-expander/scratch",
       "reason": "excluded directory"
     },
     {

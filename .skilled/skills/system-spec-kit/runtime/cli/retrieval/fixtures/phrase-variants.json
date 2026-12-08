@@ -1,5 +1,5 @@
 {
-  "manifestHash": "e45f13f6009228d2aed7863420583937097495f0cf2a9d71711054582be350b1",
+  "manifestHash": "770fd4b8620017e3ef8ff73a96739e8080825dc10204cac5722bdb816e55e7e3",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -33287,6 +33287,9 @@
     "consumer skilled link plan": [
       "consumer skilled link plan"
     ],
+    "consumer vendors skilled at the repository root": [
+      "consumer vendors skilled at the repository root"
+    ],
     "consumers and routing": [
       "consumers and routing"
     ],
@@ -34569,6 +34572,9 @@
     ],
     "copyable goal slice": [
       "copyable goal slice"
+    ],
+    "copytreeforstage allow list": [
+      "copyTreeForStage allow list"
     ],
     "core addendum": [
       "core addendum"
@@ -38176,6 +38182,12 @@
     ],
     "declaration module header alignment": [
       "declaration module header alignment"
+    ],
+    "declarative leaveout expander": [
+      "declarative leaveOut expander"
+    ],
+    "declarative leaveout manifest key": [
+      "declarative leaveOut manifest key"
     ],
     "declare a sub track": [
       "declare a sub-track"
@@ -56410,6 +56422,12 @@
     "flash variant max pin": [
       "flash variant max pin"
     ],
+    "flat consumer layout phase parent spec": [
+      "flat consumer layout phase parent spec"
+    ],
+    "flat consumer layout release note": [
+      "flat consumer layout release note"
+    ],
     "flat packets beside sub tracks": [
       "flat packets beside sub-tracks"
     ],
@@ -69785,6 +69803,18 @@
     ],
     "leave nothing open untested unverified undocumented": [
       "leave nothing open untested unverified undocumented"
+    ],
+    "leave out expander": [
+      "leave out expander"
+    ],
+    "leave out expander implementation summary": [
+      "leave out expander implementation summary"
+    ],
+    "leave out expander plan": [
+      "leave out expander plan"
+    ],
+    "leave out expander tasks": [
+      "leave out expander tasks"
     ],
     "ledger authority": [
       "ledger authority"
@@ -85589,6 +85619,9 @@
     "overlay repin": [
       "overlay repin"
     ],
+    "overlay repin stage": [
+      "overlay repin stage"
+    ],
     "overlay replaced subtree repin": [
       "overlay replaced subtree repin"
     ],
@@ -88409,6 +88442,9 @@
     "phase 1 spec template anchor nesting": [
       "phase 1 spec template anchor nesting"
     ],
+    "phase 1 stage allow list": [
+      "phase 1 stage allow list"
+    ],
     "phase 1 standalone agent and council command": [
       "phase 1 standalone agent and council command"
     ],
@@ -89468,6 +89504,9 @@
     "phase 2 devin lane": [
       "phase 2 devin lane"
     ],
+    "phase 2 docs and release": [
+      "phase 2 docs and release"
+    ],
     "phase 2 doctor git setup": [
       "phase 2 doctor git setup"
     ],
@@ -90214,6 +90253,9 @@
     ],
     "phase 3 launch flag replay": [
       "phase 3 launch flag replay"
+    ],
+    "phase 3 leave out expander": [
+      "phase 3 leave out expander"
     ],
     "phase 3 lifecycle lock and limits": [
       "phase 3 lifecycle lock and limits"
@@ -103800,6 +103842,9 @@
     ],
     "repin plan": [
       "repin plan"
+    ],
+    "repin stage allow list": [
+      "repin stage allow list"
     ],
     "repin stage report": [
       "repin stage report"
@@ -126356,6 +126401,9 @@
     "small skill changelogs tasks": [
       "small skill changelogs tasks"
     ],
+    "smaller re pin stage": [
+      "smaller re-pin stage"
+    ],
     "smart embedder precedence chain": [
       "smart embedder precedence chain"
     ],
@@ -129582,6 +129630,18 @@
     "stage a chunking defaults": [
       "stage A chunking defaults"
     ],
+    "stage allow list": [
+      "stage allow list"
+    ],
+    "stage allow list implementation summary": [
+      "stage allow list implementation summary"
+    ],
+    "stage allow list plan": [
+      "stage allow list plan"
+    ],
+    "stage allow list tasks": [
+      "stage allow list tasks"
+    ],
     "stage b enrichment contract": [
       "stage b enrichment contract"
     ],
@@ -129593,6 +129653,9 @@
     ],
     "stage one stage two routing proof": [
       "stage one stage two routing proof"
+    ],
+    "stage only what the re pin reads": [
+      "stage only what the re-pin reads"
     ],
     "stage two keyword replay": [
       "stage-two keyword replay"
@@ -133835,6 +133898,9 @@
     "system skilled doctor 1 3 0 0": [
       "system-skilled-doctor 1.3.0.0"
     ],
+    "system skilled doctor 1 3 1 0": [
+      "system-skilled-doctor 1.3.1.0"
+    ],
     "system skilled doctor benchmark": [
       "system-skilled-doctor benchmark"
     ],
@@ -133909,6 +133975,9 @@
     ],
     "system skilled doctor v1 3 0 0": [
       "system-skilled-doctor v1.3.0.0"
+    ],
+    "system skilled doctor v1 3 1 0": [
+      "system-skilled-doctor v1.3.1.0"
     ],
     "system spec gate": [
       "system-spec-gate"
