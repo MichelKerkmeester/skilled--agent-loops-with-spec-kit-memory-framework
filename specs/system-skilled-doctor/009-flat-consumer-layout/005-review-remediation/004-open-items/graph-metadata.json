@@ -41,17 +41,21 @@
       "plan.md",
       "tasks.md",
       "implementation-summary.md",
-      "scratch/selfcheck-loop-probe.cjs",
-      "scratch/repin-routing-probes.json",
-      "scratch/sk-git-control-probes.json",
       ".skilled/commands/deep/assets/deep-review.yaml",
       ".skilled/skills/system-deep-loop/runtime/tests/unit/deep-review-bookkeeping-emission.vitest.ts",
       ".skilled/commands/deep/assets/compiled/deep-review.contract.markdown",
+      ".skilled/skills/system-skilled-doctor/manual-testing-playbook/overlays/repository-root-repin-stage.md",
       ".skilled/skills/system-skilled-doctor/manual-testing-playbook/manual-testing-playbook.md",
       ".skilled/skills/system-skilled-doctor/README.md",
       ".skilled/commands/doctor/_routes.yaml",
-      ".skilled/skills/system-skilled-doctor/graph-metadata.json",
       ".skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/command-bridges.generated.json",
+      ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/projection.ts",
+      ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/explicit.ts",
+      "scratch/skd-015-steps.sh",
+      "scratch/skill-advisor-proposal-20261208T193711Z.md",
+      "scratch/rollback-20261208T193711Z.sh",
+      ".skilled/skills/system-skilled-doctor/graph-metadata.json",
+      "scratch/selfcheck-loop-probe.cjs",
       ".skilled/commands/doctor/assets/doctor-skill-advisor-tune.yaml"
     ],
     "entities": [
@@ -80,24 +84,6 @@
         "source": "derived"
       },
       {
-        "name": "selfcheck-loop-probe.cjs",
-        "kind": "file",
-        "path": "scratch/selfcheck-loop-probe.cjs",
-        "source": "derived"
-      },
-      {
-        "name": "repin-routing-probes.json",
-        "kind": "config",
-        "path": "scratch/repin-routing-probes.json",
-        "source": "derived"
-      },
-      {
-        "name": "sk-git-control-probes.json",
-        "kind": "config",
-        "path": "scratch/sk-git-control-probes.json",
-        "source": "derived"
-      },
-      {
         "name": "deep-review.yaml",
         "kind": "config",
         "path": ".skilled/commands/deep/assets/deep-review.yaml",
@@ -113,6 +99,12 @@
         "name": "deep-review.contract.markdown",
         "kind": "file",
         "path": ".skilled/commands/deep/assets/compiled/deep-review.contract.markdown",
+        "source": "derived"
+      },
+      {
+        "name": "repository-root-repin-stage.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-doctor/manual-testing-playbook/overlays/repository-root-repin-stage.md",
         "source": "derived"
       },
       {
@@ -134,15 +126,51 @@
         "source": "derived"
       },
       {
+        "name": "command-bridges.generated.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/command-bridges.generated.json",
+        "source": "derived"
+      },
+      {
+        "name": "projection.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/projection.ts",
+        "source": "derived"
+      },
+      {
+        "name": "explicit.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/explicit.ts",
+        "source": "derived"
+      },
+      {
+        "name": "skd-015-steps.sh",
+        "kind": "script",
+        "path": "scratch/skd-015-steps.sh",
+        "source": "derived"
+      },
+      {
+        "name": "skill-advisor-proposal-20261208T193711Z.md",
+        "kind": "doc",
+        "path": "scratch/skill-advisor-proposal-20261208T193711Z.md",
+        "source": "derived"
+      },
+      {
+        "name": "rollback-20261208T193711Z.sh",
+        "kind": "script",
+        "path": "scratch/rollback-20261208T193711Z.sh",
+        "source": "derived"
+      },
+      {
         "name": "graph-metadata.json",
         "kind": "config",
         "path": ".skilled/skills/system-skilled-doctor/graph-metadata.json",
         "source": "derived"
       },
       {
-        "name": "command-bridges.generated.json",
-        "kind": "config",
-        "path": ".skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/command-bridges.generated.json",
+        "name": "selfcheck-loop-probe.cjs",
+        "kind": "file",
+        "path": "scratch/selfcheck-loop-probe.cjs",
         "source": "derived"
       },
       {
@@ -174,35 +202,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Scope Boundary",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Problem Statement In",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Implementation Plan",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Technical Context",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "In `.skilled/commands/deep/assets/deep-review.yaml`, the self-check step runs `node \"$GATEWAY\" .",
     "created_at": "2026-12-08T19:15:04Z",
-    "last_save_at": "2026-12-08T19:24:23.416Z",
+    "last_save_at": "2026-12-08T19:47:08.244Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -211,13 +215,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:3822be34771ceadb72dede41d5e266912bc62fa33328d964a99e5ffafea8f1cc",
+    "source_fingerprint": "sha256:45ebf2129f09961bc9ecd77168e28de886428abe9e4a4d822c36b867ad7808b4",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "457de9e75d939b5346a35ecba5fab50c6c58df51eef769055a5d3dcb10063947",
       "plan.md": "451defa0516a793381e51e44db1553a4d1f6ad6dfaea851e00e784dae5da7749",
-      "tasks.md": "54e87c3b0e2eb7b9d27db2ae23e3c9b7f12e1354d58ea2de8cb51fc4c87e1f5e",
-      "implementation-summary.md": "d6a1c974da448a5944c359b9ab48b8f6eb6d444915c4994305e113061ff6718e"
+      "tasks.md": "b193eba9debcf6d55d46af6283b1b17390bd4532a61c318119cad87fba06888f",
+      "implementation-summary.md": "7924d0e15149995e227ff83772cc84198643b57c4d31ec1acc1a43f068c849a3"
     },
     "last_active_at": null
   }
