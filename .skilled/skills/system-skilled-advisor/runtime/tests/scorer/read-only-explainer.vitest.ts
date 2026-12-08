@@ -35,6 +35,19 @@ describe('isReadOnlyExplainer', () => {
     expect(isReadOnlyExplainer(prompt.toLowerCase())).toBe(true);
   });
 
+  // A re-pin moves a vendored tree to a new upstream commit, so asking to see its
+  // staged plan along the way is still a request to re-pin.
+  it.each([
+    're-pin the vendored skilled tree that sits at my repository root to the new upstream commit, and show me the staged plan first',
+    'move the vendored skilled at my repository root to a newer upstream commit and show the staged plan',
+  ])('treats a re-pin or a move to a commit as write work: %s', (prompt) => {
+    expect(isReadOnlyExplainer(prompt)).toBe(false);
+  });
+
+  it('still treats a request to show past re-pin runs as read-only', () => {
+    expect(isReadOnlyExplainer('show me the repin runs')).toBe(true);
+  });
+
   it('does not match a run verb inside another word', () => {
     expect(isReadOnlyExplainer('tell me about the runtime lanes')).toBe(true);
   });

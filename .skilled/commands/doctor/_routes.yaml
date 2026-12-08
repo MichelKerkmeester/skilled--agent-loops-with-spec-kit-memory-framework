@@ -714,6 +714,10 @@ routes:
       - "repin vendored skilled to a new commit"
       - "move my vendored skilled copy to a newer upstream commit"
       - "roll back a vendored skilled re-pin"
+      - "stage the re-pin of vendored skilled"
+      - "re-pin vendored skilled at my repository root"
+      - "show the staged re-pin plan first"
+      - "make the repin stage copy less"
 
   - command: /doctor:bots
     target: bots-check

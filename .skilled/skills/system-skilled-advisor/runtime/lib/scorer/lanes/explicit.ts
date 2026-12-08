@@ -215,6 +215,13 @@ export const PHRASE_BOOSTS: Readonly<Record<string, readonly [string, number][]>
   // its name names no code to write.
   '.skilled-overlays.json': [['system-skilled-doctor', 1.2], ['sk-code', -0.6]],
   'overlay status': [['system-skilled-doctor', 1]],
+  // A staged re-pin also says commit and stage, which are git's words, so the
+  // re-pin is named here only beside its stage or its repository root.
+  're-pin my repository root': [['system-skilled-doctor', 1]],
+  're-pin the vendored skilled': [['system-skilled-doctor', 1]],
+  'stage the re-pin': [['system-skilled-doctor', 1]],
+  'repin stage': [['system-skilled-doctor', 1]],
+  'vendored skilled at my repository root': [['system-skilled-doctor', 1]],
 };
 
 const WRITE_VERB_WORDS = ['add', 'build', 'change', 'configure', 'create', 'edit', 'fix', 'generate', 'implement', 'modify', 'patch', 'refactor', 'rename', 'replace', 'run', 'update', 'write'];

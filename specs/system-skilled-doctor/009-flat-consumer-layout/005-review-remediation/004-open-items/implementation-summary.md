@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary: 004-open-items"
-description: "Every deep-review self-check row now reaches the ledger, scenario SKD-015 covers the repository-root re-pin stage, and five of seven staged re-pin probes route to system-skilled-doctor while sk-git keeps all five of its own. Two probes stay blocked by the advisor's read-only explainer floor."
+description: "Every deep-review self-check row now reaches the ledger, scenario SKD-015 covers the repository-root re-pin stage, and all seven staged re-pin probes route to system-skilled-doctor while sk-git keeps all five of its own."
 trigger_phrases:
   - "open items implementation summary"
 importance_tier: "normal"
@@ -8,26 +8,25 @@ contextType: "implementation"
 _memory:
   continuity:
     packet_pointer: "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/004-open-items"
-    last_updated_at: "2026-12-08T20:00:00Z"
+    last_updated_at: "2026-12-08T21:30:00Z"
     last_updated_by: "implement-worker"
-    recent_action: "Built the self-check stdin fix, SKD-015 and the advisor tune; routing stopped at 5 of 7 probes"
-    next_safe_action: "Operator rules on the explainer floor"
-    blockers:
-      - "P02 and P07 floored at confidence 0.25 by isReadOnlyExplainer, which the tune workflow may not change"
-      - "Advisor suite fails one test on a gitignored leftover folder, .skilled/skills/system-skill-advisor"
+    recent_action: "Finished re-pin routing with the explainer write verbs; probes pass 7 of 7"
+    next_safe_action: "Conductor reviews and commits the advisor change"
+    blockers: []
     key_files:
       - ".skilled/commands/deep/assets/deep-review.yaml"
       - ".skilled/skills/system-skilled-doctor/manual-testing-playbook/overlays/repository-root-repin-stage.md"
       - ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/explicit.ts"
+      - ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/text.ts"
       - ".skilled/commands/doctor/_routes.yaml"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "implement-005-004-open-items"
       parent_session_id: null
-    completion_pct: 85
-    open_questions:
-      - "Should the read-only explainer floor treat re-pin and move as write verbs, so a re-pin request that says show is not read as a question?"
+    completion_pct: 100
+    open_questions: []
     answered_questions:
+      - "The explainer check counts re-pin and a move to a commit as write requests, never a bare move (operator)"
       - "A top-1 command-doctor-overlay-repin row counts as a pass (operator, at dispatch)"
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: impl-summary-core | v2.4 -->
@@ -44,7 +43,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 004-open-items |
-| **Completed** | Partly, 2026-12-08. The stdin fix and SKD-015 are done; the routing item stopped at 5 of 7 probes |
+| **Completed** | 2026-12-08 |
 | **Level** | 1 |
 <!-- /ANCHOR:metadata -->
 
@@ -55,11 +54,11 @@ _memory:
 
 ### 004-open-items
 
-A deep review's self-check now records every adjudication it makes, not only the first. An operator has a scenario, `SKD-015`, for staging a re-pin of a tree vendored at the repository root. A request to stage that re-pin, or to re-pin the repository root, now reaches the doctor skill in five of the seven probe wordings, and git's own requests still reach sk-git.
+A deep review's self-check now records every adjudication it makes, not only the first. An operator has a scenario, `SKD-015`, for staging a re-pin of a tree vendored at the repository root. A request to stage that re-pin, or to re-pin the repository root, now reaches the doctor skill in all seven probe wordings, and git's own requests still reach sk-git.
 
 The self-check loop fed its rows to `while read` through a heredoc, and the gateway call inside the loop inherited that heredoc as its stdin. The gateway read it, so every row after the first was gone. The call now reads `/dev/null`.
 
-Two of the seven re-pin wordings still miss. Both say "show" and use no write verb the advisor's read-only explainer check knows, since "re-pin" and "move" are not on its list. The advisor therefore treats them as questions and floors every candidate's confidence at 0.25, and the helper fallback wins, although the doctor now leads both on score. That check lives in the scorer's fusion logic, which the tune workflow may not edit, so the routing item stopped there as the operator instructed.
+The tune alone reached five of the seven wordings. The other two say "show" and used no write verb the advisor's read-only explainer check knew, so the advisor read them as questions and floored every candidate's confidence at 0.25, and the helper fallback won. With the operator's approval the check now counts "re-pin" or "repin" as a write verb, and a move to a commit inside one sentence as a write request. A bare "move" still counts as nothing, because it is as often a question about moving something.
 
 ### Files Changed
 
@@ -75,6 +74,8 @@ Two of the seven re-pin wordings still miss. Both say "show" and use no write ve
 | `.skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/command-bridges.generated.json` | Regenerated | Repin command row phrases |
 | `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/projection.ts` | Regenerated | The generated command-bridge block, repin row only |
 | `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/explicit.ts` | Modified | Five PHRASE_BOOSTS entries for system-skilled-doctor |
+| `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/text.ts` | Modified | `isReadOnlyExplainer` counts a re-pin and a move to a commit as write requests |
+| `.skilled/skills/system-skilled-advisor/runtime/tests/scorer/read-only-explainer.vitest.ts` | Modified | Three cases: two re-pin prompts read as writes, a show prompt stays read-only |
 | `scratch/skd-015-steps.sh` | Created | Runs the `SKD-015` steps as written |
 | `scratch/skill-advisor-proposal-20261208T193711Z.md`, `scratch/rollback-20261208T193711Z.sh` | Created | The tune proposal and its rollback script |
 <!-- /ANCHOR:what-built -->
@@ -84,7 +85,7 @@ Two of the seven re-pin wordings still miss. Both say "show" and use no write ve
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-The loop test came first and failed on the unchanged YAML with one gateway call where two were expected, then passed after the one-line fix. The scenario's 18 steps ran as a script in a temporary tree before the file was written, and the validator then caught one forbidden verdict word, which was rephrased. The routing item ran `/doctor:skill-advisor tune` through discovery, analysis, a dry-run proposal, an apply behind a rollback script, a dist build, `advisor_rebuild`, `skill_graph_validate` and the advisor suite, with the operator's up-front approval at each gate.
+The loop test came first and failed on the unchanged YAML with one gateway call where two were expected, then passed after the one-line fix. The scenario's 18 steps ran as a script in a temporary tree before the file was written, and the validator then caught one forbidden verdict word, which was rephrased. The routing item ran `/doctor:skill-advisor tune` through discovery, analysis, a dry-run proposal, an apply behind a rollback script, a dist build, `advisor_rebuild`, `skill_graph_validate` and the advisor suite, with the operator's up-front approval at each gate. That reached five of seven, and the operator then approved a scorer change for the last two. Its tests failed first on the unchanged check and passed after it.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -98,8 +99,9 @@ The loop test came first and failed on the unchanged YAML with one gateway call 
 | Put the loop test in the bookkeeping emission vitest | That file already tests what `deep-review.yaml` hands the gateway |
 | Tune only the explicit lane | The doctor already led the lexical lane on the sk-git collisions, and the explicit lane, where sk-git read 1.0 from `commit` and the doctor 0, was the gap. No derived or lexical entry was needed |
 | Pair every new phrase with re-pin, its stage or the repository root | A bare stage or commit word would pull git staging requests to the doctor. All five sk-git controls still route to sk-git |
-| Stop the routing item at 5 of 7 | The two misses come from `isReadOnlyExplainer` in the scorer, which the tune workflow forbids editing. The operator's instruction was to stop and report rather than widen |
-| Keep the applied tune instead of rolling it back | It moved the probes from 2 to 5 passing with no control lost, and the one suite failure is a leftover folder the change does not touch. `scratch/rollback-20261208T193711Z.sh` undoes it |
+| Finish the last two probes in the explainer check, not with more phrases | The two misses came from the confidence floor `isReadOnlyExplainer` sets, which no phrase boost lifts. The tune workflow may not edit the scorer, so the operator approved the change separately |
+| Count a move only when it goes to a commit in the same sentence | The operator ruled out a bare `move`. Bounding the match to one sentence keeps a move in one sentence and a commit in another from reading as a write |
+| Keep the tune applied under the scorer change | The operator kept it. `scratch/rollback-20261208T193711Z.sh` undoes both advisor changes and rebuilds the dist |
 | No `@review` dispatch at completion | This run is a leaf worker that may not dispatch another agent, so the conductor's own review stands in for the workflow's review step |
 <!-- /ANCHOR:decisions -->
 
@@ -115,13 +117,15 @@ The loop test came first and failed on the unchanged YAML with one gateway call 
 | Contract drift | Before regeneration `STALE_SOURCE_DIGEST`, after `[CONTRACT DRIFT] OK commands=2` |
 | Playbook validator | Before `scenarios=80 ... violations=0 warnings=12`, after `PASS ... scenarios=81 ... violations=0 warnings=12` |
 | Markdown links | `check-markdown-links.cjs`: `0 broken` |
-| Re-pin probes | Before `pass=2 fail=5`, after `pass=5 fail=2` (P02 and P07 fail) |
+| Re-pin probes | Before `pass=2 fail=5`, after the tune `pass=5 fail=2`, after the explainer change `pass=7 fail=0` |
 | sk-git controls | Before and after `pass=5 fail=0` |
 | Command bridges | `derive-command-bridges.cjs --check` printed `"changed": []` |
 | Advisor graph | `advisor_rebuild` exit 0, `skill_graph_validate` `isValid: true`, 0 errors, 3 warnings on metadata this run did not touch |
-| Advisor suite | `Tests  1 failed \| 3582 passed \| 4 skipped (3587)`. The failure names the leftover `system-skill-advisor` folder |
+| Explainer tests | Before the change `Tests  2 failed \| 15 passed (17)`, after `Tests  17 passed (17)` |
+| Advisor suite | After the tune `Tests  1 failed \| 3582 passed \| 4 skipped (3587)`, after the explainer change `Tests  1 failed \| 3585 passed \| 4 skipped (3590)`. Both runs fail only the description test on the leftover `system-skill-advisor` folder |
+| Advisor typecheck | `npm run typecheck` exit 0 |
 | Overlay suite | `tests 596`, `fail 0`; planned 598 while another agent edits those tests |
-| Quality gate and hygiene | `NO_BLOCKER_FOUND`, exit 0; hygiene printed nothing on the three changed code files |
+| Quality gate and hygiene | `NO_BLOCKER_FOUND`, exit 0, and hygiene printed nothing on every changed code file |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -129,7 +133,7 @@ The loop test came first and failed on the unchanged YAML with one gateway call 
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **Two re-pin wordings still miss.** P02 and P07 say "show" with no write verb the read-only explainer check knows, so every candidate is floored at confidence 0.25. Adding `re-pin`, `repin` and `move` to that check's write verbs in `scorer/text.ts` is the likely fix, outside what the tune may change.
+1. **A move phrased across two sentences still reads as a question.** "Move the copy to the new layout. Then show me the last commit" keeps the explainer floor, by design.
 2. **The advisor suite has one failure this run did not cause.** `.skilled/skills/system-skill-advisor/` is a gitignored leftover with no SKILL.md, and the description test lists every folder.
 3. **Changelog entries are not written.** The spec leaves them to the operator before the commit, for system-deep-loop, system-skilled-doctor and system-skilled-advisor.
 <!-- /ANCHOR:limitations -->
