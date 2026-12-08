@@ -6,7 +6,8 @@
   "children_ids": [
     "system-skilled-doctor/009-flat-consumer-layout/001-stage-allow-list",
     "system-skilled-doctor/009-flat-consumer-layout/002-docs-and-release",
-    "system-skilled-doctor/009-flat-consumer-layout/003-leave-out-expander"
+    "system-skilled-doctor/009-flat-consumer-layout/003-leave-out-expander",
+    "system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation"
   ],
   "manual": {
     "depends_on": [],
@@ -40,7 +41,8 @@
       "spec.md",
       ".skilled/commands/doctor/scripts/overlay-engine.cjs",
       ".skilled/commands/doctor/scripts/tests/overlay-engine-repin.test.cjs",
-      ".skilled/commands/doctor/overlay.md"
+      ".skilled/commands/doctor/overlay.md",
+      ".skilled/changelog/skilled/v4.3.0.0.md"
     ],
     "entities": [
       {
@@ -65,6 +67,12 @@
         "name": "overlay.md",
         "kind": "doc",
         "path": ".skilled/commands/doctor/overlay.md",
+        "source": "derived"
+      },
+      {
+        "name": "v4.3.0.0.md",
+        "kind": "doc",
+        "path": ".skilled/changelog/skilled/v4.3.0.0.md",
         "source": "derived"
       },
       {
@@ -106,16 +114,16 @@
     ],
     "causal_summary": "`repin --stage` copies the whole live tree root into the stage folder through `copyTreeForStage` (`.skilled/commands/doctor/scripts/overlay-engine.cjs:7475`, called at `:7577`)",
     "created_at": "2026-12-08T07:50:12Z",
-    "last_save_at": "2026-12-08T09:00:27.788Z",
+    "last_save_at": "2026-12-08T16:34:57.783Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md"
     ],
-    "source_fingerprint": "sha256:89108ea2c7d1e66dc575afce1f2e57fc722af4d008d5f52552e710cdebcfc8ed",
+    "source_fingerprint": "sha256:3b15e32c46e4c4aaffd26d27d178cc56acf250e19bf1c073b043c90cf71107ed",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "e1045c77c65e16fb113622ba42bf2c80c6a4f7d15e5ac0fc20fed96e2f4e678e"
+      "spec.md": "f291e2e0490b4be6e7750f1451a59cd800ce4459ba7d4b81940ef2ff2617bc6a"
     },
     "last_active_child_id": "system-skilled-doctor/009-flat-consumer-layout/002-docs-and-release",
     "last_active_at": "2026-12-08T09:00:16.278Z"

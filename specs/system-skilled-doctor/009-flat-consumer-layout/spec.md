@@ -84,9 +84,10 @@ This table is an audit summary only. Each child's `plan.md` holds the per-phase 
 
 | File Path | Change Type | Phase | Description |
 |-----------|-------------|-------|-------------|
-| `.skilled/commands/doctor/scripts/overlay-engine.cjs` | Modify | 001, 003 | Stage allow-list, then the `leaveOut` expander |
-| `.skilled/commands/doctor/scripts/tests/overlay-engine-repin.test.cjs`, `overlay-engine-fixtures.cjs` | Modify | 001, 003 | Flat-root stage fixture, then expander equality tests |
-| `.skilled/commands/doctor/overlay.md`, `.skilled/skills/system-skilled-doctor/**` | Modify | 002, 003 | Docs, playbook, version and changelog |
+| `.skilled/commands/doctor/scripts/overlay-engine.cjs` | Modify | 001, 003, 004 | Stage allow-list, then the `leaveOut` expander, then the link-target fix |
+| `.skilled/commands/doctor/scripts/tests/overlay-engine-repin.test.cjs`, `overlay-engine-fixtures.cjs` | Modify | 001, 003, 004 | Flat-root stage fixture, then expander equality tests, then stage-versus-live link tests |
+| `.skilled/commands/doctor/overlay.md`, `.skilled/skills/system-skilled-doctor/**` | Modify | 002, 003, 004 | Docs, playbook, version and changelog |
+| `.skilled/changelog/skilled/v4.3.0.0.md` | Modify | 004 | The doctor work in the open root release notes |
 <!-- /ANCHOR:scope -->
 
 ---
@@ -101,6 +102,7 @@ This table is an audit summary only. Each child's `plan.md` holds the per-phase 
 | 1 | 001-stage-allow-list/ | Runs in Skilled. The stage copies `repin.roots`, `rootFiles`, the top level of every overlay destination, the setting file and the overlay folder without `repin-runs/`. A new test stages a flat root | Complete |
 | 2 | 002-docs-and-release/ | Runs in Skilled. Docs and release note for the flat layout, then the push whose commit Barter pins | Complete |
 | 3 | 003-leave-out-expander/ | Runs in Skilled after ai-speckit's `overlays/checks/leave-out.cjs` exists. Expands `leaveOut` at manifest load | Pending |
+| 4 | 004-alignment-remediation/ | Runs in Skilled. Fixes the alignment findings on phase 1 and 2: the stage copies the in-tree target of each link it copies, the stage wording is narrowed, v1.3.1.1 ships and the v4.3.0.0 notes name the doctor work | In Progress |
 
 ### Phase Transition Rules
 
@@ -116,6 +118,7 @@ This table is an audit summary only. Each child's `plan.md` holds the per-phase 
 | 001-stage-allow-list | 002-docs-and-release | The doctor overlay tests pass with the new flat-root stage test | `node --test .skilled/commands/doctor/scripts/tests/overlay-engine-repin.test.cjs` reports 0 failures |
 | 002-docs-and-release | ai-speckit 006/001 | The release commit is on `origin/main` | `git branch -r --contains <commit>` lists `origin/main` |
 | ai-speckit 006/005 | 003-leave-out-expander | The operator chose an upstream expander, and Barter's leave-out check passes | The decision is recorded in 003's spec, and `node overlays/checks/leave-out.cjs` exits 0 in ai-speckit |
+| 002-docs-and-release | 004-alignment-remediation | The release commit is on `origin/main`, so the fix ships as a new build. Phase 4 does not wait on phase 3 | `git branch -r --contains af0821c3f0d` lists `origin/main` |
 <!-- /ANCHOR:phase-map -->
 
 ---
