@@ -1,0 +1,19 @@
+{
+  "specFolder": "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/002-capture-guard-and-validators",
+  "description": "Phase 2: capture-guard-and-validators",
+  "keywords": [
+    "phase",
+    "capture-guard-and-validators"
+  ],
+  "lastUpdated": "2026-12-08T19:04:58.494Z",
+  "specId": "002",
+  "folderSlug": "capture-guard-and-validators",
+  "parentChain": [
+    "system-skilled-doctor",
+    "009-flat-consumer-layout",
+    "005-review-remediation"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

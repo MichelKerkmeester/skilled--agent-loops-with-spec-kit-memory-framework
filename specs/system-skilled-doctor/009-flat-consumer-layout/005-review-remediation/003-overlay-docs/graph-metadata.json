@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/003-overlay-docs",
+  "spec_folder": "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/003-overlay-docs",
+  "parent_id": "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "overlay docs",
+      "phase 3 overlay docs",
+      "guard pre-commit entry points docs",
+      "overlay docs plan",
+      "overlay docs tasks",
+      "overlay docs implementation summary"
+    ],
+    "key_topics": [
+      "overlay",
+      "docs",
+      "phase",
+      "guard",
+      "pre-commit",
+      "entry",
+      "points",
+      "plan",
+      "tasks",
+      "implementation",
+      "summary",
+      "engine"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      ".skilled/commands/doctor/overlay.md",
+      ".skilled/skills/system-skilled-doctor/README.md",
+      ".skilled/skills/system-skilled-doctor/references/overlays.md",
+      ".skilled/commands/doctor/scripts/tests/doctor-overlay-contract.test.cjs",
+      ".skilled/commands/doctor/scripts/overlay-engine.cjs",
+      "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/implementation-summary.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "overlay.md",
+        "kind": "doc",
+        "path": ".skilled/commands/doctor/overlay.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-doctor/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "overlays.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-doctor/references/overlays.md",
+        "source": "derived"
+      },
+      {
+        "name": "doctor-overlay-contract.test.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/tests/doctor-overlay-contract.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "overlay-engine.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/overlay-engine.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Three",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Doc",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow None",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The engine's `--guard <path>` and `pre-commit` entry points, its only write-time gate, are named in `references/overlays.md` alone",
+    "created_at": "2026-12-08T19:04:58Z",
+    "last_save_at": "2026-12-08T19:24:18.202Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:e007ecf4c1674b0f4d204c8d3ee4ee3bc8396714dd5539bbedce7533d56ba586",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "c17f7da236d5b271f6971163945c3242525a4f883b724654a1a8a575caf4b7ff",
+      "plan.md": "6e003d181d2c004d40e56cf47e3bdefb9b31ef330ce26d48786887dc92b45f95",
+      "tasks.md": "1ddbc8a407f600c3225f0959f76f15e0cb4408824b9383cb9407ca2621e94952",
+      "implementation-summary.md": "84d6719ea81112f24332b761b5ed99b4db5de17754da8233bb08ffc489d1f10a"
+    },
+    "last_active_at": null
+  }
+}

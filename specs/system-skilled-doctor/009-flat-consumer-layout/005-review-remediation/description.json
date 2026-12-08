@@ -1,0 +1,20 @@
+{
+  "specFolder": "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation",
+  "description": "Fix the 13 findings of the overlay-engine deep review",
+  "keywords": [
+    "findings",
+    "overlay-engine",
+    "deep",
+    "review"
+  ],
+  "lastUpdated": "2026-12-08T19:04:56.927Z",
+  "specId": "005",
+  "folderSlug": "review-remediation",
+  "parentChain": [
+    "system-skilled-doctor",
+    "009-flat-consumer-layout"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

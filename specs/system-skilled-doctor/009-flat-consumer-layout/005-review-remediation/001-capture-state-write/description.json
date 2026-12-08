@@ -1,0 +1,21 @@
+{
+  "level": "1",
+  "specFolder": "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/001-capture-state-write",
+  "description": "Phase 1: capture-state-write",
+  "keywords": [
+    "phase",
+    "capture-state-write"
+  ],
+  "lastUpdated": "2026-12-08T19:23:15.112Z",
+  "specId": "001",
+  "folderSlug": "capture-state-write",
+  "parentChain": [
+    "system-skilled-doctor",
+    "009-flat-consumer-layout",
+    "005-review-remediation"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "08-12-26_20-23__the-capture-state-write-at-overlay-engine-cjs.md"
+  ]
+}

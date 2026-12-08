@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/002-capture-guard-and-validators",
+  "spec_folder": "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/002-capture-guard-and-validators",
+  "parent_id": "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "capture guard and validators",
+      "phase 2 capture guard and validators",
+      "capture token guard ancestor folder",
+      "protectedPaths backslash null byte",
+      "capture guard and validators plan",
+      "capture guard and validators tasks",
+      "capture guard and validators implementation summary"
+    ],
+    "key_topics": [
+      "capture",
+      "guard",
+      "validators",
+      "phase",
+      "token",
+      "ancestor",
+      "folder",
+      "protectedpaths",
+      "backslash",
+      "null",
+      "byte",
+      "plan"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "scratch/token-and-case-probe.test.cjs",
+      "scratch/state-key-probe.test.cjs",
+      "scratch/marked-section-repro.test.cjs",
+      ".skilled/commands/doctor/scripts/overlay-engine.cjs",
+      ".skilled/commands/doctor/scripts/tests/overlay-engine-sync.test.cjs",
+      ".skilled/commands/doctor/scripts/tests/overlay-engine-fixes.test.cjs",
+      ".skilled/commands/doctor/scripts/tests/overlay-engine-strict-writes.test.cjs",
+      ".skilled/skills/system-skilled-doctor/references/overlays.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "token-and-case-probe.test.cjs",
+        "kind": "file",
+        "path": "scratch/token-and-case-probe.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "state-key-probe.test.cjs",
+        "kind": "file",
+        "path": "scratch/state-key-probe.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "marked-section-repro.test.cjs",
+        "kind": "file",
+        "path": "scratch/marked-section-repro.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "overlay-engine.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/overlay-engine.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "overlay-engine-sync.test.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/tests/overlay-engine-sync.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "overlay-engine-fixes.test.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/tests/overlay-engine-fixes.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "overlay-engine-strict-writes.test.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/tests/overlay-engine-strict-writes.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "overlays.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-doctor/references/overlays.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Six",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern In",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow Nothing",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "`isCaptureRestricted` refuses any value whose whole path holds `token` (`overlay-engine.cjs:4374`), and the second call passes the canonical absolute live path (`:6142-6143`), so every `directory` or `skill-root` capture under a token-named ancestor folder is refused, though the read guard keys on the file name",
+    "created_at": "2026-12-08T19:04:57Z",
+    "last_save_at": "2026-12-08T19:24:11.466Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:cfa19aabdbde7bc369a6c3f8fc147f3e2e8c6eeecad20927062b48aeffc65b23",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "924cf158082dc923893594046c177f283abeb9c7340c0c4fa35d8fc33394db8b",
+      "plan.md": "44bf442d9b5c7b7f24de8e5258bf4811fbfaf5eff101bb375bafdc095e4739bd",
+      "tasks.md": "684f3f5af15723846ca7598c72bd5cce5e1b049b8e09726ea36e838e9d0b2df2",
+      "implementation-summary.md": "7b23cc1dd056bc5f67aade9a90dec859fb69539c6abba4acca666cb29b26fa4e"
+    },
+    "last_active_at": null
+  }
+}

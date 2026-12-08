@@ -1,0 +1,19 @@
+{
+  "specFolder": "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/003-overlay-docs",
+  "description": "Phase 3: overlay-docs",
+  "keywords": [
+    "phase",
+    "overlay-docs"
+  ],
+  "lastUpdated": "2026-12-08T19:04:59.311Z",
+  "specId": "003",
+  "folderSlug": "overlay-docs",
+  "parentChain": [
+    "system-skilled-doctor",
+    "009-flat-consumer-layout",
+    "005-review-remediation"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}
