@@ -124,6 +124,9 @@ const COMMAND_WORDS = ['status', 'apply', 'repin', 'pre-commit'];
 // A token-named file is adopted only when its extension marks it as source or
 // prose. Any other token-named file may hold a credential, so it is refused.
 const TOKEN_NAME_ADOPT_EXTENSIONS = new Set(['.md', '.css', '.ts', '.js', '.cjs', '.mjs', '.svelte']);
+// A path that opens with a drive letter names a place on that drive on Windows,
+// with or without a slash after the colon, so it is never a path inside the tree.
+const DRIVE_PREFIX = /^[A-Za-z]:/;
 
 const USAGE = [
   'usage: node overlay-engine.cjs status [--root <tree>] [--json] [--audit]',
@@ -959,8 +962,11 @@ function loadState(ctx, manifest) {
   // keys against the root, so a key that could leave it is refused in each map.
   // The link, item, set and key maps are keyed by a path as the manifest spells
   // it, which may hold a `.` segment, so those keys are judged by where they lead.
+  // A drive letter with no slash after it is relative to that drive's current
+  // folder on Windows, which path.win32.isAbsolute does not count as a root.
   const leavesTree = (key) => {
-    if (key.includes('\\') || key.includes('\0') || path.isAbsolute(key) || path.win32.isAbsolute(key)) return true;
+    if (key.includes('\\') || key.includes('\0') || path.isAbsolute(key) || path.win32.isAbsolute(key) ||
+        DRIVE_PREFIX.test(key)) return true;
     const normalized = path.posix.normalize(key);
     return normalized === '.' || normalized === '..' || normalized.startsWith('../');
   };
@@ -4332,7 +4338,7 @@ function protectedPathsFor(entry, ctx) {
     // letter reads as a separator or a root on Windows, and a null byte cuts the
     // path short, so each could name a file the entry does not hold.
     const isInside = normalized !== '' && normalized !== '.' && !path.isAbsolute(value) &&
-      !path.win32.isAbsolute(value) && !value.includes('\\') && !value.includes('\0') &&
+      !path.win32.isAbsolute(value) && !DRIVE_PREFIX.test(value) && !value.includes('\\') && !value.includes('\0') &&
       normalized !== '..' && !normalized.startsWith('../');
     if (!isInside) {
       throw new Error(entry.id + ': protectedPaths value is not a path inside the entry: ' + String(value) +
@@ -4375,7 +4381,8 @@ function isListedProtectedPath(ctx, record) {
  * Whether a capture must refuse to copy a live file into the overlay folder.
  * A file or marked-section entry names its destination exactly, and a
  * directory or skill-root entry names one through protectedPaths, so only
- * those may capture a token-named path.
+ * those may capture a token-named path. A file under a token-named folder is
+ * refused too, until the overlay holds a copy of it.
  * @param {object} ctx Engine context.
  * @param {{key: string, sourcePath: string, entry?: object}} record Capture record.
  * @param {string} inputPath Path as the caller named it.
@@ -4385,12 +4392,20 @@ function isCaptureRestricted(ctx, record, inputPath) {
   const isExactRecord = Boolean(record.entry && EXACT_CAPTURE_SCOPES.has(record.entry.scope)) ||
     isListedProtectedPath(ctx, record);
   // The file name decides, as it does for a read: an absolute input carries every
-  // folder above the tree, and a folder named for tokens holds no credential.
+  // folder above the tree, so the input path is tested by its name alone.
   const paths = [inputPath, record.key, sourceRelative(ctx, record.sourcePath)];
-  return paths.some((value) => {
+  const isRefusedName = paths.some((value) => {
     if (isEnvName(value)) return true;
     return isTokenName(value) && !isExactRecord;
   });
+  if (isRefusedName || isExactRecord) return isRefusedName;
+  // A folder named for tokens may hold credentials under any file name. A copy
+  // the overlay already holds shows the folder is overlay content, but a file
+  // only the live tree holds would be the first secret to reach the overlay.
+  // Only the folders inside the tree and the overlay folder are tested.
+  const isUnderTokenFolder = [record.key, sourceRelative(ctx, record.sourcePath)].some((value) =>
+    value.split('/').slice(0, -1).some(isTokenName));
+  return isUnderTokenFolder && !isFile(record.sourcePath);
 }
 
 /**

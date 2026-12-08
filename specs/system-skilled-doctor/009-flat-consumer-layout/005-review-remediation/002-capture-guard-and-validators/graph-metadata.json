@@ -195,7 +195,7 @@
     ],
     "causal_summary": "`isCaptureRestricted` refuses any value whose whole path holds `token` (`overlay-engine.cjs:4374`), and the second call passes the canonical absolute live path (`:6142-6143`), so every `directory` or `skill-root` capture under a token-named ancestor folder is refused, though the read guard keys on the file name",
     "created_at": "2026-12-08T19:04:57Z",
-    "last_save_at": "2026-12-08T20:33:35.098Z",
+    "last_save_at": "2026-12-08T21:40:12.655Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -204,13 +204,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:3a1de3012b009b4aa045ffb751486d03502f0832e6d2ad5502a272fdcdd9eda0",
+    "source_fingerprint": "sha256:b4e9bbca23d90d02c7c3323d0abe18bb1b5e5905f59f89838fc33eb9eec7fdf6",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "dffaf3a2aa2dbf8f56fb4583d33a3457d0203e4811428173b271b98c0e775529",
       "plan.md": "3254b0460fb153eb954b3c64a725c1823ffbcf16e64979d60e42fa2a7a18b99c",
-      "tasks.md": "b1b1fc5a5f29806822f3a25f95d68881a4a3bf048571a2c1366f1e68b975e5ae",
-      "implementation-summary.md": "5deea294359b32c5a59543586e6ffbba7184e451f5666b45ac6879d1db28f305"
+      "tasks.md": "06bd17021a526d607b8e8914722156aef253df05d67490eaf8d150cc9f3afe98",
+      "implementation-summary.md": "d790a80378d8cda76c2bee7b3821549412ba8c86526723693c6a066eafa2a788"
     },
     "last_active_at": null
   }

@@ -12,7 +12,7 @@ trigger_phrases:
   - "roll back a re-pin"
 importance_tier: normal
 contextType: general
-version: 1.0.63.0
+version: 1.0.64.0
 ---
 
 # Vendored Skilled Overlays
@@ -197,7 +197,9 @@ The engine never reads a `.env` file, even one a manifest entry names. The templ
 }
 ```
 
-A `protectedPaths` value that points outside the entry, an absolute path in either the POSIX or the Windows form, a value with a backslash or a null byte, an empty value or a `.env` name is refused before anything is read.
+A `protectedPaths` value that points outside the entry, an absolute path in either the POSIX or the Windows form, a drive-relative path such as `C:escape`, a value with a backslash or a null byte, an empty value or a `.env` name is refused before anything is read.
+
+`apply --capture` follows the same file-name rule, and adds one for folders. It refuses a file under a folder whose name contains `token` until the overlay already holds a copy of that file, because such a folder may keep a credential under any name. Only the folders inside the tree and inside the overlay folder count. Each refusal prints `refuse: protected capture path: <path>` and a `Next:` line that says to copy the file into the overlay by hand only if it is safe to keep there.
 
 A refused file blocks only the entry it belongs to. `status` still reports every other overlay, then prints a `MISS` line for the blocked entry that names the file and the fix, such as `add "assets/tokens.css" to this entry's protectedPaths`, and exits 1. `apply` writes nothing while any entry is blocked, and `repin` refuses before its backup.
 

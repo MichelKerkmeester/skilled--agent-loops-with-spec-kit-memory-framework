@@ -582,10 +582,13 @@ test('token-named paths pass only when a manifest entry names them exactly, and 
     assert.equal(engine.isCaptureRestricted(ctx, record, name), true, name);
   }
   assert.equal(engine.isProtectedReadPath(path.join(fixture.tree, 'x.svelte')), false);
-  // The file name decides, as it does for a read, so a folder whose name holds
-  // token never refuses the files under it, in the tree or above it.
-  const nested = { key: 'tokens/readme.md', sourcePath: path.join(ctx.overlayRoot, 'x.md'), entry: walkedEntry };
-  assert.equal(engine.isCaptureRestricted(ctx, nested, 'tokens/readme.md'), false);
+  // A folder whose name holds token refuses a file under it only while the
+  // overlay holds no copy of that file, and a folder above the tree never does.
+  const nestedSource = path.join(ctx.overlayRoot, 'tokens/readme.md');
+  const nested = { key: 'tokens/readme.md', sourcePath: nestedSource, entry: walkedEntry };
+  assert.equal(engine.isCaptureRestricted(ctx, nested, 'tokens/readme.md'), true, 'no overlay copy yet');
+  writeFile(ctx.overlayRoot, 'tokens/readme.md', '# Readme\n');
+  assert.equal(engine.isCaptureRestricted(ctx, nested, 'tokens/readme.md'), false, 'overlay copy present');
   const ancestor = { key: 'readme.md', sourcePath: path.join(ctx.overlayRoot, 'readme.md'), entry: walkedEntry };
   assert.equal(engine.isCaptureRestricted(ctx, ancestor, '/srv/tokenizer-service/tree/readme.md'), false);
   // Adopt takes a token-named file only with a source-code or style extension,
@@ -601,7 +604,7 @@ test('a state file whose link, item, set or key map names an unsafe path is refu
   const fixture = createFixture(t);
   seedState(fixture);
   const saved = fs.readFileSync(fixture.statePath, 'utf8');
-  const unsafeKeys = ['../escape', 'a/../../escape', '/etc/escape', 'C:/escape', 'a\\escape', 'a\0escape'];
+  const unsafeKeys = ['../escape', 'a/../../escape', '/etc/escape', 'C:/escape', 'C:escape', 'a\\escape', 'a\0escape'];
   for (const [field, value] of [['links', 'target'], ['items', []], ['sets', []], ['keys', []]]) {
     for (const key of unsafeKeys) {
       const state = JSON.parse(saved);
@@ -648,6 +651,20 @@ test('capture takes a file under a token-named folder', (t) => {
   const absolute = fixture.run(['apply', '--capture', path.join(fixture.tree, key)]);
   assert.equal(absolute.code, 0, absolute.output);
   assert.equal(fs.readFileSync(sourcePath, 'utf8'), 'absolute edit\n');
+});
+
+test('capture refuses a live-only file under a token-named folder the overlay holds no copy of', (t) => {
+  const fixture = createFixture(t);
+  seedState(fixture);
+  const key = 'directory-live/tokens/prod.json';
+  writeFile(fixture.tree, key, '{"token":"ghp_REAL"}\n');
+  assert.match(fixture.run(['status']).output, /live-edited directory-live\/tokens\/prod\.json/);
+
+  const refused = fixture.run(['apply', '--capture', key]);
+  assert.equal(refused.code, 2, refused.output);
+  assert.match(refused.output, /^refuse: protected capture path: directory-live\/tokens\/prod\.json$/m);
+  assert.match(refused.output, /^ {2}Next: copy it into the overlay by hand only if it is safe to keep there, then /m);
+  assert.equal(fs.existsSync(path.join(fixture.overlayDir, 'directory-source/tokens/prod.json')), false);
 });
 
 test('status --json reports each out-of-sync destination with its fix, and an error as JSON', (t) => {
