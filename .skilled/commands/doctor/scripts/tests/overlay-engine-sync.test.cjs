@@ -1694,6 +1694,43 @@ test('a dropped setKeyOnItem whose value was edited by hand is refused, not remo
   assert.equal(fixture.readLive(), liveBefore);
 });
 
+// A capture owns only the captured destination's hash. A key record it lost
+// would leave a key the overlay added marked as upstream's on the next apply, so
+// a later drop of that setKeyOnItem could never take it back.
+test('capture keeps the setKeyOnItem keys an apply recorded', (t) => {
+  const fixture = createFixture(t);
+  const listSeed = '{\n  "items": [\n    {\n      "id": "a"\n    }\n  ]\n}\n';
+  writeFile(fixture.tree, 'list.json', listSeed);
+  writeFile(fixture.overlayDir, 'json/list.json', JSON.stringify({
+    target: 'list.json',
+    style: { indent: 2, primitiveArrays: 'inline' },
+    operations: [
+      { op: 'setKeyOnItem', path: ['items'], identityKey: 'id', match: { id: 'a' }, key: 'enabled', value: true },
+    ],
+  }, null, 2) + '\n');
+  fixture.manifest.overlays.push({
+    id: 'keyed-list',
+    scope: 'json-entry',
+    source: 'json/list.json',
+    destination: 'list.json',
+    pinnedSha256: sha256(Buffer.from(listSeed)),
+  });
+  writeManifest(fixture);
+  seedState(fixture);
+  const recorded = readJson(fixture.statePath).keys;
+  assert.deepEqual(recorded, {
+    'list.json': [{ path: ['items'], identityKey: 'id', identity: 'a', key: 'enabled', value: true, added: true }],
+  });
+
+  writeFile(fixture.tree, 'guarded.txt', 'hand edit\n');
+  const captured = fixture.run(['apply', '--capture', 'guarded.txt']);
+
+  assert.equal(captured.code, 0, captured.output);
+  const state = readJson(fixture.statePath);
+  assert.deepEqual(state.keys, recorded, 'the capture dropped the keys record');
+  assert.equal(state.files['guarded.txt'], sha256(Buffer.from('hand edit\n')));
+});
+
 // A marked block with `insertBefore` lands just before that line rather than at
 // the end, so a closing section such as RELATED RESOURCES stays the last one.
 const PLACED_BASE = '# Header\n\n## Notes\n\nupstream notes\n\n## Related\n\n- link\n';

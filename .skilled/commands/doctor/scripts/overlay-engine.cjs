@@ -6175,13 +6175,14 @@ function captureUnderLock(ctx, manifest, inputPath) {
   fs.mkdirSync(path.dirname(record.sourcePath), { recursive: true });
   fs.writeFileSync(record.sourcePath, source);
 
-  const files = { ...state.files, [record.key]: sha256(live) };
+  // A capture owns only the captured destination's hash, and the pin when no
+  // state was recorded yet. Every other record passes through as it was read, so
+  // the keys an apply added stay retractable and an unfinished regeneration
+  // still runs on the next apply.
   writeStateIfChanged(ctx, {
+    ...state,
     pin: state.exists ? state.pin : manifest.pin.commit,
-    files,
-    links: state.links,
-    items: state.items,
-    sets: state.sets,
+    files: { ...state.files, [record.key]: sha256(live) },
   });
   console.log('captured ' + record.key);
   return EXIT_OK;

@@ -33,16 +33,16 @@
       "captureunderlock"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
       "implementation-summary.md",
-      "scratch/capture-state-repro.test.cjs",
       ".skilled/commands/doctor/scripts/overlay-engine.cjs",
       ".skilled/commands/doctor/scripts/tests/overlay-engine-sync.test.cjs",
       ".skilled/commands/doctor/scripts/tests/overlay-engine-ux.test.cjs",
+      "scratch/capture-state-repro.test.cjs",
       ".skilled/skills/system-skilled-doctor/references/overlays.md"
     ],
     "entities": [
@@ -71,12 +71,6 @@
         "source": "derived"
       },
       {
-        "name": "capture-state-repro.test.cjs",
-        "kind": "file",
-        "path": "scratch/capture-state-repro.test.cjs",
-        "source": "derived"
-      },
-      {
         "name": "overlay-engine.cjs",
         "kind": "file",
         "path": ".skilled/commands/doctor/scripts/overlay-engine.cjs",
@@ -92,6 +86,12 @@
         "name": "overlay-engine-ux.test.cjs",
         "kind": "file",
         "path": ".skilled/commands/doctor/scripts/tests/overlay-engine-ux.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "capture-state-repro.test.cjs",
+        "kind": "file",
+        "path": "scratch/capture-state-repro.test.cjs",
         "source": "derived"
       },
       {
@@ -193,7 +193,7 @@
     ],
     "causal_summary": "`captureUnderLock` writes `sync-state.json` with only `pin`, `files`, `links`, `items` and `sets`, so a capture erases the `keys` record and the `regeneratePending` flag",
     "created_at": "2026-12-08T19:04:57Z",
-    "last_save_at": "2026-12-08T19:24:06.330Z",
+    "last_save_at": "2026-12-08T19:35:25.774Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -202,13 +202,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:3b6862d727e494d0f31dae222da3d5b294f60050c589535897b330d54e68af26",
+    "source_fingerprint": "sha256:560f0638e470440185e7660fc42605c163747b4288a3e252d223a585930b687b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "11f97ac4d064288c579b6ad4fc71e8eadf3e1cd2f1fa916b3436ca90ba57340e",
-      "plan.md": "3ef7a0b67622d60d0cf2da713310308b3e81160c7001170f0936725c26e0d704",
-      "tasks.md": "20e393025470c4b609987d49f39aa30a040478ff32fe351a3f5dd6104e871b1a",
-      "implementation-summary.md": "b6018a6e70919d99469c770f66bd407cc1acb530b2dcf87aba1d8b7a42c18072"
+      "spec.md": "f85e8e86348acbc64743ef8e3c3aab366e4a017f5401b8e7a14d52201def071d",
+      "plan.md": "d9017ba15bd42c44ffc059a2524f964c51c0669f0dd90bfd406b3918bd3a49d2",
+      "tasks.md": "8095b25bbdcdbb1ab5f868f2ca4934cb1607b2d689a16d2b2f88c76c4442a97d",
+      "implementation-summary.md": "0fc21fcfe41a4961606bb575b56c60a0c68b1596f58cc4a79fccb11ecf978a00"
     },
     "last_active_at": null
   }

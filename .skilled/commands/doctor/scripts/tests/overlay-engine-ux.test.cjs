@@ -220,6 +220,35 @@ test('status reports a regeneration a failed apply left pending, and passes once
   assert.deepEqual(JSON.parse(fixture.run(['status', '--json']).stdout).regeneratePending, []);
 });
 
+// A capture between a failed regeneration and its rerun must not clear the
+// pending flag: status would pass and apply would skip the step, leaving the
+// generated files stale with nothing to report it.
+test('capture keeps a regeneration a failed apply left pending', (t) => {
+  const fixture = createSyncFixture(t);
+  fixture.manifest.regenerate = [{ id: 'fails', argv: ['node', '-e', 'process.exit(3)'] }];
+  writeManifest(fixture);
+  writeFile(fixture.overlayDir, 'files/guarded.txt', 'overlay two\n');
+  assert.equal(fixture.run(['apply']).code, 1);
+  writeFile(fixture.tree, 'guarded.txt', 'hand edit\n');
+
+  const captured = fixture.run(['apply', '--capture', 'guarded.txt']);
+
+  assert.equal(captured.code, 0, captured.output);
+  const status = fixture.run(['status']);
+  assert.equal(status.code, 1, status.output);
+  assert.ok(status.output.split('\n').includes('REGEN    pending: fails'), status.output);
+  assert.match(status.output, /RESULT: FAILED/);
+
+  fixture.manifest.regenerate = [{ id: 'fails', argv: ['node', '-e', "require('fs').writeFileSync('regen-ran.txt', '')"] }];
+  writeManifest(fixture);
+  const applied = fixture.run(['apply']);
+  assert.equal(applied.code, 0, applied.output);
+  assert.equal(fs.existsSync(path.join(fixture.tree, 'regen-ran.txt')), true, 'the next apply did not rerun the step');
+  const settled = fixture.run(['status']);
+  assert.equal(settled.code, 0, settled.output);
+  assert.equal(settled.output.includes('REGEN'), false, settled.output);
+});
+
 test('an insert into an empty object says why it cannot and names a set as the way through', (t) => {
   const fixture = createSyncFixture(t);
   fs.writeFileSync(path.join(fixture.tree, 'settings.json'), '{}\n');
