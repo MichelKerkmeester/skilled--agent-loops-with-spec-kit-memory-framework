@@ -1,5 +1,5 @@
 {
-  "corpusHash": "b06a41d7d1b9b911c871b728e30825a11919690bbf8bca106c18613ac5bd48eb",
+  "corpusHash": "af4b772746eb361f1a558182892bbd4d43713d84ec788ed7cb2566b76c7c0797",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 31025,
+  "includedPathCount": 31026,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -22367,6 +22367,7 @@
     "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/003-overlay-docs/plan.md",
     "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/003-overlay-docs/spec.md",
     "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/003-overlay-docs/tasks.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/004-open-items/decision-record.md",
     "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/004-open-items/implementation-summary.md",
     "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/004-open-items/plan.md",
     "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/004-open-items/spec.md",
@@ -31057,7 +31058,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "d9c1de1e0369979324d42c6ec60a1aba87f17300a2aeedd5439321b4fd3ef7c7",
+  "manifestHash": "398c4d92c6e1226929b93ef050a18c853f6fd7f81e6a494d49b85f9721c465c7",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [

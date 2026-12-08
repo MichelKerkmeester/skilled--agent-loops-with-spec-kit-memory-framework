@@ -1,5 +1,5 @@
 {
-  "manifestHash": "d9c1de1e0369979324d42c6ec60a1aba87f17300a2aeedd5439321b4fd3ef7c7",
+  "manifestHash": "398c4d92c6e1226929b93ef050a18c853f6fd7f81e6a494d49b85f9721c465c7",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -1233,6 +1233,9 @@
     ],
     "004 node security patch update operator decisions": [
       "004-node-security-patch-update operator decisions"
+    ],
+    "004 open items operator decisions": [
+      "004-open-items operator decisions"
     ],
     "004 p2 triage implementation summary": [
       "004-p2-triage implementation summary"
