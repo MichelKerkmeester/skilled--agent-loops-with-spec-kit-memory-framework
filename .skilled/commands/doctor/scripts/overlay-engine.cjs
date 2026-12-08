@@ -8503,9 +8503,10 @@ function missingPathsNote(missing) {
 
 /**
  * Compare the vendored tree with upstream at the pin, for the paths no overlay
- * owns. The strict write checks judge a write as it is made, so a vendored file
- * that already differs from upstream, or an upstream file the tree lacks, waits
- * for a re-pin to refuse the run unless something reports it first.
+ * owns. The strict write checks judge a write as it is made, and a re-pin names
+ * such a path only when it copies or deletes it, so a vendored file that already
+ * differs from upstream, or an upstream file the tree lacks, goes unreported
+ * unless this audit reports it.
  * @param {object} ctx Engine context.
  * @param {object} manifest Loaded overlay manifest.
  * @returns {{isAvailable: boolean, findings: {kind: string, path: string}[]}}
