@@ -73,6 +73,8 @@ Load the presentation contract before showing anything the operator reads. That 
 | `--rollback <run-id>` | `repin` | Restore the backup one re-pin run kept, instead of re-pinning |
 | `list`, `?`, `menu` | the command | Show the startup menu and the route manifest, and load no workflow |
 
+The engine also has two entry points that hooks run outside this router: the `overlay-guard` hook runs `--guard <path>` before an agent's write, and a project's git commit hook runs `pre-commit`, both described in section 4 of `.skilled/skills/system-skilled-doctor/references/overlays.md`.
+
 1. Read `.skilled/commands/doctor/assets/doctor-overlay-presentation.txt`.
 2. Read `.skilled/commands/doctor/_routes.yaml` and keep the `/doctor:overlay` routes.
 3. If the bound target is unknown, render the presentation contract's unknown-target failure and stop.

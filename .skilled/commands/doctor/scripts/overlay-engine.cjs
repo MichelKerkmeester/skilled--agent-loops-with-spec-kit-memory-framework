@@ -8451,17 +8451,6 @@ function trackedTreeKeys(root) {
 }
 
 /**
- * Compare the vendored tree with upstream at the pin, for the paths no overlay
- * owns. The strict write checks judge a write as it is made, so a vendored file
- * that already differs from upstream, or an upstream file the tree lacks, waits
- * for a re-pin to refuse the run unless something reports it first.
- * @param {object} ctx Engine context.
- * @param {object} manifest Loaded overlay manifest.
- * @returns {{isAvailable: boolean, findings: {kind: string, path: string}[]}}
- *   One finding per unowned path that drifted, sorted by path. `isAvailable` is
- *   false when the manifest names no checkout that holds the pin.
- */
-/**
  * Build the test for a vendored path no overlay owns, the only kind of path
  * whose drift from the pin a re-pin would lose.
  * @param {object} ctx Engine context.
@@ -8512,6 +8501,17 @@ function missingPathsNote(missing) {
     `${shown}${more}; restore ${count === 1 ? 'it' : 'them'} from the pinned commit, and run status --audit for the full drift report`;
 }
 
+/**
+ * Compare the vendored tree with upstream at the pin, for the paths no overlay
+ * owns. The strict write checks judge a write as it is made, so a vendored file
+ * that already differs from upstream, or an upstream file the tree lacks, waits
+ * for a re-pin to refuse the run unless something reports it first.
+ * @param {object} ctx Engine context.
+ * @param {object} manifest Loaded overlay manifest.
+ * @returns {{isAvailable: boolean, findings: {kind: string, path: string}[]}}
+ *   One finding per unowned path that drifted, sorted by path. `isAvailable` is
+ *   false when the manifest names no checkout that holds the pin.
+ */
 function auditVendoredTree(ctx, manifest) {
   const pin = manifest.pin || {};
   if (typeof pin.checkout !== 'string' || typeof pin.commit !== 'string' || !isDirectory(pin.checkout)) {

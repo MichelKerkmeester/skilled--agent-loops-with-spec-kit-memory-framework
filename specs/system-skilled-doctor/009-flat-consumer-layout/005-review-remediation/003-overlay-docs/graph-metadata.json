@@ -33,18 +33,22 @@
       "engine"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
       "implementation-summary.md",
       ".skilled/commands/doctor/overlay.md",
+      ".skilled/commands/doctor/scripts/tests/doctor-overlay-contract.test.cjs",
       ".skilled/skills/system-skilled-doctor/README.md",
       ".skilled/skills/system-skilled-doctor/references/overlays.md",
-      ".skilled/commands/doctor/scripts/tests/doctor-overlay-contract.test.cjs",
       ".skilled/commands/doctor/scripts/overlay-engine.cjs",
-      "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/implementation-summary.md"
+      "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/implementation-summary.md",
+      "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/graph-metadata.json",
+      "scratch/suite-baseline.txt",
+      "scratch/quality-gate.txt",
+      "scratch/suite-final.txt"
     ],
     "entities": [
       {
@@ -78,6 +82,12 @@
         "source": "derived"
       },
       {
+        "name": "doctor-overlay-contract.test.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/tests/doctor-overlay-contract.test.cjs",
+        "source": "derived"
+      },
+      {
         "name": "README.md",
         "kind": "doc",
         "path": ".skilled/skills/system-skilled-doctor/README.md",
@@ -90,15 +100,33 @@
         "source": "derived"
       },
       {
-        "name": "doctor-overlay-contract.test.cjs",
-        "kind": "file",
-        "path": ".skilled/commands/doctor/scripts/tests/doctor-overlay-contract.test.cjs",
-        "source": "derived"
-      },
-      {
         "name": "overlay-engine.cjs",
         "kind": "file",
         "path": ".skilled/commands/doctor/scripts/overlay-engine.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "graph-metadata.json",
+        "kind": "config",
+        "path": "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/graph-metadata.json",
+        "source": "derived"
+      },
+      {
+        "name": "suite-baseline.txt",
+        "kind": "file",
+        "path": "scratch/suite-baseline.txt",
+        "source": "derived"
+      },
+      {
+        "name": "quality-gate.txt",
+        "kind": "file",
+        "path": "scratch/quality-gate.txt",
+        "source": "derived"
+      },
+      {
+        "name": "suite-final.txt",
+        "kind": "file",
+        "path": "scratch/suite-final.txt",
         "source": "derived"
       },
       {
@@ -166,35 +194,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Data Flow None",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Notation",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Completion Criteria",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The engine's `--guard <path>` and `pre-commit` entry points, its only write-time gate, are named in `references/overlays.md` alone",
     "created_at": "2026-12-08T19:04:58Z",
-    "last_save_at": "2026-12-08T19:24:18.202Z",
+    "last_save_at": "2026-12-08T20:42:14.751Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -203,13 +207,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:e007ecf4c1674b0f4d204c8d3ee4ee3bc8396714dd5539bbedce7533d56ba586",
+    "source_fingerprint": "sha256:a868558e9659dca6fc7b675b65bc95349d8036bb9c2fbacd864942ef1fa98d46",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "c17f7da236d5b271f6971163945c3242525a4f883b724654a1a8a575caf4b7ff",
-      "plan.md": "6e003d181d2c004d40e56cf47e3bdefb9b31ef330ce26d48786887dc92b45f95",
-      "tasks.md": "1ddbc8a407f600c3225f0959f76f15e0cb4408824b9383cb9407ca2621e94952",
-      "implementation-summary.md": "84d6719ea81112f24332b761b5ed99b4db5de17754da8233bb08ffc489d1f10a"
+      "spec.md": "a6ca4190e045ec54511b54ff62fab3ed51db2c7734578a25cf5715b3f864d6bd",
+      "plan.md": "834de3db084765824c78ec855e22d2efa293c2bd5ab5f65d5b1426413d6b7a4e",
+      "tasks.md": "2f4b36e7b6c5247c4e5398681fe301063aed2e197f60de7ca1c23326fbaa0229",
+      "implementation-summary.md": "f9db8465628ee634ec7efdd5f83c0fae3c0631c8b3291cc988f38ef7b0b59a14"
     },
     "last_active_at": null
   }

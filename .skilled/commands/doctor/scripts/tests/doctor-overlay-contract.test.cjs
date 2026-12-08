@@ -192,6 +192,13 @@ test('the router carries the owner tag on line 6, the template sections and one 
   assert.match(ROUTER, /A bare `\/doctor:overlay` never reaches `apply` or `repin`, which write/);
 });
 
+test('the router names the two engine entry points a hook runs', () => {
+  // Neither entry point has a route, so the router's prose is the only place a
+  // reader who starts at this command learns the engine's write-time gates exist.
+  assert.ok(ROUTER.includes('`--guard <path>`'), 'the router never names `--guard <path>`');
+  assert.ok(ROUTER.includes('`pre-commit`'), 'the router never names `pre-commit`');
+});
+
 test('the presentation menu and the target list name exactly the manifest targets, in order', () => {
   const menu = PRESENTATION.match(/```text\n(What do you want to do\?[\s\S]*?)```/)[1];
   const numbered = [...menu.matchAll(/^\d+\) (\S+)$/gm)].map((match) => match[1]);

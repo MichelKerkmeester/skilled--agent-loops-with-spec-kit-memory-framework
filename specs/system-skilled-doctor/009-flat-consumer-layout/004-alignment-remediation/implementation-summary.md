@@ -106,7 +106,7 @@ The lane A repro was rerun first and showed the regression. The suite baseline w
 | `validate_document.py` on the ten edited docs | PASS: 0 issues each |
 | `check_changelog_shape.py` on v1.3.1.1, v1.3.1.0 and v4.3.0.0 | PASS: each prints `pass=1 fail=0` |
 | `check-release-coverage.cjs` on the alignment scope | PASS: `missing=0`, exit 0 |
-| `recheck.cjs` on the alignment run | `resolved=1 still_open=0 new=0 needs_review=8`. A-1 and X-1 are closed by the link tests, A-2 by the sibling test, C-1 by the coverage check, B-1 and D-1 by the wording search |
+| `recheck.cjs` on the alignment run | `resolved=1 still_open=0 new=0 needs_review=8`. A-1 and X-1 are closed by the link tests, A-2 by the sibling test, C-1 by the coverage check, B-1 and D-1 by the wording search. B-2, the missing playbook scenario, and D-2, the re-pin routing, stay open and are planned in `005-review-remediation/004-open-items`. The one resolved item is BAT-01, the release-coverage battery row `S6-release-coverage`, which now passes |
 <!-- /ANCHOR:verification -->
 
 ---

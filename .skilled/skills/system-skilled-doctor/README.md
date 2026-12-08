@@ -5,7 +5,7 @@ trigger_phrases:
   - "system-skilled-doctor readme"
   - "skilled doctor commands"
   - "put skilled into my project"
-version: 1.0.17.0
+version: 1.0.18.0
 ---
 
 # system-skilled-doctor
@@ -45,7 +45,7 @@ Each command below has its own router and workflow. The table says what each one
 | `/doctor:helper` | Reads the problem in plain words and ranks up to three doctor commands that fit, with the reason and a command ready to run |
 | `/doctor:speckit` | Checks that the trigger index is fresh and that its lookup and the ripgrep recipes return results. A stale index is reported with its regeneration command |
 | `/doctor:mcp` | Installs or debugs Code Mode with its UTCP configuration and runtime registration. Every repair asks for approval first |
-| `/doctor:overlay` | Checks a vendored copy's overlays and puts them back, with a re-pin that moves the copy to a newer upstream commit. `status --audit` adds each vendored path that drifted with no overlay owning it, then one advisory `DOCS` line per overlay-folder README that is missing or fails sk-doc's validator. `apply --relayout` moves overlay copies onto their layout paths |
+| `/doctor:overlay` | Checks a vendored copy's overlays and puts them back, with a re-pin that moves the copy to a newer upstream commit. `status --audit` adds each vendored path that drifted with no overlay owning it, then one advisory `DOCS` line per overlay-folder README that is missing or fails sk-doc's validator. `apply --relayout` moves overlay copies onto their layout paths. Two engine entry points sit outside the command: the `overlay-guard` hook runs `--guard <path>` before an agent's write, and a project's commit hook runs `pre-commit`, as the [overlay reference](./references/overlays.md) describes |
 | `/doctor:sk-code` | Runs the sk-code setup battery, or checks and creates the repository quality config, naming each repair |
 | `/doctor:ci` | Lists the GitHub Actions workflows with their switch state, scaffolds a new workflow or toggles one CI switch |
 | `/doctor:git` | Switches the sk-git hook gates, edits the commit, PR and branch rules in `.sk-git/` and checks which settings are live |
