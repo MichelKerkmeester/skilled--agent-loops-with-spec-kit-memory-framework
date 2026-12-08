@@ -1,5 +1,5 @@
 {
-  "manifestHash": "77b8023a77400c63cafc94f77809920cd55aecd8ba409347bdcb31d62e130c8e",
+  "manifestHash": "15982178934485d6ae2a4e117e95fdb502c355b86e6d1d5733aa0d7da28484f8",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -1083,6 +1083,9 @@
     ],
     "004 alignment fixes operator decisions": [
       "004-alignment-fixes operator decisions"
+    ],
+    "004 alignment remediation operator decisions": [
+      "004-alignment-remediation operator decisions"
     ],
     "004 cli fallback envelope and bridge plan": [
       "004-cli-fallback-envelope-and-bridge plan"

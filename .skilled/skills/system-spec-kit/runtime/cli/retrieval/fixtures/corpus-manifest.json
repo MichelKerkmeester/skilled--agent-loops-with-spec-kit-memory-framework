@@ -1,5 +1,5 @@
 {
-  "corpusHash": "2ea9bdaef52ff8fa431cd628dccf02bfec99a9b73aab81f3189bba895a1b77d9",
+  "corpusHash": "455889edcc68219593a4196e6a6af12f416505f89fdfb466e9c0d5ded30a9808",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 30982,
+  "includedPathCount": 31007,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -22325,8 +22325,33 @@
     "specs/system-skilled-doctor/009-flat-consumer-layout/003-leave-out-expander/plan.md",
     "specs/system-skilled-doctor/009-flat-consumer-layout/003-leave-out-expander/spec.md",
     "specs/system-skilled-doctor/009-flat-consumer-layout/003-leave-out-expander/tasks.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/decision-record.md",
     "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/implementation-summary.md",
     "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/plan.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/deep-review-dashboard.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/deep-review-strategy.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/iterations/iteration-001.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/iterations/iteration-002.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/iterations/iteration-003.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/iterations/iteration-004.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/iterations/iteration-005.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/iterations/iteration-006.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/iterations/iteration-007.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/iterations/iteration-008.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/iterations/iteration-009.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/iterations/iteration-010.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/prompts/iteration-1.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/prompts/iteration-10.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/prompts/iteration-2.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/prompts/iteration-3.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/prompts/iteration-4.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/prompts/iteration-5.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/prompts/iteration-6.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/prompts/iteration-7.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/prompts/iteration-8.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/prompts/iteration-9.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/resource-map.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/review-report.md",
     "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/spec.md",
     "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/tasks.md",
     "specs/system-skilled-doctor/009-flat-consumer-layout/spec.md",
@@ -31014,7 +31039,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "77b8023a77400c63cafc94f77809920cd55aecd8ba409347bdcb31d62e130c8e",
+  "manifestHash": "15982178934485d6ae2a4e117e95fdb502c355b86e6d1d5733aa0d7da28484f8",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
