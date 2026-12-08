@@ -12,7 +12,7 @@ trigger_phrases:
   - "roll back a re-pin"
 importance_tier: normal
 contextType: general
-version: 1.0.59.0
+version: 1.0.60.0
 ---
 
 # Vendored Skilled Overlays
@@ -432,7 +432,7 @@ What the overlays write over after the copy, it lists too. Each prints as an `up
 
 ### The Two Runs
 
-1. Run `/doctor:overlay repin --upstream <checkout> --to <commit>`. It first builds the re-pinned tree in a temporary copy and reports how many paths it will copy and delete. The report also lists the blocked overlays, the overlays that now equal upstream, the `not-copied` changes, the `upstream-lost` changes and a `NOTE` line for each insert anchor the new copy no longer holds. The copy has no project install behind it, so it skips the manifest's `regenerate` and `verifyGenerated` steps and prints how many it skipped. A clean stage proves the copy and the overlays, not the generators. It ends `RESULT: STAGED` and exits 0. A stage that lists a blocked overlay or a failed check ends `RESULT: BLOCKED` and exits 1, so `STAGED` always means the copy re-pinned clean.
+1. Run `/doctor:overlay repin --upstream <checkout> --to <commit>`. It first builds the re-pinned tree in a temporary copy and reports how many paths it will copy and delete. The copy holds what the re-pin reads: the repin roots, the root files, the setting file, the overlay folder without `repin-runs/` and the top level of every path the manifest names. A top-level entry upstream changed that the re-pin does not copy is kept by kind only, a folder as an empty folder, so a tree whose root is the project's repository root stages none of its `.git` or project folders. The report also lists the blocked overlays, the overlays that now equal upstream, the `not-copied` changes, the `upstream-lost` changes and a `NOTE` line for each insert anchor the new copy no longer holds. The copy has no project install behind it, so it skips the manifest's `regenerate` and `verifyGenerated` steps and prints how many it skipped. A clean stage proves the copy and the overlays, not the generators. It ends `RESULT: STAGED` and exits 0. A stage that lists a blocked overlay or a failed check ends `RESULT: BLOCKED` and exits 1, so `STAGED` always means the copy re-pinned clean.
 2. Rebase each blocked overlay onto the new upstream file, and drop each entry that now equals upstream. A `file` entry records the rebase in `pinnedSha256`. A `directory` or `skill-root` entry has no hash per file, so once you have read upstream's changes under it, set its `rebasedOnto` to the commit you are re-pinning to. The value holds for that one commit, so the next re-pin asks again. Then run the command again.
 3. When the report lists nothing blocked, approve it. The live run backs up every path it will touch, copies, sets the pin, applies the overlays twice and runs the full check.
 
@@ -462,7 +462,7 @@ refuse: the backup for run <run-id> has an unsupported shape
 
 JSON in another shape prints the first line with the why line `rollback reads backup.json only in the shape a re-pin writes it`.
 
-With a sibling overlay folder, the backup also keeps the overlay folder's own files, as `area: "overlay"` entries under `<run>/overlay-backup/`, and rollback restores each file against its own root. `repin --stage <dir>` copies the tree to `<dir>/<tree name>` and the overlay folder to `<dir>/<overlay name>`, and it writes nothing live. It prints `staged tree root: <dir>/<tree name>`, the folder to pass as `--root` to a later `status`, because `<dir>` itself holds no setting file. It refuses a stage folder inside the overlay folder.
+With a sibling overlay folder, the backup also keeps the overlay folder's own files, as `area: "overlay"` entries under `<run>/overlay-backup/`, and rollback restores each file against its own root. `repin --stage <dir>` copies the tree to `<dir>/<tree name>` and the overlay folder, without its `repin-runs/`, to `<dir>/<overlay name>`, and it writes nothing live. It prints `staged tree root: <dir>/<tree name>`, the folder to pass as `--root` to a later `status`, because `<dir>` itself holds no setting file. It refuses a stage folder inside the overlay folder.
 
 ### Moving an existing tree onto the new layout
 
@@ -480,7 +480,7 @@ The layout path puts each copy under `framework/` when its destination sits unde
 
 A project that already keeps its own overlay folder and replay script moves onto the engine without moving a file first. The engine reads the same manifest shape and the same `sync-state.json` shape, `{ "schemaVersion": 1, "pin", "files" }`, so the folder stays where it is. The first `apply` rewrites the state as schema version 2.
 
-1. **Name the folder.** Add `.skilled-overlays.json` at the root of the vendored copy with `{ "overlayDir": "<folder>" }`. Without it the engine looks in `skilled-overlays/`, and `status` stops with an error that says so.
+1. **Name the folder.** Add `.skilled-overlays.json` at the root of the vendored copy with `{ "overlayDir": "<folder>" }`. Without it the engine looks in `skilled-overlays/`, and `status` stops with an error that says so. When the vendored copy is the project's repository root, the overlay folder sits inside it, for example `{ "overlayDir": "overlays" }`, and a relative `pin.checkout` is read from that root.
 2. **Run `/doctor:overlay status`.** Each entry that walks a token-named file prints a `MISS` line naming the file. Add each one to that entry's `protectedPaths`, by its path relative to the entry.
 3. **Add the `repin` block** from §5 when the copy keeps a real folder where upstream ships a link, or when it vendors a different set of runtime folders.
 4. **Check the generated surfaces.** The manifest's `regenerate` and `verifyGenerated` steps run after an `apply` that wrote something, after one that follows a failed regeneration, which `status` reports on a `REGEN` line, and after the apply a live re-pin makes (a `repin --stage` run skips them). An `apply` that prints `0 changed` with nothing pending runs neither. Each command runs at the tree root, so review the list rather than copying one from a folder you do not trust. A verify step only fails when its command can fail: `skill-graph-freshness.cjs` reports and exits 0 unless it gets `--strict`.
