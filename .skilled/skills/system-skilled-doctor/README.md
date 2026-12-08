@@ -5,7 +5,7 @@ trigger_phrases:
   - "system-skilled-doctor readme"
   - "skilled doctor commands"
   - "put skilled into my project"
-version: 1.0.15.0
+version: 1.0.16.0
 ---
 
 # system-skilled-doctor
@@ -160,7 +160,7 @@ Run the checks below from the repository root. The manual playbook covers what a
 | README structure | `python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/system-skilled-doctor/README.md --type readme` prints `✅ VALID` and `Total issues: 0` |
 | Doctor command contracts | `node --test .skilled/commands/doctor/scripts/tests/*.test.cjs` reports `fail 0` in its summary |
 | Advisor command bridges | `node .skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/derive-command-bridges.cjs --check` prints `"changed": []` |
-| Operator scenarios | [The manual playbook](./manual-testing-playbook/manual-testing-playbook.md) holds the routing and overlay scenarios `SKD-001` to `SKD-013` and the `DOC` scenarios of every doctor command in its `doctor-commands/` category |
+| Operator scenarios | [The manual playbook](./manual-testing-playbook/manual-testing-playbook.md) holds the routing and overlay scenarios `SKD-001` to `SKD-014` and the `DOC` scenarios of every doctor command in its `doctor-commands/` category |
 
 ---
 

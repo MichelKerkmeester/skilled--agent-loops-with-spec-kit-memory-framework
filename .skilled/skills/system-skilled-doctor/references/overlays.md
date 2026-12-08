@@ -12,7 +12,7 @@ trigger_phrases:
   - "roll back a re-pin"
 importance_tier: normal
 contextType: general
-version: 1.0.60.0
+version: 1.0.61.0
 ---
 
 # Vendored Skilled Overlays
@@ -97,7 +97,7 @@ The engine never applies, adopts, captures, stages or flags a documentation-only
 - `apply` never writes it to the tree.
 - `apply --adopt` never takes it over as a source. An adopt that would place a source onto an existing documentation-only README, or would turn one into content by making its folder a `directory` entry, refuses and writes nothing.
 - `apply --capture` never writes into it.
-- `repin --stage` never puts it into the stage folder.
+- `repin --stage` copies it with the rest of the overlay folder, and the staged apply never writes it into the staged tree.
 - No status line, `--json` field, audit finding, `pre-commit` refusal, guard refusal, `LAYOUT` line or relayout move names it as drift, extra, stray, unowned or off-layout. It shows up only in the README check `status --audit` runs, described under [README Checks](#readme-checks).
 
 All of this holds the same way for an overlay folder inside the tree, the default `skilled-overlays/`.
@@ -432,7 +432,7 @@ What the overlays write over after the copy, it lists too. Each prints as an `up
 
 ### The Two Runs
 
-1. Run `/doctor:overlay repin --upstream <checkout> --to <commit>`. It first builds the re-pinned tree in a temporary copy and reports how many paths it will copy and delete. The copy holds what the re-pin reads: the repin roots, the root files, the setting file, the overlay folder without `repin-runs/` and the top level of every path the manifest names. A top-level entry upstream changed that the re-pin does not copy is kept by kind only, a folder as an empty folder, so a tree whose root is the project's repository root stages none of its `.git` or project folders. The report also lists the blocked overlays, the overlays that now equal upstream, the `not-copied` changes, the `upstream-lost` changes and a `NOTE` line for each insert anchor the new copy no longer holds. The copy has no project install behind it, so it skips the manifest's `regenerate` and `verifyGenerated` steps and prints how many it skipped. A clean stage proves the copy and the overlays, not the generators. It ends `RESULT: STAGED` and exits 0. A stage that lists a blocked overlay or a failed check ends `RESULT: BLOCKED` and exits 1, so `STAGED` always means the copy re-pinned clean.
+1. Run `/doctor:overlay repin --upstream <checkout> --to <commit>`. It first builds the re-pinned tree in a temporary copy and reports how many paths it will copy and delete. The copy holds what the re-pin reads: the repin roots, the root files, the setting file, the overlay folder without `repin-runs/` and the top level of every path the manifest names. It also copies whole the top-level entry a copied link points to inside the tree, so the link resolves in the copy as it does in the tree. A top-level entry upstream changed that the re-pin does not copy is kept by kind only, a folder as an empty folder. So a tree whose root is the project's repository root stages none of its `.git`, and a project folder enters the stage only when the manifest names a path in it, a copied link points into it or upstream changed it, the last as an empty folder. The report also lists the blocked overlays, the overlays that now equal upstream, the `not-copied` changes, the `upstream-lost` changes and a `NOTE` line for each insert anchor the new copy no longer holds. The copy has no project install behind it, so it skips the manifest's `regenerate` and `verifyGenerated` steps and prints how many it skipped. A clean stage proves the copy and the overlays, not the generators. It ends `RESULT: STAGED` and exits 0. A stage that lists a blocked overlay or a failed check ends `RESULT: BLOCKED` and exits 1, so `STAGED` always means the copy re-pinned clean.
 2. Rebase each blocked overlay onto the new upstream file, and drop each entry that now equals upstream. A `file` entry records the rebase in `pinnedSha256`. A `directory` or `skill-root` entry has no hash per file, so once you have read upstream's changes under it, set its `rebasedOnto` to the commit you are re-pinning to. The value holds for that one commit, so the next re-pin asks again. Then run the command again.
 3. When the report lists nothing blocked, approve it. The live run backs up every path it will touch, copies, sets the pin, applies the overlays twice and runs the full check.
 
