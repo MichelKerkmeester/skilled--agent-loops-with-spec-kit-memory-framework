@@ -1,0 +1,18 @@
+{
+  "specFolder": "system-skilled-doctor/009-flat-consumer-layout/002-docs-and-release",
+  "description": "Phase 2: docs-and-release",
+  "keywords": [
+    "phase",
+    "docs-and-release"
+  ],
+  "lastUpdated": "2026-12-08T07:50:14.943Z",
+  "specId": "002",
+  "folderSlug": "docs-and-release",
+  "parentChain": [
+    "system-skilled-doctor",
+    "009-flat-consumer-layout"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

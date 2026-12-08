@@ -1,0 +1,20 @@
+{
+  "level": "1",
+  "specFolder": "system-skilled-doctor/009-flat-consumer-layout/001-stage-allow-list",
+  "description": "Phase 1: stage-allow-list",
+  "keywords": [
+    "phase",
+    "stage-allow-list"
+  ],
+  "lastUpdated": "2026-12-08T08:32:54.180Z",
+  "specId": "001",
+  "folderSlug": "stage-allow-list",
+  "parentChain": [
+    "system-skilled-doctor",
+    "009-flat-consumer-layout"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "08-12-26_09-32__built-the-re-pin-stage-allow-list-stageselection.md"
+  ]
+}
