@@ -208,7 +208,7 @@ A `REGEN` line makes the apply worth running even when no destination line print
 | `RESULT: PASSED` | The unchanged result. Nothing is out of sync, so there is nothing to apply | `STATUS=OK` |
 | Any `live-edited` line | Each such line with its capture command. A plain apply refuses while one is there, so capture each one first | `STATUS=FAIL ERROR="live_edit_first"` |
 | Any `both-changed`, `upstream-moved` or `cannot-apply` line | Each such line with the engine's fix. A person resolves it, and the engine writes nothing until then | `STATUS=FAIL ERROR="needs_resolution"` |
-| No destination line and no `REGEN` line, but `RESULT: FAILED` | Each `MISS` line. No destination is behind, so an apply has nothing to write | `STATUS=FAIL ERROR="check_failed"` |
+| No destination line, no `REGEN` line and no `STALE` line, but `RESULT: FAILED` | Each `MISS` line. No destination is behind, so an apply has nothing to write | `STATUS=FAIL ERROR="check_failed"` |
 
 ### The Apply Question
 
@@ -333,7 +333,6 @@ The engine prints one `refuse:` line per refusal and exits 2. Nothing was writte
 | A path the manifest names leaves the overlay folder | Point that field at a copy inside the overlay folder, then rerun |
 | A manifest layout link escapes the tree root or is listed twice | Fix the `layoutLinks` entry the line names, then rerun `/doctor:overlay status` |
 | The target path already exists in the overlay folder | Keep one of the two copies, put the bytes you want in it, then rerun |
-| A copy the manifest names is missing | Point that field at the copy that exists, or create the copy the manifest names, then rerun |
 | Two copies belong at one path, or one copy is claimed by two fields | Settle the manifest so one copy owns one path, then rerun |
 | A field or a link no longer holds the path the run planned against | Nothing moved. The manifest changed under the run, or two entries claim one copy. Fix the field or the link the `refuse:` line names, then rerun |
 | Two copies sit one inside the other | Move the outer copy in its own run, then the inner one |
@@ -578,7 +577,8 @@ What each engine exit means for `Changed:`:
 | Exit 1 with `MISS     generated:` lines after the changed count | The overlays were written and recorded, and a generator check still fails. Name each check |
 | A re-pin stage, any exit | none. The stage writes only its temporary folder |
 | A live re-pin, exit 2 with no `rollback:` line | none |
-| A live re-pin, exit 1, or exit 2 with a `rollback:` line | The tree is partly moved and the run folder keeps the backup. Name the rollback line |
+| A live re-pin, exit 2 after `the re-pin failed in its backup step` | none. The run stopped before it wrote the tree |
+| A live re-pin, exit 1, or exit 2 with a `rollback:` line after any other failure | The tree is partly moved and the run folder keeps the backup. Name the rollback line |
 
 ## 10. Troubleshooting Display
 
