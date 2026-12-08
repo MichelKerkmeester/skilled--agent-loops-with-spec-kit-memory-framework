@@ -64,6 +64,8 @@ The self-check loop fed its rows to `while read` through a heredoc, and the gate
 
 The tune alone reached five of the seven wordings. The other two say "show" and used no write verb the advisor's read-only explainer check knew, so the advisor read them as questions and floored every candidate's confidence at 0.25, and the helper fallback won. With the operator's approval the check now counts "re-pin" or "repin" as a write verb, and a move to a commit inside one sentence as a write request. A bare "move" still counts as nothing, because it is as often a question about moving something.
 
+One of the four new trigger phrases, `show the staged re-pin plan first`, then missed its own bridge in the phrase-reach probe. A prompt that opens with "show" is read-only at the check's leading-verb test, before any write verb is looked at, so the re-pin verb never counted. The phrase now reads `stage the re-pin and show its plan first`, the bridges and the advisor dist were regenerated from it, and the scorer is unchanged.
+
 ### Files Changed
 
 | File | Action | Purpose |
@@ -74,7 +76,7 @@ The tune alone reached five of the seven wordings. The other two say "show" and 
 | `.skilled/skills/system-skilled-doctor/manual-testing-playbook/overlays/repository-root-repin-stage.md` | Created | Scenario `SKD-015` |
 | `.skilled/skills/system-skilled-doctor/manual-testing-playbook/manual-testing-playbook.md` | Modified | Wave row, `SKD-015` section, `/doctor:overlay` range and coverage row |
 | `.skilled/skills/system-skilled-doctor/README.md`, `manual-testing-playbook/doctor-commands/README.md` | Modified | Ranges now end at `SKD-015` |
-| `.skilled/commands/doctor/_routes.yaml` | Modified | Four repin trigger phrases |
+| `.skilled/commands/doctor/_routes.yaml` | Modified | Four repin trigger phrases, one reworded so it does not open with a read-only verb |
 | `.skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/command-bridges.generated.json` | Regenerated | Repin command row phrases |
 | `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/projection.ts` | Regenerated | The generated command-bridge block, repin row only |
 | `.skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/explicit.ts` | Modified | Five PHRASE_BOOSTS entries for system-skilled-doctor |
@@ -105,6 +107,7 @@ The loop test came first and failed on the unchanged YAML with one gateway call 
 | Pair every new phrase with re-pin, its stage or the repository root | A bare stage or commit word would pull git staging requests to the doctor. All five sk-git controls still route to sk-git |
 | Finish the last two probes in the explainer check, not with more phrases | The two misses came from the confidence floor `isReadOnlyExplainer` sets, which no phrase boost lifts. The tune workflow may not edit the scorer, so the operator approved the change separately |
 | Count a move only when it goes to a commit in the same sentence | The operator ruled out a bare `move`. Bounding the match to one sentence keeps a move in one sentence and a commit in another from reading as a write |
+| Reword the missed phrase rather than widen the explainer check again | The phrase opened with a read-only verb, and the check's leading-verb return is what keeps a real "show me" request read-only. Opening the phrase with "stage" keeps its meaning and needs no scorer change |
 | Keep the tune applied under the scorer change | The operator kept it. `scratch/rollback-20261208T193711Z.sh` undoes both advisor changes and rebuilds the dist |
 | No `@review` dispatch at completion | This run is a leaf worker that may not dispatch another agent, so the conductor's own review stands in for the workflow's review step |
 <!-- /ANCHOR:decisions -->
@@ -130,6 +133,9 @@ The loop test came first and failed on the unchanged YAML with one gateway call 
 | Advisor typecheck | `npm run typecheck` exit 0 |
 | Overlay suite | `tests 596`, `fail 0`; planned 598 while another agent edits those tests |
 | Quality gate and hygiene | `NO_BLOCKER_FOUND`, exit 0, and hygiene printed nothing on every changed code file |
+| Phrase reach after the reword | Before `"phrases": 272`, `"missed": 1`, the miss topped by `command-doctor-helper`, and the phrase-reach test failing `1 !== 0`. After `"status": "ok"`, `"missed": 0`, and the test passing |
+| Bridges, dist and probes after the reword | `derive-command-bridges.cjs --check` `"changed": []`; build exit 0; re-pin probes `pass=7 fail=0`; sk-git controls `pass=5 fail=0` |
+| Suites after the reword | Overlay suite with the contract and phrase-reach tests `tests 603`, `pass 603`, `fail 0`; advisor suite `Tests  3586 passed \| 4 skipped (3590)`, 0 failed |
 <!-- /ANCHOR:verification -->
 
 ---

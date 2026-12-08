@@ -755,7 +755,7 @@ export const GENERATED_COMMAND_BRIDGES: readonly CommandBridgeProjection[] = [
     category: 'command',
     name: '/doctor:overlay repin',
     description: '',
-    keywords: ['re-pin my vendored Skilled', 'repin vendored skilled to a new commit', 'move my vendored skilled copy to a newer upstream commit', 'roll back a vendored skilled re-pin', 'stage the re-pin of vendored skilled', 're-pin vendored skilled at my repository root', 'show the staged re-pin plan first', 'make the repin stage copy less'],
+    keywords: ['re-pin my vendored Skilled', 'repin vendored skilled to a new commit', 'move my vendored skilled copy to a newer upstream commit', 'roll back a vendored skilled re-pin', 'stage the re-pin of vendored skilled', 're-pin vendored skilled at my repository root', 'stage the re-pin and show its plan first', 'make the repin stage copy less'],
     domains: ['doctor', 'command'],
     intentSignals: ['/doctor:overlay repin'],
     derivedTriggers: [],

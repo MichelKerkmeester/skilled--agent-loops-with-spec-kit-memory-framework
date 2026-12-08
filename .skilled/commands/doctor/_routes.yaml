@@ -716,7 +716,7 @@ routes:
       - "roll back a vendored skilled re-pin"
       - "stage the re-pin of vendored skilled"
       - "re-pin vendored skilled at my repository root"
-      - "show the staged re-pin plan first"
+      - "stage the re-pin and show its plan first"
       - "make the repin stage copy less"
 
   - command: /doctor:bots

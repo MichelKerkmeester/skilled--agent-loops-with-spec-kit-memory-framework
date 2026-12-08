@@ -207,7 +207,7 @@
     ],
     "causal_summary": "In `.skilled/commands/deep/assets/deep-review.yaml`, the self-check step runs `node \"$GATEWAY\" .",
     "created_at": "2026-12-08T19:15:04Z",
-    "last_save_at": "2026-12-08T20:47:35.470Z",
+    "last_save_at": "2026-12-08T21:39:52.397Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,14 +217,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:9a58fe8b329dd6ce29c52fc7aeccb350884b8f50f1b61d825263456f91946696",
+    "source_fingerprint": "sha256:b7e1b9a037e6716c2a497f995233d13928c513b23c86cd3845024ddf19c14f57",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "457de9e75d939b5346a35ecba5fab50c6c58df51eef769055a5d3dcb10063947",
       "plan.md": "451defa0516a793381e51e44db1553a4d1f6ad6dfaea851e00e784dae5da7749",
-      "tasks.md": "deb2b94f78682c9b4b64d271acd08b9b55ae1d02aec51afb38203eb620932a84",
+      "tasks.md": "1f0a0c6904dccf95bbf55f40cf45cd70391d8250485f5e2834e84077127592a5",
       "decision-record.md": "e08d62657d99da881105fe0be60095dfc434e135c8fa327a5c9ba3929a75bc66",
-      "implementation-summary.md": "39580ad13b74c3526df7ccb8fb3b16854c78d2e81203fbef824f5183ad3b6395"
+      "implementation-summary.md": "a245df05192184cf8ff69b37aedff9345d02adf4c25e9c5b93ecccf39009fc7f"
     },
     "last_active_at": null
   }
