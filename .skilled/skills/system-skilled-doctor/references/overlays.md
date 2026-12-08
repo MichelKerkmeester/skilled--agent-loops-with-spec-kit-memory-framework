@@ -12,7 +12,7 @@ trigger_phrases:
   - "roll back a re-pin"
 importance_tier: normal
 contextType: general
-version: 1.0.61.0
+version: 1.0.62.0
 ---
 
 # Vendored Skilled Overlays
@@ -197,7 +197,7 @@ The engine never reads a `.env` file, even one a manifest entry names. The templ
 }
 ```
 
-A `protectedPaths` value that points outside the entry, an absolute path, an empty value or a `.env` name is refused before anything is read.
+A `protectedPaths` value that points outside the entry, an absolute path in either the POSIX or the Windows form, a value with a backslash or a null byte, an empty value or a `.env` name is refused before anything is read.
 
 A refused file blocks only the entry it belongs to. `status` still reports every other overlay, then prints a `MISS` line for the blocked entry that names the file and the fix, such as `add "assets/tokens.css" to this entry's protectedPaths`, and exits 1. `apply` writes nothing while any entry is blocked, and `repin` refuses before its backup.
 
@@ -356,7 +356,7 @@ A path matching a `generated` glob is allowed, because a generator writes it and
 
 A path under a `repin.exclude` folder is never copied by a re-pin, so a write there cannot be lost. With `strictWrites` on, the guard, the commit check and the audit all leave it alone.
 
-`/doctor:overlay apply --adopt <path>` turns the path into a manifest entry. It copies the file or folder into the overlay folder at its layout path, under `framework/` for a path under `.skilled/` and under `root/` for any other, with its leading dots dropped, then appends a `file` or `directory` entry and applies. An upstream file is pinned to upstream's bytes at the manifest's pin, read from the checkout `pin.checkout` names, so a later re-pin reports it as `upstream-moved`. A folder's token-named source files go into the entry's `protectedPaths`. Adopt refuses a generated path, a path an overlay already owns, a `.env` file, a token-named file that is not source or prose, a folder that holds upstream files, and a path whose copy would land under `root/skilled/`.
+`/doctor:overlay apply --adopt <path>` turns the path into a manifest entry. It copies the file or folder into the overlay folder at its layout path, under `framework/` for a path under `.skilled/` and under `root/` for any other, with its leading dots dropped, then appends a `file` or `directory` entry and applies. An upstream file is pinned to upstream's bytes at the manifest's pin, read from the checkout `pin.checkout` names, so a later re-pin reports it as `upstream-moved`. A folder's token-named source files go into the entry's `protectedPaths`. Adopt refuses a generated path, a path an overlay already owns, a `.env` file, a token-named file that does not end in `.md`, `.css`, `.ts`, `.js`, `.cjs`, `.mjs` or `.svelte`, a folder that holds upstream files, and a path whose copy would land under `root/skilled/`.
 
 Adopt takes a path under `repin.exclude` only from its copy in the overlay folder. A re-pin never copies such a path, so it needs no overlay, but a project may still want its own file there carried and checked by an entry. Put the copy at the overlay path first, with the live file moved there or absent, then run `apply --adopt <path>`. The entry is a project addition with no `pinnedSha256`, and the apply writes the file back to the tree. Without that copy, adopt refuses and names the overlay path it looked for.
 

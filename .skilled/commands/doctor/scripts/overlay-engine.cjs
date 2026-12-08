@@ -955,12 +955,24 @@ function loadState(ctx, manifest) {
       }
     }
   }
+  // Every map is keyed by a path inside the tree, and a later run resolves those
+  // keys against the root, so a key that could leave it is refused in each map.
+  // The link, item, set and key maps are keyed by a path as the manifest spells
+  // it, which may hold a `.` segment, so those keys are judged by where they lead.
+  const leavesTree = (key) => {
+    if (key.includes('\\') || key.includes('\0') || path.isAbsolute(key) || path.win32.isAbsolute(key)) return true;
+    const normalized = path.posix.normalize(key);
+    return normalized === '.' || normalized === '..' || normalized.startsWith('../');
+  };
   for (const [destination, hash] of Object.entries(parsed.files)) {
-    if (path.isAbsolute(destination) || destination.includes('\\') ||
-        destination.split('/').some((part) => part === '..' || part === '.' || part === '') ||
+    if (leavesTree(destination) || destination.split('/').some((part) => part === '..' || part === '.' || part === '') ||
         !/^[a-f0-9]{64}$/i.test(hash)) {
       throw new Error(STATE_FILE + ' has an invalid file entry: ' + destination);
     }
+  }
+  for (const [kind, records] of [['link', links], ['item', items], ['set', sets], ['key', keys]]) {
+    const unsafe = Object.keys(records).find(leavesTree);
+    if (unsafe !== undefined) throw new Error(`${STATE_FILE} has an invalid ${kind} entry: ${unsafe}`);
   }
   return {
     schemaVersion: STATE_SCHEMA_VERSION,
@@ -4316,7 +4328,11 @@ function protectedPathsFor(entry, ctx) {
   }
   return entry.protectedPaths.map((value) => {
     const normalized = typeof value === 'string' ? path.posix.normalize(value) : '';
+    // The same spellings resolveRemoveRootPath refuses: a backslash or a drive
+    // letter reads as a separator or a root on Windows, and a null byte cuts the
+    // path short, so each could name a file the entry does not hold.
     const isInside = normalized !== '' && normalized !== '.' && !path.isAbsolute(value) &&
+      !path.win32.isAbsolute(value) && !value.includes('\\') && !value.includes('\0') &&
       normalized !== '..' && !normalized.startsWith('../');
     if (!isInside) {
       throw new Error(entry.id + ': protectedPaths value is not a path inside the entry: ' + String(value) +
@@ -4368,10 +4384,12 @@ function isListedProtectedPath(ctx, record) {
 function isCaptureRestricted(ctx, record, inputPath) {
   const isExactRecord = Boolean(record.entry && EXACT_CAPTURE_SCOPES.has(record.entry.scope)) ||
     isListedProtectedPath(ctx, record);
+  // The file name decides, as it does for a read: an absolute input carries every
+  // folder above the tree, and a folder named for tokens holds no credential.
   const paths = [inputPath, record.key, sourceRelative(ctx, record.sourcePath)];
   return paths.some((value) => {
     if (isEnvName(value)) return true;
-    return value.toLowerCase().includes('token') && !isExactRecord;
+    return isTokenName(value) && !isExactRecord;
   });
 }
 
@@ -4850,10 +4868,11 @@ function isRebasedOntoPin(entry, manifest) {
 /**
  * Name the sync state of one destination.
  * @param {{output: object, plan: object, key: string, live: Buffer|null, state: object,
- *   manifest: object, upstreamBytes: ((key: string) => Buffer|null)|null}} input
+ *   manifest: object, upstreamBytes: ((key: string) => Buffer|null)|null, baseBytes?: Buffer|null}} input
+ *   `baseBytes` is a marked-section entry's base copy, the file its block is placed into.
  * @returns {string} One of STATUS_NAMES.
  */
-function classifyDestination({ output, plan, key, live, state, manifest, upstreamBytes }) {
+function classifyDestination({ output, plan, key, live, state, manifest, upstreamBytes, baseBytes = null }) {
   const desired = output.buffer;
   const hasState = Object.prototype.hasOwnProperty.call(state.files, key);
   const appliedHash = hasState ? state.files[key] : undefined;
@@ -4882,6 +4901,10 @@ function classifyDestination({ output, plan, key, live, state, manifest, upstrea
   // holding exactly those bytes, as it does right after a re-copy, is waiting for
   // the overlay, so a moved pin alone does not make it an upstream move.
   if (plan.entry.pinnedSha256 && hashMatches(live, plan.entry.pinnedSha256)) return 'overlay-edited';
+  // A marked-section entry without a pinned hash still names those bytes in its
+  // base copy, and the planner places the block into a destination holding them,
+  // so that destination waits for apply rather than reading as a person's edit.
+  if (baseBytes && live !== null && buffersEqual(live, baseBytes)) return 'overlay-edited';
   // The same holds for a folder overlay rebased onto the pinned commit: a
   // destination holding upstream's bytes at that commit is what the copy left,
   // so it waits for the overlay too.
@@ -5011,6 +5034,9 @@ function analyze(ctx, manifest, state, upstreamBytes = pinnedUpstreamBytes(manif
           state,
           manifest,
           upstreamBytes,
+          baseBytes: plan.entry.scope === 'marked-section' && typeof plan.entry.base === 'string'
+            ? readBufferOrNull(path.join(ctx.overlayRoot, plan.entry.base))
+            : null,
         });
       if (plan.problems.length > 0 && stateName === 'overlay-edited') stateName = 'both-changed';
       // An entry set the engine cannot apply to a file nobody edited since the
@@ -6169,9 +6195,19 @@ function captureUnderLock(ctx, manifest, inputPath) {
     return EXIT_CONFLICT;
   }
   const live = fs.readFileSync(record.destinationPath);
-  const source = record.entry.scope === 'marked-section'
-    ? extractMarkedSection(record.entry, live)
-    : live;
+  let source = live;
+  if (record.entry.scope === 'marked-section') {
+    try {
+      source = extractMarkedSection(record.entry, live);
+    } catch (error) {
+      if (!/^live file is missing /.test(error.message)) throw error;
+      console.log(`refuse: ${record.key} has no block to capture: ${error.message}`);
+      console.log('  capture copies the block between the markers, up to the anchor line of a placed block, so without them there is no block to copy');
+      console.log(`  Next: put the missing line back in ${shellPath(record.key)} with the edited block in place, then ` +
+        nextEngine(ctx.root, 'apply --capture ' + shellPath(record.key)).slice('Next: '.length));
+      return EXIT_ERROR;
+    }
+  }
   fs.mkdirSync(path.dirname(record.sourcePath), { recursive: true });
   fs.writeFileSync(record.sourcePath, source);
 
@@ -8809,6 +8845,10 @@ function commandPreCommit(ctx) {
     if (isDeletion) {
       console.log('  a re-pin copies the vendored file back, so the next re-pin would undo this deletion');
       console.log(`  Next: put it back: git -C ${gitRoot} restore --staged --worktree -- ${key}`);
+    } else if (isRefusedAdoptName(change.key)) {
+      // Adopt would refuse this name, so the one remedy that works is the restore.
+      console.log('  a re-pin copies upstream over this path, and adopt never takes a name that may hold a credential, so no overlay can keep this change');
+      console.log(`  Next: drop it: git -C ${gitRoot} restore --staged -- ${key}`);
     } else {
       console.log('  a re-pin copies upstream over this path, so the next re-pin would overwrite this change');
       console.log('  ' + nextEngine(ctx.root, `apply --adopt ${key}`));
@@ -9469,6 +9509,7 @@ module.exports = {
   createContext,
   isCaptureRestricted,
   isProtectedReadPath,
+  isRefusedAdoptName,
   loadManifest,
   loadState,
   main,

@@ -583,7 +583,9 @@ test('a walked token-named file passes only when its entry lists the exact path 
 });
 
 test('a protectedPaths value that escapes its entry or names a .env file is refused', (t) => {
-  for (const value of ['../guarded.txt', '/tmp/tokens.css', 'assets/.env.local']) {
+  const rows = ['../guarded.txt', '/tmp/tokens.css', 'assets/.env.local',
+    '..\\..\\secrets\\github-token.txt', 'assets/a\0b-token.css'];
+  for (const value of rows) {
     const fixture = createSyncFixture(t);
     fixture.manifest.overlays.find((entry) => entry.id === 'directory-files').protectedPaths = [value];
     writeManifest(fixture);

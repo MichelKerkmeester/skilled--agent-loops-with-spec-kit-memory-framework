@@ -538,6 +538,22 @@ test('pre-commit refuses a staged vendored change no overlay owns, and passes ow
   assert.equal(repinCommit.code, 0, repinCommit.output);
 });
 
+test('pre-commit names only the restore remedy for a path adopt refuses', (t) => {
+  const fixture = createStrictFixture(t);
+  writeFile(fixture.tree, '.skilled/skills/hub/.env.sample', 'KEY=1\n');
+  writeFile(fixture.tree, '.skilled/skills/hub/api-token.json', '{}\n');
+  git(fixture.tree, ['add', '-A']);
+  const refused = fixture.run(['pre-commit']);
+  assert.equal(refused.code, 1, refused.output);
+  assert.doesNotMatch(refused.stdout, /apply --adopt/);
+  for (const key of ['.skilled/skills/hub/.env.sample', '.skilled/skills/hub/api-token.json']) {
+    const lines = refused.stdout.split('\n');
+    const at = lines.indexOf(`refuse: staged change to ${key} is under a vendored root and no overlay owns it`);
+    assert.ok(at >= 0, refused.stdout);
+    assert.equal(lines[at + 2], `  Next: drop it: git -C ${fixture.tree} restore --staged -- ${key}`);
+  }
+});
+
 test('pre-commit treats a staged file as upstream\'s own when only its line endings differ', (t) => {
   const fixture = createStrictFixture(t);
   const vendoredPath = '.skilled/skills/hub/crlf.md';

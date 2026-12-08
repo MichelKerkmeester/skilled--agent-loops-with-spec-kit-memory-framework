@@ -22,7 +22,7 @@ contextType: "implementation"
 |-------|-------|
 | **Level** | 1 |
 | **Priority** | P1 |
-| **Status** | Draft |
+| **Status** | Complete |
 | **Created** | 2026-12-08 |
 | **Branch** | `main` |
 | **Parent Spec** | ../spec.md |
@@ -145,7 +145,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 <!-- ANCHOR:success-criteria -->
 ## 5. SUCCESS CRITERIA
 
-- **SC-001**: `node --test .skilled/commands/doctor/scripts/tests/overlay-engine-*.test.cjs .skilled/commands/doctor/scripts/tests/doctor-overlay-contract.test.cjs` prints `tests 597`, `fail 0`, five new tests on phase 1's 592.
+- **SC-001**: `node --test .skilled/commands/doctor/scripts/tests/overlay-engine-*.test.cjs .skilled/commands/doctor/scripts/tests/doctor-overlay-contract.test.cjs` prints `tests 598`, `fail 0`, six new tests on phase 1's 592. The sixth proves a state file keyed by a `./`-prefixed manifest destination loads again.
 - **SC-002**: Each new or extended test recorded a failure on the unchanged engine before its fix.
 <!-- /ANCHOR:success-criteria -->
 

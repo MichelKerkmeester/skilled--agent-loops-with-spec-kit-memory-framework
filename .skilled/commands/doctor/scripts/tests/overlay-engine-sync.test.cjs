@@ -582,8 +582,72 @@ test('token-named paths pass only when a manifest entry names them exactly, and 
     assert.equal(engine.isCaptureRestricted(ctx, record, name), true, name);
   }
   assert.equal(engine.isProtectedReadPath(path.join(fixture.tree, 'x.svelte')), false);
+  // The file name decides, as it does for a read, so a folder whose name holds
+  // token never refuses the files under it, in the tree or above it.
   const nested = { key: 'tokens/readme.md', sourcePath: path.join(ctx.overlayRoot, 'x.md'), entry: walkedEntry };
-  assert.equal(engine.isCaptureRestricted(ctx, nested, 'tokens/readme.md'), true);
+  assert.equal(engine.isCaptureRestricted(ctx, nested, 'tokens/readme.md'), false);
+  const ancestor = { key: 'readme.md', sourcePath: path.join(ctx.overlayRoot, 'readme.md'), entry: walkedEntry };
+  assert.equal(engine.isCaptureRestricted(ctx, ancestor, '/srv/tokenizer-service/tree/readme.md'), false);
+  // Adopt takes a token-named file only with a source-code or style extension,
+  // and never a .env file.
+  for (const extension of ['.md', '.css', '.ts', '.js', '.cjs', '.mjs', '.svelte']) {
+    assert.equal(engine.isRefusedAdoptName('design-tokens' + extension), false, 'adopt ' + extension);
+  }
+  assert.equal(engine.isRefusedAdoptName('api-token.json'), true);
+  assert.equal(engine.isRefusedAdoptName('.env.local'), true);
+});
+
+test('a state file whose link, item, set or key map names an unsafe path is refused', (t) => {
+  const fixture = createFixture(t);
+  seedState(fixture);
+  const saved = fs.readFileSync(fixture.statePath, 'utf8');
+  const unsafeKeys = ['../escape', 'a/../../escape', '/etc/escape', 'C:/escape', 'a\\escape', 'a\0escape'];
+  for (const [field, value] of [['links', 'target'], ['items', []], ['sets', []], ['keys', []]]) {
+    for (const key of unsafeKeys) {
+      const state = JSON.parse(saved);
+      state[field] = { ...(state[field] || {}), [key]: value };
+      fs.writeFileSync(fixture.statePath, JSON.stringify(state, null, 2) + '\n');
+      const status = fixture.run(['status']);
+      assert.equal(status.code, 2, field + ' ' + JSON.stringify(key) + ': ' + status.output);
+      assert.match(status.output, /sync-state\.json has an invalid \w+ entry: /, field + ' ' + JSON.stringify(key));
+    }
+  }
+  fs.writeFileSync(fixture.statePath, saved);
+  assert.equal(fixture.run(['status']).code, 0);
+});
+
+test('a marked-section destination holding its base copy waits for apply', (t) => {
+  const fixture = createFixture(t);
+  delete fixture.manifest.overlays.find((entry) => entry.id === 'marked-block').pinnedSha256;
+  writeManifest(fixture);
+  seedState(fixture);
+  writeFile(fixture.tree, 'marked.md', '# Header\n');
+
+  const status = fixture.run(['status']);
+  assert.doesNotMatch(status.output, /live-edited marked\.md/);
+  assert.match(status.output, /overlay-edited marked\.md/);
+  const applied = fixture.run(['apply']);
+  assert.equal(applied.code, 0, applied.output);
+  assert.match(fs.readFileSync(path.join(fixture.tree, 'marked.md'), 'utf8'), /<!-- BEGIN BLOCK -->\nold block/);
+});
+
+test('capture takes a file under a token-named folder', (t) => {
+  const fixture = createFixture(t);
+  writeFile(fixture.overlayDir, 'directory-source/design-tokens/readme.md', 'design one\n');
+  writeFile(fixture.tree, 'directory-live/design-tokens/readme.md', 'design one\n');
+  seedState(fixture);
+  const key = 'directory-live/design-tokens/readme.md';
+  const sourcePath = path.join(fixture.overlayDir, 'directory-source/design-tokens/readme.md');
+
+  writeFile(fixture.tree, key, 'relative edit\n');
+  const relative = fixture.run(['apply', '--capture', key]);
+  assert.equal(relative.code, 0, relative.output);
+  assert.equal(fs.readFileSync(sourcePath, 'utf8'), 'relative edit\n');
+
+  writeFile(fixture.tree, key, 'absolute edit\n');
+  const absolute = fixture.run(['apply', '--capture', path.join(fixture.tree, key)]);
+  assert.equal(absolute.code, 0, absolute.output);
+  assert.equal(fs.readFileSync(sourcePath, 'utf8'), 'absolute edit\n');
 });
 
 test('status --json reports each out-of-sync destination with its fix, and an error as JSON', (t) => {
@@ -755,6 +819,28 @@ function createPinnedSetFixture(t, pinned, { checkout = true } = {}) {
 
 const TOP_PATH = ['rows', 'a', 'top'];
 const PINNED_ROWS = { rows: { a: { top: 'sk-code' } } };
+
+// The set records are keyed by the destination as the manifest spells it, so a
+// spelling with a `./` segment must load again on the next run.
+test('a set on a ./-prefixed destination is recorded, loads again and returns to the pin', (t) => {
+  const fixture = createPinnedSetFixture(t, PINNED_ROWS);
+  fixture.manifest.overlays[0].destination = './baseline.json';
+  writeManifest(fixture);
+  fixture.writeOperations([{ op: 'set', path: TOP_PATH, value: 'sk-doc' }]);
+  seedState(fixture);
+  assert.equal(readJson(fixture.livePath).rows.a.top, 'sk-doc');
+  assert.equal((readJson(fixture.statePath).sets['./baseline.json'] || []).length, 1);
+
+  const status = fixture.run(['status']);
+  assert.equal(status.code, 0, status.output);
+  assert.match(status.output, /RESULT: PASSED/);
+
+  fixture.writeOperations([]);
+  const applied = fixture.run(['apply']);
+  assert.equal(applied.code, 0, applied.output);
+  assert.equal(fixture.readLive(), fixture.seed);
+  assert.equal(fixture.run(['status']).code, 0);
+});
 
 test('apply returns a value to the pin once its set leaves the entry set', (t) => {
   const fixture = createPinnedSetFixture(t, PINNED_ROWS);
@@ -1815,6 +1901,30 @@ test('naming an anchor moves a block that an earlier apply appended at the end',
   assert.equal(moved.code, 0, moved.output);
   assert.equal(fs.readFileSync(path.join(fixture.tree, 'marked.md'), 'utf8'), placed(PLACED_BLOCK));
   assert.equal(fixture.run(['status']).code, 0);
+});
+
+// A capture copies the block between the markers, up to the anchor line of a
+// placed block, so a live file missing either one has no block to copy.
+test('a capture of a marked-section file without its markers refuses with a Next line', (t) => {
+  const unmarked = createFixture(t);
+  seedState(unmarked);
+  writeFile(unmarked.tree, 'marked.md', '# Header\n\nhand-written text with no block\n');
+  const refused = unmarked.run(['apply', '--capture', 'marked.md']);
+  assert.notEqual(refused.code, 0, refused.output);
+  assert.doesNotMatch(refused.output, /\[overlay-engine\]/);
+
+  // The block moved below its anchor line, where an apply before the anchor was
+  // named left it, and was then edited by hand.
+  const fixture = createPlacedFixture(t);
+  seedState(fixture);
+  const sourceBefore = fs.readFileSync(path.join(fixture.overlayDir, 'marked/block.md'), 'utf8');
+  writeFile(fixture.tree, 'marked.md', PLACED_BASE + '<!-- BEGIN BLOCK -->\n## Overlay\n\nhand block\n<!-- END BLOCK -->\n');
+  const captured = fixture.run(['apply', '--capture', 'marked.md']);
+  assert.equal(captured.code, 2, captured.output);
+  assert.match(captured.output, /^refuse: marked\.md has no block to capture: live file is missing the insertBefore line$/m);
+  assert.match(captured.output, /^ {2}Next: /m);
+  assert.doesNotMatch(captured.output, /\[overlay-engine\]/);
+  assert.equal(fs.readFileSync(path.join(fixture.overlayDir, 'marked/block.md'), 'utf8'), sourceBefore);
 });
 
 // An overlay folder beside the tree, named `../overlays` by the setting file,
