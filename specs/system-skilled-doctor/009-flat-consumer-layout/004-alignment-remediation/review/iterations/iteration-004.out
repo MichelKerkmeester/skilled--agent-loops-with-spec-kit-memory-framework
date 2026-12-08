@@ -1,0 +1,21 @@
+## Review Iteration 4 Complete
+
+**Focus:** maintainability (last unreviewed dimension — all four now covered)
+
+**Findings:** 1 new, total this iteration P0=0 P1=0 P2=1
+
+1. `R4-P2-001` (P2, class-of-bug) — `.skilled/commands/doctor/scripts/overlay-engine.cjs:4340` — the one documented secret-name rule (`overlays.md:185`, two shapes at `:187`/`:188`) is re-derived at five engine sites (`:4325`, `:4340`, `:4351`, `:4368`, `:8056`) with three different acceptance criteria. The third criterion's data (`TOKEN_NAME_ADOPT_EXTENSIONS`, seven extensions at `:126`) appears in no reference and no test, and `isRefusedAdoptName` is absent from the export list (`:9469`), so the only shared guard table (`sync.test.cjs:563-587`) cannot reach it. One edit requires five sites; one drift already shipped (`R1-P1-002`).
+
+**newFindingsRatio:** 0.04 (1 new P2 against 25 weighted active points: 4 P1 × 5 + 5 P2 × 1). Below the 0.10 threshold, which is telemetry only — stop policy is max-iterations.
+
+**Dimensions completed / remaining:** correctness, traceability, security, maintainability — none remaining. Iteration 5 falls to the cross-reference fallback.
+
+**Edge cases:** the "no test reaches the refusal branch" claim was cut back to "no test names the allowlist" (grep proves the latter only); the capture guard's whole-path substring is recorded as drift shape, not re-litigated — its consequence stays with `R1-P1-002`; the in-scope fixtures file returned nothing and is recorded as confirmed-clean, not unreviewed.
+
+**Integration evidence:** `overlays.md:185-190`, `overlay.md:68-69` (both flag rows omit every refusal condition), `sync.test.cjs:563-587`, `strict-writes.test.cjs:317-331` (the only token-named adopt test exercises the *admitted* branch), export list `overlay-engine.cjs:9454-9487`. No suite was run, so no test result is claimed.
+
+**Files written:** `review/iterations/iteration-004.md`; `review/deltas/iter-004.jsonl` (8 rows, row 0 identical to the recorded event); append gateway receipt `sequence 13`, `projectionRefreshed: true`, exit 0; `review/deep-review-strategy.md` (sections 3, 6, 7, 8, 9, 12, 14, 15, 16).
+
+**Status:** complete — but with two disclosed defects of my own: three supporting refs in the recorded state (`fixtures.cjs:26`/`:209`, `sync.test.cjs:564`, `overlay-engine.cjs:4352`) are one line off their declarations, two of them landing on blank lines. The finding's own evidenceRefs are unaffected and were spot-verified against file content. The iteration file and the gateway record are write-once, so corrections are recorded in the delta and strategy §16 rather than by rewriting them; the missing `:4352`→`:4351`/`:564`→`:563` pair should be folded into the reducer's view if exact traceability matters downstream.
+
+Review verdict: CONDITIONAL (4 active P1 from iterations 1-2, no P0).

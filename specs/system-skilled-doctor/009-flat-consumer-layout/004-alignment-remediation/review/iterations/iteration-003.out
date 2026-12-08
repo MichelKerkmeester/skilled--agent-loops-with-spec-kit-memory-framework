@@ -1,0 +1,50 @@
+## BINDING
+
+```
+BINDING: target=.skilled/commands/doctor/scripts/overlay-engine.cjs
+BINDING: maxIterations=10
+BINDING: convergence=0.1
+BINDING: mode=review
+BINDING: dimensions=correctness,security,traceability,maintainability
+BINDING: specFolder=specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation
+```
+
+(Deviation, stated: these were emitted at report time rather than before the first analysis action. No substantive effect — every value was read from config and strategy before review work began.)
+
+## Review Iteration 3 Complete
+
+**Focus:** `security` — the capture/protected-path guard family. The dispatch header rendered `traceability` (already completed in iteration 2); I followed strategy §12, matching the precedence iteration 2 recorded, and logged the mismatch as an edge case.
+
+**Findings:** 1 new — P0 `0` / P1 `0` / P2 `1` (`R3-P2-001`). Three P1 remain active from prior iterations (R1-P1-001, R1-P1-002, R2-P1-001).
+
+- `R3-P2-001` — `protectedPathsFor` (`overlay-engine.cjs:4319`) accepts a backslash-traversal value and a null byte that its sibling validator `resolveRemoveRootPath` explicitly refuses at `:341`/`:342`. The accepted value is resolved into the exact-path set that `isProtectedReadPath` (`:4342`) consults to bypass the token guard. Filed as **P2 hardening, not P1**: the parsing gap is proven, the security consequence is not — the read walk that consults the set is confined to the entry's own folder (`:4788`), so the injected entry is currently inert. Promotion trigger recorded.
+
+**Refinement (not new):** R1-P1-002 confidence raised 0.70 → 0.85. The three implementations of the one documented rule differ: read guard keys on **basename** (`:4272`), adopt guard on **basename + extension allowlist** (`:8058`), capture guard on the **whole path string** (`:4374`). Capture is the outlier.
+
+**`newFindingsRatio`:** `0.18` — 1 new P2 (1.0) + R1-P1-002 refinement at 0.5x (2.5) over 19 total weighted points across seven active findings.
+
+**Dimensions:** completed — correctness, security, traceability (3/4). Remaining — maintainability.
+
+**Four security P1 candidates investigated and dissolved under the Skeptic pass** (recorded in strategy §10, not left as debt): ancestor-symlink read on the capture path (blocked at plan time, `:3435-3436`, before `analyze` can yield `live-edited`); symlinked-leaf credential read (`lstatSync` at `:270` refuses a link leaf); `--adopt` credential asymmetry (uniform per-file guard at `:8179-8187` means `protectedPaths` can only list names that already passed); non-atomic capture write (fail leaves the recorded hash unchanged → conflict, not silent install; apply shares the same convention at `:412-414`).
+
+**Integration evidence:** none — no command/workflow/skill/MCP/caller/mirror surface was in scope this iteration. Stated as not-applicable rather than skipped.
+
+**Traceability:** `playbook_capability` → `partial`. `overlays.md:185-188` states one rule and two naming shapes; the engine implements three acceptance criteria, and the third — a seven-member extension allowlist (`:126`) — is documented nowhere. `spec_code` and `checklist_evidence` were not re-run; both already have recorded results in this run.
+
+**Recommended next focus:** `maintainability` — the duplicate-implementation drift this iteration exposed, read as three functions rather than a style pass over 9,487 lines.
+
+**Files written:**
+- `review/iterations/iteration-003.md`
+- `review/deltas/iter-003.jsonl` (8 lines; canonical record + finding + classification + traceability + 4 ruled-out)
+- `review/deep-review-strategy.md` (in-place: §3, §6, §7, §8, §9, §10, §12, §14, §15, §16)
+- `review/deep-review-state.jsonl` — written **only** by the append gateway (exit 0, ledger sequence 11, receipt `event-b1dd1bbc`, `projectionRefreshed: true`)
+
+**Verification:** final line of the narrative is exactly `Review verdict: CONDITIONAL`; state log holds 3 iteration records (1,2,3) with complete route proof on #3; delta line 1 is semantically equal to the projection on every substantive field (only the gateway's commit `timestamp` and its additive `claimedTimestamp` differ); `git status` shows no modification under `.skilled/commands/doctor/scripts/` — targets, config and findings registry untouched.
+
+**Correction flagged:** strategy §7 read `P1: 4` while only three distinct P1 ids exist across iterations 1–2. I set it to 3 and printed the ids inline so the next iteration can check the arithmetic instead of trusting a total.
+
+**Status:** `complete`
+
+**Verdict:** `CONDITIONAL` — active P1s remain.
+
+One thing is yours: the strategy's `NEXT FOCUS` precedence for header/strategy dimension mismatches is now set twice by precedent rather than by rule. If you want the header to win instead, say so before iteration 4 — the error would not self-correct, since the next focus names `maintainability`, not the dimension that would be skipped.

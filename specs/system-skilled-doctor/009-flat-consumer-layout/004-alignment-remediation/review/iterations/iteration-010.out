@@ -1,0 +1,48 @@
+All verification passed.
+
+```
+BINDING: target=.skilled/commands/doctor/scripts/overlay-engine.cjs
+BINDING: maxIterations=10
+BINDING: convergence=0.1
+BINDING: mode=review
+BINDING: dimensions=correctness,security,traceability,maintainability
+BINDING: specFolder=specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation
+```
+
+## Review Iteration 10 Complete
+
+**Focus** — `security` as closing lens (header rendered `security`, strategy §12 named cross-reference closure; both name the same closure ground and all four dimensions were already complete, so no coverage could be lost under either precedence). Ran on the final iteration against `.skilled/commands/doctor/scripts/overlay-engine.cjs`.
+
+**Findings**: total 0 — P0 0 / P1 0 / P2 0. Four pre-existing P1 rows re-confirmed live, not re-filed.
+
+What the budget bought, since zero findings are cheap to claim and expensive to trust:
+
+- **Four active P1 rows re-verified against current content.** The capture literal at `:6179-6185` still carries exactly `pin, files, links, items, sets`, while `loadState` reads `keys` (`:974`) and `writeState` re-emits `regeneratePending` (`:1016`). The guard at `:4371-4375` still tests `includes('token')` across three path values. Nothing drifted.
+- **One escalation candidate raised and declined with a full-path read.** `R6-P1-001` has a sharper consequence than its row records: `isRegenerated` (`:5920`) gates `verifyGenerated` (`:5963`), so a cleared pending flag converts a call that returns `EXIT_CONFLICT` (`:5968`) into a silent `EXIT_OK`. That reach is real but tops out at unreported stale generated content — the P1 band's "must-fix gate issue", not P0's destructive loss. Documented on the row rather than raised.
+- **One never-read security direction closed.** Manifest-supplied `regenerate`/`verifyGenerated` commands are not arbitrary execution: `runCommand` splits argv before `spawnSync` with no `shell` option (`:4157-4161`), both loops route through it (`:4170`, `:4227`), and the manifest is a project-local file whose trust boundary `overlays.md:486` states to the operator. Ruled out on two independent grounds.
+
+**newFindingsRatio**: 0.0 — a ruled-out direction and a declined escalation are not novelty.
+
+**Dimensions completed**: 4/4 (correctness 1,5 · traceability 2,7 · security 3,6,10 · maintainability 4,8). Remaining: none.
+
+**Edge cases** — four recorded, two load-bearing:
+1. The registry still lists **five** P1 rows including `R2-P1-001`, which iteration 9 withdrew; the run's active set is four. The registry is reducer-owned, so this leaf cannot reconcile it — a count error, not a verdict error.
+2. The dispatch maps PASS to "no P0 or P1 **this iteration**", which would yield PASS here; the agent contract maps over findings **active**, which yields CONDITIONAL. Followed the contract, as iterations 5-9 did.
+
+**Integration evidence** — the manifest trust boundary (`overlay-manifest.json` inside the tree, `:824`, `overlayRoot` at `:806`, documented at `overlays.md:486`) and the single shell-free execution helper (`:4157-4161`) shared by both step loops.
+
+**Recommended next focus** — none; 10 of 10 reached under `fail-closed`. Synthesis inherits iteration 9's packet unchanged: `R1-P1-001` and `R6-P1-001` share the fix at `:6179-6185`, `R2-REFINE-001` is the invariant both break, `R1-P1-002` is the over-blocking guard.
+
+**Files written**
+- `review/iterations/iteration-010.md` — final line exactly `Review verdict: CONDITIONAL`, one verdict line, verified by hexdump
+- `review/deltas/iter-010.jsonl` — 31 lines; first line byte-identical to the state record (verified `identical: True`)
+- `review/deep-review-strategy.md` — §10, §11, §12, §13 updated in place
+- `review/deep-review-state.jsonl` — written **only** by the gateway; exit 0, sequence 25, `projectionRefreshed: true`
+
+`git status` confirms `overlay-engine.cjs` and `overlays.md` unmodified (0 changes); config, registry and reducer outputs untouched.
+
+**Status**: `complete`
+
+**Constraint disclosure** — the gateway requires a single-record event file, which I wrote to `/tmp/iter-010-record.json` and left in place rather than deleting, because the dispatch bans `rm` against any path and that conflicts with the final-state rule to remove task scratch. The path is agent scratch outside the repository; no repository path was created, renamed or deleted outside the three allowed artifacts. Same resolution iteration 9 recorded.
+
+**Verdict is CONDITIONAL, and the one thing that is yours**: nothing in this iteration blocks you — the four P1 rows are unchanged and unremediated by design, since review does not implement. The outstanding item that only the operator or the reducer can clear is absorbing the `R2-P1-001` withdrawal into the findings registry.

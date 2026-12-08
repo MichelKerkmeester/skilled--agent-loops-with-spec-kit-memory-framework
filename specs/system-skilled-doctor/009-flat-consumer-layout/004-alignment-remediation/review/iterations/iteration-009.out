@@ -1,0 +1,45 @@
+## Review Iteration 9 Complete
+
+**Focus**: cross-reference closure — remediation packet shape and rank, plus the open `R2-P1-001` remediation-class question. (Dispatch label: correctness; all four configured dimensions completed at iteration 8, so this ran the fallback strategy §12 named, matching iterations 5 and 6.)
+
+**Findings**: 0 new (P0=0, P1=0, P2=0). One documented reversal is the iteration's real product:
+
+**`R2-P1-001` is withdrawn as a false positive.** Its mechanism and its conclusion both fail:
+- `check-comment-hygiene.sh:1` is `#!/usr/bin/env python3`, so the `bash -n` probe iterations 2 and 5 relied on fails *by construction*. Its line-169 "syntax error" was the tool being wrong, applied twice.
+- Executed directly: **exit 0, zero findings** on both T011 input files. `quality-gate.cjs --files` over those files reports `findings: 0` with `comment-hygiene RAN_CLEAN P0 required`.
+- The exit 2 both iterations anchored on is the documented *all-skipped* code (`:42`), produced by a `.md` argument T011 never names.
+
+T011 therefore **reproduces**, and the row's own evidence sentence was accurate all along. Active P1s: 5 → 4.
+
+**Remediation packet** (ranked; four fixes, not four independent ones):
+1. `R1-P1-001` — capture drops `keys`, fix at `overlay-engine.cjs:6179-6185`. Owes a regression test; `state.keys` is asserted only across an apply.
+2. `R6-P1-001` — capture drops `regeneratePending`, same literal. Owes a regression test; the field is asserted only against the `status --json` report, never the state file.
+3. `R2-REFINE-001` — the documented invariant both break (`overlays.md:75`, `:490`, both re-verified live). Closes with 1 and 2.
+4. `R1-P1-002` — whole-path token test at `:4374`. Ranked last because it over-blocks and cannot under-block; shares a predicate revision with `R3-P2-001`.
+
+**newFindingsRatio**: 0.0 — the change is a withdrawal, not a discovery; a non-zero ratio would misreport novelty.
+
+**Dimensions**: 4/4 complete, unchanged. **Traceability**: `checklist_evidence` partial (raised — T011 now reproduces; stays partial on T013's `needs_review=8` vs six named, `R2-P2-001`).
+
+**Files written**: `review/iterations/iteration-009.md`; gateway receipt sequence **23**, exit 0, projection refreshed (state log now holds 9 iteration records); `review/deltas/iter-009.jsonl` (29 lines, first line matching the state log on focus and counts); strategy updated in place.
+
+**Not touched**: review target, config, findings registry. All four state files are untracked (`??`), none modified.
+
+Two compliance notes, both named rather than buried:
+- The `BINDING:` lines the agent contract requires *before* the first review action were emitted below, after the fact — a real ordering deviation, not a formatting one.
+- The gateway needs a single-record file; I wrote `/tmp/iter-009-record.json` (agent scratch, outside the repo) and left it in place, because the dispatch bans `rm` against any path. Nothing repository-visible remains.
+
+```
+BINDING: target=.skilled/commands/doctor/scripts/overlay-engine.cjs
+BINDING: maxIterations=10
+BINDING: convergence=0.1
+BINDING: mode=review
+BINDING: dimensions=correctness,security,traceability,maintainability
+BINDING: specFolder=specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation
+```
+
+Review verdict: CONDITIONAL — four active P1s (`R1-P1-001`, `R1-P1-002`, `R2-REFINE-001`, `R6-P1-001`), no P0. Ranks 1 and 2 are one edit on one line and remain a live silent-state-loss pair.
+
+Status: `complete`
+
+**Operator's next step**: iteration 10 is the last — it should close the packet, not open a new direction. The one decision that is not mine to make: whether ranks 1 and 2 ship as a single edit against `:6179-6185` or as two rows with separate regression tests.

@@ -1,0 +1,35 @@
+BINDING: target=.skilled/commands/doctor/scripts/overlay-engine.cjs
+BINDING: maxIterations=10
+BINDING: convergence=0.1
+BINDING: mode=review
+BINDING: dimensions=correctness,security,traceability,maintainability
+BINDING: specFolder=specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation
+
+## Review Iteration 6 Complete
+
+**Focus** — cross-reference closure with a security lens. The dispatch header rendered `security`; strategy §12 rendered cross-reference closure; all four dimensions were already complete (4/4), so §12 governed (precedent: iterations 3 and 5). Recorded as Edge Case 1.
+
+**Findings** — 1 total: 0 P0, 1 P1, 0 P2.
+
+`R6-P1-001` (P1, correctness) — `captureUnderLock` rewrites `sync-state.json` through a hand-built literal at `overlay-engine.cjs:6179-6185` that passes only `pin`, `files`, `links`, `items`, `sets`. It drops `regeneratePending`, which `loadState` reads at `:974`, which `status` uses for both the `REGEN` line and its failure at `:5650-5654`, and which `apply` uses to decide whether to rerun the steps at `:5920`. So a capture after a failed regenerate step clears the only record that anything is owed: `status` flips to `RESULT: PASSED` and the next `apply` prints `0 changed` and reruns nothing — exactly what `references/overlays.md:75`, `:131` and `:486` say must not happen. Same one-line fix as `R1-P1-001` (spread the loaded state), kept as a separate row because the consequence differs: lost drop-restore vs. a fail-open gate.
+
+**Re-confirmed, severities unchanged** — `R1-P1-001` (`keys`, still dropped by the same literal); `R1-P1-002` (capture guard over-blocks, never under-blocks — `EXACT_CAPTURE_SCOPES` is fail-closed at `:4254`); `R3-P2-001` (validator gap, now with the added note that `overlays.md:199` promises a refusal the platform-dependent `path.isAbsolute` check does not deliver); `R5-P2-001` (**downgrade trigger tested and did not fire** — `pinnedSha256` is optional at `:2763` and `:6524`, closing iteration 5's open question).
+
+**newFindingsRatio** — 0.161 (5 new weighted / 31 total weighted). Above the 0.10 threshold: the capture path has not converged.
+
+**Dimensions** — completed 4/4; security re-read as a lens.
+
+**Edge cases** — (1) header/strategy dimension mismatch, resolved by §12 precedent; (2) `R5-P2-001`'s downgrade trigger closed against code rather than a validator; (3) the capture literal enumerated against the full `loadState` field set, so the defect set is closed at two fields.
+
+**Integration evidence** — `.skilled/commands/doctor/overlay.md:35/47/68/104` read as the `--capture` router surface; none of the four rows mentions the state write, so the reference remains the only description of the write this finding concerns.
+
+**Files written**
+- `review/iterations/iteration-006.md` (final line: `Review verdict: CONDITIONAL`)
+- `review/deep-review-strategy.md` (in place: §7 counts, §8, §9, §11, §12, §14, §15, §16)
+- `review/deltas/iter-006.jsonl` (8 lines)
+- gateway receipt: ledger seq 17, `projectionRefreshed: true`, exit 0; `deep-review-state.jsonl` now shows 6 iteration records, last = 6, `complete`, route proof intact
+- review targets verified untouched (`git status --porcelain` empty for both scope files and both doc surfaces)
+
+**Recommended next focus** — decide whether the five active P1s leave as one remediation packet; the highest-value item is now one `...state` spread with two symptom rows.
+
+**Status** — `complete`.

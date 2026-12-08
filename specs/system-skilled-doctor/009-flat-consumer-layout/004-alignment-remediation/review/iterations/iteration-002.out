@@ -1,0 +1,27 @@
+## Review Iteration 2 Complete
+
+**Focus:** `traceability` — taken from strategy §12, which pre-empted the dispatch header's `Dimension: security` (mismatch recorded as an edge case; `security` is carried to iteration 3).
+
+**Findings: 2 new** (0 P0, 1 P1, 1 P2) — total active now 0 P0 / 3 P1 / 3 P2.
+
+- **P1 (new) — `check-comment-hygiene.sh:169`**: `tasks.md` T011 records `[x]` with "exit 0 for each file on both checks". The cited checker fails to parse at its own line 169 (`bash -n` → exit 2, input-independent; the run on the engine printed the same error and exited 2). Its last commit is `f494536b42c` (2026-10-28), six weeks *before* the packet recorded that evidence. Raised against the checklist row, not the script — no code finding was filed outside the declared target.
+- **P2 (new) — `implementation-summary.md:109`**: T013 reports `needs_review=8` and points at the summary for each disposition; the document names six IDs (`A-1 A-2 B-1 C-1 D-1 X-1`) and no others. Two are unaccounted for. Only the count shortfall is proven — `recheck.cjs` isn't where the row implies, so the eight couldn't be enumerated.
+- **Refinement, not new** — R1-P1-001 sharpened by `overlays.md`:75/:490, which state the exact invariant `captureUnderLock` breaks ("the state says so… `status` prints a `REGEN` line and fails"), and `captureUnderLock` holds a live `state` object at the write, so the dropped `keys`/`regeneratePending` were readable, not unknowable.
+
+**`newFindingsRatio`:** 0.41 — two genuinely new findings plus one refinement, against untouched carried weight.
+
+**Dimensions completed / remaining:** correctness, traceability ✓ — security, maintainability remain.
+
+**Edge cases:** focus mismatch (above); **iteration 1's `SL-006` `destructive_prune` debt is now closed as ruled out, not deferred** — the `isUnshippedFolder` gate *is* present and threaded (485, 500, 3477), so iteration 1's premise was inaccurate; the `quality-gate.cjs` half of T011 is unresolved rather than disproven (a bare path got `USAGE`, which may be my invocation error, and no finding rests on it).
+
+**Integration evidence:** engine `module.exports` (9454) / `commandCapture` (6197); `overlay.md` 38, 68, 104; `overlays.md` 56, 63, 75, 490; `tasks.md` T011/T013; the hygiene script as context evidence only. No mirror read or modified.
+
+**Recommended next focus:** `security` — the capture/protected-path guard family (`isProtectedReadPath` 4340 vs `isCaptureRestricted` 4368 vs `protectedPathsFor` 4330), where R1-P1-002 already sits.
+
+**Files written:** `iterations/iteration-002.md`; `deltas/iter-002.jsonl` (11 lines, all parse); `deep-review-strategy.md` in place; ledger record via the append gateway (exit 0, receipt `event-384fc322`, stream sequence 9, projection refreshed).
+
+**Status: `complete`.** One divergence stated rather than glossed: the delta's first line matches the state log on every semantic field (type, iteration, focus, status, findingsCount, findingsSummary, findingsNew, newFindingsRatio), but `timestamp` differs — the gateway stamped its own commit time and preserved mine as `claimedTimestamp`. That is the gateway writing the projection, not a mismatch in the record's content.
+
+**Verdict: CONDITIONAL** — no P0; three P1 open.
+
+Operator's one action: decide whether the T011 P1 is fixed forward (re-run the hygiene check once its parse error is repaired, in its own packet) or by amending the row honestly — as written, the packet claims a HARD-BLOCK-governed gate passed that provably cannot run.

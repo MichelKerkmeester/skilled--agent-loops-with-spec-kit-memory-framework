@@ -1,0 +1,23 @@
+## Review Iteration 7 Complete
+
+**Focus:** `traceability` — ran the three overlay protocols no prior iteration had executed (`skill_agent`, `agent_cross_runtime`, `feature_catalog_code`) instead of re-running the two core protocols already closed in iterations 1 and 5.
+
+**Findings:** 1 new (P0=0, P1=0, P2=1) — `R7-P2-001`: `overlay-engine.cjs` declares nine invocation forms, and its two hook entry points (`--guard` at `:34`, `pre-commit` at `:41` — the only write-time gate in the engine) appear in **no** routing surface: not the router target table (`overlay.md:59`), not its flag table (`overlay.md:64`), not the route manifest (`_routes.yaml:646`), not the owned-command row (`README.md:48`). Only `references/overlays.md:346/:366` names them, and `:51` calls the entry point `guard` where the engine accepts only `--guard`. Kept at P2 because `ROUTER.md:47` loads that reference for every overlay request, so the entry points stay reachable.
+
+**newFindingsRatio:** 0.031 (1 weighted new against 32 weighted open: five P1 × 5 + seven P2 × 1) — below the 0.10 convergence threshold.
+
+**Dimensions:** 4/4 configured complete; 6/6 traceability protocols now populated, which closes the placeholder rows §14 carried since iteration 2.
+
+**Edge cases recorded, deliberately not filed (out of the declared target):** `/doctor:bots` is a real doctor router that `SKILL.md:9`'s "every /doctor command" list, the owned-command table and the catalog's seventeen-router count all omit; the catalog also undercounts the `/doctor:ci` tests. Both are the same defect class as `R7-P2-001` but about other targets.
+
+**Ruled out this iteration:** `repin --stage` as a missing flag-table row (`overlay.md:110` documents it as an internal workflow step — dissolved in the same sweep), a missing `skill_agent` field in `_routes.yaml` (0 occurrences by design), and `agent_cross_runtime` drift (no agent or mirror surface exists → `notApplicable`, `applicable: false`). Flag-gating invariant held: `_routes.yaml`'s `allowed_flags` for `status` and `apply` match the engine's flags exactly.
+
+**Bundle / integration evidence:** router flag gating is exact for both routed targets; `feature_catalog_code` passes on the router's target set and default binding.
+
+**Files written:** `review/iterations/iteration-007.md`; `review/deltas/iter-007.jsonl` (10 rows, first row byte-identical to the gateway record); `review/deep-review-strategy.md` (§7 counts, §8, §9, §10, §12, §14, §15, §16). Recorded through the append gateway — exit 0, receipt `sequence 19`, `projectionRefreshed: true`. Nothing outside the packet was written; the tracked modifications listed by `git status` predate this iteration.
+
+**Verdict:** `Review verdict: CONDITIONAL` (5 active P1 carried; carrying forward does not downgrade).
+
+**Status:** complete
+
+**Open item for the operator:** iteration 8's focus is packet shape, not discovery — the five active P1 rows must decide whether they leave as one remediation packet, and the `--guard` implementations at `:8440` and `:8978` remain unread across two iterations, so the write gate cannot yet be claimed verified.
