@@ -42,7 +42,7 @@ _memory:
 |-------|-------|
 | **Level** | 2 |
 | **Priority** | P1 |
-| **Status** | Draft |
+| **Status** | Complete |
 | **Created** | 2026-12-08 |
 | **Branch** | `main` |
 | **Parent Spec** | `../spec.md` |
@@ -106,10 +106,10 @@ This table is an audit summary only. Each child's `plan.md` holds the per-phase 
 
 | Phase | Folder | Focus | Status |
 |-------|--------|-------|--------|
-| 1 | 001-capture-state-write/ | The capture keeps `keys` and `regeneratePending`, so a capture no longer erases key provenance or turns a pending `REGEN` failure into a pass | Pending |
-| 2 | 002-capture-guard-and-validators/ | The capture token guard tests the file name. `loadState`, `protectedPaths`, the marked-section classifier and the pre-commit remedy get their P2 fixes, and the case-containment row is closed with evidence | Pending |
-| 3 | 003-overlay-docs/ | The doctor docs name `--guard` and `pre-commit`, the `auditVendoredTree` doc block sits on its function, and `004-alignment-remediation`'s summary names all nine alignment ids | Pending |
-| 4 | 004-open-items/ | The deep-review self-check loop hands every row to the gateway, scenario `SKD-015` covers the repository-root re-pin stage, and staged re-pin requests route top-1 to system-skilled-doctor while sk-git keeps its own | Pending |
+| 1 | 001-capture-state-write/ | The capture keeps `keys` and `regeneratePending`, so a capture no longer erases key provenance or turns a pending `REGEN` failure into a pass | Complete |
+| 2 | 002-capture-guard-and-validators/ | The capture token guard tests the file name. `loadState`, `protectedPaths`, the marked-section classifier and the pre-commit remedy get their P2 fixes, and the case-containment row is closed with evidence | Complete |
+| 3 | 003-overlay-docs/ | The doctor docs name `--guard` and `pre-commit`, the `auditVendoredTree` doc block sits on its function, and `004-alignment-remediation`'s summary names all nine alignment ids | Complete |
+| 4 | 004-open-items/ | The deep-review self-check loop hands every row to the gateway, scenario `SKD-015` covers the repository-root re-pin stage, and staged re-pin requests route top-1 to system-skilled-doctor while sk-git keeps its own | Complete |
 
 ### Phase Transition Rules
 

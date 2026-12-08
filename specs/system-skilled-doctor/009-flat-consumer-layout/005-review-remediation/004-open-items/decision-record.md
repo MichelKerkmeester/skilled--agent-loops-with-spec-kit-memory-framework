@@ -34,11 +34,11 @@ _memory:
 
 | ID | Decided | Why | Supersedes | Carried by |
 |----|---------|-----|------------|------------|
-| Q001 | Recorded automatically: Plan P1 and P2 together | Not stated. | None | `../spec.md` |
-| Q002 | Recorded automatically: A) Autonomous (Recommended) | Not stated. | None | `plan.md` |
-| Q003 | Recorded automatically: B) Yes | Not stated. | None | `../spec.md` |
-| Q004 | Recorded automatically: Approve all up front (Recommended) | Not stated. | None | T011, T013 |
-| Q005 | Recorded automatically: Keep tune + scorer verbs (Recommended) | Not stated. | None | T013, T014 |
+| Q001 | Plan the P1 and P2 review findings together | The operator wanted every finding closed in one program, not the P1s alone | None | `../spec.md` |
+| Q002 | Run `/speckit:plan` autonomously | The setup answers were already bound, so the confirm checkpoints added no decision | None | `plan.md` |
+| Q003 | Split the remediation into phase children | The operator chose phases over one plan, so each fix area commits and validates on its own | None | `../spec.md` |
+| Q004 | Approve every `/doctor:skill-advisor tune` boundary up front | A build agent cannot ask at each boundary, and the pass bar (7 re-pin probes, 5 sk-git controls) bounded the change | None | T011, T013 |
+| Q005 | Keep the tune and add re-pin and a move-to-commit rule to the read-only explainer | The tune reached 5 of 7 probes, and the two misses were floored by the explainer, which the tune may not change | None | T013, T014 |
 <!-- /ANCHOR:operator-decisions -->
 
 ---

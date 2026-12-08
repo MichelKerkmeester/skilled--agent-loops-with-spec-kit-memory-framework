@@ -8,26 +8,30 @@ contextType: "implementation"
 _memory:
   continuity:
     packet_pointer: "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/004-open-items"
-    last_updated_at: "2026-12-08T21:30:00Z"
-    last_updated_by: "implement-worker"
-    recent_action: "Finished re-pin routing with the explainer write verbs; probes pass 7 of 7"
-    next_safe_action: "Conductor reviews and commits the advisor change"
+    last_updated_at: "2026-12-08T20:47:35Z"
+    last_updated_by: "generate-context"
+    recent_action: "Built and pushed all four 005 phases; strict recursive validate PASSED on 009 and 005"
+    next_safe_action: "Run the Barter re-pin locally"
+    packet_purpose: "Purpose: Every self-check row reaches the ledger, the repository-root stage has an operator scenario, and a staged re-pin request reaches system-skilled-doctor without taking sk-git's own git requests from it."
     blockers: []
     key_files:
-      - ".skilled/commands/deep/assets/deep-review.yaml"
-      - ".skilled/skills/system-skilled-doctor/manual-testing-playbook/overlays/repository-root-repin-stage.md"
-      - ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/explicit.ts"
+      - ".skilled/commands/doctor/scripts/overlay-engine.cjs"
       - ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/text.ts"
-      - ".skilled/commands/doctor/_routes.yaml"
+      - ".skilled/commands/deep/assets/deep-review.yaml"
     session_dedup:
-      fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      fingerprint: "sha256:28304b5b37ab9dc0fa83a91b7ddcc5ca5f39fdd626ed3c0d0f1877ac8fc3bd18"
       session_id: "implement-005-004-open-items"
       parent_session_id: null
+    session_ref:
+      runtime: "claude"
+      sessionId: "ecf7509f-a874-40bf-b8b2-a6918d99eb45"
+      workspace: "/Users/michelkerkmeester/MEGA/Development/Skilled"
+      savedAt: "2026-12-08T20:47:35Z"
+      locatorKind: "transcript_path"
+      version: 1
     completion_pct: 100
     open_questions: []
-    answered_questions:
-      - "The explainer check counts re-pin and a move to a commit as write requests, never a bare move (operator)"
-      - "A top-1 command-doctor-overlay-repin row counts as a pass (operator, at dispatch)"
+    answered_questions: []
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: impl-summary-core | v2.4 -->
 # Implementation Summary

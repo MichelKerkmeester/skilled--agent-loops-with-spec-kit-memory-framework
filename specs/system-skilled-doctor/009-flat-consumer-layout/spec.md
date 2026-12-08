@@ -102,8 +102,8 @@ This table is an audit summary only. Each child's `plan.md` holds the per-phase 
 | 1 | 001-stage-allow-list/ | Runs in Skilled. The stage copies `repin.roots`, `rootFiles`, the top level of every overlay destination, the setting file and the overlay folder without `repin-runs/`. A new test stages a flat root | Complete |
 | 2 | 002-docs-and-release/ | Runs in Skilled. Docs and release note for the flat layout, then the push whose commit Barter pins | Complete |
 | 3 | 003-leave-out-expander/ | Runs in Skilled after ai-speckit's `overlays/checks/leave-out.cjs` exists. Expands `leaveOut` at manifest load | Pending |
-| 4 | 004-alignment-remediation/ | Runs in Skilled. Fixes the alignment findings on phase 1 and 2: the stage copies the in-tree target of each link it copies, the stage wording is narrowed, v1.3.1.1 ships and the v4.3.0.0 notes name the doctor work | In Progress |
-| 5 | 005-review-remediation/ | Runs in Skilled. Fixes the 13 findings of the overlay-engine deep review: a capture keeps every state field it does not own, the capture token guard tests the file name, the guard and validator P2s are fixed or closed, and the docs name `--guard` and `pre-commit`. A fourth child closes the deep-review self-check stdin bug, adds scenario `SKD-015` and routes staged re-pin requests to the skill | Pending |
+| 4 | 004-alignment-remediation/ | Runs in Skilled. Fixes the alignment findings on phase 1 and 2: the stage copies the in-tree target of each link it copies, the stage wording is narrowed, v1.3.1.1 ships and the v4.3.0.0 notes name the doctor work | Complete |
+| 5 | 005-review-remediation/ | Runs in Skilled. Fixes the 13 findings of the overlay-engine deep review: a capture keeps every state field it does not own, the capture token guard tests the file name, the guard and validator P2s are fixed or closed, and the docs name `--guard` and `pre-commit`. A fourth child closes the deep-review self-check stdin bug, adds scenario `SKD-015` and routes staged re-pin requests to the skill | Complete |
 
 ### Phase Transition Rules
 
