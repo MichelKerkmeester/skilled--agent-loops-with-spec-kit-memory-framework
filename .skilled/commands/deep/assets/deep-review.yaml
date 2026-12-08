@@ -2215,7 +2215,7 @@ workflow:
             cat <<DEEP_LOOP_STATE_RECORD > "$EVENT_FILE"
             {"stem":"deep_review.claim_adjudication","scope":{"runId":"{session_id}","sessionId":"{session_id}"},"data":{"mode":"{adjudication_mode}","run":{adjudication_run},"passed":{adjudication_passed},"activeP0P1":{adjudication_active_p0_p1},"missingPackets":{adjudication_missing_packets},"reason":{adjudication_reason},"sessionId":"{session_id}","generation":{generation},"findingId":"$FINDING_ID","finalSeverity":"$FINAL_SEVERITY"}}
             DEEP_LOOP_STATE_RECORD
-            node "$GATEWAY" --mode review --run-directory "$RUN_DIR" --event-json "$EVENT_FILE"
+            node "$GATEWAY" --mode review --run-directory "$RUN_DIR" --event-json "$EVENT_FILE" </dev/null
             RECORD_STATUS=$?
             rm -f "$EVENT_FILE"
             [ "$RECORD_STATUS" -eq 0 ] || exit "$RECORD_STATUS"
