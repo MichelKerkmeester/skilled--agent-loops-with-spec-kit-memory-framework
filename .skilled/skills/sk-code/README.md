@@ -5,7 +5,7 @@ trigger_phrases:
   - "code skill"
   - "code mode router"
   - "sk-code hub"
-version: 2.2.55.0
+version: 2.2.56.0
 ---
 
 # sk-code
@@ -111,6 +111,8 @@ The shared doctrine covers each phase of a change. It is not a mode. The files l
 - `workflow-implement.md` for the authoring pass.
 - `workflow-debug.md` for the repair pass.
 - `workflow-verify.md` for the proof pass.
+
+Four discipline references in `shared/references/universal/` load beside them. `scope-discipline.md` and `prevent-overengineering.md` load with the authoring pass. `root-cause-and-debugging.md` loads with the repair pass. `evidence-and-proof.md` loads with the proof pass.
 
 A request to change or repair code resolves the surface first, then loads that surface's copy of the doctrine.
 

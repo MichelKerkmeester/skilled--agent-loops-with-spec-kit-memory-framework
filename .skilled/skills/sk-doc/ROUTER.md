@@ -8,7 +8,7 @@ trigger_phrases:
   - "surface router pattern"
 importance_tier: important
 contextType: implementation
-version: 2.4.17.0
+version: 2.4.18.0
 router_state: active
 skill_pointer: SKILL.md
 ---
@@ -468,6 +468,7 @@ RESOURCE_MAP = {
         "sk-create-skill/assets/skill/skill-sync-manifest-template.md",
         "sk-create-skill/references/README.md",
         "sk-create-skill/references/parent-skill/compiled-routing-architecture.md",
+        "sk-create-skill/references/parent-skill/skill-hub-routing.md",
         "sk-create-skill/references/parent-skill/compiled-routing-lockstep-surfaces.json",
         "sk-create-skill/references/parent-skill/parent-hub-router-schema.md",
         "sk-create-skill/references/parent-skill/parent-skills-nested-packets.md",

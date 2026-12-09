@@ -22,7 +22,7 @@ trigger_phrases:
   - "flaky test"
 importance_tier: important
 contextType: implementation
-version: 1.1.0.0
+version: 1.1.1.0
 ---
 
 # Root cause and debugging
@@ -41,7 +41,7 @@ failure.**
 If you cannot say *why* it broke in one sentence, you have not found the cause, you
 have found a place where the symptom stops appearing.
 
-It expands `AGENTS.md` and never overrides it. Where the two appear to disagree, `AGENTS.md` wins and this file is wrong. Say so.
+`AGENTS.md` points here for debugging and escalation. Where the two disagree, `AGENTS.md` wins and this file is the one to fix.
 
 ### When to Use
 

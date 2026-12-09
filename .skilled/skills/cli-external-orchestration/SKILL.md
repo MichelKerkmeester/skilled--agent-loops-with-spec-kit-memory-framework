@@ -2,7 +2,7 @@
 name: cli-external-orchestration
 description: "Parent hub for external CLI dispatch: routes to eight workflow modes through mode-registry.json; dispatches by workflowMode."
 allowed-tools: [Bash, Read, Glob, Grep]
-version: 2.1.2.0
+version: 2.1.3.0
 metadata:
   family: cli
 ---
@@ -196,6 +196,7 @@ The layers that bound a spawn chain, fan-out lineage and dispatch stack apply to
 - For example, point a file-taking flag at a nonexistent path. A rejected enum fails first; an accepted one reaches the file error.
 - Enums move between releases. Re-probe after an upgrade instead of trusting a recorded result.
 - Read the target mode's `SKILL.md` before composing any dispatch prompt (constitutional cli-dispatch-skill-preload rule) — the advisor recommendation alone does not waive this.
+- Before any dispatch, read `shared/references/delegation-and-orchestration.md`: whether to delegate at all, what the brief carries, and how to weigh what comes back.
 - Attach the resolved agent persona to every external-CLI dispatch (AGENTS.md §9 runtime agent dir; the right agent per subtask, never a bare task) — each mode's `SKILL.md` carries the native-surface-vs-inline mechanic, and the canonical contract is `../sk-prompt/assets/cli-prompt-quality-card.md` "Persona Injection".
 
 ### ⛔ NEVER
@@ -224,4 +225,5 @@ The layers that bound a spawn chain, fan-out lineage and dispatch stack apply to
 - Per-mode provider/model/invocation catalogs: each mode's `references/providers-and-models.md` is the dedicated single-source index of that mode's providers, model ids, personas/effort tiers, and dispatch shapes.
 - Executor-delegation scorer (hub-aware, sources from this hub's registry): `../system-skilled-advisor/runtime/lib/scorer/executor-delegation.ts`.
 - Constitutional CLI dispatch skill-preload rule: Read the target mode's `SKILL.md` before composing any dispatch prompt.
+- Delegation discipline: `shared/references/delegation-and-orchestration.md`, the orchestrating posture, the brief and why one model's verdict never closes a question.
 - Persona-injection contract (canonical): `../sk-prompt/assets/cli-prompt-quality-card.md` "Persona Injection" — every mode attaches the resolved agent persona on dispatch.

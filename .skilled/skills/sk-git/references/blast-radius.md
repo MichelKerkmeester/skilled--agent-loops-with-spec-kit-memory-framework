@@ -22,7 +22,7 @@ trigger_phrases:
   - "rollback plan"
 importance_tier: important
 contextType: implementation
-version: 1.1.0.0
+version: 1.1.1.0
 ---
 
 # Blast radius and reversibility
@@ -38,7 +38,7 @@ Open this before an action that could break something, not after it.
 **Size the effort to what the change can break. Never take an irreversible step without
 a written rollback and an explicit yes.**
 
-It expands `AGENTS.md` and never overrides it. Where the two appear to disagree, `AGENTS.md` wins and this file is wrong. Say so.
+`AGENTS.md` points here for reversibility and the stop for a yes. Where the two disagree, `AGENTS.md` wins and this file is the one to fix.
 
 ### When to Use
 

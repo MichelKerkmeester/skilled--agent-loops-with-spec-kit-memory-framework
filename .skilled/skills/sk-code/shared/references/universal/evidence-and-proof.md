@@ -26,7 +26,7 @@ trigger_phrases:
   - "verify before claiming done"
 importance_tier: important
 contextType: implementation
-version: 1.2.0.0
+version: 1.2.1.0
 ---
 
 # Evidence and proof
@@ -42,7 +42,7 @@ Open this before making any claim someone will act on.
 **A claim is only as strong as the observation behind it. Every load-bearing claim
 carries its receipt, or is explicitly labeled as inferred.**
 
-It expands `AGENTS.md` and never overrides it. Where the two appear to disagree, `AGENTS.md` wins and this file is wrong. Say so.
+`AGENTS.md` points here for what counts as proof. Where the two disagree, `AGENTS.md` wins and this file is the one to fix.
 
 ### When to Use
 

@@ -97,6 +97,7 @@ expected_resources:
   - sk-create-skill/references/README.md
   - sk-create-skill/references/parent-skill/parent-hub-router-schema.md
   - sk-create-skill/references/parent-skill/parent-skills-nested-packets.md
+  - sk-create-skill/references/parent-skill/skill-hub-routing.md
   - sk-create-skill/references/shared/common-pitfalls.md
   - sk-create-skill/references/shared/overview.md
   - sk-create-skill/references/shared/validation-and-packaging.md
@@ -373,6 +374,8 @@ expected_leaf_resources:
     leaf_resource_id: references/parent-skill/parent-hub-router-schema.md
   - workflow_mode: sk-create-skill-parent
     leaf_resource_id: references/parent-skill/parent-skills-nested-packets.md
+  - workflow_mode: sk-create-skill-parent
+    leaf_resource_id: references/parent-skill/skill-hub-routing.md
   - workflow_mode: sk-create-with-human-voice
     leaf_resource_id: assets/voice-report-template.md
   - workflow_mode: sk-create-with-human-voice

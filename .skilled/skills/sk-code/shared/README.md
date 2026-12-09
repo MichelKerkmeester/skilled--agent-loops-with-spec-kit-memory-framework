@@ -8,7 +8,7 @@ trigger_phrases:
   - "sk-code surface detection"
 importance_tier: normal
 contextType: general
-version: 1.2.6.0
+version: 1.2.7.0
 ---
 
 # sk-code shared
@@ -40,7 +40,11 @@ shared/
 |   +-- workflow-verify.md             # verification doctrine, symlinked into surfaces
 |   `-- universal/
 |       +-- code-quality-standards.md  # severity model for the quality gate
+|       +-- evidence-and-proof.md      # what counts as proof, loaded with verification
+|       +-- prevent-overengineering.md # whether a change should exist at its size
+|       +-- root-cause-and-debugging.md # fix the producer, loaded with debugging
 |       +-- rule-overrides.md          # how a repository drops or replaces a rule
+|       +-- scope-discipline.md        # what is in scope, loaded with implementation
 |       `-- rule-overrides.json        # the hard floor no override may name
 `-- scripts/
     +-- check-rule-overrides.cjs       # linter for a checklist's Rule overrides section

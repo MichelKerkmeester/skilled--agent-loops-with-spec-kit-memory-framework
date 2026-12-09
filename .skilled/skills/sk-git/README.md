@@ -8,7 +8,7 @@ trigger_phrases:
   - "git workspace commit finish"
   - "pull request commit hygiene"
   - "commit id trailer"
-version: 1.8.20.0
+version: 1.8.21.0
 ---
 
 # sk-git
@@ -217,6 +217,7 @@ It prints `✅ VALID` and `Total issues: 0`, then exits 0.
 | [`references/worktree-workflows.md`](./references/worktree-workflows.md) | Workspace creation, directory choice and branch strategy |
 | [`references/commit-workflows.md`](./references/commit-workflows.md) | Artifact filtering, commit strategy and scoped staging |
 | [`references/finish-workflows.md`](./references/finish-workflows.md) | Test gate, merge, PR, cleanup and release notes |
+| [`references/blast-radius.md`](./references/blast-radius.md) | Reversibility, the rollback sentence and when to stop for a yes |
 | [`references/continuous-integration.md`](./references/continuous-integration.md) | The shared live branch and its autosync loop |
 | [`references/remote-branch-policy.md`](./references/remote-branch-policy.md) | Push allowlist, approval forms and the autosync exemption |
 | [`references/shared-patterns.md`](./references/shared-patterns.md) | Commands and conventions shared by every workflow |

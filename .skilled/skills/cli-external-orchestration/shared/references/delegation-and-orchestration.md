@@ -26,7 +26,7 @@ trigger_phrases:
   - "delegate to another model"
 importance_tier: important
 contextType: implementation
-version: 1.1.0.0
+version: 1.1.1.0
 ---
 
 # Delegation and orchestration
@@ -43,7 +43,7 @@ Open this before work leaves your hands.
 brief it with evidence and a frozen scope, and judge what comes back against the
 repository, no single model's verdict, the delegate's or your own, closes a question.**
 
-It expands `AGENTS.md` and never overrides it. Where the two appear to disagree, `AGENTS.md` wins and this file is wrong. Say so.
+`AGENTS.md` points here for handing work to another runtime. Where the two disagree, `AGENTS.md` wins and this file is the one to fix.
 
 ### When to Use
 
@@ -198,7 +198,7 @@ reverse. When a delegate's work does belong in your commit, read it first and sa
 
 ---
 
-## 9. WHAT THIS RULE IS NOT
+## 9. WHAT THIS IS NOT
 
 - **Not a mandate to delegate.** A dispatch that costs more than doing the work is a
   restraint failure, see [`prevent-overengineering.md`](../../../sk-code/shared/references/universal/prevent-overengineering.md). Most tasks are

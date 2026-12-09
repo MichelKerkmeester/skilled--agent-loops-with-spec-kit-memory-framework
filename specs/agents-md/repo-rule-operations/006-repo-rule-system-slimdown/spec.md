@@ -97,6 +97,7 @@ Rules that govern an action travel with the skill that owns the action, the repl
 | 1 | 001-action-rules-to-skills/ | Move seven action rules into owning skills and retarget every pointer | Complete |
 | 2 | 002-reply-card-delivery/ | Generate reply-rule cards and inject them at session start | Complete |
 | 3 | 003-router-retirement/ | Delete the router and Gate 5, rescope the checker, doctor and CI | Complete |
+| 4 | 004-reference-routing-wiring/ | Wire the moved references into their owning skills' routers and docs | Complete |
 
 ### Phase Transition Rules
 
@@ -111,6 +112,7 @@ Rules that govern an action travel with the skill that owns the action, the repl
 |------|-----|----------|--------------|
 | 001-action-rules-to-skills | 002-reply-card-delivery | Only the three reply rules remain in `.skilled/repo-rules/` | `ls .skilled/repo-rules/*.md` lists three rules and the README |
 | 002-reply-card-delivery | 003-router-retirement | A startup session brief carries the three cards | `session-prime` test passes |
+| 003-router-retirement | 004-reference-routing-wiring | The router is gone and the moved references are reachable only through `AGENTS.md` | `verify-router-sync.cjs` reports four orphans |
 <!-- /ANCHOR:phase-map -->
 
 ---

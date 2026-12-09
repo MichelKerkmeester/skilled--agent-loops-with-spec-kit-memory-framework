@@ -9,7 +9,7 @@ trigger_phrases:
   - "unknown surface fallback"
 importance_tier: important
 contextType: general
-version: 2.3.28.0
+version: 2.3.29.0
 router_state: active
 skill_pointer: SKILL.md
 ---
@@ -85,7 +85,7 @@ Multi-symptom prompts like `debug the broken jsonc descriptor` should load both 
 
 | Tier | When | Resources |
 | --- | --- | --- |
-| ALWAYS | Every invocation | The §8 `DEFAULT_RESOURCE` preamble only: `shared/references/stack-detection.md`, `shared/references/phase-detection.md` and `shared/references/universal/code-quality-standards.md`. The style guide `sk-code-quality/references/code-style-guide.md` loads with CODE_QUALITY, and the shared doctrine loads with its intent: `workflow-implement.md` with IMPLEMENTATION, `workflow-debug.md` with DEBUGGING and `workflow-verify.md` with VERIFICATION |
+| ALWAYS | Every invocation | The §8 `DEFAULT_RESOURCE` preamble only: `shared/references/stack-detection.md`, `shared/references/phase-detection.md` and `shared/references/universal/code-quality-standards.md`. The style guide `sk-code-quality/references/code-style-guide.md` loads with CODE_QUALITY, and the shared doctrine loads with its intent: `workflow-implement.md`, `scope-discipline.md` and `prevent-overengineering.md` with IMPLEMENTATION, `workflow-debug.md` and `root-cause-and-debugging.md` with DEBUGGING and `workflow-verify.md` and `evidence-and-proof.md` with VERIFICATION |
 | SURFACE | After SKILLED detection | The matched intents' `sk-code-skilled/` resources. A doc from `sk-code-skilled/references/shared/` joins only when IMPLEMENTATION, VERIFICATION or HOOKS maps it |
 | SURFACE | When the hub bundles `sk-code-ci` | The four rule references under `sk-code-ci/references/`, as the CI Workflow Map in §4 lists |
 | SURFACE | When the hub bundles `sk-code-frontend` | `sk-code-frontend/references/frontend-practice.md` plus the topic references the matched frontend intent maps, as the Frontend Map in §4 lists |
@@ -104,6 +104,7 @@ SKILLED loads from `sk-code-skilled/references/` and `sk-code-skilled/assets/`.
 IMPLEMENTATION loads the shared build doctrine and the organization and naming baseline:
 
 - `shared/references/workflow-implement.md`
+- `shared/references/universal/scope-discipline.md` and `shared/references/universal/prevent-overengineering.md`, what is in scope and whether the change should exist at its size
 - `sk-code-skilled/references/shared/universal-patterns/naming-and-commenting.md`
 - `sk-code-skilled/references/shared/universal-patterns/organization-security-and-examples.md`
 - `sk-code-skilled/references/shared/code-organization/overview-and-module-organization.md`
@@ -117,8 +118,8 @@ It also maps the four authoring checklists, which open only as the authoring che
 | Intent | Resources |
 | --- | --- |
 | CODE_QUALITY | SKILLED only: `sk-code-skilled/assets/checklists/universal-checklist.md` plus the language-matching checklist, both when SKILLED is a resolved surface. A foreign surface loads the floor in `code-quality-standards.md` and its own declared rows |
-| DEBUGGING | `shared/references/workflow-debug.md` |
-| VERIFICATION | `sk-code-skilled/references/shared/alignment-verification-automation.md`, `shared/references/workflow-verify.md`, `sk-code-skilled/assets/scripts/README.md`, which indexes the guard scripts |
+| DEBUGGING | `shared/references/workflow-debug.md`, `shared/references/universal/root-cause-and-debugging.md` |
+| VERIFICATION | `sk-code-skilled/references/shared/alignment-verification-automation.md`, `shared/references/workflow-verify.md`, `shared/references/universal/evidence-and-proof.md`, `sk-code-skilled/assets/scripts/README.md`, which indexes the guard scripts |
 | HOOKS | `sk-code-skilled/references/shared/hooks.md` |
 | CONFIG | `sk-code-skilled/references/config/*` |
 | LANGUAGE_STANDARDS | The detected language's `style-guide`, `quality-standards` and `quick-reference` entries, each one file or one folder of topic parts, as the language overlay lists |
@@ -282,6 +283,8 @@ INTENT_SIGNALS = {
 RESOURCE_MAP = {
     "IMPLEMENTATION": [
         "shared/references/workflow-implement.md",
+        "shared/references/universal/scope-discipline.md",
+        "shared/references/universal/prevent-overengineering.md",
         "sk-code-skilled/references/shared/universal-patterns/naming-and-commenting.md",
         "sk-code-skilled/references/shared/universal-patterns/organization-security-and-examples.md",
         "sk-code-skilled/references/shared/code-organization/overview-and-module-organization.md",
@@ -296,6 +299,7 @@ RESOURCE_MAP = {
     "CODE_QUALITY": [
         "shared/references/universal/code-quality-standards.md",
         "shared/references/universal/rule-overrides.md",
+        "shared/references/universal/prevent-overengineering.md",
         "sk-code-quality/references/code-style-guide.md",
         "sk-code-quality/references/runner-contract.md",
         "sk-code-skilled/assets/checklists/universal-checklist.md",  # SKILLED only: the house checklist loads when SKILLED resolves, never for a foreign surface
@@ -315,11 +319,13 @@ RESOURCE_MAP = {
     ],
     "DEBUGGING": [
         "shared/references/workflow-debug.md",
+        "shared/references/universal/root-cause-and-debugging.md",
 
     ],
     "VERIFICATION": [
         "sk-code-skilled/references/shared/alignment-verification-automation.md",
         "shared/references/workflow-verify.md",
+        "shared/references/universal/evidence-and-proof.md",
         "sk-code-skilled/assets/scripts/README.md",
 
     ],
@@ -452,6 +458,10 @@ SHARED_CONTROL_RESOURCES = [
     "shared/references/workflow-implement.md",
     "shared/references/workflow-debug.md",
     "shared/references/workflow-verify.md",
+    "shared/references/universal/scope-discipline.md",
+    "shared/references/universal/prevent-overengineering.md",
+    "shared/references/universal/root-cause-and-debugging.md",
+    "shared/references/universal/evidence-and-proof.md",
 ]
 ```
 
@@ -460,7 +470,7 @@ SHARED_CONTROL_RESOURCES = [
 The router does NOT load the whole matched-intent union. After surface detection (§1, `stack-detection.md`), a route loads:
 
 - the always-loaded `DEFAULT_RESOURCE` preamble (stack/phase detection and the universal quality baseline), plus
-- the `shared/` entries the matched intents map (for example `code-quality-standards.md` under CODE_QUALITY, `workflow-implement.md` under IMPLEMENTATION, `workflow-debug.md` under DEBUGGING and `workflow-verify.md` under VERIFICATION), never the whole `shared/references/universal/` folder, plus
+- the `shared/` entries the matched intents map (for example `code-quality-standards.md` and `prevent-overengineering.md` under CODE_QUALITY, `workflow-implement.md` and `scope-discipline.md` under IMPLEMENTATION, `root-cause-and-debugging.md` under DEBUGGING and `evidence-and-proof.md` under VERIFICATION), never the whole `shared/references/universal/` folder, plus
 - only the **detected surface's** slice (`<surface>/references/*`) for the matched intents.
 
 - It does not load another surface's resources.

@@ -20,7 +20,7 @@ trigger_phrases:
   - "delegate to vibe"
   - "cli dispatch"
   - "cross-ai delegation"
-version: 1.8.11.0
+version: 1.8.12.0
 ---
 
 # cli-external-orchestration
@@ -200,4 +200,5 @@ Reach for the hub when the work should run in another CLI. That covers a second 
 | [`feature-catalog/feature-catalog.md`](./feature-catalog/feature-catalog.md) | Current-state inventory of the hub surface |
 | [`manual-testing-playbook/manual-testing-playbook.md`](./manual-testing-playbook/manual-testing-playbook.md) | Operator scenarios that test routing against the live hub |
 | [`shared/references/child-dispatch-preamble.md`](./shared/references/child-dispatch-preamble.md) | The preamble every non-interactive dispatch prompt carries |
+| [`shared/references/delegation-and-orchestration.md`](./shared/references/delegation-and-orchestration.md) | Whether to delegate, what a brief carries and how to weigh what comes back |
 | [`changelog/`](./changelog/) | Per-release entries, one file per version |

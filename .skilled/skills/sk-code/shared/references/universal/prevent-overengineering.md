@@ -25,7 +25,7 @@ trigger_phrases:
   - "over-engineering"
 importance_tier: important
 contextType: implementation
-version: 1.1.0.0
+version: 1.1.1.0
 ---
 
 # Prevent overengineering
@@ -44,7 +44,7 @@ after naming what fails at the smaller one.**
 "It's cleaner" is not a failure. "A future caller might" is not a failure. A failure
 is something that breaks today, for a requirement that exists today.
 
-It expands `AGENTS.md` and never overrides it. Where the two appear to disagree, `AGENTS.md` wins and this file is wrong. Say so.
+`AGENTS.md` points here for restraint. Where the two disagree, `AGENTS.md` wins and this file is the one to fix.
 
 ### When to Use
 
@@ -152,7 +152,7 @@ case" is not an environment.
 
 ---
 
-## 6. WHAT THIS RULE IS NOT
+## 6. WHAT THIS IS NOT
 
 Restraint constrains *how much you build*, never *how much you deliver*.
 

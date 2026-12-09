@@ -23,7 +23,7 @@ trigger_phrases:
   - "unrelated change"
 importance_tier: important
 contextType: implementation
-version: 1.1.0.0
+version: 1.1.1.0
 ---
 
 # Scope discipline
@@ -39,7 +39,7 @@ Open this before touching anything you were not asked to touch.
 **The requested scope is the deliverable. Do not narrow it, widen it, or transform it.
 Adjacent problems get named, not fixed.**
 
-It expands `AGENTS.md` and never overrides it. Where the two appear to disagree, `AGENTS.md` wins and this file is wrong. Say so.
+`AGENTS.md` points here for what is in scope. Where the two disagree, `AGENTS.md` wins and this file is the one to fix.
 
 ### When to Use
 

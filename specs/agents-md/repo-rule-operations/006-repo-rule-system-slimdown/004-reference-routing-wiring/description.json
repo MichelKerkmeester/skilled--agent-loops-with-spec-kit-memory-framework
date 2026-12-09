@@ -1,0 +1,19 @@
+{
+  "specFolder": "agents-md/repo-rule-operations/006-repo-rule-system-slimdown/004-reference-routing-wiring",
+  "description": "Phase 4: reference-routing-wiring",
+  "keywords": [
+    "phase",
+    "reference-routing-wiring"
+  ],
+  "lastUpdated": "2026-12-09T12:19:17.676Z",
+  "specId": "004",
+  "folderSlug": "reference-routing-wiring",
+  "parentChain": [
+    "agents-md",
+    "repo-rule-operations",
+    "006-repo-rule-system-slimdown"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}
