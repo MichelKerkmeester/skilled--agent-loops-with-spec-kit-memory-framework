@@ -4,7 +4,7 @@ description: "Scaffold, validate and package standalone Skilled skills and two-a
 trigger_phrases:
   - "create skill"
   - "parent hub"
-version: 1.2.14.0
+version: 1.2.15.0
 ---
 
 # create-skill
@@ -232,6 +232,7 @@ No. `SKILL.md` is the root marker. The root metadata contract decides which JSON
 | [`references/parent-skill/parent-skills-nested-packets.md`](./references/parent-skill/parent-skills-nested-packets.md) | The parent-hub and nested-packet model |
 | [`references/parent-skill/parent-hub-router-schema.md`](./references/parent-skill/parent-hub-router-schema.md) | Registry and router schema, mode kinds and the two-state root router |
 | [`references/parent-skill/compiled-routing-architecture.md`](./references/parent-skill/compiled-routing-architecture.md) | Which hubs the compiled router serves and what a ready manifest proves |
+| [`references/parent-skill/skill-hub-routing.md`](./references/parent-skill/skill-hub-routing.md) | The two routing stages to check before reporting a hub mode as routed |
 | [`references/skill/upgrading-a-skill-to-v4.md`](./references/skill/upgrading-a-skill-to-v4.md) | Adopter guide for reconciling a customized skill to the hub format |
 | [`assets/skill/skill-scaffold-template.md`](./assets/skill/skill-scaffold-template.md) | The standalone `SKILL.md` the scaffolder renders |
 | [`assets/skill/skill-md-template.md`](./assets/skill/skill-md-template.md) | `SKILL.md` section rules and size limits |

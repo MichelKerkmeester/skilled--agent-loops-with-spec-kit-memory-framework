@@ -23,7 +23,7 @@ trigger_phrases:
   - "hub registry"
 importance_tier: normal
 contextType: implementation
-version: 1.1.0.0
+version: 1.1.1.0
 ---
 
 # Skill hub routing
@@ -40,7 +40,7 @@ Open this before wiring, rewiring or removing a mode in a parent-hub skill, or b
 
 The failure is quiet: the entry exists, every validator is green, and nothing reaches the mode.
 
-It expands `AGENTS.md` and never overrides it. Where the two appear to disagree, `AGENTS.md` wins and this file is wrong. Say so.
+`AGENTS.md` points here for wiring a mode into a hub. Where the two disagree, `AGENTS.md` wins and this file is the one to fix.
 
 ### When to Use
 
