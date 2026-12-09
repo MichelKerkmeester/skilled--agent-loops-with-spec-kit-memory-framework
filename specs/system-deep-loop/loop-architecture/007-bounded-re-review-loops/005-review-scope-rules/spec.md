@@ -1,34 +1,34 @@
 ---
-title: "Feature Specification: Phase 5: review-scope-rules"
-description: "[YOUR_VALUE_HERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]"
+title: "Feature Specification: Review scope rules: describing-doc sweep and round records"
+description: "A first review sweeps the docs that describe what the packet changed into scope and records why, and every review treats a packet doc's record of an earlier round as history."
 trigger_phrases:
-  - "review scope rules"
-  - "phase 5 review scope rules"
+  - "describing doc sweep"
+  - "round record exclusion"
+  - "scope sweep review"
 importance_tier: "normal"
-contextType: "general"
+contextType: "implementation"
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: spec-core | v2.4 -->
-# Feature Specification: Phase 5: review-scope-rules
+# Feature Specification: Review scope rules: describing-doc sweep and round records
 
 <!-- SPECKIT_LEVEL: 2 -->
 ---
 
 <!-- ANCHOR:metadata -->
 ## 1. METADATA
-<!-- FILL: Fill every row: level, priority, status, date and branch. Use the real branch name. GOOD: Priority P1. Status Draft. Branch `feat/rotate-logs-keep`. WEAK: Priority TBD. Status maybe. -->
 
 | Field | Value |
 |-------|-------|
 | **Level** | 2 |
-| **Priority** | [YOUR_VALUE_HERE: P0/P1/P2] |
-| **Status** | Draft |
+| **Priority** | P1 |
+| **Status** | Complete |
 | **Created** | 2026-12-09 |
-| **Branch** | `scaffold/005-review-scope-rules` |
+| **Branch** | `worktrees/666-bounded-re-review-build` |
 | **Parent Spec** | ../spec.md |
 | **Phase** | 5 of 9 |
 | **Predecessor** | 004-bounded-re-review-mode |
 | **Successor** | 006-finished-lineage-reap |
-| **Handoff Criteria** | [To be defined during planning] |
+| **Handoff Criteria** | Spec-folder scope discovery ends with a recorded first-review sweep, and the iteration prompt carries the round-record rule |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -36,35 +36,40 @@ contextType: "general"
 <!-- ANCHOR:phase-context -->
 ## Phase Context
 
-This is **Phase 5** of the Build the bounded re-review fixes specification.
+This is **Phase 5** of the bounded re-review build.
 
-**Scope Boundary**: [To be defined during planning]
+**Scope Boundary**: Spec-folder scope discovery, the deep-review skill boundary, the iteration prompt and the scope-discovery playbook scenario. The scope file stays a plain list of paths.
 
 **Dependencies**:
-- [To be defined during planning]
+- Research section 8, which found that the scope rules belong in the workflow and need no resolver module
+- Phase 004's re-review plan, which a later generation uses in place of the sweep
 
 **Deliverables**:
-- [To be defined during planning]
+- A describing-doc sweep step in the spec-folder resolve rule, recorded in `review/scope-sweep.md`
+- A ROUND RECORDS section in the iteration prompt
+- The skill boundary and playbook scenario updated to match
 <!-- /ANCHOR:phase-context -->
 
 ---
 
 <!-- ANCHOR:problem -->
 ## 2. PROBLEM & PURPOSE
-<!-- FILL: State the problem in two sentences: what breaks, and for whom. GOOD: The rotate-logs script never deletes old archives, so a host that copies `logs/archive` fills its disk. WEAK: The script has issues with output. -->
 
 ### Problem Statement
-[YOUR_VALUE_HERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]
+Two scope gaps kept the audited review running. Its first scope file held 29 paths and missed the user guide and the terminal screen reference, which only entered scope in round 20 after a fix touched them; rounds 21 to 24 then found pre-redesign drift in both. And 46 of 102 raw active P0 and P1 rows were filed against the packet's own docs, many about earlier rounds' own write-ups, such as a round record saying round sixteen was still in the future.
 
 ### Purpose
-[YOUR_VALUE_HERE: One-sentence outcome statement. What does success look like?]
+A first review sees the docs that describe what changed, and no review files findings against a record of an earlier round.
 <!-- /ANCHOR:problem -->
 
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
-<!-- FILL: Run the command this change affects and paste the command and its verbatim output. Quote every number the spec states about current behavior from this block. Write `N/A:` and a reason when no command applies. GOOD: `bash scripts/rotate-logs.sh` with 10 archives, then `ls logs/archive | wc -l` prints 10. WEAK: The script deletes old logs. -->
 ```text
-[YOUR_VALUE_HERE: command and its verbatim output]
+From the research audit of the chat UX review (read, not re-run here):
+round 1 scope file: 29 paths, no USER-GUIDE.md, no terminal-screen.md
+round 20 scope file: lines 83-84 add USER-GUIDE.md and terminal-screen.md
+rounds 21-24: pre-redesign drift found in both
+46 of 102 raw active P0/P1 rows: against the packet's own docs
 ```
 <!-- /ANCHOR:measured-behavior -->
 
@@ -72,42 +77,50 @@ This is **Phase 5** of the Build the bounded re-review fixes specification.
 
 <!-- ANCHOR:scope -->
 ## 3. SCOPE
-<!-- FILL: List three to five things this change does, each starting with a verb. Before you list a new file, module, option, layer or dependency, name what fails today without it, or drop it. GOOD: Add a `--keep <n>` option that deletes all but the newest n archives in `logs/archive/`. WEAK: Update the script and docs. -->
 
 ### In Scope
-- [YOUR_VALUE_HERE: Deliverable 1]
-- [YOUR_VALUE_HERE: Deliverable 2]
-- [YOUR_VALUE_HERE: Deliverable 3]
+- Step 7 of the spec-folder resolve rule: seed terms, generic-term drop, allowlisted search, a cap of 20 added files and the `scope-sweep.md` record
+- First generation only: a re-review generation keeps its plan scope
+- A ROUND RECORDS section in the iteration prompt, which every executor path renders
+- The skill boundary sentence and the scope-discovery playbook scenario
 
 ### Out of Scope
-- [YOUR_VALUE_HERE: Excluded item 1] - [YOUR_VALUE_HERE: why]
-- [YOUR_VALUE_HERE: Excluded item 2] - [YOUR_VALUE_HERE: why]
+- Excluding whole packet docs from later rounds: it would also hide a changed acceptance condition or a false completion claim
+- Section-level exclusion in the scope file: the file is a plain list of paths, so that needs a contract change with no current caller
+- A resolver module for the sweep: the research found the scope rules already live in workflow instructions
 
 ### Files to Change
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| [YOUR_VALUE_HERE: path/to/file.js] | [YOUR_VALUE_HERE: Modify/Create/Delete] | [YOUR_VALUE_HERE: Brief description] |
+| `.skilled/commands/deep/assets/deep-review.yaml` | Modify | Sweep step in the spec-folder resolve rule |
+| `.skilled/skills/system-deep-loop/deep-review/assets/prompt-pack-iteration.md.tmpl` | Modify | ROUND RECORDS section |
+| `.skilled/skills/system-deep-loop/deep-review/SKILL.md` | Modify | Boundary names the sweep; round history is the review packet's |
+| `.skilled/skills/system-deep-loop/deep-review/manual-testing-playbook/initialization-and-state-setup/scope-discovery-and-dimension-ordering.md` | Modify | Scenario checks the sweep |
+| `.skilled/skills/system-deep-loop/runtime/tests/unit/review-scope-rules.vitest.ts` | Create | Wiring checks |
+| `.skilled/commands/deep/assets/compiled/deep-review.contract.markdown` | Modify | Regenerated compiled contract |
+| `.skilled/skills/system-deep-loop/runtime/tests/fixtures/golden-review-default/prompt-pack.md` | Modify | The new section inserted by hand, so the depth-mode guard still covers the rest |
 <!-- /ANCHOR:scope -->
 
 ---
 
 <!-- ANCHOR:requirements -->
 ## 4. REQUIREMENTS
-<!-- FILL: Write one testable requirement per row. Name the exact command or output. GOOD: With 10 archives, `bash scripts/rotate-logs.sh --keep 3` exits 0 and `ls logs/archive | wc -l` prints 3. WEAK: The option should work well. -->
 REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes the highest REQ id plus one. validate.sh does not link ids between files.
 
 ### P0 - Blockers (MUST complete)
 
 | ID | Requirement |
 |----|-------------|
-| REQ-001 | [YOUR_VALUE_HERE: Requirement description] |
+| REQ-001 | A first review of a spec folder adds the docs that describe what the packet changed, found from terms the packet docs name on an allowlisted doc surface, and records each term and added file. |
+| REQ-002 | Every iteration is told that a packet doc's record of an earlier review round is not a finding target, while requirement text, acceptance conditions and completion claims stay in scope. |
 
 ### P1 - Required (complete OR user-approved deferral)
 
 | ID | Requirement |
 |----|-------------|
-| REQ-002 | [YOUR_VALUE_HERE: Requirement description] |
+| REQ-003 | The sweep runs on the first generation only, drops generic terms and adds at most 20 files. |
+| REQ-004 | The skill boundary names the sweep as its one widening of scope. |
 
 > Acceptance criteria for these requirements live in `acceptance-criteria.md`,
 > which is the document that decides whether this packet may close.
@@ -117,81 +130,67 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 <!-- ANCHOR:success-criteria -->
 ## 5. SUCCESS CRITERIA
-<!-- FILL: Write one measurable outcome per line. A command can prove it. GOOD: With 10 archives in `logs/archive`, `bash scripts/rotate-logs.sh --keep 3` leaves 3. WEAK: The feature is successful. -->
 
-- **SC-001**: [YOUR_VALUE_HERE: Primary measurable outcome]
-- **SC-002**: [YOUR_VALUE_HERE: Secondary measurable outcome]
+- **SC-001**: Scope discovery for a spec folder writes `review/scope-sweep.md` before dispatch on a first review.
+- **SC-002**: The rendered iteration prompt carries the ROUND RECORDS rule on every executor path.
 <!-- /ANCHOR:success-criteria -->
 
 ---
 
 <!-- ANCHOR:risks -->
 ## 6. RISKS & DEPENDENCIES
-<!-- FILL: Name one dependency and one risk. Give each a concrete mitigation. GOOD: A script that reads `--keep` with no value could delete every archive. Mitigation: reject a missing value with exit 2 and test it. WEAK: There may be some risk. -->
 
 | Type | Item | Impact | Mitigation |
 |------|------|--------|------------|
-| Dependency | [YOUR_VALUE_HERE: System/API] | [YOUR_VALUE_HERE: What if blocked] | [YOUR_VALUE_HERE: Fallback plan] |
-| Risk | [YOUR_VALUE_HERE: Risk description] | [YOUR_VALUE_HERE: High/Med/Low] | [YOUR_VALUE_HERE: Mitigation strategy] |
+| Risk | Generic terms pull in unrelated history | Med | Terms under 4 characters, common words and terms matching over 25 files are dropped, and added files cap at 20 |
+| Risk | Exact identifiers miss prose that uses a synonym | Med | Visible labels are seeds too; the sweep narrows the gap, it does not close it |
+| Risk | A reviewer reads the round rule as excluding real requirement drift | Low | The rule keeps acceptance conditions and completion claims in scope by name |
 <!-- /ANCHOR:risks -->
-
----
-
 
 ---
 
 <!-- ANCHOR:nfr -->
 ## L2: NON-FUNCTIONAL REQUIREMENTS
-<!-- FILL: Name one measurable limit per line. Write `N/A` and one reason when the packet runs no service, or delete the whole section. GOOD: The option adds under 5 ms to a run. WEAK: Performance is good. -->
 <!-- /ANCHOR:nfr -->
 
 ### Performance
-- **NFR-P01**: [YOUR_VALUE_HERE: Response time target - e.g., <200ms p95]
-- **NFR-P02**: [YOUR_VALUE_HERE: Throughput target - e.g., 100 req/sec]
+- **NFR-P01**: The sweep runs fixed-string searches on an allowlisted surface once per first review.
 
 ### Security
-- **NFR-S01**: [YOUR_VALUE_HERE: Auth requirement - e.g., JWT tokens required]
-- **NFR-S02**: [YOUR_VALUE_HERE: Data protection - e.g., TLS + encrypted at rest]
+- **NFR-S01**: No new file write outside the review packet the run already owns.
 
 ### Reliability
-- **NFR-R01**: [YOUR_VALUE_HERE: Uptime target - e.g., 99.9%]
-- **NFR-R02**: [YOUR_VALUE_HERE: Error rate - e.g., <1%]
+- **NFR-R01**: The sweep records every term and added file, so the same packet gives a scope a reviewer can retrace.
 
 ---
 
 <!-- ANCHOR:edge-cases -->
 ## L2: EDGE CASES
-<!-- FILL: Name the empty input, the maximum input and the failure path. One line each. Write `N/A` with one reason, or delete the whole section. GOOD: Empty input: an empty `logs/archive/` deletes nothing and exits 0. Maximum: `--keep 3` over 10,000 archives keeps the newest 3. Failure path: a missing `--keep` value exits 2 with usage. WEAK: Handle edge cases. -->
 
-- Empty input: [YOUR_VALUE_HERE: How system handles]
-- Maximum input: [YOUR_VALUE_HERE: Limit and behavior]
-- Failure path: [YOUR_VALUE_HERE: Exit code and message]
+- A re-review generation skips the sweep: its plan already names its scope.
+- A term matching more than 25 files is recorded as dropped, not searched further.
+- A packet with no seed terms adds nothing and still writes the record.
 <!-- /ANCHOR:edge-cases -->
 
 ---
 
 <!-- ANCHOR:complexity -->
 ## L2: COMPLEXITY ASSESSMENT
-<!-- FILL: Score each row with the number the change earns. The total must match the level. Write `N/A` with one reason, or delete the whole section. GOOD: Scope 6/25: one option in `scripts/rotate-logs.sh`. Total 18/100. WEAK: Complexity is medium. -->
 
 | Dimension | Score | Notes |
 |-----------|-------|-------|
-| Scope | [YOUR_VALUE_HERE: /25] | [YOUR_VALUE_HERE: Files, LOC, systems] |
-| Risk | [YOUR_VALUE_HERE: /25] | [YOUR_VALUE_HERE: Auth, API, breaking changes] |
-| Research | [YOUR_VALUE_HERE: /20] | [YOUR_VALUE_HERE: Investigation needs] |
-| **Total** | **[YOUR_VALUE_HERE: /70]** | **Level 2** |
+| Scope | 5/25 | One resolve step, one prompt section, two doc lines |
+| Risk | 6/25 | Wider first-round scope costs more per lineage |
+| Research | 8/20 | Measured on the audited run's scope files |
+| **Total** | **19/70** | **Level 2** |
 <!-- /ANCHOR:complexity -->
 
 ---
 
 <!-- ANCHOR:questions -->
 ## 10. OPEN QUESTIONS
-<!-- FILL: Write each open question as one line. Write `None` when nothing blocks. GOOD: Does a missing `--keep` value delete every archive? Decision: no, a missing value exits 2. WEAK: Edge cases are unclear. -->
 
-- [YOUR_VALUE_HERE: Question 1 requiring clarification]
-- [YOUR_VALUE_HERE: Question 2 requiring clarification]
+- None open. Whether the sweep would have produced the round 21 to 24 findings in round 1 is not provable from the archive, and the research says so.
 <!-- /ANCHOR:questions -->
 
 ---
-
-

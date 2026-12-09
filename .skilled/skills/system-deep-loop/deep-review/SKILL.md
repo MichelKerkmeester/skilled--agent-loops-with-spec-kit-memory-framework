@@ -102,7 +102,8 @@ Full sequencing: `references/protocol/loop-protocol.md` (init 9a, iteration 3b, 
 ### Bounded Context Snapshot Replacement
 
 During initialization, capture a bounded, pointer-based context snapshot in `deep-review-strategy.md` `Known Context` before the first dimension runs: target pointers, the claimed behavior to verify, reuse pointers and risk areas.
-Do not create a context-loop report or widen scope beyond the declared target.
+Do not create a context-loop report or widen scope beyond the declared target, apart from the first-review describing-doc sweep, which adds the docs that describe what the packet changed and records in `review/scope-sweep.md` why each one entered scope.
+Round-by-round history belongs to the review packet: the report and iteration files record each round, so a packet doc's record of an earlier round is history, never a finding target.
 
 ### State Packet Location
 
