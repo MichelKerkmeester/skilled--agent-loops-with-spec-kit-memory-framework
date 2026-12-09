@@ -3,7 +3,6 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - 'repo-rules/**'
       - '.skilled/repo-rules/**'
       # .opencode/repo-rules is a tracked symlink to .skilled/repo-rules, so git reports
       # no changes beneath it. The gate-input check requires every source-root filter to
@@ -14,7 +13,6 @@ on:
   push:
     branches: [main, 'skilled/**']
     paths:
-      - 'repo-rules/**'
       - '.skilled/repo-rules/**'
       # .opencode/repo-rules is a tracked symlink to .skilled/repo-rules, so git reports
       # no changes beneath it. The gate-input check requires every source-root filter to
