@@ -1994,3 +1994,97 @@ test('capture writes a live edit back into the sibling overlay folder', (t) => {
   const status = fixture.run(['status']);
   assert.equal(status.code, 0, status.output);
 });
+
+// A marked block is rebuilt as the text before its begin marker plus the block,
+// so a capture that also recorded text written after the end marker would hand
+// the next apply a hash it then overwrites with less.
+test('a marked-section capture refuses live text after the block that apply would drop', (t) => {
+  const fixture = createFixture(t);
+  seedState(fixture);
+  const fragmentPath = path.join(fixture.overlayDir, 'marked/block.md');
+  const fragmentBefore = fs.readFileSync(fragmentPath, 'utf8');
+  const withNotes = '# Header\n\n<!-- BEGIN BLOCK -->\nhand-edited block\n<!-- END BLOCK -->\n\n## My notes\nkeep me\n';
+  writeFile(fixture.tree, 'marked.md', withNotes);
+
+  const refused = fixture.run(['apply', '--capture', 'marked.md']);
+  assert.equal(refused.code, 2, refused.output);
+  assert.match(refused.output, /^refuse: marked\.md has text outside its block that apply would not keep$/m);
+  assert.match(refused.output, /^ {2}Next: move that text inside the block .*apply --capture marked\.md$/m);
+  assert.equal(fs.readFileSync(fragmentPath, 'utf8'), fragmentBefore);
+  assert.equal(fs.readFileSync(path.join(fixture.tree, 'marked.md'), 'utf8'), withNotes);
+
+  // Followed, the Next line keeps the notes through the capture and the apply.
+  const inside = '# Header\n\n<!-- BEGIN BLOCK -->\nhand-edited block\n\n## My notes\nkeep me\n<!-- END BLOCK -->\n';
+  writeFile(fixture.tree, 'marked.md', inside);
+  const captured = fixture.run(['apply', '--capture', 'marked.md']);
+  assert.equal(captured.code, 0, captured.output);
+  const applied = fixture.run(['apply']);
+  assert.equal(applied.code, 0, applied.output);
+  assert.equal(fs.readFileSync(path.join(fixture.tree, 'marked.md'), 'utf8'), inside);
+  assert.equal(fixture.run(['status']).code, 0);
+});
+
+// The engine keeps no record of a link a person adds inside a directory
+// destination, so apply must stop on it the way it stops on such a file.
+test('a link a person adds inside a directory overlay reads live-edited and stops apply', (t) => {
+  const fixture = createFixture(t);
+  seedState(fixture);
+  const linkPath = path.join(fixture.tree, 'directory-live/my-link');
+  fs.symlinkSync('readme.md', linkPath);
+  writeFile(fixture.overlayDir, 'directory-source/readme.md', 'directory two\n');
+
+  const status = fixture.run(['status']);
+  assert.equal(status.code, 1, status.output);
+  assert.match(status.output, /^live-edited directory-live\/my-link {2}.*apply --capture directory-live\/my-link, or rm directory-live\/my-link if the overlay stopped shipping it$/m);
+  const stopped = fixture.run(['apply']);
+  assert.equal(stopped.code, 1, stopped.output);
+  assert.equal(fs.readlinkSync(linkPath), 'readme.md');
+
+  const captured = fixture.run(['apply', '--capture', 'directory-live/my-link']);
+  assert.equal(captured.code, 0, captured.output);
+  assert.equal(fs.readlinkSync(path.join(fixture.overlayDir, 'directory-source/my-link')), 'readme.md');
+  const applied = fixture.run(['apply']);
+  assert.equal(applied.code, 0, applied.output);
+  assert.equal(fs.readlinkSync(linkPath), 'readme.md');
+  assert.equal(fs.readFileSync(path.join(fixture.tree, 'directory-live/readme.md'), 'utf8'), 'directory two\n');
+  assert.equal(fixture.run(['status']).code, 0);
+});
+
+// JSON has no octal numbers, so a mode written as 644 is the decimal 644. Its low
+// bits name no mode anyone meant, so it must never reach an existing file.
+test('a manifest mode written as a decimal 644 leaves an existing destination as it is', (t) => {
+  const fixture = createFixture(t);
+  seedState(fixture);
+  const guarded = path.join(fixture.tree, 'guarded.txt');
+  fs.chmodSync(guarded, 0o644);
+  fixture.manifest.overlays.find((entry) => entry.id === 'guarded-file').mode = 644;
+  writeManifest(fixture);
+  const applied = fixture.run(['apply']);
+  assert.equal(applied.code, 0, applied.output);
+  assert.equal(fs.statSync(guarded).mode & 0o777, 0o644);
+  assert.equal(fixture.run(['status']).code, 0);
+});
+
+test('a mode change in a source or in the manifest reaches an existing destination', (t) => {
+  const fixture = createFixture(t);
+  seedState(fixture);
+  const modeOf = (relativePath) => fs.statSync(path.join(fixture.tree, relativePath)).mode & 0o777;
+
+  fs.chmodSync(path.join(fixture.overlayDir, 'directory-source/readme.md'), 0o755);
+  const sourceStatus = fixture.run(['status']);
+  assert.equal(sourceStatus.code, 1, sourceStatus.output);
+  assert.match(sourceStatus.output, /^overlay-edited directory-live\/readme\.md /m);
+  const sourceApply = fixture.run(['apply']);
+  assert.equal(sourceApply.code, 0, sourceApply.output);
+  assert.equal(modeOf('directory-live/readme.md'), 0o755);
+
+  fixture.manifest.overlays.find((entry) => entry.id === 'guarded-file').mode = 0o600;
+  writeManifest(fixture);
+  const manifestStatus = fixture.run(['status']);
+  assert.equal(manifestStatus.code, 1, manifestStatus.output);
+  assert.match(manifestStatus.output, /^overlay-edited guarded\.txt /m);
+  const manifestApply = fixture.run(['apply']);
+  assert.equal(manifestApply.code, 0, manifestApply.output);
+  assert.equal(modeOf('guarded.txt'), 0o600);
+  assert.equal(fixture.run(['status']).code, 0);
+});

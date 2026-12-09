@@ -1851,3 +1851,66 @@ test('repin --stage keeps a top-level link kept by kind once when another link r
   assert.equal(fs.readlinkSync(path.join(stageDir, 'shared')), 'proj-shared');
   assert.equal(read(stageDir, '.skilled/skills/mine/SKILL.md'), 'mine\n');
 });
+
+// Upstream may turn a folder into a file or a link. When the run deletes every
+// file the folder holds, the folder is upstream's own, and the delete-then-copy
+// order leaves the path free for the new shape.
+for (const [shape, upstreamValue, readShape] of [
+  ['file', 'now a file\n', (filePath) => fs.readFileSync(filePath, 'utf8')],
+  ['link', { link: 'skills' }, (filePath) => fs.readlinkSync(filePath)],
+]) {
+  test(`a re-pin replaces a folder upstream now ships as a ${shape}, and the rollback puts the folder back`, (t) => {
+    const fixture = createRepinFixture(t, {
+      oldEntries: { '.skilled/x/a.txt': 'a\n', '.skilled/x/sub/b.txt': 'b\n' },
+      newEntries: { '.skilled/x': upstreamValue },
+    });
+    const result = fixture.repin();
+    assert.equal(result.code, 0, result.output);
+    assert.equal(readShape(path.join(fixture.tree, '.skilled/x')), shape === 'file' ? 'now a file\n' : 'skills');
+
+    const runId = fs.readdirSync(fixture.runsDir)[0];
+    const rolledBack = fixture.run(['repin', '--rollback', runId]);
+    assert.equal(rolledBack.code, 0, rolledBack.output);
+    assert.equal(read(fixture.tree, '.skilled/x/a.txt'), 'a\n');
+    assert.equal(read(fixture.tree, '.skilled/x/sub/b.txt'), 'b\n');
+  });
+}
+
+test('a re-pin still refuses a folder upstream now ships as a file while it holds a project file', (t) => {
+  const fixture = createRepinFixture(t, {
+    oldEntries: { '.skilled/x/a.txt': 'a\n' },
+    newEntries: { '.skilled/x': 'now a file\n' },
+  });
+  writeFile(fixture.tree, '.skilled/x/mine.md', 'project file\n');
+  const before = fixture.digest();
+  const result = fixture.repin();
+  assert.equal(result.code, 2, result.output);
+  assert.match(result.output, /^refuse: (unowned )?\.skilled\/x /m);
+  assert.equal(fixture.digest(), before);
+});
+
+// A run that stopped before it wrote the tree has nothing to roll back, so it
+// names no rollback and leaves no run folder a rollback would then refuse.
+test('a re-pin that fails in its backup step prints no rollback line and keeps no run folder', (t) => {
+  const fixture = createRepinFixture(t);
+  fixture.manifest.regenerate[0].outputs.push('gen.fifo');
+  writeManifest(fixture);
+  const fifo = path.join(fixture.tree, 'gen.fifo');
+  const made = spawnSync('mkfifo', [fifo], { encoding: 'utf8' });
+  assert.equal(made.status, 0, made.stderr);
+
+  const result = fixture.repin();
+  assert.equal(result.code, 2, result.output);
+  assert.match(result.output, /^error: refusing to back up gen\.fifo, which is not a file or a link$/m);
+  assert.match(result.output, /failed in its backup step/);
+  assert.doesNotMatch(result.output, ROLLBACK_LINE);
+  assert.doesNotMatch(result.output, /Next: add "gen\.fifo" to repin\.exclude/);
+  assert.deepEqual(fs.existsSync(fixture.runsDir) ? fs.readdirSync(fixture.runsDir) : [], []);
+
+  // Followed, the Next line lets the same re-pin finish.
+  const next = result.output.match(/^ {2}Next: mv '?([^' ]+)'? '?([^' ]+)'?, then rerun the re-pin$/m);
+  assert.ok(next, result.output);
+  fs.renameSync(next[1], next[2]);
+  const rerun = fixture.repin();
+  assert.equal(rerun.code, 0, rerun.output);
+});

@@ -221,6 +221,10 @@ function jsonEntryRemedy(entry, ctx, message) {
       `\n  Next: add one entry to ${shellPath(entry.destination)} by hand, or write the whole value with a set ` +
       `operation in ${source}, then ${status}`;
   }
+  if (/^key ".*" appears \d+ times/.test(message)) {
+    return '\n  a key held twice leaves no single copy for the entry set to change, and readers would ignore an edit to the first' +
+      `\n  Next: remove the extra copies of that key from ${shellPath(entry.destination)} by hand, then ${status}`;
+  }
   if (/^anchor ".*" appears \d+ times/.test(message)) {
     return '\n  an anchor has to name exactly one item, or the insert has no single place to go' +
       `\n  Next: edit the match in ${source} so it names one item of ${entry.destination}, then ${status}`;
@@ -256,6 +260,17 @@ function readLiveOrNull(filePath) {
     return fs.readFileSync(filePath);
   } catch (error) {
     if (error && (error.code === 'ENOENT' || error.code === 'ENOTDIR' || error.code === 'EISDIR')) return null;
+    throw error;
+  }
+}
+
+// A link compared by its target, the way git stores it, so a dangling link or
+// one that leads to a folder still has bytes to judge.
+function readLinkTargetOrNull(filePath) {
+  try {
+    return Buffer.from(fs.readlinkSync(filePath));
+  } catch (error) {
+    if (error && (error.code === 'ENOENT' || error.code === 'ENOTDIR' || error.code === 'EINVAL')) return null;
     throw error;
   }
 }
@@ -412,9 +427,37 @@ function collectRemovalPaths(filePath) {
   return paths;
 }
 
+// The permission bits a mode names, or null when it names none. A manifest entry
+// may give its mode as a number or as an octal string. JSON has no octal numbers,
+// so a number above 0o777, such as 644 meant as octal, names no mode rather than
+// its masked low bits, which could leave a file unreadable.
+function permissionBits(mode) {
+  if (typeof mode === 'number' && Number.isInteger(mode)) return mode >= 0 && mode <= 0o777 ? mode : null;
+  if (typeof mode === 'string' && /^0?[0-7]{3}$/.test(mode)) return Number.parseInt(mode, 8) & 0o777;
+  return null;
+}
+
+// Whether a regular file's permission bits differ from the ones a mode names.
+// A path that is no regular file, or a mode that names none, never differs.
+function modeDiffers(filePath, mode) {
+  const wanted = permissionBits(mode);
+  if (wanted === null) return false;
+  let stats;
+  try {
+    stats = fs.lstatSync(filePath);
+  } catch {
+    return false;
+  }
+  return stats.isFile() && (stats.mode & 0o777) !== wanted;
+}
+
 function writeFile(filePath, buffer, mode) {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
   fs.writeFileSync(filePath, buffer, { mode: mode || 0o644 });
+  // The create mode applies only to a new file and passes through the umask, so
+  // a named mode is set again here: an existing destination takes it as well.
+  const bits = permissionBits(mode);
+  if (bits !== null) fs.chmodSync(filePath, bits);
 }
 
 /**
@@ -1361,6 +1404,45 @@ function findMember(node, key) {
   return node.members.find((member) => member.key === key);
 }
 
+/**
+ * The member of an object that holds a key an operation walks or writes. JSON
+ * readers keep the last copy of a repeated key, so an edit to any one copy may
+ * never be read, and no copy is the one to change: a repeated key is refused.
+ * @param {object} node Object node.
+ * @param {string} key Key to find.
+ * @param {Array<string|number>} keys Path down to and including the key, for the message.
+ * @returns {object|undefined} The member, or undefined when the object lacks the key.
+ */
+function soleMember(node, key, keys) {
+  const members = node.members.filter((member) => member.key === key);
+  if (members.length > 1) {
+    throw new Error(`key "${keys.join('.')}" appears ${members.length} times, and JSON readers keep only the last copy`);
+  }
+  return members[0];
+}
+
+/**
+ * `nodeAtPath` for a path an operation edits, refusing a repeated key on the way.
+ * @param {object} root Root node of the parsed document.
+ * @param {Array<string|number>} keys Path to the node.
+ * @returns {object} The node at the path.
+ */
+function editNodeAtPath(root, keys) {
+  let node = root;
+  // An array step is followed too, so every object below an index is checked.
+  for (let index = 0; index < keys.length && node; index += 1) {
+    if (node.type === 'object') {
+      const member = soleMember(node, keys[index], keys.slice(0, index + 1));
+      node = member ? member.value : null;
+    } else if (node.type === 'array') {
+      node = node.items[keys[index]] || null;
+    } else {
+      node = null;
+    }
+  }
+  return nodeAtPath(root, keys);
+}
+
 function matchIndex(arrayNode, match, identityKey) {
   const wanted = match[identityKey];
   const found = [];
@@ -1442,7 +1524,7 @@ function planOperation(operation, root, text, style, edits, options) {
   if (operation.op === 'set') {
     const parentPath = operation.path.slice(0, -1);
     const lastKey = operation.path[operation.path.length - 1];
-    const parent = operation.path.length > 0 ? nodeAtPath(root, parentPath) : null;
+    const parent = operation.path.length > 0 ? editNodeAtPath(root, parentPath) : null;
     // Every set is reported, changed or not, so a value an older engine wrote is
     // recorded by the first apply that still names it. A key stays marked as
     // added for as long as the record says this overlay put it there.
@@ -1454,7 +1536,7 @@ function planOperation(operation, root, text, style, edits, options) {
       .some((record) => record.added === true && samePath(record.path, operation.path));
     // A key the object does not hold yet is added after its last member, so one
     // entry set fits the file before and after upstream starts shipping the key.
-    if (parent && parent.type === 'object' && typeof lastKey === 'string' && !findMember(parent, lastKey)) {
+    if (parent && parent.type === 'object' && typeof lastKey === 'string' && !soleMember(parent, lastKey, operation.path)) {
       const reference = parent.members[parent.members.length - 1];
       if (!reference) throw new Error(`cannot insert into the empty object at ${parentPath.join('.')}`);
       const indent = lineIndent(text, reference.keyStart);
@@ -1466,7 +1548,7 @@ function planOperation(operation, root, text, style, edits, options) {
       reportSet(true);
       return 'changed';
     }
-    const target = nodeAtPath(root, operation.path);
+    const target = editNodeAtPath(root, operation.path);
     const current = JSON.parse(text.slice(target.start, target.end));
     reportSet(wasAdded);
     if (deepEqual(current, operation.value)) {
@@ -1486,11 +1568,11 @@ function planOperation(operation, root, text, style, edits, options) {
   }
 
   if (operation.op === 'setKeyOnItem') {
-    const arrayNode = nodeAtPath(root, operation.path);
+    const arrayNode = editNodeAtPath(root, operation.path);
     const index = matchIndex(arrayNode, operation.match, operation.identityKey);
     if (index < 0) throw new Error(`anchor ${describe(operation.match)} not found under ${operation.path.join('.')}`);
     const item = arrayNode.items[index];
-    const member = findMember(item, operation.key);
+    const member = soleMember(item, operation.key, [...operation.path, operation.key]);
     // Reported on every pass, like a `set`, so a value an older engine wrote is
     // recorded by the first apply that still names it, and a key stays marked as
     // added for as long as the record says this overlay put it there.
@@ -1534,7 +1616,7 @@ function planOperation(operation, root, text, style, edits, options) {
   }
 
   if (operation.op === 'insertItems' || operation.op === 'appendItems') {
-    const arrayNode = nodeAtPath(root, operation.path);
+    const arrayNode = editNodeAtPath(root, operation.path);
     const identityKey = operation.identityKey;
     const recordedItems = options.recordedItems || [];
     // Only an item this overlay put there is reported back as its own: an item
@@ -1626,8 +1708,8 @@ function planOperation(operation, root, text, style, edits, options) {
   }
 
   if (operation.op === 'insertObjectKeys') {
-    const objectNode = nodeAtPath(root, operation.path);
-    if (operation.beforeKey && options.onWarning && !findMember(objectNode, operation.beforeKey)) {
+    const objectNode = editNodeAtPath(root, operation.path);
+    if (operation.beforeKey && options.onWarning && !soleMember(objectNode, operation.beforeKey, [...operation.path, operation.beforeKey])) {
       options.onWarning(`insertObjectKeys before ${describe(operation.beforeKey)} at ${pathLabel(operation.path)} ` +
         'finds no such key, so its keys go at the end of the object; point beforeKey at a key the file holds');
     }
@@ -1642,7 +1724,7 @@ function planOperation(operation, root, text, style, edits, options) {
     const wasAdded = (entry) => (options.recordedSets || [])
       .some((record) => record.added === true && samePath(record.path, [...operation.path, entry.key]));
     for (const entry of operation.entries) {
-      const existing = findMember(objectNode, entry.key);
+      const existing = soleMember(objectNode, entry.key, [...operation.path, entry.key]);
       reportEntry(entry, existing ? wasAdded(entry) : true);
       if (existing) {
         const parsed = JSON.parse(text.slice(existing.value.start, existing.value.end));
@@ -1664,7 +1746,7 @@ function planOperation(operation, root, text, style, edits, options) {
       pending.push(entry);
     }
     if (pending.length === 0) return hasRewritten ? 'changed' : 'unchanged';
-    const anchor = operation.beforeKey ? findMember(objectNode, operation.beforeKey) : null;
+    const anchor = operation.beforeKey ? soleMember(objectNode, operation.beforeKey, [...operation.path, operation.beforeKey]) : null;
     const reference = anchor || objectNode.members[objectNode.members.length - 1];
     if (!reference) throw new Error(`cannot insert into the empty object at ${operation.path.join('.')}`);
     const indent = lineIndent(text, reference.keyStart);
@@ -1735,7 +1817,7 @@ function removalMatches(arrayNode, wanted, identityKey) {
 function planRemoveItems(operation, root, text, edits, options) {
   const label = pathLabel(operation.path);
   const identityKey = operation.identityKey;
-  const arrayNode = nodeAtPath(root, operation.path);
+  const arrayNode = editNodeAtPath(root, operation.path);
   if (arrayNode.type !== 'array') {
     const article = /^[aeiou]/.test(arrayNode.type) ? 'an' : 'a';
     throw new Error(`removeItems at ${label} needs an array there, and the file holds ${article} ${arrayNode.type}`);
@@ -2777,7 +2859,9 @@ function planFileOverlay(entry, ctx, problems, acceptedSha256, { recordedLinks }
     // Guarded paths need a recorded applied hash before restoration after removal.
     return { writes: [output], deletes: [], outputs: [output] };
   }
-  if (Buffer.compare(current, desired) === 0) return { writes: [], deletes: [], outputs: [output] };
+  if (Buffer.compare(current, desired) === 0) {
+    return { writes: modeDiffers(destinationPath, entry.mode) ? [output] : [], deletes: [], outputs: [output] };
+  }
   if (!entry.pinnedSha256) {
     return { writes: [output], deletes: [], outputs: [output] };
   }
@@ -2905,7 +2989,8 @@ function planDirectoryOverlay(entry, ctx, problems, acceptedSha256, { recordedLi
       sourcePath: path.join(sourceDir, rel),
       ...(replacesFolder ? { replacesFolder } : {}),
     });
-    if (!existing || existing.kind !== 'file' || Buffer.compare(existing.buffer, wanted.buffer) !== 0) {
+    if (!existing || existing.kind !== 'file' || Buffer.compare(existing.buffer, wanted.buffer) !== 0 ||
+        existing.mode !== wanted.mode) {
       writes.push(outputs[outputs.length - 1]);
     }
   }
@@ -2913,16 +2998,17 @@ function planDirectoryOverlay(entry, ctx, problems, acceptedSha256, { recordedLi
     if (!desired.has(rel)) {
       const destinationPath = path.join(destinationDir, rel);
       deletes.push(destinationPath);
-      if (current.get(rel).kind === 'file') {
-        // The overlay's copy is the whole folder, so a file it lacks is its own
-        // delete while that file still holds upstream's bytes.
-        outputs.push({
-          filePath: destinationPath,
-          buffer: null,
-          sourcePath: path.join(sourceDir, rel),
-          replacedSubtree: true,
-        });
-      }
+      // The overlay's copy is the whole folder, so a file it lacks is its own
+      // delete while that file still holds upstream's bytes. A link is judged
+      // the same way by its target, so apply never removes a link a person
+      // added there without a word.
+      outputs.push({
+        filePath: destinationPath,
+        buffer: null,
+        sourcePath: path.join(sourceDir, rel),
+        replacedSubtree: true,
+        ...(current.get(rel).kind === 'symlink' ? { isLink: true } : {}),
+      });
     }
   }
   // Deepest first, so a removed folder is empty by the time its own delete runs.
@@ -2951,6 +3037,26 @@ function anchorLineOffset(text, anchor, from = 0) {
     start = newline + 1;
   }
   return found;
+}
+
+/**
+ * The text apply writes for a destination that already holds the begin marker.
+ * Our own block is rewritten in place; the separator that carries it is part of
+ * the fragment, so the text before the marker is kept as it is. With an anchor,
+ * everything from the anchor line on is upstream's and stays, and what sat
+ * between the end marker and the anchor was the old fragment's trailing
+ * separator. Without one, the block ends the file.
+ * @param {object} entry Manifest overlay entry.
+ * @param {string} currentText Destination text holding the begin marker.
+ * @param {string} fragmentText The block to write, from its begin marker on.
+ * @returns {string|null} The rebuilt text, or null when the anchor line is missing.
+ */
+function rebuildAroundBlock(entry, currentText, fragmentText) {
+  const head = currentText.slice(0, currentText.indexOf(entry.beginMarker));
+  const block = fragmentText.slice(fragmentText.indexOf(entry.beginMarker));
+  if (entry.insertBefore === undefined) return `${head}${block}`;
+  const at = anchorLineOffset(currentText, entry.insertBefore, currentText.indexOf(entry.endMarker));
+  return at < 0 ? null : `${head}${block}${currentText.slice(at)}`;
 }
 
 /**
@@ -3017,26 +3123,13 @@ function planMarkedSectionOverlay(entry, ctx, problems, acceptedSha256) {
       problems.push(`${entry.destination} has the begin marker but no end marker; rebase the overlay`);
       return { writes: [], deletes: [], outputs: [] };
     }
-    // Our own block is rewritten in place; the separator that carries it is
-    // part of the fragment, so the text before the marker is kept as it is.
+    expected = rebuildAroundBlock(entry, currentText, fragmentText);
     const head = currentText.slice(0, begin);
-    const block = fragmentText.slice(fragmentText.indexOf(entry.beginMarker));
-    if (anchor === undefined) {
-      expected = `${head}${block}`;
-    } else {
-      // Everything from the anchor on is upstream's and stays; what sat between
-      // the end marker and the anchor was the old fragment's trailing separator.
-      const at = anchorLineOffset(currentText, anchor, endMarkerIndex);
-      const tailAfterBlock = currentText.slice(endMarkerIndex + entry.endMarker.length);
-      if (at >= 0) {
-        expected = `${head}${block}${currentText.slice(at)}`;
-      } else if (head.startsWith(baseText) && tailAfterBlock.trim() === '') {
-        // The block still sits at the end, where the entry put it before it
-        // named an anchor, so the move starts again from the base copy.
-        expected = placeIntoBase();
-      } else {
-        expected = null;
-      }
+    const tailAfterBlock = currentText.slice(endMarkerIndex + entry.endMarker.length);
+    if (expected === null && head.startsWith(baseText) && tailAfterBlock.trim() === '') {
+      // The block still sits at the end, where the entry put it before it
+      // named an anchor, so the move starts again from the base copy.
+      expected = placeIntoBase();
     }
   } else if (currentText === baseText) {
     expected = placeIntoBase();
@@ -3049,7 +3142,7 @@ function planMarkedSectionOverlay(entry, ctx, problems, acceptedSha256) {
     return { writes: [], deletes: [], outputs: [] };
   }
   const output = { filePath: destinationPath, buffer: Buffer.from(expected, 'utf8'), mode: entry.mode, sourcePath: fragmentPath };
-  if (expected === currentText) return { writes: [], deletes: [], outputs: [output] };
+  if (expected === currentText && !modeDiffers(destinationPath, entry.mode)) return { writes: [], deletes: [], outputs: [output] };
   return { writes: [output], deletes: [], outputs: [output] };
 }
 
@@ -3170,7 +3263,7 @@ function planJsonOverlay(entry, ctx, problems, acceptedSha256, { recordedItems, 
   }
   const output = { filePath: destinationPath, buffer: Buffer.from(expected, 'utf8'), mode: entry.mode, sourcePath: specPath };
   const listed = { listedItems, listedSets, listedKeys, warnings };
-  if (expected === currentText) return { writes: [], deletes: [], outputs: [output], ...listed };
+  if (expected === currentText && !modeDiffers(destinationPath, entry.mode)) return { writes: [], deletes: [], outputs: [output], ...listed };
   return { writes: [output], deletes: [], outputs: [output], ...listed };
 }
 
@@ -3233,7 +3326,7 @@ function planSkillRootOverlay(entry, ctx, problems, acceptedSha256, { recordedLi
     const isUnderReplaced = [...replacedSubtrees].some((prefix) => item.path === prefix || item.path.startsWith(`${prefix}/`));
     if (!isUnderReplaced) continue;
     const absolute = path.join(destinationDir, item.path);
-    if (isFile(absolute)) snapshot.set(item.path, fs.readFileSync(absolute));
+    if (isFile(absolute)) snapshot.set(item.path, { buffer: fs.readFileSync(absolute), mode: fs.statSync(absolute).mode & 0o777 });
   }
 
   const writes = [];
@@ -3297,8 +3390,8 @@ function planSkillRootOverlay(entry, ctx, problems, acceptedSha256, { recordedLi
   // A retained path that sits inside a replaced subtree survives the mirror,
   // so it is written back from the snapshot and never deleted in the first
   // place. That keeps the second apply a no-op instead of a delete-and-restore.
-  for (const [rel, buffer] of snapshot) {
-    desired.set(rel, { kind: 'file', buffer, mode: 0o644 });
+  for (const [rel, { buffer, mode }] of snapshot) {
+    desired.set(rel, { kind: 'file', buffer, mode });
   }
 
   const current = walkTree(destinationDir);
@@ -3338,7 +3431,8 @@ function planSkillRootOverlay(entry, ctx, problems, acceptedSha256, { recordedLi
       }
       continue;
     }
-    if (!existing || existing.kind !== 'file' || Buffer.compare(existing.buffer, wanted.buffer) !== 0) {
+    if (!existing || existing.kind !== 'file' || Buffer.compare(existing.buffer, wanted.buffer) !== 0 ||
+      existing.mode !== wanted.mode) {
       writes.push({ filePath: destinationPath, buffer: wanted.buffer, mode: wanted.mode, ...(replacesFolder ? { replacesFolder } : {}) });
     }
   }
@@ -4891,7 +4985,9 @@ function classifyDestination({ output, plan, key, live, state, manifest, upstrea
   const desired = output.buffer;
   const hasState = Object.prototype.hasOwnProperty.call(state.files, key);
   const appliedHash = hasState ? state.files[key] : undefined;
-  if (buffersEqual(live, desired)) return 'in-sync';
+  // Bytes alone do not settle it: an output that names a mode owns the
+  // destination's permission bits too, so a mode apply would set is pending work.
+  if (buffersEqual(live, desired)) return modeDiffers(output.filePath, output.mode) ? 'overlay-edited' : 'in-sync';
   // A path the entry declares removed is the overlay's own deletion, and apply is
   // the only way to carry it out, so a live file there is pending work, never a
   // person's edit to capture.
@@ -5045,7 +5141,7 @@ function analyze(ctx, manifest, state, upstreamBytes = pinnedUpstreamBytes(manif
           output,
           plan,
           key,
-          live: readLiveOrNull(output.filePath),
+          live: output.isLink ? readLinkTargetOrNull(output.filePath) : readLiveOrNull(output.filePath),
           state,
           manifest,
           upstreamBytes,
@@ -5081,7 +5177,15 @@ function analyze(ctx, manifest, state, upstreamBytes = pinnedUpstreamBytes(manif
 
 function fixFor(ctx, record) {
   if (record.state === 'overlay-edited') return ENGINE_COMMAND + ' apply';
-  if (record.state === 'live-edited') return ENGINE_COMMAND + ' apply --capture ' + shellPath(record.key);
+  if (record.state === 'live-edited') {
+    const capture = ENGINE_COMMAND + ' apply --capture ' + shellPath(record.key);
+    // No hash is recorded for a link, so a link a person added and one the source
+    // stopped shipping read the same; capture would put the second back.
+    if (record.output && record.output.isLink) {
+      return capture + ', or rm ' + shellPath(record.key) + ' if the overlay stopped shipping it';
+    }
+    return capture;
+  }
   if (record.state === 'cannot-apply') {
     // The fix column is one line, so each reason keeps only its first line; the
     // why and Next lines under a problem print with the BLOCKED line itself.
@@ -6016,8 +6120,9 @@ function applyUnderLock(ctx, manifest, options = {}) {
  * @returns {number} 0 when applied, 1 on conflict, 2 when the lock is held.
  */
 function commandApply(ctx, options = {}) {
-  const manifest = loadManifest(ctx);
-  return withLock(ctx, 'overlay-engine apply', () => applyUnderLock(ctx, manifest), options);
+  // Read under the lock, so a manifest another run rewrote before releasing it
+  // is the one this run plans against.
+  return withLock(ctx, 'overlay-engine apply', () => applyUnderLock(ctx, loadManifest(ctx)), options);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -6173,7 +6278,10 @@ function captureUnderLock(ctx, manifest, inputPath) {
       shellPath(record.sourcePath) + ', then ' + nextEngine(ctx.root, 'status').slice('Next: '.length));
     return EXIT_ERROR;
   }
-  if (!isFile(record.destinationPath)) {
+  // A folder overlay ships links as well as files, so a link a person added
+  // inside one is captured as a link.
+  const isLiveLink = record.entry.scope === 'directory' && readLinkTargetOrNull(record.destinationPath) !== null;
+  if (!isLiveLink && !isFile(record.destinationPath)) {
     console.log('refuse: live destination is not a regular file: ' + record.key);
     console.log('  capture copies one live file over its overlay copy');
     console.log('  Next: once ' + shellPath(record.key) + ' is a regular file again, ' +
@@ -6209,6 +6317,13 @@ function captureUnderLock(ctx, manifest, inputPath) {
     printStoppedByDestination(ctx, record.key);
     return EXIT_CONFLICT;
   }
+  if (isLiveLink) {
+    // The source then ships the same link, and apply leaves the live one as it
+    // is. The state records no hash for a link, so it stays as it was read.
+    ensureSymlink(record.sourcePath, fs.readlinkSync(record.destinationPath));
+    console.log('captured ' + record.key);
+    return EXIT_OK;
+  }
   const live = fs.readFileSync(record.destinationPath);
   let source = live;
   if (record.entry.scope === 'marked-section') {
@@ -6219,6 +6334,18 @@ function captureUnderLock(ctx, manifest, inputPath) {
       console.log(`refuse: ${record.key} has no block to capture: ${error.message}`);
       console.log('  capture copies the block between the markers, up to the anchor line of a placed block, so without them there is no block to copy');
       console.log(`  Next: put the missing line back in ${shellPath(record.key)} with the edited block in place, then ` +
+        nextEngine(ctx.root, 'apply --capture ' + shellPath(record.key)).slice('Next: '.length));
+      return EXIT_ERROR;
+    }
+    // The capture records the whole live file's hash, so it holds only when
+    // apply, given the captured block, writes that same file back. Text after
+    // the end marker of an unanchored block is not part of that rebuild.
+    const liveText = live.toString('utf8');
+    if (rebuildAroundBlock(record.entry, liveText, source.toString('utf8')) !== liveText) {
+      console.log(`refuse: ${record.key} has text outside its block that apply would not keep`);
+      console.log(`  apply rebuilds the file from the text before ${record.entry.beginMarker} and the captured block, ` +
+        `so text after ${record.entry.endMarker} would be lost`);
+      console.log(`  Next: move that text inside the block or above ${record.entry.beginMarker} in ${shellPath(record.key)}, then ` +
         nextEngine(ctx.root, 'apply --capture ' + shellPath(record.key)).slice('Next: '.length));
       return EXIT_ERROR;
     }
@@ -6247,8 +6374,7 @@ function captureUnderLock(ctx, manifest, inputPath) {
  * @returns {number} 0 when captured, 1 when not live-edited, 2 on refusal.
  */
 function commandCapture(ctx, inputPath, options = {}) {
-  const manifest = loadManifest(ctx);
-  return withLock(ctx, 'overlay-engine capture', () => captureUnderLock(ctx, manifest, inputPath), options);
+  return withLock(ctx, 'overlay-engine capture', () => captureUnderLock(ctx, loadManifest(ctx), inputPath), options);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -6675,6 +6801,7 @@ function blobDifference(filePath, blob, format) {
 function unownedDrift(ctx, manifest, job, touched) {
   const isManaged = managedPathTest(ctx, manifest);
   const format = objectFormat(job.upstream);
+  const deleted = new Set(touched.delete);
   const lines = [];
   for (const relativePath of [...touched.copy, ...touched.delete].sort()) {
     if (isManaged(relativePath)) continue;
@@ -6689,6 +6816,10 @@ function unownedDrift(ctx, manifest, job, touched) {
     // through that link is the link target's file, never a copy at this path.
     if (isUnderAny(relativePath, touched.delete)) continue;
     if (!pathExists(filePath)) continue;
+    // A folder whose every file the run deletes is upstream's old shape of this
+    // path, and the deletes clear it before the copy writes the new one. Each of
+    // those deletes is judged against the old pin on its own line.
+    if (isFolderEmptiedByDeletes(ctx.root, relativePath, deleted)) continue;
     if (blobDifference(filePath, job.newBlobs.get(relativePath), format)) {
       lines.push(`refuse: unowned ${relativePath} is not in the old pin, and the tree holds its own copy there` +
         '\n  the re-pin copies upstream over this path, so the copy the tree holds would be lost' +
@@ -6739,11 +6870,34 @@ function treeShapeProblems(root, touched) {
         '\n  the copy writes this path into a folder, and that path is not one' +
         `\n  Next: mv ${shellPath(path.join(root, blockedAt))} ${shellPath(path.join(root, blockedAt) + '.keep')}, then rerun the re-pin` +
         `\n  or, to keep it where it is: add "${relativePath}" to repin.exclude in ${MANIFEST_FILE}, then rerun the re-pin`);
-    } else if (isDirectory(path.join(root, relativePath))) {
+    } else if (isDirectory(path.join(root, relativePath)) && !isFolderEmptiedByDeletes(root, relativePath, deletedFirst)) {
       lines.push(`refuse: ${relativePath} is a folder in the tree where upstream ships a file; list it in repin.exclude to keep it`);
     }
   }
   return lines;
+}
+
+/**
+ * Whether a live path is a folder that holds nothing but paths the run deletes.
+ * The deletes run first and prune each parent they empty, so such a folder is
+ * gone before the copy writes the file or link upstream now ships there. An
+ * empty folder below it is never a delete's parent, so it would stay and block
+ * the write.
+ * @param {string} root Destination tree root.
+ * @param {string} relativePath Path relative to the root.
+ * @param {Set<string>} deleted Paths the run deletes, relative to the root.
+ * @returns {boolean}
+ */
+function isFolderEmptiedByDeletes(root, relativePath, deleted) {
+  if (!isDirectory(path.join(root, relativePath))) return false;
+  const holdsOnlyDeletes = (folder) => {
+    const items = fs.readdirSync(path.join(root, folder), { withFileTypes: true });
+    return items.length > 0 && items.every((item) => {
+      const child = folder + '/' + item.name;
+      return item.isDirectory() ? holdsOnlyDeletes(child) : deleted.has(child);
+    });
+  };
+  return holdsOnlyDeletes(relativePath);
 }
 
 /**
@@ -6878,6 +7032,7 @@ function writeBackup(ctx, manifest, analysis, touched, runDir, meta) {
 
   const entries = [];
   const createdDirs = new Set();
+  const deletedPaths = new Set(touched.delete);
   // Record one path's backup entry, copying a file into backupDir, and say
   // whether the path was missing.
   const backUpEntry = (base, relativePath, group, backupDir, tag) => {
@@ -6891,7 +7046,11 @@ function writeBackup(ctx, manifest, analysis, touched, runDir, meta) {
         if (!error || (error.code !== 'ENOENT' && error.code !== 'ENOTDIR')) throw error;
       }
     }
-    if (!stats) {
+    // A folder the deletes empty is backed up through its files, which are
+    // delete entries, so the file or link the copy puts in its place is the
+    // run's own, and a rollback removes it before it restores those files.
+    if (!stats || (group === 'copy' && base === root && stats.isDirectory() &&
+        isFolderEmptiedByDeletes(root, relativePath, deletedPaths))) {
       entries.push({ path: relativePath, ...tag, group, existed: false });
       return true;
     }
@@ -6901,8 +7060,15 @@ function writeBackup(ctx, manifest, analysis, touched, runDir, meta) {
       return false;
     }
     if (isEnvName(relativePath) || !stats.isFile()) {
+      // repin.exclude drops only a path the copy touches. A path the overlays or
+      // the regenerate steps write is backed up whatever that list holds, so the
+      // way past it is to move it aside; the run writes it again.
+      const isCopied = group === 'copy' || group === 'delete';
       throw new Error('refusing to back up ' + relativePath + (stats.isFile() ? ', a .env path' : ', which is not a file or a link') +
-        `\n  Next: add "${relativePath}" to repin.exclude in ${MANIFEST_FILE}, then rerun the re-pin`);
+        (isCopied
+          ? `\n  Next: add "${relativePath}" to repin.exclude in ${MANIFEST_FILE}, then rerun the re-pin`
+          : '\n  the backup keeps only files and links, and repin.exclude never drops a path the overlays or the regenerate steps write' +
+            `\n  Next: mv ${shellPath(filePath)} ${shellPath(filePath + '.keep')}, then rerun the re-pin`));
     }
     const buffer = fs.readFileSync(filePath);
     writeFile(path.join(backupDir, relativePath), buffer, 0o600);
@@ -7478,14 +7644,23 @@ function repinUnderLock(ctx, job, report) {
     // The tree is final here, so what the run left at each path is recorded for a
     // rollback to compare against before it restores anything.
     if (backup) recordAfterHashes(ctx, runDir, backup);
-    if (!job.isStage && !isClean) console.log(rollbackCommand(ctx, runId));
+    // A rollback restores from the backup, so without one there is nothing to
+    // name: the run stopped before it wrote the tree.
+    if (!job.isStage && !isClean && backup) console.log(rollbackCommand(ctx, runId));
     // A stage that printed a blocked line or a miss is not a rehearsal that
     // passed, so it gets its own word instead of the clean stage's.
     report.result = job.isStage
       ? (isClean ? 'STAGED' : 'BLOCKED')
       : (isClean ? 'PASSED' : 'FAILED');
     console.log('RESULT: ' + report.result);
-    fs.writeFileSync(path.join(runDir, 'report.json'), JSON.stringify(report, null, 2) + '\n');
+    if (backup) {
+      fs.writeFileSync(path.join(runDir, 'report.json'), JSON.stringify(report, null, 2) + '\n');
+    } else {
+      // A run folder without a backup would only hold a run id that rollback
+      // then refuses, so the folder and the id both go.
+      fs.rmSync(runDir, { recursive: true, force: true });
+      report.runId = null;
+    }
     if (failure) return EXIT_ERROR;
     return isClean ? EXIT_OK : EXIT_CONFLICT;
   } finally {
@@ -8286,8 +8461,7 @@ function adoptUnderLock(ctx, manifest, inputPath) {
  * @returns {number} Exit code.
  */
 function commandAdopt(ctx, inputPath, options = {}) {
-  const manifest = loadManifest(ctx);
-  return withLock(ctx, 'overlay-engine adopt', () => adoptUnderLock(ctx, manifest, inputPath), options);
+  return withLock(ctx, 'overlay-engine adopt', () => adoptUnderLock(ctx, loadManifest(ctx), inputPath), options);
 }
 
 function gitTextOrNull(cwd, args, env) {
