@@ -1,11 +1,13 @@
 ---
 title: "Custom pi Providers"
-description: "Providers added to pi by config in .pi/models.json rather than shipped in pi's builtin catalog, with the llmgateway (DevPass) setup, key handling and removal."
+description: "Providers added to pi by config in .pi/models.json rather than shipped in pi's builtin catalog, with the llmgateway (DevPass) and OpenScale setup, key handling and removal."
 trigger_phrases:
   - "custom pi providers"
   - "llmgateway pi config"
   - "pi models.json custom provider"
   - "add provider to pi by config"
+  - "openscale pi config"
+  - "openscale opencode credential import"
 ---
 
 # Custom pi Providers
@@ -16,7 +18,7 @@ trigger_phrases:
 
 ## 1. OVERVIEW
 
-pi (`@earendil-works/pi-coding-agent`) builds its runtime provider set from its compiled-in catalog plus every `providers.*` block in `.pi/models.json`. It does not consult a models.dev-style registry, so a provider pi does not ship can still be added here with no code, extension or CLI change.
+pi (`@earendil-works/pi-coding-agent`) builds its runtime provider set from its compiled-in catalog plus every `providers.*` block in `.pi/models.json`. It does not consult a models.dev-style registry, so a provider pi does not ship can still be added here with no code, extension or CLI change. Pi reads `models.json` and `settings.json` from its agent directory (`~/.pi/agent/` by default), not from the project. On a machine where those two files are symlinks to the main checkout's `.pi/` copies, an edit made in a worktree reaches pi only after it lands in the main checkout, or in a run whose `PI_CODING_AGENT_DIR` holds the worktree's copies.
 
 This file documents each custom provider: what it is, why it is wired by config and how to operate or remove it.
 
@@ -30,7 +32,7 @@ Routes two models through the operator's **DevPass** subscription at LLM Gateway
 
 - Provider block: `.pi/models.json` under `providers["llmgateway"]`, with two models. The gateway fronts many more, and only these two are on the roster
 - Enabled in the picker: `.pi/settings.json` `enabledModels`, entries `"llmgateway/deepseek-v4.1-flash-1017"` and `"llmgateway/glm-5.3-flash"`. The older `deepseek-v4.1-flash` is no longer registered here, so Pi cannot run it
-- Default: `.pi/settings.json` sets `defaultProvider` to `"llmgateway"` and `defaultModel` to `"deepseek-v4.1-flash-1017"`, so a `pi` run with no `--model` uses this block's DeepSeek V4.1 Flash 1017 route. The global `defaultThinkingLevel` is `xhigh`, and this model's `thinkingLevelMap` marks `xhigh` unsupported, so Pi's `clampThinkingLevel` rounds the run UP to `max`
+- Default: `.pi/settings.json` sets no `defaultProvider` or `defaultModel`, and its global `defaultThinkingLevel` is `max`. This block's DeepSeek V4.1 Flash 1017 route is the deep-loop fan-out default. A direct cli-pi dispatch names its model, and its default is OpenScale (§6)
 
 **Model ids are BARE, and the pi reference is two-segment**: `llmgateway/<id>`, e.g. `llmgateway/deepseek-v4.1-flash-1017`. A provider-prefixed id inside the block is the easy mistake: see the gotcha below.
 
@@ -48,7 +50,7 @@ Both are reasoning models, and their ladders differ, so each carries its own `th
 
 | Model | Ceiling | Notes |
 |-------|---------|-------|
-| `deepseek-v4.1-flash-1017` | `max` | **The default DeepSeek route**, the 2026-10-17 release. **Image-capable.** $0.15 in and $0.60 out per million tokens, cached reads $0.003, which keeps it under the gateway's Premium threshold. Three efforts plus off: `low`, `high` and `max`. On the gateway `minimal` folds into `low`, `medium` and `xhigh` fold into `high`, `none` disables thinking, and the default is `high`. In pi this block maps `xhigh` to `null`, so `--thinking xhigh` rounds up to `max`. `ultra` and the integer form are rejected here. It carries the `"compat": {"supportsDeveloperRole": false}` entry, because the developer-role rejection described in the gotcha applies to it |
+| `deepseek-v4.1-flash-1017` | `max` | **The deep-loop fan-out default DeepSeek route**, the 2026-10-17 release. **Image-capable.** $0.15 in and $0.60 out per million tokens, cached reads $0.003, which keeps it under the gateway's Premium threshold. Three efforts plus off: `low`, `high` and `max`. On the gateway `minimal` folds into `low`, `medium` and `xhigh` fold into `high`, `none` disables thinking, and the default is `high`. In pi this block maps `xhigh` to `null`, so `--thinking xhigh` rounds up to `max`. `ultra` and the integer form are rejected here. It carries the `"compat": {"supportsDeveloperRole": false}` entry, because the developer-role rejection described in the gotcha applies to it |
 | `glm-5.3-flash` | `max` | Full ladder. Note this route has BOTH `xhigh` and `max`, unlike GLM-5.3-Flash on OpenRouter or opencode-go, which top out at `max` with no `xhigh` |
 
 The global `defaultThinkingLevel` is `xhigh`. The two models do not share one ladder: GLM-5.3-Flash has a real `xhigh` above `high`, and DeepSeek marks `xhigh` unsupported so Pi rounds it up to `max`. Pass `--thinking` explicitly rather than relying on a default that means different things per route.
@@ -112,6 +114,75 @@ Expected: the list shows the two `llmgateway` rows, and each dispatch returns a 
 
 ## 5. REMOVE
 
-To drop llmgateway, delete the `providers["llmgateway"]` block from `.pi/models.json` and its two `"llmgateway/…"` lines from `.pi/settings.json` `enabledModels`. Reset `defaultProvider` and `defaultModel` to another authenticated provider first, so an unqualified dispatch still resolves, and take the bare `deepseek-v4.1-flash-1017` and `glm-5.3-flash` literals out of the fan-out roster and provider map, or those lineages fail.
+To drop llmgateway, delete the `providers["llmgateway"]` block from `.pi/models.json` and its two `"llmgateway/…"` lines from `.pi/settings.json` `enabledModels`. Take the bare `deepseek-v4.1-flash-1017` and `glm-5.3-flash` literals out of the fan-out roster and provider map, or those lineages fail.
 
 To drop a single model, remove its object from the provider block and its `enabledModels` line. No other cleanup is needed. There is no builtin and no stored state beyond an optional pi-login credential you can clear separately.
+
+---
+
+## 6. OPENSCALE
+
+Routes DeepSeek V4.1 Flash through the operator's **OpenScale Unlimited** plan at `https://api.openscale.so/v1`, OpenAI-compatible. The plan bills a flat monthly price with unlimited tokens on that one model. It is the default model for a direct cli-pi or cli-opencode dispatch. The deep-loop fan-out keeps DevPass as its default and reaches OpenScale only when a lineage names it.
+
+Neither pi nor OpenCode ships OpenScale, so both get it by config.
+
+### Where It Lives
+
+- pi: `.pi/models.json` under `providers["openscale"]`, with one model, `deepseek/deepseek-v4.1-flash`. The block sets `"compat": {"sendSessionAffinityHeaders": true}` like the LLM Gateway block, so the cache optimizer does not flag it. A placeholder-key call with those headers still got OpenScale's own `401`, so its edge does not refuse them. The picker entry is `"openscale/deepseek/deepseek-v4.1-flash"` in `.pi/settings.json` `enabledModels`
+- OpenCode: `opencode.json` under `providers.openscale`, in the OpenCode 2 `providers` schema (`package`, `settings.baseURL`, `compatibility.reasoningField`, `capabilities.reasoning.effort`). The repository's `model` and its `build` and `plan` agents select it
+- Fan-out: the literal `openscale/deepseek/deepseek-v4.1-flash` in `PI_SUPPORTED_MODELS`, mapped to provider `openscale` with itself as the selector. An OpenCode lineage passes the same id to `-m`
+
+**Model ids keep the vendor path, so the selector has three segments**: `openscale/deepseek/deepseek-v4.1-flash`. OpenScale's own id is `deepseek/deepseek-v4.1-flash`, and that is what goes on the wire. This is the opposite of the LLM Gateway rule in §2.
+
+### Dispatch
+
+```bash
+pi -p "…" --model openscale/deepseek/deepseek-v4.1-flash --thinking max --mode text --offline </dev/null
+opencode run --standalone -m openscale/deepseek/deepseek-v4.1-flash#max --format json "…" </dev/null
+```
+
+### Thinking And Effort
+
+OpenScale accepts `low`, `high` and `max` plus `none`. It runs `minimal` as `low` and both `medium` and `xhigh` as `high`. The default is `high`. The pi block maps those three aliases to `null`, so pi rounds them up rather than sending a level that changes nothing. The Flash pin forces `max` in the fan-out. Reasoning arrives in `reasoning_content`, which is why the OpenCode block names that field.
+
+### The Plan's Limits
+
+- **One model.** A plan key (`sk-openscale-plan-…`) covers `deepseek/deepseek-v4.1-flash`. Any other OpenScale model, and any `:fast` id, answers `400 model_not_in_plan`. A pay-as-you-go key (`sk-openscale-…`) bills the account balance on every call instead, so store the plan key
+- **Two at full speed.** The 2-agent plan runs two requests at once. A third waits for a free slot by default, with no error and no stated maximum wait. Extra slots run at lower priority and lower speed
+- **Per-minute caps.** 100 requests and 10M tokens per minute per model, shared by every key on the account. Over either cap the API answers `429` with `Retry-After`
+- **Personal use.** OpenScale's terms limit the plan to your own agents. Sharing the key or putting it behind an app breaks them
+
+### Supplying The API Key
+
+The key lives in the macOS Keychain as `openscale-api-key`. Store it once. The command prompts for the key, so it never appears in shell history or a command's arguments:
+
+```bash
+security add-generic-password -U -a "$USER" -s openscale-api-key -w
+```
+
+**pi** reads it with no further step. The block's `apiKey` is `"!security find-generic-password -s openscale-api-key -w"`, so pi runs that command at request time and the key never sits in a process environment.
+
+**OpenCode** has no command form for a key, so import the Keychain value into OpenCode's own credential store once. The key travels through pipes only:
+
+```bash
+security find-generic-password -s openscale-api-key -w \
+  | python3 -c 'import json,secrets,string,sys; a=string.ascii_letters+string.digits; print(json.dumps([{"id":"cred_"+"".join(secrets.choice(a) for _ in range(26)),"integrationID":"openscale","label":"OpenScale","active":True,"value":{"type":"key","key":sys.stdin.read().strip()}}]))' \
+  | opencode auth import
+```
+
+`opencode auth list` then shows `OpenScale … stored`. To rotate the key, update the Keychain item with the same `add-generic-password -U` command, remove the old credential with `opencode auth logout`, and import again. The provider block also lists `OPENSCALE_API_KEY`, so an exported variable works for a direct dispatch on a machine with no Keychain, with the same exposure §3 describes for LLM Gateway. The deep-loop fan-out does not pass `OPENSCALE_API_KEY` through to a child, so a lineage that names OpenScale needs the Keychain item or the stored OpenCode credential.
+
+### Verify
+
+```bash
+pi --list-models | grep openscale
+opencode models --standalone | grep '^openscale/'
+pi -p "Reply with the single word: ok" --model openscale/deepseek/deepseek-v4.1-flash --thinking max --mode text --offline </dev/null
+opencode run --standalone -m openscale/deepseek/deepseek-v4.1-flash#max --format json "Reply with the single word: ok" </dev/null
+```
+
+The two listings prove the config loaded. They do not prove the key, because both list the model with no key at all. Only the two round-trips do. A `401 missing_api_key` means no key reached OpenScale, `401 invalid_api_key` means a wrong one did, and `400 model_not_in_plan` means a pay-as-you-go key or an id outside the plan.
+
+### Remove
+
+Delete `providers["openscale"]` from `.pi/models.json` and its `enabledModels` line from `.pi/settings.json`. Delete `providers.openscale` from `opencode.json` and point its `model` and agent models at another roster id first. Take `openscale/deepseek/deepseek-v4.1-flash` out of `PI_SUPPORTED_MODELS`, `PI_ALLOWED_MODELS`, `PI_MODEL_PROVIDERS` and `PI_MODEL_SELECTORS`. Then clear the credentials with `opencode auth logout` and `security delete-generic-password -s openscale-api-key`.

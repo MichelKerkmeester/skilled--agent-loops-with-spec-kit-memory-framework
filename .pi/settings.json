@@ -13,6 +13,7 @@
     "llmgateway/deepseek-v4.1-flash-1017",
     "mistral/deepseek-v4-1-flash-1017",
     "opencode-go/deepseek-v4.1-flash",
+    "openscale/deepseek/deepseek-v4.1-flash",
     "mistral/zai-glm-5-3-flash",
     "llmgateway/glm-5.3-flash",
     "opencode-go/glm-5.3-flash",
