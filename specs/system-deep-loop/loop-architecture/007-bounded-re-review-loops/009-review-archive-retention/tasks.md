@@ -51,6 +51,7 @@ contextType: "implementation"
 ## Phase 3: Verification
 
 - [x] T006 Run the full runtime suite and typecheck. Verify: PASS: 240 files, 4,151 passed, 11 skipped with phases 007 to 009 applied (baseline 237 and 4,140); typecheck PASS: exit 0.
+- [x] T007 Remove a bulk folder that holds read-only folders. Verify: the read-only case failed with `ENOTEMPTY` before the fix and passes after it; the full suite passes 240 files, 4,162 tests, 11 skipped; typecheck exit 0; the chat UX review archive went from 9.4 GB to 989 MB.
 <!-- /ANCHOR:phase-3 -->
 
 ---

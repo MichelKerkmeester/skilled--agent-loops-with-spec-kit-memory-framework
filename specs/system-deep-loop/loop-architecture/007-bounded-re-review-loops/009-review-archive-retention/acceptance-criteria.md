@@ -52,9 +52,10 @@ One row per criterion. `AC-ID` is stable once written: supersede a criterion, ne
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 |-------|-----|---------------------|--------------|--------|--------|
 | AC-001 | REQ-001 | Given three archives, When retention runs, Then the newest stays whole, the older two lose only the bulk and each gets a manifest | `.skilled/skills/system-deep-loop/runtime/tests/unit/review-archive-retention.vitest.ts:51` passes | Met | - |
-| AC-002 | REQ-002 | Given `--keep-whole 0` or a missing root, When retention runs, Then it exits 3 refused or exits 0 with nothing pruned | `.skilled/skills/system-deep-loop/runtime/tests/unit/review-archive-retention.vitest.ts:99` passes | Met | - |
+| AC-002 | REQ-002 | Given `--keep-whole 0` or a missing root, When retention runs, Then it exits 3 refused or exits 0 with nothing pruned | `.skilled/skills/system-deep-loop/runtime/tests/unit/review-archive-retention.vitest.ts:118` passes | Met | - |
 | AC-003 | REQ-003 | Given a symlinked bulk folder, When retention runs, Then the link goes and its target stays | `.skilled/skills/system-deep-loop/runtime/tests/unit/review-archive-retention.vitest.ts:82` passes | Met | - |
-| AC-004 | REQ-004 | Given the review workflow, When read, Then retention runs after the lifecycle archive and re-review plan and in the confirm restart path | `.skilled/skills/system-deep-loop/runtime/tests/unit/review-archive-retention.vitest.ts:114` passes; drift check exit 0 | Met | - |
+| AC-004 | REQ-004 | Given the review workflow, When read, Then retention runs after the lifecycle archive and re-review plan and in the confirm restart path | `.skilled/skills/system-deep-loop/runtime/tests/unit/review-archive-retention.vitest.ts:133` passes; drift check exit 0 | Met | - |
+| AC-005 | REQ-005 | Given an older archive whose `vibe-home` holds read-only folders, When retention runs, Then `vibe-home` is gone and the iterations stay | `.skilled/skills/system-deep-loop/runtime/tests/unit/review-archive-retention.vitest.ts:99` failed with `ENOTEMPTY` before the fix and passes after it; on the chat UX review archive the fixed script pruned 26 archives and freed 7.34 GiB, 9.4 GB down to 989 MB | Met | - |
 
 ### Status values
 

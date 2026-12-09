@@ -8,7 +8,7 @@
 // refused re-review moves it back, and strips only that bulk from older ones.
 
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 
@@ -94,6 +94,25 @@ describe('review archive retention', () => {
     expect(run(['--archive-root', root]).status).toBe(0);
     expect(existsSync(join(old, 'lineages', 'a', 'vibe-home'))).toBe(false);
     expect(readFileSync(join(outside, 'keep.txt'), 'utf8')).toBe('keep');
+  });
+
+  it('removes a bulk folder that holds read-only folders, as a Vibe plugin cache does', () => {
+    const root = mkdtempSync(join(tmpdir(), 'retention-readonly-'));
+    dirs.push(root);
+    const old = archive(root, '20261207T010000Z');
+    const cache = join(old, 'lineages', 'vibe-1', 'vibe-home', 'logs', 'session', 'plugins', 'pkg');
+    put(join(cache, 'skills', 'cli', 'SKILL.md'));
+    chmodSync(join(cache, 'skills', 'cli', 'SKILL.md'), 0o400);
+    chmodSync(join(cache, 'skills', 'cli'), 0o500);
+    chmodSync(join(cache, 'skills'), 0o500);
+    chmodSync(cache, 0o500);
+    archive(root, '20261209T010000Z');
+
+    const result = run(['--archive-root', root]);
+    expect(result.stderr).toBe('');
+    expect(result.status).toBe(0);
+    expect(existsSync(join(old, 'lineages', 'vibe-1', 'vibe-home'))).toBe(false);
+    expect(existsSync(join(old, 'lineages', 'vibe-1', 'iterations', 'iteration-001.md'))).toBe(true);
   });
 
   it('refuses to strip the newest archive and treats a missing archive root as nothing to do', () => {
