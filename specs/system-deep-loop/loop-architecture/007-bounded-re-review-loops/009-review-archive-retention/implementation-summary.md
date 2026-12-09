@@ -1,29 +1,29 @@
 ---
-title: "Implementation Summary"
-description: "Open with a hook: what changed and why it matters. One paragraph, impact first."
+title: "Implementation Summary: Strip bulk from older review archives"
+description: "Older review archives now lose their bulk; the newest stays whole."
 trigger_phrases:
   - "review archive retention implementation summary"
 importance_tier: "normal"
-contextType: "general"
+contextType: "implementation"
 _memory:
   continuity:
-    packet_pointer: "scaffold/009-review-archive-retention"
-    last_updated_at: "2026-12-09T13:35:08Z"
-    last_updated_by: "template-author"
-    recent_action: "Initialized Level 2 template"
-    next_safe_action: "Replace continuity placeholders"
+    packet_pointer: "system-deep-loop/loop-architecture/007-bounded-re-review-loops/009-review-archive-retention"
+    last_updated_at: "2026-12-09T15:00:00Z"
+    last_updated_by: "claude-opus"
+    recent_action: "Added review archive retention after each restart archive"
+    next_safe_action: "Close the parent packet"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
-      session_id: "scaffold-009-review-archive-retention"
+      session_id: "009-review-archive-retention-build"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: impl-summary-core | v2.4 -->
-# Implementation Summary
+# Implementation Summary: Strip bulk from older review archives
 
 <!-- SPECKIT_LEVEL: 2 -->
 <!-- HVR_REFERENCE: .skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md -->
@@ -32,11 +32,11 @@ _memory:
 
 <!-- ANCHOR:metadata -->
 ## Metadata
-<!-- FILL: Fill the folder name, the completion date and the level. Use the real date. GOOD: `004-rotate-logs-keep`. Completed 2026-10-24. Level 1. WEAK: Folder: TBD. -->
 
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 009-review-archive-retention |
+| **Status** | Complete |
 | **Completed** | 2026-12-09 |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
@@ -45,62 +45,63 @@ _memory:
 
 <!-- ANCHOR:what-built -->
 ## What Was Built
-<!-- FILL: Open with the user-visible change in two sentences, then list each changed file. GOOD: `--keep 3` leaves three archives in `logs/archive`. A plain run leaves all ten. WEAK: Implemented the feature. -->
 
-[YOUR_VALUE_HERE: Opening hook: 2-3 sentences on what changed and why it matters. Lead with impact.]
+Every review restart archived the whole packet, and the audited chat UX review's archive reached 8.8 GB across 26 generations, nearly all of it containment baselines and executor session folders. Older archives now shed that bulk after each restart, and the evidence stays.
 
-### Phase 9: review-archive-retention
+### Strip bulk from older review archives
 
-[What this feature does and why it exists. 1-2 paragraphs. Use direct address.
-Explain what the user gains, not what files you touched.]
+`review-archive-retention.cjs` keeps the newest archive whole, because a refused re-review moves it back, and removes `containment/baseline`, `vibe-home` and `vibe-output` from every older archive, at the packet root and in each lineage. Reports, registries, state logs, iterations, deltas, logs and quarantined evidence stay, and each pruned archive gets a `retention.json` listing what went and how many bytes. The review workflow runs it after the lifecycle archive and any re-review plan, and in the confirm restart path; a failure is logged as a warning.
 
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
-| [YOUR_VALUE_HERE: path] | [YOUR_VALUE_HERE: Created/Modified/Deleted] | [YOUR_VALUE_HERE: What this change accomplishes] |
+| `.skilled/skills/system-deep-loop/runtime/scripts/review-archive-retention.cjs` | Created | Retention CLI |
+| `.skilled/commands/deep/assets/deep-review.yaml`, `.skilled/commands/deep/assets/compiled/deep-review.contract.markdown` | Modified | Two calls, regenerated contract |
+| `.skilled/skills/system-deep-loop/deep-review/references/protocol/loop-protocol.md`, script and test READMEs | Modified | Describe the retention |
+| `.skilled/skills/system-deep-loop/runtime/tests/unit/review-archive-retention.vitest.ts` | Created | Four cases |
 <!-- /ANCHOR:what-built -->
 
 ---
 
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
-<!-- FILL: Name the commands that proved it and the order they ran. GOOD: Ran `--keep 3` and a plain run, then the suite. All three passed. WEAK: Tested and shipped. -->
 
-[YOUR_VALUE_HERE: How was this tested, verified and shipped? What was the rollout approach?]
+The cases were written before the script, though not run red first. The bulk paths are the ones the measured archive showed as the weight; quarantine copies stay because they are evidence of a write outside a lineage.
 <!-- /ANCHOR:how-delivered -->
 
 ---
 
 <!-- ANCHOR:decisions -->
 ## Key Decisions
-<!-- FILL: Write one decision per row. Give the reason, not the label. GOOD: Option over environment variable: one run can pick a different count without editing config. WEAK: Used the best approach. -->
 
 | Decision | Why |
 |----------|-----|
-| [YOUR_VALUE_HERE: What was decided] | [YOUR_VALUE_HERE: Active-voice rationale with specific reasoning] |
+| Keep the newest archive whole | The re-review plan moves it back on a refusal |
+| Strip bulk instead of deleting archives | Reports, registries and state carry the generation chain and its evidence |
+| A failure is a warning | Retention frees space; a failed prune must not fail a review |
 <!-- /ANCHOR:decisions -->
 
 ---
 
 <!-- ANCHOR:verification -->
 ## Verification
-<!-- FILL: Write one check per row with the exact output. GOOD: `ls logs/archive | wc -l` after `--keep 3`: 3. After a plain run: 10. Suite: PASSED. WEAK: All tests pass. -->
 
 | Check | Result |
 |-------|--------|
-| [YOUR_VALUE_HERE: Validation, lint, tests, manual check] | [YOUR_VALUE_HERE: PASS/FAIL with specifics] |
+| Retention cases | PASS: 4 tests |
+| Contract drift | PASS: `check-contract-drift.cjs` exit 0 |
+| Full runtime suite | PASS: 240 files, 4,151 passed, 11 skipped with phases 007 to 009 applied (baseline 237 and 4,140) |
+| Runtime typecheck | PASS: exit 0 |
 <!-- /ANCHOR:verification -->
 
 ---
 
 <!-- ANCHOR:limitations -->
 ## Known Limitations
-<!-- FILL: Name one real limit and the workaround. GOOD: `--keep` deletes the older archives for good. Copy `logs/archive/` aside first when a run may cut too deep. WEAK: No limitations. -->
 
-1. **[YOUR_VALUE_HERE: Limitation]** [YOUR_VALUE_HERE: Specific detail with workaround if one exists.]
+1. **No case was observed red first.** The three script cases were written before the script existed, but neither they nor the wiring case were run before the change.
+2. **Not run on the real archive.** The 8,250,748 KiB figure is measured with `du` over the paths the script removes; the script itself ran only on temp archives.
 <!-- /ANCHOR:limitations -->
 
 ---
-
-

@@ -382,6 +382,19 @@ workflow:
         - rereview_generation: "generation from the JSON line the plan prints"
         - rereview_cap_effective: "cap from the same line"
       on_fail: "Exit 3 is a refusal: print the message from its JSON line and halt with STATUS=FAIL. Any other non-zero exit is a script error: print its stderr and halt with STATUS=FAIL. Never continue as a plain restart."
+    archive_retention:
+      description: "Strip bulk from older archived generations after the archive and any re-review plan"
+      skip_when: "archived_path is null or the re-review plan halted the run"
+      instructions: |
+        Every restart archives the whole packet, so a chain of generations keeps each
+        lineage's pre-dispatch containment baseline and executor session folders. The
+        newest archive stays whole, because a refused re-review moves it back. Older
+        archives lose only containment/baseline, vibe-home and vibe-output; reports,
+        registries, state logs, iterations, deltas, logs and quarantined evidence stay,
+        and each pruned archive records what went in its retention.json. A failure here
+        frees no space but harms nothing: log the stderr line as a warning and continue.
+      command: 'node .skilled/skills/system-deep-loop/runtime/scripts/review-archive-retention.cjs --archive-root "{state_paths.archive_root}"'
+      working_directory: "{repo_root}"
 
   step_reject_extend_with_fanout:
     description: "Refuse --extend on a fan-out config before any lineage spawns"
@@ -753,6 +766,10 @@ workflow:
                 find "{state_paths.packet_dir}" -mindepth 1 -maxdepth 1 ! -name "$(basename "{state_paths.lock_file}")" -exec mv {} "{state_paths.archive_root}/{timestamp_slug}/" \; || exit 1
                 mkdir -p "{state_paths.prompt_dir}" "{state_paths.iteration_dir}" "{state_paths.delta_dir}"
               on_fail: "Halt with STATUS=FAIL through step_release_lock. Never fall back to resume."
+              archive_retention:
+                command: 'node .skilled/skills/system-deep-loop/runtime/scripts/review-archive-retention.cjs --archive-root "{state_paths.archive_root}"'
+                working_directory: "{repo_root}"
+                note: "Same rule as step_apply_lifecycle_request.archive_retention: the newest archive stays whole and older ones lose only their bulk. A failure is a warning, never a halt."
               set:
                 lineage_mode: "restart"
               skip_to: step_create_config

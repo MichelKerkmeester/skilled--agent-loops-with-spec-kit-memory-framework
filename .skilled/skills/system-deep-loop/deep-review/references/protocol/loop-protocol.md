@@ -9,7 +9,7 @@ trigger_phrases:
   - "review synthesis phase"
 importance_tier: important
 contextType: implementation
-version: 1.11.49.0
+version: 1.11.50.0
 ---
 
 # Deep Review Loop Protocol
@@ -625,6 +625,8 @@ The runtime supports four lineage modes. `completed-continue` is live through `-
 | `resume` | same | same | none | `resumed` (see example above) | operator wants to continue the current lineage boundary |
 | `restart` | fresh | `prior + 1` | prior `review/` tree moved under `review-archive/{timestamp}/` | `restarted` (same field set plus non-null `archivedPath`) | operator wants to clear the workspace and replay with a new angle |
 | `completed-continue` | same | same | none; the prior review report is copied to `review/review-report-v{generation}-r{continuedFromRun}.md` | `extended` (see below) | a completed run needs N more iterations: pass `--extend=N` |
+
+After a restart archive, and after any re-review plan, `review-archive-retention.cjs` keeps the newest archive whole and strips only `containment/baseline`, `vibe-home` and `vibe-output` from the older ones, at the packet root and in each lineage. Reports, registries, state logs, iterations, deltas, logs and quarantined evidence stay, and each pruned archive records what went in its `retention.json`. A retention failure is a warning and never halts the run.
 
 #### Restart prior-lineage fallback
 
