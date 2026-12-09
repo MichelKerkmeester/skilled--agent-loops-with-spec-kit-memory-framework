@@ -117,7 +117,7 @@ Files each phase changes, for the audit trail. Per-phase detail lives in each ch
 | Phase | Folder | Focus | Status |
 |-------|--------|-------|--------|
 | 1 | 001-research-five-fixes/ | Research verdicts on the five fixes and the gaps they miss | Complete |
-| 2 | 002-blocking-goal-loop-lint/ | Blocking goal-lint rule for uncapped review loops | Pending |
+| 2 | 002-blocking-goal-loop-lint/ | Blocking goal-lint rule for uncapped review loops | Complete |
 | 3 | 003-stable-finding-identity/ | Stable finding identity across rows and rounds | Pending |
 | 4 | 004-bounded-re-review-mode/ | Bounded re-review mode with cap, delta scope and stall stop | Pending |
 | 5 | 005-review-scope-rules/ | Round-record exclusion and round-1 describing-doc sweep | Pending |

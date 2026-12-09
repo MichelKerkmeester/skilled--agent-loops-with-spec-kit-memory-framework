@@ -1,7 +1,7 @@
 ---
 title: "sk-create-goal: Manual Testing Playbook"
 description: "Operator directory, review protocol and orchestration guide for validating the sk-create-goal mode through ten deterministic goal-authoring scenarios in one category."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # sk-create-goal: Manual Testing Playbook
@@ -308,7 +308,7 @@ Desired user-visible outcome: the operator receives an up-to-date parent chat sl
 ### SCG-009 | Lint goal criteria for rules 4 and 5
 
 #### Description
-Verify that the advisory criteria lint flags a dangling reference and a check that needs another document, skips a scratch fixture goal, exits 0 on every input and leaves the goal check green.
+Verify that the criteria lint's advisory rules flag a dangling reference and a check that needs another document, that it skips a scratch fixture goal, exits 0 on goals with no review loop and leaves the goal check green.
 
 #### Scenario Contract
 Prompt: `Lint the completion criteria of the scratch demo packet at $SCRATCH/specs/demo-packet and tell me which ones a reader could not check from the line alone.`
@@ -346,7 +346,7 @@ Desired user-visible outcome: the operator receives a passing goal check and its
 | Test Module | Coverage | Playbook Overlap |
 |---|---|---|
 | `sk-create-goal/scripts/tests/check-goal.test.cjs` | Unit fixtures for the five named checks and their per-check exports | SCG-005, SCG-006 and SCG-010 exercise the same checks through the operator path |
-| `sk-create-goal/scripts/tests/lint-goal-criteria.test.cjs` | Unit fixtures for both lint rules, the line classes, the walker and the exit-0 command line | SCG-009 runs the same lint through the operator path |
+| `sk-create-goal/scripts/tests/lint-goal-criteria.test.cjs` | Unit fixtures for both advisory rules, the blocking loop-cap rule, the line classes, the walker and the command line's exit codes | SCG-009 runs the same lint through the operator path |
 | `sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs` | This playbook package's own operator-scenario contract | None directly. It gates the playbook rather than the mode the playbook tests |
 
 Note: the mode ships no end-to-end test that authors a goal from packet sources. No automated check decides whether an authored objective reads true against its specification. This playbook is the operator-facing manual coverage for that gap and does not claim otherwise.

@@ -1,5 +1,5 @@
 ---
-title: "Acceptance Criteria: Phase 2: blocking-goal-loop-lint"
+title: "Acceptance Criteria: Blocking goal lint for uncapped review loops"
 description: "The criteria this packet must satisfy before it may be closed, each one met, waived by a decision record, or superseded by one."
 trigger_phrases:
   - "blocking goal loop lint acceptance criteria"
@@ -7,23 +7,23 @@ importance_tier: "important"
 contextType: "implementation"
 _memory:
   continuity:
-    packet_pointer: "scaffold/002-blocking-goal-loop-lint"
-    last_updated_at: "2026-12-09T13:34:59Z"
-    last_updated_by: "scaffold"
-    recent_action: "Authored the acceptance criteria for this packet"
-    next_safe_action: "Meet, waive or supersede the open criteria"
+    packet_pointer: "system-deep-loop/loop-architecture/007-bounded-re-review-loops/002-blocking-goal-loop-lint"
+    last_updated_at: "2026-12-09T15:00:00Z"
+    last_updated_by: "claude-opus"
+    recent_action: "Met every criterion"
+    next_safe_action: "Build phase 003-stable-finding-identity"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
-      session_id: "scaffold-002-blocking-goal-loop-lint"
+      session_id: "002-blocking-goal-loop-lint-build"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: acceptance-criteria | v2.4 -->
-# Acceptance Criteria: Phase 2: blocking-goal-loop-lint
+# Acceptance Criteria: Blocking goal lint for uncapped review loops
 
 <!-- HVR_REFERENCE: .skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md -->
 
@@ -35,11 +35,10 @@ _memory:
 
 <!-- ANCHOR:metadata -->
 ## 1. METADATA
-<!-- FILL: Fill the packet id, the level, the status and the date. GOOD: `004-rotate-logs-keep`. Level 1. Draft. 2026-10-24. WEAK: Packet TBD. -->
 
-**Packet:** [YOUR_VALUE_HERE: PACKET-ID]
-**Level:** [2/3/3+]
-**Status:** [YOUR_VALUE_HERE: Draft/In Progress/Complete]
+**Packet:** `002-blocking-goal-loop-lint`
+**Level:** 2
+**Status:** Complete
 **Date:** 2026-12-09
 <!-- /ANCHOR:metadata -->
 
@@ -47,13 +46,16 @@ _memory:
 
 <!-- ANCHOR:criteria -->
 ## 2. CRITERIA
-<!-- FILL: Write one row per requirement. The Then clause names a command. GOOD: AC-001: When `--keep 3` runs, Then `ls logs/archive | wc -l` prints 3. WEAK: The feature works. -->
 
 One row per criterion. `AC-ID` is stable once written: supersede a criterion, never renumber it. A new row takes the highest AC-ID plus one.
 
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 |-------|-----|---------------------|--------------|--------|--------|
-| AC-001 | REQ-001 | Given [YOUR_VALUE_HERE: context], When [YOUR_VALUE_HERE: action], Then [YOUR_VALUE_HERE: observable outcome] | [YOUR_VALUE_HERE: command, file:line, or artifact that proves it] | Unmet | - |
+| AC-001 | REQ-001 | Given the audited D5 wording without its later cap, When the linter runs on it, Then it prints a `loop_cap` row naming the D5 line with both gaps | `.skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:291`. Scratch copy of the audited goal printed `loop_cap specs/audited/goal.md:48: missing round cap \| no-progress exit`, exit 1 | Met | - |
+| AC-002 | REQ-002 | Given an uncapped loop goal and a goal with only rule 4 and 5 rows, When the CLI runs on each, Then the first exits 1 and the second exits 0 | `.skilled/skills/sk-doc/sk-create-goal/scripts/tests/lint-goal-criteria.test.cjs:427` and `.skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:721`. The suite prints pass 20, fail 0 | Met | - |
+| AC-003 | REQ-003 | Given a 10-iteration loop, a quoted example, a log row, a cap in another criterion and a named `/deep:review` loop, When the reader runs, Then only the iteration case is flagged | `.skilled/skills/sk-doc/sk-create-goal/scripts/tests/lint-goal-criteria.test.cjs:370`, `.skilled/skills/sk-doc/sk-create-goal/scripts/tests/lint-goal-criteria.test.cjs:392`, `.skilled/skills/sk-doc/sk-create-goal/scripts/tests/lint-goal-criteria.test.cjs:403` and `.skilled/skills/sk-doc/sk-create-goal/scripts/tests/lint-goal-criteria.test.cjs:414` pass | Met | - |
+| AC-004 | REQ-004 | Given either create-goal workflow, When step 5 runs, Then `step_loop_cap` runs the linter and step 6 requires `loop_cap_violations=0` | `.skilled/commands/create/assets/create-goal-auto.yaml:235` and its precondition at line 242. The confirm file carries the same step | Met | - |
+| AC-005 | REQ-005 | Given the authoring standards and the AC template, When a reader opens them, Then section 4 states the review-loop rule and the template's fill comment covers loop rows | `.skilled/skills/sk-doc/sk-create-goal/references/authoring-standards.md:68` and `.skilled/skills/system-spec-kit/templates/addons/acceptance-criteria.md.tmpl:54`. Template cli tests: 35 pass | Met | - |
 
 ### Status values
 
@@ -77,9 +79,8 @@ waiver is treated as an unmet criterion rather than as a pass.
 
 <!-- ANCHOR:closure -->
 ## 3. CLOSURE STATEMENT
-<!-- FILL: Write Yes or No and one sentence. Name a criterion by its id only when it blocks closure. Never write a count of criteria or an id range, because every added row makes it wrong. GOOD: No. AC-002 is unmet. WEAK: All eight criteria AC-001 to AC-008 are met. -->
 
-**Closeable:** [YOUR_VALUE_HERE: Yes/No]
+**Closeable:** Yes
 
-[One sentence: what decides closure now. Name a criterion by id only when it blocks closure.]
+Every criterion is met with observed evidence.
 <!-- /ANCHOR:closure -->

@@ -12,7 +12,8 @@
   "derived": {
     "trigger_phrases": [
       "blocking goal loop lint",
-      "phase 2 blocking goal loop lint",
+      "uncapped review loop goal lint",
+      "loop_cap lint rule",
       "blocking goal loop lint plan",
       "blocking goal loop lint tasks",
       "blocking goal loop lint acceptance criteria",
@@ -23,23 +24,29 @@
       "goal",
       "loop",
       "lint",
-      "phase",
+      "uncapped",
+      "review",
+      "rule",
       "plan",
       "tasks",
       "acceptance",
       "criteria",
-      "implementation",
-      "summary",
-      "yourvaluehere"
+      "implementation"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
       "acceptance-criteria.md",
-      "implementation-summary.md"
+      "implementation-summary.md",
+      ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs",
+      ".skilled/skills/sk-doc/sk-create-goal/scripts/tests/lint-goal-criteria.test.cjs",
+      ".skilled/commands/create/assets/create-goal-auto.yaml",
+      ".skilled/skills/sk-doc/sk-create-goal/references/authoring-standards.md",
+      "scripts/README.md",
+      ".skilled/skills/system-spec-kit/templates/addons/acceptance-criteria.md.tmpl"
     ],
     "entities": [
       {
@@ -73,13 +80,43 @@
         "source": "derived"
       },
       {
-        "name": "Feature Specification",
-        "kind": "proper_noun",
-        "path": "spec.md",
+        "name": "lint-goal-criteria.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs",
         "source": "derived"
       },
       {
-        "name": "Status Draft",
+        "name": "lint-goal-criteria.test.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/sk-doc/sk-create-goal/scripts/tests/lint-goal-criteria.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "create-goal-auto.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/create/assets/create-goal-auto.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "authoring-standards.md",
+        "kind": "doc",
+        "path": ".skilled/skills/sk-doc/sk-create-goal/references/authoring-standards.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "scripts/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md.tmpl",
+        "kind": "file",
+        "path": ".skilled/skills/system-spec-kit/templates/addons/acceptance-criteria.md.tmpl",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -109,6 +146,12 @@
         "source": "derived"
       },
       {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
         "name": "Implementation Plan",
         "kind": "proper_noun",
         "path": "plan.md",
@@ -121,7 +164,13 @@
         "source": "derived"
       },
       {
-        "name": "Clean Architecture",
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Pure",
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
@@ -139,57 +188,15 @@
         "source": "derived"
       },
       {
-        "name": "Current Role",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
         "name": "Task Format",
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
-      },
-      {
-        "name": "Task Notation",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Completion Criteria",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Verification Checklist",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Verification Protocol",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Completion Impact",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Acceptance Criteria",
-        "kind": "proper_noun",
-        "path": "acceptance-criteria.md",
-        "source": "derived"
       }
     ],
-    "causal_summary": "[YOURVALUEHERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]",
+    "causal_summary": "The goal linter cannot reject anything: `main` printed its findings and returned 0 on every run",
     "created_at": "2026-12-09T13:34:59Z",
-    "last_save_at": "2026-12-09T13:35:09.421Z",
+    "last_save_at": "2026-12-09T13:50:56.618Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -199,13 +206,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:66b292f575983637bf38f921be3e4dd424d0a85dc331248e0972ab42925b9991",
+    "source_fingerprint": "sha256:ae83330f13d02eee5dd5989f574fb687ecb0f59fbc556dc4e4d1ee1c8fdb639d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "b4c0907f5980e604f4751d7524e000f94066c157b714915dc294c62685a05441",
-      "plan.md": "204c63f84a0d501087df4f7af5ec359e0b322e14e35f9791c0611f32d505707a",
-      "tasks.md": "576183a63560438a8c42bb15bb21f2335614b277dbdee333e1abfecd16059fbf",
-      "implementation-summary.md": "ba464767f170f9b9fd85e8d33765f35a633482a581bd945d9546c281363a25a7"
+      "spec.md": "fa227794e67d99baf16663d9df59a6668eab8102a6d69f5688a5888de9a562aa",
+      "plan.md": "9a8ac471f097d7acb6059e8656644494ed5283d22a1049d26b164c1522172d7d",
+      "tasks.md": "c805152bc737fb4b10f0d24c0fcf14a5adb823011444d63678047fad14749e65",
+      "implementation-summary.md": "0398b12630532fd1b572785955db3b80090485935a91df1aeb60a7ee01c179dc"
     },
     "last_active_at": null
   }

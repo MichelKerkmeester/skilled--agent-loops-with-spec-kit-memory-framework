@@ -69,8 +69,9 @@ Read [`ROUTER.md`](./ROUTER.md) before selecting skill-local resources; open onl
 6. Keep the durable slice at or below 4,000 characters wherever the cap applies. Load [`references/budget-and-handoff.md`](references/budget-and-handoff.md): section 2 says which goals carry the cap and how to read the packet report, and section 3 is the cut order for a goal that runs over. Never remove a criterion or make one uncheckable.
 7. Before handing off any authored or revised goal, run `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs <packet>` from the repository root and resolve each finding.
    A finding left open for any reason, an operator brief included, stops the run: report it, print no chat slice and end with `STATUS=FAIL`.
-   To see which criteria may break rules 4 and 5 below, run the advisory lint `node .skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs <packet>`.
-   It always exits 0 and never blocks the handoff.
+   Then run the criteria lint `node .skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs <packet>`.
+   Its rule 4 and rule 5 rows are advisory and never block the handoff.
+   A `loop_cap` row is blocking and the lint exits 1: a review loop runs until zero P0 or P1 without a round cap or a no-progress exit. It stops the run like a checker finding. Add both to the goal, as section 4 of the authoring standards says.
 8. Only after the checker passes, and after authoring or amending a parent goal, load [`references/budget-and-handoff.md`](references/budget-and-handoff.md) for the projection distinction and runtime matrix, then print its chat slice with `node .skilled/hooks/goal/bin/goal.cjs packet <packet> --workspace <root>`. The `chat_slice` is for the operator to set or resend. It is not a session bind.
 
 ---
@@ -116,7 +117,7 @@ Read [`ROUTER.md`](./ROUTER.md) before selecting skill-local resources; open onl
 - [`goal-exemplars.md`](assets/goal-exemplars.md) records cited pass and failure examples.
 - [`goal-top-level-template.md`](assets/goal-top-level-template.md), [`goal-phase-parent-template.md`](assets/goal-phase-parent-template.md) and [`goal-phase-child-template.md`](assets/goal-phase-child-template.md) are the blanks each goal kind is filled from.
 - [`goal.md.tmpl`](../../system-spec-kit/templates/addons/goal.md.tmpl) is the system-spec-kit source the three templates copy.
-- [`scripts/README.md`](scripts/README.md) describes the checker, the advisory criteria lint and their tests.
+- [`scripts/README.md`](scripts/README.md) describes the checker, the criteria lint and their tests.
 - [`goal-set-string-playbook.md`](../../system-spec-kit/references/workflows/goal-set-string-playbook.md) documents the objective set string a runtime binds and when a changed goal is resent. The budget, the cut order and what a goal sent in chat contains are in `budget-and-handoff.md`.
 - [`goal hooks README`](../../../hooks/goal/README.md) documents the runtime session-state boundary.
 - [`goal.cjs`](../../../hooks/goal/bin/goal.cjs) prints a packet's file-derived slices without binding a session.

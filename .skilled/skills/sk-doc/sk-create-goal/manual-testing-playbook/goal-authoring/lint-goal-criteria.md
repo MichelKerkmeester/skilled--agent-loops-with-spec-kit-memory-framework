@@ -1,8 +1,8 @@
 ---
 title: "SCG-009 -- Lint goal criteria for rules 4 and 5"
-description: "This scenario validates the advisory criteria lint for `SCG-009`. It focuses on the lint flagging a dangling reference and a check that needs another document, skipping a scratch fixture goal, exiting 0 on every input and leaving the goal check green."
+description: "This scenario validates the criteria lint's advisory rules 4 and 5 for `SCG-009`. It focuses on the lint flagging a dangling reference and a check that needs another document, skipping a scratch fixture goal, exiting 0 on goals with no review loop and leaving the goal check green."
 stage: routing
-version: 1.3.0.0
+version: 1.3.1.0
 ---
 
 # SCG-009 -- Lint goal criteria for rules 4 and 5
@@ -13,11 +13,11 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-This scenario validates the advisory criteria lint for `SCG-009`. It focuses on the lint flagging a dangling reference and a check that needs another document, skipping a scratch fixture goal, exiting 0 on every input and leaving the goal check green.
+This scenario validates the criteria lint's advisory rules 4 and 5 for `SCG-009`. It focuses on the lint flagging a dangling reference and a check that needs another document, skipping a scratch fixture goal, exiting 0 on goals with no review loop and leaving the goal check green.
 
 ### Why This Matters
 
-Rules 4 and 5 ask for criteria a reader can check from the line alone. A criterion that says "the report" or "as described in the spec" reaches the objective copy and leaves completion open, because whatever judges the objective never opens another file. The lint is the first machine check for those two rules. It is advisory by design, so the scenario also proves it never fails a run and never changes what the goal check reports.
+Rules 4 and 5 ask for criteria a reader can check from the line alone. A criterion that says "the report" or "as described in the spec" reaches the objective copy and leaves completion open, because whatever judges the objective never opens another file. The lint is the first machine check for those two rules. Both rules are advisory by design, so the scenario also proves they never fail a run and never change what the goal check reports. The lint's blocking loop-cap rule is held to its cases by `lint-goal-criteria.test.cjs`, and the fixture here carries no review loop.
 
 ---
 
@@ -90,7 +90,7 @@ title: "Goal: demo packet"
 
 ### Expected
 
-Step 5 walks the scratch workspace, lints the demo packet's goal and counts the copy under `scratch/fixture/` apart. Line 19 names its command in backticks and states a count, so neither rule fires. Line 20 opens with "The report", a thing the line never names, so rule 4 flags it. Line 21 says "the spec", which rule 4 flags, and "as described in", which rule 5 flags because the check needs another document. Step 6 names the missing packet and still exits 0, because the lint is advisory. Step 7 passes all five checks, because the lint changes neither the goal file nor the goal check.
+Step 5 walks the scratch workspace, lints the demo packet's goal and counts the copy under `scratch/fixture/` apart. Line 19 names its command in backticks and states a count, so neither rule fires. Line 20 opens with "The report", a thing the line never names, so rule 4 flags it. Line 21 says "the spec", which rule 4 flags, and "as described in", which rule 5 flags because the check needs another document. Step 6 names the missing packet and still exits 0, because rules 4 and 5 are advisory and the lint found no review loop. Step 7 passes all five checks, because the lint changes neither the goal file nor the goal check.
 
 ### Evidence
 

@@ -54,6 +54,7 @@ skill_reference:
     child_scaffold: .skilled/skills/system-spec-kit/runtime/cli/spec/create.sh
     packet_report: .skilled/hooks/goal/bin/goal.cjs
     goal_checker: .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs
+    goal_linter: .skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs
 
 confidence_framework:
   thresholds:
@@ -248,11 +249,14 @@ workflow:
             scope should be split.
       step_check:
         action: "Run check-goal.cjs on the packet from the repository root and resolve each finding before handoff."
+      step_loop_cap:
+        action: "Run lint-goal-criteria.cjs on the packet from the repository root. Exit 1 with a loop_cap row is a blocking finding: give the review loop a round cap and a no-progress exit, as sk-create-goal's references/authoring-standards.md section 4 says, and rerun. Rule 4 and rule 5 rows are advisory."
 
   step_6_handoff:
     purpose: Print the chat slice and stop
     precondition: >-
-      Run this step only when check-goal.cjs printed RESULT: PASSED for the packet in step 5.
+      Run this step only when check-goal.cjs printed RESULT: PASSED for the packet in step 5
+      and lint-goal-criteria.cjs exited 0 with loop_cap_violations=0.
       When any finding is left unresolved, for whatever reason, including an operator brief that
       asked for it, report the finding, print no chat_slice and end with STATUS=FAIL.
     checkpoint: Show the chat slice before it is handed to the operator.
@@ -275,7 +279,7 @@ workflow_enforcement:
       verification: The template used is recorded, and no template placeholder remains
     step_5_measure_and_check:
       enforcement: MUST report the measured budget and a clean goal checker before handoff
-      verification: packet_budget is read from the packet report and every checker finding is resolved
+      verification: packet_budget is read from the packet report, every checker finding is resolved and the criteria lint reports loop_cap_violations=0
 
 gate_logic:
   hard:

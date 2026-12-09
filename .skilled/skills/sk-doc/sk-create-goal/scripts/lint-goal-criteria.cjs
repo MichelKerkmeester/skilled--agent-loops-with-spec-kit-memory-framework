@@ -1,6 +1,6 @@
 // ╔══════════════════════════════════════════════════════════════════════════╗
 // ║ COMPONENT: lint-goal-criteria                                            ║
-// ║ advisory lint for goal criteria rules 4 and 5                            ║
+// ║ goal criteria lint: rules 4 and 5, blocking review-loop cap              ║
 // ╚══════════════════════════════════════════════════════════════════════════╝
 'use strict';
 
@@ -53,6 +53,30 @@ const RULE5_UNNAMED_PATTERNS = [
   /\b(?:is|are) listed\b/giu,
   /\bthe (?:rows|items|entries|cases|steps) (?:in|of|from|under)\b/giu
 ];
+
+// A review or remediation loop: wording that repeats a pass, on the same line
+// as a zero-findings target. Both must hold, so a one-off review that must
+// end clean is not a loop. A bare "loop" is not a repeat word: "a /deep:review
+// loop" names the command, not a rerun of it.
+const LOOP_REPEAT_PATTERN = /\b(?:until|again|re-?runs?|re-?run|re-?reviews?|repeat(?:s|ed)?|continues?|each round|every round)\b/iu;
+const LOOP_CLEAN_PATTERN = /\b(?:0|zero|no)\s+(?:active\s+|open\s+|remaining\s+)?P[01]\b|\b(?:round|review|pass)\b[^.]{0,30}\bclean\b/iu;
+
+// A loop cap must count rounds or generations. An iteration count limits one
+// run, not how often the run repeats, so it never satisfies the cap.
+const NUMBER_WORD = '(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|(?:twenty|thirty)-(?:one|two|three|four|five|six|seven|eight|nine))';
+const LOOP_UNIT = '(?:review\\s+)?(?:rounds?|generations?|re-?reviews?|re-?runs?|passes|cycles)';
+const LOOP_CAP_PATTERNS = [
+  new RegExp('\\b(?:at most|no more than|up to|maximum of|cap(?:ped)? (?:at|of))\\s+' + NUMBER_WORD + '\\s+' + LOOP_UNIT + '\\b', 'iu'),
+  new RegExp('\\b' + NUMBER_WORD + '\\s+' + LOOP_UNIT + '\\s+at most\\b', 'iu'),
+  new RegExp('\\b(?:round|generation|pass)\\s+' + NUMBER_WORD + '\\s+is\\s+the\\s+(?:last|final)\\b', 'iu'),
+  /\b(?:round|generation) cap\b/iu
+];
+
+// The exit a loop takes when it stops making progress, keeping what is left.
+const LOOP_EXIT_PATTERN = /\bno[- ]progress\b|\bstall(?:s|ed)?\b|\bfollow-?ups?\b|\b(?:stops?|halts?) and (?:asks?|escalates?|reports?)\b|\bremaining findings (?:go|are reported|are recorded)\b|\bthe review stops\b/iu;
+
+const LOOP_GAP_CAP = 'round cap';
+const LOOP_GAP_EXIT = 'no-progress exit';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 3. HELPERS
@@ -219,6 +243,86 @@ function readGoalCriteria(content) {
 }
 
 /**
+ * Find the line indexes of a goal's Decisions section and its completion
+ * section inside the durable slice, using the same boundaries
+ * getGoalSections reads.
+ *
+ * @param {string[]} lines - Durable-slice lines.
+ * @returns {number[]} Indexes of every line in either section, ascending.
+ */
+function getLoopScanIndexes(lines) {
+  const indexes = new Set();
+  const addHeadingSection = (pattern) => {
+    const start = lines.findIndex((line) => pattern.test(line));
+    if (start < 0) return;
+    const heading = lines[start].match(/^(#{1,6})\s+/u);
+    const depth = heading ? heading[1].length : 6;
+    for (let index = start + 1; index < lines.length; index += 1) {
+      const nextHeading = lines[index].match(/^(#{1,6})\s+/u);
+      if (nextHeading && nextHeading[1].length <= depth) break;
+      indexes.add(index);
+    }
+  };
+
+  addHeadingSection(/^#{2,6}\s+(?:\d+(?:\.\d+)*\.\s*)?Decisions\b/iu);
+
+  const open = lines.findIndex((line) => line.includes('<!-- ANCHOR:completion -->'));
+  const close = lines.findIndex((line) => line.includes('<!-- /ANCHOR:completion -->'));
+  if (open >= 0 && close > open) {
+    for (let index = open + 1; index < close; index += 1) indexes.add(index);
+  } else {
+    addHeadingSection(/^#{1,6}\s+(?:\d+(?:\.\d+)*\.\s*)?Completion Criteria\b/iu);
+  }
+
+  return [...indexes].sort((a, b) => a - b);
+}
+
+/**
+ * Flag every review or remediation loop in a goal's durable Decisions and
+ * Completion Criteria that runs until zero active P0 or P1 without a round
+ * cap and an explicit no-progress exit. The cap and the exit may sit on any
+ * line of those two sections, because a goal often states them in a separate
+ * criterion. Quoted and backticked text is masked first, so an example of the
+ * unsafe wording is not itself flagged, and the volatile log is never read.
+ *
+ * @param {string} content - Raw goal.md content.
+ * @returns {{ findings: Array<{ line: number, missing: string[] }>, error: string | null }} One finding per loop line with the gaps it leaves, or an empty list and the read error.
+ */
+function readLoopCapFindings(content) {
+  const { body, broken } = splitFrontmatter(content);
+  if (broken) {
+    return { findings: [], error: 'goal frontmatter opener has no closing fence' };
+  }
+
+  const durableSlice = extractDurableSlice(content);
+  const normalized = String(content).replace(/\r\n?/g, '\n');
+  const prefix = normalized.slice(0, normalized.length - body.length);
+  const lineOffset = (prefix.match(/\n/gu) || []).length;
+  const lines = durableSlice.replace(/\r\n?/g, '\n').split('\n');
+
+  const scanned = getLoopScanIndexes(lines).map((index) => ({
+    index,
+    text: maskNamedText(lines[index])
+  }));
+  const loops = scanned.filter(
+    (entry) => LOOP_REPEAT_PATTERN.test(entry.text) && LOOP_CLEAN_PATTERN.test(entry.text)
+  );
+  if (loops.length === 0) return { findings: [], error: null };
+
+  const hasCap = scanned.some((entry) => LOOP_CAP_PATTERNS.some((pattern) => pattern.test(entry.text)));
+  const hasExit = scanned.some((entry) => LOOP_EXIT_PATTERN.test(entry.text));
+  const missing = [];
+  if (!hasCap) missing.push(LOOP_GAP_CAP);
+  if (!hasExit) missing.push(LOOP_GAP_EXIT);
+  if (missing.length === 0) return { findings: [], error: null };
+
+  return {
+    findings: loops.map((entry) => ({ line: lineOffset + entry.index + 1, missing: [...missing] })),
+    error: null
+  };
+}
+
+/**
  * Flag definite references a criterion cannot resolve on its own: a leading
  * bare "It" or "They", or a determiner phrase whose head names neither the
  * packet nor the run and is not itself a named token. Backticked and
@@ -371,7 +475,7 @@ function walkGoalFiles(specsDir) {
  *
  * @param {string} goalPath - Absolute path to a goal.md.
  * @param {string} root - Workspace root the reported path is relative to.
- * @returns {{ path: string, criteria: number, noInput: boolean, error: string | null, records: Array<{ id: string, text_sha12: string, class: string, rule4: string[], rule5: string[] }> }} The file's counts, criterion records and read error.
+ * @returns {{ path: string, criteria: number, noInput: boolean, error: string | null, records: Array<{ id: string, text_sha12: string, class: string, rule4: string[], rule5: string[] }>, loopCap: Array<{ id: string, missing: string[] }> }} The file's counts, criterion records, loop-cap findings and read error.
  */
 function lintGoalFile(goalPath, root) {
   const rel = toPosixRelative(root, goalPath);
@@ -381,7 +485,7 @@ function lintGoalFile(goalPath, root) {
     content = fs.readFileSync(goalPath, 'utf8');
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    return { path: rel, criteria: 0, noInput: false, error: message, records: [] };
+    return { path: rel, criteria: 0, noInput: false, error: message, records: [], loopCap: [] };
   }
 
   const { criteria, error } = readGoalCriteria(content);
@@ -390,27 +494,33 @@ function lintGoalFile(goalPath, root) {
     text_sha12: c.text_sha12,
     ...lintCriterion(c.text)
   }));
+  const loopCap = readLoopCapFindings(content).findings.map((finding) => ({
+    id: rel + ':' + finding.line,
+    missing: finding.missing
+  }));
   return {
     path: rel,
     criteria: criteria.length,
     noInput: error === null && criteria.length === 0,
     error,
-    records
+    records,
+    loopCap
   };
 }
 
 /**
  * Assemble per-file results into one report: a summary keyed for reading, the
- * per-file rows, every criterion record in file order, and one merged error
- * list.
+ * per-file rows, every criterion record in file order, every loop-cap finding,
+ * and one merged error list.
  *
  * @param {Array<object>} fileResults - Results from lintGoalFile.
  * @param {number} scratchExcluded - Goal files skipped inside scratch trees.
  * @param {Array<{ path: string, message: string }>} errors - Walk-level errors.
- * @returns {{ summary: object, files: Array<{ path: string, criteria: number, noInput: boolean, error: string | null }>, records: Array<object>, errors: Array<{ path: string, message: string }> }} The assembled report.
+ * @returns {{ summary: object, files: Array<{ path: string, criteria: number, noInput: boolean, error: string | null }>, records: Array<object>, loop_cap: Array<{ id: string, missing: string[] }>, errors: Array<{ path: string, message: string }> }} The assembled report.
  */
 function buildLintResult(fileResults, scratchExcluded, errors) {
   const records = fileResults.flatMap((f) => f.records);
+  const loopCap = fileResults.flatMap((f) => f.loopCap || []);
   const scored = records.filter((record) => record.class === 'scored');
   const countClass = (cls) => records.filter((record) => record.class === cls).length;
   const mergedErrors = [
@@ -429,6 +539,7 @@ function buildLintResult(fileResults, scratchExcluded, errors) {
       rule4_violations: scored.filter((record) => record.rule4.length > 0).length,
       rule5_violations: scored.filter((record) => record.rule5.length > 0).length,
       both_violations: scored.filter((record) => record.rule4.length > 0 && record.rule5.length > 0).length,
+      loop_cap_violations: loopCap.length,
       placeholder: countClass('placeholder'),
       lexical_unscored: countClass('lexical_unscored'),
       no_input: fileResults.filter((f) => f.noInput).length,
@@ -436,6 +547,7 @@ function buildLintResult(fileResults, scratchExcluded, errors) {
     },
     files: fileResults.map((f) => ({ path: f.path, criteria: f.criteria, noInput: f.noInput, error: f.error })),
     records,
+    loop_cap: loopCap,
     errors: mergedErrors
   };
 }
@@ -524,6 +636,10 @@ function formatLintReport(result) {
     if (record.rule5.length > 0) lines.push('rule5 ' + record.id + ': ' + record.rule5.join(' | '));
   }
 
+  for (const finding of result.loop_cap) {
+    lines.push('loop_cap ' + finding.id + ': missing ' + finding.missing.join(' | '));
+  }
+
   return lines;
 }
 
@@ -572,11 +688,13 @@ function parseLintArguments(argv) {
 
 /**
  * Run one lint pass and print it, as JSON with --json or as text lines
- * otherwise, then every read error to stderr. The lint is advisory, so a
- * finding never changes the exit code; a usage error exits 2.
+ * otherwise, then every read error to stderr. Rules 4 and 5 are advisory and
+ * never change the exit code. An uncapped review loop is blocking: an author
+ * who ships one hands the next session a loop with no end, so it exits 1. A
+ * usage error exits 2.
  *
  * @param {string[]} argv - Arguments after the script name.
- * @returns {number} 2 when the arguments are unusable, otherwise 0.
+ * @returns {number} 2 when the arguments are unusable, 1 when a loop-cap finding exists, otherwise 0.
  */
 function main(argv) {
   let options;
@@ -600,7 +718,7 @@ function main(argv) {
   for (const e of result.errors) {
     console.error(TAG + ' ERROR ' + e.path + ': ' + e.message);
   }
-  return 0;
+  return result.summary.loop_cap_violations > 0 ? 1 : 0;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -612,6 +730,7 @@ module.exports = {
   getGoalSections,
   getCriterionItems,
   readGoalCriteria,
+  readLoopCapFindings,
   rule4DanglingRefs,
   rule5ExternalFile,
   classifyCriterion,
@@ -625,8 +744,8 @@ module.exports = {
   main
 };
 
-// The lint is advisory: no input or finding changes the exit code. A usage
-// error does, so the code comes from main instead of being forced to 0.
+// Rules 4 and 5 never change the exit code. An uncapped review loop and a
+// usage error do, so the code comes from main instead of being forced to 0.
 if (require.main === module) {
   let exitCode = 0;
   try {
