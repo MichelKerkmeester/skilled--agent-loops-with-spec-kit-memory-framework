@@ -125,6 +125,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 |----|-------------|
 | REQ-003 | A symlinked bulk folder is removed as a link and its target is untouched. |
 | REQ-004 | The review workflow runs the script after the lifecycle archive and the re-review plan, and in the confirm restart path, and a failure is a warning. |
+| REQ-005 | A bulk folder that holds read-only folders, as a Vibe plugin cache does, is removed whole; its symlinks are still not followed. Added after the first run on a real archive stopped on `ENOTEMPTY` and freed nothing. |
 
 > Acceptance criteria for these requirements live in `acceptance-criteria.md`,
 > which is the document that decides whether this packet may close.

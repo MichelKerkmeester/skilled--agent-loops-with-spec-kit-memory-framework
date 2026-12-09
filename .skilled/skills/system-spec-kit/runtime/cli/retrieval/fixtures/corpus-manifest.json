@@ -1,5 +1,5 @@
 {
-  "corpusHash": "8701ce6ac0c39621d2fa7610f15bc4b1dd329a36dcabd5b77bce683651ec2a3b",
+  "corpusHash": "03e8ee0463e43f913ee6fc95529defcd321a7394f276691f252329f57ac1596b",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 31147,
+  "includedPathCount": 31185,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -8765,13 +8765,17 @@
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/detail-view.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/every-defined-bot.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/failed-reason-and-fresh-done.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/failed-run-ask-draft.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/focus-aware-bell-and-seen.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/footer-row-action.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/health-page.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/help-and-command-menu.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/inbox-pane-answers.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/link-bytes-per-row.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/link-cmd-click.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/markdown-and-code-rendering.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/markdown-structure.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/menu-answer-entries-and-initials.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/mono-and-ascii-sources.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/more-below-marker.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/mouse-capture-and-wheel.md",
@@ -8797,6 +8801,7 @@
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/ui-download-verified-release.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/ui-own-window.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/unseen-run-mark.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/working-run-age-and-quiet-reason.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/vault/secret-in-output-redacted.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/vault/secret-reaches-child.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/vault/secret-set-and-list.md",
@@ -19858,6 +19863,7 @@
     "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/009-review-archive-retention/plan.md",
     "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/009-review-archive-retention/spec.md",
     "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/009-review-archive-retention/tasks.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/decision-record.md",
     "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/spec.md",
     "specs/system-deep-loop/review-lineage/001-review-and-cli-lineage/001-review-gateway-iteration-record/acceptance-criteria.md",
     "specs/system-deep-loop/review-lineage/001-review-and-cli-lineage/001-review-gateway-iteration-record/implementation-summary.md",
@@ -22143,6 +22149,38 @@
     "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/003-docs-pictures-and-merge/plan.md",
     "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/003-docs-pictures-and-merge/spec.md",
     "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/003-docs-pictures-and-merge/tasks.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/acceptance-criteria.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/goal.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/implementation-summary.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/plan.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/spec.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/tasks.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/001-working-run-state/acceptance-criteria.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/001-working-run-state/goal.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/001-working-run-state/implementation-summary.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/001-working-run-state/plan.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/001-working-run-state/spec.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/001-working-run-state/tasks.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/002-menu-and-failure-draft/acceptance-criteria.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/002-menu-and-failure-draft/goal.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/002-menu-and-failure-draft/implementation-summary.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/002-menu-and-failure-draft/plan.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/002-menu-and-failure-draft/spec.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/002-menu-and-failure-draft/tasks.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/003-focus-and-health-page/acceptance-criteria.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/003-focus-and-health-page/goal.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/003-focus-and-health-page/implementation-summary.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/003-focus-and-health-page/plan.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/003-focus-and-health-page/spec.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/003-focus-and-health-page/tasks.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/004-terminal-agnostic-launch/acceptance-criteria.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/004-terminal-agnostic-launch/goal.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/004-terminal-agnostic-launch/implementation-summary.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/004-terminal-agnostic-launch/plan.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/004-terminal-agnostic-launch/spec.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/004-terminal-agnostic-launch/tasks.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/goal.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/spec.md",
     "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/decision-record.md",
     "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/goal.md",
     "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/spec.md",
@@ -31179,7 +31217,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "d39e9a8751bd12182cf7cfc5bc3c69d269bce39cdcee331e3005789eb89732ab",
+  "manifestHash": "b4d7f5f5e05d66adbfbd91abe26c8cb3c1bbc06739b38a300ad5389fc9e47fae",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -41214,6 +41252,10 @@
       "reason": "excluded directory"
     },
     {
+      "path": "specs/system-skilled-bots/004-continuous-improvement/002-reference-repo-review/research/tellurion",
+      "reason": "excluded directory"
+    },
+    {
       "path": "specs/system-skilled-bots/004-continuous-improvement/002-reference-repo-review/scratch",
       "reason": "excluded directory"
     },
@@ -41287,6 +41329,26 @@
     },
     {
       "path": "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/003-docs-pictures-and-merge/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/001-working-run-state/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/002-menu-and-failure-draft/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/003-focus-and-health-page/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/004-terminal-agnostic-launch/scratch",
       "reason": "excluded directory"
     },
     {

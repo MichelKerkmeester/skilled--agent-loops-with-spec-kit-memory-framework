@@ -61,6 +61,23 @@ function sizeOf(target) {
   return total;
 }
 
+// Vibe writes its plugin package cache as read-only folders, and an entry cannot
+// be unlinked from a folder its owner may not write to, so a recursive remove of
+// such a tree stops on ENOTEMPTY. Give every real folder in the tree owner read,
+// write and search permission first, before anything reads or removes it. A symlink is left as it is, so its target is never
+// touched.
+function makeRemovable(target) {
+  let stat;
+  try {
+    stat = fs.lstatSync(target);
+  } catch {
+    return;
+  }
+  if (stat.isSymbolicLink() || !stat.isDirectory()) return;
+  if ((stat.mode & 0o700) !== 0o700) fs.chmodSync(target, stat.mode | 0o700);
+  for (const entry of fs.readdirSync(target)) makeRemovable(path.join(target, entry));
+}
+
 function isPresent(target) {
   try {
     fs.lstatSync(target);
@@ -119,6 +136,7 @@ function applyRetention({ archiveRoot, keepWhole = 1 }) {
     const removed = [];
     let bytesFreed = 0;
     for (const target of bulkCandidates(archiveDir)) {
+      makeRemovable(target);
       bytesFreed += sizeOf(target);
       fs.rmSync(target, { recursive: true, force: true });
       removed.push(path.relative(archiveDir, target).split(path.sep).join('/'));

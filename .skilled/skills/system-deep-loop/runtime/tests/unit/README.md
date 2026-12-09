@@ -176,7 +176,7 @@ The FILES table lists every direct file in this folder. Test names are the publi
 | `rereview-workflow-wiring.vitest.ts` | Checks the re-review wiring in the review workflow, and runs the plan step's shell to show a refusal moves the archive back. |
 | `research-depth-mode-golden.vitest.ts` | Executable checks that a default research run keeps its pre-expansive output, apart from the expansive-only persona paragraph the test strips from the lineage prompt. |
 | `result-envelopes.vitest.ts` | Executable checks for the result envelopes runtime contract. |
-| `review-archive-retention.vitest.ts` | Checks that archive retention keeps the newest archive whole, strips only bulk from older ones, removes a symlinked bulk folder as a link, and runs after both restart archive paths and the re-review plan. |
+| `review-archive-retention.vitest.ts` | Checks that archive retention keeps the newest archive whole, strips only bulk from older ones, removes a symlinked bulk folder as a link, removes a bulk folder that holds read-only folders, and runs after both restart archive paths and the re-review plan. |
 | `review-dashboard-verdict.vitest.ts` | Checks the provisional review verdict that `reduceReviewState` derives. |
 | `review-depth-mode-golden.vitest.ts` | Executable checks that a default review run keeps its pre-expansive output, apart from the expansive-only persona paragraph the test strips from the lineage prompt. |
 | `review-scope-rules.vitest.ts` | Checks the first-review describing-doc sweep in spec-folder scope discovery and the round-record rule in the iteration prompt. |

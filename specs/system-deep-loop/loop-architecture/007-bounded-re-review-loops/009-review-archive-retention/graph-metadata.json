@@ -195,7 +195,7 @@
     ],
     "causal_summary": "Every restart moves the whole review packet into `review-archive/`, so a chain of generations keeps each lineage's pre-dispatch containment baseline and executor session folders forever",
     "created_at": "2026-12-09T13:35:07Z",
-    "last_save_at": "2026-12-09T17:41:11.802Z",
+    "last_save_at": "2026-12-09T19:19:07.325Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -205,13 +205,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:a3fffc583ce94c7d05444d7e495af8e4b1167ae09e24a10c83004577342544e4",
+    "source_fingerprint": "sha256:dac5247b7cada1c298cadd4f241fcb60724d3dd9a8b0a86fdbe19565a523db39",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "422f2635dff78ac920f248bbdcea4be52a0817e9dbf6baea4167cd73b9ad0df5",
+      "spec.md": "b1d760f65aeb21895b54dc9b8378bb6a99c6b55fa8b459d623b4622301827b0c",
       "plan.md": "a92a352e6a32560b973eee9ee341286dec6cbda55a9e002a07cb19f1aff886f1",
-      "tasks.md": "9843f8f282a49c0b98a04d82d1715c8a212bc5b810dbab981bc6b631a78f0bc8",
-      "implementation-summary.md": "4ed2e7c5744ff131617e8bb54870aaa2e986e2f0aef3663310fafb7e1b13a70c"
+      "tasks.md": "2f58f7c5e6aff7c3bf9d40f07a56cf6fb94026d9572bb7b3eb7993347721c640",
+      "implementation-summary.md": "39b216d763bc2289cf56d3c83abb5eae02954675a416e44d846be71ca4549a32"
     },
     "last_active_at": null
   }
