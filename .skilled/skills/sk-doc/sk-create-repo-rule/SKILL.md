@@ -2,7 +2,7 @@
 name: sk-create-repo-rule
 description: Author, revise or retire a reply rule under repo-rules/ and keep its card in sync, with the decision tests that refuse most requests.
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 1.1.8.0
+version: 2.0.0.0
 ---
 
 # create-repo-rule
