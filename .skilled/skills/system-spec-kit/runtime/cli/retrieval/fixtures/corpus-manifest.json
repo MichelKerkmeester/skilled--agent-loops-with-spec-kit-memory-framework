@@ -1,5 +1,5 @@
 {
-  "corpusHash": "6a0be7540477d5f1aba93c318518f2ac3eaf782bcc9e93fed6a261a8e403fa7c",
+  "corpusHash": "d864031733fc260fc6b01630aae15a2fc380f73e7965432571b9052fcbcb00e0",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 31026,
+  "includedPathCount": 31030,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -12077,6 +12077,10 @@
     "specs/hooks-plugins-extensions/decision-capture/001-decision-capture/016-stop-hook-auto-record/plan.md",
     "specs/hooks-plugins-extensions/decision-capture/001-decision-capture/016-stop-hook-auto-record/spec.md",
     "specs/hooks-plugins-extensions/decision-capture/001-decision-capture/016-stop-hook-auto-record/tasks.md",
+    "specs/hooks-plugins-extensions/decision-capture/001-decision-capture/017-orphan-session-adopt/implementation-summary.md",
+    "specs/hooks-plugins-extensions/decision-capture/001-decision-capture/017-orphan-session-adopt/plan.md",
+    "specs/hooks-plugins-extensions/decision-capture/001-decision-capture/017-orphan-session-adopt/spec.md",
+    "specs/hooks-plugins-extensions/decision-capture/001-decision-capture/017-orphan-session-adopt/tasks.md",
     "specs/hooks-plugins-extensions/decision-capture/001-decision-capture/decision-record.md",
     "specs/hooks-plugins-extensions/decision-capture/001-decision-capture/goal.md",
     "specs/hooks-plugins-extensions/decision-capture/001-decision-capture/handover.md",
@@ -31058,7 +31062,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "182de4a8c76db84fdcd35344550c41638b9a771ddc04d653615566805f95f5ca",
+  "manifestHash": "3278ed200ca71cbf0c9ebb7739b42295b7f5851e5c14055f771c2f7f01ae828e",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -34366,6 +34370,10 @@
     },
     {
       "path": "specs/hooks-plugins-extensions/decision-capture/001-decision-capture/016-stop-hook-auto-record/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/hooks-plugins-extensions/decision-capture/001-decision-capture/017-orphan-session-adopt/scratch",
       "reason": "excluded directory"
     },
     {

@@ -2,10 +2,10 @@
   "counts": {
     "duplicate-phrase": 49,
     "missing-frontmatter": 7729,
-    "ok": 21667,
+    "ok": 21671,
     "valid-empty-list": 1581
   },
-  "documentsScanned": 31026,
+  "documentsScanned": 31030,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -27,7 +27,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "182de4a8c76db84fdcd35344550c41638b9a771ddc04d653615566805f95f5ca",
+  "manifestHash": "3278ed200ca71cbf0c9ebb7739b42295b7f5851e5c14055f771c2f7f01ae828e",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -45,7 +45,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 48327,
+      "ok": 48334,
       "prose-sentence": 23,
       "single-token": 154,
       "stop-word-only": 1,
@@ -61137,6 +61137,10 @@
     },
     {
       "path": "specs/hooks-plugins-extensions/decision-capture/001-decision-capture/016-stop-hook-auto-record/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/hooks-plugins-extensions/decision-capture/001-decision-capture/017-orphan-session-adopt/scratch",
       "reason": "excluded directory"
     },
     {

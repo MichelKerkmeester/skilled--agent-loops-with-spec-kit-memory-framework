@@ -1,5 +1,5 @@
 {
-  "manifestHash": "182de4a8c76db84fdcd35344550c41638b9a771ddc04d653615566805f95f5ca",
+  "manifestHash": "3278ed200ca71cbf0c9ebb7739b42295b7f5851e5c14055f771c2f7f01ae828e",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -8953,6 +8953,9 @@
     ],
     "adopt deep pi": [
       "adopt deep-pi"
+    ],
+    "adopt ended session answers": [
+      "adopt ended session answers"
     ],
     "adopt parser glm lane": [
       "adopt parser GLM lane"
@@ -85082,6 +85085,18 @@
     "orphan row dependency check": [
       "orphan row dependency check"
     ],
+    "orphan session adopt": [
+      "orphan session adopt"
+    ],
+    "orphan session adopt implementation summary": [
+      "orphan session adopt implementation summary"
+    ],
+    "orphan session adopt plan": [
+      "orphan session adopt plan"
+    ],
+    "orphan session adopt tasks": [
+      "orphan session adopt tasks"
+    ],
     "orphan sweep backstop": [
       "orphan sweep backstop"
     ],
@@ -85195,6 +85210,9 @@
     ],
     "orphaned model server reap": [
       "orphaned model server reap"
+    ],
+    "orphaned operator answers": [
+      "orphaned operator answers"
     ],
     "orphaned project daemon": [
       "orphaned project daemon"
@@ -89341,6 +89359,9 @@
     ],
     "phase 17 ollama advisor analysis": [
       "phase 17 ollama advisor analysis"
+    ],
+    "phase 17 orphan session adopt": [
+      "phase 17 orphan session adopt"
     ],
     "phase 17 over engineering cuts": [
       "phase 17 over engineering cuts"
