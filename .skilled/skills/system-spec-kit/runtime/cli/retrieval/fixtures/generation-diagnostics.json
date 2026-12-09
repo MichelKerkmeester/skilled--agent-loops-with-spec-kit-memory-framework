@@ -2,10 +2,10 @@
   "counts": {
     "duplicate-phrase": 49,
     "missing-frontmatter": 7728,
-    "ok": 21717,
+    "ok": 21721,
     "valid-empty-list": 1581
   },
-  "documentsScanned": 31075,
+  "documentsScanned": 31079,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -27,7 +27,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "befafac0522430b5de2b9aeb5f7a3ebd789e6ab405e4765063aae7b961f15b65",
+  "manifestHash": "ce93a543b363745e82c0816ee499991b6684ba7b5d6eab7a32c47aff7e5b317c",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -45,7 +45,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 48553,
+      "ok": 48560,
       "prose-sentence": 23,
       "single-token": 158,
       "stop-word-only": 1,
@@ -68139,6 +68139,10 @@
     },
     {
       "path": "specs/system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/007-agents-md-link-target/scratch",
       "reason": "excluded directory"
     },
     {

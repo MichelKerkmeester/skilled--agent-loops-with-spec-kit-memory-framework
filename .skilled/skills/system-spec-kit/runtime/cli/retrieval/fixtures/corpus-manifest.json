@@ -1,5 +1,5 @@
 {
-  "corpusHash": "fba483c4da3cb32061e8723ad8ae4e9a5d1b7896055263f0728d040d835bd893",
+  "corpusHash": "aea8e726a4914f1c9f74ad9671b6e0e540278e336c7447b5fc052de6ee11f40e",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 31075,
+  "includedPathCount": 31079,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -22422,6 +22422,10 @@
     "specs/system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes/plan.md",
     "specs/system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes/spec.md",
     "specs/system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes/tasks.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/007-agents-md-link-target/implementation-summary.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/007-agents-md-link-target/plan.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/007-agents-md-link-target/spec.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/007-agents-md-link-target/tasks.md",
     "specs/system-skilled-doctor/009-flat-consumer-layout/spec.md",
     "specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/000-release-and-program-cleanup/001-release-readiness/001-fix-additional-release-readiness-findings/__tier2-h-deferred.md",
     "specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/000-release-and-program-cleanup/001-release-readiness/001-fix-additional-release-readiness-findings/implementation-summary.md",
@@ -31107,7 +31111,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "befafac0522430b5de2b9aeb5f7a3ebd789e6ab405e4765063aae7b961f15b65",
+  "manifestHash": "ce93a543b363745e82c0816ee499991b6684ba7b5d6eab7a32c47aff7e5b317c",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -41423,6 +41427,10 @@
     },
     {
       "path": "specs/system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/007-agents-md-link-target/scratch",
       "reason": "excluded directory"
     },
     {

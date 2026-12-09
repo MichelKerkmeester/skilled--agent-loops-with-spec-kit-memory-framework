@@ -1,5 +1,5 @@
 {
-  "manifestHash": "befafac0522430b5de2b9aeb5f7a3ebd789e6ab405e4765063aae7b961f15b65",
+  "manifestHash": "ce93a543b363745e82c0816ee499991b6684ba7b5d6eab7a32c47aff7e5b317c",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -11520,6 +11520,9 @@
     "agents md check plan": [
       "agents md check plan"
     ],
+    "agents md check symlink resolves": [
+      "agents md check symlink resolves"
+    ],
     "agents md check tasks": [
       "agents md check tasks"
     ],
@@ -11597,6 +11600,18 @@
     ],
     "agents md integration tasks": [
       "agents md integration tasks"
+    ],
+    "agents md link target": [
+      "agents md link target"
+    ],
+    "agents md link target implementation summary": [
+      "agents md link target implementation summary"
+    ],
+    "agents md link target plan": [
+      "agents md link target plan"
+    ],
+    "agents md link target tasks": [
+      "agents md link target tasks"
     ],
     "agents md manifest": [
       "agents md manifest"
@@ -23788,6 +23803,9 @@
     ],
     "claude md backup and relink": [
       "claude md backup and relink"
+    ],
+    "claude md link to another repository": [
+      "claude md link to another repository"
     ],
     "claude md relink verification": [
       "claude md relink verification"
@@ -91901,6 +91919,9 @@
     ],
     "phase 7 advisor name mention scoring": [
       "phase 7 advisor name mention scoring"
+    ],
+    "phase 7 agents md link target": [
+      "phase 7 agents md link target"
     ],
     "phase 7 barter review fixes": [
       "phase 7 barter review fixes"
