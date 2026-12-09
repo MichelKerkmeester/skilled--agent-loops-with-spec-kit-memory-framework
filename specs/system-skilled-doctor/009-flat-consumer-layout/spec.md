@@ -104,6 +104,7 @@ This table is an audit summary only. Each child's `plan.md` holds the per-phase 
 | 3 | 003-leave-out-expander/ | Runs in Skilled after ai-speckit's `overlays/checks/leave-out.cjs` exists. Expands `leaveOut` at manifest load | Pending |
 | 4 | 004-alignment-remediation/ | Runs in Skilled. Fixes the alignment findings on phase 1 and 2: the stage copies the in-tree target of each link it copies, the stage wording is narrowed, v1.3.1.1 ships and the v4.3.0.0 notes name the doctor work | Complete |
 | 5 | 005-review-remediation/ | Runs in Skilled. Fixes the 13 findings of the overlay-engine deep review: a capture keeps every state field it does not own, the capture token guard tests the file name, the guard and validator P2s are fixed or closed, and the docs name `--guard` and `pre-commit`. A fourth child closes the deep-review self-check stdin bug, adds scenario `SKD-015` and routes staged re-pin requests to the skill | Complete |
+| 6 | 006-fresh-review-fixes/ | Runs in Skilled. Fixes the seven engine findings of a fresh review: a marked capture no longer loses text after the block, a re-pin takes a folder upstream turned into a file or link, a person's link and a mode change are no longer lost, a duplicated JSON key is refused, a failed backup prints no dead rollback line, and three commands read the manifest under the lock | In Progress |
 
 ### Phase Transition Rules
 

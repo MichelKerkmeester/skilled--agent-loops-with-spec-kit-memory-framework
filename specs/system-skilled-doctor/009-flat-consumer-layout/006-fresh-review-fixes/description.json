@@ -1,0 +1,26 @@
+{
+  "level": "1",
+  "specFolder": "system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes",
+  "description": "Fresh review fixes: seven overlay engine findings",
+  "keywords": [
+    "fresh",
+    "review",
+    "seven",
+    "overlay",
+    "engine",
+    "findings"
+  ],
+  "lastUpdated": "2026-12-09T07:54:11.482Z",
+  "specId": "006",
+  "folderSlug": "fresh-review-fixes",
+  "parentChain": [
+    "system-skilled-doctor",
+    "009-flat-consumer-layout"
+  ],
+  "memorySequence": 3,
+  "memoryNameHistory": [
+    "09-12-26_08-17__planned-the-seven-overlay-engine-findings-of-a.md",
+    "09-12-26_08-29__implemented-the-seven-overlay-engine-fixes-with.md",
+    "09-12-26_08-54__the-parent-session-reran-the-suite-ran-two-post.md"
+  ]
+}
