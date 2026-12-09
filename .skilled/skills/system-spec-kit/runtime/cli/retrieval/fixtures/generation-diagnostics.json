@@ -27,7 +27,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "381daca106164b6845659be4653080c9dd65edaafc5c52685878982572cb92de",
+  "manifestHash": "d31542891deca18ae7e12333e5696c196322278521e1925838f0ebe691c56c49",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -45,7 +45,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 48629,
+      "ok": 48630,
       "prose-sentence": 23,
       "single-token": 154,
       "stop-word-only": 1,

@@ -1,5 +1,5 @@
 {
-  "manifestHash": "381daca106164b6845659be4653080c9dd65edaafc5c52685878982572cb92de",
+  "manifestHash": "d31542891deca18ae7e12333e5696c196322278521e1925838f0ebe691c56c49",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -104866,6 +104866,9 @@
     ],
     "repo rules readme tasks": [
       "repo rules readme tasks"
+    ],
+    "repo rules reduced to three": [
+      "repo rules reduced to three"
     ],
     "repo rules relocation reconciliation": [
       "repo-rules relocation reconciliation"
