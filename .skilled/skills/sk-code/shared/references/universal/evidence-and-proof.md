@@ -2,31 +2,17 @@
 title: "Evidence and proof"
 description: "A claim is only as strong as the observation behind it, and a receipt confirms only what could have contradicted it. Distinguish observed from derived from inferred."
 trigger_phrases:
-  - "observed derived inferred"
   - "how a green run lies"
   - "exit 0 with no output"
-  - "negative control"
   - "watch it fail first"
   - "baseline before no regressions"
   - "a finding is a hypothesis"
-  - "the sub-agent said complete"
-  - "the tool reported success"
-  - "claiming done"
   - "final-state proof"
-  - "proof plan before implementation"
-  - "reason from data not memory"
-  - "the doc disagrees with the code"
-  - "honest close-out"
-  - "committed pushed dirty"
-  - "what only the operator can verify"
-  - "unconfirmed cause"
-  - "suspected cause"
-  - "cause then fix"
-  - "tests pass"
   - "verify before claiming done"
+  - "what only the operator can verify"
 importance_tier: important
 contextType: implementation
-version: 1.2.1.0
+version: 1.2.1.1
 ---
 
 # Evidence and proof

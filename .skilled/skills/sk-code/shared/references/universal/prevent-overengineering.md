@@ -3,29 +3,16 @@ title: "Prevent overengineering"
 description: "Build the smallest thing that solves the stated problem; take a costlier move only by naming what fails at the cheaper one."
 trigger_phrases:
   - "restraint ladder"
-  - "reversal cost order"
   - "does this need to exist"
-  - "build nothing"
-  - "future proof"
   - "might need it later"
-  - "flexible"
-  - "best practice"
-  - "while we're here"
   - "premature abstraction"
-  - "DRY it up"
   - "two is not a pattern"
-  - "speculative optimization"
   - "add a config option"
-  - "add a dependency"
-  - "feature flag"
   - "new abstraction layer"
   - "pre-write pass"
-  - "climbing sentence"
-  - "fallback for a constraint that does not exist"
-  - "over-engineering"
 importance_tier: important
 contextType: implementation
-version: 1.1.1.0
+version: 1.1.1.1
 ---
 
 # Prevent overengineering

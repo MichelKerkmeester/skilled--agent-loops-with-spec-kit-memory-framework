@@ -3,27 +3,16 @@ title: "Skill hub routing"
 description: "A hub routes in two stages, so a mode registered on one surface is not reachable, and a gate run without its hub argument reports on a hub you did not touch."
 trigger_phrases:
   - "hub routing"
-  - "parent hub"
-  - "nested mode"
-  - "one advisor identity"
-  - "two-stage routing"
-  - "stage one and stage two"
   - "adding a mode to a hub"
-  - "mode registry"
-  - "routerSignals"
-  - "tieBreak"
-  - "hub SKILL.md"
-  - "is it wired"
-  - "did it actually route"
+  - "two-stage routing"
+  - "one advisor identity"
   - "the mode is registered but nothing routes"
+  - "did it actually route"
   - "advisor does not surface"
-  - "routing class metadata"
-  - "refactoring a skill"
   - "mode not routed"
-  - "hub registry"
 importance_tier: normal
 contextType: implementation
-version: 1.1.1.0
+version: 1.1.1.1
 ---
 
 # Skill hub routing

@@ -5,24 +5,14 @@ trigger_phrases:
   - "fix the producer not the symptom"
   - "name the mechanism"
   - "symptom fix smells"
-  - "special case"
-  - "add a retry"
-  - "add a sleep"
-  - "broadened catch"
   - "loosen the assertion"
   - "never weaken a check"
-  - "make the red green"
-  - "it's a flake"
-  - "infra problem"
-  - "pre-existing failure"
   - "not caused by my change"
   - "second attempt at the same fix"
-  - "level up to the seam"
   - "stuck escalation format"
-  - "flaky test"
 importance_tier: important
 contextType: implementation
-version: 1.1.1.0
+version: 1.1.1.1
 ---
 
 # Root cause and debugging

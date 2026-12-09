@@ -6,23 +6,13 @@ trigger_phrases:
   - "rollback sentence"
   - "stakes read"
   - "stop for a yes"
-  - "irreversible"
-  - "force push"
-  - "rewrite history"
-  - "delete overwrite migrate deploy"
   - "sending is publishing"
   - "overwriting an untracked file"
-  - "persistence boundaries"
   - "who still speaks the old contract"
   - "installing is a mutation"
-  - "reversible decisions are cheap"
-  - "decision velocity"
-  - "name the rollback first"
-  - "irreversible change"
-  - "rollback plan"
 importance_tier: important
 contextType: implementation
-version: 1.1.1.0
+version: 1.1.1.1
 ---
 
 # Blast radius and reversibility
