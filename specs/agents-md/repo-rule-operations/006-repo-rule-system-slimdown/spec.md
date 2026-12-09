@@ -99,6 +99,7 @@ Rules that govern an action travel with the skill that owns the action, the repl
 | 3 | 003-router-retirement/ | Delete the router and Gate 5, rescope the checker, doctor and CI | Complete |
 | 4 | 004-reference-routing-wiring/ | Wire the moved references into their owning skills' routers and docs | Complete |
 | 5 | 005-authoring-alignment/ | Align the authoring mode, its command and its playbook with the slimmed system | Complete |
+| 6 | 006-root-folder-removal/ | Remove the root repo-rules symlink folder and the doctor extra that linked it | Complete |
 
 ### Phase Transition Rules
 
@@ -115,6 +116,7 @@ Rules that govern an action travel with the skill that owns the action, the repl
 | 002-reply-card-delivery | 003-router-retirement | A startup session brief carries the three cards | `session-prime` test passes |
 | 003-router-retirement | 004-reference-routing-wiring | The router is gone and the moved references are reachable only through `AGENTS.md` | `verify-router-sync.cjs` reports four orphans |
 | 004-reference-routing-wiring | 005-authoring-alignment | A review finds the authoring mode still teaching the pre-slimdown corpus | `check-repo-rules.cjs` 7/7 and the mode docs validate |
+| 005-authoring-alignment | 006-root-folder-removal | The operator asks to keep only `.skilled/repo-rules/` | Symlink suites and `check-gate-inputs` pass |
 <!-- /ANCHOR:phase-map -->
 
 ---

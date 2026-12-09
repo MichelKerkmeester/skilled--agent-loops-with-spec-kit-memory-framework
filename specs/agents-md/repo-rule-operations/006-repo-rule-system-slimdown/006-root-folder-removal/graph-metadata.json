@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "packet_id": "agents-md/repo-rule-operations/006-repo-rule-system-slimdown/006-root-folder-removal",
+  "spec_folder": "agents-md/repo-rule-operations/006-repo-rule-system-slimdown/006-root-folder-removal",
+  "parent_id": "agents-md/repo-rule-operations/006-repo-rule-system-slimdown",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "root repo-rules folder removal",
+      "phase 6 root folder removal",
+      "repo-rules symlink extra",
+      "root folder removal plan",
+      "root folder removal tasks",
+      "root folder removal acceptance criteria",
+      "root folder removal implementation summary"
+    ],
+    "key_topics": [
+      "root",
+      "repo-rules",
+      "folder",
+      "removal",
+      "phase",
+      "symlink",
+      "extra",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "implementation"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md",
+      ".skilled/commands/doctor/assets/symlink-manifest.json",
+      ".skilled/commands/doctor/assets/doctor-symlink-check.yaml",
+      ".skilled/commands/doctor/symlink.md",
+      ".github/workflows/repo-rules-corpus.yml"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "symlink-manifest.json",
+        "kind": "config",
+        "path": ".skilled/commands/doctor/assets/symlink-manifest.json",
+        "source": "derived"
+      },
+      {
+        "name": "doctor-symlink-check.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/doctor/assets/doctor-symlink-check.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "symlink.md",
+        "kind": "doc",
+        "path": ".skilled/commands/doctor/symlink.md",
+        "source": "derived"
+      },
+      {
+        "name": "repo-rules-corpus.yml",
+        "kind": "config",
+        "path": ".github/workflows/repo-rules-corpus.yml",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Single",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The root `repo-rules/` folder held three symlinks into `.skilled/repo-rules/`",
+    "created_at": "2026-12-09T17:36:19Z",
+    "last_save_at": "2026-12-09T17:39:05.498Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:7122e6b57a03c082c766a2ddd2833df5bbf0faddb3ae561c47601a7add01f809",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "cccf97e044cb2613fa8b458c654c8ebaf1d950f382281e512f2461f9f7e08d44",
+      "plan.md": "6096aadce312644c574d75291c9a6e21c6ed5eaf2f00a4245de206dbb41da547",
+      "tasks.md": "670e11b7b85181b7a5c736c2117aff8b88e4d6ee7c9a65a373a8c0739da314c9",
+      "implementation-summary.md": "5ec07c9e780306300c168b2027f0c9ad1ec747d801a6b092ba2b0dd3d01f3cd1"
+    },
+    "last_active_at": null
+  }
+}

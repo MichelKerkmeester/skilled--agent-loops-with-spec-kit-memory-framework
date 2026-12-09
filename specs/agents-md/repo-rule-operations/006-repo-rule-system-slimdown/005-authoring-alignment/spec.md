@@ -26,9 +26,9 @@ contextType: "general"
 | **Created** | 2026-12-09 |
 | **Branch** | `main` |
 | **Parent Spec** | ../spec.md |
-| **Phase** | 5 of 5 |
+| **Phase** | 5 of 6 |
 | **Predecessor** | 004-reference-routing-wiring |
-| **Successor** | None |
+| **Successor** | 006-root-folder-removal |
 | **Handoff Criteria** | `check-repo-rules.cjs` passes 7/7 and every edited mode doc validates |
 <!-- /ANCHOR:metadata -->
 

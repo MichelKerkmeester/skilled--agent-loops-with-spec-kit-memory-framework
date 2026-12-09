@@ -1,0 +1,22 @@
+{
+  "specFolder": "agents-md/repo-rule-operations/006-repo-rule-system-slimdown/006-root-folder-removal",
+  "description": "Remove the root repo-rules symlink folder",
+  "keywords": [
+    "remove",
+    "root",
+    "repo-rules",
+    "symlink",
+    "folder"
+  ],
+  "lastUpdated": "2026-12-09T17:36:19.770Z",
+  "specId": "006",
+  "folderSlug": "root-folder-removal",
+  "parentChain": [
+    "agents-md",
+    "repo-rule-operations",
+    "006-repo-rule-system-slimdown"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}
