@@ -81,10 +81,11 @@ $ grep -n repo-rules .skilled/commands/doctor/assets/symlink-manifest.json
 - Delete the three root symlinks.
 - Remove the `repo-rules` extra from `symlink-manifest.json`, the two symlink workflow YAMLs and `symlink.md`.
 - Remove `repo-rules/**` from the corpus workflow's path filters.
+- Retire the `repo-rules` entry, so `/doctor:symlink` reports and removes the dangling link a project linked earlier still carries.
 
 ### Out of Scope
 - The authoring docs that name `repo-rules/` as the fallback when no `.skilled/` folder exists. That fallback still describes such a repository.
-- Removing the root folder from an already linked consumer project. Its owner unlinks it with `/doctor:symlink`.
+- Removing a real `repo-rules/` folder, or a link that points outside the Skilled checkout, from a consumer project. Those belong to the project.
 
 ### Files to Change
 
@@ -94,6 +95,7 @@ $ grep -n repo-rules .skilled/commands/doctor/assets/symlink-manifest.json
 | `.skilled/commands/doctor/assets/symlink-manifest.json` | Modify | Drop the extra |
 | `.skilled/commands/doctor/assets/doctor-symlink-check.yaml`, `doctor-symlink-link.yaml`, `.skilled/commands/doctor/symlink.md` | Modify | Drop the extra from the include lists |
 | `.github/workflows/repo-rules-corpus.yml` | Modify | Drop the root path filter |
+| `.skilled/commands/doctor/scripts/symlink-engine.cjs`, `tests/symlink-engine.test.cjs` | Modify | Report, remove and unlink a retired link |
 <!-- /ANCHOR:scope -->
 
 ---
@@ -115,6 +117,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 |----|-------------|
 | REQ-002 | No doctor symlink surface offers a `repo-rules` extra, and both symlink test suites pass. |
 | REQ-003 | The corpus workflow filters name no root path, and `check-gate-inputs` passes. |
+| REQ-004 | A project linked earlier with `--include repo-rules` loses its dangling link through `/doctor:symlink link`, `check` exits 1 until it does, and an older run record still unlinks it. |
 
 > Acceptance criteria for these requirements live in `acceptance-criteria.md`,
 > which is the document that decides whether this packet may close.
@@ -126,7 +129,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 ## 5. SUCCESS CRITERIA
 
 - **SC-001**: `ls repo-rules` fails with no such file or directory.
-- **SC-002**: `grep -n repo-rules .skilled/commands/doctor/assets/symlink-manifest.json` prints nothing.
+- **SC-002**: `symlink-manifest.json` names `repo-rules` only under `retired`, never under `extras`.
 <!-- /ANCHOR:success-criteria -->
 
 ---
@@ -136,7 +139,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 | Type | Item | Impact | Mitigation |
 |------|------|--------|------------|
-| Risk | A consumer project linked with `--include repo-rules` keeps a dangling link | Low | `/doctor:symlink check` reports it, and the rules still reach the project through `.skilled` |
+| Risk | A consumer project linked with `--include repo-rules` keeps a dangling link | Low | The `retired` manifest list: `check` exits 1 on it and `link` removes it |
 <!-- /ANCHOR:risks -->
 
 ---

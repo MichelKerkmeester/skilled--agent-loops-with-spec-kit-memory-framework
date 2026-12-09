@@ -44,7 +44,9 @@
       ".skilled/commands/doctor/assets/symlink-manifest.json",
       ".skilled/commands/doctor/assets/doctor-symlink-check.yaml",
       ".skilled/commands/doctor/symlink.md",
-      ".github/workflows/repo-rules-corpus.yml"
+      ".github/workflows/repo-rules-corpus.yml",
+      ".skilled/commands/doctor/scripts/symlink-engine.cjs",
+      ".skilled/commands/doctor/scripts/tests/symlink-engine.test.cjs"
     ],
     "entities": [
       {
@@ -99,6 +101,18 @@
         "name": "repo-rules-corpus.yml",
         "kind": "config",
         "path": ".github/workflows/repo-rules-corpus.yml",
+        "source": "derived"
+      },
+      {
+        "name": "symlink-engine.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/symlink-engine.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "symlink-engine.test.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/tests/symlink-engine.test.cjs",
         "source": "derived"
       },
       {
@@ -178,23 +192,11 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
-      },
-      {
-        "name": "Task Notation",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Completion Criteria",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The root `repo-rules/` folder held three symlinks into `.skilled/repo-rules/`",
     "created_at": "2026-12-09T17:36:19Z",
-    "last_save_at": "2026-12-09T17:39:05.498Z",
+    "last_save_at": "2026-12-09T18:01:56.999Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -204,13 +206,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:7122e6b57a03c082c766a2ddd2833df5bbf0faddb3ae561c47601a7add01f809",
+    "source_fingerprint": "sha256:26b6cf009bd4f3ca50c74ed27c1838e66fd4071682c6ead70e2250c5e009a958",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "cccf97e044cb2613fa8b458c654c8ebaf1d950f382281e512f2461f9f7e08d44",
+      "spec.md": "d2655082e35c51baba00a080c3c44b35816f5f52341c3585861d49c9c99b547d",
       "plan.md": "6096aadce312644c574d75291c9a6e21c6ed5eaf2f00a4245de206dbb41da547",
-      "tasks.md": "670e11b7b85181b7a5c736c2117aff8b88e4d6ee7c9a65a373a8c0739da314c9",
-      "implementation-summary.md": "5ec07c9e780306300c168b2027f0c9ad1ec747d801a6b092ba2b0dd3d01f3cd1"
+      "tasks.md": "b6c0df2bdafb75f811f420de987f997ad46eee0f4079eca1b263acd11b3f3ebb",
+      "implementation-summary.md": "dd4868fafd441128bf9f02b563e7fb0e0742045a827027c6a1419cb06085f508"
     },
     "last_active_at": null
   }

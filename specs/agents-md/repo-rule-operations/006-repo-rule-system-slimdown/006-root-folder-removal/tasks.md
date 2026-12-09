@@ -52,6 +52,8 @@ contextType: "implementation"
 - [x] T005 Run both symlink suites. Verify: `symlink-engine.test.cjs` 25 pass, `doctor-symlink-contract.test.cjs` 34 pass, 0 fail.
 - [x] T006 Run the corpus check. Verify: `check-repo-rules.cjs` prints `RESULT: PASSED (7/7 checks)`.
 - [x] T007 Try the removed extra. Verify: `symlink-engine.cjs check --include repo-rules` exits 2 with `unknown extra: repo-rules`.
+- [x] T008 Retire the `repo-rules` entry (`symlink-manifest.json`, `symlink-engine.cjs`, `symlink.md`). Verify: on a temp project with a dangling `repo-rules` link, plan lists `remove-broken repo-rules`, apply removes it and check exits 0.
+- [x] T009 Cover the retired entry (`tests/symlink-engine.test.cjs`). Verify: 28 pass, 0 fail, and dropping the retired entries from `isManifestTarget` fails the older-run test.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -104,7 +106,7 @@ contextType: "implementation"
 
 - [x] CHK-010 [P0] Code passes lint/format checks: the manifest parses as JSON
 - [x] CHK-011 [P0] No console errors or warnings: symlink suites 0 fail
-- [x] CHK-012 [P1] Error handling implemented: N/A, no code paths changed
+- [x] CHK-012 [P1] Error handling implemented: a non-array `retired` is refused as an unsupported manifest shape
 - [x] CHK-013 [P1] Code follows project patterns: the other extras keep their shape
 <!-- /ANCHOR:code-quality -->
 
@@ -127,7 +129,7 @@ contextType: "implementation"
 - [x] CHK-FIX-001 [P0] Finding class: `instance-only`, one duplicate folder and its one extra.
 - [x] CHK-FIX-002 [P0] Same-class inventory: `git grep repo-rules` over `.skilled`, `.github` and the root docs.
 - [x] CHK-FIX-003 [P0] Consumer inventory: symlink manifest, symlink YAMLs and doc, corpus workflow.
-- [x] CHK-FIX-004 [P0] N/A: no security, path or parser change.
+- [x] CHK-FIX-004 [P0] Path safety: only a link whose text points into the Skilled checkout counts as retired, so a project's own folder or outside link stays.
 - [x] CHK-FIX-005 [P1] Matrix: four extras by check and link.
 - [x] CHK-FIX-006 [P1] N/A: nothing reads process-wide state.
 - [x] CHK-FIX-007 [P1] Evidence pinned to the working-tree diff on HEAD `f75f6dc90ea`, committed as one phase commit.
