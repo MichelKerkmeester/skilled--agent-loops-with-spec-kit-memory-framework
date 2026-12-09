@@ -1,5 +1,5 @@
 {
-  "corpusHash": "31238d60fa8ddc575a8aeaaff33687098e6989c33c0b86297e9cdd34373bcbb2",
+  "corpusHash": "91ba13827d88881445dd11662e34ea9b58322233acb794803deca46fa5ddbb5c",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 31088,
+  "includedPathCount": 31094,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -9952,6 +9952,11 @@
     "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/004-reference-routing-wiring/plan.md",
     "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/004-reference-routing-wiring/spec.md",
     "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/004-reference-routing-wiring/tasks.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment/acceptance-criteria.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment/implementation-summary.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment/plan.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment/spec.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment/tasks.md",
     "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/decision-record.md",
     "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/spec.md",
     "specs/agents/001-orchestrator-inline-authority/acceptance-criteria.md",
@@ -17807,6 +17812,7 @@
     "specs/sk-git/live-sync-and-publishing/006-remote-push-approval/spec.md",
     "specs/sk-git/live-sync-and-publishing/006-remote-push-approval/tasks.md",
     "specs/sk-git/live-sync-and-publishing/007-operator-decision-waits/acceptance-criteria.md",
+    "specs/sk-git/live-sync-and-publishing/007-operator-decision-waits/decision-record.md",
     "specs/sk-git/live-sync-and-publishing/007-operator-decision-waits/implementation-summary.md",
     "specs/sk-git/live-sync-and-publishing/007-operator-decision-waits/plan.md",
     "specs/sk-git/live-sync-and-publishing/007-operator-decision-waits/spec.md",
@@ -31120,7 +31126,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "3d031bdbed7f03f0f47677cea3c9da56386b98e89210bb09ccc465415cdfa001",
+  "manifestHash": "630a294626a8c80948e390d49ffaae8eb49b7835a08e07044410698a50588b27",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -32192,6 +32198,10 @@
     },
     {
       "path": "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/004-reference-routing-wiring/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment/scratch",
       "reason": "excluded directory"
     },
     {

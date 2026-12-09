@@ -2,10 +2,10 @@
   "counts": {
     "duplicate-phrase": 49,
     "missing-frontmatter": 7728,
-    "ok": 21730,
+    "ok": 21736,
     "valid-empty-list": 1581
   },
-  "documentsScanned": 31088,
+  "documentsScanned": 31094,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -27,7 +27,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "3d031bdbed7f03f0f47677cea3c9da56386b98e89210bb09ccc465415cdfa001",
+  "manifestHash": "630a294626a8c80948e390d49ffaae8eb49b7835a08e07044410698a50588b27",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -36,7 +36,7 @@
       "generic-workflow-word": 71,
       "numeric-only": 38,
       "prose-sentence": 14,
-      "single-token": 352,
+      "single-token": 349,
       "stop-word-only": 9,
       "template-default": 22
     },
@@ -45,9 +45,9 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 48579,
+      "ok": 48511,
       "prose-sentence": 23,
-      "single-token": 158,
+      "single-token": 154,
       "stop-word-only": 1,
       "template-default": 19
     }
@@ -58895,6 +58895,10 @@
     },
     {
       "path": "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/004-reference-routing-wiring/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment/scratch",
       "reason": "excluded directory"
     },
     {
