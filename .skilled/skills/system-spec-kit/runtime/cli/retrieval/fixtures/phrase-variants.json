@@ -1,5 +1,5 @@
 {
-  "manifestHash": "0f92d864963e8d1c37a349da38159f655a96fd2afe08afe9fee66409213483d9",
+  "manifestHash": "2bf455fefb1c4c1b0ac6266fff198aea64ea27ef75d8a7abb3d73cc0754b58ad",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -85627,6 +85627,9 @@
     ],
     "overlay engine improvements": [
       "overlay engine improvements"
+    ],
+    "overlay engine keeps your edits": [
+      "overlay engine keeps your edits"
     ],
     "overlay engine one state source": [
       "overlay engine one state source"
