@@ -2295,6 +2295,7 @@ PHRASE_INTENT_BOOSTERS = {
     "opencode cli": [("cli-opencode", 3.2)],
     "use opencode cli": [("cli-opencode", 3.4)],
     "use cli-opencode": [("cli-opencode", 3.4)],
+    "openscale api key": [("cli-external-orchestration", 2.5)],
     "cli-claude-code": [("cli-claude-code", 2.8)],
     "/cli-claude-code": [("cli-claude-code", 2.8)],
     ".skilled/skills/cli-external-orchestration/cli-claude-code": [("cli-claude-code", 3.0)],

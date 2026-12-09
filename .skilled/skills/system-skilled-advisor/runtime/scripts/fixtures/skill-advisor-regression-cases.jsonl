@@ -31,6 +31,7 @@
 {"id":"P1-CLI-001","priority":"P1","prompt":"use opencode cli for second opinion","confidence_only":false,"expect_result":true,"expected_top_any":["cli-external-orchestration"],"expect_kind":"skill","allow_command_bridge":false}
 {"id":"P1-CLI-002","priority":"P1","prompt":"delegate to opencode for code generation","confidence_only":false,"expect_result":true,"expected_top_any":["cli-external-orchestration"],"expect_kind":"skill","allow_command_bridge":false}
 {"id":"P1-CLI-003","priority":"P1","prompt":"use claude code cli for extended thinking","confidence_only":false,"expect_result":true,"expected_top_any":["cli-external-orchestration"],"expect_kind":"skill","allow_command_bridge":false}
+{"id":"P1-CLI-004","priority":"P1","prompt":"rotate the openscale api key in the keychain and re-import it for opencode","confidence_only":false,"expect_result":true,"expected_top_any":["cli-external-orchestration"],"expect_kind":"skill","allow_command_bridge":false}
 {"id":"P1-FULLSTACK-001","priority":"P1","prompt":"build full stack typescript service","confidence_only":false,"expect_result":false,"expected_top_any":[],"allow_command_bridge":false}
 {"id":"P1-ABSTAIN-001","priority":"P1","prompt":"help","confidence_only":false,"expect_result":false,"expected_top_any":[],"allow_command_bridge":false}
 {"id":"P1-ABSTAIN-002","priority":"P1","prompt":"optimize skill_advisor.py execution speed and recommendation quality","confidence_only":false,"expect_result":false,"expected_top_any":[],"allow_command_bridge":false}
