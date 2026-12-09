@@ -1,5 +1,5 @@
 {
-  "manifestHash": "d39e9a8751bd12182cf7cfc5bc3c69d269bce39cdcee331e3005789eb89732ab",
+  "manifestHash": "a06f7d3f48c759785ed61a65945b9a02e4ef89576e18a4a318b695f0b1439eeb",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -17689,6 +17689,9 @@
     "bots screen claude code palette": [
       "bots screen claude code palette"
     ],
+    "bots screen health page": [
+      "bots screen health page"
+    ],
     "bots secret": [
       "bots secret"
     ],
@@ -17805,6 +17808,9 @@
     ],
     "bots tui state and messages": [
       "bots-tui state and messages"
+    ],
+    "bots tui temp folder cleanup": [
+      "bots-tui temp folder cleanup"
     ],
     "bots tui text helpers": [
       "bots-tui text helpers"
@@ -31294,6 +31300,9 @@
     ],
     "command menu entries and key labels": [
       "command menu entries and key labels"
+    ],
+    "command menu initials matching": [
+      "command menu initials matching"
     ],
     "command metadata census pin": [
       "command metadata census pin"
@@ -53858,6 +53867,9 @@
     "failed push rejected remote": [
       "failed push rejected remote"
     ],
+    "failed run chat draft": [
+      "failed run chat draft"
+    ],
     "failed send conversation draft": [
       "failed send conversation draft"
     ],
@@ -56920,6 +56932,21 @@
     ],
     "focal series dots": [
       "focal series dots"
+    ],
+    "focus and health page": [
+      "focus and health page"
+    ],
+    "focus and health page acceptance criteria": [
+      "focus and health page acceptance criteria"
+    ],
+    "focus and health page implementation summary": [
+      "focus and health page implementation summary"
+    ],
+    "focus and health page plan": [
+      "focus and health page plan"
+    ],
+    "focus and health page tasks": [
+      "focus and health page tasks"
     ],
     "focus dimension dispatch": [
       "focus dimension dispatch"
@@ -70267,6 +70294,9 @@
     "ledger v2 schema identity pid": [
       "ledger v2 schema identity pid"
     ],
+    "leftover child reason on the screen": [
+      "leftover child reason on the screen"
+    ],
     "leftover ignored cruft cleanup": [
       "leftover ignored cruft cleanup"
     ],
@@ -78562,6 +78592,21 @@
     "mention is not a request release note": [
       "mention is not a request release note"
     ],
+    "menu and failure draft": [
+      "menu and failure draft"
+    ],
+    "menu and failure draft acceptance criteria": [
+      "menu and failure draft acceptance criteria"
+    ],
+    "menu and failure draft implementation summary": [
+      "menu and failure draft implementation summary"
+    ],
+    "menu and failure draft plan": [
+      "menu and failure draft plan"
+    ],
+    "menu and failure draft tasks": [
+      "menu and failure draft tasks"
+    ],
     "menu wording plan": [
       "menu wording plan"
     ],
@@ -83790,6 +83835,24 @@
     "open items closeout timeline": [
       "open items closeout timeline"
     ],
+    "open items fixes": [
+      "open items fixes"
+    ],
+    "open items fixes acceptance criteria": [
+      "open items fixes acceptance criteria"
+    ],
+    "open items fixes goal": [
+      "open items fixes goal"
+    ],
+    "open items fixes implementation summary": [
+      "open items fixes implementation summary"
+    ],
+    "open items fixes plan": [
+      "open items fixes plan"
+    ],
+    "open items fixes tasks": [
+      "open items fixes tasks"
+    ],
     "open items implementation summary": [
       "open items implementation summary"
     ],
@@ -88998,6 +89061,9 @@
     "phase 1 workflow reentry seed": [
       "phase 1 workflow reentry seed"
     ],
+    "phase 1 working run state": [
+      "phase 1 working run state"
+    ],
     "phase 10 align cli classifier": [
       "phase 10 align cli classifier"
     ],
@@ -90087,6 +90153,9 @@
     "phase 2 mcp aside devtools": [
       "phase 2 mcp aside devtools"
     ],
+    "phase 2 menu and failure draft": [
+      "phase 2 menu and failure draft"
+    ],
     "phase 2 mistral provider roster": [
       "phase 2 mistral provider roster"
     ],
@@ -90729,6 +90798,9 @@
     "phase 3 feature catalog findings": [
       "phase 3 feature catalog findings"
     ],
+    "phase 3 focus and health page": [
+      "phase 3 focus and health page"
+    ],
     "phase 3 follow up routing benchmark": [
       "phase 3 follow-up routing benchmark"
     ],
@@ -91227,6 +91299,9 @@
     "phase 4 open items": [
       "phase 4 open items"
     ],
+    "phase 4 open items fixes": [
+      "phase 4 open items fixes"
+    ],
     "phase 4 opencode devin live capture": [
       "phase 4 opencode devin live capture"
     ],
@@ -91298,6 +91373,9 @@
     ],
     "phase 4 template section fill guidance": [
       "phase 4 template section fill guidance"
+    ],
+    "phase 4 terminal agnostic launch": [
+      "phase 4 terminal agnostic launch"
     ],
     "phase 4 total candidate count": [
       "phase 4 total candidate count"
@@ -98987,6 +99065,9 @@
     ],
     "quiescence verification reindex decision": [
       "quiescence verification reindex decision"
+    ],
+    "quiet working run": [
+      "quiet working run"
     ],
     "quota pool fallback": [
       "quota pool fallback"
@@ -136468,6 +136549,9 @@
     "tell detection scope gate": [
       "tell detection scope gate"
     ],
+    "tellurion picks phase parent spec": [
+      "tellurion picks phase parent spec"
+    ],
     "tem": [
       "tem"
     ],
@@ -137155,6 +137239,21 @@
     "terminal accent one hue": [
       "terminal accent one hue"
     ],
+    "terminal agnostic launch": [
+      "terminal agnostic launch"
+    ],
+    "terminal agnostic launch acceptance criteria": [
+      "terminal agnostic launch acceptance criteria"
+    ],
+    "terminal agnostic launch implementation summary": [
+      "terminal agnostic launch implementation summary"
+    ],
+    "terminal agnostic launch plan": [
+      "terminal agnostic launch plan"
+    ],
+    "terminal agnostic launch tasks": [
+      "terminal agnostic launch tasks"
+    ],
     "terminal app component library": [
       "terminal app component library"
     ],
@@ -137193,6 +137292,9 @@
     ],
     "terminal external binary segment": [
       "terminal external-binary segment"
+    ],
+    "terminal focus seen marks": [
+      "terminal focus seen marks"
     ],
     "terminal frame draw order": [
       "terminal frame draw order"
@@ -144516,6 +144618,9 @@
     "waitforembeddingmodel gate cleanup": [
       "waitForEmbeddingModel gate cleanup"
     ],
+    "waiting items in the command menu": [
+      "waiting items in the command menu"
+    ],
     "waiting on": [
       "waiting on"
     ],
@@ -145765,6 +145870,24 @@
     ],
     "working place state machine": [
       "working place state machine"
+    ],
+    "working run age": [
+      "working run age"
+    ],
+    "working run state": [
+      "working run state"
+    ],
+    "working run state acceptance criteria": [
+      "working run state acceptance criteria"
+    ],
+    "working run state implementation summary": [
+      "working run state implementation summary"
+    ],
+    "working run state plan": [
+      "working run state plan"
+    ],
+    "working run state tasks": [
+      "working run state tasks"
     ],
     "workingplaceline builder export": [
       "workingPlaceLine builder export"
