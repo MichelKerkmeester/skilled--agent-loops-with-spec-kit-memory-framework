@@ -43,7 +43,7 @@ contextType: "general"
 ## Phase 2: Implementation
 
 - [x] T003 Shallow-clone the 21 confirmed repos (`$C/<repo>-main/`). Verify: `git -C $C/herdr-main rev-parse HEAD` prints `e8d7d9705a7a2c89cef4dd42079379f05685af87`.
-- [x] T004 Write the clone index (`$C/REFERENCE-REPOS.md`). Verify: `rg -c '^\| .* \| https://github.com/' $C/REFERENCE-REPOS.md` prints 21.
+- [x] T004 Write the clone index (`$C/REFERENCE-REPOS.md`). Verify: `rg -c '^\| .* \| https://github.com/' $C/REFERENCE-REPOS.md` printed 21. It prints 22 after T010.
 - [x] T005 Write the confirmation table and the claim checks (`$R`). Verify: `rg -n '^## 4. Write-up claims checked' $R` prints one line.
 - [x] T006 Write the agent loop and UI/UX score tables with evidence (`$R`). Verify: `rg -n '^## (5|6)\.' $R` prints two lines.
 - [x] T007 Write the ranked adoption lists and the misfit table (`$R`). Verify: `rg -n '^## (7|8|9)\.' $R` prints three lines.
@@ -56,6 +56,10 @@ contextType: "general"
 
 - [x] T008 Spot-check citation line numbers against the clones (`$R`). Verify: `rg -n 'Conversation revision' $C/OpenMatter-main/docs/TURN_TOOLS.md` prints line 113.
 - [x] T009 Validate the 004 parent recursively (`specs/system-skilled-bots/004-continuous-improvement`). Verify: `validate.sh specs/system-skilled-bots/004-continuous-improvement --recursive --strict` prints `RESULT: PASSED`.
+- [x] T010 Clone Tellurion and index it (`$C/Tellurion-main/`). Verify: `git -C $C/Tellurion-main rev-parse HEAD` prints `1f6e8c3d32db6559041369b3701869f3732f6048`.
+- [x] T011 Have SWE 2 Max, GPT-6 Luna max and DeepSeek V4.1 Flash max read Tellurion and save their reports (`research/tellurion/`). Verify: `ls research/tellurion` lists three files.
+- [x] T012 Merge the picks and check their citations (`research/tellurion-review.md`). Verify: `rg -c 'Checked' research/tellurion-review.md` prints a count above zero.
+- [x] T013 A fresh Claude Opus high review of Tellurion, written before it read the other three, then a final synthesis of all four (`research/tellurion/opus-high.md`, `research/tellurion-review.md`). Verify: `rg -c 'Opus' research/tellurion-review.md` prints a count above zero.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -65,7 +69,7 @@ contextType: "general"
 
 - [x] All tasks marked `[x]`
 - [x] No `[B]` blocked tasks remaining
-- [x] Manual verification passed: the clone index counts 21 repos and the recursive strict validate passes
+- [x] Manual verification passed: the clone index counts 22 repos and the recursive strict validate passes
 <!-- /ANCHOR:completion -->
 
 ---

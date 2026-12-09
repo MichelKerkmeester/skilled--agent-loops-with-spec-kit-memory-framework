@@ -63,6 +63,8 @@ Most durability the agent loop references sell is already in skilled bots, so th
 | `specs/system-skilled-bots/004-continuous-improvement/002-reference-repo-review/spec.md`, `plan.md`, `tasks.md`, `implementation-summary.md` | Created | The Level 1 packet |
 | `specs/system-skilled-bots/context/REFERENCE-REPOS.md` | Created | Index of the 21 clones |
 | `specs/system-skilled-bots/context/<repo>-main/` (21 folders) | Created | Shallow clones, read only |
+| `research/tellurion-review.md` and `research/tellurion/` | Created | The Tellurion lane: three model reports and the merged, checked ranking |
+| `specs/system-skilled-bots/context/Tellurion-main/` | Created | Shallow clone of Tellurion, read only, indexed as the 22nd row |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -71,6 +73,10 @@ Most durability the agent loop references sell is already in skilled bots, so th
 ## How It Was Delivered
 
 Each name went through web search, then `gh api repos/<owner>/<name>` for the canonical repo, license and tree size. All 21 were cloned with `git clone --depth 1 --single-branch` and none was over the 1 GB bar. The code was read by `rg` for each criterion's mechanism, and each cited line was spot-checked with `grep -n`. The packet was then validated recursively from the 004 parent.
+
+The Tellurion lane on 2026-12-08 cloned one more repo the same way. It sent one read-only brief to SWE 2 Max on cli-devin, GPT-6 Luna max on cli-codex and DeepSeek V4.1 Flash max on cli-pi through llmgateway. The load-bearing citations of the merged picks were then read on both sides. One claim, that listeners are never drawn, was wrong and is marked so.
+
+At the operator's request, a fresh Claude Opus high subagent then wrote its own review before it opened the other three. It then rewrote `research/tellurion-review.md` as the final synthesis of all four. It corrected four more earlier claims: a listener row has no port; a routine's last-run id names only a finished run, so a live join has to use the bot id; a budget stop is a real failure class in our runtime; and Tellurion's command menu puts update options before waiting items. Its new top picks are a reason on a working run that went quiet or died, focus-aware seen marks, a health page and a chat draft from a failed run. The orchestrator spot-checked those claims against the code.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -92,7 +98,7 @@ Each name went through web search, then `gh api repos/<owner>/<name>` for the ca
 
 | Check | Result |
 |-------|--------|
-| `rg -c '^\| .* \| https://github.com/' specs/system-skilled-bots/context/REFERENCE-REPOS.md` | 21 |
+| `rg -c '^\| .* \| https://github.com/' specs/system-skilled-bots/context/REFERENCE-REPOS.md` | 22 after the Tellurion lane |
 | `validate.sh specs/system-skilled-bots/004-continuous-improvement --recursive --strict` | PASS: `RESULT: PASSED` for the parent and both children |
 <!-- /ANCHOR:verification -->
 
@@ -103,6 +109,7 @@ Each name went through web search, then `gh api repos/<owner>/<name>` for the ca
 
 1. **One reader, targeted search.** A mechanism outside the searched terms can be missing from a score. A second reader on the top five of each list would settle the ranking before a build.
 2. **Code as written, not behavior.** No clone was built or run, so each claim is about source, not runtime.
+3. **Tellurion picks rest on model reads.** Most picks in `research/tellurion-review.md` are marked Checked. Pick 13 rests on our README rather than its code, and the width-preset and self-report picks were not checked.
 <!-- /ANCHOR:limitations -->
 
 ---

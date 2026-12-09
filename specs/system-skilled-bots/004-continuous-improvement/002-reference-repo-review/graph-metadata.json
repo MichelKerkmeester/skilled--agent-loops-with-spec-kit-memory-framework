@@ -42,9 +42,10 @@
       "research/research.md",
       "specs/system-skilled-bots/004-continuous-improvement/002-reference-repo-review/research/research.md",
       "specs/system-skilled-bots/004-continuous-improvement/002-reference-repo-review/spec.md",
-      "specs/system-skilled-bots/context/REFERENCE-REPOS.md",
+      "research/tellurion-review.md",
+      "specs/system-skilled-bots/004-continuous-improvement/002-reference-repo-review/research/tellurion-review.md",
       ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
-      ".skilled/crates/bots-tui/src/components/detail_block.rs",
+      "research/tellurion/opus-high.md",
       "feature-catalog/feature-catalog.md"
     ],
     "entities": [
@@ -79,9 +80,9 @@
         "source": "derived"
       },
       {
-        "name": "REFERENCE-REPOS.md",
+        "name": "tellurion-review.md",
         "kind": "doc",
-        "path": "specs/system-skilled-bots/context/REFERENCE-REPOS.md",
+        "path": "research/tellurion-review.md",
         "source": "derived"
       },
       {
@@ -91,9 +92,9 @@
         "source": "derived"
       },
       {
-        "name": "detail_block.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/components/detail_block.rs",
+        "name": "opus-high.md",
+        "kind": "doc",
+        "path": "research/tellurion/opus-high.md",
         "source": "derived"
       },
       {
@@ -133,7 +134,7 @@
         "source": "derived"
       },
       {
-        "name": "File Path",
+        "name": "Claude Opus",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -187,7 +188,7 @@
         "source": "derived"
       },
       {
-        "name": "Completion Criteria",
+        "name": "Clone Tellurion",
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
@@ -195,7 +196,7 @@
     ],
     "causal_summary": "The operator pasted a prior write-up that names 13 agent loop repos, seven UI/UX repos and three resources, with no URLs, and makes specific claims about their code",
     "created_at": "2026-12-05T11:17:04Z",
-    "last_save_at": "2026-12-05T11:23:04.321Z",
+    "last_save_at": "2026-12-08T06:15:04.344Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -205,13 +206,13 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:68424166d3c66ec6cb50f968de00525d9e0457e47aa6ce7ee4f21e66de9e0a4b",
+    "source_fingerprint": "sha256:2f6487deafdd1ccffb749c6dafaa6a46b9782becd9bbab11c80488b109f53c86",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "ad7feecedbe600d41d78c1b397123a433b6a048a7e3a30245657716c8724b46d",
-      "plan.md": "8ebc3c8db6d9cfaf0e307dfbf25884b7cfbcb799eddc4922478cdbe9a4f1e389",
-      "tasks.md": "1d83c0d7d87a48eb307f6efd34bab84a50323fac9328f138e37b1950c3707049",
-      "implementation-summary.md": "deaf40ed9695546b01b61b12e60507a77278d06e8e1db007ac749315221f6dec",
+      "spec.md": "053d9fc7ee2d2729cc283c118c1439ef4ab6826b793839a98ef08c87fe1a88c9",
+      "plan.md": "c0eb1600a6044c2f6e1bb70371ab1592f6a61c109accf1b2d58e23a23dda1faa",
+      "tasks.md": "eaa9cc0695bf9d09327d582492c085c5486a5188d9ce0374a4e43e53732d29cd",
+      "implementation-summary.md": "15b912bd753c83d401556c2b28d67bf86b92b285be445a71676e536636b70a72",
       "research/research.md": "e1a18e9ddf14586b687115091d494ba41845bf3b63904711c3c95e8a9a79bd9a"
     },
     "last_active_at": null

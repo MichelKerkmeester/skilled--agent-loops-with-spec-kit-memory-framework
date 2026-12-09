@@ -44,9 +44,9 @@ Every named reference is confirmed or named not found, cloned when real, scored 
 $ rg -n 'quarantined rather than re-run' .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts
 359:  // A claim whose drain died is quarantined rather than re-run, because that drain may already have dispatched it.
 $ rg -c '^\| .* \| https://github.com/' specs/system-skilled-bots/context/REFERENCE-REPOS.md
-21
+22
 ```
-The first line is the current orphaned-claim rule that the top logic pattern changes. The second counts the 21 confirmed reference repos indexed after the clones.
+The first line is the current orphaned-claim rule that the top logic pattern changes. The second counts the indexed reference repos: the 21 of the write-up plus Tellurion, added on 2026-12-08.
 <!-- /ANCHOR:measured-behavior -->
 
 ---
@@ -59,6 +59,7 @@ The first line is the current orphaned-claim rule that the top logic pattern cha
 - Shallow-clone each confirmed repo into `specs/system-skilled-bots/context/<repo>-main/` and index it in `context/REFERENCE-REPOS.md`.
 - Read the code against six agent loop criteria and seven UI/UX criteria, and check the write-up's specific claims with file citations.
 - Rank the top logic and UI/UX patterns our project can adopt, with landing module, rough size and license, and name what does not fit, in `research/research.md`.
+- Tellurion lane, added on 2026-12-08 at the operator's request: clone `steventsvik/Tellurion`, have SWE 2 Max, GPT-6 Luna max and DeepSeek V4.1 Flash max each read it against the bots terminal app, and merge their picks into `research/tellurion-review.md` with the citations checked. The operator chose to file it in this packet, and chose to go on without SWE if devin's quota still refused it. The operator then asked for a fresh Claude Opus high review, followed by a final synthesis of all four.
 
 ### Out of Scope
 - Building any adopted pattern - this lane only ranks them, a later build packet takes them.
@@ -71,6 +72,8 @@ The first line is the current orphaned-claim rule that the top logic pattern cha
 | `specs/system-skilled-bots/004-continuous-improvement/002-reference-repo-review/research/research.md` | Create | Confirmation table, claim checks, score tables and ranked adoption lists |
 | `specs/system-skilled-bots/context/REFERENCE-REPOS.md` | Create | Index of the 21 clones with URL, license, commit and folder |
 | `specs/system-skilled-bots/context/<repo>-main/` | Create | 21 shallow clones, outside git through the context symlink |
+| `specs/system-skilled-bots/004-continuous-improvement/002-reference-repo-review/research/tellurion-review.md` | Create | Merged and checked Tellurion picks, ranked for the terminal app |
+| `specs/system-skilled-bots/004-continuous-improvement/002-reference-repo-review/research/tellurion/` | Create | The three models' raw reports |
 <!-- /ANCHOR:scope -->
 
 ---
@@ -94,6 +97,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 |----|-------------|---------------------|
 | REQ-004 | Each repo is scored per criterion on code evidence, with the harness, managed runtime and orchestrator types kept apart | `research/research.md` sections 5 and 6 hold the two score tables, a type column and an evidence bullet per repo |
 | REQ-005 | The top five logic and top five UI/UX patterns are ranked for our project with landing module, size and license, and the misfits are named | `research/research.md` sections 7, 8 and 9 |
+| REQ-006 | Tellurion is cloned and indexed, read by the three named models, and their picks are merged with each load-bearing citation checked | `context/REFERENCE-REPOS.md` has a Tellurion row, `research/tellurion/` holds three reports and `research/tellurion-review.md` section 3 marks each citation checked or not read |
 <!-- /ANCHOR:requirements -->
 
 ---
@@ -101,7 +105,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 <!-- ANCHOR:success-criteria -->
 ## 5. SUCCESS CRITERIA
 
-- **SC-001**: `rg -c '^\| .* \| https://github.com/' specs/system-skilled-bots/context/REFERENCE-REPOS.md` prints 21.
+- **SC-001**: `rg -c '^\| .* \| https://github.com/' specs/system-skilled-bots/context/REFERENCE-REPOS.md` prints 22: the 21 of the write-up plus Tellurion.
 - **SC-002**: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/004-continuous-improvement --recursive --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:success-criteria -->
 

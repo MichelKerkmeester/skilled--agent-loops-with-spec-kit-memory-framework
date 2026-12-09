@@ -75,7 +75,7 @@ Setup reads the skill's `README.md` and `ARCHITECTURE.md` and confirms each repo
 <!-- ANCHOR:testing -->
 ## 5. TESTING STRATEGY
 
-`rg -c '^\| .* \| https://github.com/' specs/system-skilled-bots/context/REFERENCE-REPOS.md` prints 21, and the recursive strict validate prints `RESULT: PASSED`. Citation line numbers were spot-checked with `grep -n` against the clones.
+`rg -c '^\| .* \| https://github.com/' specs/system-skilled-bots/context/REFERENCE-REPOS.md` prints 22 after the Tellurion lane (21 before it), and the recursive strict validate prints `RESULT: PASSED`. Citation line numbers were spot-checked with `grep -n` against the clones.
 <!-- /ANCHOR:testing -->
 
 ---
