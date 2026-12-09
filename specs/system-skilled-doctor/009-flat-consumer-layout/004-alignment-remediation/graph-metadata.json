@@ -201,7 +201,7 @@
     ],
     "causal_summary": "Since v1.3.1.0, `stageSelection` copies only the top-level entries a re-pin names, and `copyTreeForStage` copies every link as a link",
     "created_at": "2026-12-08T16:19:57Z",
-    "last_save_at": "2026-12-08T20:39:41.951Z",
+    "last_save_at": "2026-12-09T16:10:48.179Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -211,13 +211,13 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:313e8c041529fe1901dfa1a5a8b44e006f32713813264e98a2f58473cd3255ce",
+    "source_fingerprint": "sha256:73d0745dba5a20c93533ff7a7ebc7d6725fc01e5aa4a31edc65dee6c903b41be",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "ef800ad9cc64897e9327add4efa1f7582f26962469f30d57e8660996cf726489",
       "plan.md": "217410cd368ed6ee4ba8941edbcc4533e34ae7f098367a5d8c4ff9cb55dc2ba5",
       "tasks.md": "38ed2a93575c613b128a73f157384f2cc08c879845cd7b3c3d391156ac65579e",
-      "decision-record.md": "c06a3df7c9803a70cbd0b1e83ec12de672dee77247e9c8dd7cd996ecce25f3f6",
+      "decision-record.md": "22da2a8e10223af6ae86344776a48ee491f17fcf193eb1340874af595116588b",
       "implementation-summary.md": "beacaf7b1d0542ad289345cefd270b1d85174e7374f9b92308023d2f3b201af7"
     },
     "last_active_at": null

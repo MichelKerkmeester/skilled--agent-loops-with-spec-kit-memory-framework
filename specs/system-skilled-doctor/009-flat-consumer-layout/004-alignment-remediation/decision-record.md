@@ -38,6 +38,8 @@ _memory:
 | Q002 | Approve the paid doc-alignment lanes and critic after the check passed | The check passed 1 of 1, so only the lanes could find doc drift | None | T007 |
 | Q003 | Run a 10-iteration deep review of `overlay-engine.cjs` on DeepSeek V4.1 Flash at max thinking, with this packet owning the writes | The operator asked for 10 iterations on that model, and the earlier engine work lives in this packet | None | `review/review-report.md` |
 | Q004 | Bill the deep review through `opencode-go/deepseek-v4.1-flash` instead of the DevPass route | DevPass returned 402 credit limit reached before iteration 1 ran, and opencode-go serves the same model | None | `review/deep-review-config.json` |
+| Q005 | Recorded automatically: Yes, re-pin | Not stated. | None | Not linked to a requirement yet. |
+| Q006 | Recorded automatically: Yes, record it | Not stated. | None | Not linked to a requirement yet. |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -125,6 +127,44 @@ Wait for renewal
 Answer:
 ```text
 opencode-go route (Recommended)
+```
+
+### Q005
+<!-- source: claude:ecf7509f-a874-40bf-b8b2-a6918d99eb45:toolu_0181J9F9JeB41JM1bNfb1zQ4:0 -->
+
+Question:
+```text
+Re-pin Barter's vendored Skilled tree (ai-speckit) from f1593881ab2 to 9390cbe742d? The stage on a temporary copy passed: copy 472 paths, delete 0, check 372 of 372, RESULT: STAGED. The live run backs up 1,178 paths into overlays/repin-runs/<run-id> first, so it can be rolled back. Then it runs the 19 regenerate and 21 verify steps the stage skipped. Not copied: 204 upstream changes outside the copied roots, mostly Skilled's own specs/ folders, none of them Barter content. 24 NOTE lines say some removeItems operations remove nothing, because upstream no longer lists those dropped skills. These are advisory and can be trimmed later. I rebased two Barter overlays locally first: _routes.yaml took upstream's 4 re-pin phrases and kept Barter's 2 phrases and its bots-route removal, and deep-review.yaml took the </dev/null fix. Nothing in Barter is committed or pushed by this.
+```
+
+Options:
+```text
+Yes, re-pin
+No
+```
+
+Answer:
+```text
+Yes, re-pin
+```
+
+### Q006
+<!-- source: claude:ecf7509f-a874-40bf-b8b2-a6918d99eb45:toolu_01QEB3PJ6vyAAipKkpnYWXCf:0 -->
+
+Question:
+```text
+This writes Barter's release-update base. It records all 80 units of ai-speckit's `.skilled/skills/.state/doctor-update/base.json` at framework pin 9390cbe742df7ccd2517f53ca6d5f5c6cef43adc, the commit the tree was just re-pinned to. The base currently names 7bc0986bcdc6. The file is local and gitignored, and no commit is needed. The pin is recorded without a nearest-release check, so verified stays false: the tree sits between release tags. Write it?
+```
+
+Options:
+```text
+Yes, record it
+No
+```
+
+Answer:
+```text
+Yes, record it
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->
