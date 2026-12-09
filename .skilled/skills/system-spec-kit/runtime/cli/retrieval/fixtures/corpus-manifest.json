@@ -1,5 +1,5 @@
 {
-  "corpusHash": "84d0c0f0d7726537859be4ef64462b7c9a13ef7443e78b16925164896995692b",
+  "corpusHash": "5e75447b826aa6c642a1178b657627ed693a045044baeed6333e7922a7745538",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 31142,
+  "includedPathCount": 31147,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -9957,6 +9957,11 @@
     "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment/plan.md",
     "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment/spec.md",
     "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment/tasks.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/006-root-folder-removal/acceptance-criteria.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/006-root-folder-removal/implementation-summary.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/006-root-folder-removal/plan.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/006-root-folder-removal/spec.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/006-root-folder-removal/tasks.md",
     "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/decision-record.md",
     "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/spec.md",
     "specs/agents/001-orchestrator-inline-authority/acceptance-criteria.md",
@@ -31174,7 +31179,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "bf2a3187218b80e07b34e1226640b14aebf47520aa9f6767faf5b9f3e959acb4",
+  "manifestHash": "1ac9bdf92fdd2fa248e37c09c6b673aab21fe345011941bcd13c569824924345",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -32250,6 +32255,10 @@
     },
     {
       "path": "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/006-root-folder-removal/scratch",
       "reason": "excluded directory"
     },
     {

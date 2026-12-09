@@ -1,5 +1,5 @@
 {
-  "manifestHash": "bf2a3187218b80e07b34e1226640b14aebf47520aa9f6767faf5b9f3e959acb4",
+  "manifestHash": "1ac9bdf92fdd2fa248e37c09c6b673aab21fe345011941bcd13c569824924345",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -91872,6 +91872,9 @@
     "phase 6 rg flood control": [
       "phase 6 rg flood control"
     ],
+    "phase 6 root folder removal": [
+      "phase 6 root folder removal"
+    ],
     "phase 6 runtime folder readmes": [
       "phase 6 runtime folder readmes"
     ],
@@ -104792,6 +104795,9 @@
     "repo rules source migration tasks": [
       "repo rules source migration tasks"
     ],
+    "repo rules symlink extra": [
+      "repo-rules symlink extra"
+    ],
     "repo rules symlink farm": [
       "repo rules symlink farm"
     ],
@@ -109250,6 +109256,18 @@
     "root farm reference inventory": [
       "root farm reference inventory"
     ],
+    "root folder removal acceptance criteria": [
+      "root folder removal acceptance criteria"
+    ],
+    "root folder removal implementation summary": [
+      "root folder removal implementation summary"
+    ],
+    "root folder removal plan": [
+      "root folder removal plan"
+    ],
+    "root folder removal tasks": [
+      "root folder removal tasks"
+    ],
     "root gate closeout": [
       "root gate closeout"
     ],
@@ -109369,6 +109387,9 @@
     ],
     "root release docs alignment tasks": [
       "root release docs alignment tasks"
+    ],
+    "root repo rules folder removal": [
+      "root repo-rules folder removal"
     ],
     "root resolution preflight": [
       "root resolution preflight"

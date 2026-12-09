@@ -2,10 +2,10 @@
   "counts": {
     "duplicate-phrase": 49,
     "missing-frontmatter": 7728,
-    "ok": 21783,
+    "ok": 21788,
     "valid-empty-list": 1582
   },
-  "documentsScanned": 31142,
+  "documentsScanned": 31147,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -27,7 +27,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "bf2a3187218b80e07b34e1226640b14aebf47520aa9f6767faf5b9f3e959acb4",
+  "manifestHash": "1ac9bdf92fdd2fa248e37c09c6b673aab21fe345011941bcd13c569824924345",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -45,7 +45,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 48577,
+      "ok": 48584,
       "prose-sentence": 23,
       "single-token": 154,
       "stop-word-only": 1,
@@ -58906,6 +58906,10 @@
     },
     {
       "path": "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/006-root-folder-removal/scratch",
       "reason": "excluded directory"
     },
     {
