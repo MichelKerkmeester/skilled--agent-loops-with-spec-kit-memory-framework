@@ -1,5 +1,5 @@
 {
-  "manifestHash": "ce93a543b363745e82c0816ee499991b6684ba7b5d6eab7a32c47aff7e5b317c",
+  "manifestHash": "73f89233cfb71c29b2fbaa7db2b7e6de0ea43395fb9ab1c0fc6381638d67f27c",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -26697,6 +26697,9 @@
     "cli opencode 2 0 2 0": [
       "cli-opencode 2.0.2.0"
     ],
+    "cli opencode 2 0 3 0": [
+      "cli-opencode 2.0.3.0"
+    ],
     "cli opencode authoring complete": [
       "cli-opencode authoring complete"
     ],
@@ -26973,6 +26976,9 @@
     "cli opencode v2 0 2 0": [
       "cli-opencode v2.0.2.0"
     ],
+    "cli opencode v2 0 3 0": [
+      "cli-opencode v2.0.3.0"
+    ],
     "cli opencode version detection": [
       "cli-opencode version detection"
     ],
@@ -27092,6 +27098,9 @@
     ],
     "cli pi 1 5 22 0": [
       "cli-pi 1.5.22.0"
+    ],
+    "cli pi 1 5 23 0": [
+      "cli-pi 1.5.23.0"
     ],
     "cli pi 1 5 3 0": [
       "cli-pi 1.5.3.0"
@@ -27312,6 +27321,9 @@
     ],
     "cli pi v1 5 22 0": [
       "cli-pi v1.5.22.0"
+    ],
+    "cli pi v1 5 23 0": [
+      "cli-pi v1.5.23.0"
     ],
     "cli pi v1 5 3 0": [
       "cli-pi v1.5.3.0"
@@ -54010,6 +54022,9 @@
     ],
     "fan out loop dispatch": [
       "fan-out loop dispatch"
+    ],
+    "fan out openscale route": [
+      "fan-out openscale route"
     ],
     "fan out opt in closure criteria": [
       "fan-out opt-in closure criteria"
@@ -84030,8 +84045,8 @@
     "opencode deep loop guard": [
       "opencode deep loop guard"
     ],
-    "opencode default model llmgateway flash": [
-      "opencode default model llmgateway flash"
+    "opencode default model openscale flash": [
+      "opencode default model openscale flash"
     ],
     "opencode destructive scope violation": [
       "opencode destructive scope violation"
@@ -84276,6 +84291,12 @@
     ],
     "opencode nested run waiver": [
       "opencode nested run waiver"
+    ],
+    "opencode openscale deepseek route": [
+      "opencode openscale deepseek route"
+    ],
+    "opencode openscale default": [
+      "opencode openscale default"
     ],
     "opencode overlay guard": [
       "opencode overlay guard"
@@ -84743,6 +84764,30 @@
     ],
     "openrouter session affinity fix": [
       "openrouter session affinity fix"
+    ],
+    "openscale deepseek provider": [
+      "openscale deepseek provider"
+    ],
+    "openscale deepseek provider acceptance criteria": [
+      "openscale deepseek provider acceptance criteria"
+    ],
+    "openscale deepseek provider decision record": [
+      "openscale deepseek provider decision record"
+    ],
+    "openscale deepseek provider implementation summary": [
+      "openscale deepseek provider implementation summary"
+    ],
+    "openscale deepseek provider plan": [
+      "openscale deepseek provider plan"
+    ],
+    "openscale deepseek provider tasks": [
+      "openscale deepseek provider tasks"
+    ],
+    "openscale deepseek v4 1 flash provider for cli": [
+      "openscale deepseek v4 1 flash provider for cli"
+    ],
+    "openscale unlimited plan pi opencode": [
+      "openscale unlimited plan pi opencode"
     ],
     "operability review": [
       "operability review"
@@ -93891,6 +93936,12 @@
     ],
     "pi openrouter roster": [
       "pi openrouter roster"
+    ],
+    "pi openscale deepseek route": [
+      "pi openscale deepseek route"
+    ],
+    "pi openscale provider": [
+      "pi openscale provider"
     ],
     "pi overlay guard": [
       "pi overlay guard"
@@ -133611,6 +133662,9 @@
     "system deep loop 2 2 1 0": [
       "system-deep-loop 2.2.1.0"
     ],
+    "system deep loop 2 2 2 0": [
+      "system-deep-loop 2.2.2.0"
+    ],
     "system deep loop architecture": [
       "system-deep-loop architecture"
     ],
@@ -133880,6 +133934,9 @@
     ],
     "system deep loop v2 2 1 0": [
       "system-deep-loop v2.2.1.0"
+    ],
+    "system deep loop v2 2 2 0": [
+      "system-deep-loop v2.2.2.0"
     ],
     "system deep research bugs": [
       "system deep research bugs"

@@ -2,10 +2,10 @@
   "counts": {
     "duplicate-phrase": 49,
     "missing-frontmatter": 7728,
-    "ok": 21721,
+    "ok": 21730,
     "valid-empty-list": 1581
   },
-  "documentsScanned": 31079,
+  "documentsScanned": 31088,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -27,7 +27,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "ce93a543b363745e82c0816ee499991b6684ba7b5d6eab7a32c47aff7e5b317c",
+  "manifestHash": "73f89233cfb71c29b2fbaa7db2b7e6de0ea43395fb9ab1c0fc6381638d67f27c",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -45,7 +45,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 48560,
+      "ok": 48579,
       "prose-sentence": 23,
       "single-token": 158,
       "stop-word-only": 1,
@@ -59759,6 +59759,10 @@
     },
     {
       "path": "specs/cli-external-orchestration/model-rosters/008-glm-5-3-opencode-go-roster/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/scratch",
       "reason": "excluded directory"
     },
     {

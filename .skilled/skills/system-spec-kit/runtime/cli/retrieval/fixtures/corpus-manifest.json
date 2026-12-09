@@ -1,5 +1,5 @@
 {
-  "corpusHash": "aea8e726a4914f1c9f74ad9671b6e0e540278e336c7447b5fc052de6ee11f40e",
+  "corpusHash": "2517fa47b37cc5861aa3a9144f9a4940ed3bd0c96e1c72b7efd60f73ed8de957",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 31079,
+  "includedPathCount": 31088,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -1655,6 +1655,7 @@
     ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v2.0.0.0.md",
     ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v2.0.1.0.md",
     ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v2.0.2.0.md",
+    ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v2.0.3.0.md",
     ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/context-leaf-agent.md",
     ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/deep-research-agent-iterations.md",
     ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/deep-review-agent-audit.md",
@@ -1915,6 +1916,7 @@
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.20.0.md",
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.21.0.md",
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.22.0.md",
+    ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.23.0.md",
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.3.0.md",
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.4.0.md",
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.5.0.md",
@@ -7730,6 +7732,7 @@
     ".skilled/skills/system-deep-loop/changelog/v2.1.7.0.md",
     ".skilled/skills/system-deep-loop/changelog/v2.2.0.0.md",
     ".skilled/skills/system-deep-loop/changelog/v2.2.1.0.md",
+    ".skilled/skills/system-deep-loop/changelog/v2.2.2.0.md",
     ".skilled/skills/system-deep-loop/deep-research/README.md",
     ".skilled/skills/system-deep-loop/deep-research/ROUTER.md",
     ".skilled/skills/system-deep-loop/deep-research/SKILL.md",
@@ -10777,6 +10780,12 @@
     "specs/cli-external-orchestration/model-rosters/008-glm-5-3-opencode-go-roster/plan.md",
     "specs/cli-external-orchestration/model-rosters/008-glm-5-3-opencode-go-roster/spec.md",
     "specs/cli-external-orchestration/model-rosters/008-glm-5-3-opencode-go-roster/tasks.md",
+    "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/acceptance-criteria.md",
+    "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/decision-record.md",
+    "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/implementation-summary.md",
+    "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/plan.md",
+    "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/spec.md",
+    "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/tasks.md",
     "specs/cli-external-orchestration/opencode-platform/001-layer-3-own-paths-baseline/implementation-summary.md",
     "specs/cli-external-orchestration/opencode-platform/001-layer-3-own-paths-baseline/plan.md",
     "specs/cli-external-orchestration/opencode-platform/001-layer-3-own-paths-baseline/spec.md",
@@ -31111,7 +31120,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "ce93a543b363745e82c0816ee499991b6684ba7b5d6eab7a32c47aff7e5b317c",
+  "manifestHash": "73f89233cfb71c29b2fbaa7db2b7e6de0ea43395fb9ab1c0fc6381638d67f27c",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -33047,6 +33056,10 @@
     },
     {
       "path": "specs/cli-external-orchestration/model-rosters/008-glm-5-3-opencode-go-roster/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/scratch",
       "reason": "excluded directory"
     },
     {
