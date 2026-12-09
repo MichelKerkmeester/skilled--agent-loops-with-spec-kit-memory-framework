@@ -1,5 +1,5 @@
 {
-  "corpusHash": "d864031733fc260fc6b01630aae15a2fc380f73e7965432571b9052fcbcb00e0",
+  "corpusHash": "5b1fe419539d1744cb1a1f386fe91deb824331d0fb4fb8dd458dfe5926d38069",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 31030,
+  "includedPathCount": 31035,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -22377,6 +22377,11 @@
     "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/004-open-items/spec.md",
     "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/004-open-items/tasks.md",
     "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/spec.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes/decision-record.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes/implementation-summary.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes/plan.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes/spec.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes/tasks.md",
     "specs/system-skilled-doctor/009-flat-consumer-layout/spec.md",
     "specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/000-release-and-program-cleanup/001-release-readiness/001-fix-additional-release-readiness-findings/__tier2-h-deferred.md",
     "specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/000-release-and-program-cleanup/001-release-readiness/001-fix-additional-release-readiness-findings/implementation-summary.md",
@@ -31062,7 +31067,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "3278ed200ca71cbf0c9ebb7739b42295b7f5851e5c14055f771c2f7f01ae828e",
+  "manifestHash": "369a6552d695d7e364322037af44842a3489f60981fe1e147b359d2138c591aa",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -41358,6 +41363,10 @@
     },
     {
       "path": "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/004-open-items/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes/scratch",
       "reason": "excluded directory"
     },
     {

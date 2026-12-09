@@ -1,5 +1,5 @@
 {
-  "manifestHash": "3278ed200ca71cbf0c9ebb7739b42295b7f5851e5c14055f771c2f7f01ae828e",
+  "manifestHash": "369a6552d695d7e364322037af44842a3489f60981fe1e147b359d2138c591aa",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -45324,6 +45324,9 @@
     "directory conventions skilled": [
       "directory conventions skilled"
     ],
+    "directory overlay foreign link": [
+      "directory overlay foreign link"
+    ],
     "directory overlay upstream moved after rebase": [
       "directory overlay upstream-moved after rebase"
     ],
@@ -49584,6 +49587,9 @@
     ],
     "duplicate state log rows lineage": [
       "duplicate state log rows lineage"
+    ],
+    "duplicated json key refused": [
+      "duplicated json key refused"
     ],
     "duplicated status enum drift": [
       "duplicated status enum drift"
@@ -57512,6 +57518,24 @@
     ],
     "fresh regression remediation rollup": [
       "fresh regression remediation rollup"
+    ],
+    "fresh review fixes": [
+      "fresh review fixes"
+    ],
+    "fresh review fixes decision record": [
+      "fresh review fixes decision record"
+    ],
+    "fresh review fixes implementation summary": [
+      "fresh review fixes implementation summary"
+    ],
+    "fresh review fixes plan": [
+      "fresh review fixes plan"
+    ],
+    "fresh review fixes seven overlay engine findings": [
+      "fresh review fixes seven overlay engine findings"
+    ],
+    "fresh review fixes tasks": [
+      "fresh review fixes tasks"
     ],
     "fresh review session": [
       "fresh review session"
@@ -72906,6 +72930,9 @@
     "marked screenshots": [
       "marked screenshots"
     ],
+    "marked section capture drops text after block": [
+      "marked section capture drops text after block"
+    ],
     "marked section insertbefore": [
       "marked section insertBefore"
     ],
@@ -85555,6 +85582,9 @@
     ],
     "overlay apply failure state record": [
       "overlay apply failure state record"
+    ],
+    "overlay apply mode only change": [
+      "overlay apply mode only change"
     ],
     "overlay docs": [
       "overlay docs"
@@ -103944,6 +103974,9 @@
     ],
     "repin dsh to rc 3": [
       "repin dsh to rc.3"
+    ],
+    "repin folder becomes file upstream": [
+      "repin folder becomes file upstream"
     ],
     "repin goal": [
       "repin goal"
