@@ -1,5 +1,5 @@
 {
-  "manifestHash": "2bf455fefb1c4c1b0ac6266fff198aea64ea27ef75d8a7abb3d73cc0754b58ad",
+  "manifestHash": "1f076d1b447fe28da1884da880f92183cad0038760cbbb86f6e7a3101075f259",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -19321,6 +19321,9 @@
     ],
     "capture judgment discipline": [
       "capture judgment discipline"
+    ],
+    "capture keeps text outside block": [
+      "capture keeps text outside block"
     ],
     "capture never copies a capture": [
       "capture never copies a capture"
@@ -103951,6 +103954,9 @@
     "repeated directives fallback": [
       "repeated directives fallback"
     ],
+    "repeated json key refused": [
+      "repeated json key refused"
+    ],
     "repeated reference material": [
       "repeated reference material"
     ],
@@ -134078,6 +134084,9 @@
     "system skilled doctor 1 3 1 1": [
       "system-skilled-doctor 1.3.1.1"
     ],
+    "system skilled doctor 1 3 2 0": [
+      "system-skilled-doctor 1.3.2.0"
+    ],
     "system skilled doctor benchmark": [
       "system-skilled-doctor benchmark"
     ],
@@ -134158,6 +134167,9 @@
     ],
     "system skilled doctor v1 3 1 1": [
       "system-skilled-doctor v1.3.1.1"
+    ],
+    "system skilled doctor v1 3 2 0": [
+      "system-skilled-doctor v1.3.2.0"
     ],
     "system spec gate": [
       "system-spec-gate"

@@ -1,5 +1,5 @@
 {
-  "corpusHash": "b7d381efbe9752579fe819e8c2014187fe2a7f9790d1f794e9ca7753254c715b",
+  "corpusHash": "c86e80f6fdc8c8a64ab011f62473bb99025d1a6cc218e706103a936494c3c0f1",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 31035,
+  "includedPathCount": 31036,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -8853,6 +8853,7 @@
     ".skilled/skills/system-skilled-doctor/changelog/v1.3.0.0.md",
     ".skilled/skills/system-skilled-doctor/changelog/v1.3.1.0.md",
     ".skilled/skills/system-skilled-doctor/changelog/v1.3.1.1.md",
+    ".skilled/skills/system-skilled-doctor/changelog/v1.3.2.0.md",
     ".skilled/skills/system-skilled-doctor/manual-testing-playbook/doctor-commands/README.md",
     ".skilled/skills/system-skilled-doctor/manual-testing-playbook/doctor-commands/doctor-agents-md-block-devin-quote.md",
     ".skilled/skills/system-skilled-doctor/manual-testing-playbook/doctor-commands/doctor-agents-md-check.md",
@@ -31067,7 +31068,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "2bf455fefb1c4c1b0ac6266fff198aea64ea27ef75d8a7abb3d73cc0754b58ad",
+  "manifestHash": "1f076d1b447fe28da1884da880f92183cad0038760cbbb86f6e7a3101075f259",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
