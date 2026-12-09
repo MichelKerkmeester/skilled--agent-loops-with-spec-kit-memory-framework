@@ -1,5 +1,5 @@
 {
-  "manifestHash": "ef11869026eb0981254a6cdb47bc678c5aa7608f29927514b727a28541c01b83",
+  "manifestHash": "fe1ef886bc94dfbafbc80f1dadb0f6357360a1768e3b0958658728186f3abe22",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -2079,6 +2079,9 @@
     ],
     "007 open findings follow up operator decisions": [
       "007-open-findings-follow-up operator decisions"
+    ],
+    "007 operator decision waits operator decisions": [
+      "007-operator-decision-waits operator decisions"
     ],
     "007 phase 002 changelog": [
       "007 phase 002 changelog"
