@@ -151,6 +151,7 @@ P0 and P1 also follow the reach calibration in `sk-code-review`'s `references/re
 A blocking finding names an input or call path the code's stated contract allows, or a real caller that sends the failing input.
 "Missing validation" is P1 only when the unvalidated input is in reach. Validation the code never claimed, for input outside its stated contract, is P2 hardening.
 At a trust boundary every value the outside can send is in reach.
+Documentation drift follows `review-core.md` §2 Documentation Drift: descriptive drift is P2, and drift in a documented step, an accepted contract or an expected value a real caller or reviewer acts on stays P1.
 
 The scale has exactly three tiers, and no fourth is reserved.
 A severity outside P0/P1/P2 is not a fourth tier. That covers a `P3` inherited from an older four-level convention, and any unlisted word.

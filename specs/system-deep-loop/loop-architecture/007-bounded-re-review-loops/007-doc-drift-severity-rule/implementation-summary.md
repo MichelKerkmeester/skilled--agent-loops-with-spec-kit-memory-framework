@@ -1,29 +1,29 @@
 ---
-title: "Implementation Summary"
-description: "Open with a hook: what changed and why it matters. One paragraph, impact first."
+title: "Implementation Summary: Rate documentation drift by what a reader does with it"
+description: "Descriptive doc drift is P2; drift a reader acts on stays P1, stated once."
 trigger_phrases:
   - "doc drift severity rule implementation summary"
 importance_tier: "normal"
-contextType: "general"
+contextType: "implementation"
 _memory:
   continuity:
-    packet_pointer: "scaffold/007-doc-drift-severity-rule"
-    last_updated_at: "2026-12-09T13:35:06Z"
-    last_updated_by: "template-author"
-    recent_action: "Initialized Level 2 template"
-    next_safe_action: "Replace continuity placeholders"
+    packet_pointer: "system-deep-loop/loop-architecture/007-bounded-re-review-loops/007-doc-drift-severity-rule"
+    last_updated_at: "2026-12-09T15:00:00Z"
+    last_updated_by: "claude-opus"
+    recent_action: "Stated the documentation drift severity rule once and pointed both deep-review surfaces at it"
+    next_safe_action: "Build phase 008-dispatch-gate-preamble"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
-      session_id: "scaffold-007-doc-drift-severity-rule"
+      session_id: "007-doc-drift-severity-rule-build"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: impl-summary-core | v2.4 -->
-# Implementation Summary
+# Implementation Summary: Rate documentation drift by what a reader does with it
 
 <!-- SPECKIT_LEVEL: 2 -->
 <!-- HVR_REFERENCE: .skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md -->
@@ -32,11 +32,11 @@ _memory:
 
 <!-- ANCHOR:metadata -->
 ## Metadata
-<!-- FILL: Fill the folder name, the completion date and the level. Use the real date. GOOD: `004-rotate-logs-keep`. Completed 2026-10-24. Level 1. WEAK: Folder: TBD. -->
 
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 007-doc-drift-severity-rule |
+| **Status** | Complete |
 | **Completed** | 2026-12-09 |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
@@ -45,62 +45,63 @@ _memory:
 
 <!-- ANCHOR:what-built -->
 ## What Was Built
-<!-- FILL: Open with the user-visible change in two sentences, then list each changed file. GOOD: `--keep 3` leaves three archives in `logs/archive`. A plain run leaves all ten. WEAK: Implemented the feature. -->
 
-[YOUR_VALUE_HERE: Opening hook: 2-3 sentences on what changed and why it matters. Lead with impact.]
+Reviewers kept rating stale wording and counts as P1, which held loops open on findings nobody acts on. The review doctrine now says where the line is, once, and the deep-review surfaces point to it.
 
-### Phase 7: doc-drift-severity-rule
+### Rate documentation drift by what a reader does with it
 
-[What this feature does and why it exists. 1-2 paragraphs. Use direct address.
-Explain what the user gains, not what files you touched.]
+`review-core.md` §2 has a Documentation Drift section: an outdated explanation, a stale count or example output, a history note or wording that changes nothing a reader does is P2. A documented step or command, an accepted contract such as a flag, schema, config key or exit code, and an expected value or user-visible behavior a reviewer checks by running the code stay P1. A changed file missing from scope is a scope gap, not drift. The deep-review severity table and the iteration prompt each carry the rule in one line and name the section.
 
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
-| [YOUR_VALUE_HERE: path] | [YOUR_VALUE_HERE: Created/Modified/Deleted] | [YOUR_VALUE_HERE: What this change accomplishes] |
+| `.skilled/skills/sk-code/sk-code-review/references/review-core.md` | Modified | Documentation Drift section |
+| `.skilled/skills/system-deep-loop/deep-review/SKILL.md`, `.skilled/skills/system-deep-loop/deep-review/assets/prompt-pack-iteration.md.tmpl` | Modified | Pointer lines |
+| `.skilled/skills/system-deep-loop/runtime/tests/fixtures/golden-review-default/prompt-pack.md` | Modified | Same line in the baseline |
+| `.skilled/skills/system-deep-loop/runtime/tests/unit/doc-drift-severity-rule.vitest.ts`, test README | Created / Modified | Two cases and a row |
 <!-- /ANCHOR:what-built -->
 
 ---
 
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
-<!-- FILL: Name the commands that proved it and the order they ran. GOOD: Ran `--keep 3` and a plain run, then the suite. All three passed. WEAK: Tested and shipped. -->
 
-[YOUR_VALUE_HERE: How was this tested, verified and shipped? What was the rollout approach?]
+The two cases came first and failed. The section went into §2 next to the reach calibration, and the pointer lines carry both sides so a reviewer who never opens the doctrine still applies the rule.
 <!-- /ANCHOR:how-delivered -->
 
 ---
 
 <!-- ANCHOR:decisions -->
 ## Key Decisions
-<!-- FILL: Write one decision per row. Give the reason, not the label. GOOD: Option over environment variable: one run can pick a different count without editing config. WEAK: Used the best approach. -->
 
 | Decision | Why |
 |----------|-----|
-| [YOUR_VALUE_HERE: What was decided] | [YOUR_VALUE_HERE: Active-voice rationale with specific reasoning] |
+| Keep expected values a reviewer verifies by running the code at P1 | Research section 10: a broad P2 rule would hide wrong expected UI behavior |
+| Name a scope gap as not drift | Round 24's third P1 was missing scope, which the rule must not lower |
+| Point to the doctrine instead of copying it | One statement of the rule; the test keeps the pointers in step |
 <!-- /ANCHOR:decisions -->
 
 ---
 
 <!-- ANCHOR:verification -->
 ## Verification
-<!-- FILL: Write one check per row with the exact output. GOOD: `ls logs/archive | wc -l` after `--keep 3`: 3. After a plain run: 10. Suite: PASSED. WEAK: All tests pass. -->
 
 | Check | Result |
 |-------|--------|
-| [YOUR_VALUE_HERE: Validation, lint, tests, manual check] | [YOUR_VALUE_HERE: PASS/FAIL with specifics] |
+| Rule and pointer cases | PASS: 2 tests |
+| Review golden tests | PASS: 14 of 14 |
+| Full runtime suite | PASS: 240 files, 4,151 passed, 11 skipped with phases 007 to 009 applied (baseline 237 and 4,140) |
+| Runtime typecheck | PASS: exit 0 |
 <!-- /ANCHOR:verification -->
 
 ---
 
 <!-- ANCHOR:limitations -->
 ## Known Limitations
-<!-- FILL: Name one real limit and the workaround. GOOD: `--keep` deletes the older archives for good. Copy `logs/archive/` aside first when a run may cut too deep. WEAK: No limitations. -->
 
-1. **[YOUR_VALUE_HERE: Limitation]** [YOUR_VALUE_HERE: Specific detail with workaround if one exists.]
+1. **The rule would not have closed round 24.** Its three P1s were two expected UI values and a scope gap, which stay P1. The rule removes descriptive P1s; it does not end loops by itself.
+2. **Only round 24 was checked against the rule.** Earlier rounds were not re-rated.
 <!-- /ANCHOR:limitations -->
 
 ---
-
-

@@ -93,6 +93,7 @@ The FILES table lists every direct file in this folder. Test names are the publi
 | `dispatch-receipts.vitest.ts` | Executable checks for the dispatch receipts runtime contract. |
 | `divergent-pivot-cli.vitest.ts` | Checks the divergent-pivot CLI usage failures and its retry contract. |
 | `divergent-pivot-seat-scope.vitest.ts` | Executable checks that a divergent pivot counts only its own seat outputs against the per-attempt cap. |
+| `doc-drift-severity-rule.vitest.ts` | Checks that the documentation drift severity rule is stated once in the review doctrine and matched by the deep-review severity table and the iteration prompt. |
 | `event-envelope.vitest.ts` | Executable checks for the event envelope runtime contract. |
 | `event-envelope-upcast-cause.vitest.ts` | Checks that a failed upcast carries the upcaster's error as a non-enumerable `cause`. |
 | `evidence-contract.vitest.ts` | Executable checks for the evidence contract runtime contract. |

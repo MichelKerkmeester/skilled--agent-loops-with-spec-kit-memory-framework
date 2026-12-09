@@ -10,7 +10,7 @@ trigger_phrases:
   - "baseline check families"
 importance_tier: important
 contextType: implementation
-version: 1.5.10.0
+version: 1.5.11.0
 ---
 
 # Review Core Doctrine
@@ -54,6 +54,10 @@ A `P0` or `P1` finding names its reach: an input or call path that the code's st
 - A finding that cannot name its reach is `P2`, however severe the failure would be.
 
 Escalation rule: if confidence is low but impact is high, classify toward the higher severity and state the uncertainty explicitly. The confidence is confidence that the reach exists. The rule raises a finding whose reach is named but not proven, such as a caller that probably sends the input. It never raises a finding with no reach, so it cannot lift an out-of-contract failure above `P2`.
+
+### Documentation Drift
+
+Documentation that has drifted from the code is rated by what a reader does with it. Descriptive drift is `P2`: an outdated explanation, a stale count or example output, a history note, or wording that no longer matches but changes nothing a reader does. Drift stays `P1` when a real caller or reviewer acts on it: a documented step or command, an accepted contract such as a flag, schema, config key or exit code, or an expected value or user-visible behavior a reviewer checks by running the code, such as a caption or a threshold. A changed file missing from the review scope is a scope gap, not documentation drift.
 
 ### Numeric Severity Calibration
 

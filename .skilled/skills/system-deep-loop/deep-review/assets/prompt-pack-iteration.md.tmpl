@@ -60,6 +60,8 @@ evidence, scope, coverage
 
 Severity scale: `P0`, `P1`, `P2`, and nothing else -- no fourth tier is reserved. A `P3` or any other unlisted rating is not a tier: collapse it to the tier its impact matches (a `P3` becomes `P2`) and keep the original rating visible in the finding. An out-of-scale severity is unranked downstream, sorts below every P2, and cannot raise the verdict, so leaving it unconverted loses the finding.
 
+Documentation drift: descriptive drift is P2; drift in a documented step, an accepted contract or an expected value a real caller or reviewer acts on stays P1 (`sk-code-review` `references/review-core.md` §2 Documentation Drift).
+
 ### Iteration Final-Line Contract (MANDATORY)
 
 `{state_paths_iteration_pattern}` MUST end with exactly one of these plain-text lines as the **absolute final line** (no trailing whitespace, no variation), and every iteration MUST emit exactly one parseable verdict:

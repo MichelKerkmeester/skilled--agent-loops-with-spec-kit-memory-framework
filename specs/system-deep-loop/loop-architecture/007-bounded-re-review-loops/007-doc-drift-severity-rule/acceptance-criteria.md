@@ -1,5 +1,5 @@
 ---
-title: "Acceptance Criteria: Phase 7: doc-drift-severity-rule"
+title: "Acceptance Criteria: Rate documentation drift by what a reader does with it"
 description: "The criteria this packet must satisfy before it may be closed, each one met, waived by a decision record, or superseded by one."
 trigger_phrases:
   - "doc drift severity rule acceptance criteria"
@@ -7,23 +7,23 @@ importance_tier: "important"
 contextType: "implementation"
 _memory:
   continuity:
-    packet_pointer: "scaffold/007-doc-drift-severity-rule"
-    last_updated_at: "2026-12-09T13:35:06Z"
-    last_updated_by: "scaffold"
-    recent_action: "Authored the acceptance criteria for this packet"
-    next_safe_action: "Meet, waive or supersede the open criteria"
+    packet_pointer: "system-deep-loop/loop-architecture/007-bounded-re-review-loops/007-doc-drift-severity-rule"
+    last_updated_at: "2026-12-09T15:00:00Z"
+    last_updated_by: "claude-opus"
+    recent_action: "Met every criterion"
+    next_safe_action: "Build phase 008-dispatch-gate-preamble"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
-      session_id: "scaffold-007-doc-drift-severity-rule"
+      session_id: "007-doc-drift-severity-rule-build"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: acceptance-criteria | v2.4 -->
-# Acceptance Criteria: Phase 7: doc-drift-severity-rule
+# Acceptance Criteria: Rate documentation drift by what a reader does with it
 
 <!-- HVR_REFERENCE: .skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md -->
 
@@ -35,11 +35,10 @@ _memory:
 
 <!-- ANCHOR:metadata -->
 ## 1. METADATA
-<!-- FILL: Fill the packet id, the level, the status and the date. GOOD: `004-rotate-logs-keep`. Level 1. Draft. 2026-10-24. WEAK: Packet TBD. -->
 
-**Packet:** [YOUR_VALUE_HERE: PACKET-ID]
-**Level:** [2/3/3+]
-**Status:** [YOUR_VALUE_HERE: Draft/In Progress/Complete]
+**Packet:** `007-doc-drift-severity-rule`
+**Level:** 2
+**Status:** Complete
 **Date:** 2026-12-09
 <!-- /ANCHOR:metadata -->
 
@@ -47,13 +46,14 @@ _memory:
 
 <!-- ANCHOR:criteria -->
 ## 2. CRITERIA
-<!-- FILL: Write one row per requirement. The Then clause names a command. GOOD: AC-001: When `--keep 3` runs, Then `ls logs/archive | wc -l` prints 3. WEAK: The feature works. -->
 
 One row per criterion. `AC-ID` is stable once written: supersede a criterion, never renumber it. A new row takes the highest AC-ID plus one.
 
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 |-------|-----|---------------------|--------------|--------|--------|
-| AC-001 | REQ-001 | Given [YOUR_VALUE_HERE: context], When [YOUR_VALUE_HERE: action], Then [YOUR_VALUE_HERE: observable outcome] | [YOUR_VALUE_HERE: command, file:line, or artifact that proves it] | Unmet | - |
+| AC-001 | REQ-001 | Given the review doctrine, When §2 is read, Then one Documentation Drift section rates descriptive drift P2 and keeps a step, a contract and an expected value P1 | `.skilled/skills/system-deep-loop/runtime/tests/unit/doc-drift-severity-rule.vitest.ts:33` passes | Met | - |
+| AC-002 | REQ-002 | Given the deep-review severity table and the iteration prompt, When read, Then both carry the two sides and name `review-core.md` | `.skilled/skills/system-deep-loop/runtime/tests/unit/doc-drift-severity-rule.vitest.ts:44` passes | Met | - |
+| AC-003 | REQ-003 | Given a default review run, When its prompt pack is compared with the golden baseline, Then it matches | Review golden tests pass, 14 of 14 | Met | - |
 
 ### Status values
 
@@ -77,9 +77,8 @@ waiver is treated as an unmet criterion rather than as a pass.
 
 <!-- ANCHOR:closure -->
 ## 3. CLOSURE STATEMENT
-<!-- FILL: Write Yes or No and one sentence. Name a criterion by its id only when it blocks closure. Never write a count of criteria or an id range, because every added row makes it wrong. GOOD: No. AC-002 is unmet. WEAK: All eight criteria AC-001 to AC-008 are met. -->
 
-**Closeable:** [YOUR_VALUE_HERE: Yes/No]
+**Closeable:** Yes
 
-[One sentence: what decides closure now. Name a criterion by id only when it blocks closure.]
+Every criterion is met with observed evidence.
 <!-- /ANCHOR:closure -->

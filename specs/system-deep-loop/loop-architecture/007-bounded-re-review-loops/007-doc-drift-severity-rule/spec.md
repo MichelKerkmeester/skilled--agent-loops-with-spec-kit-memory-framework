@@ -1,34 +1,34 @@
 ---
-title: "Feature Specification: Phase 7: doc-drift-severity-rule"
-description: "[YOUR_VALUE_HERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]"
+title: "Feature Specification: Rate documentation drift by what a reader does with it"
+description: "Descriptive documentation drift is P2, while drift in a documented step, an accepted contract or an expected value a real caller or reviewer acts on stays P1. The rule is stated once in the review doctrine and the deep-review severity table and iteration prompt point to it."
 trigger_phrases:
   - "doc drift severity rule"
-  - "phase 7 doc drift severity rule"
+  - "documentation drift p2"
+  - "descriptive drift"
 importance_tier: "normal"
-contextType: "general"
+contextType: "implementation"
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: spec-core | v2.4 -->
-# Feature Specification: Phase 7: doc-drift-severity-rule
+# Feature Specification: Rate documentation drift by what a reader does with it
 
 <!-- SPECKIT_LEVEL: 2 -->
 ---
 
 <!-- ANCHOR:metadata -->
 ## 1. METADATA
-<!-- FILL: Fill every row: level, priority, status, date and branch. Use the real branch name. GOOD: Priority P1. Status Draft. Branch `feat/rotate-logs-keep`. WEAK: Priority TBD. Status maybe. -->
 
 | Field | Value |
 |-------|-------|
 | **Level** | 2 |
-| **Priority** | [YOUR_VALUE_HERE: P0/P1/P2] |
-| **Status** | Draft |
+| **Priority** | P1 |
+| **Status** | Complete |
 | **Created** | 2026-12-09 |
-| **Branch** | `scaffold/007-doc-drift-severity-rule` |
+| **Branch** | `worktrees/666-bounded-re-review-build` |
 | **Parent Spec** | ../spec.md |
 | **Phase** | 7 of 9 |
 | **Predecessor** | 006-finished-lineage-reap |
 | **Successor** | 008-dispatch-gate-preamble |
-| **Handoff Criteria** | [To be defined during planning] |
+| **Handoff Criteria** | The rule is stated once in `review-core.md` §2 and both deep-review surfaces carry it, checked by a test |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -36,35 +36,41 @@ contextType: "general"
 <!-- ANCHOR:phase-context -->
 ## Phase Context
 
-This is **Phase 7** of the Build the bounded re-review fixes specification.
+This is **Phase 7** of the bounded re-review build.
 
-**Scope Boundary**: [To be defined during planning]
+**Scope Boundary**: Review severity wording in `review-core.md`, the deep-review severity table and the iteration prompt template. No reducer, merge or verdict code changes.
 
 **Dependencies**:
-- [To be defined during planning]
+- Research section 10: the rule's design and the round 24 counter-case
 
 **Deliverables**:
-- [To be defined during planning]
+- A `### Documentation Drift` section in `review-core.md` §2
+- A pointer line in the deep-review severity table
+- A pointer line after `Severity scale:` in the iteration prompt template
 <!-- /ANCHOR:phase-context -->
 
 ---
 
 <!-- ANCHOR:problem -->
 ## 2. PROBLEM & PURPOSE
-<!-- FILL: State the problem in two sentences: what breaks, and for whom. GOOD: The rotate-logs script never deletes old archives, so a host that copies `logs/archive` fills its disk. WEAK: The script has issues with output. -->
 
 ### Problem Statement
-[YOUR_VALUE_HERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]
+Reviewers rated descriptive documentation drift, such as a stale count or an outdated explanation, as P1, which kept review loops open on findings no reader acts on. The deep-review table already rates documentation gaps P2 and `review-core.md` rates spec mismatches P1, but nothing said where descriptive drift ends and drift a caller acts on begins.
 
 ### Purpose
-[YOUR_VALUE_HERE: One-sentence outcome statement. What does success look like?]
+A reviewer has one place that says which documentation drift blocks and which is advisory.
 <!-- /ANCHOR:problem -->
 
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
-<!-- FILL: Run the command this change affects and paste the command and its verbatim output. Quote every number the spec states about current behavior from this block. Write `N/A:` and a reason when no command applies. GOOD: `bash scripts/rotate-logs.sh` with 10 archives, then `ls logs/archive | wc -l` prints 10. WEAK: The script deletes old logs. -->
 ```text
-[YOUR_VALUE_HERE: command and its verbatim output]
+git show HEAD:<file> | grep -ci 'documentation drift', before the change:
+review-core.md                 0
+deep-review/SKILL.md           0
+prompt-pack-iteration.md.tmpl  0
+From the research audit of round 24 (read, not re-run here): three P1s remained.
+Two described observable UI states (a send-in-flight caption, a caption threshold).
+The third was two changed files missing from scope.
 ```
 <!-- /ANCHOR:measured-behavior -->
 
@@ -72,42 +78,48 @@ This is **Phase 7** of the Build the bounded re-review fixes specification.
 
 <!-- ANCHOR:scope -->
 ## 3. SCOPE
-<!-- FILL: List three to five things this change does, each starting with a verb. Before you list a new file, module, option, layer or dependency, name what fails today without it, or drop it. GOOD: Add a `--keep <n>` option that deletes all but the newest n archives in `logs/archive/`. WEAK: Update the script and docs. -->
 
 ### In Scope
-- [YOUR_VALUE_HERE: Deliverable 1]
-- [YOUR_VALUE_HERE: Deliverable 2]
-- [YOUR_VALUE_HERE: Deliverable 3]
+- State the rule once in `review-core.md` §2 under `### Documentation Drift`
+- Point the deep-review severity table at it with both sides of the rule
+- Point the iteration prompt template at it, and insert the same line in the golden prompt baseline
+- Add a test that the rule exists once and both pointers carry it
 
 ### Out of Scope
-- [YOUR_VALUE_HERE: Excluded item 1] - [YOUR_VALUE_HERE: why]
-- [YOUR_VALUE_HERE: Excluded item 2] - [YOUR_VALUE_HERE: why]
+- Changing how the reducer or merge treats severities: the rule is reviewer guidance
+- Relying on the rule to end loops: research section 10 shows round 24's P1s stay P1 under it
+- A broad exception for every user-facing description, or a command-only exception: the research rejected both
 
 ### Files to Change
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| [YOUR_VALUE_HERE: path/to/file.js] | [YOUR_VALUE_HERE: Modify/Create/Delete] | [YOUR_VALUE_HERE: Brief description] |
+| `.skilled/skills/sk-code/sk-code-review/references/review-core.md` | Modify | Add the Documentation Drift section |
+| `.skilled/skills/system-deep-loop/deep-review/SKILL.md` | Modify | Pointer line in the severity table |
+| `.skilled/skills/system-deep-loop/deep-review/assets/prompt-pack-iteration.md.tmpl` | Modify | Pointer line after the severity scale |
+| `.skilled/skills/system-deep-loop/runtime/tests/fixtures/golden-review-default/prompt-pack.md` | Modify | Same line in the golden baseline |
+| `.skilled/skills/system-deep-loop/runtime/tests/unit/doc-drift-severity-rule.vitest.ts` | Create | Rule and pointer checks |
+| `.skilled/skills/system-deep-loop/runtime/tests/unit/README.md` | Modify | Test row |
 <!-- /ANCHOR:scope -->
 
 ---
 
 <!-- ANCHOR:requirements -->
 ## 4. REQUIREMENTS
-<!-- FILL: Write one testable requirement per row. Name the exact command or output. GOOD: With 10 archives, `bash scripts/rotate-logs.sh --keep 3` exits 0 and `ls logs/archive | wc -l` prints 3. WEAK: The option should work well. -->
 REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes the highest REQ id plus one. validate.sh does not link ids between files.
 
 ### P0 - Blockers (MUST complete)
 
 | ID | Requirement |
 |----|-------------|
-| REQ-001 | [YOUR_VALUE_HERE: Requirement description] |
+| REQ-001 | `review-core.md` §2 has exactly one `### Documentation Drift` section that rates descriptive drift `P2` and keeps a documented step, an accepted contract and an expected value at `P1`. |
 
 ### P1 - Required (complete OR user-approved deferral)
 
 | ID | Requirement |
 |----|-------------|
-| REQ-002 | [YOUR_VALUE_HERE: Requirement description] |
+| REQ-002 | The deep-review severity table and the iteration prompt template both state the two sides and name `review-core.md`. |
+| REQ-003 | A default review run's prompt pack still matches its golden baseline apart from the inserted line. |
 
 > Acceptance criteria for these requirements live in `acceptance-criteria.md`,
 > which is the document that decides whether this packet may close.
@@ -117,81 +129,67 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 <!-- ANCHOR:success-criteria -->
 ## 5. SUCCESS CRITERIA
-<!-- FILL: Write one measurable outcome per line. A command can prove it. GOOD: With 10 archives in `logs/archive`, `bash scripts/rotate-logs.sh --keep 3` leaves 3. WEAK: The feature is successful. -->
 
-- **SC-001**: [YOUR_VALUE_HERE: Primary measurable outcome]
-- **SC-002**: [YOUR_VALUE_HERE: Secondary measurable outcome]
+- **SC-001**: `npx vitest run tests/unit/doc-drift-severity-rule.vitest.ts` prints 2 passed.
+- **SC-002**: The review golden tests pass, 14 of 14.
 <!-- /ANCHOR:success-criteria -->
 
 ---
 
 <!-- ANCHOR:risks -->
 ## 6. RISKS & DEPENDENCIES
-<!-- FILL: Name one dependency and one risk. Give each a concrete mitigation. GOOD: A script that reads `--keep` with no value could delete every archive. Mitigation: reject a missing value with exit 2 and test it. WEAK: There may be some risk. -->
 
 | Type | Item | Impact | Mitigation |
 |------|------|--------|------------|
-| Dependency | [YOUR_VALUE_HERE: System/API] | [YOUR_VALUE_HERE: What if blocked] | [YOUR_VALUE_HERE: Fallback plan] |
-| Risk | [YOUR_VALUE_HERE: Risk description] | [YOUR_VALUE_HERE: High/Med/Low] | [YOUR_VALUE_HERE: Mitigation strategy] |
+| Dependency | The research's rule design | Low | Taken as written in section 10 |
+| Risk | Reviewers read the rule as lowering wrong guidance to P2 | Med | The rule names a documented step, a contract and an expected value as staying P1 |
+| Risk | The three surfaces drift apart later | Low | The test checks all three |
 <!-- /ANCHOR:risks -->
-
----
-
 
 ---
 
 <!-- ANCHOR:nfr -->
 ## L2: NON-FUNCTIONAL REQUIREMENTS
-<!-- FILL: Name one measurable limit per line. Write `N/A` and one reason when the packet runs no service, or delete the whole section. GOOD: The option adds under 5 ms to a run. WEAK: Performance is good. -->
 <!-- /ANCHOR:nfr -->
 
 ### Performance
-- **NFR-P01**: [YOUR_VALUE_HERE: Response time target - e.g., <200ms p95]
-- **NFR-P02**: [YOUR_VALUE_HERE: Throughput target - e.g., 100 req/sec]
+- **NFR-P01**: N/A: one line added to each iteration prompt.
 
 ### Security
-- **NFR-S01**: [YOUR_VALUE_HERE: Auth requirement - e.g., JWT tokens required]
-- **NFR-S02**: [YOUR_VALUE_HERE: Data protection - e.g., TLS + encrypted at rest]
+- **NFR-S01**: N/A: the change is review wording with no code path or input.
 
 ### Reliability
-- **NFR-R01**: [YOUR_VALUE_HERE: Uptime target - e.g., 99.9%]
-- **NFR-R02**: [YOUR_VALUE_HERE: Error rate - e.g., <1%]
+- **NFR-R01**: The rule is stated once; the two pointers carry the same two sides and a test fails if they drift apart.
 
 ---
 
 <!-- ANCHOR:edge-cases -->
 ## L2: EDGE CASES
-<!-- FILL: Name the empty input, the maximum input and the failure path. One line each. Write `N/A` with one reason, or delete the whole section. GOOD: Empty input: an empty `logs/archive/` deletes nothing and exits 0. Maximum: `--keep 3` over 10,000 archives keeps the newest 3. Failure path: a missing `--keep` value exits 2 with usage. WEAK: Handle edge cases. -->
 
-- Empty input: [YOUR_VALUE_HERE: How system handles]
-- Maximum input: [YOUR_VALUE_HERE: Limit and behavior]
-- Failure path: [YOUR_VALUE_HERE: Exit code and message]
+- A changed file missing from scope: a scope gap, not documentation drift.
+- A caption or threshold a reviewer checks by running the app: an expected value, so P1.
+- A stale count in a README: descriptive, so P2.
 <!-- /ANCHOR:edge-cases -->
 
 ---
 
 <!-- ANCHOR:complexity -->
 ## L2: COMPLEXITY ASSESSMENT
-<!-- FILL: Score each row with the number the change earns. The total must match the level. Write `N/A` with one reason, or delete the whole section. GOOD: Scope 6/25: one option in `scripts/rotate-logs.sh`. Total 18/100. WEAK: Complexity is medium. -->
 
 | Dimension | Score | Notes |
 |-----------|-------|-------|
-| Scope | [YOUR_VALUE_HERE: /25] | [YOUR_VALUE_HERE: Files, LOC, systems] |
-| Risk | [YOUR_VALUE_HERE: /25] | [YOUR_VALUE_HERE: Auth, API, breaking changes] |
-| Research | [YOUR_VALUE_HERE: /20] | [YOUR_VALUE_HERE: Investigation needs] |
-| **Total** | **[YOUR_VALUE_HERE: /70]** | **Level 2** |
+| Scope | 4/25 | Three doc surfaces, a golden line and one test |
+| Risk | 4/25 | Wording only |
+| Research | 6/20 | Design from research section 10 |
+| **Total** | **14/70** | **Level 2** |
 <!-- /ANCHOR:complexity -->
 
 ---
 
 <!-- ANCHOR:questions -->
 ## 10. OPEN QUESTIONS
-<!-- FILL: Write each open question as one line. Write `None` when nothing blocks. GOOD: Does a missing `--keep` value delete every archive? Decision: no, a missing value exits 2. WEAK: Edge cases are unclear. -->
 
-- [YOUR_VALUE_HERE: Question 1 requiring clarification]
-- [YOUR_VALUE_HERE: Question 2 requiring clarification]
+- Research open question: would the rule have changed any earlier round's outcome? Only round 24 was checked, and it would not have.
 <!-- /ANCHOR:questions -->
 
 ---
-
-
