@@ -42,6 +42,8 @@ export interface DecisionMatchWeights {
 export interface DecisionMatchOptions {
   packet?: string;
   answersByKey?: ReadonlyMap<string, string>;
+  /** Row id per queue key the record already names as a source; see `parseSourceKeys`. */
+  sourceIds?: ReadonlyMap<string, string>;
   weights?: Partial<DecisionMatchWeights>;
   threshold?: number;
   tieMargin?: number;
@@ -122,6 +124,36 @@ export function parseDecisionTables(text: string): DecisionTableRow[] {
   return rows;
 }
 
+/**
+ * Map each queue key a writer record names to the row id it was written under.
+ * The writer puts a `<!-- source: <key> -->` line under each `### Qnnn` appendix
+ * heading and writes no answer column, so this key is the only link from a
+ * written record back to the queue.
+ */
+export function parseSourceKeys(text: string): Map<string, string> {
+  const ids = new Map<string, string>();
+  let currentId: string | null = null;
+
+  for (const line of text.split(/\r?\n/)) {
+    const heading = /^#{1,6}\s+(.*?)\s*$/.exec(line);
+    if (heading !== null) {
+      currentId = /^Q\d+$/.test(heading[1] ?? '') ? (heading[1] ?? null) : null;
+      continue;
+    }
+
+    const source = /^<!--\s*source:\s*(\S+)\s*-->\s*$/.exec(line.trim());
+    if (source !== null && currentId !== null) {
+      const key = source[1] ?? '';
+      if (key !== '' && !ids.has(key)) {
+        ids.set(key, currentId);
+      }
+      currentId = null;
+    }
+  }
+
+  return ids;
+}
+
 /** Normalize answers and labels before comparing or tokenizing them. */
 export function normalize(value: string): string {
   let normalized = value.trim();
@@ -154,6 +186,14 @@ export function matchRecords(
   const weights = { ...DEFAULT_WEIGHTS, ...opts.weights };
 
   for (const record of records) {
+    // The record naming this exact key is proof, so no scoring can outrank it.
+    const sourceId = opts.sourceIds?.get(record.key);
+    if (sourceId !== undefined && !usedIds.has(sourceId)) {
+      usedIds.add(sourceId);
+      result.matches.push({ key: record.key, id: sourceId, score: 1 });
+      continue;
+    }
+
     const answer = normalize(record.answer);
     const answerRows: ScoredRow[] = [];
 

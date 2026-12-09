@@ -18,6 +18,7 @@ import {
   matchRecords,
   normalize,
   parseDecisionTables,
+  parseSourceKeys,
   summaryLine,
   type DecisionQueueRecord,
 } from '../lib/continuity/decision-table-matcher.js';
@@ -34,6 +35,25 @@ afterAll(() => {
 });
 
 describe('decision table matcher', () => {
+  it('maps each appendix source key to its id and ignores a source line outside a Q heading', () => {
+    const text = [
+      '### Q001',
+      '<!-- source: claude:a:toolu_1:0 -->',
+      '',
+      '### Notes',
+      '<!-- source: claude:a:toolu_2:0 -->',
+      '',
+      '### Q007',
+      'Question:',
+      '<!-- source: claude:a:toolu_3:1 -->',
+    ].join('\n');
+
+    expect([...parseSourceKeys(text)]).toEqual([
+      ['claude:a:toolu_1:0', 'Q001'],
+      ['claude:a:toolu_3:1', 'Q007'],
+    ]);
+  });
+
   it('parses every qualifying table and keeps escaped pipes inside cells', () => {
     const nextTable = [
       '| # | date | round | topic | question | options | answer | ruling | carried by |',
