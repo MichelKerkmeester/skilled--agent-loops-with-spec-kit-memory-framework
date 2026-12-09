@@ -1120,14 +1120,18 @@ function lineageFieldsOf(loopType, config) {
  * The lineage values every lineage of this run inherits from the root config, or null.
  *
  * Each lineage is a new session one level under the root session, in the root's generation.
- * A missing or partial root config yields null, so nothing is invented in its place.
+ * A missing or partial root config yields null, so nothing is invented in its place. A
+ * review re-review generation also hands down its rereview block, because each lineage's
+ * own stop check is what must demand the replay of the prior generation's findings.
  */
 function readRootLineageValues(loopType, baseArtifactDir) {
   const config = readJsonRecord(path.join(baseArtifactDir, LINEAGE_CONFIG_BY_LOOP_TYPE[loopType]));
   const fields = config ? lineageFieldsOf(loopType, config) : null;
   if (!fields || !Number.isInteger(fields.generation)) return null;
   if (typeof fields.sessionId !== 'string' || fields.sessionId.trim() === '') return null;
-  return { generation: fields.generation, parentSessionId: fields.sessionId, lineageMode: 'new' };
+  const values = { generation: fields.generation, parentSessionId: fields.sessionId, lineageMode: 'new' };
+  if (loopType === 'review' && isRecord(config.rereview)) values.rereview = config.rereview;
+  return values;
 }
 
 /**
@@ -6445,6 +6449,7 @@ module.exports = {
   buildLoopPrompt,
   normalizeReviewFocus,
   readReviewScopeFile,
+  readRootLineageValues,
   writeLineageValues,
   normalizeDepthMode,
   partitionFrontierNodes,

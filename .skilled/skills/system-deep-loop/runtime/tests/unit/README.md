@@ -169,6 +169,8 @@ The FILES table lists every direct file in this folder. Test names are the publi
 | `receipts-and-effect-recovery.vitest.ts` | Executable checks for the receipts and effect recovery runtime contract. |
 | `render-command-contract.vitest.ts` | Executable checks for the render command contract runtime contract. |
 | `replay-fingerprint.vitest.ts` | Executable checks for the replay fingerprint runtime contract. |
+| `rereview.vitest.ts` | Checks the re-review snapshot, changed files, plan refusals, generation outcomes and command line against a temp git repository. |
+| `rereview-workflow-wiring.vitest.ts` | Checks the re-review wiring in the review workflow, and runs the plan step's shell to show a refusal moves the archive back. |
 | `research-depth-mode-golden.vitest.ts` | Executable checks that a default research run keeps its pre-expansive output, apart from the expansive-only persona paragraph the test strips from the lineage prompt. |
 | `result-envelopes.vitest.ts` | Executable checks for the result envelopes runtime contract. |
 | `review-dashboard-verdict.vitest.ts` | Checks the provisional review verdict that `reduceReviewState` derives. |

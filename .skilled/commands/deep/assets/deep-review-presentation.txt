@@ -54,6 +54,7 @@ every flag with `=`.
 | More passes on a run whose `review/deep-review-config.json` says `"status": "complete"` | `--extend=N` on the same target and spec folder, plus `--extend-minutes=M` when it stopped on its duration budget. Refused with fan-out. An extension with nothing new can stop at once on `all_dimensions_clean`, or on `frontier_drained` for an expansive run, so say what the extra passes should cover |
 | An unfinished run to pick up | `--lineage-mode=resume` |
 | Start over on an existing packet | `--restart`, which archives the current `review/` tree |
+| Review again after fixing a review's findings, or review until clean | `--rereview`, which opens the next capped generation scoped to what changed plus the prior P0 and P1 finding files. Never repeat plain runs until clean: the chain stops on its cap, default 3 generations, or when the distinct P0 and P1 count stops falling |
 | "Show me first", "before it spends anything", or a fan-out the operator did not spell out | `--dry-run` |
 
 On A, run the composed invocation with the `:auto` suffix and `--spec-folder=<the Gate 3 answer>`.
@@ -87,6 +88,9 @@ PRE-BOUND SETUP ANSWERS:
   spec_folder: existing  # one of: existing | new | update-related | phase-folder, or an explicit specs/.opencode/specs path
   execution_mode: AUTONOMOUS  # from :auto suffix
   lineage_mode: auto  # one of: auto | resume | restart | completed-continue (set by --extend=N)
+  rereview: false  # true from --rereview: opens the next generation of a bounded re-review and sets lineage_mode to restart
+  rereview_cap: ""  # optional positive integer N from --rereview-cap=N, only with --rereview: the generation cap, first review included, default the chain's recorded cap, 3 for a new chain
+  rereview_after_stall: false  # true from --rereview-after-stall, only with --rereview: allows a generation after one that stalled
   extend: ""  # optional positive integer N from --extend=N: extends a completed run by N iterations
   extend_minutes: ""  # optional positive integer M from --extend-minutes=M: minutes added to the later of the prior budget and the minutes elapsed, default the prior budget
   frontier_max_depth: ""  # optional positive integer N from --frontier-max-depth=N, expansive depth only: expansiveDepth.maxDepth, default 3
@@ -126,6 +130,9 @@ Rules:
 | `spec_folder` | Y | flag `--spec-folder`, marker `spec_folder`, `scope-extract` → a target/scope path that resolves to an existing spec folder (auto-bound, per `auto_mode_contract` §1 source 3), or target path when target is a spec folder | none | Y, when target is not a spec folder |
 | `execution_mode` | Y | attached suffix `:auto` or marker `execution_mode` | `AUTONOMOUS` under `:auto` | N |
 | `lineage_mode` | Y | flag `--restart`, flag `--lineage-mode=auto|resume|restart`, marker `lineage_mode`, or default | `auto` | N |
+| `rereview` | N | flag `--rereview`; sets `lineage_mode=restart`; refused with `--extend` or `--lineage-mode=resume` | `false` | N |
+| `rereview_cap` | N | flag `--rereview-cap=N` (positive integer), valid only with `--rereview` | the cap the chain's first generation recorded, `3` for a new chain | N |
+| `rereview_after_stall` | N | flag `--rereview-after-stall`, valid only with `--rereview`; pass it only after the operator agreed to continue past a stall | `false` | N |
 | `extend` | N | flag `--extend=N` (positive integer); sets `lineage_mode=completed-continue` on a completed run; refused with fan-out | none | N |
 | `extend_minutes` | N | flag `--extend-minutes=M` (positive integer), valid only with `--extend` | the prior `maxDurationMinutes` | N |
 | `frontier_max_depth` | N | flag `--frontier-max-depth=N` or marker `frontier_max_depth` (positive integer), valid only with `--depth-mode=expansive` on a single-executor run; written to `expansiveDepth.maxDepth` | `3` | N |
@@ -182,6 +189,9 @@ EXECUTE THIS SINGLE CONSOLIDATED PROMPT:
    |-- --spec-folder=PATH -> spec_path = PATH, omit Q1
    |-- --restart -> lineage_mode = restart
    |-- --lineage-mode=auto|resume|restart -> lineage_mode = value
+   |-- --rereview -> rereview = true, lineage_mode = restart (usage error with --extend or --lineage-mode=resume)
+   |-- --rereview-cap=N -> rereview_cap = N (positive integer only; valid only with --rereview)
+   |-- --rereview-after-stall -> rereview_after_stall = true (valid only with --rereview)
    |-- --extend=N -> extend = N, lineage_mode = completed-continue (positive integer only; a completed run only; refused with fan-out)
    |-- --extend-minutes=M -> extend_minutes = M (positive integer only; valid only with --extend)
    |-- --frontier-max-depth=N -> frontier_max_depth = N -> expansiveDepth.maxDepth (positive integer only; valid only with --depth-mode=expansive; refused with fan-out)
@@ -307,6 +317,9 @@ EXECUTE THIS SINGLE CONSOLIDATED PROMPT:
    - spec_path = [derived path]
    - execution_mode = [AUTONOMOUS/INTERACTIVE]
    - lineage_mode = [auto/resume/restart from flag, marker, or default auto; completed-continue from --extend=N]
+   - rereview = [true from --rereview, else false]
+   - rereview_cap = [N from --rereview-cap=N, else unset; valid only with --rereview]
+   - rereview_after_stall = [true from --rereview-after-stall, else false; valid only with --rereview]
    - extend = [N from --extend=N, else unset]
    - extend_minutes = [M from --extend-minutes=M, else unset; valid only with --extend]
    - frontier_max_depth = [N from --frontier-max-depth=N or marker, else unset; valid only with depth_mode `expansive`]

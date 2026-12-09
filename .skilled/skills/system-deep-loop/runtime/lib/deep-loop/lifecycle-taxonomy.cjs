@@ -92,6 +92,20 @@ const SESSION_OUTCOMES = Object.freeze({
 });
 
 /**
+ * Generation stop reasons explain why a chain of review generations ended.
+ * Each generation is its own session and ends with an ordinary STOP_REASONS
+ * value; these name why no further generation opens, so they stay apart from
+ * the session enum and the ledger's terminal-gates stop reasons.
+ *
+ * Insertion order is contractual for the same reason as STOP_REASONS.
+ * @type {Readonly<Record<string, string>>}
+ */
+const GENERATION_STOP_REASONS = Object.freeze({
+  rereviewCapReached: 'rereviewCapReached',
+  rereviewStalled: 'rereviewStalled',
+});
+
+/**
  * Create a paused-wait gate. A paused loop awaits waitForResume(), and the
  * resumeResolve resolver is consumed once so a stale resume signal cannot leak
  * into a later wait.
@@ -141,5 +155,6 @@ module.exports = {
   LEGAL_TRANSITIONS,
   STOP_REASONS,
   SESSION_OUTCOMES,
+  GENERATION_STOP_REASONS,
   createResumeResolveGate,
 };

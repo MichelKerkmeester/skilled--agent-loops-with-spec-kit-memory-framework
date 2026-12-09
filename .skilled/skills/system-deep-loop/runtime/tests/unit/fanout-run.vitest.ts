@@ -695,6 +695,30 @@ describe('fanout-run.cjs — computeLineageTimeoutMs lineage timeout override', 
   });
 });
 
+describe('fanout-run.cjs — root lineage values', () => {
+  const { readRootLineageValues, writeLineageValues } = requireCjs(fanoutRunScript) as {
+    readRootLineageValues: (loopType: string, baseArtifactDir: string) => Record<string, unknown> | null;
+    writeLineageValues: (loopType: string, lineageDir: string, rootValues: Record<string, unknown> | null) => void;
+  };
+
+  it('copies a re-review generation block from the root review config into each lineage config', () => {
+    const root = makeTempDir('fanout-rereview-root-');
+    const rereview = { generation: 2, cap: 3, priorFindingCount: 4 };
+    writeFileSync(join(root, 'deep-review-config.json'), JSON.stringify({ sessionId: 'root-s', generation: 2, rereview }));
+    const lineageDir = join(root, 'lineages', 'a');
+    mkdirSync(lineageDir, { recursive: true });
+    writeFileSync(join(lineageDir, 'deep-review-config.json'), JSON.stringify({ sessionId: 'lin-s', generation: 1 }));
+
+    const values = readRootLineageValues('review', root);
+    expect(values).toMatchObject({ generation: 2, parentSessionId: 'root-s', rereview });
+    writeLineageValues('review', lineageDir, values);
+    expect(JSON.parse(readFileSync(join(lineageDir, 'deep-review-config.json'), 'utf8'))).toMatchObject({ sessionId: 'lin-s', rereview });
+
+    writeFileSync(join(root, 'deep-review-config.json'), JSON.stringify({ sessionId: 'root-s', generation: 1 }));
+    expect(readRootLineageValues('review', root)).not.toHaveProperty('rereview');
+  });
+});
+
 describe('fanout-run.cjs — max-iterations stop-reason tolerance', () => {
   const { isMaxIterationsStopReason, findMaxIterationsPolicyViolation, retainIterationRecords } = requireCjs(fanoutRunScript) as {
     isMaxIterationsStopReason: (stopReason: unknown) => boolean;

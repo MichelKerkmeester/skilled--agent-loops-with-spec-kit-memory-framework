@@ -57,6 +57,9 @@ user_inputs:
   session_id: "[SESSION_ID] - Optional caller-supplied session id for fan-out lineages. Default: timestamp."
   lineage_mode: "[auto|resume|restart|completed-continue] - Session lifecycle intent. Default: auto. The runtime persists lineage events for `resume` (same sessionId, no archive), `restart` (new sessionId, generation+1, prior review/ archived) and `completed-continue` (from --extend=N: a completed run extended in place by N iterations, same sessionId and generation). `fork` is not accepted. See deep-review/references/protocol/loop-protocol.md §Lifecycle Branches."
   extend: "[EXTEND] - Positive integer N from --extend=N. Sets lineage_mode to completed-continue and adds N iterations to a completed run. Default: unset."
+  rereview: "[REREVIEW] - Boolean from --rereview. Opens the next generation of a bounded re-review of the current review packet and sets lineage_mode to restart. Default: false."
+  rereview_cap: "[REREVIEW_CAP] - Positive integer N from --rereview-cap=N: the generation cap, the first review included. Only valid with --rereview. Default: unset, which keeps the cap the chain's first generation recorded, 3 for a new chain."
+  rereview_after_stall: "[REREVIEW_AFTER_STALL] - Boolean from --rereview-after-stall. Lets --rereview open a generation after one that stalled, once the operator has agreed. Only valid with --rereview. Default: false."
   extend_minutes: "[EXTEND_MINUTES] - Positive integer M from --extend-minutes=M, the minutes an extension adds to the later of the prior maxDurationMinutes and the minutes already elapsed since createdAt. Only valid with --extend. Default: unset, which adds the prior maxDurationMinutes, and a run with no duration budget keeps none."
   max_iterations: 7
   max_iterations_source: "[default|flag|marker|setup|matrix] - Where max_iterations came from: default when no --max-iterations flag, maxIterations marker, setup answer or single-lineage matrix iterations value set it. A setup binding only, never written to the config. Default: default."
@@ -343,6 +346,42 @@ workflow:
       - archived_path: "{state_paths.archive_root}/{timestamp_slug} when a prior packet existed, else null"
       - lineage_mode: "restart"
     on_fail: "Halt with STATUS=FAIL; do not continue as resume or auto."
+    rereview_plan:
+      enabled_when: "rereview == true"
+      description: "Plan the next re-review generation from the packet just archived"
+      instructions: |
+        Runs after the archive command, only under --rereview. The archived packet is
+        the prior generation. When archived_path is null there is no prior generation:
+        halt with STATUS=FAIL and "Usage error (rereview-without-prior): --rereview needs
+        an existing review packet to re-review." rereview.cjs plan refuses with exit 3
+        when the prior generation did not finish synthesis through this workflow, was
+        clean, ran no iteration, stalled without --rereview-after-stall, left nothing to
+        review, or when the next generation would pass the cap. On any non-zero exit the
+        command moves the archive back, so the packet is as it was before the run.
+      command: |
+        node .skilled/skills/system-deep-loop/runtime/scripts/rereview.cjs plan \
+          --prior "{archived_path}" \
+          --root "{repo_root}" \
+          --out "{state_paths.packet_dir}/rereview-plan.json" \
+          --snapshot-out "{state_paths.packet_dir}/rereview-snapshot.json" \
+          --exclude "{artifact_root_dir}" \
+          --exclude "{spec_folder}/review-archive"
+        PLAN_STATUS=$?
+        if [ "$PLAN_STATUS" -ne 0 ]; then
+          rm -f "{state_paths.packet_dir}/rereview-plan.json" "{state_paths.packet_dir}/rereview-snapshot.json"
+          if rmdir "{state_paths.packet_dir}" && mv "{archived_path}" "{state_paths.packet_dir}"; then
+            echo "The re-review was refused, so the archive moved back to {state_paths.packet_dir}." >&2
+          else
+            echo "Move {archived_path} back to {state_paths.packet_dir} by hand." >&2
+          fi
+          exit "$PLAN_STATUS"
+        fi
+      working_directory: "{repo_root}"
+      optional_flags: "Append to the rereview.cjs plan line, after the last --exclude: `--cap {rereview_cap}` when rereview_cap is bound, and `--after-stall` when rereview_after_stall is true. Otherwise append nothing."
+      outputs:
+        - rereview_generation: "generation from the JSON line the plan prints"
+        - rereview_cap_effective: "cap from the same line"
+      on_fail: "Exit 3 is a refusal: print the message from its JSON line and halt with STATUS=FAIL. Any other non-zero exit is a script error: print its stderr and halt with STATUS=FAIL. Never continue as a plain restart."
 
   step_reject_extend_with_fanout:
     description: "Refuse --extend on a fan-out config before any lineage spawns"
@@ -425,6 +464,19 @@ workflow:
       phase_main_loop entirely (those are the single-executor path). The merge step in
       phase_synthesis will consolidate results across all lineages.
     sub_steps:
+      step_fanout_rereview_snapshot:
+        description: "Record the reviewed tree once at the fan-out root, for a later re-review"
+        dry_run_boundary: "state-mutation"
+        skip_when: "{state_paths.packet_dir}/rereview-snapshot.json exists"
+        instructions: |
+          A re-review scopes itself to the files changed since the prior generation's
+          snapshot, so every review run records one at its start. A --rereview run's plan
+          already wrote this generation's snapshot, and a rerun of the same fan-out keeps
+          the snapshot its generation started with, so an existing file is never replaced.
+          A failure only means a later --rereview of this packet is refused for a missing
+          snapshot: log the stderr line as a warning and continue.
+        command: 'node .skilled/skills/system-deep-loop/runtime/scripts/rereview.cjs snapshot --root "{repo_root}" --out "{state_paths.packet_dir}/rereview-snapshot.json" --exclude "{artifact_root_dir}" --exclude "{spec_folder}/review-archive"'
+        working_directory: "{repo_root}"
       step_fanout_scope_discovery:
         description: "Discover the review scope once at the fan-out root, before the root config and any lineage"
         instructions: |
@@ -434,7 +486,10 @@ workflow:
           review_scope_files to the repo-relative files it sets. Write them, one per line in
           order, to {artifact_dir}/fanout-review-scope.txt with the file-write tool, never
           through a shell. Write an empty file when discovery finds no file; the runner reads
-          an empty file as no seeded scope. fanout-run.cjs validates every line, hands the list
+          an empty file as no seeded scope. When {state_paths.packet_dir}/rereview-plan.json
+          exists, bind review_scope_files to that plan's scope array in order instead of the
+          resolve rule: a re-review generation reviews only the files changed since the prior
+          generation's snapshot plus the files of its active P0 and P1 findings. fanout-run.cjs validates every line, hands the list
           to each lineage as review_scope_file and writes it into each lineage config.
         outputs:
           - review_scope_files: "The discovered files, also written to {artifact_dir}/fanout-review-scope.txt"
@@ -463,6 +518,7 @@ workflow:
           reviewDimensions: ["correctness", "security", "traceability", "maintainability"]
           reviewFocus: "{review_focus} on one line, or null when it is empty"
           reviewScopeFiles: "{review_scope_files}"
+          rereview: "The object {generation, cap, priorFindingCount} when {state_paths.packet_dir}/rereview-plan.json exists: generation and cap as the plan wrote them, priorFindingCount the length of its priorFindingIds. null when no plan exists."
           resource_map_present: "true when {spec_folder}/resource-map.md exists, else false"
           fanout: "{config.fanout_json}"
         output: "{state_paths.config}"
@@ -745,6 +801,7 @@ workflow:
       step_scope_discovery:
         action: "Resolve review target to a concrete file list based on target type"
         pre_bound: "When review_scope_file is bound, as a fan-out lineage's setup binds it, set review_scope_files to that file's lines in order and skip the resolve rules below: the fan-out root already discovered the scope every lineage shares."
+        rereview_scope: "When review_scope_file is not bound and {state_paths.packet_dir}/rereview-plan.json exists, set review_scope_files to that plan's scope array in order and skip the resolve rules below: a re-review generation reviews only the files changed since the prior generation's snapshot plus the files of its active P0 and P1 findings."
         resolve:
           spec-folder: |
             1. Inspect spec.md, plan.md, tasks.md, acceptance-criteria.md, implementation-summary.md, and goal-file-manifest.txt when present
@@ -849,6 +906,7 @@ workflow:
           reviewFocus: "{review_focus_normalized}"
           resource_map_present: "{resource_map_present}"
           reviewScopeFiles: "{review_scope_files}"
+          rereview: "The object {generation, cap, priorFindingCount} when {state_paths.packet_dir}/rereview-plan.json exists: generation and cap as the plan wrote them, priorFindingCount the length of its priorFindingIds. null when no plan exists."
           severityThreshold: "P2"
           crossReference:
             core: ["spec_code", "checklist_evidence"]
@@ -1028,6 +1086,21 @@ workflow:
         working_directory: "{repo_root}"
         on_failure: "Log the stderr line as a config_warning bookkeeping event and continue; iteration 1 then runs on the strategy's own dimension queue and step_reduce_review_state picks the frontier up after it."
 
+      step_rereview_snapshot:
+        description: "Record the reviewed tree once, for a later re-review"
+        dry_run_boundary: "state-mutation"
+        skip_when: "config.fanout_lineage_artifact_dir is present or {state_paths.packet_dir}/rereview-snapshot.json exists"
+        note: |
+          A re-review scopes itself to the files changed since the prior generation's
+          snapshot, so every review run records one before its first iteration. It runs
+          at the end of init, so the confirm-mode restart choice, which archives the
+          packet and skips to step_create_config, still gets one. A --rereview run's plan already
+          wrote it, a fan-out lineage needs none because its root took one, and a resumed
+          run never reaches this step, so it keeps the snapshot its generation started with.
+        command: 'node .skilled/skills/system-deep-loop/runtime/scripts/rereview.cjs snapshot --root "{repo_root}" --out "{state_paths.packet_dir}/rereview-snapshot.json" --exclude "{artifact_root_dir}" --exclude "{spec_folder}/review-archive"'
+        working_directory: "{repo_root}"
+        on_failure: "Log the stderr line as a warning and continue. Only a later --rereview of this packet is affected: it is refused for a missing snapshot."
+
       step_init_complete:
         log: "Initialization complete. Config, state, and strategy files created. Review scope: {review_scope_files_count} files, {dimension_queue_count} dimensions."
         set: { current_iteration: 1, p0_count: 0, p1_count: 0, p2_count: 0 }
@@ -1118,7 +1191,7 @@ workflow:
           - last_claim_adjudication_passed: "Scan state.jsonl for the most recent `claim_adjudication` event; use its `passed` boolean. Default true when no event exists or when activeP0 + activeP1 == 0 (gate is vacuous without adjudicable findings)."
           - claim_adjudication_active_count: "Count of active P0/P1 findings at the time of the last claim_adjudication event; 0 when none exist"
           - security_sensitive_fix_scope: "Boolean true when the current review is a rerun after fixes involving security, path disclosure, auth/authz, sandboxing, env precedence, public schemas, persistence, or user-visible error payloads; derive from the latest review report, remediation notes, or planning packet when present, else false."
-          - fix_completeness_replay_required_rows: "Count prior active or remediated P0/P1 findings, plus any prior security/path P2 findings, that require closed-gate replay before STOP."
+          - fix_completeness_replay_required_rows: "Count prior active or remediated P0/P1 findings, plus any prior security/path P2 findings, that require closed-gate replay before STOP. On a re-review generation after the first, the prior findings are the priorFindingIds in {state_paths.packet_dir}/rereview-plan.json, and convergence.cjs raises the count to config.rereview.priorFindingCount whatever is passed."
           - fix_completeness_replay_passing_rows: "Count required replay rows marked PASS with file:line or command evidence and producer/consumer/matrix coverage."
           - stop_policy: "Extract stopPolicy from deep-review-config.json, default 'convergence'. Valid values: convergence, max-iterations."
           - convergence_mode: "Extract antiConvergence.convergenceMode when it is one of 'default', 'off', 'sliding-window', or 'divergent'; default to 'default'"
@@ -1282,7 +1355,7 @@ workflow:
           - hotspot_saturation_gate_pass: "Boolean pass/fail for hotspotSaturationGate"
           - claim_adjudication_gate_pass: "Boolean pass/fail for claimAdjudicationGate (false vetoes STOP)"
           - claim_adjudication_active_count: "Count of active P0/P1 findings evaluated by claimAdjudicationGate"
-          - fix_completeness_replay_gate_pass: "Boolean pass/fail for fixCompletenessReplayGate (false vetoes STOP on security-sensitive fix reruns)"
+          - fix_completeness_replay_gate_pass: "Boolean pass/fail for fixCompletenessReplayGate (false vetoes STOP on security-sensitive fix reruns and on re-review generations after the first)"
           - security_sensitive_fix_scope: "Boolean true when the review is a security-sensitive fix rerun"
           - fix_completeness_replay_required_rows: "Count of closed-gate replay rows required before STOP"
           - fix_completeness_replay_passing_rows: "Count of required closed-gate replay rows that passed with evidence"
@@ -2417,6 +2490,31 @@ workflow:
           exit "$NODE_STATUS"
         note: "Emit as numeric ratio (e.g., 0.75), not quoted string. Compute: dimensions_covered / total_dimensions."
 
+      step_rereview_decide:
+        action: "Decide this re-review generation and add the decision to the report"
+        dry_run_boundary: "state-mutation"
+        skip_when: "config.fanout_lineage_artifact_dir is present"
+        note: |
+          Every review run ends with a decision, so any finished run can open a bounded
+          re-review chain as its first generation. A fan-out lineage skips it: the root
+          decides once over the merged registry. The decision reads the registry the
+          verdict used, the failed required gates, the iteration count and, when this run
+          was a re-review generation, its plan. Clean needs 0 active P0, 0 active P1, no
+          failed required gate and a PASS verdict.
+        command: |
+          node .skilled/skills/system-deep-loop/runtime/scripts/rereview.cjs decide \
+            --packet "{state_paths.packet_dir}" \
+            --verdict "{verdict}" \
+            --failed-gates '{failed_required_gate_ids}' \
+            --iterations "{iteration_count}" \
+            --report "{state_paths.review_output}"
+        working_directory: "{repo_root}"
+        outputs:
+          - rereview_outcome: "outcome from the JSON line: clean, fixAndRerun, stalled, capReached or notRun"
+          - rereview_generation: "generation from the same line"
+          - rereview_cap_effective: "cap from the same line"
+        on_fail: "Log the stderr line or the refusal message as a warning, bind rereview_outcome to unknown and continue. The review itself is complete; only a later --rereview of this packet is refused, because no decision was recorded."
+
       step_update_config_status:
         action: "Mark config as complete"
         dry_run_boundary: "state-mutation"
@@ -2522,6 +2620,7 @@ workflow:
       Iterations: {iteration_count} | Stop reason: {reason}
       Findings: P0={active_p0} P1={active_p1} P2={active_p2}
       Verdict: {verdict} | hasAdvisories={has_advisories}
+      Re-review: generation {rereview_generation} of {rereview_cap_effective}, outcome {rereview_outcome}
 
       Artifacts:
         - review/review-report.md (compiled from {iteration_count} iterations)
@@ -2534,6 +2633,7 @@ workflow:
       - "/speckit:plan [remediation] (if FAIL or CONDITIONAL verdict)"
       - "/create:changelog (if PASS, including PASS with hasAdvisories=true)"
       - "/deep:review [target] (for another review)"
+      - "/deep:review:auto \"{review_target}\" --spec-folder={spec_folder} --rereview (when rereview_outcome is fixAndRerun, after the active P0 and P1 findings are fixed)"
       - "/deep:review:auto \"{review_target}\" --spec-folder={spec_folder} --extend=N (when the stop reason is maxIterationsReached or maxDurationReached and dimensions remain uncovered)"
       - "/doctor:deep-loop --scope=review (when the run never converged or its coverage graph looks empty or stale)"
       - "/speckit:save {spec_folder} (refresh canonical continuity before the next session)"

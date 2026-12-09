@@ -11,35 +11,51 @@
   },
   "derived": {
     "trigger_phrases": [
-      "bounded re review mode",
-      "phase 4 bounded re review mode",
-      "bounded re review mode plan",
-      "bounded re review mode tasks",
-      "bounded re review mode acceptance criteria",
-      "bounded re review mode implementation summary"
+      "bounded re-review",
+      "rereview generation cap",
+      "review until clean loop",
+      "rereview stall stop",
+      "bounded re-review plan",
+      "bounded re-review tasks",
+      "bounded re-review acceptance criteria",
+      "bounded re-review implementation summary"
     ],
     "key_topics": [
       "bounded",
+      "re-review",
+      "rereview",
+      "generation",
+      "cap",
       "review",
-      "mode",
-      "phase",
-      "plan",
-      "tasks",
-      "acceptance",
-      "criteria",
-      "implementation",
-      "summary",
-      "yourvaluehere",
-      "broken"
+      "until",
+      "clean",
+      "loop",
+      "stall",
+      "stop",
+      "plan"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
       "acceptance-criteria.md",
-      "implementation-summary.md"
+      "implementation-summary.md",
+      ".skilled/skills/system-deep-loop/runtime/scripts/rereview.cjs",
+      ".skilled/commands/deep/assets/deep-review.yaml",
+      ".skilled/skills/system-deep-loop/runtime/scripts/convergence.cjs",
+      ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
+      ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/lifecycle-taxonomy.cjs",
+      ".skilled/commands/deep/review.md",
+      ".skilled/commands/deep/assets/deep-review-presentation.txt",
+      ".skilled/skills/system-deep-loop/deep-review/references/protocol/loop-protocol.md",
+      ".skilled/commands/deep/assets/compiled/deep-review.contract.markdown",
+      ".skilled/skills/system-deep-loop/runtime/tests/unit/rereview.vitest.ts",
+      ".skilled/skills/system-deep-loop/runtime/tests/unit/rereview-workflow-wiring.vitest.ts",
+      ".skilled/skills/system-deep-loop/runtime/tests/unit/stop-decision.vitest.ts",
+      ".skilled/skills/system-deep-loop/runtime/tests/unit/fanout-run.vitest.ts",
+      ".skilled/skills/system-deep-loop/runtime/tests/unit/lifecycle-taxonomy.vitest.ts"
     ],
     "entities": [
       {
@@ -73,13 +89,91 @@
         "source": "derived"
       },
       {
-        "name": "Feature Specification",
-        "kind": "proper_noun",
-        "path": "spec.md",
+        "name": "rereview.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-deep-loop/runtime/scripts/rereview.cjs",
         "source": "derived"
       },
       {
-        "name": "Status Draft",
+        "name": "deep-review.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/deep/assets/deep-review.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "convergence.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-deep-loop/runtime/scripts/convergence.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "fanout-run.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "lifecycle-taxonomy.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/lifecycle-taxonomy.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": ".skilled/commands/deep/review.md",
+        "source": "derived"
+      },
+      {
+        "name": "deep-review-presentation.txt",
+        "kind": "file",
+        "path": ".skilled/commands/deep/assets/deep-review-presentation.txt",
+        "source": "derived"
+      },
+      {
+        "name": "loop-protocol.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-deep-loop/deep-review/references/protocol/loop-protocol.md",
+        "source": "derived"
+      },
+      {
+        "name": "deep-review.contract.markdown",
+        "kind": "file",
+        "path": ".skilled/commands/deep/assets/compiled/deep-review.contract.markdown",
+        "source": "derived"
+      },
+      {
+        "name": "rereview.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-deep-loop/runtime/tests/unit/rereview.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "rereview-workflow-wiring.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-deep-loop/runtime/tests/unit/rereview-workflow-wiring.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "stop-decision.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-deep-loop/runtime/tests/unit/stop-decision.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "fanout-run.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-deep-loop/runtime/tests/unit/fanout-run.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "lifecycle-taxonomy.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-deep-loop/runtime/tests/unit/lifecycle-taxonomy.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -107,89 +201,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Implementation Plan",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Technical Context",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Clean Architecture",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Key Components",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Data Flow",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Current Role",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Notation",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Completion Criteria",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Verification Checklist",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Verification Protocol",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Completion Impact",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Acceptance Criteria",
-        "kind": "proper_noun",
-        "path": "acceptance-criteria.md",
-        "source": "derived"
       }
     ],
-    "causal_summary": "[YOURVALUEHERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]",
+    "causal_summary": "Review-until-clean had no end of its own",
     "created_at": "2026-12-09T13:35:01Z",
-    "last_save_at": "2026-12-09T13:35:09.808Z",
+    "last_save_at": "2026-12-09T14:28:22.457Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -199,13 +215,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:64c7d463360017a5eeb86c6cdcd4255fad4308c792a3af65a6047c05d623d7ca",
+    "source_fingerprint": "sha256:2f4223bf014d014b4747e472a1b3a3334f52141db53c7d45b2dcee5b933e25c8",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "25d0d69177e512df52a315dade546b6bc52fd13603eeb17b2e493a2006714796",
-      "plan.md": "2b14ad4ebed7db40eb116e03fd11a4fc2c283dacfd492e8d83e3277b0c8edd33",
-      "tasks.md": "0841ac3f6d26c2e073dfa94af8ad1f4ce06e7b566ae8c83a4d12f7163dd246ad",
-      "implementation-summary.md": "b842002a5d33ded84bbbfe5df20ef09781ef16474bc9def1c37070cc2297674f"
+      "spec.md": "c6dc7dc9ce5f5edf42c7f0bc5b8a3fcb99ad60ec88134c470c3ac35183c9f19d",
+      "plan.md": "2b824bd5016aa8b83b159f96362ffaaaec8dfd0dde9720025c0c64d3e8585fb3",
+      "tasks.md": "cba490fcc3a3a492a72c312a92d34e54b1550f34c8f2ad559522d83d4702bd55",
+      "implementation-summary.md": "5d24a92a4655118aa9bd59f706186d97aac0837fdb7d3d444fbeaafdb46c7b8f"
     },
     "last_active_at": null
   }

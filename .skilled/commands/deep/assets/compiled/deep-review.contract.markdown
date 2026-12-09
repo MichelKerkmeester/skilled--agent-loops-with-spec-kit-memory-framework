@@ -7,12 +7,12 @@
   "sourceDigests": [
     {
       "path": ".skilled/commands/deep/review.md",
-      "sha256": "c8391c9e336145847f53521898a1f4840277f4d96816fc836a16e7d85a0f9ed0",
+      "sha256": "c96b70deb5e94ac26824d72c04c2407b09bb9fe2a4007c6be35d8c54bbb93540",
       "section": "full"
     },
     {
       "path": ".skilled/commands/deep/assets/deep-review-presentation.txt",
-      "sha256": "96799a2e7f47105e43b3f11491c11ea3e9658804b5b4251f7410561d30153698",
+      "sha256": "b60b3812769cd4c099babda97a3a3b91fbd2fb667ce6716abb3af470caac3027",
       "section": "full"
     },
     {
@@ -22,7 +22,7 @@
     },
     {
       "path": ".skilled/commands/deep/assets/deep-review.yaml",
-      "sha256": "14f686a1a510fa4ff832d1ddf8352ba142726ca7fd96b6ee7c5df25681998321",
+      "sha256": "69fbeb45269bfe966ed0cb34d19b3e4ee77ba915af082871727d11aa9df480ba",
       "section": "full"
     },
     {
@@ -42,7 +42,7 @@
     },
     {
       "path": ".skilled/skills/system-deep-loop/deep-review/references/protocol/loop-protocol.md",
-      "sha256": "bf2bb85c1cbaccaec1d190611547dfeab000294a09d0895a2858bf7dc0d3da45",
+      "sha256": "f6fb618b1bedba509e8b37031ad7108f70242fcf735d92006d2f5a1aadf84146",
       "section": "full"
     },
     {
@@ -81,7 +81,7 @@
       "section": "full"
     }
   ],
-  "compiledBodyDigest": "04449347ff3feb69658eb89bec44b7dc2c3df7fb5f747ea4b437896f5bf6c818"
+  "compiledBodyDigest": "63ab2ec3c432653929b9fa8ae46486b163f3387fb41ee7d90d1c7348e1d2dc58"
 }
 GENERATED_COMMAND_CONTRACT_HEADER_END -->
 # Compiled Command Contract: /deep:review
@@ -174,6 +174,9 @@ PRE-BOUND SETUP ANSWERS:
   spec_folder: existing  # one of: existing | new | update-related | phase-folder, or an explicit specs/.opencode/specs path
   execution_mode: AUTONOMOUS  # from :auto suffix
   lineage_mode: auto  # one of: auto | resume | restart | completed-continue (set by --extend=N)
+  rereview: false  # true from --rereview: opens the next generation of a bounded re-review and sets lineage_mode to restart
+  rereview_cap: ""  # optional positive integer N from --rereview-cap=N, only with --rereview: the generation cap, first review included, default the chain's recorded cap, 3 for a new chain
+  rereview_after_stall: false  # true from --rereview-after-stall, only with --rereview: allows a generation after one that stalled
   extend: ""  # optional positive integer N from --extend=N: extends a completed run by N iterations
   extend_minutes: ""  # optional positive integer M from --extend-minutes=M: minutes added to the later of the prior budget and the minutes elapsed, default the prior budget
   frontier_max_depth: ""  # optional positive integer N from --frontier-max-depth=N, expansive depth only: expansiveDepth.maxDepth, default 3
@@ -213,6 +216,9 @@ Rules:
 | `spec_folder` | Y | flag `--spec-folder`, marker `spec_folder`, `scope-extract` → a target/scope path that resolves to an existing spec folder (auto-bound, per `auto_mode_contract` §1 source 3), or target path when target is a spec folder | none | Y, when target is not a spec folder |
 | `execution_mode` | Y | attached suffix `:auto` or marker `execution_mode` | `AUTONOMOUS` under `:auto` | N |
 | `lineage_mode` | Y | flag `--restart`, flag `--lineage-mode=auto|resume|restart`, marker `lineage_mode`, or default | `auto` | N |
+| `rereview` | N | flag `--rereview`; sets `lineage_mode=restart`; refused with `--extend` or `--lineage-mode=resume` | `false` | N |
+| `rereview_cap` | N | flag `--rereview-cap=N` (positive integer), valid only with `--rereview` | the cap the chain's first generation recorded, `3` for a new chain | N |
+| `rereview_after_stall` | N | flag `--rereview-after-stall`, valid only with `--rereview`; pass it only after the operator agreed to continue past a stall | `false` | N |
 | `extend` | N | flag `--extend=N` (positive integer); sets `lineage_mode=completed-continue` on a completed run; refused with fan-out | none | N |
 | `extend_minutes` | N | flag `--extend-minutes=M` (positive integer), valid only with `--extend` | the prior `maxDurationMinutes` | N |
 | `frontier_max_depth` | N | flag `--frontier-max-depth=N` or marker `frontier_max_depth` (positive integer), valid only with `--depth-mode=expansive` on a single-executor run; written to `expansiveDepth.maxDepth` | `3` | N |
@@ -277,6 +283,9 @@ EXECUTE THIS SINGLE CONSOLIDATED PROMPT:
    |-- --spec-folder=PATH -> spec_path = PATH, omit Q1
    |-- --restart -> lineage_mode = restart
    |-- --lineage-mode=auto|resume|restart -> lineage_mode = value
+   |-- --rereview -> rereview = true, lineage_mode = restart (usage error with --extend or --lineage-mode=resume)
+   |-- --rereview-cap=N -> rereview_cap = N (positive integer only; valid only with --rereview)
+   |-- --rereview-after-stall -> rereview_after_stall = true (valid only with --rereview)
    |-- --extend=N -> extend = N, lineage_mode = completed-continue (positive integer only; a completed run only; refused with fan-out)
    |-- --extend-minutes=M -> extend_minutes = M (positive integer only; valid only with --extend)
    |-- --frontier-max-depth=N -> frontier_max_depth = N -> expansiveDepth.maxDepth (positive integer only; valid only with --depth-mode=expansive; refused with fan-out)
@@ -402,6 +411,9 @@ EXECUTE THIS SINGLE CONSOLIDATED PROMPT:
    - spec_path = [derived path]
    - execution_mode = [AUTONOMOUS/INTERACTIVE]
    - lineage_mode = [auto/resume/restart from flag, marker, or default auto; completed-continue from --extend=N]
+   - rereview = [true from --rereview, else false]
+   - rereview_cap = [N from --rereview-cap=N, else unset; valid only with --rereview]
+   - rereview_after_stall = [true from --rereview-after-stall, else false; valid only with --rereview]
    - extend = [N from --extend=N, else unset]
    - extend_minutes = [M from --extend-minutes=M, else unset; valid only with --extend]
    - frontier_max_depth = [N from --frontier-max-depth=N or marker, else unset; valid only with depth_mode `expansive`]
