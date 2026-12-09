@@ -9,7 +9,8 @@
     "system-skilled-doctor/009-flat-consumer-layout/003-leave-out-expander",
     "system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation",
     "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation",
-    "system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes"
+    "system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes",
+    "system-skilled-doctor/009-flat-consumer-layout/007-agents-md-link-target"
   ],
   "manual": {
     "depends_on": [],
@@ -123,18 +124,18 @@
     ],
     "causal_summary": "`repin --stage` copies the whole live tree root into the stage folder through `copyTreeForStage` (`.skilled/commands/doctor/scripts/overlay-engine.cjs:7475`, called at `:7577`)",
     "created_at": "2026-12-08T07:50:12Z",
-    "last_save_at": "2026-12-09T08:15:48.633Z",
+    "last_save_at": "2026-12-09T12:22:38.014Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md"
     ],
-    "source_fingerprint": "sha256:ede2b35c7b51cde1566d6d17c79b72bda0f2c42c215e5afdeae27542b6f340a2",
+    "source_fingerprint": "sha256:082c3ed0be7fc032e3d4efeda7564d6a8afb785c0036beb079d565f641e34ec1",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "8e4ebfafde3581b8c66847c7f983a460fc776254e404678b2dd9f2afb8a8074f"
+      "spec.md": "7efd02fc1edbe1244e959c58609ea405ee1afa4ef533b9fdef1ba5aa3ecccf92"
     },
-    "last_active_child_id": "system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes",
-    "last_active_at": "2026-12-09T08:15:48.633Z"
+    "last_active_child_id": "system-skilled-doctor/009-flat-consumer-layout/007-agents-md-link-target",
+    "last_active_at": "2026-12-09T12:22:24.936Z"
   }
 }

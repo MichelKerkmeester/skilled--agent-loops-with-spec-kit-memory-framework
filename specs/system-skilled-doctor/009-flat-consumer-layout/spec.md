@@ -105,6 +105,7 @@ This table is an audit summary only. Each child's `plan.md` holds the per-phase 
 | 4 | 004-alignment-remediation/ | Runs in Skilled. Fixes the alignment findings on phase 1 and 2: the stage copies the in-tree target of each link it copies, the stage wording is narrowed, v1.3.1.1 ships and the v4.3.0.0 notes name the doctor work | Complete |
 | 5 | 005-review-remediation/ | Runs in Skilled. Fixes the 13 findings of the overlay-engine deep review: a capture keeps every state field it does not own, the capture token guard tests the file name, the guard and validator P2s are fixed or closed, and the docs name `--guard` and `pre-commit`. A fourth child closes the deep-review self-check stdin bug, adds scenario `SKD-015` and routes staged re-pin requests to the skill | Complete |
 | 6 | 006-fresh-review-fixes/ | Runs in Skilled. Fixes the seven engine findings of a fresh review: a marked capture no longer loses text after the block, a re-pin takes a folder upstream turned into a file or link, a person's link and a mode change are no longer lost, a duplicated JSON key is refused, a failed backup prints no dead rollback line, and three commands read the manifest under the lock | In Progress |
+| 7 | 007-agents-md-link-target/ | Runs in Skilled. The AGENTS.md check passes a linked runtime copy only when it resolves to this repository's root document, so a link to another repository's AGENTS.md or a dangling link is a finding | Complete |
 
 ### Phase Transition Rules
 
@@ -122,6 +123,7 @@ This table is an audit summary only. Each child's `plan.md` holds the per-phase 
 | ai-speckit 006/005 | 003-leave-out-expander | The operator chose an upstream expander, and Barter's leave-out check passes | The decision is recorded in 003's spec, and `node overlays/checks/leave-out.cjs` exits 0 in ai-speckit |
 | 002-docs-and-release | 004-alignment-remediation | The release commit is on `origin/main`, so the fix ships as a new build. Phase 4 does not wait on phase 3 | `git branch -r --contains af0821c3f0d` lists `origin/main` |
 | 004-alignment-remediation | 005-review-remediation | The overlay-engine deep review is recorded with its report, verdict CONDITIONAL. Phase 5 does not wait on phase 3 | `004-alignment-remediation/review/review-report.md` exists and names 4 P1 and 9 P2 findings |
+| 006-fresh-review-fixes | 007-agents-md-link-target | None. Phase 7 does not wait on phase 6 | `node --test agents-md-check.test.cjs` passes 46 of 46 in `.skilled/commands/doctor/scripts/tests/` |
 <!-- /ANCHOR:phase-map -->
 
 ---
