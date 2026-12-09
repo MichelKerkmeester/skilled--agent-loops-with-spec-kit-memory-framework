@@ -517,6 +517,36 @@ test('a symlinked copy where the checklist expects no file is a finding', (t) =>
   assert.equal(codex.kind, 'symlink where none belongs');
 });
 
+// A link is judged by the file it reaches. A CLAUDE.md that links to another repository's
+// AGENTS.md carries the right file name, yet Claude loads that other document and never
+// this one.
+test('a CLAUDE.md link to another repository\'s AGENTS.md is a finding', (t) => {
+  const fixture = buildFixture(t, 'pure');
+  const other = path.join(path.dirname(fixture.dir), 'other');
+  fs.mkdirSync(other);
+  fs.writeFileSync(path.join(other, 'AGENTS.md'), '# Another repository\n', 'utf8');
+  fs.symlinkSync('../other/AGENTS.md', path.join(fixture.dir, 'CLAUDE.md'));
+
+  const report = buildReport({ root: fixture.dir });
+  const copies = report.rows.find((row) => row.id === 'A10');
+  const claude = copies.entries.find((entry) => entry.path === 'CLAUDE.md');
+  assert.equal(claude.state, 'FINDING', 'a link that reaches another document is not a pass');
+  assert.equal(claude.kind, 'symlink elsewhere');
+});
+
+// A dangling link loads nothing, so Claude has no route to the root document even though
+// the link text ends in AGENTS.md.
+test('a dangling CLAUDE.md link is a finding', (t) => {
+  const fixture = buildFixture(t, 'pure');
+  fs.symlinkSync('../nowhere/AGENTS.md', path.join(fixture.dir, 'CLAUDE.md'));
+
+  const report = buildReport({ root: fixture.dir });
+  const copies = report.rows.find((row) => row.id === 'A10');
+  const claude = copies.entries.find((entry) => entry.path === 'CLAUDE.md');
+  assert.equal(claude.state, 'FINDING', 'a link that reaches nothing is not a pass');
+  assert.equal(claude.kind, 'broken symlink');
+});
+
 // Claude Code reads only CLAUDE.md, so a tree without one leaves Claude with no route to
 // the root document. That is a missing route, not a copy that is wrong, so the row stays a
 // pass and the line still prints what Claude never loads.

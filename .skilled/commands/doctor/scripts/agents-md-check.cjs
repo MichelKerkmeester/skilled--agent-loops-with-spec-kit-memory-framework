@@ -715,9 +715,14 @@ function copyVerdict(expected, context, manifest, tools) {
     if (expectsAbsent) {
       return { state: FINDING, kind: 'symlink where none belongs', detail: `links to ${link}, where the checklist expects no file` };
     }
-    const pointsAtRoot = path.basename(link) === manifest.root_file;
-    if (pointsAtRoot) return { state: PASS, kind: 'symlink', detail: `links to ${link}` };
-    return { state: FINDING, kind: 'symlink elsewhere', detail: `links to ${link} instead of ${manifest.root_file}` };
+    // A link is judged by the file it reaches, never by its text: a link to another
+    // repository's AGENTS.md carries the right name and still loads a different document.
+    const reached = realpathOrNull(target);
+    if (reached === null) {
+      return { state: FINDING, kind: 'broken symlink', detail: `links to ${link}, which does not exist` };
+    }
+    if (reached === realpathOrNull(context.rootPath)) return { state: PASS, kind: 'symlink', detail: `links to ${link}` };
+    return { state: FINDING, kind: 'symlink elsewhere', detail: `links to ${link}, which is not this repository's ${manifest.root_file}` };
   }
 
   const content = fs.readFileSync(target, 'utf8');
@@ -739,6 +744,20 @@ function copyVerdict(expected, context, manifest, tools) {
     return { state: PASS, kind: 'pointer', detail: `names ${manifest.root_file} and carries no shipped line` };
   }
   return { state: FINDING, kind: 'divergent copy', detail: `${unique.length} line(s) only this file carries`, lines: unique };
+}
+
+/**
+ * Resolve a path through every link to the file it reaches.
+ *
+ * @param {string} target
+ * @returns {string|null} Null when the path or a link on the way does not resolve.
+ */
+function realpathOrNull(target) {
+  try {
+    return fs.realpathSync(target);
+  } catch {
+    return null;
+  }
 }
 
 function isSymlink(target) {
