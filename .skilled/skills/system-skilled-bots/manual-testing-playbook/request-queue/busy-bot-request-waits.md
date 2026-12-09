@@ -1,7 +1,7 @@
 ---
 title: "BOT-091 -- A request for a busy bot waits for the bot instead of going to quarantine"
 description: "This scenario validates the request queue for `BOT-091`. It focuses on a request queued while the bot is inside another run being deferred with no attempt counted until the bot is free, then run by a later drain."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-091 -- A request for a busy bot waits for the bot instead of going to quarantine
@@ -56,7 +56,7 @@ REPO_ROOT="$(git rev-parse --show-toplevel)"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots/pb-busy" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
@@ -105,7 +105,7 @@ The same steps with the bot on a real executor, so the busy bot is a live model 
 REPO_ROOT="$(git rev-parse --show-toplevel)"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots/pb-busy" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"

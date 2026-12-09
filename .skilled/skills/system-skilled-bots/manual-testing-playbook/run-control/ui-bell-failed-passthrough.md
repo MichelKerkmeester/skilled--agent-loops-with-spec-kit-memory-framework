@@ -1,7 +1,7 @@
 ---
 title: "BOT-152 -- bots ui --bell-failed and --no-motion pass their switches to the screen binary"
 description: "This scenario validates run control and recovery for `BOT-152`. It focuses on the `--bell-failed` and `--no-motion` switches travelling from `bots ui` to the `bots-ui` binary, and only when asked."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-152 -- bots ui --bell-failed and --no-motion pass their switches to the screen binary
@@ -54,7 +54,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 VARIANT="${VARIANT:-stub}"; echo "variant: $VARIANT"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"

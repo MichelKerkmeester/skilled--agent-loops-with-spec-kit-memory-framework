@@ -1,7 +1,7 @@
 ---
 title: "BOT-057 -- Both byte caps refuse before the prompt is built"
 description: "This scenario proves the two byte caps on skill bodies, 16,384 bytes for one body and 20,480 bytes for the list, that neither cap truncates, that the list cap names the skill that crossed the line, that a duplicate name and a name outside the grammar are refused at parse time, and that the checker reports the two budget invariants without a run."
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # BOT-057 -- Both byte caps refuse before the prompt is built
@@ -52,7 +52,7 @@ REPO_ROOT="$(git rev-parse --show-toplevel)"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"

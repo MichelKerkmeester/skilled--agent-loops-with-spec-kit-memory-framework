@@ -1,7 +1,7 @@
 ---
 title: "BOT-114 -- A chat reset clears its conversation and keeps the bot's memory"
 description: "This scenario validates the conversations for `BOT-114`. It holds one Telegram exchange through the local stand-in, writes one memory fact, sends `/reset` from the chat and `bots chat --reset` from the shell, and proves each removes only the conversation file while the memory file keeps its bytes, on the stub executor and on pi GLM 5.3 Flash."
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # BOT-114 -- A chat reset clears its conversation and keeps the bot's memory
@@ -57,7 +57,7 @@ BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 RT="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime"
 STUB_DIR="$RT/tests/fixtures/stub-executor"
 VARIANT="${VARIANT:-stub}"; echo "variant: $VARIANT"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"

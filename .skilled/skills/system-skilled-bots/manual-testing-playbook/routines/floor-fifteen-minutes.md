@@ -1,7 +1,7 @@
 ---
 title: "BOT-038 -- A cron under fifteen minutes is refused by the checker and by the install"
 description: "This scenario proves that a cron start whose shortest period is under 900 seconds is refused by the checker with `routine-floor-15-minutes` and by the schedule installer's preflight, that a fifteen-minute cron is accepted and that a fourteen-minute cron is refused."
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # BOT-038 -- A cron under fifteen minutes is refused by the checker and by the install
@@ -55,7 +55,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 CHECKER="$REPO_ROOT/.skilled/skills/system-skilled-bots/scripts/bot-check.cjs"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots" "$W/checkout/.skilled/bin" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"

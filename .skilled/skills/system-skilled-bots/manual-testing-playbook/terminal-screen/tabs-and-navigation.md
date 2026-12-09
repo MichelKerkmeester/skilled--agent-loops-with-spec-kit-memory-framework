@@ -1,7 +1,7 @@
 ---
 title: "BOT-064 -- Every tab key reaches its tab and a drill returns to its row"
 description: "This scenario proves that `Alt+1` to `Alt+4` select the four tabs and `[` and `]` cycle them wrapping at both ends, that the Inbox tab label carries the open count, that `Enter` on a needs-you Activity row drills to the item's prompt with the status bar naming `Esc back` once the prompt closes, that the next `Esc` returns to the row the drill left, and that `r`, `Ctrl+L` and an `Alt+2` taken while a Chat draft is typed reread, repaint and keep the draft."
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # BOT-064 -- Every tab key reaches its tab and a drill returns to its row
@@ -58,7 +58,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"

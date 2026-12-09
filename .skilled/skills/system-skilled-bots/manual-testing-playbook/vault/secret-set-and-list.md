@@ -1,7 +1,7 @@
 ---
 title: "BOT-053 -- Secret set reads stdin, list prints no value and forget is idempotent"
 description: "This scenario proves that `bots secret set` reads the value from stdin and never from an argument, that `bots secret list` prints names and metadata only, that an empty value is refused `secret-empty` with exit 2, that a closed stdin is refused `secret-no-input`, and that `bots secret forget` is idempotent."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-053 -- Secret set reads stdin, list prints no value and forget is idempotent
@@ -52,7 +52,7 @@ REPO_ROOT="$(git rev-parse --show-toplevel)"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots/pb-ask" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"

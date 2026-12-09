@@ -1,35 +1,41 @@
 ---
 title: "Terminal screen captures"
-description: "The current captures of the bots-ui terminal screen, with the head, the binary version and the font they were taken in."
+description: "The current captures of the bots-ui terminal screen, with the tree, the binary version, the font and the time they were taken."
 trigger_phrases:
   - "terminal screen captures"
   - "bots ui screenshots"
   - "bots ui terminal captures"
 importance_tier: "normal"
 contextType: "reference"
-version: 1.2.0.0
+version: 1.3.0.0
 ---
 
 # Terminal screen captures
 
-Head: ee7b61a69a7907975d7db5b3942695ffc45f3664
-bots-ui: bots-ui 0.1.0 contract 1
-font: JetBrainsMono Nerd Font 15, line height 1.33, the fallbacks Menlo, Apple Symbols and Arial Unicode
+Head: cd94e5bc204967c5d77d32fd937b7d72e6121be0, plus the uncommitted working tree this set is committed with
+tree: working tree with uncommitted crate changes
+bots-ui: bots-ui 0.1.0 contract 1, release build sha256 f0fedbe991d579e82943418ea5e3d99a4f022ad400670fda0cfb8d9a8eeb0dd9
+taken: 2026-12-08, one run from 15:38 to 15:41 UTC
+font: JetBrainsMono Nerd Font 15, line height 1.33, the fallbacks Menlo, Apple Symbols, Arial Unicode and Apple Color Emoji
 window: skipped
 
-This set retakes every frame after the chat redesign: the open transcript, the framed input with the bot's name on its top edge, the status line under it, the bots column behind one rule and the tab strip on the page. It holds 112 desktop and 16 phone shots, every one taken at the head above from one release binary. Every shot starts the screen with `--nerd-font`, so the bot icon on the input frame and the other icons draw. The flag is added by the harness, so the Args column leaves it out. The frames are drawn in JetBrainsMono Nerd Font, which holds those icons, and a glyph the face lacks falls back to Menlo, Apple Symbols and then Arial Unicode. The [contact sheet](./contact-sheet.html) shows every published picture on one page: these 128 frames and the 35 component pictures, 163 images for 163 PNG files.
+This set retakes every frame from the working tree that is committed with it, not from `cd94e5bc204`. That tree changes what the screen draws: a working row shows how long its run has worked, the bots column names a working bot's age and a bot that needs a look, the help panel lists `Alt+S health`, the command menu lists an `answer <bot>: <question>` entry for each waiting item, a failed run of a chat bot offers `a ask` in the footer, and `Alt+S` opens a health page that reads `never-run` as calm. The set holds 116 desktop and 16 phone shots, all taken in the one run named above from one release binary, built from that tree with `cargo build --release --locked`. The harness refuses a crate with uncommitted changes unless `BC_ALLOW_DIRTY=1` is set, and this run set it, so its run record names the head and says the tree held uncommitted crate changes. Every frame became a picture through `render_wide.py`, the renderer this change keeps in its spec folder (`specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/scratch/capture/render_wide.py`), and its coverage report finds a face for every character the frames draw. The fixtures carry fixed dates, so the relative times on screen, such as `12d ago`, count from the day of the run and move with it. Every shot starts the screen with `--nerd-font`, so the bot icon on the input frame and the other icons draw. The flag is added by the harness, so the Args column leaves it out. The frames are drawn in JetBrainsMono Nerd Font, which holds those icons, and a glyph the face lacks falls back to Menlo, Apple Symbols, Arial Unicode and then Apple Color Emoji. The [contact sheet](./contact-sheet.html) shows every published picture on one page: these 132 frames and the 36 component pictures, 168 images for 168 PNG files.
 
 Folders: `desktop/` and `mobile/`. A capture goes in `mobile/` when its grid is a phone grid, otherwise in `desktop/`. A real-window shot, when a set takes one, sits in `desktop/` too, with a `window-` filename prefix. This set took no window shots, so the Window column is `-` throughout.
 
 The screen opens on the Chat tab with the input focused, so every Activity, Inbox and Routines shot switches tab first with `Alt+1` to `Alt+3` (`key M-1` in the Steps column). A Chat shot that needs the bot `hello` leaves the input with `Esc` and picks it with `b`. Shots 23, 24, 26 and 28 show the welcome block for loading, a refused read, a ready bot and no bot. Shot 29, chat-no-bot, stays gone: start-up always chooses a bot, so the screen does not reach it. A typed line that is sent types one character per step, because the screen reads a fast burst of characters as a paste and holds the `Enter` after it. In Steps, `<Esc>` stands for the escape byte of a mouse report and `<U+200B>` for a zero-width space.
 
+Shot 56 leaves the input with `Esc` and waits for it to read `Enter to type` before it presses `?`, so the help panel lists the keys of the Chat tab at rest, `Alt+S health` among them. A `?` pressed while the input is typing lists the typing keys first.
+
 Shots 97 to 104 cover the input and transcript work: the history search (`Ctrl+R`), the transcript search with its matches (`Ctrl+F`), the transcript viewer (`Ctrl+O`), the earlier-messages line naming the newest operator line above the window while scrolled, the dim queued line under a working send, the `@` file list open and narrowed, and the Chat tab in the Light theme. The `@` file list lists the folder the screen was started in, which for this set is the capture harness's own folder, so its paths are the harness files. The external editor hand-off (`Ctrl+G`) leaves the screen for the editor, so it has no shot.
 
 A picture whose state ends in `-light` (shots 92 and 104) is drawn on Light's own page, a near-white background with dark default text, because the Light theme leaves the page colour to a light terminal. Every other picture is drawn on the dark default page.
 
-Shots 105 to 111 draw the six fixture conversations the scenarios lane seeded, one per conversation and one scrolled up in the markdown one. They were taken in the same run as the rest. Each serves its conversation as the Chat transcript (`chat-transcript=file:conv-<name>.json`), renamed to the bot the screen opens on, `archive`, because the screen refuses a transcript that names another conversation. Their renderer looks in Arial Unicode last, so the CJK and Arabic of shot 108 draw. Arabic draws in isolated forms from left to right, which says nothing about a real terminal.
+Shots 105 to 111 draw the six fixture conversations the scenarios lane seeded, one per conversation and one scrolled up in the markdown one. All seven were taken in the same run as the rest. Each serves its conversation as the Chat transcript (`chat-transcript=file:conv-<name>.json`), renamed to the bot the screen opens on, `archive`, because the screen refuses a transcript that names another conversation. Their renderer looks in Arial Unicode and then Apple Color Emoji, so the CJK, the Arabic and the rocket emoji of shot 108 draw. Arabic draws in isolated forms from left to right, which says nothing about a real terminal.
 
 Shot 112 serves a status payload that gives two bots an alias, `daily` for `digest` and `night-owl` for `nightly-report`, so the bots column and the Activity rows draw the alias in place of the id. Shot 113 presses `t` on the Chat tab, which opens the rename prompt for the conversation on screen. The loading shots 01, 06 and 11 hold the merged refresh as well as their own read, because the screen's first full read is one inbox call that names the other surfaces.
+
+Shots 114 to 117 are new in this set. Shot 114 opens the health page with `Alt+S` in the default fixture world, where `hello` and `digest` are held by a waiting question and `archive` has a launchd job that is not loaded, so the page draws three blocks and not the calm line. Shot 115 opens the command menu and types `answer`, which leaves the two `answer <bot>: <question>` entries, one for each waiting item. Shots 116 and 117 serve a status payload in which `hello`'s last run failed with `crash (environment)`, as `refresh-failed-ask.json` and `status-failed-ask.json`, which `make-failed-ask.cjs` in the harness folder writes from the fixture CLI's own refresh, the way shot 112's alias payloads are made. With `hello` chosen on the Chat tab the footer offers `a ask` (shot 116), and after `a` the input holds the unsent line `Run 20261125T211304Z-e7d1c0a5 failed: crash (environment). What went wrong?` (shot 117).
 
 Shot 94 sets `TMUX` empty, so the copy goes out as OSC 52 rather than to the capture's own tmux buffer, which no client reads.
 
@@ -89,7 +95,7 @@ Shot 94 sets `TMUX` empty, so the copy goes out as OSC 52 rather than to the cap
 | 53 | palette-filter | - | - | `key Escape ; key / ; wait Commands ; type r ; wait ❯ r ; type u ; wait ❯ ru ; type n ; wait /run` | 140x40 | settled | desktop/53-palette-filter.png | - |
 | 54 | palette-confirm-panel | - | - | `key Escape ; key / ; wait Commands ; type r ; wait ❯ r ; type u ; wait ❯ ru ; type n ; wait ❯ run ; key Enter ; wait Send bots run` | 140x40 | settled | desktop/54-palette-confirm-panel.png | - |
 | 55 | palette-confirm-compact | - | - | `key Escape ; key / ; wait Commands ; type r ; wait ❯ r ; type u ; wait ❯ ru ; type n ; wait ❯ run ; key Enter` | 140x12 | settled | desktop/55-palette-confirm-compact.png | - |
-| 56 | help-panel | - | - | `key Escape ; key ?` | 140x40 | settled | desktop/56-help-panel.png | - |
+| 56 | help-panel | - | - | `wait Message archive ; key Escape ; wait Enter to type ; key ?` | 140x40 | settled | desktop/56-help-panel.png | - |
 | 57 | row-filter | - | - | `key M-2 ; wait Ship the release? ; key / ; wait Commands ; type f ; wait /f ; type i ; wait /fi ; type l ; wait /fil ; type t ; wait /filt ; type e ; wait /filte ; type r ; wait /filter ; type   ; wait /filter ; type h ; wait /filter h ; type e ; wait /filter he ; type l ; wait /filter hel ; type l ; wait /filter hell ; type o ; wait /filter hello ; key Enter` | 140x40 | settled | desktop/57-row-filter.png | - |
 | 58 | row-filter-miss | - | - | `key M-2 ; wait Ship the release? ; key / ; wait Commands ; type f ; wait /f ; type i ; wait /fi ; type l ; wait /fil ; type t ; wait /filt ; type e ; wait /filte ; type r ; wait /filter ; type   ; wait /filter ; type z ; wait /filter z ; type z ; wait /filter zz ; type z ; wait /filter zzz ; key Enter` | 140x40 | settled | desktop/58-row-filter-miss.png | - |
 | 59 | detail-wide | - | - | `key M-2 ; wait Ship the release?` | 140x40 | settled | desktop/59-detail-wide.png | - |
@@ -147,8 +153,12 @@ Shot 94 sets `TMUX` empty, so the copy goes out as OSC 52 rather than to the cap
 | 111 | chat-fixture-markdown-earlier | - | - | `wait archive · 6 messages ; key Escape ; key PPage ; key PPage` | 140x40 | settled | desktop/111-chat-fixture-markdown-earlier.png | - |
 | 112 | activity-aliases | - | - | `wait Message archive ; key M-1` | 140x40 | settled | desktop/112-activity-aliases.png | - |
 | 113 | chat-rename-prompt | - | - | `wait Message archive ; key Escape ; key t` | 140x40 | settled | desktop/113-chat-rename-prompt.png | - |
+| 114 | health-page | - | - | `wait Message archive ; key Escape ; key M-s ; wait Health` | 140x40 | settled | desktop/114-health-page.png | - |
+| 115 | palette-answer-entry | - | - | `key Escape ; key / ; wait Commands ; type a ; wait /a ; type n ; wait /an ; type s ; wait /ans ; type w ; wait /answ ; type e ; wait /answe ; type r ; wait /answer` | 140x40 | settled | desktop/115-palette-answer-entry.png | - |
+| 116 | chat-failed-ask-footer | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday?` | 140x40 | settled | desktop/116-chat-failed-ask-footer.png | - |
+| 117 | chat-failed-ask-draft | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait a ask ; key a` | 140x40 | settled | desktop/117-chat-failed-ask-draft.png | - |
 
-Phone shots record the same head. They sit at 46x36 in portrait and 92x12 in landscape.
+Phone shots were taken in the same run from the same binary. They sit at 46x36 in portrait and 92x12 in landscape.
 
 | Shot | State | Args | Env | Steps | Size | Settle | Mobile |
 |---|---|---|---|---|---|---|---|

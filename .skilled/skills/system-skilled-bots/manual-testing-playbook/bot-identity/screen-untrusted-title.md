@@ -1,7 +1,7 @@
 ---
 title: "BOT-174 -- A hostile, long or wide conversation title draws safely inside the pane"
-description: "This scenario proves that a conversation title holding a terminal escape and a direction override draws as plain text with neither taking effect, and that a long title of wide characters is cut inside the pane title without breaking its rule."
-version: 1.0.2.0
+description: "This scenario proves that a conversation title holding a terminal escape and a direction override draws as plain text with neither taking effect, and that a long title of wide characters is cut inside the pane's text columns without breaking the frame."
+version: 1.0.3.0
 ---
 
 # BOT-174 -- A hostile, long or wide conversation title draws safely inside the pane
@@ -16,19 +16,19 @@ The operator writes a title file by hand for the named conversation `standup`, h
 
 ### Why This Matters
 
-A title is text the screen did not write: a hand edit, a bug or a crafted file can put anything in it. If an escape in a title reached the terminal, a title could clear the screen or recolour what follows; if a wide title overran its rule, the frame would tear at every width.
+A title is text the screen did not write: a hand edit, a bug or a crafted file can put anything in it. If an escape in a title reached the terminal, a title could clear the screen or recolour what follows. If a wide title overran the pane's text columns, the frame would tear at every width.
 
 ---
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Prove the hand-written title draws its words in order with no effect, and the wide title is cut with `…` while the rule's right corner stays in its column at three widths.
+- Objective: Prove the hand-written title draws its words in order with no effect, and the wide title is cut with `…` inside the pane's text columns at three widths.
 - Real user request: `Make sure a strange session title cannot break my screen.`
 - Prompt: `Make sure a strange session title cannot break my screen.`
 - Expected execution process: build the world, write the two titles, open the screen at three sizes, read the pane title each time, exit, remove the world.
-- Expected signals: a pane title holding `Ship evil plan` with the screen not cleared and no reversed text, and a wide title ending `…` with the rule's `╮` in the frame's last column at 80, 120 and 140 columns.
+- Expected signals: a pane title holding `Ship evil plan` with the screen not cleared and no reversed text, and a wide caption ending `…` on one row, its last cell at or left of the composer frame's `╮` column, at 80, 120 and 140 columns.
 - Desired user-visible outcome: any title draws as harmless text that fits.
-- Pass/fail: PASS if neither escape nor override takes effect and the wide title fits at every width. FAIL if the screen clears, text reverses, the rule breaks or the screen exits.
+- Pass/fail: PASS if neither escape nor override takes effect and the wide title fits at every width. FAIL if the screen clears, text reverses, the caption wraps or overruns the pane, or the screen exits.
 
 ---
 
@@ -62,7 +62,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
@@ -104,8 +104,8 @@ cd / && rm -rf "$W" && unset -f bot
 
 ### Turn 1 -- the wide title fits at every width
 
-- Action: open the screen at 140 columns by 30 rows on the Chat tab with `pb-chat`'s own conversation and copy the pane's top rule. Resize to 120 by 30, then 80 by 24, and copy it each time.
-- Expected: at each width the rule's title starts `helper · 漢漢`, is cut with `…`, ends with the count `2 messages` or is cut before it, and the rule's last character `╮` stands in the frame's last column, one column in from the window's right edge, the same column at every width. The screen does not exit.
+- Action: open the screen at 140 columns by 30 rows on the Chat tab with `pb-chat`'s own conversation and copy the caption on the pane's first row with the composer frame's top edge. Resize to 120 by 30, then 80 by 24, and copy both each time.
+- Expected: at each width the caption starts `helper · 漢漢`, is cut with `…`, ends with the count `2 messages` or is cut before it, and stays on its one row. The open chat pane draws no rule, so the caption is cut to the pane's text columns: its last cell stands at or left of the column of the composer frame's `╮`, the pane's last text column, at every width. The screen does not exit.
 
 ### Turn 2 -- the hostile title draws as text
 
@@ -114,17 +114,17 @@ cd / && rm -rf "$W" && unset -f bot
 
 ### Expected
 
-- The wide title is cut with `…` and the rule ends in the frame's last column at three widths.
+- The wide caption is cut with `…` and ends at or left of the composer frame's `╮` column at three widths.
 - The hostile title reads `Ship evil plan` with no effect on the screen.
 
 ### Evidence
 
-Copy the pane rule at three widths and the whole screen at turn 2. Name the variant.
+Copy the caption and the composer's top edge at three widths and the whole screen at turn 2. Name the variant.
 
 ### Pass / Fail
 
 - **Pass**: every expected line above holds in the variant run.
-- **Fail**: the screen clears or recolours, a word draws reversed, a rule breaks or overruns, or the screen exits.
+- **Fail**: the screen clears or recolours, a word draws reversed, the caption wraps or overruns the pane, a rule breaks, or the screen exits.
 - **Skip**: no interactive terminal or tmux, `cargo` missing or the release build failing, the CLI refusing with `child-write-refused` or exit 3 because the run sits inside an AI session, or for the external variant `pi` missing, not logged in or the model never answering, naming the blocker
 
 ### Failure Triage

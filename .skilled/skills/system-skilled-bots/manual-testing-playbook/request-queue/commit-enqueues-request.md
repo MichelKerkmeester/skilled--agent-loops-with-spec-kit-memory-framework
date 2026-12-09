@@ -1,7 +1,7 @@
 ---
 title: "BOT-025 -- A commit in an opted-in repository queues one request and never runs a bot"
 description: "This scenario validates the post-commit enqueue leg for `BOT-025`. It focuses on one request per commit for a git-hook bot, and on a commit inside a bot run or with the leg switched off queuing nothing."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-025 -- A commit in an opted-in repository queues one request and never runs a bot
@@ -51,7 +51,7 @@ Run from the repository root in a POSIX shell.
 ```bash
 # 1. Build a throwaway world: a home, a state root, a hooks folder and a trusted checkout whose toolchain links to this repository.
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/acct" "$W/state" "$W/hooks"
 ln -s "$REPO_ROOT/.skilled/scripts/git-hooks/post-commit" "$W/hooks/post-commit"
 C="$W/checkout" && git init -q "$C"

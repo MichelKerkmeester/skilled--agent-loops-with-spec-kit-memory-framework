@@ -1,7 +1,7 @@
 ---
 title: "BOT-117 -- A chat message queued behind a running one sees that run's reply"
 description: "This scenario validates the conversations for `BOT-117`. It sends a second Telegram line through the local stand-in while the first line's run still holds the bot, then proves the second run is handed the first line, the first reply and its own line last, because the drain renders the conversation at dispatch, on the stub executor and on pi GLM 5.3 Flash."
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # BOT-117 -- A chat message queued behind a running one sees that run's reply
@@ -57,7 +57,7 @@ BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 RT="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime"
 STUB_DIR="$RT/tests/fixtures/stub-executor"
 VARIANT="${VARIANT:-stub}"; echo "variant: $VARIANT"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"

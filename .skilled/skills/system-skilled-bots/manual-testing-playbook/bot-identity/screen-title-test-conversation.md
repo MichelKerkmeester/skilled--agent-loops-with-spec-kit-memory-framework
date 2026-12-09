@@ -1,7 +1,7 @@
 ---
 title: "BOT-179 -- A scripted conversation names itself, is renamed from the screen and keeps the name"
 description: "This scenario proves through a scripted conversation typed into the screen that a new conversation takes its first message as its title in the pane, that `t` renames it, and that a later message keeps the operator's title."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-179 -- A scripted conversation names itself, is renamed from the screen and keeps the name
@@ -58,7 +58,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
@@ -104,17 +104,17 @@ The scripted lines below are typed into the screen's message line in order, one 
 
 ### Turn 1 -- the first message names the conversation
 
-- Action: open the screen at 140 columns by 30 rows. If the picker opens, select `helper (pb-chat)` and press `Enter`; otherwise the screen already chose `pb-chat`, the first bot. Press `Enter` to type, type line 1 and press `Enter`. Wait for the reply and copy the pane rule.
-- Expected: within a few seconds of the reply the rule reads `helper · Plan the release notes for Friday · 2 messages`.
+- Action: open the screen at 140 columns by 30 rows. If the picker opens, select `helper (pb-chat)` and press `Enter`. Otherwise the screen already chose `pb-chat`, the first bot. Press `Enter` to type, type line 1 and press `Enter`. Wait for the reply and copy the pane caption.
+- Expected: within a few seconds of the reply the caption reads `helper · Plan the release notes for Friday · 2 messages`.
 
 ### Turn 2 -- the rename from the screen
 
-- Action: press `Esc`, press `t`, type `Release notes`, press `Enter` and copy the status bar and the rule.
+- Action: press `Esc`, press `t`, type `Release notes`, press `Enter` and copy the status bar and the caption.
 - Expected: `Renamed to Release notes`, then `helper · Release notes · 2 messages`.
 
 ### Turn 3 -- a later message keeps the name
 
-- Action: press `Enter`, type line 3, press `Enter`, wait for the reply and copy the rule.
+- Action: press `Enter`, type line 3, press `Enter`, wait for the reply and copy the caption.
 - Expected: `helper · Release notes · 4 messages`.
 
 ### Turn 4 -- the CLI agrees
@@ -124,13 +124,13 @@ The scripted lines below are typed into the screen's message line in order, one 
 
 ### Expected
 
-- The rule reads the first message as the title after turn 1.
+- The caption reads the first message as the title after turn 1.
 - The rename shows after turn 2 and survives turn 3.
 - The list JSON carries `titleSource` `operator`.
 
 ### Evidence
 
-Copy the rule after each turn, the toast and the list JSON. Name the variant.
+Copy the caption after each turn, the toast and the list JSON. Name the variant.
 
 ### Pass / Fail
 
@@ -140,7 +140,7 @@ Copy the rule after each turn, the toast and the list JSON. Name the variant.
 
 ### Failure Triage
 
-1. The rule reads `helper · 2 messages` after turn 1: the list read on landing did not run. Run `"$W/pbots" chat pb-chat --list --json`.
+1. The caption reads `helper · 2 messages` after turn 1: the list read on landing did not run. Run `"$W/pbots" chat pb-chat --list --json`.
 2. `t` types into the message: press `Esc` first.
 
 ---

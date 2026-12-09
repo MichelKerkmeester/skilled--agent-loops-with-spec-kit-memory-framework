@@ -1,7 +1,7 @@
 ---
 title: "BOT-035 -- A routine block renders on the routines verb and its conflicts are refused"
 description: "This scenario proves that `bots routines` and `bots routines --json` list every bot carrying a routine block with its what, its parsed start, its does, its until and its switch, and that a routine beside a trigger and a tell beside a delivery target are each refused by name."
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # BOT-035 -- A routine block renders on the routines verb and its conflicts are refused
@@ -52,7 +52,7 @@ REPO_ROOT="$(git rev-parse --show-toplevel)"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"

@@ -1,7 +1,7 @@
 ---
 title: "BOT-102 -- A run that ends while you look elsewhere is marked new until you look at its bot"
 description: "This scenario proves that a run which ends while the screen shows another bot marks its bot `new` in the Bots pane and counts on the Activity tab as `1 Activity (1)`, and that showing that bot clears both."
-version: 1.0.0.1
+version: 1.0.1.0
 ---
 
 # BOT-102 -- A run that ends while you look elsewhere is marked new until you look at its bot
@@ -27,7 +27,7 @@ A run that finished or failed while the operator was in a chat looked the same a
 - Objective: Prove that a run ending while another bot is shown marks its bot and counts on the Activity tab, and that showing the bot clears both.
 - Real user request: `Tell me which bots finished something since I last looked at them.`
 - Prompt: `Tell me which bots finished something since I last looked at them.`
-- Expected execution process: build the binary, make the world, open the screen on `pb-chat`, run `pb-note` from a second shell, read the Bots pane and the tab strip, press `Alt+J` until the title on the chat pane's rule names `pb-note`, read them again, leave with `Ctrl+D` twice.
+- Expected execution process: build the binary, make the world, open the screen on `pb-chat`, run `pb-note` from a second shell, read the Bots pane and the tab strip, press `Alt+J` until the caption on the chat pane's first row names `pb-note`, read them again, leave with `Ctrl+D` twice.
 - Expected signals: the second shell prints `exit=0`; within one poll the `pb-note` line ends with `new` and the tab strip reads `1 Activity (1)`; once the chat shows `pb-note` the line has no `new` and the tab strip reads `1 Activity` with no count.
 - Desired user-visible outcome: the operator sees which bot has news and the news clears once read.
 - Pass/fail: PASS if the mark and the count both appear after the run and both clear once `pb-note` is shown. FAIL if either never appears, appears for `pb-chat`, or stays after `pb-note` is shown.
@@ -61,7 +61,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
@@ -98,7 +98,7 @@ rm -rf "$W" && unset -f bot
 
 ### Turn 1 -- the screen opens on `pb-chat` with nothing new
 
-- Action: run the block and wait for the first reads to land. If the title on the chat pane's rule does not name `pb-chat`, press `Alt+J` until it does.
+- Action: run the block and wait for the first reads to land. If the caption on the chat pane's first row does not name `pb-chat`, press `Alt+J` until it does.
 - Expected: the tab strip reads `1 Activity` with no count, and no line of the Bots pane ends with `new`.
 
 ### Turn 2 -- a run ends while `pb-chat` is shown
@@ -108,7 +108,7 @@ rm -rf "$W" && unset -f bot
 
 ### Turn 3 -- showing the bot clears the mark
 
-- Action: press `Alt+J` until the title on the chat pane's rule names `pb-note`, then press `Ctrl+D` twice.
+- Action: press `Alt+J` until the caption on the chat pane's first row names `pb-note`, then press `Ctrl+D` twice.
 - Expected: once `pb-note` is shown its line no longer ends with `new` and the tab strip reads `1 Activity` with no count.
 
 ### Expected
@@ -131,7 +131,7 @@ Copy the frame of each turn with the Bots pane and the tab strip. Copy the secon
 
 1. Nothing shows after the run: the run has not ended yet. Wait one more poll, up to ten seconds.
 2. The count shows on the first frame: a run ended between the first status read and the first draw. Rerun with a fresh world.
-3. `pb-note` never becomes the title on the chat pane's rule: the Bots pane is not drawn. Resize to 140 by 40.
+3. `pb-note` never becomes the caption on the chat pane's first row: the Bots pane is not drawn. Resize to 140 by 40.
 
 ---
 

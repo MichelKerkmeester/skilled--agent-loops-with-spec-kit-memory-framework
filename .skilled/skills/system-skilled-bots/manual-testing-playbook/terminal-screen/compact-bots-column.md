@@ -1,7 +1,7 @@
 ---
 title: "BOT-122 -- From 107 columns the bots column draws one line per bot beside the detail pane"
 description: "This scenario proves that from 107 to 131 columns the bots column draws in a compact form six columns wide, one line per bot with its tile and the glyph of what it asks, in attention order, while the list and its detail pane stay beside it, that 106 columns draw no column, that 132 columns draw the full column, and that a click on a compact tile shows that bot."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-122 -- From 107 columns the bots column draws one line per bot beside the detail pane
@@ -28,7 +28,7 @@ Between 107 and 131 columns the screen used to draw no bots column at all, so th
 - Real user request: `Show me all my bots at a glance on a laptop-width terminal.`
 - Prompt: `Show me all my bots at a glance on a laptop-width terminal.`
 - Expected execution process: build the binary, make the world, park one question, run the finishing bot, open the screen with `--mouse` at 107x30, read the left columns and row 1, resize to 120x30, 106x30 and 132x30 reading the same rows, resize back to 120x30, click the second tile, read the detail pane title, then leave with `Ctrl+D` twice.
-- Expected signals: the park prints `exit=5` and the run `exit=0`; at 107x30 row 1 starts ` ╭────╮ ╭─ Activity` and carries `╭─ asker · 1 needs you ─`; row 2 starts ` │ A ●│` with the `A` on the selection band (`[A]` under mono) and row 3 ` │ N  │`; at 120x30 the same; at 106x30 row 1 starts ` ╭─ Activity` with no six-column pane; at 132x30 row 1 starts ` ╭─ Bots 2 ─`; after a click on the `N` tile the detail pane's rule names `noter`.
+- Expected signals: the park prints `exit=5` and the run `exit=0`. At 107x30 row 1 starts `      │ ╭─ Activity` and carries `╭─ asker · 1 needs you ─`. Row 2 starts `   A ●│` with the `A` on the selection band (`[A]` under mono) and row 3 `   N  │`. At 120x30 the same. At 106x30 row 1 starts ` ╭─ Activity` with no six-column pane. At 132x30 row 1 starts `   Bots 2`. After a click on the `N` tile the detail pane's rule names `noter`.
 - Desired user-visible outcome: the operator sees every bot as one tile and glyph on a laptop-width terminal and still reads the selected row's details.
 - Pass/fail: PASS if every expected signal holds. FAIL if no column draws at 107 to 131 columns, the detail pane disappears while the compact column draws, a column draws at 106, or a click on a tile shows another bot.
 
@@ -61,7 +61,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
@@ -99,8 +99,8 @@ rm -rf "$W" && unset -f bot
 ### Turn 1 -- the compact column at 107x30
 
 - Action: press `Alt+1` and read rows 1 to 4.
-- Expected: row 1 starts ` ╭────╮`, a six-column pane with no title, then one blank column and `╭─ Activity`, and its right part carries `╭─ asker · 1 needs you ─`.
-- Expected: row 2 starts ` │ A ●│`, the `A` on the selection band because the main pane shows `asker`, and row 3 starts ` │ N  │`, the bot at rest with no glyph.
+- Expected: row 1 starts `      │`, a six-column pane with no title and no box, only its thin rule at its right edge, then one blank column and `╭─ Activity`, and its right part carries `╭─ asker · 1 needs you ─`.
+- Expected: row 2 starts `   A ●│`, the `A` on the selection band because the main pane shows `asker`, and row 3 starts `   N  │`, the bot at rest with no glyph.
 
 ### Turn 2 -- 120 columns keep the compact column
 
@@ -115,7 +115,7 @@ rm -rf "$W" && unset -f bot
 ### Turn 4 -- 132 columns draw the full column
 
 - Action: resize to 132x30 and read rows 1 to 3.
-- Expected: row 1 starts ` ╭─ Bots 2 ─` and the column names `asker` and `noter` beside their tiles.
+- Expected: row 1 starts `   Bots 2`, the column's caption with no box around it, and the column names `asker` and `noter` beside their tiles.
 
 ### Turn 5 -- a click on a tile
 

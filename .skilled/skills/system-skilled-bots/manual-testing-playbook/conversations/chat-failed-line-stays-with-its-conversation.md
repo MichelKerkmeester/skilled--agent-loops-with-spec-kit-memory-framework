@@ -1,7 +1,7 @@
 ---
 title: "BOT-089 -- A failed send's line returns only to the conversation it was sent from"
 description: "This scenario proves that a chat line whose run fails after the operator moved to another conversation of the same bot goes into no draft there, so the composer of conversation `side` still reads `❯   Message pb-chat` and the notice row names the failure, that `Up` there still recalls `❯ run the report` from the bot's history, and that both conversation files keep what each send appended."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-089 -- A failed send's line returns only to the conversation it was sent from
@@ -28,7 +28,7 @@ Before this fix the send's reply named only its bot, so a failed line came back 
 - Real user request: `Send my bot a line, switch to another of its conversations while it runs, and show me the failed line does not end up in that other conversation's draft.`
 - Prompt: `Send my bot a line, switch to another of its conversations while it runs, and show me the failed line does not end up in that other conversation's draft.`
 - Expected execution process: build the binary, make the world with one chat bot, seed conversation `side` with one CLI send, open the screen at 120 columns by 30 rows, type `run the report` and press `Enter`, at once press `Esc`, `b`, `Down` and `Enter` to choose `side`, wait for the run to fail, read the composer and the notice row, press `Up`, leave with `Ctrl+D` twice, then read both conversations as JSON.
-- Expected signals: after the switch the title on the pane's top rule reads `pb-chat · 2 messages` over the seeded line `hello side`; after the failure the composer row on `side` reads `❯ Enter to type` at rest or `❯   Message pb-chat` once `Enter` focuses it, never `❯ run the report`; the notice row above the composer names `bots: chat --message exited 1`; `Up` draws `❯ run the report`; `exit=0` for both reads, `pb-chat`'s own conversation holding `run the report` and a bot message whose text starts `failed: `, and `side` holding only its seeded messages.
+- Expected signals: after the switch the caption on the pane's first row reads `pb-chat · 2 messages` over the seeded line `hello side`. After the failure the composer row on `side` reads `❯ Enter to type` at rest or `❯   Message pb-chat` once `Enter` focuses it, never `❯ run the report`. The notice row above the composer names `bots: chat --message exited 1`. `Up` draws `❯ run the report`. `exit=0` for both reads, `pb-chat`'s own conversation holding `run the report` and a bot message whose text starts `failed: `, and `side` holding only its seeded messages.
 - Desired user-visible outcome: the operator sees the failure named while reading `side`, finds no stray line in `side`'s draft, and can still pull the line back on purpose with `Up`.
 - Pass/fail: PASS if the composer on `side` stays empty after the failure, the notice row names the failure, `Up` recalls the line and the two files hold what this contract names. FAIL if `run the report` appears in the composer on `side` without `Up`, or either file holds another count or text.
 
@@ -61,7 +61,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
@@ -97,12 +97,12 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 1 -- the screen opens on the bot's own conversation
 
 - Action: in the shell where step 1 defined `pui`, run `pui` and wait for the first reads to land.
-- Expected: the title on the pane's top rule reads `pb-chat · 0 messages`, and the composer row reads `❯   Message pb-chat`.
+- Expected: the caption on the pane's first row reads `pb-chat · 0 messages`, and the composer row reads `❯   Message pb-chat`.
 
 ### Turn 2 -- the line goes out and the operator moves to conversation side
 
 - Action: type `run the report`, wait a quarter second and press `Enter`. At once press `Esc`, then `b`, wait half a second for the conversation list, press `Down` until the row `side` under `pb-chat` is highlighted, and press `Enter`.
-- Expected: while the send is out the transcript of the bot's own conversation shows the working line `pb-chat is working…`.
+- Expected: while the send is out the transcript of the bot's own conversation shows the working line `pb-chat · working…`.
 - Expected: after `Enter` on `side` the transcript shows the seeded line `hello side` and its bot reply under the pane's title `pb-chat · 2 messages`, so the pane reads `side`, not the bot's own conversation, which holds only the line out.
 
 ### Turn 3 -- the run fails while side is on screen

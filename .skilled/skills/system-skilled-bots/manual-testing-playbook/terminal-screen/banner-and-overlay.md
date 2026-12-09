@@ -1,7 +1,7 @@
 ---
 title: "BOT-045 -- Every bound key is drawn in the frame that binds it"
 description: "This scenario proves that the status bar names `Alt+1..4`, `↑↓ select`, `/ commands` and `Ctrl+D`, that the Inbox status bar names `Enter open` first, that the answer panel names `↑↓ move`, `1-9 pick`, `t type`, `n deny`, `y approve once` and `Esc close` and the command menu names `Enter select` and `Esc close`, with `n deny` drawn before any approve key, and that the tab strip holds the four tabs."
-version: 1.0.8.1
+version: 1.0.9.0
 ---
 
 # BOT-045 -- Every bound key is drawn in the frame that binds it
@@ -49,7 +49,7 @@ Run from the repository root in a POSIX shell. One block, five turns.
 ```bash
 # 1. Turn 1: run the render-keys test.
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 cargo test --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml" --test render_keys; echo "exit=$?"
 # 2. Turn 2: run the panes test, which asserts the four tabs.
 cargo test --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml" --test panes; echo "exit=$?"

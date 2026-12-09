@@ -1,7 +1,7 @@
 ---
 title: "BOT-125 -- The no-motion switch holds the working mark still"
 description: "This scenario proves that a chat send under --no-motion or BOTS_NO_MOTION=1 draws the working glyph still instead of stepping the spinner, and that without the switch the spinner steps."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-125 -- The no-motion switch holds the working mark still
@@ -12,7 +12,7 @@ This document is the execution contract for `BOT-125`. It names the world, the s
 
 ## 1. OVERVIEW
 
-The operator builds the release binary and a throwaway world with one chat bot whose stand-in answers after eight seconds. The operator opens the screen with `--no-motion`, sends `slow one` and reads the working line twice half a second apart: both reads show `◑ pb-chat is working…`. The operator opens it again with `BOTS_NO_MOTION=1` and sees the same, then once more with neither and sees the spinner frame change between the two reads.
+The operator builds the release binary and a throwaway world with one chat bot whose stand-in answers after eight seconds. The operator opens the screen with `--no-motion`, sends `slow one` and reads the working line twice half a second apart: both reads show `◑ pb-chat · working…`. The operator opens it again with `BOTS_NO_MOTION=1` and sees the same, then once more with neither and sees the spinner frame change between the two reads.
 
 The scenario runs twice, once per executor variant: the stub variant with a stand-in executor, and the external variant with a real `cli-pi` bot on llmgateway `glm-5.3-flash`.
 
@@ -28,7 +28,7 @@ Over a slow link or under a screen reader each spinner step is a redraw of the r
 - Real user request: `Stop the working spinner from animating.`
 - Prompt: `Stop the working spinner from animating.`
 - Expected execution process: build the binary, make the world, open the screen with --no-motion, send a slow message, read the working line twice, leave, repeat under BOTS_NO_MOTION=1, then repeat with neither and compare.
-- Expected signals: under `--no-motion` both reads of the working line start `◑ pb-chat is working…`; under `BOTS_NO_MOTION=1` the same; with neither the two reads show different spinner frames from `⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏`.
+- Expected signals: under `--no-motion` both reads of the working line start `◑ pb-chat · working…`. Under `BOTS_NO_MOTION=1` the same. With neither the two reads show different spinner frames from `⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏`.
 - Desired user-visible outcome: the operator gets a still working mark when asked and the moving one by default.
 - Pass/fail: PASS if every expected signal holds. FAIL if a spinner frame draws under either switch, or the default draws the still mark.
 
@@ -61,7 +61,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
@@ -101,12 +101,12 @@ rm -rf "$W" && unset -f bot
 ### Turn 1 -- the flag holds the mark still
 
 - Action: wait for the composer to read `Message pb-chat`, type `slow one`, wait one second, press `Enter`, read the working line, wait half a second, read it again, wait for the reply, then press `Ctrl+D` twice.
-- Expected: both reads start `◑ pb-chat is working…`.
+- Expected: both reads start `◑ pb-chat · working…`.
 
 ### Turn 2 -- the environment switch does the same
 
 - Action: the same steps under `BOTS_NO_MOTION=1`.
-- Expected: both reads start `◑ pb-chat is working…`.
+- Expected: both reads start `◑ pb-chat · working…`.
 
 ### Turn 3 -- motion is the default
 

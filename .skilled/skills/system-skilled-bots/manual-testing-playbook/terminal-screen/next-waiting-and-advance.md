@@ -1,7 +1,7 @@
 ---
 title: "BOT-100 -- One key opens the next question that waits, and an answer moves on to the one after"
 description: "This scenario proves that `Alt+N` opens the oldest open question on the Inbox tab from the Chat tab, that a second `Alt+N` in the open prompt moves to the next question and wraps, and that an approve that lands on a prompt the key opened moves straight on to the next waiting question until none waits."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-100 -- One key opens the next question that waits, and an answer moves on to the one after
@@ -61,7 +61,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"

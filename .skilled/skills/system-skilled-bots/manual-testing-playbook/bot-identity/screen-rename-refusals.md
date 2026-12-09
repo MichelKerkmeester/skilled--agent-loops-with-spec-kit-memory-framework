@@ -1,7 +1,7 @@
 ---
 title: "BOT-176 -- A refused rename shows the CLI's reason on the notice row and keeps the title"
 description: "This scenario proves that a rename the CLI refuses, an empty title, a title over 80 characters, a title holding a stored secret and a conversation with no file, shows the CLI's line on the Chat notice row and changes no title."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-176 -- A refused rename shows the CLI's reason on the notice row and keeps the title
@@ -60,7 +60,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
@@ -108,8 +108,8 @@ cd / && rm -rf "$W" && unset -f bot
 
 ### Turn 3 -- a title holding a stored secret
 
-- Action: press `t`, type `login zq-planted-7781abc`, press `Enter` and copy the row and the pane rule.
-- Expected: the row starts `bots: title-secret`, and the pane rule still reads `helper · Plan the release notes for Friday · 2 messages`.
+- Action: press `t`, type `login zq-planted-7781abc`, press `Enter` and copy the row and the pane caption.
+- Expected: the row starts `bots: title-secret`, and the pane caption still reads `helper · Plan the release notes for Friday · 2 messages`.
 
 ### Turn 4 -- a conversation with no file
 
@@ -128,7 +128,7 @@ cd / && rm -rf "$W" && unset -f bot
 
 ### Evidence
 
-Copy the notice row after each turn, the pane rule at turn 3 and the CLI list. Name the variant.
+Copy the notice row after each turn, the pane caption at turn 3 and the CLI list. Name the variant.
 
 ### Pass / Fail
 

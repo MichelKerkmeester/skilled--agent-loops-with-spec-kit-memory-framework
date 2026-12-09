@@ -1,7 +1,7 @@
 ---
 title: "BOT-074 -- A modified click opens a reply's link and a missing opener says why"
 description: "This scenario proves that a Cmd-click on macOS, or a Ctrl-click elsewhere, opens an `https` link from a reply in the browser, that a plain click on the link selects nothing, that a double-click selects the link as one word and copies it on release, that a modified click on a file path opens nothing, and that a screen whose `PATH` holds no opener reads `Open failed:` with the reason on the status bar."
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # BOT-074 -- A modified click opens a reply's link and a missing opener says why
@@ -32,7 +32,7 @@ The failure half matters as much as the success half. The opener is spawned by n
 - Real user request: `Open the links in my bot's replies with a click, and tell me on the status bar why when nothing opens.`
 - Prompt: `Open the links in my bot's replies with a click, and tell me on the status bar why when nothing opens.`
 - Expected execution process: build the release binary, write the stand-in reply, open the screen, send `links please`, modified-click the link, plain-click it, double-click it, modified-click the file path, leave with `Ctrl+D` twice, open the screen again with a `PATH` that holds only the node dir and the stand-in dir, modified-click the link again, leave, then read the conversation as JSON.
-- Expected signals: the reply row `Docs at https://example.com/docs and the file src/app.rs` under the mark `•`; the browser opening `https://example.com/docs` with no status bar line after the modified click; no selection ink and no copy line after the plain click; the link drawn reversed as one word and a `Copied 24 characters with` line after the double-click; no toast after the file path click; and `Open failed: open not found` on macOS or `Open failed: xdg-open not found` elsewhere after the second launch.
+- Expected signals: the reply row `Docs at https://example.com/docs and the file src/app.rs` under the mark `●`. The browser opening `https://example.com/docs` with no status bar line after the modified click. No selection ink and no copy line after the plain click. The link drawn reversed as one word and a `Copied 24 characters with` line after the double-click. No toast after the file path click, and `Open failed: open not found` on macOS or `Open failed: xdg-open not found` elsewhere after the second launch.
 - Desired user-visible outcome: the operator opens a reply's link with the click their terminal already reports, reads a double-click as a one-word selection they can copy, and reads the reason on the status bar when the machine has no opener.
 - Pass/fail: PASS if the modified click opens the link and draws nothing, the plain click selects nothing, the double-click selects the link as one word, the file path click opens nothing, and the second launch draws the failed open with the opener's name. FAIL if the browser opens on a plain click, the double-click selects more or less than the link, the file path opens anything, the first open draws a failure, or the second launch opens the browser or draws no `Open failed:` line.
 
@@ -68,7 +68,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
@@ -99,8 +99,8 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 1 -- the send draws the reply with the link and the file path
 
 - Action: type `links please`, then press `Enter`.
-- Expected: the operator's own line draws as typed on the composer prompt mark `❯`, so the row reads `❯ links please`.
-- Expected: the stand-in prints `$W/reply.md`, so the send appends one bot turn that draws under the mark `•` and reads `Docs at https://example.com/docs and the file src/app.rs`, the line whole on one row.
+- Expected: the operator's own line draws as typed behind the accent bar `▎`, so the row reads `▎ links please`.
+- Expected: the stand-in prints `$W/reply.md`, so the send appends one bot turn that draws under the mark `●` and reads `Docs at https://example.com/docs and the file src/app.rs`, the line whole on one row.
 - Expected: the facts row under the reply names `pb-chat` and the age of the turn, and no row of the reply draws a backtick.
 
 ### Turn 2 -- the modified click opens the link
@@ -144,7 +144,7 @@ rm -rf "$W" && unset -f penv pbots pui
 
 ### Expected
 
-- The reply draws under `•` as `Docs at https://example.com/docs and the file src/app.rs`, with the operator's line above it under `❯`.
+- The reply draws under `●` as `Docs at https://example.com/docs and the file src/app.rs`, with the operator's line above it behind `▎`.
 - The modified click opens `https://example.com/docs` in the browser and draws nothing on the status bar.
 - The plain click draws no selection, names no copy line and opens nothing.
 - The double-click draws the link reversed as one word, and the release draws `Copied 24 characters with` the tools this machine takes, or `Copy failed:` where it has none.

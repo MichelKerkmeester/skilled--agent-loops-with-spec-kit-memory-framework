@@ -1,7 +1,7 @@
 ---
 title: "BOT-103 -- A notice names the bot and the question that waits, and a failed run posts its own under --bell-failed"
 description: "This scenario proves that under `--bell-failed` the screen posts one OSC 9 notification per new waiting item naming its bot and the first words of its question, never the old count wording, and one per failed run naming the bot, by counting the bytes the screen wrote."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-103 -- A notice names the bot and the question that waits, and a failed run posts its own under --bell-failed
@@ -48,6 +48,8 @@ The notice used to fire only when the open count rose, so an item answered and a
 
 > **Keys from tmux.** A runner driving the screen through tmux sends `Alt+N` as `send-keys M-n`, `Alt+J` as `M-j` and `Alt+K` as `M-k`. A click is sent as the terminal's own mouse bytes with `send-keys -H`, as the turn that needs one spells out.
 
+> **The bell waits for the screen to lose focus.** The screen asks its terminal to report focus. A terminal that reports it gets the notification or the bell only while the screen's window or pane is not the focused one, so run the second shell in another window or pane and keep it in front until the notice shows. A terminal that never reports focus, such as tmux with `focus-events off`, rings as before whatever has focus.
+
 ### Commands
 
 Run from the repository root in a POSIX shell. The first block builds the world and opens the screen, the second removes the world.
@@ -61,7 +63,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
@@ -104,7 +106,7 @@ rm -rf "$W" && unset -f bot
 
 ### Turn 2 -- a question parks and a run fails
 
-- Action: in a second shell run `"$W/pbots" run pb-ask; echo "exit=$?"; "$W/pbots" run pb-fail; echo "exit=$?"` with `W` set to the world path. Wait up to fifteen seconds in the screen.
+- Action: in a second shell in another window or pane run `"$W/pbots" run pb-ask; echo "exit=$?"; "$W/pbots" run pb-fail; echo "exit=$?"` with `W` set to the world path. Keep that shell in front and wait up to fifteen seconds.
 - Expected: the second shell prints `exit=5` for the park and a non-zero exit for the failing run. On iTerm2 two notifications show, one `bots: pb-ask asks: Ship the release notes now?` and one `bots: pb-fail run failed`. Another terminal shows nothing, because the bytes are what is checked.
 
 ### Turn 3 -- the bytes are counted
@@ -132,6 +134,7 @@ Copy the second shell output with its exits and the count line with its exit. Na
 1. `asks=0 failed=0`: `TERM_PROGRAM=iTerm.app` did not reach the screen, or the screen ran inside tmux, which wraps the sequence. Run it outside tmux or count the wrapped form.
 2. `failed=0` only: the screen ran without `--bell-failed`, or the failing run ended with an operator class.
 3. `asks=2`: the same item posted twice. Read `ring_on_new` in `app.rs`, which keeps the ids it named.
+4. `asks=0 failed=0` with `TERM_PROGRAM=iTerm.app` set and no tmux: the screen's window had the focus when the reads landed, and a terminal that reports focus is not rung while the operator looks at the screen. Run the second shell in another window kept in front, or read `ring` in `app.rs`.
 
 ---
 

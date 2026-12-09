@@ -1,7 +1,7 @@
 ---
 title: "BOT-060 -- The welcome block, the first run page and the bot last chatted with"
 description: "This scenario proves that a repository with no bot greets the Chat tab with `No bots in this repository yet.` and a list tab with the first run check page titled `Your AI teammate`, that a first visit with two enabled bots chooses one silently and keeps the picker closed, and that after a chat with the other bot the screen opens on the bot last chatted with."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-060 -- The welcome block, the first run page and the bot last chatted with
@@ -54,7 +54,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
@@ -109,12 +109,12 @@ rm -rf "$W" && unset -f penv pbots pui
 
 ### Turn 6 -- hi goes to pb-two and the reply lands
 
-- Expected: after `Enter`, the composer hint names `Message pb-two`; typing `h` and `i` draws the draft `hi` on the composer row. `Enter` sends: the working line names `pb-two is working…` where the reply will sit, the composer draws no hint while the send is out, and the pane title reads `pb-two · 0 messages · working`. When the send lands, the transcript read brings the conversation back: the turn `❯ hi` with its facts line, the reply `• stub done` with its own, and the pane title `pb-two · 2 messages`.
+- Expected: after `Enter`, the composer hint names `Message pb-two`. Typing `h` and `i` draws the draft `hi` on the composer row. `Enter` sends: the working line names `pb-two · working…` where the reply will sit, the composer draws no hint while the send is out, and the pane title reads `pb-two · 0 messages · working`. When the send lands, the transcript read brings the conversation back: the turn `▎ hi` with its facts line, the reply `● stub done` with its own, and the pane title `pb-two · 2 messages`.
 - Expected: `Ctrl+D` twice leaves; the first press draws `Second Ctrl+D quits` on the status bar.
 
 ### Turn 7 -- the screen reopens on the bot last chatted with
 
-- Expected: the screen opens on Chat with no picker, and the composer takes the keys at start-up, so its one row reads `❯   Message pb-two` and the status bar names `Enter send` and `Esc leave`. Once the transcript read lands, the transcript draws the conversation `❯ hi` and `• stub done`, and the pane title on the chat pane's top rule names `pb-two` and `2 messages`, gaining the conversation's own title as `pb-two · hi · 2 messages` when the conversation list read lands, because the list read names the title a conversation takes from its first message. No welcome block draws, because the conversation holds turns. The chosen bot is `pb-two`, the one the send recorded as the last chatted with.
+- Expected: the screen opens on Chat with no picker, and the composer takes the keys at start-up, so its one row reads `❯   Message pb-two` and the status bar names `Enter send` and `Esc leave`. Once the transcript read lands, the transcript draws the conversation `▎ hi` and `● stub done`, and the pane title on the chat pane's first row names `pb-two` and `2 messages`, gaining the conversation's own title as `pb-two · hi · 2 messages` when the conversation list read lands, because the list read names the title a conversation takes from its first message. No welcome block draws, because the conversation holds turns. The chosen bot is `pb-two`, the one the send recorded as the last chatted with.
 - Expected: `Ctrl+D` twice leaves.
 
 ### Turn 8 -- the CLI reads the conversation the screen wrote
@@ -128,7 +128,7 @@ rm -rf "$W" && unset -f penv pbots pui
 - `exit=0` from both enables on turn 3.
 - The second visit names `pb-chat · 2 bots ready`, hints `Message pb-chat`, and opens no picker.
 - The pane title `choose a bot` while the picker is open, the picker's rows marked `pb-chat` then `pb-two`, and its note.
-- The working line, then `❯ hi` and `• stub done` with the pane title `pb-two · 2 messages`.
+- The working line, then `▎ hi` and `● stub done` with the pane title `pb-two · 2 messages`.
 - The third visit names `pb-two` in the pane title and the composer hint, draws the conversation, and opens no picker.
 - The CLI transcript read names `pb-two` and holds `hi` and `stub done`.
 
@@ -175,7 +175,7 @@ The three screen visits with their turns read off the screen, both enable lines 
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/context.rs` | The exit hint |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/chat.rs` | The key rows the turns press: `Alt+1`, `Esc`, `b`, `Down`, `Enter`, `h`, `i`, `Ctrl+D` |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/picker_row.rs` | The picker's bot rows and its note |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_title.rs` | The pane title that names the bot and the message count, and reads `choose a bot` while the picker is open, drawn on the pane's top rule |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_title.rs` | The pane title that names the bot and the message count, and reads `choose a bot` while the picker is open, drawn as plain text on the pane's first row, because the open chat pane draws no rule |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/composer.rs` | The hints `Enter to type` and `Message <bot>`, and no hint while a send is out |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/working_line.rs` | The working line drawn where the reply will sit |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs` | The marks a human turn and a reply open on |

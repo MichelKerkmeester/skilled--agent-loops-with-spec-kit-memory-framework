@@ -1,7 +1,7 @@
 ---
 title: "BOT-028 -- A parked chat run is answered with scope once and the resume replies"
 description: "This scenario proves that a chat run which parks a question appends a bot message carrying the item id, and that answering the item with `--scope once` queues one resume whose reply is appended to the same conversation."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-028 -- A parked chat run is answered with scope once and the resume replies
@@ -52,7 +52,7 @@ REPO_ROOT="$(git rev-parse --show-toplevel)"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots/pb-ask" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"

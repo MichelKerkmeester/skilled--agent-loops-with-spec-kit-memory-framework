@@ -1,7 +1,7 @@
 ---
 title: "BOT-180 -- A request that tries to redirect the bot runs and carries a warning on the request, the record and runs show"
 description: "This scenario proves that the injection scan at enqueue writes `injectionWarnings` on a request whose text tries to override the bot's instructions, refuses nothing, carries the list into the run record and prints it on the `runs show` warning line, while a clean request carries no warning."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-180 -- A request that tries to redirect the bot runs and carries a warning on the request, the record and runs show
@@ -53,7 +53,7 @@ BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 RT="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime"
 STUB_DIR="$RT/tests/fixtures/stub-executor"
 VARIANT="${VARIANT:-stub}"; echo "variant: $VARIANT"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"

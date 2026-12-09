@@ -1,7 +1,7 @@
 ---
 title: "BOT-187 -- The chat's working line names the step its run reached beside the seconds"
 description: "This scenario proves that while a chat send is out the working line reads the bot, the step its run reached, the seconds since the send and the stop key, that the step moves from working through starting, writing and finishing as the run's events arrive, that a run whose log carries no event word stays on working, and that no progress line reaches a notice or the transcript."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-187 -- The chat's working line names the step its run reached beside the seconds
@@ -58,7 +58,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots/pb-step" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q -b main && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"

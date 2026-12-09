@@ -1,7 +1,7 @@
 ---
 title: "BOT-021 -- A schedule installs held disabled and uninstalls cleanly"
 description: "This scenario validates the launchd installer for `BOT-021`. It focuses on a first install landing a linted job file that is held disabled, showing in status, and being removed by uninstall."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-021 -- A schedule installs held disabled and uninstalls cleanly
@@ -54,7 +54,7 @@ REPO_ROOT="$(git rev-parse --show-toplevel)"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots/pb-weekday" "$W/checkout/.skilled/bin" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"

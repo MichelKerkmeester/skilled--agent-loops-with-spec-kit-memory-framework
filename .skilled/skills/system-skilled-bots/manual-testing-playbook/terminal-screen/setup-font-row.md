@@ -1,7 +1,7 @@
 ---
 title: "BOT-189 -- The setup check names JetBrainsMono Nerd Font and offers its install only after a yes"
 description: "This scenario proves that bots setup --check --json carries a font row that passes when a JetBrainsMono Nerd Font file is in the home font folder, reads missing with the brew cask command otherwise, and that a setup without a TTY shows that command and installs nothing."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-189 -- The setup check names JetBrainsMono Nerd Font and offers its install only after a yes
@@ -12,7 +12,7 @@ This document is the execution contract for `BOT-189`. It names the world, the r
 
 ## 1. OVERVIEW
 
-The screen's own window opens in JetBrainsMono Nerd Font, so the setup check has a `font` row. The block makes a throwaway checkout and two throwaway homes: one with an empty file named like the Nerd Font in `Library/Fonts`, one without. It reads the row in each home, then runs `bots setup` with no TTY, which shows the commands a yes would run and stops before any change.
+A window `bots ui --terminal <name>` opens draws in JetBrainsMono Nerd Font, and `--nerd-font` in the current terminal needs a Nerd Font there, so the setup check has a `font` row. The block makes a throwaway checkout and two throwaway homes: one with an empty file named like the Nerd Font in `Library/Fonts`, one without. It reads the row in each home, then runs `bots setup` with no TTY, which shows the commands a yes would run and stops before any change.
 
 The scenario has one variant. It starts no bot and no executor, so the external executor that runs the block is the only one involved.
 
@@ -53,7 +53,7 @@ Run from the repository root in a POSIX shell, inside a detached tmux session st
 ```bash
 REPO_ROOT="$(git rev-parse --show-toplevel)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots" "$W/state" "$W/without/Library/Fonts" "$W/with/Library/Fonts"
 git -C "$W/checkout" init -q -b main
 printf '{"identity": "local/bots-playbook", "stateRoot": "%s", "skilledTree": "%s"}\n' "$W/state" "$REPO_ROOT" > "$W/checkout/bots/config.json"

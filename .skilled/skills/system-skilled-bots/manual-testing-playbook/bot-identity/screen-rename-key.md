@@ -1,7 +1,7 @@
 ---
 title: "BOT-175 -- The t key renames the conversation on screen and Esc cancels"
 description: "This scenario proves that `t` on the Chat tab opens a title prompt, that `Enter` renames the conversation through the CLI and the pane title follows, that `Esc` closes the prompt with nothing run, and that the key is listed on the status bar and in help."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-175 -- The t key renames the conversation on screen and Esc cancels
@@ -26,7 +26,7 @@ Renaming a session from the screen saves a trip to the CLI. If the prompt ran on
 - Real user request: `Let me rename this chat from the screen.`
 - Prompt: `Let me rename this chat from the screen.`
 - Expected execution process: build the world, send one CLI message, open the screen, rename, cancel a second rename, read the CLI list, exit, remove the world.
-- Expected signals: `t title` on the status bar, a `title:` prompt row, `Renamed to Release notes`, the pane title `helper · Release notes · 2 messages`, `title: Paste notes_` after a paste, the rule still on `helper` after a click on `hal`, and a list line ending `  Release notes`.
+- Expected signals: `t title` on the status bar, a `title:` prompt row, `Renamed to Release notes`, the pane title `helper · Release notes · 2 messages`, `title: Paste notes_` after a paste, the caption still on `helper` after a click on `hal`, and a list line ending `  Release notes`.
 - Desired user-visible outcome: the operator renames a session in place.
 - Pass/fail: PASS if the rename lands, the pane follows and the cancel runs nothing. FAIL if the rename does not land, the pane keeps the old title, or `Esc` renames.
 
@@ -60,7 +60,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
@@ -102,13 +102,13 @@ cd / && rm -rf "$W" && unset -f bot
 
 ### Turn 2 -- the prompt opens and renames
 
-- Action: press `Esc` and wait one second, press `t` and copy the row above the composer. Type `Release notes`, copy the row again, then press `Enter` and copy the status bar and the pane rule.
-- Expected: the row reads `title: _ · Enter rename · Esc cancel`, then `title: Release notes_ · Enter rename · Esc cancel`. After `Enter` the row is gone, the status bar reads `Renamed to Release notes`, and within a few seconds the pane rule reads `helper · Release notes · 2 messages`.
+- Action: press `Esc` and wait one second, press `t` and copy the row above the composer. Type `Release notes`, copy the row again, then press `Enter` and copy the status bar and the pane caption.
+- Expected: the row reads `title: _ · Enter rename · Esc cancel`, then `title: Release notes_ · Enter rename · Esc cancel`. After `Enter` the row is gone, the status bar reads `Renamed to Release notes`, and within a few seconds the pane caption reads `helper · Release notes · 2 messages`.
 
 ### Turn 3 -- Esc cancels
 
-- Action: press `t`, type `Nope`, press `Esc` and copy the pane rule.
-- Expected: the prompt row is gone and the rule still reads `helper · Release notes · 2 messages`.
+- Action: press `t`, type `Nope`, press `Esc` and copy the pane caption.
+- Expected: the prompt row is gone and the caption still reads `helper · Release notes · 2 messages`.
 
 ### Turn 4 -- a paste fills the prompt as one line
 
@@ -118,7 +118,7 @@ cd / && rm -rf "$W" && unset -f bot
 ### Turn 5 -- a click on another bot leaves the prompt on the conversation shown
 
 - Action: press `t` and type `Kept`. Find the cell where `hal` starts in the bots column on the last capture (1-based column and row), and click it with the terminal's own mouse bytes: a press then a release, `1b 5b 3c 30 3b <column digits> 3b <row digits> 4d` and the same with `6d`, each digit as its hex byte, so column 7 row 6 is `send-keys -H 1b 5b 3c 30 3b 37 3b 36 4d 1b 5b 3c 30 3b 37 3b 36 6d`. Copy the screen, then press `Esc`.
-- Expected: the pane rule still reads `helper · Release notes · 2 messages`, so the chat did not move to `hal`, and the prompt row still reads `title: Kept_ · Enter rename · Esc cancel`. After `Esc` nothing was renamed.
+- Expected: the pane caption still reads `helper · Release notes · 2 messages`, so the chat did not move to `hal`, and the prompt row still reads `title: Kept_ · Enter rename · Esc cancel`. After `Esc` nothing was renamed.
 
 ### Turn 6 -- the CLI agrees
 
@@ -135,7 +135,7 @@ cd / && rm -rf "$W" && unset -f bot
 
 ### Evidence
 
-Copy the status bar, the help rows, the prompt row at turns 2, 4 and 5, the toast, the pane rule after each turn and the CLI lists. Name the variant.
+Copy the status bar, the help rows, the prompt row at turns 2, 4 and 5, the toast, the pane caption after each turn and the CLI lists. Name the variant.
 
 ### Pass / Fail
 

@@ -1,7 +1,7 @@
 ---
 title: "BOT-151 -- bots status --json counts the questions waiting in other repositories without naming them"
 description: "This scenario validates run control and recovery for `BOT-151`. It focuses on `checkout.waitingElsewhere` in the status payload counting open items per other identity of the same state root."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-151 -- bots status --json counts the questions waiting in other repositories without naming them
@@ -54,7 +54,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 VARIANT="${VARIANT:-stub}"; echo "variant: $VARIANT"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"

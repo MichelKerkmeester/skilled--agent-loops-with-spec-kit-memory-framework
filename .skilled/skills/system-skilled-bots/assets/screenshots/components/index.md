@@ -1,21 +1,21 @@
 ---
 title: "Component reference"
-description: "The 35 visual parts of the bots-ui terminal screen, each with its file, its inputs, its gallery states and the style roles it reads."
+description: "The 36 visual parts of the bots-ui terminal screen, each with its file, its inputs, its gallery states and the style roles it reads."
 trigger_phrases:
   - "bots ui components"
   - "terminal component library"
   - "bots ui component pictures"
 importance_tier: "normal"
 contextType: "reference"
-version: 1.0.6.0
+version: 1.0.9.0
 ---
 
 # Component reference
 
-Head: ee7b61a69a7907975d7db5b3942695ffc45f3664
+Head: cd94e5bc204967c5d77d32fd937b7d72e6121be0
 font: JetBrainsMono Nerd Font 14, the fallbacks Menlo 14 and Apple Symbols 14, one cell line plus two pixels
 
-Every visual part of the screen is one file in the component folder, holding plain functions that read their look from the style sheet by role. The gallery draws every state of every part with `cargo test -q --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test gallery -- --nocapture`. Each picture is one component's gallery file rendered at the head above. A picture is not a proof, because a font differs by machine. The golden is the proof. No gallery entry is drawn on a phone grid, so every picture sits in `desktop/`. The gallery draws with the plain look, so no Nerd Font icon shows in these pictures. The terminal captures show the icons.
+Every visual part of the screen is one file in the component folder, holding plain functions that read their look from the style sheet by role. The gallery draws every state of every part with `BOTS_GALLERY_NERD_FONT=1 cargo test -q --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test gallery -- --nocapture`. Each picture is one component's gallery file, drawn from the screen code committed together with it. That code carries the `BOTS_GALLERY_NERD_FONT` option, which `tests/gallery.rs` lacks at `cd94e5bc204`, and screen code `cd94e5bc204` does not hold, so a checkout of `cd94e5bc204` or older cannot redraw them. Six pictures show that code: `health-page.png` draws a part `cd94e5bc204` has no file for, `activity-row.png` and `pane-frame.png` show a working row counting how long its run has worked where `cd94e5bc204` drew `now`, `help-panel.png` lists the `Alt+S` health key, and `palette-panel.png` and `palette-confirm.png` count 17 menu entries, that key among them, where `cd94e5bc204` counted 16. All 36 were redrawn together in one gallery run from that screen code. `health-page.png` is new. Of the 35 published before, eight changed bytes and were replaced: the five above besides `health-page.png`, and `chat-status.png`, `composer.png` and `welcome.png`, which earlier in the same change gained their icons. The other 27 came out byte-identical. To redraw them, check out the commit that adds these pictures or any later one. Each gallery `.ans` file became its picture through `render.py <in.ans> <out.png>`, the 14-point renderer of the capture harness copy kept in this change's spec folder (`specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/scratch/capture/render.py`). Its cell is 8 by 22 pixels, so the 80-column composer gallery, 35 rows tall, is 640 by 770. The terminal shots use `render_wide.py` beside it instead. A picture is not a proof, because a font differs by machine. The golden is the proof. No gallery entry is drawn on a phone grid, so every picture sits in `desktop/`. The variable turns the Nerd Font icons on the way `--nerd-font` does for the screen, so the bot icon in `composer`, `pane_frame` and `welcome` and the branch icon in `chat_status` show. Without the variable the gallery draws with the plain look and no icon.
 
 Inputs are the arguments besides the area, the look and the width.
 
@@ -56,3 +56,4 @@ Inputs are the arguments besides the area, the look and the width.
 | 33 | theme_list | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/theme_list.rs` | state | four themes, mono alone (2) | pane_title, row, row_selected, focus_mark | [theme-list.png](./desktop/theme-list.png) |
 | 34 | welcome | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/welcome.rs` | state, form, width | ready, loading, refused, no bot, folded (5) | row, row_meta, row_selected | [welcome.png](./desktop/welcome.png) |
 | 35 | chat_status | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/chat_status.rs` | state, width | wide, narrow, no branch (3) | hint, mark_needs_you, the branch icon | [chat-status.png](./desktop/chat-status.png) |
+| 36 | health_page | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/health_page.rs` | state | blocks, calm (2) | panel, pane_title, row, row_selected, flag_failed, hint, separator | [health-page.png](./desktop/health-page.png) |

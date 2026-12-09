@@ -1,7 +1,7 @@
 ---
 title: "BOT-018 -- An event queued twice runs once when the queue drains"
 description: "This scenario validates the request queue for `BOT-018`. It focuses on a repeated event staying one request and the drain running that request once and emptying the watched folder."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-018 -- An event queued twice runs once when the queue drains
@@ -54,7 +54,7 @@ REPO_ROOT="$(git rev-parse --show-toplevel)"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots/pb-queue" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"

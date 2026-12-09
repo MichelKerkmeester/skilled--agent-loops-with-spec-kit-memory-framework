@@ -1,7 +1,7 @@
 ---
 title: "BOT-162 -- A long first message is cut to a short title and a secret never becomes one"
 description: "This scenario proves that a long first message lists as a title of at most 60 characters ending in an ellipsis, that a conversation whose first message holds a value later stored in the vault lists no title, and that a rename holding that value is refused `title-secret`. It also proves the chat loop's opening line shows no such title, and that a list with an unreadable vault answers with every title withheld."
-version: 1.1.1.0
+version: 1.1.2.0
 ---
 
 # BOT-162 -- A long first message is cut to a short title and a secret never becomes one
@@ -58,7 +58,7 @@ RT="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime"
 STUB_DIR="$RT/tests/fixtures/stub-executor"
 CHECKER="$REPO_ROOT/.skilled/skills/system-skilled-bots/scripts/bot-check.cjs"
 VARIANT="${VARIANT:-stub}"; echo "variant: $VARIANT"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"

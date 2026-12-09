@@ -1,7 +1,7 @@
 ---
 title: "BOT-070 -- The status bar, the bell and the terminal title"
 description: "This scenario proves that the terminal title reads `bots` on launch and `! 1 waiting - bots` once one item waits on an answer, that a chat send that finishes draws `✓ pb-chat done` at the status bar's right end for about five seconds, that a double-click copy draws `Copied <n> characters with <tool>` for about three, that a first `Ctrl+C` draws `Second Ctrl+C quits` for one to two seconds, that a parked ask counts as `2 Inbox (1)` in the tab strip, with no count repeated on the status bar, and raises one `bots: pb-release asks: Ship the release notes now or wait for review?` notification under `--bell`, and that exit puts the old title back."
-version: 1.1.1.0
+version: 1.1.2.0
 ---
 
 # BOT-070 -- The status bar, the bell and the terminal title
@@ -48,6 +48,8 @@ The status bar is the one line every tab shares, so a signal that never draws th
 
 > **The bell depends on the terminal.** Under `--bell` a new waiting item posts one OSC 9 notification on iTerm2, WezTerm and Ghostty and rings the plain bell on any other terminal. Both are the documented behaviour, so Turn 4 passes either way and names which one the operator's terminal took.
 
+> **The bell waits for the screen to lose focus.** The screen asks its terminal to report focus. A terminal that reports it gets the notification or the bell only while the screen's window or pane is not the focused one, so run the second shell in another window or pane and keep it in front until the notice shows. A terminal that never reports focus, such as tmux with `focus-events off`, rings as before whatever has focus.
+
 ### Commands
 
 Run from the repository root in a POSIX shell. One block, six turns: the block builds the binary and the world once, opens the screen, and reads the conversation and the inbox once the screen has exited. The second block removes the world.
@@ -63,7 +65,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots/pb-chat" "$W/checkout/bots/pb-release" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
@@ -119,7 +121,7 @@ rm -rf "$W"
 
 ### Turn 4 -- the ask raises the count, the title and one bell
 
-- Action: keep the screen open on the Chat tab, and run the line of step 3 in a second shell with `W` set to the world path step 1 printed. Read the second shell's output, then wait one poll, up to ten seconds, and look at the screen.
+- Action: keep the screen open on the Chat tab, and run the line of step 3 in a second shell in another window or pane, with `W` set to the world path step 1 printed. Keep that shell in front until the notification shows. Read the second shell's output, then wait one poll, up to ten seconds, and look at the screen.
 - Expected: the second shell's last stderr line reads `bots: answer it with: bots answer <item id> <text>`, naming the parked item's own id, and the line prints `exit=5`, the code for a run parked on a decision.
 - Expected: the status bar names no count and no notice, because the tab strip counts what waits and the Activity pane's title counts it again on the Activity tab.
 - Expected: the tab strip's inbox tab reads `2 Inbox (1)`, the count of open items in brackets after the label.
@@ -171,6 +173,7 @@ Copy the launch frame with its title reading `bots`. Copy the status bar with `�
 8. The screen opens on `Too small · Ctrl+D exit`: the terminal is under 24 columns or 8 rows. Resize and relaunch.
 9. The ask exits 4 with `bot-unknown`: the `pb-release` bot was not written or not committed. Rerun step 1 and check the two `BOT.md` files before the commit line runs.
 10. The second `Ctrl+D` leaves the screen open: the two presses were more than two seconds apart, so the hint had gone and the press armed it again. Press again inside the window.
+11. No bell and no notification although the count rose: the screen's window had the focus when the read landed, and a terminal that reports focus is not rung while the operator looks at the screen. Send the ask again from a second shell kept in front, or read `ring` in `app.rs`.
 
 ---
 

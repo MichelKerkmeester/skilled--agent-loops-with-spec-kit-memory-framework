@@ -1,7 +1,7 @@
 ---
 title: "BOT-129 -- The screen follows a light or dark switch of the terminal while keys pass through whole"
 description: "This scenario proves that under the system theme the screen reads its keys through a pseudo-terminal interposer, turns on mode-2031 colour-scheme reports, redraws for a light or dark report at once, keeps every key and paste typed around a report whole, a report split across writes included, turns the reports off on exit, ignores reports under --theme and never asks the terminal again when it sends none."
-version: 1.2.0.0
+version: 1.2.1.0
 ---
 
 # BOT-129 -- The screen follows a light or dark switch of the terminal while keys pass through whole
@@ -60,7 +60,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"

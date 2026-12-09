@@ -1,7 +1,7 @@
 ---
 title: "BOT-047 -- Status prints the branch and the worktree the last run recorded"
 description: "This scenario proves that `bots status` prints `branch <name>` for a run that recorded a branch and `worktree <path>` for a run that recorded a tree, that `bots status --json` carries `lastRun.branch` and `lastRun.worktreePath` as a string or null, and that a row whose last run recorded neither prints neither."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-047 -- Status prints the branch and the worktree the last run recorded
@@ -52,7 +52,7 @@ REPO_ROOT="$(git rev-parse --show-toplevel)"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots/pb-shared" "$W/checkout/bots/pb-tree" "$W/checkout/bots/pb-idle" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/trees"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"

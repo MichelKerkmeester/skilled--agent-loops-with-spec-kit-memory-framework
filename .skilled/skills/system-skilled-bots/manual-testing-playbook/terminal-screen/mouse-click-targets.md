@@ -1,7 +1,7 @@
 ---
 title: "BOT-072 -- Every mouse click target answers where the pointer names it"
 description: "This scenario proves that a left click runs the target the pointer names: a status bar key hint runs its key, a menu entry runs as Enter does and a verb opens its confirm line, a theme row walks the cursor and keeps the theme, a picker row picks its bot, each welcome key line runs its key's action, a composer cell focuses at rest and places the caret while typing, a send that waits draws its notice with no failed mark and no key, so a click on that row sends nothing, a refused send draws its notice with the failed mark and its key, so a click on that key sends the kept line again, the transcript markers jump to the ends they name, a tab's label selects the tab, an Inbox row selects its item, an answer panel row answers as Enter would and closes the item, and a group heading, a blank row and a row click with a panel open name nothing."
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # BOT-072 -- Every mouse click target answers where the pointer names it
@@ -32,7 +32,7 @@ The notice row and the markers are the cases where a click lands on a row of tex
 - Real user request: `Show me every thing a mouse click does on the bot screen, and the clicks that do nothing.`
 - Prompt: `Show me every thing a mouse click does on the bot screen, and the clicks that do nothing.`
 - Expected execution process: build the release binary, build the throwaway world with two bots, park one item, open the screen at 90x30, work the picker, the welcome lines, the composer cells, the help and the menu, the tab word and label, the Inbox row and its negatives, the answer panel's choice row, the menu entry and the status bar hint, the theme row, the transcript markers at 90x11, the waiting notice's row and the refused notice's key, leave with `Ctrl+D` twice, then read the inbox and the transcript.
-- Expected signals: the picker click picks its bot and closes the picker; the `type + Enter`, `?` and `Esc /` clicks focus the composer, open help and open the menu; the tab word and the tab label select their tabs; the composer cell focuses at rest and places the caret while typing, so `hi` with a click and an `X` reads `hXi`; the heading and the blank row select nothing and a menu-open row click changes nothing; the answer click lands `wait for review` and closes the item, so the pane draws the answered row with the word `answered` at its end under the heading `Closed 1`, the Inbox tab drops its count, and the item leaves the pane on the next inbox read, which the block's `--all` read names answered; the menu entry click opens `confirm  Send bots pause -- pb-chat? Nothing is sent before Enter or y.`; the `Esc close` click closes the menu; the theme click keeps `Dark`; the marker clicks jump to the top of the transcript, where nothing stands above the window, so its top two rows are blank and the jump marker counts the one reply still below it, and back to the newest turn; the waiting notice draws with no failed mark and no key, so a click on its row sends nothing. The refused notice reads `✗ bots: bot-unknown: pb-gone · Enter send again`, whose key click sends the kept line into the same refusal with no turn appended and the draft kept, while at rest the key reads `Enter type` and its click focuses the composer.
+- Expected signals: the picker click picks its bot and closes the picker. The `type + Enter`, `?` and `Esc /` clicks focus the composer, open help and open the menu. The tab word and the tab label select their tabs. The composer cell focuses at rest and places the caret while typing, so `hi` with a click and an `X` reads `hXi`. The heading and the blank row select nothing and a menu-open row click changes nothing. The answer click lands `wait for review` and closes the item, so the pane draws the answered row with the word `answered` at its end under the heading `Closed 1`, the Inbox tab drops its count, and the item leaves the pane on the next inbox read, which the block's `--all` read names answered. The menu entry click opens `confirm  Send bots pause -- pb-chat? Nothing is sent before Enter or y.`. The `Esc close` click closes the menu. The theme click keeps `Dark`. The marker clicks jump to the top of the transcript, where nothing stands above the window, so its top two rows are blank and the jump marker counts the one reply still below it, and back to the newest turn. The waiting notice draws with no failed mark and no key, so a click on its row sends nothing. The refused notice reads `✗ bots: bot-unknown: pb-gone · Enter sends it again`, whose key click sends the kept line into the same refusal with no turn appended and the draft kept, while at rest the key reads `Enter type` and its click focuses the composer.
 - Desired user-visible outcome: the operator sees the pointer act on every target the screen draws, and knows the three cells that only look clickable.
 - Pass/fail: PASS if every named click does what its turn expects and the three no-op clicks change nothing. FAIL if a click acts on the wrong target, a no-op click selects a row or closes a panel, the theme click keeps nothing, a marker jumps to the wrong end or counts a message the window draws, or the top of the transcript draws an earlier count of zero, the waiting notice carries a failed mark or a key, a click on it sends the draft, the refused notice carries no failed mark or no key, its key click appends a turn or sends nothing, the answered row draws without `answered` at its end, or the item reads open after the answer.
 
@@ -62,7 +62,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
@@ -122,15 +122,15 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 1 -- the screen opens on the parked conversation
 
 - Action: with the terminal at 90 columns by 30 rows, run the block. When the first reads have landed, read the Chat pane.
-- Expected: the park printed `exit=5`. The screen opens on the Chat tab with `pb-ask` chosen, because the park was the last chat this checkout recorded: the title on the pane's rule reads `pb-ask · Ask a question. · 2 messages`, with the conversation's own title between the bot and the count, the tab strip reads `1 Activity`, `2 Inbox (1)`, `3 Routines`, `4 Chat` with `4 Chat` active and its right end reads the age of the read as `read 0s ago`, and the composer's row reads `❯   Message pb-ask`, because the composer takes the keys at start-up.
-- Expected: the transcript draws the operator's turn `❯ Ask a question.` with its facts line under it, then the park's reply turn `• needs you: Ship the release notes now or wait for review? (item <item id>)`, wrapped to the pane's width, with its own facts line under it.
+- Expected: the park printed `exit=5`. The screen opens on the Chat tab with `pb-ask` chosen, because the park was the last chat this checkout recorded: the caption on the pane's first row reads `pb-ask · Ask a question. · 2 messages`, with the conversation's own title between the bot and the count, the tab strip reads `1 Activity`, `2 Inbox (1)`, `3 Routines`, `4 Chat` with `4 Chat` active and its right end reads the age of the read as `read 0s ago`, and the composer's row reads `❯   Message pb-ask`, because the composer takes the keys at start-up.
+- Expected: the transcript draws the operator's turn `▎ Ask a question.` with its facts line under it, then the park's reply turn `● needs you: Ship the release notes now or wait for review? (item <item id>)`, wrapped to the pane's width, with its own facts line under it.
 
 ### Turn 2 -- a picker row picks the bot it names
 
 - Action: press `Esc` (the composer gives up the keys and its row reads `❯ Enter to type`), then press `b`.
 - Expected: the pane draws `choose a bot`, the bot rows `❯ pb-ask` and `  pb-chat`, and the note `The bot you pick is the default bot of its own conversation.` stands under them.
 - Action: click the `pb-chat` row.
-- Expected: the picker closes and pb-chat is chosen, because the click picks the row as `Enter` does: once the transcript read has landed, the title on the pane's rule reads `pb-chat · 0 messages`, the welcome block names `pb-chat · 2 bots ready` with `No run yet` under it, and the composer's row reads `❯ Enter to type`.
+- Expected: the picker closes and pb-chat is chosen, because the click picks the row as `Enter` does: once the transcript read has landed, the caption on the pane's first row reads `pb-chat · 0 messages`, the welcome block names `pb-chat · 2 bots ready` with `No run yet` under it, and the composer's row reads `❯ Enter to type`.
 
 ### Turn 3 -- the welcome's `type + Enter` line focuses the composer
 
@@ -205,7 +205,7 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 13 -- a tab's label selects its tab
 
 - Action: click the `4 Chat` label in the tab strip.
-- Expected: the tab strip marks `4 Chat` active, as its `Alt+4` key does, and the Chat pane returns with pb-chat chosen: the welcome block, the title on the pane's rule reading `pb-chat · 0 messages`, and the composer at rest reading `❯ Enter to type`.
+- Expected: the tab strip marks `4 Chat` active, as its `Alt+4` key does, and the Chat pane returns with pb-chat chosen: the welcome block, the caption on the pane's first row reading `pb-chat · 0 messages`, and the composer at rest reading `❯ Enter to type`.
 
 ### Turn 14 -- a menu entry runs as `Enter` and a verb opens its confirm line
 
@@ -233,22 +233,22 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 17 -- the transcript markers jump to the ends they name
 
 - Action: press `b`, click the `pb-ask` row, then resize the terminal window to 90 columns by 11 rows; under tmux, run `tmux resize-window -x 90 -y 11`.
-- Expected: the click returns the screen to the parked conversation at 30 rows, with the title on the pane's rule reading `pb-ask · Ask a question. · 2 messages` and the two messages drawn. The resize to 11 rows leaves 7 text rows inside the pane: five for the transcript, the blank row that sets it off from the composer, and the seventh for the composer, so the transcript's lines outgrow the window that is left. The window holds the newest turn's lines with `↑ 1 earlier message · PgUp · Ask a question.` at its top, the marker naming the newest operator line it hides, and the composer draws no rule, because 7 text rows leave it one bare row.
-- Action: click the `↑ 1 earlier message · PgUp · Ask a question.` marker.
-- Expected: the window jumps to the top of the transcript, where nothing stands above it. Its top two rows are blank and `❯ Ask a question.` draws on the third with its facts line under it. `↓ 1 newer message · Jump to bottom · End` holds the last of the five rows, the count naming the reply whose first line still sits below the window.
+- Expected: the click returns the screen to the parked conversation at 30 rows, with the caption on the pane's first row reading `pb-ask · Ask a question. · 2 messages` and the two messages drawn. The resize to 11 rows leaves 7 text rows inside the pane: five for the transcript, the blank row that sets it off from the composer, and the seventh for the composer, so the transcript's lines outgrow the window that is left. The window holds the newest turn's lines with `↑ 3 lines above · PgUp · Ask a question.` at its top, the marker counting the operator's turn, its facts line and the blank row under them, and naming the newest operator line it hides, and the composer draws no frame, because 7 text rows leave it one bare row.
+- Action: click the `↑ 3 lines above · PgUp · Ask a question.` marker.
+- Expected: the window jumps to the top of the transcript, where nothing stands above it. Its top two rows are blank and `▎ Ask a question.` draws on the third with its facts line under it. `↓ 1 newer message · Jump to bottom · End` holds the last of the five rows, the count naming the reply whose first line still sits below the window.
 - Action: click the `↓ 1 newer message · Jump to bottom · End` marker.
-- Expected: the window returns to the newest turn, `↑ 1 earlier message · PgUp · Ask a question.` draws at the top again, and no jump marker stands under the newest turn's three lines, because the whole of it is in the window.
+- Expected: the window returns to the newest turn, `↑ 3 lines above · PgUp · Ask a question.` draws at the top again, and no jump marker stands under the newest turn's three lines, because the whole of it is in the window.
 
 ### Turn 18 -- a waiting send empties the draft and draws a plain notice
 
 - Action: resize the terminal back to 90 columns by 30 rows, press `Enter` to focus the composer (the held draft draws again, reading `❯ hXi`), then press `Enter`.
-- Expected: the send waits instead of running, because the item turn 12 answered left a resume request that waits for a drain, so `bots chat` saves the line, queues it, defers it and prints `bots: pb-ask is finishing an answered question first; your message waits and runs after it`. The transcript gains the operator's turn `❯ hXi` with the facts line `<account> → pb-ask · now · no reply yet` under it, and no reply turn, because the message waits in the queue. The title counts `pb-ask · Ask a question. · 3 messages`, the draft empties so the composer's row reads `❯   Message pb-ask`, and the notice row directly above the composer's top rule draws the CLI's own sentence with no failed mark and no key, reading `bots: pb-ask is finishing an answered question first; your message waits and runs a…`.
+- Expected: the send waits instead of running, because the item turn 12 answered left a resume request that waits for a drain, so `bots chat` saves the line, queues it, defers it and prints `bots: pb-ask is finishing an answered question first; your message waits and runs after it`. The transcript gains the operator's turn `▎ hXi` with the facts line `<account> → pb-ask · now · no reply yet` under it, and no reply turn, because the message waits in the queue. The title counts `pb-ask · Ask a question. · 3 messages`, the draft empties so the composer's row reads `❯   Message pb-ask`, and the notice row directly above the composer's top rule draws the CLI's own sentence with no failed mark and no key, reading `bots: pb-ask is finishing an answered question first; your message waits and runs a…`.
 - Action: click the notice row.
 - Expected: the row names no key, so the click sends nothing: no turn is added, the title keeps `pb-ask · Ask a question. · 3 messages`, the draft stays empty, and the composer's row still reads `❯   Message pb-ask`.
 - Action: type `again`.
 - Expected: the composer's row draws `❯ again`, and the notice row keeps its sentence with no failed mark and no key, still reading `bots: pb-ask is finishing an answered question first; your message waits and runs a…`.
 - Action: press `Enter`.
-- Expected: `again` is saved and queued the same way: the title counts `pb-ask · Ask a question. · 4 messages`, the transcript gains `❯ again` with the facts line `<account> → pb-ask · now · no reply yet` under it, the draft empties so the composer's row reads `❯   Message pb-ask`, and the notice row keeps its sentence with no failed mark and no key.
+- Expected: `again` is saved and queued the same way: the title counts `pb-ask · Ask a question. · 4 messages`, the transcript gains `▎ again` with the facts line `<account> → pb-ask · now · no reply yet` under it, the draft empties so the composer's row reads `❯   Message pb-ask`, and the notice row keeps its sentence with no failed mark and no key.
 - Action: press `Esc`.
 - Expected: the composer is at rest and its row reads `❯ Enter to type`, and the notice row keeps its sentence with no failed mark and no key, reading `bots: pb-ask is finishing an answered question first; your message waits and runs a…`.
 
@@ -257,13 +257,13 @@ rm -rf "$W" && unset -f penv pbots pui
 - Action: press `Enter` to focus the composer, type `@pb-gone hi`, then press `Enter`.
 - Expected: the `@` opens the file list above the composer and the space after the address closes it, so the composer's row reads `❯ @pb-gone hi` before the send, while the notice row still draws the waiting sentence with no failed mark and no key.
 - Expected: the runtime refuses the send as `bot-unknown`, because no bot named `pb-gone` is in this repository, and it writes nothing: the transcript gains no turn, the title keeps `pb-ask · Ask a question. · 4 messages`, and the draft keeps the line, so the composer's row still reads `❯ @pb-gone hi`.
-- Expected: the notice row directly above the composer's top rule draws the refusal in place of the waiting sentence, reading `✗ bots: bot-unknown: pb-gone · Enter send again`, with the failed mark at its start and the key at its end.
-- Action: click the `Enter send again` words on the notice row.
-- Expected: the click runs the key the label names, so the kept line is sent again and refused the same way: the notice row draws the same sentence with the same failed mark and the same `Enter send again` key, the title keeps `pb-ask · Ask a question. · 4 messages`, and the composer's row still reads `❯ @pb-gone hi`.
+- Expected: the notice row directly above the composer's top rule draws the refusal in place of the waiting sentence, reading `✗ bots: bot-unknown: pb-gone · Enter sends it again`, with the failed mark at its start and the key at its end.
+- Action: click the `Enter sends it again` words on the notice row.
+- Expected: the click runs the key the label names, so the kept line is sent again and refused the same way: the notice row draws the same sentence with the same failed mark and the same `Enter sends it again` key, the title keeps `pb-ask · Ask a question. · 4 messages`, and the composer's row still reads `❯ @pb-gone hi`.
 - Action: press `Esc`.
 - Expected: the composer is at rest and its row reads `❯ Enter to type`, and the notice row keeps its sentence and its key, reading `✗ bots: bot-unknown: pb-gone · Enter type`.
 - Action: click the `Enter type` words on the notice row.
-- Expected: the click runs `Enter` at rest, so the composer takes the keys and the kept line draws again in its row as `❯ @pb-gone hi`. The notice row keeps its sentence and its failed mark, and its key follows the mode the composer is in, so it now reads `✗ bots: bot-unknown: pb-gone · Enter send again`.
+- Expected: the click runs `Enter` at rest, so the composer takes the keys and the kept line draws again in its row as `❯ @pb-gone hi`. The notice row keeps its sentence and its failed mark, and its key follows the mode the composer is in, so it now reads `✗ bots: bot-unknown: pb-gone · Enter sends it again`.
 
 ### Turn 20 -- the screen leaves and the reads name what the clicks changed
 
@@ -281,7 +281,7 @@ rm -rf "$W" && unset -f penv pbots pui
 - The answer panel's click lands `wait for review`: the panel closes, the answered row draws `❯   Ship the release notes now or wait for review?` with the word `answered` at its end under the heading `Closed 1`, the Inbox tab drops its count, the item leaves the pane on the next inbox read, and the JSON inbox reads the item `answered` with the scope `once`.
 - The menu entry click opens `confirm  Send bots pause -- pb-chat? Nothing is sent before Enter or y.` and sends nothing; the `Esc close` click closes the menu; the theme click keeps `Dark`.
 - The marker clicks jump to the transcript's top, where nothing stands above the window, so its top two rows are blank and the jump marker counts the one reply still below it, and back to the newest turn, and the waiting notice draws with no failed mark and no key, so a click on its row sends nothing.
-- The refused send's notice reads `✗ bots: bot-unknown: pb-gone · Enter send again`, and its key's click sends the kept line into the same refusal with no turn appended and the draft kept, while at rest the key reads `Enter type` and its click focuses the composer.
+- The refused send's notice reads `✗ bots: bot-unknown: pb-gone · Enter sends it again`, and its key's click sends the kept line into the same refusal with no turn appended and the draft kept, while at rest the key reads `Enter type` and its click focuses the composer.
 
 ### Evidence
 

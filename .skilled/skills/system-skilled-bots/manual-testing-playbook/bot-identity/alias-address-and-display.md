@@ -1,7 +1,7 @@
 ---
 title: "BOT-163 -- An alias addresses a bot like its id and is shown in its replies"
 description: "This scenario proves that `@<alias>` in a chat message routes to the bot that carries the alias, that `bots chat <alias>` takes the alias as the positional bot, that the reply and the working notice show the alias, and that the run record keeps the bot id."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-163 -- An alias addresses a bot like its id and is shown in its replies
@@ -58,7 +58,7 @@ RT="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime"
 STUB_DIR="$RT/tests/fixtures/stub-executor"
 CHECKER="$REPO_ROOT/.skilled/skills/system-skilled-bots/scripts/bot-check.cjs"
 VARIANT="${VARIANT:-stub}"; echo "variant: $VARIANT"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"

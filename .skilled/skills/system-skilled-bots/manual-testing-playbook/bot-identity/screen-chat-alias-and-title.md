@@ -1,7 +1,7 @@
 ---
 title: "BOT-172 -- The Chat pane names its bot by alias and its conversation by title"
 description: "This scenario proves that the Chat pane's title reads the bot's alias and the conversation's title, that the turns and the composer name the alias, and that the Chat fields keep the id beside it."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-172 -- The Chat pane names its bot by alias and its conversation by title
@@ -26,7 +26,7 @@ The pane title is the line that says which bot and which session the operator is
 - Real user request: `Show which bot and which session I am in at the top of the chat.`
 - Prompt: `Show which bot and which session I am in at the top of the chat.`
 - Expected execution process: build the world, send one CLI message, open the screen, read the pane title, the turns, the composer and the fields, exit, remove the world.
-- Expected signals: the pane title `helper · Plan the release notes for Friday · 2 messages`, a bot turn line starting `helper ·`, a composer rule naming `helper`, and fields `title` and `default bot  helper (pb-chat)`.
+- Expected signals: the pane title `helper · Plan the release notes for Friday · 2 messages`, a bot turn line starting `helper ·`, a composer top edge naming `helper`, and fields `title` and `default bot  helper (pb-chat)`.
 - Desired user-visible outcome: the operator reads both names at the top of the pane.
 - Pass/fail: PASS if the title, the turns, the composer and the fields hold. FAIL if any names `pb-chat` alone or the title is missing.
 
@@ -60,7 +60,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
@@ -97,13 +97,13 @@ cd / && rm -rf "$W" && unset -f bot
 
 ### Turn 1 -- the pane title names both
 
-- Action: open the screen at 140 columns by 30 rows. It opens on the Chat tab with `pb-chat`, the bot last chatted with. Copy the pane's top rule.
-- Expected: the rule's title reads `helper · Plan the release notes for Friday · 2 messages`.
+- Action: open the screen at 140 columns by 30 rows. It opens on the Chat tab with `pb-chat`, the bot last chatted with. Copy the pane's first row.
+- Expected: the pane's caption reads `helper · Plan the release notes for Friday · 2 messages`.
 
 ### Turn 2 -- the turns and the composer name the alias
 
 - Action: copy the transcript and the composer.
-- Expected: the human turn's facts line ends `→ helper`, the bot turn's facts line starts `helper ·`, and the composer's top rule names `helper`. No line names `pb-chat`.
+- Expected: the human turn's facts line reads `<account> → helper · <age>`, naming the bot by its shown name after the arrow (the line fits whole at 140 columns, so its age stays at the end), the bot turn's facts line starts `helper ·`, and the top edge of the composer's frame names `helper`. No line names `pb-chat`.
 
 ### Turn 3 -- the fields keep the id
 

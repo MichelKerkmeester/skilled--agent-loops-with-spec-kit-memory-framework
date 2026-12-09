@@ -1,7 +1,7 @@
 ---
 title: "BOT-050 -- The memory file refuses a sixty-first entry, a long text and an unsafe bot id"
 description: "This scenario proves that an append past 60 entries or 3,600 bytes is refused `memory-full` with exit 4 and leaves the file byte for byte unchanged, that a text over 400 characters is refused `memory-entry-too-long` with exit 2 before any file is read, that both files are created owner-only, and that a bot id which is not a safe segment is refused by name."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-050 -- The memory file refuses a sixty-first entry, a long text and an unsafe bot id
@@ -54,7 +54,7 @@ REPO_ROOT="$(git rev-parse --show-toplevel)"
 NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots/pb-ask" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"

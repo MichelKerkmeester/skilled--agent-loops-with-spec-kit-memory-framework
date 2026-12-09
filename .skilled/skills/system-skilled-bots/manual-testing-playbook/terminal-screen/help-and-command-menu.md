@@ -1,7 +1,7 @@
 ---
 title: "BOT-065 -- The help panel lists the tab you are on and the command menu runs nothing until a confirm line is confirmed"
 description: "This scenario proves that `?` outside typing opens a key panel whose rows are the bound keys of the Chat tab and, after `Alt+1`, of the Activity tab, that PgDn pages it and `?`, Esc or Ctrl+C closes it, that `/` and Ctrl+P open a `Commands` panel with a filter line, an entry count, arrow moves and a filter that narrows the list, that a verb entry draws its confirm line and Esc cancels it without running the verb, and that Ctrl+C draws `Second Ctrl+C quits` before a second press leaves."
-version: 1.0.3.1
+version: 1.0.3.2
 ---
 
 # BOT-065 -- The help panel lists the tab you are on and the command menu runs nothing until a confirm line is confirmed
@@ -26,9 +26,9 @@ The help panel is the only place several keys are written down at all: `Ctrl+L r
 - Real user request: `Show me the bots screen's help panel and command menu: the key list ? opens on the Chat tab and on the Activity tab, the menu / and Ctrl+P open with its filter and arrows, Esc cancelling a verb's confirm line before it runs, and Ctrl+C asking once before it quits.`
 - Prompt: `Show me the bots screen's help panel and command menu: the key list ? opens on the Chat tab and on the Activity tab, the menu / and Ctrl+P open with its filter and arrows, Esc cancelling a verb's confirm line before it runs, and Ctrl+C asking once before it quits.`
 - Expected execution process: build the release binary, build the throwaway world, open the screen at 100x30, then press Esc and `?`, PgDn, `?`, Esc and Ctrl+C in the panel, `Alt+1` and `?`, Esc and `Alt+4`, `/`, Down and Up, `p a u`, Enter, Esc twice, Ctrl+P, Esc, and Ctrl+C, `q`, Ctrl+C twice, then read the world.
-- Expected signals: the Chat key list opening on ` Alt+1..4 tabs` with no title row above it, its Chat-only rows `Enter type`, `b bot`, `Home End jump` and `Ctrl+P commands`, the `Typing a message`, `Choosing a bot` and `Command menu` headings reached by paging, the Activity list holding ` ↑↓ select` and ` Enter open` and no Chat row, ` Commands` with `1 of 21` and the filter line ` /`, the same menu on Ctrl+P, the filter line ` /pau` with `1 of 1`, the line ` confirm  Send bots pause -- pb-chat? Nothing is sent before Enter or y.`, its removal on Esc with the menu still open, `Second Ctrl+C quits` at the status bar's right end once, and `screen exit=0` with no pause switch file and an empty `"messages"` array.
-- Desired user-visible outcome: the operator sees the key list name the tab they are on, the menu list the twenty-one Chat tab commands behind a title and a filter line, a verb ask before it acts, and the exit ask before it leaves.
-- Pass/fail: PASS if every named string appears in the turn named for it, the panel lists the Chat rows on the Chat tab and the list rows on the Activity tab, PgDn moves the list, `?`, Esc and Ctrl+C each close it, the menu carries ` Commands` and `1 of 21`, Down and Up move the mark, `p a u` narrows the list to `1 of 1`, Enter draws the confirm line, Esc removes it and leaves the menu open, a second Esc closes it, Ctrl+P opens the same menu, one Ctrl+C draws `Second Ctrl+C quits` and `q` clears it, the second Ctrl+C pair closes the screen, and the world holds no pause switch and no message. FAIL if the panel names another tab's keys or draws a title row, a close key leaves it open, a menu count, filter line or entry row differs from the twenty-one the source builds, Enter runs the verb without its confirm line, Esc closes the menu instead of the confirm line, Ctrl+C quits on the first press, or the world holds a pause switch or a message.
+- Expected signals: the Chat key list opening on ` Alt+1..4 tabs` with no title row above it, its Chat-only rows `Enter type`, `b bot`, `Home End jump` and `Ctrl+P commands`, the `Typing a message`, `Choosing a bot` and `Command menu` headings reached by paging, the Activity list holding ` ↑↓ select` and ` Enter open` and no Chat row, ` Commands` with `1 of 22` and the filter line ` /`, the same menu on Ctrl+P, the filter line ` /pau` with `1 of 1`, the line ` confirm  Send bots pause -- pb-chat? Nothing is sent before Enter or y.`, its removal on Esc with the menu still open, `Second Ctrl+C quits` at the status bar's right end once, and `screen exit=0` with no pause switch file and an empty `"messages"` array.
+- Desired user-visible outcome: the operator sees the key list name the tab they are on, the menu list the twenty-two Chat tab commands behind a title and a filter line, a verb ask before it acts, and the exit ask before it leaves.
+- Pass/fail: PASS if every named string appears in the turn named for it, the panel lists the Chat rows on the Chat tab and the list rows on the Activity tab, PgDn moves the list, `?`, Esc and Ctrl+C each close it, the menu carries ` Commands` and `1 of 22`, Down and Up move the mark, `p a u` narrows the list to `1 of 1`, Enter draws the confirm line, Esc removes it and leaves the menu open, a second Esc closes it, Ctrl+P opens the same menu, one Ctrl+C draws `Second Ctrl+C quits` and `q` clears it, the second Ctrl+C pair closes the screen, and the world holds no pause switch and no message. FAIL if the panel names another tab's keys or draws a title row, a close key leaves it open, a menu count, filter line or entry row differs from the twenty-two the source builds, Enter runs the verb without its confirm line, Esc closes the menu instead of the confirm line, Ctrl+C quits on the first press, or the world holds a pause switch or a message.
 
 ---
 
@@ -40,7 +40,7 @@ The help panel is the only place several keys are written down at all: `Ctrl+L r
 
 Run this from a real interactive terminal, never from inside an AI runtime session, because the recursion guard refuses a chat send whose ancestry names an executor.
 
-> **Screen size.** Open the terminal at exactly 100 columns by 30 rows. The Chat tab's menu builds twenty-one entries, and the panel draws one row per entry only while the pane has the rows for them; a shorter terminal pages the same twenty-one and draws no `Alt+N next waiting` row until the window moves. The help panel is read from a full body too, because a short body pages the key list before its sections.
+> **Screen size.** Open the terminal at exactly 100 columns by 30 rows. The Chat tab's menu builds twenty-two entries, and the panel draws one row per entry only while the pane has the rows for them. A shorter terminal pages the same twenty-two and draws no `Alt+S health` row until the window moves. The help panel is read from a full body too, because a short body pages the key list before its sections.
 
 > **No live state.** The world holds one bot, `pb-chat`, in a throwaway checkout, and the stub executor answers a send with `stub done`, so no read here touches a real bot.
 
@@ -56,7 +56,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
@@ -115,13 +115,13 @@ rm -rf "$W" && unset -f penv pbots pui
 
 ### Turn 5 -- `/` opens the command menu with its title, count, filter line and entries
 
-- Expected: `Esc` closes the panel and `Alt+4` returns to the Chat tab, then `/` opens the command menu under one rule: the title row ` Commands` at the panel's first column with `1 of 21` at its last column, a blank row, the filter line ` /`, a blank row, then the entries.
+- Expected: `Esc` closes the panel and `Alt+4` returns to the Chat tab, then `/` opens the command menu under one rule: the title row ` Commands` at the panel's first column with `1 of 22` at its last column, a blank row, the filter line ` /`, a blank row, then the entries.
 - Expected: the menu lists six verbs, the first marked and selected, ` ❯ run                bots run -- pb-chat`, then `stop` with `bots stop -- pb-chat`, `pause` with `bots pause -- pb-chat`, `resume` with `bots resume -- pb-chat`, `enable` with `bots enable -- pb-chat` and `disable` with `bots disable -- pb-chat`, and after them `print` carries `write this conversation to the shell on exit`.
 - Expected: the command entry for the bot follows, `bot` with `go to pb-chat on the Chat tab`, because the chosen bot is one of the checkout's bots.
-- Expected: the key entries follow in the key table's order, each name padded into the sheet's name column and its description beside it: `? help` with `Open this list of keys for the tab you are on`, `r refresh` with `Read the tab's data again now`, `Ctrl+F search` with `Search the transcript, then n and N to step`, `Ctrl+O transcript` with `Read the whole transcript full screen`, `Enter type` with `Start typing a message to the bot`, `b bot` with `Choose which bot the chat talks to`, `t title` with `Rename the conversation on screen`, `Ctrl+L redraw` with `Clear the terminal and draw the whole screen again`, `Alt+T theme` with `Pick a theme from a list that previews each one`, `Alt+H highlight` with `Turn code colouring in replies off or back on`, `d detail` with `Open the conversation's fields in a panel under the transcript` `Ctrl+Z suspend` with `Suspend the screen to the shell, fg brings it back` and `Alt+N next waiting` with `Open the next question waiting on you`.
-- Expected: those twenty-one rows are the whole list, which is the count the title names. A label whose keys run more than one action, such as `Alt+1..4 tabs` or `↑↓ scroll`, is no entry, because one Enter cannot press four tabs or two directions at once.
+- Expected: the key entries follow in the key table's order, each name padded into the sheet's name column and its description beside it: `? help` with `Open this list of keys for the tab you are on`, `r refresh` with `Read the tab's data again now`, `Ctrl+F search` with `Search the transcript, then n and N to step`, `Ctrl+O transcript` with `Read the whole transcript full screen`, `Enter type` with `Start typing a message to the bot`, `b bot` with `Choose which bot the chat talks to`, `t title` with `Rename the conversation on screen`, `Ctrl+L redraw` with `Clear the terminal and draw the whole screen again`, `Alt+T theme` with `Pick a theme from a list that previews each one`, `Alt+H highlight` with `Turn code colouring in replies off or back on`, `d detail` with `Open the conversation's fields in a panel under the transcript` `Ctrl+Z suspend` with `Suspend the screen to the shell, fg brings it back`, `Alt+N next waiting` with `Open the next question waiting on you` and `Alt+S health` with `Open the health page: what each bot needs from you`.
+- Expected: those twenty-two rows are the whole list, which is the count the title names. A label whose keys run more than one action, such as `Alt+1..4 tabs` or `↑↓ scroll`, is no entry, because one Enter cannot press four tabs or two directions at once.
 - Expected: the status bar names the menu's keys on one line, `↑↓ select`, then `type to filter`, `Bksp delete`, `Enter select`, `Esc close` and `Ctrl+D exit`, with no separator between pairs.
-- Expected: `Down` moves the mark to the second entry and the title's count becomes `2 of 21`; `Up` puts the mark and the count back to `1 of 21`.
+- Expected: `Down` moves the mark to the second entry and the title's count becomes `2 of 22`. `Up` puts the mark and the count back to `1 of 22`.
 
 ### Turn 6 -- a filter narrows the list and a verb draws a confirm line that Esc cancels
 
@@ -134,7 +134,7 @@ rm -rf "$W" && unset -f penv pbots pui
 
 ### Turn 7 -- Ctrl+P opens the same menu
 
-- Expected: Ctrl+P opens the command menu again: ` Commands` with `1 of 21`, the filter line ` /`, and `❯` on `run`.
+- Expected: Ctrl+P opens the command menu again: ` Commands` with `1 of 22`, the filter line ` /`, and `❯` on `run`.
 - Expected: the entries and the status bar are the ones turn 5 read, because the menu is built from the tab the screen is on and Ctrl+P is the same action as `/`.
 - Expected: `Esc` closes it and the frame returns to the pane.
 
@@ -152,8 +152,8 @@ rm -rf "$W" && unset -f penv pbots pui
 - PgDn moves the list by a page and the `Typing a message`, `Choosing a bot` and `Command menu` headings stand above their keys.
 - `?`, Esc and Ctrl+C each close the panel, and Ctrl+C in the panel arms no exit hint.
 - On the Activity tab the list holds ` ↑↓ select` and ` Enter open` and no Chat row.
-- The menu carries ` Commands` and `1 of 21`, the filter line ` /`, the eight command rows and the thirteen key rows, and its own status bar.
-- `Down` and `Up` move the mark and the count between `1 of 21` and `2 of 21`.
+- The menu carries ` Commands` and `1 of 22`, the filter line ` /`, the eight command rows and the fourteen key rows, and its own status bar.
+- `Down` and `Up` move the mark and the count between `1 of 22` and `2 of 22`.
 - `p a u` narrows the list to ` /pau` with `1 of 1`, Enter draws ` confirm  Send bots pause -- pb-chat? Nothing is sent before Enter or y.`, and Esc removes the line and keeps the menu.
 - Ctrl+P opens the same menu, and the second Esc closes it.
 - One Ctrl+C draws `Second Ctrl+C quits`, `q` clears it, and Ctrl+C twice closes the screen with `screen exit=0`, no pause switch file and no message.
@@ -164,8 +164,8 @@ Each turn's screen text as it appeared: the composer row after Esc, the panel's 
 
 ### Pass / Fail
 
-- **Pass**: the panel lists the Chat tab's keys on the Chat tab and the list's keys on the Activity tab, it draws no title row, PgDn moves it, `?`, Esc and Ctrl+C each close it, the menu carries ` Commands` and `1 of 21` with its filter line and its twenty-one rows, Down and Up move the mark and the count, `p a u` narrows the list to `1 of 1`, Enter draws the confirm line, Esc removes it with the menu still open, a second Esc closes the menu, Ctrl+P opens the same menu, one Ctrl+C draws `Second Ctrl+C quits` and `q` clears it, Ctrl+C twice closes the screen with `screen exit=0`, and the reads print `0` pause switches and an empty `"messages"` array.
-- **Fail**: the panel names another tab's keys, draws a title row, or fails to page or close on a named key; the menu's count, filter line, entry order or entry row differs from the twenty-one the source builds; the arrows leave the near-match ranking; Enter runs the verb without its confirm line; Esc closes the menu instead of the confirm line; the first Ctrl+C quits, or `q` leaves the hint standing; or the world holds a pause switch file or a message.
+- **Pass**: the panel lists the Chat tab's keys on the Chat tab and the list's keys on the Activity tab, it draws no title row, PgDn moves it, `?`, Esc and Ctrl+C each close it, the menu carries ` Commands` and `1 of 22` with its filter line and its twenty-two rows, Down and Up move the mark and the count, `p a u` narrows the list to `1 of 1`, Enter draws the confirm line, Esc removes it with the menu still open, a second Esc closes the menu, Ctrl+P opens the same menu, one Ctrl+C draws `Second Ctrl+C quits` and `q` clears it, Ctrl+C twice closes the screen with `screen exit=0`, and the reads print `0` pause switches and an empty `"messages"` array.
+- **Fail**: the panel names another tab's keys, draws a title row, or fails to page or close on a named key. The menu's count, filter line, entry order or entry row differs from the twenty-two the source builds. The arrows leave the near-match ranking. Enter runs the verb without its confirm line. Esc closes the menu instead of the confirm line. The first Ctrl+C quits, or `q` leaves the hint standing, or the world holds a pause switch file or a message.
 - **Skip**: only when no interactive terminal is available, `cargo` is missing, or the release binary fails to build, naming which of the three is the blocker.
 
 ### Failure Triage
@@ -176,7 +176,7 @@ Each turn's screen text as it appeared: the composer row after Esc, the panel's 
 4. The first row under the rule is a key row that is not ` Alt+1..4 tabs`: the panel is scrolled from an earlier press. Press PgUp to the top, or close and reopen.
 5. The Activity tab's list holds ` b bot`: the groups were built for the wrong tab. Read the active-tab checks in `help_groups`.
 6. A title row is expected where the panel opens: the crate builds the title in `help_title` and calls it from no draw path, so the panel has no title row. Treat a title row as a change to the crate, not as this run's result.
-7. The title's count is not `1 of 21`: one entry the source builds is missing or extra. Read `palette_listed`: six verbs and `print` for the chosen bot, `bot` while the Chat tab draws it, and every key label that resolves to one action.
+7. The title's count is not `1 of 22`: one entry the source builds is missing or extra. Read `palette_listed`: six verbs and `print` for the chosen bot, `bot` while the Chat tab draws it, and every key label that resolves to one action.
 8. A key entry the source builds is off the panel: the entries do not fit and the panel pages them. Resize to 100x30 or taller, or press Down to walk the window.
 9. An extra entry appears for a label whose keys run more than one action: the label's actions were not compared. Read the row merge in `palette_keys`.
 10. A verb acts on the first Enter: the confirm branch was skipped, so `PaletteRun` ran the row. Read the `Command::Verb` arm.

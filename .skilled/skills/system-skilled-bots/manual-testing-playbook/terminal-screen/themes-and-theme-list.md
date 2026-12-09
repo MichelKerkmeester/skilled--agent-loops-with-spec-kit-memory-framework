@@ -1,7 +1,7 @@
 ---
 title: "BOT-067 -- Themes and the theme list"
 description: "This scenario proves that each of the four `--theme` values opens the screen in its own inks, that `--theme neon` is refused with `bots-ui: unknown theme: neon (system, dark, light or mono)` and the usage line at exit 2, and that the `Theme` list draws `System`, `Dark`, `Light` and `Mono` with the cursor `❯` on the theme the screen opened in, previews each theme on the whole screen as `Down` moves, puts the opening theme back on `Esc`, keeps `Light` on `Enter`, and offers `Mono` alone while colour is off."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-067 -- Themes and the theme list
@@ -42,7 +42,7 @@ A theme the operator cannot pick without relaunching is a restart per comparison
 
 > **No live state.** The world holds one chat bot of its own under a throwaway folder, and `pbots` and `pui` both read that folder's state root, so nothing here touches the operator's own bots.
 
-> **The size matters.** Resize the terminal to 80 columns by 24 rows before the first turn. The tests that assert the list's rows and its status bar draw at that size, and a body shorter than six rows drops the rule row above the list. The text rows inside a pane are the terminal's rows less four, the strip, the status bar and the pane's own two rules, so 80 columns by 24 rows gives 20 text rows.
+> **The size matters.** Resize the terminal to 80 columns by 24 rows before the first turn. The tests that assert the list's rows and its status bar draw at that size, and a body shorter than six rows drops the rule row above the list. The text rows inside a pane are the terminal's rows less four: the strip, the status bar and the pane's top and bottom rows. On a list tab those two rows are the pane's rules. On the Chat tab they are the caption row and one blank row. So 80 columns by 24 rows gives 20 text rows.
 
 > **Option must be Meta.** `Alt+T` is the only key that opens the list, and the screen binds it as Meta and `t`. Where the terminal sends no Meta for Option the list turns are a Skip, and `--theme` is the fallback the README names.
 
@@ -60,7 +60,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
@@ -94,34 +94,35 @@ git -C "$W/checkout" status --porcelain; echo "exit=$?"
 rm -rf "$W" && unset -f penv pbots pui
 ```
 
-### Turn 1 -- `--theme dark` lifts the quiet text
+### Turn 1 -- `--theme dark` draws the dark sheet
 
 - Action: launch with `pui --theme dark` at 80 columns by 24 rows. The screen opens on the Chat tab and its first read hands the composer the keys, so wait until the composer's one row reads `❯   Message pb-chat`, type `theme dark`, then press `Enter`. Wait for the reply `stub done`, then press `Ctrl+D` twice to leave.
-- Expected: the quiet ink is lifted away from the terminal's own ink: grey at the 16-word tier, colour 248 at the 256 table, `#a8a8a8` at 24-bit, where the system theme draws the terminal's own ink, 244 or `#808080`. The muted facts line under each turn, the status bar's quiet labels, the hints and the tab labels at rest are where it shows.
-- Expected: the operator's turn and the muted facts line under it stand on the page with no fill behind them, as they do in the system theme, because the transcript draws plain text inside the chat pane's rule and no theme adds a band behind a turn.
-- Expected: only the ink and the fills move. Every glyph (`❯`, `─`, `→`) and every label is the one the system theme draws, because a theme changes what a cell is painted with and never what it says.
+- Expected: the quiet ink is the dark sheet's soft grey: the terminal's own ink at the 16-word tier, colour 145 at the 256 table and `#afafaf` at 24-bit (`src/style/sheet.rs:15`). The muted facts line under each turn, the status bar's quiet labels, the hints and the tab labels at rest are where it shows.
+- Expected: the frame is the one plain `pui` draws on a dark page or on a terminal that reports no page, because the dark theme is the system sheet as written (`DARK = SHEET`, `src/style/sheet.rs:222`). Only a terminal that reports a light page tells the two apart, because there the system theme takes the light sheet.
+- Expected: the operator's turn and the muted facts line under it stand on the page with no fill behind them, as they do in the system theme, because the transcript draws plain text in the open chat pane, which draws no rule, and no theme adds a band behind a turn.
+- Expected: every glyph (`❯`, `─`, `→`) and every label is the one the system theme draws, because a theme changes what a cell is painted with and never what it says.
 - Expected: the reply to `theme dark` reads `stub done`.
 
 ### Turn 2 -- `--theme light` darkens the quiet text and keeps the turn on the page
 
 - Action: launch with `pui --theme light`, type `theme light` once the composer reads `❯   Message pb-chat`, press `Enter`, wait for `stub done`, then press `Ctrl+D` twice.
-- Expected: the quiet ink darkens instead of lifting: black at the 16-word tier, colour 241 at the 256 table, `#636363` at 24-bit, and no cell of the frame draws in DarkGray at any tier.
-- Expected: the operator's turn draws no band in the light theme either, because the transcript draws plain text inside the chat pane's rule, so the `❯` mark in front of the turn and the muted facts line under it are what tell it from the reply.
+- Expected: the quiet ink darkens: black at the 16-word tier, colour 241 at the 256 table, `#636363` at 24-bit, and no cell of the frame draws in DarkGray at any tier.
+- Expected: the operator's turn draws no band in the light theme either, because the transcript draws plain text in the open chat pane, which draws no rule, so the accent bar `▎` in front of the turn and the muted facts line under it are what tell it from the reply.
 - Expected: the active tab's solid accent chip is the quickest place to see the accent move, because the chip is the one accent fill on a frame that holds no list.
 - Expected: the reply reads `stub done`, and the words and glyphs are the ones Turn 1 drew.
 
 ### Turn 3 -- `--theme mono` keeps every glyph and drops every colour
 
 - Action: launch with `pui --theme mono`, type `theme mono`, press `Enter`, wait for `stub done`, then press `Ctrl+D` twice.
-- Expected: no cell of the frame carries a colour, so every mark and every weight does the work: the bold tab label with no chip behind it, the `❯` marks and the state glyphs are all the ones Turn 1 drew.
-- Expected: the fills the two themes before it painted are gone from the strip, the status bar and the active tab's chip, and no band stands behind the operator's turn, so the `❯` mark in front of the turn and the muted facts line under it carry it alone.
+- Expected: no cell of the frame carries a colour, so every mark and every weight does the work: the bold tab label with no chip behind it, the composer's `❯` prompt, the turn's `▎` bar and the state glyphs are all the ones Turn 1 drew.
+- Expected: the fills the two themes before it painted are gone from the strip, the status bar and the active tab's chip, and no band stands behind the operator's turn, so the accent bar `▎` in front of the turn and the muted facts line under it carry it alone.
 - Expected: the reply reads `stub done`, and the words are the ones the two themes before it drew.
 
 ### Turn 4 -- `--theme neon` is refused with the theme's own usage line
 
 - Action: run `pui --theme neon` from the shell, with no turn inside the screen.
 - Expected: the first stderr line reads `bots-ui: unknown theme: neon (system, dark, light or mono)`, so the refusal quotes the value the operator typed and names the four values the flag takes.
-- Expected: the second stderr line reads `usage: bots-ui --repo <path> --skilled-tree <path> [--mono] [--ascii] [--bell] [--bell-failed] [--no-mouse] [--no-motion] [--theme system|dark|light|mono] | --version`.
+- Expected: the second stderr line reads `usage: bots-ui --repo <path> --skilled-tree <path> [--mono] [--ascii] [--bell] [--bell-failed] [--no-mouse] [--no-motion] [--nerd-font] [--theme system|dark|light|mono] | --version`.
 - Expected: the process exits 2, so the block prints `exit=2`. The refusal happens while argv is parsed, before the terminal is opened, so the shell comes back with the terminal untouched and no screen is drawn.
 
 ### Turn 5 -- `Esc` then `Alt+T` opens the Theme list
@@ -135,7 +136,7 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 6 -- Down previews each theme on the whole screen
 
 - Action: press `Down` three times, watching the frame rather than the list alone, then press `Up` once.
-- Expected: the cursor walks `❯ Dark`, then `❯ Light`, then `❯ Mono`, and each step repaints the whole screen in the theme under it: dark lifts the quiet ink, light darkens it, and mono drops every colour.
+- Expected: the cursor walks `❯ Dark`, then `❯ Light`, then `❯ Mono`, and each step repaints the whole screen in the theme under it: dark draws the soft grey quiet ink of the system sheet, light darkens it, and mono drops every colour.
 - Expected: the operator's turn from Turn 3 stays where it is and keeps its words, so the same turn is the thing compared at every preview. It stands on the page in every theme, so the ink and the fills around it are what each preview changes.
 - Expected: the list keeps its rule row, its `Theme` title and its four theme rows at every step, and the cursor's row is always drawn, so the theme the screen draws is always the theme the list says it is.
 - Expected: the `Up` at the end walks the cursor back to `❯ Light`, so the last preview on screen is the light frame.
@@ -143,7 +144,7 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 7 -- Esc puts back the theme the list opened on
 
 - Action: press `Esc`.
-- Expected: the list closes and the screen returns to `System`, the theme it drew when the list opened, so the quiet ink goes back to the terminal's own ink and the active tab's chip back to the fill the system sheet gives it.
+- Expected: the list closes and the screen returns to `System`, the theme it drew when the list opened, so the quiet ink and the active tab's chip go back to what the system sheet gives them on the page the terminal reported.
 - Expected: the list's rows go with it, leaving the Chat pane and the composer's own `❯ Enter to type` row, and the status bar goes back to the tab keys, because the list's context is gone with the list.
 - Expected: the previewed `Light` is not kept, so the frame is the one `Alt+T` covered.
 
@@ -188,7 +189,7 @@ Copy the frame from each of the three theme launches with the operator's turn on
 
 1. `error: manifest path ... does not exist`: the crate is missing. Read the crate table in the 020 terminal UX build spec before running any turn.
 2. `bots-ui: unknown option: --theme`: the release binary predates the flag. Rebuild with the block's first command and print its `--version` line.
-3. Two theme launches look identical: the terminal reports the 16-word tier, where a fill falls back to the terminal's own background and dark's only visible move is the quiet ink to grey. Set `COLORTERM=truecolor` before `pui` or compare at a terminal that takes the 256 table.
+3. Two theme launches look identical: `--theme dark` and plain `pui` draw the same sheet on a dark page or a terminal that reports no page, so that pair matching is expected. Any other pair matching means the terminal reports the 16-word tier, where a fill falls back to the terminal's own background and the quiet ink is the terminal's own ink. Set `COLORTERM=truecolor` before `pui` or compare at a terminal that takes the 256 table.
 4. No fill shows on any theme: the strip, the status bar and the active tab's chip are fills, and a fill shows only where the tier keeps one, so a 16-word tier falls back to the terminal's own background and mono drops every fill. Compare at 256 colours with no `--mono`.
 5. `pui --theme neon` opens the screen: the value is not checked. Read the `--theme` arm of the argument parser and confirm the theme's own parse refuses a value it does not name.
 6. The refusal prints the first line but exits 0: the parse error arm returns a clean code. Read that arm and return 2.
@@ -221,7 +222,7 @@ Copy the frame from each of the three theme launches with the operator's turn on
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/palette.rs` | The theme list state and the choices it offers |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs` | The preview, keep and restore arms |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/theme_list.rs` | The `Theme` title and the marked theme rows |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs` | The operator turn's line and its `❯` mark, drawn on the page at every tier |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/turn.rs` | The operator turn's line and its `▎` accent bar, drawn on the page at every tier |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/shell.rs` | The `Alt+T` row |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/theme.rs` | The list's `↑↓ preview`, `Enter keep` and `Esc restore` rows |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/chat.rs` | `Esc leave` on the Chat tab |

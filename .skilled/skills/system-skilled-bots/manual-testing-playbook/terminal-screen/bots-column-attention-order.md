@@ -1,7 +1,7 @@
 ---
 title: "BOT-101 -- The bots column puts the bot that needs you first, and a click or Alt+J and Alt+K switch bots"
 description: "This scenario proves that the bots column draws a bot with a waiting question above a bot whose name sorts first, that `Alt+J` and `Alt+K` step through the column in that order on the Chat tab, wrapping, and that a click on a bot line in the column switches the conversation to that bot."
-version: 1.0.0.3
+version: 1.0.1.0
 ---
 
 # BOT-101 -- The bots column puts the bot that needs you first, and a click or Alt+J and Alt+K switch bots
@@ -28,9 +28,9 @@ A waiting bot used to sit wherever the alphabet put it, below the fold on a long
 - Real user request: `Show the bot that needs me at the top of the bots list, and let me switch bots from that list.`
 - Prompt: `Show the bot that needs me at the top of the bots list, and let me switch bots from that list.`
 - Expected execution process: build the binary, make the world, park one question from `pb-zed`, open the screen, read the column, press `Alt+J`, `Alt+J` and `Alt+K`, click the `pb-alpha` line, leave with `Ctrl+D` twice.
-- Expected signals: the `pb-alpha` run prints `exit=0` and the park prints `exit=5`; the column's title on its top rule reads `Bots 2` with the `pb-zed` line above the `pb-alpha` line; each `Alt+J` or `Alt+K` changes the bot the title on the chat pane's rule names, between `pb-zed` and `pb-alpha`; the click on the `pb-alpha` line makes that title name `pb-alpha`.
+- Expected signals: the `pb-alpha` run prints `exit=0` and the park prints `exit=5`. The column's caption on its first row reads `Bots 2` with the `pb-zed` line above the `pb-alpha` line. Each `Alt+J` or `Alt+K` changes the bot the caption on the chat pane's first row names, between `pb-zed` and `pb-alpha`. The click on the `pb-alpha` line makes that caption name `pb-alpha`.
 - Desired user-visible outcome: the operator sees the waiting bot first and switches bots without the picker.
-- Pass/fail: PASS if the column order puts `pb-zed` first and every key and the click switch the title on the chat pane's rule as listed. FAIL if `pb-alpha` stands first, a key leaves that title unchanged or the click does nothing.
+- Pass/fail: PASS if the column order puts `pb-zed` first and every key and the click switch the caption on the chat pane's first row as listed. FAIL if `pb-alpha` stands first, a key leaves that caption unchanged or the click does nothing.
 
 ---
 
@@ -61,7 +61,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
@@ -100,38 +100,38 @@ rm -rf "$W" && unset -f bot
 ### Turn 1 -- the column lists the waiting bot first
 
 - Action: run the block and wait for the first reads to land.
-- Expected: the bots column at the left draws its title on the top rule as `Bots 2`, then the `pb-zed` line with its question on the line under it, then the `pb-alpha` line.
+- Expected: the bots column at the left draws its caption on its first row as `Bots 2`, then the `pb-zed` line with its question on the line under it, then the `pb-alpha` line.
 
 ### Turn 2 -- `Alt+J` and `Alt+K` step through the column
 
-- Action: read the title on the chat pane's top rule, press `Alt+J`, read it, press `Alt+J` again, read it, press `Alt+K` and read it.
-- Expected: each press moves the title to the other bot, in the column order, wrapping at the end, so the title names `pb-zed` and `pb-alpha` in turn, each as the bot id followed by its message count.
+- Action: read the caption on the chat pane's first row, press `Alt+J`, read it, press `Alt+J` again, read it, press `Alt+K` and read it.
+- Expected: each press moves the caption to the other bot, in the column order, wrapping at the end, so the caption names `pb-zed` and `pb-alpha` in turn, each as the bot id followed by its message count.
 
 ### Turn 3 -- a click on a bot line switches the conversation
 
-- Action: make sure the title on the chat pane's rule names `pb-zed` (press `Alt+J` once if it does not), then click the `pb-alpha` name in the column. A runner in tmux at 140 by 40 sends the click on the second bot's first line, column 7 and row 6, as `send-keys -H 1b 5b 3c 30 3b 37 3b 36 4d 1b 5b 3c 30 3b 37 3b 36 6d`.
-- Expected: the title names `pb-alpha` and the column stands the `pb-alpha` lines on the selection band.
+- Action: make sure the caption on the chat pane's first row names `pb-zed` (press `Alt+J` once if it does not), then click the `pb-alpha` name in the column. A runner in tmux at 140 by 40 sends the click on the second bot's first line, column 7 and row 6, as `send-keys -H 1b 5b 3c 30 3b 37 3b 36 4d 1b 5b 3c 30 3b 37 3b 36 6d`.
+- Expected: the caption names `pb-alpha` and the column stands the `pb-alpha` lines on the selection band.
 
 ### Expected
 
 - `exit=0` for the `pb-alpha` run and `exit=5` for the park.
 - The column lists `pb-zed` above `pb-alpha`.
-- `Alt+J` and `Alt+K` alternate the title on the chat pane's rule between the two bots.
+- `Alt+J` and `Alt+K` alternate the caption on the chat pane's first row between the two bots.
 - The click on `pb-alpha` makes it the shown bot.
 
 ### Evidence
 
-Copy the frame of each turn with the column and the chat pane's title. Copy the park line with its exit. Name the variant, and for the external variant the model the dispatch receipt names.
+Copy the frame of each turn with the column and the chat pane's caption. Copy the park line with its exit. Name the variant, and for the external variant the model the dispatch receipt names.
 
 ### Pass / Fail
 
 - **Pass**: every expected line above holds.
-- **Fail**: `pb-alpha` stands above `pb-zed` while `pb-zed` waits, a key or the click leaves the title as it was.
+- **Fail**: `pb-alpha` stands above `pb-zed` while `pb-zed` waits, a key or the click leaves the caption as it was.
 - **Skip**: no interactive terminal or tmux, `cargo` missing or the release build failing, the CLI refusing with `child-write-refused` or exit 3 because the run sits inside an AI session, or for the external variant `pi` missing, not logged in or the model never asking, naming the blocker
 
 ### Failure Triage
 
-1. No column draws: the terminal is narrower than 132 columns. Resize to 140 by 40.
+1. The full column does not draw: the terminal is narrower than 132 columns, where the screen draws the compact column from 107 columns or no column at all. Resize to 140 by 40.
 2. The click does nothing: the screen was started with `--no-mouse`, or the click bytes landed on another row. Read the row the second bot's name sits on and click there.
 3. `pb-alpha` stands first: the park did not leave an open item. Check `"$W/pbots" inbox` for an `open` row.
 

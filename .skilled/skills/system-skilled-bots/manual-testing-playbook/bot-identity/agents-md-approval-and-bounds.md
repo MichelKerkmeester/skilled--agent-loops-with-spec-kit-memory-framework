@@ -1,7 +1,7 @@
 ---
 title: "BOT-167 -- An edited AGENTS.md waits for approval and an oversized one is refused"
 description: "This scenario proves that an `AGENTS.md` changed after the bot was enabled makes the next chat fail `definition-drifted` naming the file until `bots enable` approves it, and that a file over 8,192 bytes refuses a run and fails the checker."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-167 -- An edited AGENTS.md waits for approval and an oversized one is refused
@@ -58,7 +58,7 @@ RT="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime"
 STUB_DIR="$RT/tests/fixtures/stub-executor"
 CHECKER="$REPO_ROOT/.skilled/skills/system-skilled-bots/scripts/bot-check.cjs"
 VARIANT="${VARIANT:-stub}"; echo "variant: $VARIANT"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"

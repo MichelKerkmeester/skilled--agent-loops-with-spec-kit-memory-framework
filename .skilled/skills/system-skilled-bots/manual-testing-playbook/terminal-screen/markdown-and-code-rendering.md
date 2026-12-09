@@ -1,7 +1,7 @@
 ---
 title: "BOT-069 -- A reply's markdown and fenced code draw as structure, and Alt+H drops the code colour"
 description: "This scenario proves that a reply's headings draw without their hashes, that its bullets draw on the sheet's `◦`, that bold, italic and inline code take their own look, that a nested list, a numbered list, a rust, a python and a diff fence, an untagged fence, a table, a blockquote and a link each draw as the screen reads them, and that `Alt+H` turns the block colouring off and back on with every character unchanged, while the operator's own line draws as it was typed."
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # BOT-069 -- A reply's markdown and fenced code draw as structure, and Alt+H drops the code colour
@@ -30,7 +30,7 @@ Colour is the one part of that reading the operator can switch. `Alt+H` has to m
 - Expected execution process: build the release binary, write the markdown reply the stand-in prints, open the screen at 120 columns by 45 rows, send `show me everything`, read the reply, press `Esc` and `Alt+H` and read the same rows, press `Alt+H` again and read them once more, leave with `Ctrl+D` twice, then read the conversation as JSON.
 - Expected signals: the reply's first row reads `Everything` with no hash, its bullets open on `◦` and never on `-` or `*`, the paragraph draws its words with no star and no backtick, the rust, python and diff blocks draw their runs without a fence character, the untagged block and the table row draw as plain text with their own characters kept, the quoted line opens on the sheet's bar `▎` with no `>` in the row, the link draws its text then its target with no bracket, and the first `Alt+H` leaves every drawn character in its column while the block runs lose their inks, with the second `Alt+H` putting them back.
 - Desired user-visible outcome: the operator reads a reply as structure, sees a plain table row kept as written while a quote and a link draw as the screen reads them, and holds one key that moves the ink without moving a character.
-- Pass/fail: PASS if every row named below draws as named, the operator's row opens on `❯` with its text as typed, and both presses of `Alt+H` move the inks alone. FAIL if a marker reaches the frame, the table row is rewritten or dropped, the quoted row keeps its `>` or loses its bar, the link row keeps its brackets or loses its target, a run takes the wrong ink, a press of `Alt+H` changes a character or a column, or the operator's row does not open on `❯`.
+- Pass/fail: PASS if every row named below draws as named, the operator's row opens on the accent bar `▎` with its text as typed, and both presses of `Alt+H` move the inks alone. FAIL if a marker reaches the frame, the table row is rewritten or dropped, the quoted row keeps its `>` or loses its bar, the link row keeps its brackets or loses its target, a run takes the wrong ink, a press of `Alt+H` changes a character or a column, or the operator's row does not open on `▎`.
 
 ---
 
@@ -58,7 +58,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
@@ -113,8 +113,8 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 1 -- the reply draws its structure and keeps its plain forms
 
 - Action: type `show me everything`, then press `Enter`.
-- Expected: the operator's own line draws as typed, on the composer prompt mark `❯`, so the row reads `❯ show me everything`. The line the operator sends here holds no marker, so this row fixes the placement alone; the typed path is the only path a human turn takes, and section 4 names the code that takes it.
-- Expected: the stand-in prints `$W/reply.md`, so the send appends one bot turn whose text is that file. The reply opens on the mark `•`, so its first row reads `Everything`, the h1's text with no hash in the frame, drawn in the heading look.
+- Expected: the operator's own line draws as typed, behind the accent bar `▎`, so the row reads `▎ show me everything`. The line the operator sends here holds no marker, so this row fixes the placement alone. The typed path is the only path a human turn takes, and section 4 names the code that takes it.
+- Expected: the stand-in prints `$W/reply.md`, so the send appends one bot turn whose text is that file. The reply opens on the mark `●`, so its first row reads `Everything`, the h1's text with no hash in the frame, drawn in the heading look.
 - Expected: the h2 draws on the next row as `Lists`, in the heading look, again with no hash.
 - Expected: the paragraph draws as `Plain text with bold words, italic words and code span inside.` with `bold words` in the bold look, `italic words` in the italic look and `code span` in the code look, and with no star and no backtick anywhere in the row.
 - Expected: the bullet rows open on the sheet's list glyph `◦` and never on the `-` or the `*` that the reply typed, so `first bullet` draws at the item column and `deeper bullet` draws one level further in, still on `◦`.
@@ -150,7 +150,7 @@ rm -rf "$W" && unset -f penv pbots pui
 
 ### Expected
 
-- The operator's line draws as typed under `❯`, and the reply draws under `•` with no hash, no bullet marker, no star and no backtick in any row.
+- The operator's line draws as typed behind `▎`, and the reply draws under `●` with no hash, no bullet marker, no star and no backtick in any row.
 - The bullet rows open on `◦`, the nested item sits one level in, and the numbered item keeps `1.` as typed.
 - The tagged blocks draw their runs without their fences, coloured by token, and the untagged block draws plain.
 - The table row draws as typed, the quoted line opens on `▎` with no `>` in the row, and the link draws its text then its target with no bracket.
@@ -159,12 +159,12 @@ rm -rf "$W" && unset -f penv pbots pui
 
 ### Evidence
 
-Copy the whole frame at three moments: after Turn 1, where every mark and every plain form stands; after Turn 2, where the same rows stand in one block ink; and after Turn 3, where the token inks are back. Keep the operator's own row in each copy, because its `❯` is what fixes the turn above the reply. Keep the build's `exit=0`, the enable's `exit=0`, and the whole transcript read with its `exit=0`.
+Copy the whole frame at three moments: after Turn 1, where every mark and every plain form stands, and after Turn 2, where the same rows stand in one block ink, and after Turn 3, where the token inks are back. Keep the operator's own row in each copy, because its `▎` is what fixes the turn above the reply. Keep the build's `exit=0`, the enable's `exit=0`, and the whole transcript read with its `exit=0`.
 
 ### Pass / Fail
 
-- **Pass**: every row named above draws as named, the operator's row opens on `❯` with its text as typed, the three frames hold the same characters in the same columns, and the transcript read returns the markdown source with `exit=0`.
-- **Fail**: a marker reaches the frame, the table row is rewritten or dropped, the quoted row keeps its `>` or loses its bar, the link row keeps its brackets or loses its target, a run takes the wrong ink, either press of `Alt+H` changes a character or a column, or the operator's own row does not open on `❯`.
+- **Pass**: every row named above draws as named, the operator's row opens on the accent bar `▎` with its text as typed, the three frames hold the same characters in the same columns, and the transcript read returns the markdown source with `exit=0`.
+- **Fail**: a marker reaches the frame, the table row is rewritten or dropped, the quoted row keeps its `>` or loses its bar, the link row keeps its brackets or loses its target, a run takes the wrong ink, either press of `Alt+H` changes a character or a column, or the operator's own row does not open on `▎`.
 - **Skip**: only when there is no interactive terminal, when `cargo` is missing, or when the release binary fails to build, naming the missing piece as the blocker and the environment as the cause.
 
 ### Failure Triage

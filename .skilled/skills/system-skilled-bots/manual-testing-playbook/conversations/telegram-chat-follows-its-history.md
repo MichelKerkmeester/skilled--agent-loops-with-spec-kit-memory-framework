@@ -1,7 +1,7 @@
 ---
 title: "BOT-110 -- A Telegram chat follows its own conversation across three turns"
 description: "This scenario validates the conversations for `BOT-110`. It sends a three-line fixture conversation through the Telegram transport's local stand-in, runs each line with the real drain on the stub executor and on pi GLM 5.3 Flash, and proves each later run was handed the earlier lines and their replies."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-110 -- A Telegram chat follows its own conversation across three turns
@@ -57,7 +57,7 @@ BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 RT="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime"
 STUB_DIR="$RT/tests/fixtures/stub-executor"
 VARIANT="${VARIANT:-stub}"; echo "variant: $VARIANT"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"

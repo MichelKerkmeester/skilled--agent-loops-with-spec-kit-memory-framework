@@ -1,7 +1,7 @@
 ---
 title: "BOT-078 -- A send out draws the working line and the waiting draft sends once the reply lands"
 description: "This scenario proves that a send out draws the working line with its spinner and its elapsed count while the composer draws no hint and Enter sends nothing, that a line typed meanwhile waits as the queued row above the composer and keeps its text, that the whole reply lands at once after about six seconds with the sender line under the operator's turn, and that the waiting line sends itself as the second turn the moment the reply lands."
-version: 1.0.3.1
+version: 1.0.4.0
 ---
 
 # BOT-078 -- A send out draws the working line and the waiting draft sends once the reply lands
@@ -26,7 +26,7 @@ A send that takes seconds is the one moment a chat screen can invite a mistake: 
 - Real user request: `Send my bot a check and show me it is working while it waits, keep my next line typed meanwhile, and send it once the reply lands.`
 - Prompt: `Send my bot a check and show me it is working while it waits, keep my next line typed meanwhile, and send it once the reply lands.`
 - Expected execution process: build the world with a stand-in executor that answers after six seconds, open the screen, send `check main`, watch the working line and the composer while the send is out, type `and the release notes` and press `Enter` to hold it as the queued line, wait for the reply and the second send it starts, press `Enter` again on the empty composer, wait for the second reply, then leave the screen and read the conversation.
-- Expected signals: the working line draws a spinner frame and `pb-chat is working… 0s` with the frames stepping every 250 ms and the seconds climbing, the composer's row holds the prompt alone and the status bar swaps its `Enter send` label for `Enter queue` while the send is out, a second `Enter` sends nothing and holds the line on the row above the composer as `  queued · and the release notes`, the reply `• Checked the three merges. All green.` lands whole after about six seconds under the operator's turn `❯ check main` with `  <account> → pb-chat · now` under it, the queued row goes and its line goes out as the second turn the moment that reply lands, the title on the pane's rule counts `pb-chat · check main · 4 messages` once both exchanges have landed, and the transcript read holds four messages in order.
+- Expected signals: the working line draws a spinner frame and `pb-chat · working… 0s · Esc to stop` with the frames stepping every 250 ms and the seconds climbing, the composer's row holds the prompt alone and the status bar swaps its `Enter send` label for `Enter queue` while the send is out, a second `Enter` sends nothing and holds the line on the row above the composer as `  queued · and the release notes`, the reply `● Checked the three merges. All green.` lands whole after about six seconds under the operator's turn `▎ check main` with `  <account> → pb-chat · now` under it, the queued row goes and its line goes out as the second turn the moment that reply lands, the caption on the pane's first row counts `pb-chat · check main · 4 messages` once both exchanges have landed, and the transcript read holds four messages in order.
 - Desired user-visible outcome: the operator sees the wait counted where the reply will stand, sees the line they typed meanwhile wait on the row above the composer and go out as the next turn, and sees both exchanges in the conversation on disk.
 - Pass/fail: PASS if the working line counts the send out while the composer draws no hint and `Enter` sends nothing, the line typed meanwhile waits as the queued row, keeps its text and survives the reply landing to go out as the second turn on its own, the reply lands whole, and the transcript read holds both exchanges. FAIL if the composer keeps its hint while the send is out, an `Enter` during the send starts a second send while the first is out, sends the line out of order or loses it, the queued row never goes out, the reply never lands or lands in pieces, or the transcript read misses an exchange.
 
@@ -54,7 +54,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
@@ -97,11 +97,11 @@ No run yet
 - Action: type `check main` and press `Enter`.
 
 ```text
-⠋ pb-chat is working… 0s
+⠋ pb-chat · working… 0s · Esc to stop
 ```
 
-- Expected: the draft leaves the composer and the transcript's one line becomes the working line: a spinner frame, a space, then `pb-chat is working… 0s`.
-- Expected: the title on the pane's rule reads `pb-chat · 0 messages · working` and the welcome block folds for as long as the send is out.
+- Expected: the draft leaves the composer and the transcript's one line becomes the working line: a spinner frame, a space, then `pb-chat · working… 0s · Esc to stop`.
+- Expected: the caption on the pane's first row reads `pb-chat · 0 messages · working` and the welcome block folds for as long as the send is out.
 - Expected: the composer draws no hint: its row holds the prompt `❯` alone, with no `Message pb-chat` after it.
 - Expected: the status bar swaps its `Enter send` label for `Enter queue`, because a typed line would wait behind the send, and keeps `Ctrl+J new line`, `Esc leave`, `? every key` and `Ctrl+D exit`.
 
@@ -110,71 +110,71 @@ No run yet
 - Action: type `and the release notes`, then press `Enter`.
 
 ```text
-⠸ pb-chat is working… 1s
+⠸ pb-chat · working… 1s · Esc to stop
   queued · and the release notes
-──── pb-chat ──
-❯
+╭─ pb-chat ───────╮
+│ ❯               │
 ```
 
-- Expected: the block catches one instant of the working line: the mark steps through the frames `⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏` one frame every 250 ms, and the words count the seconds since the send, `pb-chat is working… 1s`, then `2s`, climbing while the stand-in sleeps.
+- Expected: the block catches one instant of the working line: the mark steps through the frames `⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏` one frame every 250 ms, and the words count the seconds since the send, `pb-chat · working… 1s · Esc to stop`, then `2s`, climbing while the stand-in sleeps.
 - Expected: the typing went into the draft first, so the composer's row reads `❯ and the release notes` until `Enter`.
 - Expected: the `Enter` sends nothing and holds the line instead: the draft leaves the row the operator typed it in, the row directly above the composer reads `  queued · and the release notes` in the muted ink, the composer's row holds the prompt `❯` alone, and the first send stays the only send out.
 - Expected: the status bar offers no `Enter` row at all while a line waits, because one line waits at a time: it reads `Ctrl+J new line   Esc leave   ? every key   Ctrl+D exit`.
-- Expected: a transcript read the screen polls may land while the send is out, because the conversation file already holds the sent line; when it does, the operator's turn `❯ check main` draws above the working line with `  <account> → pb-chat · now` under it and the title on the pane's rule counts it, `pb-chat · check main · 1 message · working`. Before that read lands the title reads `pb-chat · 0 messages · working`, with no title segment yet because the conversation list has not been read since the first line was appended, and neither form counts the queued line.
+- Expected: a transcript read the screen polls may land while the send is out, because the conversation file already holds the sent line. When it does, the operator's turn `▎ check main` draws above the working line with `  <account> → pb-chat · now` under it and the caption on the pane's first row counts it, `pb-chat · check main · 1 message · working`. Before that read lands the title reads `pb-chat · 0 messages · working`, with no title segment yet because the conversation list has not been read since the first line was appended, and neither form counts the queued line.
 
 ### Turn 4 -- the reply lands whole and the queued line goes out
 
 - Action: wait under the working line.
 
 ```text
-❯ check main
+▎ check main
   <account> → pb-chat · now
 
-• Checked the three merges. All green.
+● Checked the three merges. All green.
   pb-chat · now
 
-⠋ pb-chat is working… 0s
+⠋ pb-chat · working… 0s · Esc to stop
 ```
 
-- Expected: after about six seconds the working line gives its row back and the transcript draws the two turns: the operator's `❯ check main` and, under a blank line, the reply `• Checked the three merges. All green.`, each with one muted facts line under it.
+- Expected: after about six seconds the working line gives its row back and the transcript draws the two turns: the operator's `▎ check main` and, under a blank line, the reply `● Checked the three merges. All green.`, each with one muted facts line under it.
 - Expected: the facts line under the operator's turn names the sender the send records, the operator's own account name, so it reads `  <account> → pb-chat · now` with `<account>` the account the screen runs under; the reply's facts line reads `  pb-chat · now`. Each facts line reads `now` while its turn is under a minute old.
 - Expected: the whole reply lands at once: no row of it draws before the read the send's landing issues brings it, because this chat streams no tokens.
-- Expected: the queued line leaves its row and goes out by itself: the `queued` row above the composer is gone, the composer's row holds the prompt `❯` alone, and the second working line stands under a blank line after the first exchange, counting `pb-chat is working… 0s` and climbing.
-- Expected: the title on the pane's rule reads `pb-chat · check main · 2 messages · working`, or `pb-chat · check main · 3 messages · working` when the read the landing issues already holds the queued line, counting the turns that read holds and keeping the `working` word for the send the queued line started.
-- Expected: the operator's turn stands on the page with no band and no raised sheet behind it, so the transcript reads as plain text inside the chat pane's rule, and `❯` alone names the operator's turn while `•` alone names the reply.
+- Expected: the queued line leaves its row and goes out by itself: the `queued` row above the composer is gone, the composer's row holds the prompt `❯` alone, and the second working line stands under a blank line after the first exchange, counting `pb-chat · working… 0s · Esc to stop` and climbing.
+- Expected: the caption on the pane's first row reads `pb-chat · check main · 2 messages · working`, or `pb-chat · check main · 3 messages · working` when the read the landing issues already holds the queued line, counting the turns that read holds and keeping the `working` word for the send the queued line started.
+- Expected: the operator's turn stands on the page with no band and no raised sheet behind it, so the transcript reads as plain text inside the chat pane, and `▎` alone names the operator's turn while `●` alone names the reply.
 
 ### Turn 5 -- Enter on the empty composer holds nothing while the second send is out
 
 - Action: press `Enter` while the second send is out.
 
 ```text
-⠙ pb-chat is working… 1s
+⠙ pb-chat · working… 1s · Esc to stop
 ❯
 ```
 
 - Expected: the `Enter` sends nothing and holds nothing: the draft is empty, so no `queued` row appears above the composer, the composer's row keeps the prompt `❯` alone, and the status bar keeps `Enter queue`.
-- Expected: the second send stays the only send out, because an empty draft queues nothing: the working line keeps its row with its seconds climbing, and the title on the pane's rule reads `pb-chat · check main · 2 messages · working` until a polled read catches the queued line, then `pb-chat · check main · 3 messages · working` with `❯ and the release notes` and its sender line drawn above the working line.
+- Expected: the second send stays the only send out, because an empty draft queues nothing: the working line keeps its row with its seconds climbing, and the caption on the pane's first row reads `pb-chat · check main · 2 messages · working` until a polled read catches the queued line, then `pb-chat · check main · 3 messages · working` with `▎ and the release notes` and its sender line drawn above the working line.
 
 ### Turn 6 -- the second reply lands and the conversation holds two exchanges
 
 - Action: wait under the working line again.
 
 ```text
-❯ check main
+▎ check main
   <account> → pb-chat · now
 
-• Checked the three merges. All green.
+● Checked the three merges. All green.
   pb-chat · now
 
-❯ and the release notes
+▎ and the release notes
   <account> → pb-chat · now
 
-• Checked the three merges. All green.
+● Checked the three merges. All green.
   pb-chat · now
 ```
 
-- Expected: after about six more seconds the second working line goes and the second exchange stands under the first in the same shapes: `❯ and the release notes` with its facts line, a blank line, then `• Checked the three merges. All green.` with `  pb-chat · now`.
-- Expected: the title on the pane's rule reads `pb-chat · check main · 4 messages` and the composer offers the line again: its row reads `❯   Message pb-chat`.
+- Expected: after about six more seconds the second working line goes and the second exchange stands under the first in the same shapes: `▎ and the release notes` with its facts line, a blank line, then `● Checked the three merges. All green.` with `  pb-chat · now`.
+- Expected: the caption on the pane's first row reads `pb-chat · check main · 4 messages` and the composer offers the line again: its row reads `❯   Message pb-chat`.
 - Expected: both replies read the same words, because the stand-in prints the one reply file it wrote, so the transcript holds two exchanges, `check main` and `and the release notes`, with one reply under each.
 - Expected: the first exchange's facts lines read `now` while its turns are under a minute old, then keep the age formatter's unit, `4m ago` and the like.
 
@@ -188,7 +188,7 @@ No run yet
 
 - The working line counts the send out, its spinner stepping every 250 ms and its seconds climbing, while the composer draws no hint and `Enter` sends nothing.
 - The line typed meanwhile waits as `  queued · and the release notes` above the composer, keeps its text through the reply landing and goes out as the second turn without another `Enter`.
-- The reply `• Checked the three merges. All green.` lands whole after about six seconds, the working line goes, and the facts line under the operator's turn reads `  <account> → pb-chat · now`.
+- The reply `● Checked the three merges. All green.` lands whole after about six seconds, the working line goes, and the facts line under the operator's turn reads `  <account> → pb-chat · now`.
 - The transcript read holds four messages in order.
 
 ### Evidence

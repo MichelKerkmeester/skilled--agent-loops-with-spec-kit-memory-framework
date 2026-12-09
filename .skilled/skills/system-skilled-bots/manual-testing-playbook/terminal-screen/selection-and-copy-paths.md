@@ -1,7 +1,7 @@
 ---
 title: "BOT-073 -- Every selection the body marks is copied, and the status bar names the path it took"
 description: "This scenario proves that a drag across a reply reverses its cells and on release leaves `Copied 9 characters with pbcopy` on the status bar while `pbpaste` prints `stub done`, that a double click takes the word and a triple click the whole drawn line, that `Ctrl+Shift+C` copies the held selection again and does nothing with nothing selected, that an arrow key, `Enter`, a typed character, a wheel step, a click, a tab change and a resize each clear the selection, and that the copy names `pbcopy and tmux`, `OSC 52` or `Copy failed: pbcopy not found` as the environment says."
-version: 1.0.4.2
+version: 1.0.5.0
 ---
 
 # BOT-073 -- Every selection the body marks is copied, and the status bar names the path it took
@@ -14,7 +14,7 @@ This document is the execution contract for `BOT-073`. It names the three select
 
 The operator builds the release binary and opens the screen on a throwaway world that holds one chat bot. The operator sends `hello`, and the stub executor answers `stub done`, so the transcript holds an operator turn and a reply with text to select.
 
-The operator then works every gesture on that reply: a drag across two of its words, a double click on one word and a triple click on the row. Each gesture reverses the cells it covers, and the release copies the text they hold, so the status bar names the tool that took the copy and the number of characters it took. A copy from the transcript leaves the turn's mark out, so the triple click reverses `• stub done` and copies `stub done`. The operator checks the same text with `pbpaste`.
+The operator then works every gesture on that reply: a drag across two of its words, a double click on one word and a triple click on the row. Each gesture reverses the cells it covers, and the release copies the text they hold, so the status bar names the tool that took the copy and the number of characters it took. A copy from the transcript leaves the turn's mark out, so the triple click reverses `● stub done` and copies `stub done`. The operator checks the same text with `pbpaste`.
 
 The operator then proves the copy key and the clearing rules: `Ctrl+Shift+C` copies the held selection again and does nothing with nothing selected, while an arrow key, `Enter`, a typed character, a wheel step, a click, a tab change and a resize each drop the selection. The operator relaunches the screen inside a private tmux server, then with `SSH_CONNECTION` set, then with a PATH that holds only the folder node lives in, and reads the status bar each time: the tmux buffer takes the copy as well, the SSH launch goes out as OSC 52, and the bare PATH leaves `Copy failed:` with the reason.
 
@@ -52,7 +52,7 @@ The clearing rules keep the mark honest. A selection that outlived a scroll, a r
 
 > **The copies are real.** The plain, tmux and SSH launches replace the contents of the operator's own clipboard, because that is the only way to prove the text arrived. The failing launch replaces nothing, which is the point of it.
 
-> **The size matters.** Resize the terminal to 100 columns by 30 rows before the first turn, so the tab strip, the transcript and the status bar all draw, and the reply's row holds `• stub done` whole.
+> **The size matters.** Resize the terminal to 100 columns by 30 rows before the first turn, so the tab strip, the transcript and the status bar all draw, and the reply's row holds `● stub done` whole.
 
 ### Commands
 
@@ -66,7 +66,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots/pb-chat" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
@@ -100,8 +100,8 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 1 -- the send lands, so the transcript holds a reply to select
 
 - Action: type `hello` and press `Enter`, then wait for the reply.
-- Expected: the transcript draws the operator's turn `❯ hello` and, under a blank line, the reply `• stub done`, each with one muted facts line under it.
-- Expected: the composer's hint comes back after the send, so its row reads `❯   Message pb-chat`, and the title on the pane's rule reads `pb-chat · hello · 2 messages`, the conversation's title taken from its first message and drawn between the bot and the count.
+- Expected: the transcript draws the operator's turn `▎ hello` and, under a blank line, the reply `● stub done`, each with one muted facts line under it.
+- Expected: the composer's hint comes back after the send, so its row reads `❯   Message pb-chat`, and the caption on the pane's first row reads `pb-chat · hello · 2 messages`, the conversation's title taken from its first message and drawn between the bot and the count.
 
 ### Turn 2 -- the drag marks the cells and the release copies them
 
@@ -121,7 +121,7 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 4 -- the triple click takes the whole drawn line
 
 - Action: triple click on the reply row.
-- Expected: the whole drawn row reverses, the reply mark and the space after it included, so the cells the selection covers read `• stub done`.
+- Expected: the whole drawn row reverses, the reply mark and the space after it included, so the cells the selection covers read `● stub done`.
 - Expected: on release the right end of the status bar reads `Copied 9 characters with pbcopy`, and `pbpaste` prints `stub done`, because a copy from the transcript leaves the turn's mark out and copies the message text alone.
 - Expected: the muted facts line under the reply is not part of the selection, because the triple click takes the one row under the pointer.
 
@@ -150,7 +150,7 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 7 -- a wheel step, a click, a tab change and a resize each clear the selection
 
 - Action: drag `stub done`, then roll the wheel one notch up.
-- Expected: the mark drops at the notch, and the transcript does not move, because its two turns come to five lines and the window holds twenty-two rows at 100 by 30, so a transcript that fits its window whole takes no scroll and keeps the cut it drew: `❯ hello` with its facts line, the blank row, then `• stub done` with its facts line, and no row naming `earlier messages` or `newer messages`, which only a scrolled window draws.
+- Expected: the mark drops at the notch, and the transcript does not move, because its two turns come to five lines and the window holds twenty-two rows at 100 by 30, so a transcript that fits its window whole takes no scroll and keeps the cut it drew: `▎ hello` with its facts line, the blank row, then `● stub done` with its facts line, and no row naming `lines above` or `newer messages`, because a transcript that fits its window draws neither marker.
 - Action: drag again, then click a blank row of the transcript.
 - Expected: the mark drops and the click selects nothing, because a blank row is no target.
 - Action: drag again, then press `Alt+2` and `Alt+1`.

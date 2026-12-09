@@ -1,7 +1,7 @@
 ---
 title: "BOT-183 -- The capability report reads pass only when every listed test passed, fail on a failure and not run otherwise"
 description: "This scenario proves that scripts/capability-report.cjs joins the shipped feature catalog to a real vitest JSON report and a cargo test log, prints pass for a feature whose listed tests all passed, fail for one with a failed test and not run for one whose tests did not run, exits 1 on a failure, and reads every feature as not run with no results."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-183 -- The capability report reads pass only when every listed test passed, fail on a failure and not run otherwise
@@ -54,7 +54,7 @@ RT="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime"
 REPORT="$REPO_ROOT/.skilled/skills/system-skilled-bots/scripts/capability-report.cjs"
 STUB_DIR="$RT/tests/fixtures/stub-executor"
 VARIANT="${VARIANT:-stub}"; echo "variant: $VARIANT"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots/pb-cap" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 # Six runtime test files, reported as JSON: the capability report's own suite and the five the request queue lists.
 (cd "$RT" && PATH="$(dirname "$NODE"):/usr/bin:/bin" "$NODE" node_modules/.bin/vitest run tests/capability-report.vitest.ts tests/request-record.vitest.ts tests/injection-scan.vitest.ts tests/request-queue.vitest.ts tests/dedupe.vitest.ts tests/identity-refusal.vitest.ts --reporter=json --outputFile="$W/vitest.json" > "$W/vitest.out" 2>&1); echo "vitest: exit=$?"

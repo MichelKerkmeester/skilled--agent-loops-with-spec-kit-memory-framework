@@ -1,7 +1,7 @@
 ---
 title: "BOT-076 -- The phone sizes dock the detail, bare the composer and say a failed read on the status bar"
 description: "This scenario proves that 46x36 docks four detail lines of the selected row under a rule in the pane's last six rows, that the Chat tab keeps the newest turn above a framed composer, that Inbox Enter swaps the dock for the answer panel under one rule at the bottom of the main pane, that 92x12 draws a pane of eight text rows with no dock and the chat composer as one bare row with the newest turn still in view, and that on a short body a chat read failure is said at the status bar's right end."
-version: 1.0.6.0
+version: 1.0.7.0
 ---
 
 # BOT-076 -- The phone sizes dock the detail, bare the composer and say a failed read on the status bar
@@ -64,7 +64,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots/pb-chat" "$W/checkout/bots/pb-ask" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state" "$W/bin"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
@@ -86,7 +86,7 @@ pbots chat pb-chat --message "hello"; echo "exit=$?"
 pui
 # 3. Turn 6: read the constants the turns measured.
 rg -n 'DOCK_FROM_ROWS|DOCK_ROWS|DOCK_LINES|COMPOSER_FRAMED_ROWS|CHAT_ASK_ROWS' "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/metrics.rs"; echo "exit=$?"
-rg -n 'TOP_COLS|TOP_ROWS|from_the_top' "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs"; echo "exit=$?"
+rg -n 'fn transcript_pad' "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs"; echo "exit=$?"
 # 4. Turn 7: read what the session left in the throwaway state root.
 pbots inbox --json; echo "exit=$?"
 ```
@@ -106,7 +106,7 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 2 -- the Chat tab keeps the newest turn above the composer
 
 - Action: press `Alt+4` and wait for the pane's title to count two messages.
-- Expected: the pane's first row carries the caption `pb-chat · hello · 2 messages`, with no rule around the chat pane, the bot, then the conversation's own title taken from its first human line, then the count, and the two turns `▎ hello` and `● stub done`, each with one muted facts line under it, stand at the bottom of the transcript directly above the top edge of the composer's frame, because 46 columns is under the 80 that start a transcript at the top of its pane.
+- Expected: the pane's first row carries the caption `pb-chat · hello · 2 messages`, with no rule around the chat pane, the bot, then the conversation's own title taken from its first human line, then the count, and the two turns `▎ hello` and `● stub done`, each with one muted facts line under it, stand at the bottom of the transcript directly above the top edge of the composer's frame, because the screen puts a short transcript's empty rows above its first turn at every size.
 - Expected: the composer draws its rounded frame and its row reads `❯   Message pb-chat`, and no folded ask row stands above the frame's top edge.
 
 ### Turn 3 -- Inbox Enter docks the answer panel at the bottom of the main pane
@@ -122,7 +122,7 @@ rm -rf "$W" && unset -f penv pbots pui
 
 - Action: press `Alt+4`, then resize the terminal window to 92 columns by 12 rows.
 - Expected: the pane holds eight text rows under its caption: the transcript rows that carry `▎ hello` and `● stub done` whole with their facts lines, a blank row, and the composer as the last text row, one bare row with no frame around it, because eight text rows are under the nine the composer's frame needs.
-- Expected: no detail docks anywhere, because eight text rows are under the 28 a dock needs, and the newest turn stays in view above the bare row, because 92 columns is over the 80 but eight rows are under the 22 the top form needs.
+- Expected: no detail docks anywhere, because eight text rows are under the 28 a dock needs, and the newest turn stays in view above the bare row, because the screen seats a transcript's newest turn on the composer at every size.
 - Expected: the status bar names no count and no notice; the tab strip's `2 Inbox (1)` carries the ask.
 
 ### Turn 5 -- a chat read failure on the short body is said on the status bar
@@ -138,7 +138,7 @@ rm -rf "$W" && unset -f penv pbots pui
 
 - Action: press `Ctrl+D`, read the status bar, then press `Ctrl+D` again inside its two second window, and run the block's step 3.
 - Expected: the first `Ctrl+D` draws `Second Ctrl+D quits` at the status bar's right end and does not quit, because the draft is empty.
-- Expected: the two `rg` lines print the size claims: `DOCK_FROM_ROWS` 28, `DOCK_ROWS` 6 and `DOCK_LINES` 4 in `metrics.rs`, `COMPOSER_FRAMED_ROWS` 9 and `CHAT_ASK_ROWS` 28 beside them, and `TOP_COLS` 80 with `TOP_ROWS` 22 in `chat.rs`, each at the line the turns read the frame from.
+- Expected: the two `rg` lines print the size claims: `DOCK_FROM_ROWS` 28, `DOCK_ROWS` 6 and `DOCK_LINES` 4 in `metrics.rs`, `COMPOSER_FRAMED_ROWS` 9 and `CHAT_ASK_ROWS` 28 beside them, and `fn transcript_pad` in `chat.rs`, the one rule that seats the newest turn on the composer, each at the line the turns read the frame from.
 
 ### Turn 7 -- the item the session parked is still open
 
@@ -153,7 +153,7 @@ rm -rf "$W" && unset -f penv pbots pui
 - Inbox Enter docks the answer panel under one rule at the bottom of the main pane, reading `Question` with `pb-ask` and its age, the question wrapped, and `  1. ship now`, `  2. wait for review`, `  3. Deny` and `  4. Type an answer…`; `Esc` gives the dock back.
 - At 92x12 the pane holds eight text rows with no dock, the composer is one bare row with no frame, and `● stub done` stays in view.
 - The failed read draws `✗ pb-chat is not a bot in this repository.` at the status bar's right end, the stale note `  Messages from the last successful read stay on screen.` under the turns, and at rest `❯ bot-unknown: pb-chat` in the bare composer with no `Enter type` on the status bar.
-- The constants print: `DOCK_FROM_ROWS` 28, `DOCK_ROWS` 6, `DOCK_LINES` 4, `COMPOSER_FRAMED_ROWS` 9, `CHAT_ASK_ROWS` 28, `TOP_COLS` 80, `TOP_ROWS` 22.
+- The constants print: `DOCK_FROM_ROWS` 28, `DOCK_ROWS` 6, `DOCK_LINES` 4, `COMPOSER_FRAMED_ROWS` 9, `CHAT_ASK_ROWS` 28, then `fn transcript_pad` in `chat.rs`.
 - The JSON inbox holds the one item open with its question and both options.
 
 ### Evidence
@@ -194,7 +194,7 @@ Copy the frame at six decisive moments: the Activity dock at 46x36 with its rule
 | File | Role |
 |---|---|
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/style/metrics.rs` | `DOCK_FROM_ROWS` 28 at 63, `DOCK_ROWS` 6 at 67, `DOCK_LINES` 4 at 71, `COMPOSER_FRAMED_ROWS` 9 at 95 and `CHAT_ASK_ROWS` 28 at 99 |
-| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs` | `TOP_COLS` 80 at 49, `TOP_ROWS` 22 at 53, `from_the_top` at 93 and the pane assembly at 569 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs` | `transcript_pad` at 124, which puts a short transcript's empty rows above its first turn at every size, and the pane assembly `chat_pane` at 586 |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_title.rs` | `chat_title` at 90 draws the conversation's shown title between the bot and the count at 107 |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/pane.rs` | The dock geometry: `docked` at 154 and the dock rectangle at 168 |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/pane_frame.rs` | Draws the dock's rule, its four detail lines and the blank row under them |

@@ -1,7 +1,7 @@
 ---
 title: "BOT-123 -- The bots column lists every defined bot and a bot that never ran stands last"
 description: "This scenario proves that the bots column lists every bot the checkout defines, including one that has never run and was never enabled, and that such a bot stands last with the idle mark after its name and No run yet under it."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-123 -- The bots column lists every defined bot and a bot that never ran stands last
@@ -28,7 +28,7 @@ The column used to list only the bots the status read had a row for, so a bot th
 - Real user request: `Show me every bot in this repository, even the ones that have not run yet.`
 - Prompt: `Show me every bot in this repository, even the ones that have not run yet.`
 - Expected execution process: build the binary, make the world with three bots, park one question, run the finishing bot, leave the third untouched, open the screen at 132x30, read the column, leave with `Ctrl+D` twice, then open the screen under `--ascii` and read the column.
-- Expected signals: the park prints `exit=5` and the run `exit=0`; row 1 carries `╭─ Bots 3 ─`; the column lists `pb-ask` first, `pb-note` second and `pb-zeta ○` last with `No run yet` on the line under it; under `--ascii` the last bot reads `pb-zeta .`.
+- Expected signals: the park prints `exit=5` and the run `exit=0`. Row 1 carries `Bots 3`. The column lists `pb-ask` first, `pb-note` second and `pb-zeta ○` last with `No run yet` on the line under it. Under `--ascii` the last bot reads `pb-zeta .`.
 - Desired user-visible outcome: the operator sees every bot the repository defines, the ones that never ran last and marked idle.
 - Pass/fail: PASS if every expected signal holds. FAIL if `pb-zeta` is missing, stands above a bot that ran, or has no idle mark.
 
@@ -61,7 +61,7 @@ NODE="$(command -v node)"
 BOTS_CLI="$REPO_ROOT/.skilled/bin/bots.cjs"
 STUB_DIR="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor"
 UI="$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/target/release/bots-ui"
-W="$(cd "$(mktemp -d)" && pwd -P)" && echo "world: $W"
+W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)" && test -n "$W" && echo "world: $W" || { echo "mktemp failed, no world made" >&2; exit 1; }
 mkdir -p "$W/checkout/bots" "$W/acct" "$W/state" "$W/skilled/.skilled/skills/.state"
 git -C "$W/checkout" init -q && git -C "$W/skilled" init -q
 printf '.skilled/skills/.state/*/*\n' > "$W/skilled/.gitignore"
@@ -103,7 +103,7 @@ rm -rf "$W" && unset -f bot
 ### Turn 1 -- every defined bot is listed
 
 - Action: press `Alt+1` and read the bots column.
-- Expected: its rule reads `╭─ Bots 3 ─`.
+- Expected: its caption on its first row reads `Bots 3`, with no box around the column.
 - Expected: `pb-ask` stands first, with `●` and its question under it, then `pb-note` with `Run ended <age> ago`, then `pb-zeta ○` with `No run yet` under it.
 
 ### Turn 2 -- the walk passes the never-run bot on a list and reaches it on Chat
