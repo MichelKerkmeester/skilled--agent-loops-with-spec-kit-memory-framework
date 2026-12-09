@@ -2,7 +2,7 @@
 name: cli-pi
 description: "Pi CLI executor for guarded headless coding, JSON/RPC integration, native skills/extensions, and community-package delegation."
 allowed-tools: [Bash, Read, Glob, Grep]
-version: 1.5.22.0
+version: 1.5.23.0
 ---
 
 # Pi CLI Orchestrator - Cross-AI Task Delegation
@@ -62,8 +62,8 @@ For research and review lineages, the shared deep-loop runtime owns process cons
 That runner accepts only the `research` and `review` loop types, so a single build or doc dispatch uses the child dispatch envelope in [providers-and-models.md](./references/providers-and-models.md) §5.
 Do not add a packet-local wrapper, spawn path, or command builder.
 
-**Five providers are reachable:** `openai` (the ChatGPT sign-in, named `openai-codex` before Pi 1.0), `opencode-go`, `llmgateway` (**DevPass**, the operator's LLM Gateway plan, metered per token with a 3x credit bonus), `minimax` and `mistral` (the operator's Mistral subscription, a Pi builtin, direct dispatch only).
-`llmgateway` is not a Pi builtin. It exists only because `.pi/models.json` declares it, and its setup, credentials and removal are in [.pi/custom-providers.md](../../../../.pi/custom-providers.md).
+**Six providers are reachable:** `openscale` (the operator's flat-price OpenScale plan, the default for a direct dispatch as `--model openscale/deepseek/deepseek-v4.1-flash --thinking max`), `openai` (the ChatGPT sign-in, named `openai-codex` before Pi 1.0), `opencode-go`, `llmgateway` (**DevPass**, the operator's LLM Gateway plan, metered per token with a 3x credit bonus, and still the fan-out default), `minimax` and `mistral` (the operator's Mistral subscription, a Pi builtin, direct dispatch only).
+`openscale` and `llmgateway` are not Pi builtins. They exist only because `.pi/models.json` declares them, and their setup, credentials and removal are in [.pi/custom-providers.md](../../../../.pi/custom-providers.md).
 
 **Closed roster: non-roster models are FORBIDDEN.** Dispatch ONLY the models in [references/providers-and-models.md](./references/providers-and-models.md) §2. That file is the single place the ids, thinking ceilings and per-provider id shapes are recorded, and this file names the providers without restating their models.
 The deep-loop fan-out hard-rejects any off-roster id (`isPiModelAllowed` over `PI_SUPPORTED_MODELS`). Even a direct `pi --model` invocation must not use an unlisted id.
@@ -85,7 +85,7 @@ The full flag glossary and pinned-contract citations are in the ALWAYS-loaded [c
 - **The exit code is never an availability or auth signal.** An identical unauthenticated `pi -p` dispatch returned exit `0` on the first run and exit `1` on every subsequent run in the pinned contract. Every guard in this packet checks output text (`No API key found...`), never exit code.
 - **An invalid `.pi/extensions/*.ts` fails the whole session, not just that extension.** The pinned contract confirmed Pi validates extensions must export a factory function; a broken one blocks the entire dispatch with `Extension does not export a valid factory function` rather than skipping it with a warning.
 - **The default provider is `google`, not Anthropic.** `pi --help` documents `--provider <name> (default: google)`. Do not assume an Anthropic-first default when you compose a dispatch that omits `--provider`.
-  This repository's `.pi/settings.json` overrides that builtin: `defaultProvider` is `llmgateway` and `defaultModel` is `deepseek-v4.1-flash-1017`, so a run naming no model goes there rather than to `google`.
+  This repository's `.pi/settings.json` names no default model, so a run that names no model still goes to `google`. Name the model on every dispatch.
 - **`pi install`/`pi list` require `--approve` to see or modify project-local package config.** Without it, both commands behave as if no packages exist, even when one is installed — the trust gate applies to reads, not only writes.
 - **The operator's global Pi packages load in a dispatched child, and pi-blackhole compacts it mid-run.** pi-blackhole's config (`~/.pi/agent/pi-blackhole/pi-blackhole-config.json`) auto-compacts at `compactAfterTokens`, 272,000 here, with `midRunCompaction: "resume"`.
   The compaction replaces everything the child has read with a structural summary, so a child still reading when it fires starts reading again and can loop without ever editing.

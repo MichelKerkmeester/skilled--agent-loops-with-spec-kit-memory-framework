@@ -8,7 +8,7 @@ trigger_phrases:
   - "parallel detached"
   - "cross-ai handback"
   - "share url"
-version: 1.4.34.0
+version: 1.4.35.0
 ---
 
 # cli-opencode
@@ -82,7 +82,7 @@ Expect a list of configured providers under their display names, such as `DevPas
 
 ```bash
 cd "$REPO_ROOT" && opencode run --standalone \
-  -m llmgateway/deepseek-v4.1-flash-1017#max \
+  -m openscale/deepseek/deepseek-v4.1-flash#max \
   --format json \
   "Summarize references/integration-patterns.md in one paragraph." \
   </dev/null
@@ -96,7 +96,7 @@ Add `parallel detached` or `worker farm` to a request you send from inside OpenC
 
 ```bash
 cd "$REPO_ROOT" && opencode run --standalone \
-  -m llmgateway/deepseek-v4.1-flash-1017#max \
+  -m openscale/deepseek/deepseek-v4.1-flash#max \
   --format json \
   "Run a parallel research branch for the approved spec folder." \
   </dev/null &
@@ -147,7 +147,7 @@ Each run is stateless by default. Keep every fact the session needs in the promp
 
 **Rule 1: close stdin on every non-interactive run.** Append `</dev/null` after the prompt argument and before any file redirect. A run that sends stdout and stderr to files can wait forever at 0% CPU when stdin stays open. No OpenCode 2 reproduction of the hang is recorded, and the redirect stays required. A foreground pipe such as `| tail` closes stdin for you. A background run inside a `while read` loop does not.
 
-**Rule 2: omit `--agent` on a top-level run.** The default agent covers the general case. Omitting the flag is how you select it. Pass `--agent` only for a primary profile such as `plan` or `orchestrate`, and only after `opencode run --help -m llmgateway/deepseek-v4.1-flash-1017 </dev/null` confirms the top-level form. For any other role, state the role in the prompt body, as in 'Act as a code-review agent: ...'.
+**Rule 2: omit `--agent` on a top-level run.** The default agent covers the general case. Omitting the flag is how you select it. Pass `--agent` only for a primary profile such as `plan` or `orchestrate`, and only after `opencode run --help -m openscale/deepseek/deepseek-v4.1-flash </dev/null` confirms the top-level form. For any other role, state the role in the prompt body, as in 'Act as a code-review agent: ...'.
 
 ### The Self-Invocation Guard
 
@@ -165,7 +165,7 @@ When a non-interactive parent starts the run, pass the spec folder in the prompt
 
 ```bash
 cd "$REPO_ROOT" && SYSTEM_SPEC_GATE_ENFORCE=0 AI_SESSION_CHILD=1 \
-  opencode run --standalone -m llmgateway/deepseek-v4.1-flash-1017#max --format json \
+  opencode run --standalone -m openscale/deepseek/deepseek-v4.1-flash#max --format json \
   "Spec folder: <path> (pre-approved, skip Gate 3). <task>" </dev/null
 ```
 
@@ -302,7 +302,7 @@ The packet ships a playbook with per-feature scenarios, plus checks any reader c
 | README voice | `python3 .skilled/skills/sk-doc/sk-create-with-human-voice/scripts/hvr_scan.py .skilled/skills/cli-external-orchestration/cli-opencode/README.md` | `hard blockers: 0` |
 | README references | `python3 .skilled/skills/sk-doc/sk-create-readme/scripts/check_readme_references.py .skilled/skills/cli-external-orchestration/cli-opencode/README.md` | `SUMMARY files=1 pass=1 fail=0` |
 | Playbook structure | `python3 .skilled/skills/sk-doc/scripts/validate_document.py .skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/manual-testing-playbook.md` | `✅ VALID` with one document-type warning |
-| Default dispatch | `cd . && opencode run --standalone -m llmgateway/deepseek-v4.1-flash-1017#max --format json "Say hello" </dev/null` | JSON events with a `sessionID` on every line, exit 0 |
+| Default dispatch | `cd . && opencode run --standalone -m openscale/deepseek/deepseek-v4.1-flash#max --format json "Say hello" </dev/null` | JSON events with a `sessionID` on every line, exit 0 |
 
 The playbook groups its scenarios by category: CLI invocation, external dispatch, provider and model routing, agent routing, session continuity, integration patterns, prompt templates, parallel detached sessions, cross-repo and cross-server dispatch, routing recall, plugin utilization, the git preflight advisory, the goal hook and the stress matrix.
 

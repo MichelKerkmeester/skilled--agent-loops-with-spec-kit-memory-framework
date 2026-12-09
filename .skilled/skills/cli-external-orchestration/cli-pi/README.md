@@ -7,7 +7,7 @@ trigger_phrases:
   - "pi.dev cli"
   - "delegate to pi"
   - "pi coding agent"
-version: 1.5.8.0
+version: 1.5.9.0
 ---
 
 # cli-pi
@@ -73,7 +73,7 @@ Expect one version string. This machine printed `1.5.2`. Record what yours print
 ```bash
 PI_BLACKHOLE_PASSIVE=true \
   pi -p "Review src/auth/session.ts for injection risks. Do not edit files. Return findings with file and line evidence." \
-  --model opencode-go/deepseek-v4.1-flash \
+  --model openscale/deepseek/deepseek-v4.1-flash \
   --thinking max --mode text --offline --tools read,grep,find,ls \
   </dev/null > stdout.log 2> stderr.log
 ```
@@ -84,7 +84,7 @@ Expect `stdout.log` to hold the findings as the final assistant message. Read `s
 
 ```bash
 pi --mode json "Summarize the changed files" \
-  --model opencode-go/deepseek-v4.1-flash \
+  --model openscale/deepseek/deepseek-v4.1-flash \
   --thinking max --offline </dev/null
 ```
 

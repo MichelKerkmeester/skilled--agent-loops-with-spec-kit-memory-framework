@@ -9,14 +9,15 @@ trigger_phrases:
   - "pi openai opencode-go minimax llmgateway"
   - "pi passthrough model selection"
   - "pi mistral deepseek glm route"
+  - "pi openscale deepseek route"
 importance_tier: normal
 contextType: implementation
-version: 1.5.15.0
+version: 1.5.16.0
 ---
 
 # cli-pi Providers, Models & Invocation
 
-The single catalog of the providers, authenticated model ids, the `--thinking` effort lever, and dispatch shapes the cli-pi mode can reach. cli-pi is a multi-provider passthrough with no enforced model allowlist and no fixed default model — every dispatch names its provider and model explicitly. The repository's `.pi/settings.json` does make `llmgateway/deepseek-v4.1-flash-1017` the default of a run that names no model, but that governs only such a run and never a dispatch.
+The single catalog of the providers, authenticated model ids, the `--thinking` effort lever, and dispatch shapes the cli-pi mode can reach. cli-pi is a multi-provider passthrough with no enforced model allowlist and no fixed default model — every dispatch names its provider and model explicitly. The repository's `.pi/settings.json` names no default model.
 
 ---
 
@@ -84,6 +85,16 @@ OpenCode Go gateway passthrough (subsidized "2x usage" rate). Select with `--mod
 | `glm-5.3` | Z.AI GLM-5.3, the full model rather than the flash one, via the Go gateway. Reasoning, text only, context 1M, output 131K, catalog price $1.40 in / $4.40 out per 1M (cached reads $0.26). Its ladder here is `low`/`high`/**`max`**, with no `xhigh`, so pass `--thinking max` (or `low`/`high`) explicitly. Dispatch as `pi --offline --model opencode-go/glm-5.3 --thinking max -p`. Pi also lists `opencode/glm-5.3` and `mistral/zai-glm-5-3`, but the roster carries GLM-5.3 on opencode-go only. **Direct dispatch only:** no `glm-5.3` literal is in `PI_SUPPORTED_MODELS`, so the deep-loop fan-out does not reach it. **Not dispatch-verified:** Pi lists the id, but a live turn at each level on 2026-11-19 returned `403 Model access is disabled`, because the Go plan's usage was exhausted |
 | `glm-5.3-flash` | Z.AI GLM-5.3-Flash via the Go gateway; reasoning model dispatched at `--thinking max`. Its level ladder is not recorded on a current OpenCode listing, so confirm it before choosing another level. Reachable as `--model opencode-go/glm-5.3-flash`. **Direct-dispatch route only since 2026-09-05:** the bare `glm-5.3-flash` literal now maps to `llmgateway` in `PI_MODEL_PROVIDERS`, and one literal maps to one provider, so the deep-loop fan-out reaches GLM-5.3-Flash through DevPass, not here |
 
+### openscale
+
+The operator's OpenScale Unlimited plan, base `https://api.openscale.so/v1`, OpenAI-compatible, added to Pi **by config**: a `providers.openscale` block in `.pi/models.json` (`api: openai-completions`, keyed from the macOS Keychain item `openscale-api-key` through a `!security` command) plus one `enabledModels` entry in `.pi/settings.json`. Not a Pi builtin. Setup, verification and removal live in [.pi/custom-providers.md](../../../../../.pi/custom-providers.md) §6. OpenScale names its models with the vendor path, so the Pi selector has **three segments**: `openscale/deepseek/deepseek-v4.1-flash`.
+
+The plan key (`sk-openscale-plan-…`) covers DeepSeek V4.1 Flash only, with unlimited tokens. Any other OpenScale model or `:fast` id returns `400 model_not_in_plan` on that key, so only the row below is on the roster. The plan runs two requests at full speed. A third waits for a free slot rather than failing, and extra slots run slower. That makes it the right default for a direct dispatch and the wrong one for a wide fan-out.
+
+| Model id | Notes |
+|----------|-------|
+| `openscale/deepseek/deepseek-v4.1-flash` | **The default for a direct dispatch.** DeepSeek V4.1 Flash on the OpenScale plan, reasoning **and images**, context 1,048,568 tokens, output 384K. The plan bills it flat. The `cost` block carries the pay-as-you-go list price, $0.06 in and $0.24 out per million tokens with cached reads at $0.003. The effort ladder is `low`, `high` and `max` plus off. `minimal` runs as `low`, `medium` and `xhigh` run as `high`, and the default is `high`. In Pi the map marks `minimal`, `medium` and `xhigh` null, so pass `--thinking max`, the tier the Flash pin forces. **Fan-out reachable but not the fan-out default:** the provider-qualified literal `openscale/deepseek/deepseek-v4.1-flash` is in `PI_SUPPORTED_MODELS` and dispatches as its own selector at `--thinking max`. A lineage must name it, and an unpinned lineage still goes to DevPass. On 2026-12-09 `pi --list-models` showed the row (1.0M context, 384K output, thinking and images), and a call with a placeholder key reached OpenScale and came back `401 invalid_api_key`, so the route is wired. **Dispatch-verified 2026-12-09:** with the plan key in the Keychain, a live `--thinking max` turn replied `ok` |
+
 ### llmgateway
 
 DevPass (LLM Gateway) account, base `https://api.llmgateway.io/v1`, OpenAI-compatible, added to Pi **by config** — a `providers.llmgateway` block in `.pi/models.json` (`api: openai-completions`, keyed from the macOS Keychain through a `!security` command) plus two `enabledModels` entries in `.pi/settings.json`. Not a Pi builtin; full setup, verification and removal live in [.pi/custom-providers.md](../../../../../.pi/custom-providers.md) §2. DevPass bills per token at normal API list rates; the plan buys credits at a 3x bonus, which discounts the bill rather than removing it. The gateway publishes its own per-model rates at `/v1/models`, and those are the rates carried in the `cost` blocks here. The gateway fronts many more ids than these two, and **only the two rows below are on the roster.** The undated `deepseek-v4.1-flash` is no longer registered for Pi, so pin it through OpenCode if a run must reproduce the 2026-09-10 release.
@@ -98,7 +109,7 @@ Effort policy: the ladders differ, so there is no single tier for this provider 
 
 | Model id | Notes |
 |----------|-------|
-| `llmgateway/deepseek-v4.1-flash-1017` | DeepSeek V4.1 Flash, the 2026-10-17 release, via DevPass — reasoning **and images**, billed per token at normal API list rates, like every DevPass route; the account's 3x credit bonus discounts the bill, it does not make usage free. **This is the deep-loop fan-out default for DeepSeek Flash** (bare literal `deepseek-v4.1-flash-1017`, mapped to `llmgateway`); the effort pin in `isFlashMaxPinnedModel` forces `max`, which this route accepts. It is also Pi's default model in `.pi/settings.json` and the pi-blackhole worker model at `high`. Same 1.05M context, 384K output and $0.15 in / $0.60 out per million tokens with cached reads at $0.003 as the 2026-09-10 release, and the same **effort ladder, three real levels plus off**: `none` disables thinking, `minimal` and `low` both reach **low**, `medium`, `high` and `xhigh` all reach **high** on the gateway (in Pi the map marks `xhigh` null, so `--thinking xhigh` rounds up to `max`), `max` reaches **max**, the default when nothing is sent is `high`, and this route rejects `ultra` and the integer 1-100 form. **It carries `"compat": {"supportsDeveloperRole": false}`**, for the `runware` upstream that refuses the `developer` role |
+| `llmgateway/deepseek-v4.1-flash-1017` | DeepSeek V4.1 Flash, the 2026-10-17 release, via DevPass — reasoning **and images**, billed per token at normal API list rates, like every DevPass route; the account's 3x credit bonus discounts the bill, it does not make usage free. **This is the deep-loop fan-out default for DeepSeek Flash** (bare literal `deepseek-v4.1-flash-1017`, mapped to `llmgateway`); the effort pin in `isFlashMaxPinnedModel` forces `max`, which this route accepts. It is also the pi-blackhole worker model at `high`. Same 1.05M context, 384K output and $0.15 in / $0.60 out per million tokens with cached reads at $0.003 as the 2026-09-10 release, and the same **effort ladder, three real levels plus off**: `none` disables thinking, `minimal` and `low` both reach **low**, `medium`, `high` and `xhigh` all reach **high** on the gateway (in Pi the map marks `xhigh` null, so `--thinking xhigh` rounds up to `max`), `max` reaches **max**, the default when nothing is sent is `high`, and this route rejects `ultra` and the integer 1-100 form. **It carries `"compat": {"supportsDeveloperRole": false}`**, for the `runware` upstream that refuses the `developer` role |
 | `llmgateway/glm-5.3-flash` | GLM-5.3-Flash via DevPass; reasoning, full ladder including **both `xhigh` and `max`** — the only GLM-5.3-Flash route that has both. **This is the deep-loop fan-out route for GLM-5.3-Flash** (bare literal `glm-5.3-flash`, mapped to `llmgateway` since 2026-09-05); the effort pin in `isFlashMaxPinnedModel` forces `max`, a tier this route has. Context 1.05M, output 131K. Dispatch-verified 2026-09-04 at `--thinking max` |
 
 ### mistral
@@ -116,10 +127,10 @@ Billing: Mistral's API list rate for the DeepSeek route is $0.30 in, $1.20 out a
 | `mistral/deepseek-v4-1-flash-1017` | DeepSeek V4.1 Flash, the 2026-10-17 release, hosted by Mistral. Reasoning and images, context 1M, output 128K (`pi --list-models mistral`). Dispatch-verified 2026-11-14: `pi -p --offline --model mistral/deepseek-v4-1-flash-1017` replied `OK` at both `--thinking max` and `--thinking off`. Pass `--thinking max` to match the DeepSeek Flash policy elsewhere in this file |
 | `mistral/zai-glm-5-3-flash` | Z.AI GLM-5.3-Flash, hosted by Mistral. Reasoning and images, context 1M, output 131K. Dispatch-verified 2026-11-14: replied `OK` at both `--thinking max` and `--thinking xhigh`. How the route maps each level on the wire is not measured, so pass `--thinking` explicitly |
 
-Pi's `pi --help` also lists provider env vars beyond this roster (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`, `XAI_API_KEY`, `MINIMAX_API_KEY`, `KIMI_API_KEY`, `QWEN_TOKEN_PLAN_API_KEY`, AWS). Documentation-only provider breadth is not a license to guess an unconfirmed model id — only the five authenticated providers above have a confirmed installed catalog.
+Pi's `pi --help` also lists provider env vars beyond this roster (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`, `XAI_API_KEY`, `MINIMAX_API_KEY`, `KIMI_API_KEY`, `QWEN_TOKEN_PLAN_API_KEY`, AWS). Documentation-only provider breadth is not a license to guess an unconfirmed model id — only the six authenticated providers above have a confirmed installed catalog.
 
 **OpenRouter is off this roster, and deliberately still in the fan-out.** Direct dispatch has the
-five providers above. The deep-loop fan-out additionally keeps two OpenRouter literals,
+six providers above. The deep-loop fan-out additionally keeps two OpenRouter literals,
 `deepseek/deepseek-v4-flash-vision-exp` and `z-ai/glm-5.3-flash`, mapped in `PI_MODEL_PROVIDERS`.
 Those are *distinct literals* from the bare `deepseek-v4.1-flash-1017` and `glm-5.3-flash` rows
 above: one literal maps to one provider, so the slash-prefixed pair composes an OpenRouter selector
@@ -132,23 +143,23 @@ take.
 
 ## 3. DEFAULTS & QUICK INVOCATION
 
-**cli-pi has NO fixed default model.** Pi's `--provider` default is `google` (`pi --help` documents `--provider <name> (default: google)`), but `google` is not in the authenticated roster (§2) — a dispatch that omits `--provider`/`--model` targets a provider with no authenticated model and fails on auth. Every real dispatch therefore names its provider and model explicitly; there is no skill-level default model to fall back to. The one exception is the repository's own `.pi/settings.json`, which makes `llmgateway/deepseek-v4.1-flash-1017` the default of a run that names no model, so the auth-failure consequence no longer applies inside this repository. The rule stands for every dispatch: name the provider and the model.
+**Pi has NO built-in default model, and the skill default is a choice you write out.** Pi's `--provider` default is `google` (`pi --help` documents `--provider <name> (default: google)`), but `google` is not in the authenticated roster (§2) — a dispatch that omits `--provider`/`--model` targets a provider with no authenticated model and fails on auth. Every real dispatch therefore names its provider and model explicitly. The repository's `.pi/settings.json` names no default model, so nothing catches a dispatch that omits one. When the task has no model-specific need, the skill default is `openscale/deepseek/deepseek-v4.1-flash` at `--thinking max`, written out on the command line like any other choice.
 
 | Field | Value |
 |-------|-------|
-| Default model | **None** — selected per dispatch (passthrough) |
+| Default model | `openscale/deepseek/deepseek-v4.1-flash` for a direct dispatch, always named explicitly. Pi itself has none |
 | Default provider (Pi's own) | `google` (not authenticated here — always override) |
-| Default effort | None baked in — set `--thinking` explicitly per dispatch |
+| Default effort | `--thinking max` for the default model. Set `--thinking` explicitly per dispatch |
 | Default mode | `--mode text` (print mode) |
 
 ```bash
-# Name the provider-qualified model and the effort explicitly on every dispatch; only a run that names no model picks up the repository default:
+# Name the provider-qualified model and the effort explicitly on every dispatch:
 pi -p "<prompt>" \
-  --model opencode-go/deepseek-v4.1-flash \
+  --model openscale/deepseek/deepseek-v4.1-flash \
   --thinking max --mode text --offline </dev/null
 ```
 
-Do not fabricate a default model when composing a cli-pi dispatch. The repository's `.pi/settings.json` default (`llmgateway/deepseek-v4.1-flash-1017`) covers only a run that names no model, so it is not a skill-level default to lean on. If the task has no model-specific requirement, pick a provider/model from the authenticated roster (§2) deliberately and state the choice. Since 2026-10-22 the pi-blackhole worker model is `llmgateway/deepseek-v4.1-flash-1017` at `high`, and Pi's own default model is that same DevPass DeepSeek route.
+Do not fabricate a model outside the roster when composing a cli-pi dispatch. If the task has no model-specific requirement, use the OpenScale default above, and pick another row from the authenticated roster (§2) only for a reason you state, such as a wide parallel run that would queue behind the plan's two slots. The deep-loop fan-out is different: an unpinned cli-pi lineage still runs `deepseek-v4.1-flash-1017` on DevPass. Since 2026-10-22 the pi-blackhole worker model is `llmgateway/deepseek-v4.1-flash-1017` at `high`.
 
 ---
 
@@ -185,7 +196,7 @@ When dispatching as a non-interactive child (spec-gate-neutralized worker), pref
 
 ```bash
 SYSTEM_SPEC_GATE_ENFORCE=0 AI_SESSION_CHILD=1 PI_BLACKHOLE_PASSIVE=true pi -p "<prompt>" \
-  --model opencode-go/deepseek-v4.1-flash \
+  --model openscale/deepseek/deepseek-v4.1-flash \
   --thinking max --mode text --offline \
   </dev/null > stdout.log 2> stderr.log
 ```

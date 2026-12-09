@@ -10,7 +10,7 @@ trigger_phrases:
   - "opencode run hang non-interactive"
 importance_tier: important
 contextType: implementation
-version: 1.4.19.0
+version: 1.4.20.0
 ---
 
 # OpenCode CLI - Integration Patterns
@@ -82,7 +82,7 @@ Memory epilogue: include MEMORY_HANDBACK delimiters at the end of the response s
 ```bash
 cd "$REPO_ROOT" && opencode run \
   --standalone \
-  -m llmgateway/deepseek-v4.1-flash-1017#max \
+  -m openscale/deepseek/deepseek-v4.1-flash#max \
   --format json \
   "<prompt-from-template>" </dev/null 2>&1
 ```
@@ -147,7 +147,7 @@ Success criteria:
 # Start a headless server with `opencode serve`, then dispatch into it
 cd "$REPO_ROOT" && opencode run \
   --server http://127.0.0.1:4096 \
-  -m llmgateway/deepseek-v4.1-flash-1017#max \
+  -m openscale/deepseek/deepseek-v4.1-flash#max \
   --format json \
   "<prompt-from-template>" </dev/null 2>&1
 ```
@@ -207,7 +207,7 @@ Memory epilogue: include MEMORY_HANDBACK delimiters at the end so the calling ru
 ```bash
 cd "$REPO_ROOT" && opencode run \
   --standalone \
-  -m llmgateway/deepseek-v4.1-flash-1017#max \
+  -m openscale/deepseek/deepseek-v4.1-flash#max \
   --format json \
   "<prompt-from-template>" </dev/null 2>&1
 ```
@@ -335,7 +335,7 @@ opencode run -m <provider/model>#max "<prompt>" </dev/null > stdout 2> stderr
 ```bash
 timeout 720 opencode run \
   --standalone \
-  -m llmgateway/deepseek-v4.1-flash-1017#max \
+  -m openscale/deepseek/deepseek-v4.1-flash#max \
   --auto \
   "$(cat prompt.md)" \
   </dev/null \

@@ -9,7 +9,7 @@ trigger_phrases:
   - "opencode multi-agent workflow"
 importance_tier: normal
 contextType: implementation
-version: 1.4.17.0
+version: 1.4.18.0
 ---
 
 # OpenCode CLI - Agent Delegation
@@ -59,7 +59,7 @@ This separation of concerns is load-bearing for the cli-opencode skill: the call
 ```bash
 cd /repo && opencode run --standalone \
   --agent <slug> \
-  -m llmgateway/deepseek-v4.1-flash-1017#max \
+  -m openscale/deepseek/deepseek-v4.1-flash#max \
   --format json \
   "<prompt>" </dev/null
 ```
@@ -230,15 +230,15 @@ Pick the agent that matches the task type. Default to omitting `--agent` (the `g
 
 | Task type | Agent | Invocation pattern |
 |-----------|-------|---------------------|
-| Codebase exploration | `context` | **Subagent, route via `orchestrate`.** `cd /repo && opencode run --standalone --agent orchestrate -m llmgateway/deepseek-v4.1-flash-1017#high --format json "Use the context subagent: map the dependency graph for src/" </dev/null` |
-| Multi-agent coordination | `orchestrate` | `cd /repo && opencode run --standalone --agent orchestrate -m llmgateway/deepseek-v4.1-flash-1017#high --format json "Coordinate review and testing of auth module" </dev/null` |
-| Documentation generation | `markdown` | **Subagent, route via `orchestrate`.** `cd /repo && opencode run --standalone --agent orchestrate -m llmgateway/deepseek-v4.1-flash-1017#high --format json "Use the markdown subagent: generate a README for the cli-opencode skill" </dev/null` |
-| Code review | `review` | **Subagent, route via `orchestrate`.** `cd /repo && opencode run --standalone --agent orchestrate -m llmgateway/deepseek-v4.1-flash-1017#high --format json "Use the review subagent: review @src/auth.ts for security issues" </dev/null`. Or use the `As @review:` prompt-prefix pattern in §5, with no `--agent` flag at all |
-| Root cause debugging | `debug` | **Subagent, route via `orchestrate`.** `cd /repo && opencode run --standalone --agent orchestrate -m llmgateway/deepseek-v4.1-flash-1017#high --format json "Use the debug subagent: debug this error: <error>" </dev/null` |
+| Codebase exploration | `context` | **Subagent, route via `orchestrate`.** `cd /repo && opencode run --standalone --agent orchestrate -m openscale/deepseek/deepseek-v4.1-flash#high --format json "Use the context subagent: map the dependency graph for src/" </dev/null` |
+| Multi-agent coordination | `orchestrate` | `cd /repo && opencode run --standalone --agent orchestrate -m openscale/deepseek/deepseek-v4.1-flash#high --format json "Coordinate review and testing of auth module" </dev/null` |
+| Documentation generation | `markdown` | **Subagent, route via `orchestrate`.** `cd /repo && opencode run --standalone --agent orchestrate -m openscale/deepseek/deepseek-v4.1-flash#high --format json "Use the markdown subagent: generate a README for the cli-opencode skill" </dev/null` |
+| Code review | `review` | **Subagent, route via `orchestrate`.** `cd /repo && opencode run --standalone --agent orchestrate -m openscale/deepseek/deepseek-v4.1-flash#high --format json "Use the review subagent: review @src/auth.ts for security issues" </dev/null`. Or use the `As @review:` prompt-prefix pattern in §5, with no `--agent` flag at all |
+| Root cause debugging | `debug` | **Subagent, route via `orchestrate`.** `cd /repo && opencode run --standalone --agent orchestrate -m openscale/deepseek/deepseek-v4.1-flash#high --format json "Use the debug subagent: debug this error: <error>" </dev/null` |
 | Iterative research loop | `deep-research` | **Command-only.** Dispatch via `/deep:research` (or `/deep:research:auto`). Direct `opencode run --agent deep-research` is forbidden. The parent command owns iteration state, JSONL, and convergence. |
 | Iterative code review loop | `deep-review` | **Command-only.** Dispatch via `/deep:review` (or `/deep:review:auto`). Direct `opencode run --agent deep-review` is forbidden. The parent command owns iteration state and severity-weighted convergence. |
-| Multi-strategy planning | `ai-council` | **Command-only.** Dispatch via `/speckit:ai-council` for a full session, or `cd /repo && opencode run --standalone --agent orchestrate -m llmgateway/deepseek-v4.1-flash-1017#high --format json "Dispatch @ai-council: plan the authentication redesign, compare three strategies. Spec folder: <pre-bound packet>." </dev/null` and let orchestrate's routing Task-dispatch `@ai-council`, scoped-write to that packet's `ai-council/**`. Direct `opencode run --agent ai-council` is forbidden as of `mode: subagent`. |
-| Default / unspecified | (none, omit `--agent`) | `cd /repo && opencode run --standalone -m llmgateway/deepseek-v4.1-flash-1017#high --format json "<prompt>" </dev/null`. Omit `--agent`, because the default agent already runs when the flag is absent |
+| Multi-strategy planning | `ai-council` | **Command-only.** Dispatch via `/speckit:ai-council` for a full session, or `cd /repo && opencode run --standalone --agent orchestrate -m openscale/deepseek/deepseek-v4.1-flash#high --format json "Dispatch @ai-council: plan the authentication redesign, compare three strategies. Spec folder: <pre-bound packet>." </dev/null` and let orchestrate's routing Task-dispatch `@ai-council`, scoped-write to that packet's `ai-council/**`. Direct `opencode run --agent ai-council` is forbidden as of `mode: subagent`. |
+| Default / unspecified | (none, omit `--agent`) | `cd /repo && opencode run --standalone -m openscale/deepseek/deepseek-v4.1-flash#high --format json "<prompt>" </dev/null`. Omit `--agent`, because the default agent already runs when the flag is absent |
 
 ---
 
@@ -248,7 +248,7 @@ Mirroring the sibling cli-* skills, cli-opencode supports an inline routing patt
 
 ```bash
 cd /repo && opencode run --standalone \
-  -m llmgateway/deepseek-v4.1-flash-1017#max \
+  -m openscale/deepseek/deepseek-v4.1-flash#max \
   --format json \
   "As @review: Inspect @src/auth.ts for security issues. Surface any P0 / P1 findings with file:line citations." </dev/null
 ```
@@ -276,7 +276,7 @@ Example:
 ```bash
 cd /repo && opencode run --standalone \
   --agent orchestrate \
-  -m llmgateway/deepseek-v4.1-flash-1017#max \
+  -m openscale/deepseek/deepseek-v4.1-flash#max \
   --format json \
   "Coordinate a code review for the approved spec folder. Dispatch @review for the code. Aggregate findings." </dev/null
 ```
@@ -317,7 +317,7 @@ The calling AI wants a security-focused review of a single file. No `--agent` fl
 
 ```bash
 cd /path/to/repo && opencode run --standalone \
-  -m llmgateway/deepseek-v4.1-flash-1017#max \
+  -m openscale/deepseek/deepseek-v4.1-flash#max \
   --format json \
   "As @review: audit @src/auth/handler.ts for OWASP Top 10 issues. Surface findings as P0 / P1 / P2 with file:line citations. READ-ONLY: do not propose fixes." </dev/null
 ```
@@ -335,7 +335,7 @@ The calling AI's first 3 debug attempts failed. Escalate to a fresh-context disp
 
 ```bash
 cd /path/to/repo && opencode run --standalone \
-  -m llmgateway/deepseek-v4.1-flash-1017#max \
+  -m openscale/deepseek/deepseek-v4.1-flash#max \
   --format json \
   "As @debug: Login returns 401 despite valid credentials. Error at @src/auth/handler.ts:45. Prior attempts: verified token expiry, checked DB connection, confirmed env vars. Run the Observe -> Analyze -> Hypothesize -> Fix methodology. Write findings to debug-delegation.md." </dev/null
 ```
@@ -352,11 +352,11 @@ cd /path/to/repo && opencode run --standalone \
 
 ```bash
 # Capture JSON event stream to file (no --agent; subagent role carried in the prompt)
-cd /repo && opencode run --standalone -m llmgateway/deepseek-v4.1-flash-1017#high --format json \
+cd /repo && opencode run --standalone -m openscale/deepseek/deepseek-v4.1-flash#high --format json \
   "As @review: review @src/auth.ts" </dev/null > /tmp/review-events.jsonl
 
 # Capture stdout to a variable (no --agent; subagent role carried in the prompt)
-RESULT=$(cd /repo && opencode run --standalone -m llmgateway/deepseek-v4.1-flash-1017#high --format json \
+RESULT=$(cd /repo && opencode run --standalone -m openscale/deepseek/deepseek-v4.1-flash#high --format json \
   "As @context: list exported symbols in src/" </dev/null)
 
 # Check exit status

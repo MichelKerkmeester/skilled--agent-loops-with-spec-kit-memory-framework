@@ -2,7 +2,7 @@
 name: cli-opencode
 description: "OpenCode CLI orchestrator: external dispatch, in-OpenCode parallel sessions, cross-AI handback with full runtime context."
 allowed-tools: [Bash, Read, Glob, Grep]
-version: 2.0.2.0
+version: 2.0.3.0
 ---
 
 # OpenCode CLI Orchestrator - Full-Runtime Cross-AI Dispatch
@@ -105,8 +105,8 @@ The one-shot pre-flight bash, the decision trees and the error-recovery contract
 
 ### Default Invocation (Skill Default)
 
-**Default model, effort and format**: the default is `llmgateway/deepseek-v4.1-flash-1017` at the `max` effort with `--format json`.
-The dispatch starts in the repo root, adds `--standalone` and puts effort on the model id: `-m llmgateway/deepseek-v4.1-flash-1017#max`.
+**Default model, effort and format**: the default is `openscale/deepseek/deepseek-v4.1-flash` at the `max` effort with `--format json`.
+The dispatch starts in the repo root, adds `--standalone` and puts effort on the model id: `-m openscale/deepseek/deepseek-v4.1-flash#max`.
 Full argv and the provider check: [`references/cli-reference.md`](./references/cli-reference.md) §4.
 
 > **Fan-out fallback:** a deep-loop lineage that pins no model runs **DeepSeek V4.1 Flash**. The family is named here without a version or an effort tier on purpose, so this line does not go stale when the family ships a point release. The runner resolves the current id, and a drift test keeps the two in the same family.
@@ -114,7 +114,7 @@ Full argv and the provider check: [`references/cli-reference.md`](./references/c
 > **The `--agent` flag (read this):** Do NOT pass `--agent` on a top-level `opencode run`.
 > The default agent is correct for almost every dispatch; it applies when you omit `--agent`.
 > To target a specific agent profile, describe the role in the prompt body (e.g. "Act as a code-review agent: …").
-> Pass `--agent <name>` only after `opencode run --help -m llmgateway/deepseek-v4.1-flash-1017 </dev/null` confirms acceptance.
+> Pass `--agent <name>` only after `opencode run --help -m openscale/deepseek/deepseek-v4.1-flash </dev/null` confirms acceptance.
 > On OpenCode 2.0.32, `--agent <slug>` runs the session as that agent, including `general`. An unknown slug exits 1; an "As @review" body stays with the default agent.
 > Full roster and top-level rules: [`references/agent-delegation.md`](./references/agent-delegation.md).
 
@@ -138,7 +138,7 @@ Core flags on OpenCode 2:
 
 Run `opencode models --standalone` filtered for the `<provider>/` prefix; `models` takes no provider argument. Defaults live in §3 Default Invocation, and the roster is [references/providers-and-models.md](references/providers-and-models.md).
 
-**Five providers are reachable** (`opencode-go`, `openai`, `llmgateway` (**DevPass**), `minimax`, `mistral`), with `llmgateway/deepseek-v4.1-flash-1017` the single default, and the full roster and per-provider caveats in [references/providers-and-models.md](references/providers-and-models.md).
+**Six providers are reachable** (`openscale`, `opencode-go`, `openai`, `llmgateway` (**DevPass**), `minimax`, `mistral`), with `openscale/deepseek/deepseek-v4.1-flash` the single default for a direct dispatch, and the full roster and per-provider caveats in [references/providers-and-models.md](references/providers-and-models.md).
 One cross-provider footgun is worth carrying here: **id shape differs per provider**, and copying a form between providers returns a 400 (see [references/providers-and-models.md](references/providers-and-models.md) §2).
 
 **Closed roster: only models catalogued in that reference may be dispatched. Any model outside it is FORBIDDEN for cli-opencode** (a hard discipline rule, since cli-opencode has no code-enforced allowlist).
@@ -151,7 +151,7 @@ The calling AI is the conductor. OpenCode distinguishes **primary agents** (invo
 
 OpenCode lists `plan` and the repo's `orchestrate` as primary agents, and `general` as a subagent, on 2.0.32.
 **Never pass `--agent general`**; the default agent covers that case.
-Pin `--agent plan|orchestrate` only when the task needs that profile and `opencode run --help -m llmgateway/deepseek-v4.1-flash-1017 </dev/null` confirms top-level acceptance. Otherwise, state the role in the prompt body.
+Pin `--agent plan|orchestrate` only when the task needs that profile and `opencode run --help -m openscale/deepseek/deepseek-v4.1-flash </dev/null` confirms top-level acceptance. Otherwise, state the role in the prompt body.
 
 #### Subagents, dispatched as Task subagents from a primary
 
@@ -187,7 +187,7 @@ Cross-repo dispatch starts in the target directory, and `--server <url>` points 
 1. Verify OpenCode CLI is installed before first invocation. Confirm the version baseline for OpenCode 2 (2.3.2), with drift handling per `references/cli-reference.md` §9.
 2. **Run the self-invocation guard before dispatch** (ADR-001): Layer 1 env-var lookup for any `OPENCODE_*` other than `OPENCODE_API_KEY`, Layer 2 process-ancestry probe for `opencode` parent, Layer 3 `~/.opencode/state/<id>/lock` probe. Trip on ANY positive. Refuse unless the prompt has explicit parallel-session keywords.
 3. Pin model, effort, format and working directory explicitly.
-   - Default: `-m llmgateway/deepseek-v4.1-flash-1017#max --format json` with a start-in-directory `cd`.
+   - Default: `-m openscale/deepseek/deepseek-v4.1-flash#max --format json` with a start-in-directory `cd`.
    - **No `--agent`**: the default agent covers the general case, so omit the flag. Put agent-profile requests in the prompt body.
    - Honor user overrides verbatim. Check the id against the roster in [references/providers-and-models.md](references/providers-and-models.md) rather than memory; each provider allows a specific set and a specific id shape.
 4. Pass `--format json` unless the calling AI explicitly wants formatted output. The JSON event stream is what external runtimes parse incrementally.
@@ -203,7 +203,7 @@ Cross-repo dispatch starts in the target directory, and `--server <url>` points 
 8. Validate dispatched session output: parse JSON events incrementally (tool calls, partial messages, final summary), run syntax checks if code generated, and cross-reference against project standards via `sk-code` surface detection plus its code-review mode for findings-first review (see ALWAYS rule 12).
 9. Capture stderr (`2>&1`) to catch tool errors and warnings.
 10. Classify the use case (1 / 2 / 3) before dispatching. The smart router refuses dispatches that do not map to one of the three.
-11. **Run the Provider Auth Pre-Flight once per session** (see §3 Provider Auth Pre-Flight). Cache the configured-providers list. If the default provider is missing (`llmgateway`), ASK the user. Never silently substitute the model. If a later dispatch returns an auth error, invalidate the cache and rerun the pre-flight before retrying.
+11. **Run the Provider Auth Pre-Flight once per session** (see §3 Provider Auth Pre-Flight). Cache the configured-providers list. If the default provider is missing (`openscale`), ASK the user. Never silently substitute the model. If a later dispatch returns an auth error, invalidate the cache and rerun the pre-flight before retrying.
 12. **Code Standards Loading (surface-aware contract):** For code review or generation, instruct the session to:
     - (1) Load `sk-code`.
     - (2) Let `sk-code` emit a surface tag matching the detected stack.
@@ -242,9 +242,9 @@ Cross-repo dispatch starts in the target directory, and `--server <url>` points 
     - Copy the preamble from [`shared/references/child-dispatch-preamble.md`](../shared/references/child-dispatch-preamble.md) to the top of every non-interactive prompt.
     - The variable also tells the per-session worktree wrapper (`.skilled/bin/worktree-session.sh`) that dispatched `opencode run` is an orchestrated sub-session sharing the parent's worktree rather than allocating its own.
     - The wrapper checks `AI_SESSION_CHILD` plus a `git --git-common-dir` backstop, then execs in place when set.
-    - Pattern: `AI_SESSION_CHILD=1 opencode run -m llmgateway/deepseek-v4.1-flash-1017#max ... </dev/null`. Harmless when the wrapper is not in use.
+    - Pattern: `AI_SESSION_CHILD=1 opencode run -m openscale/deepseek/deepseek-v4.1-flash#max ... </dev/null`. Harmless when the wrapper is not in use.
     - See `.skilled/bin/README.md` → "Worktree session isolation".
-    - Prepend `SYSTEM_SPEC_GATE_ENFORCE=0` next to it so the child never inherits an enforced spec-gate from the parent shell: `SYSTEM_SPEC_GATE_ENFORCE=0 AI_SESSION_CHILD=1 opencode run -m llmgateway/deepseek-v4.1-flash-1017#max ... </dev/null`.
+    - Prepend `SYSTEM_SPEC_GATE_ENFORCE=0` next to it so the child never inherits an enforced spec-gate from the parent shell: `SYSTEM_SPEC_GATE_ENFORCE=0 AI_SESSION_CHILD=1 opencode run -m openscale/deepseek/deepseek-v4.1-flash#max ... </dev/null`.
 
 18. **Agent-persona injection (attach identity, not just the task).** Every dispatch composes `{resolved agent persona + task prompt}`, never a bare task.
     - Resolve the persona from the ACTIVE runtime's agent directory per AGENTS.md §9 (`.opencode/agents/<name>.md`, `.claude/agents/<name>.md`, etc.). Never hardcode one runtime.

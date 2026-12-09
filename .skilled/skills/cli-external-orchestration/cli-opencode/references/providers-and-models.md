@@ -5,12 +5,13 @@ trigger_phrases:
   - "opencode providers and models"
   - "which model for opencode dispatch"
   - "opencode effort suffix"
-  - "opencode default model llmgateway flash"
+  - "opencode default model openscale flash"
   - "opencode minimax llmgateway gpt dispatch"
   - "opencode mistral deepseek glm route"
+  - "opencode openscale deepseek route"
 importance_tier: normal
 contextType: implementation
-version: 1.4.25.0
+version: 1.4.26.0
 ---
 
 # cli-opencode Providers, Models & Invocation
@@ -71,7 +72,7 @@ GPT-6 via the `openai` provider: three personas (sol/luna/terra) × two speed ti
 
 ### opencode-go
 
-opencode-go gateway (subsidized "2x usage" rate). It fronts the DeepSeek, GLM, Qwen and Hy4 families, and its flash route is `opencode-go/deepseek-v4.1-flash` (the direct DeepSeek API provider was retired). It is not the mode default: `llmgateway/deepseek-v4.1-flash-1017` is. Confirm live slugs with `opencode models --standalone` filtered for the `opencode-go/` prefix.
+opencode-go gateway (subsidized "2x usage" rate). It fronts the DeepSeek, GLM, Qwen and Hy4 families, and its flash route is `opencode-go/deepseek-v4.1-flash` (the direct DeepSeek API provider was retired). It is not the mode default: `openscale/deepseek/deepseek-v4.1-flash` is. Confirm live slugs with `opencode models --standalone` filtered for the `opencode-go/` prefix.
 
 | Model id | Default? | Notes |
 |----------|----------|-------|
@@ -81,9 +82,21 @@ opencode-go gateway (subsidized "2x usage" rate). It fronts the DeepSeek, GLM, Q
 | `opencode-go/qwen3.8-max` | no | Qwen 3.8 Max via the Go gateway. No dispatch on OpenCode 2 is recorded. Not listed by `opencode models --standalone` on OpenCode 2.3.2 on 2026-11-19, so confirm the listing shows it under the `opencode-go/` prefix before dispatching it |
 | `opencode-go/hy4-flash-free` | no | Hy4 Flash Free via the Go gateway. It is a reasoning model that takes images as well as text, with a 1M context and 65K output, and the catalog prices it at $0 per token. Its thinking levels are not recorded on OpenCode 2, so confirm a level with a one-turn run before dispatching `-m opencode-go/hy4-flash-free#<level>`, which needs its own opencode-go login (`opencode auth login opencode-go`). Pi does not list this id, so it is an OpenCode route only. The gateway also lists `hy4`, `hy4-preview` and `hy3`, which are outside this roster. OpenCode 2.3.2 listed the id on 2026-11-19. No dispatch on OpenCode 2 is recorded |
 
+### openscale
+
+The operator's OpenScale Unlimited plan, base `https://api.openscale.so/v1`, OpenAI-compatible. It hosts this mode's **default model**, `openscale/deepseek/deepseek-v4.1-flash`. OpenScale is not on models.dev, so OpenCode knows it only through the `providers.openscale` block in the repository's `opencode.json`, which uses the OpenCode 2 `providers` schema and sets `reasoning_content` as the reasoning field. Pass the **three-segment** `openscale/deepseek/<id>` to `-m`: OpenScale names its models with the vendor path, and that path is the id sent on the wire. Confirm the listing with `opencode models --standalone` filtered for the `openscale/` prefix.
+
+> **The plan covers one model and two requests at a time.** A plan key (`sk-openscale-plan-…`) gets unlimited tokens on DeepSeek V4.1 Flash only. Any other OpenScale model, and any `:fast` id, returns `400 model_not_in_plan` on a plan key. The plan runs two requests at full speed. A third waits for a free slot by default rather than failing, and extra slots run at lower priority and lower speed. OpenScale also caps each account at 100 requests and 10M tokens per minute per model. Keep wide parallel work on another route: the deep-loop fan-out default stays on DevPass for that reason.
+
+> **The credential comes from the Keychain.** Store the plan key once as the `openscale-api-key` Keychain item, then import it into OpenCode's credential store with the command in [`.pi/custom-providers.md`](../../../../../.pi/custom-providers.md) §6. The key never enters a process environment or a command line. An exported `OPENSCALE_API_KEY` also works for a direct dispatch, because the provider block lists it. The deep-loop fan-out does not pass that variable through to a child. The provider is declared in this repository's `opencode.json` only, so a dispatch started in another directory cannot resolve it and names a catalog route such as `llmgateway/deepseek-v4.1-flash-1017`.
+
+| Model id | Default? | Notes |
+|----------|----------|-------|
+| `openscale/deepseek/deepseek-v4.1-flash` | ✓ | **The mode default.** DeepSeek V4.1 Flash on the OpenScale plan, reasoning **and images**. Dispatch it as `-m openscale/deepseek/deepseek-v4.1-flash#max`. Context 1,048,568 tokens, output 384K. The plan key bills it flat. The pay-as-you-go list price is $0.06 in and $0.24 out per million tokens, cached reads $0.003. Three efforts plus off: **`low`**, **`high`** and **`max`**, with `minimal` running as `low`, `medium` and `xhigh` running as `high`, and `none` disabling thinking. Default `high`. The plain id moves to each new DeepSeek release. On 2026-12-09 OpenCode 2.5.0, a release past the pinned 2.3.2, listed the id, and a call with a placeholder key reached OpenScale and came back `401 invalid_api_key`, so the route is wired. **Dispatch-verified 2026-12-09:** with the plan key imported, a live `#max` turn replied `ok` |
+
 ### llmgateway
 
-DevPass (LLM Gateway) subscription, base `https://api.llmgateway.io/v1`, OpenAI-compatible. It hosts this mode's **default model**, `llmgateway/deepseek-v4.1-flash-1017`. Pass the **two-segment** `llmgateway/<id>` to `-m`. Authenticate with `opencode auth login`, where the credential registers as **`llmgateway`** and shows in `opencode auth list` as "DevPass (LLM Gateway)". Confirm live slugs with `opencode models --standalone` filtered for the `llmgateway/` prefix.
+DevPass (LLM Gateway) subscription, base `https://api.llmgateway.io/v1`, OpenAI-compatible. It hosted this mode's default until 2026-12-09 and stays the deep-loop fan-out default for cli-opencode lineages. Pass the **two-segment** `llmgateway/<id>` to `-m`. Authenticate with `opencode auth login`, where the credential registers as **`llmgateway`** and shows in `opencode auth list` as "DevPass (LLM Gateway)". Confirm live slugs with `opencode models --standalone` filtered for the `llmgateway/` prefix.
 
 > **The gateway takes BARE model ids.** `llmgateway/deepseek-v4.1-flash-1017` is provider + id, and the id sent on the wire is `deepseek-v4.1-flash-1017`. Sending a prefixed id returns `400 "Provider llmgateway does not support model …"`. The gateway also rewrites ids upstream in its reply (`deepseek/…`, `zai/…`). Those names are informational and are never sent.
 
@@ -93,13 +106,13 @@ DevPass (LLM Gateway) subscription, base `https://api.llmgateway.io/v1`, OpenAI-
 
 | Model id | Default? | Notes |
 |----------|----------|-------|
-| `llmgateway/deepseek-v4.1-flash-1017` | ✓ | **The mode default.** DeepSeek V4.1 Flash via DevPass, the 2026-10-17 release, reasoning **and images**. Dispatch it as `-m llmgateway/deepseek-v4.1-flash-1017#max`. Context 1.05M, output 384K, $0.15 in and $0.60 out per million tokens, cached reads $0.003. Well under the gateway's Premium threshold, so no weekly cap. Three efforts plus off: **`low`**, **`high`** and **`max`**, with `minimal` folding into `low`, `medium` and `xhigh` folding into `high`, and `none` disabling thinking. Default `high`. `ultra` and the integer form are rejected here |
-| `llmgateway/deepseek-v4.1-flash` | no | The **2026-09-10** release of DeepSeek V4.1 Flash via DevPass, still selectable and pinnable. It carries the same 1.05M context, 384K output, $0.15 in and $0.60 out per million tokens and cached reads $0.003, and the same effort ladder as the `-1017` release, so pinning it trades no capability and no price. DeepSeek's own provider route for it **deactivates on 2026-10-24**, after which the `-1017` default is the one that keeps answering. Dispatch it as `-m llmgateway/deepseek-v4.1-flash#max`. Live-verified 2026-09-10. `low`/**`high`**/**`max`** plus off, default `high`; `ultra` and the integer form are rejected here. It replaced `deepseek-v4-flash-vision-exp`, which the gateway deactivated and now answers `410` for |
+| `llmgateway/deepseek-v4.1-flash-1017` | no | **The deep-loop fan-out default.** DeepSeek V4.1 Flash via DevPass, the 2026-10-17 release, reasoning **and images**. Dispatch it as `-m llmgateway/deepseek-v4.1-flash-1017#max`. Context 1.05M, output 384K, $0.15 in and $0.60 out per million tokens, cached reads $0.003. Well under the gateway's Premium threshold, so no weekly cap. Three efforts plus off: **`low`**, **`high`** and **`max`**, with `minimal` folding into `low`, `medium` and `xhigh` folding into `high`, and `none` disabling thinking. Default `high`. `ultra` and the integer form are rejected here |
+| `llmgateway/deepseek-v4.1-flash` | no | The **2026-09-10** release of DeepSeek V4.1 Flash via DevPass, still selectable and pinnable. It carries the same 1.05M context, 384K output, $0.15 in and $0.60 out per million tokens and cached reads $0.003, and the same effort ladder as the `-1017` release, so pinning it trades no capability and no price. DeepSeek's own provider route for it **deactivates on 2026-10-24**, after which the `-1017` release is the one that keeps answering. Dispatch it as `-m llmgateway/deepseek-v4.1-flash#max`. Live-verified 2026-09-10. `low`/**`high`**/**`max`** plus off, default `high`; `ultra` and the integer form are rejected here. It replaced `deepseek-v4-flash-vision-exp`, which the gateway deactivated and now answers `410` for |
 | `llmgateway/glm-5.3-flash` | no | GLM-5.3-Flash via DevPass, a reasoning route with the full ladder including **both `xhigh` and `max`**, the only GLM-5.3-Flash route carrying both, so dispatch it as `-m llmgateway/glm-5.3-flash#max`. Context 1.05M, output 131K. Dispatch-tested 2026-09-04 |
 
 ### mistral
 
-The operator's Mistral subscription, through OpenCode's built-in `mistral` provider at `https://api.mistral.ai/v1`. Mistral hosts both models below as third-party open-weight models it serves without modification. The credential is saved through OpenCode's connect flow and registers as the `mistral` integration. On 2026-11-14, `opencode models --standalone` on OpenCode 2.3.0 listed both ids, and a one-turn `opencode run --standalone` on each replied `OK`. A non-default route: `llmgateway/deepseek-v4.1-flash-1017` stays the mode default.
+The operator's Mistral subscription, through OpenCode's built-in `mistral` provider at `https://api.mistral.ai/v1`. Mistral hosts both models below as third-party open-weight models it serves without modification. The credential is saved through OpenCode's connect flow and registers as the `mistral` integration. On 2026-11-14, `opencode models --standalone` on OpenCode 2.3.0 listed both ids, and a one-turn `opencode run --standalone` on each replied `OK`. A non-default route: `openscale/deepseek/deepseek-v4.1-flash` is the mode default.
 
 > **Mistral ids use dashes, not dots.** The DeepSeek id is `deepseek-v4-1-flash-1017` and the GLM id carries the vendor, `zai-glm-5-3-flash`. The DevPass forms (`deepseek-v4.1-flash-1017`, `glm-5.3-flash`) do not resolve on this provider. Mistral's docs page URL drops the `-1` (`deepseek-v4-flash-1017`), and that slug is not the id either.
 
@@ -120,18 +133,18 @@ Dispatch this mode's default without opening any other file:
 
 | Field | Value |
 |-------|-------|
-| Default model | `llmgateway/deepseek-v4.1-flash-1017` |
-| Default effort | `-m llmgateway/deepseek-v4.1-flash-1017#max` (flash is max-tier-pinned by policy) |
+| Default model | `openscale/deepseek/deepseek-v4.1-flash` |
+| Default effort | `-m openscale/deepseek/deepseek-v4.1-flash#max` (flash is max-tier-pinned by policy) |
 | Default format | `--format json` |
 
 ```bash
 cd "$REPO_ROOT" && opencode run --standalone \
-  -m llmgateway/deepseek-v4.1-flash-1017#max \
+  -m openscale/deepseek/deepseek-v4.1-flash#max \
   --format json \
   "<prompt>" </dev/null
 ```
 
-OpenCode 2.0.32 listed no `opencode-go` provider without its own login, so `llmgateway/deepseek-v4.1-flash-1017` is the single default (2.3.2 listed `opencode-go/` ids on 2026-11-19, and the default stays unchanged). Confirm that `opencode models --standalone` lists the `<provider>/` prefix of the model you pass to `-m` first. A leading `cd` carries the working directory, and the model id carries the effort as its `#<level>` suffix. The install and upgrade path is in [install-and-versions.md](./install-and-versions.md).
+`openscale/deepseek/deepseek-v4.1-flash` is the single default for a direct dispatch. The deep-loop fan-out keeps `llmgateway/deepseek-v4.1-flash-1017` as its default for unpinned cli-opencode lineages, because the OpenScale plan runs only two requests at full speed. Confirm that `opencode models --standalone` lists the `<provider>/` prefix of the model you pass to `-m` first. A leading `cd` carries the working directory, and the model id carries the effort as its `#<level>` suffix. The install and upgrade path is in [install-and-versions.md](./install-and-versions.md).
 
 If the default provider is not configured, the mode ASKS the operator before substituting. It never silently swaps a model. See the auth pre-flight decision tree in [cli-reference.md](./cli-reference.md) §4.
 
@@ -139,14 +152,15 @@ If the default provider is not configured, the mode ASKS the operator before sub
 
 ## 4. REASONING-EFFORT / THINKING LEVER
 
-cli-opencode expresses reasoning effort through the model id (`-m provider/model#<level>`), which maps to a provider-specific effort scale. Default skill behavior is `#high` for non-pinned models, and the default model is pinned to its max tier by policy: `llmgateway/deepseek-v4.1-flash-1017` at `#max`. No effort ladder is recorded on OpenCode 2 except the `mistral` row, observed on OpenCode 2.3.0, so pass the level explicitly and confirm it with a one-turn run before relying on it.
+cli-opencode expresses reasoning effort through the model id (`-m provider/model#<level>`), which maps to a provider-specific effort scale. Default skill behavior is `#high` for non-pinned models, and the default model is pinned to its max tier by policy: `openscale/deepseek/deepseek-v4.1-flash` at `#max`. No effort ladder is recorded on OpenCode 2 except the `mistral` row, observed on OpenCode 2.3.0, so pass the level explicitly and confirm it with a one-turn run before relying on it.
 
 | Provider | Effort ladder |
 |----------|----------------------|
 | `opencode-go` (`deepseek-v4.1-flash`) | dispatch it as `-m opencode-go/deepseek-v4.1-flash#max`, which needs its own opencode-go login (`opencode auth login opencode-go`). It is a reasoning model pinned to the max thinking tier by policy. The fan-out builder upgrades a lower requested effort automatically |
 | `minimax` (MiniMax-M3) | behavior unverified, omitted by default. Confirm before relying |
 | `openai` GPT-6 | not recorded on OpenCode 2. The `-fast` slugs are the low-latency Fast tier. The Codex catalog lists GPT-6.1 Terra's efforts as `low` through `ultra` |
-| `llmgateway` (DevPass) | per-model, not per-provider, and not recorded on OpenCode 2. The default `deepseek-v4.1-flash-1017` is pinned to `#max` by policy. Always pass the level explicitly here |
+| `openscale` | `low`, `high` and `max` plus off, from OpenScale's own model table, declared in the provider block's `capabilities.reasoning.effort`. The default is pinned to `#max` by policy |
+| `llmgateway` (DevPass) | per-model, not per-provider, and not recorded on OpenCode 2. The fan-out default `deepseek-v4.1-flash-1017` is pinned to `#max` by policy. Always pass the level explicitly here |
 | `mistral` | Both roster ids accept `#max`, and the DeepSeek id refuses `#ultra`. The rest of either ladder is not measured, so pass `#max` explicitly |
 
 ---
@@ -158,7 +172,7 @@ When dispatching as a non-interactive child (spec-gate-neutralized worker), pref
 
 ```bash
 cd "$REPO_ROOT" && SYSTEM_SPEC_GATE_ENFORCE=0 AI_SESSION_CHILD=1 \
-  opencode run --standalone -m llmgateway/deepseek-v4.1-flash-1017#max --format json \
+  opencode run --standalone -m openscale/deepseek/deepseek-v4.1-flash#max --format json \
   "<prompt>" </dev/null > stdout.log 2> stderr.log
 ```
 
