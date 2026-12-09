@@ -34,7 +34,7 @@ Load the presentation contract before showing the menu, a plan, a digest, a resu
 - `_routes.yaml` is the canonical routing and mutation-class manifest, and this command owns the routes whose `command` is `/doctor:agents-md`.
 - `execution_mode` is always `INTERACTIVE`. No `:auto` or `:confirm` suffix is supported.
 - The first positional token of `$ARGUMENTS` is the target. With no token the target is `check`, the route marked `default_target` because it only reads, so `/doctor:agents-md` and `/doctor:agents-md check` both run it. A bare `/doctor:agents-md` never reaches `embed` or `restore`, which write. `list`, `?` and `menu` show the presentation contract's startup menu instead of binding a target.
-- `--json` and `--root <dir>` belong to `check`. `--dry-run`, `--root <dir>`, `--plan-digest <digest>`, `--keep-claude-md`, `--remove-claude-md` and `--create-router` belong to `embed`. `--run <dir>`, `--yes` and `--dry-run` belong to `restore`.
+- `--json` and `--root <dir>` belong to `check`. `--dry-run`, `--root <dir>`, `--plan-digest <digest>`, `--keep-claude-md` and `--remove-claude-md` belong to `embed`. `--run <dir>`, `--yes` and `--dry-run` belong to `restore`.
 - `--plan-digest` takes the digest the same run's plan printed, and it is the only way `embed` writes: the workflow never runs `apply` without the digest its own plan printed, and never runs a writing target without its yes.
 - An unknown target, an unknown flag, a flag from another target, a value flag without its value, or a second positional fails before YAML load with the presentation contract's wording. The second positional's suggestion is the bound target's own invocation, not one target's invocation for all three.
 - If any referenced asset is missing, stop and report the missing path.
@@ -58,7 +58,6 @@ Load the presentation contract before showing the menu, a plan, a digest, a resu
 | `--plan-digest <digest>` | `embed` | The digest the plan printed; the apply refuses any bytes it does not match |
 | `--keep-claude-md` | `embed` | Fold a divergent `CLAUDE.md` into the block and keep the file |
 | `--remove-claude-md` | `embed` | Fold it and leave a one-line @AGENTS.md pointer in its place, which is the default |
-| `--create-router` | `embed` | Create `REPO RULES.md` from the shipped rows when it is missing |
 | `--run <dir>` | `restore` | The backup directory one apply printed, whose `manifest.json` records what to put back |
 | `--yes` | `restore` | Take the confirmation as given, which the workflow passes only after its own yes |
 | `list`, `?`, `menu` | the command | Show the startup menu and the route manifest, and load no workflow |
@@ -81,7 +80,7 @@ The argument failure wording, the startup menu, the check table, the embed and r
 
 1. Bind the target from the first positional token, `check` when there is none, then resolve its route from `_routes.yaml`.
 2. `check` runs `agents-md-check.cjs` once, adding `--root <dir>` and `--json` only when the operator passed them. It reports twelve rows, A1 to A12, and writes nothing.
-3. `embed` runs `agents-md-embed.cjs plan` once with the operator's `--root`, `--keep-claude-md` or `--create-router` when they gave one. The plan composes in memory, prints every target with its action, the diff, the new block, the budget, the survival ledger and the backup folder, and writes nothing. A repository already in its target state prints `NOTHING TO DO`, so the run ends as unchanged and writes nothing.
+3. `embed` runs `agents-md-embed.cjs plan` once with the operator's `--root` or `--keep-claude-md` when they gave one. The plan composes in memory, prints every target with its action, the diff, the new block, the budget, the survival ledger and the backup folder, and writes nothing. A repository already in its target state prints `NOTHING TO DO`, so the run ends as unchanged and writes nothing.
 4. The plan prints the plan digest, and the run shows that line in full immediately above the question. The digest the operator reads is the digest the apply repeats, so nothing else may stand in for it. With `--dry-run` the run ends here: the plan and its digest are shown, the dry-run line is printed and nothing is asked and nothing is written.
 5. `embed` asks the embed question once, against the plan the operator has just read, and names the plan digest in it. Any answer other than yes is a no: the run prints the cancelled result naming the declined embed, states `Changed: none`, and ends the run as cancelled, so nothing is written.
 6. `embed` runs `agents-md-embed.cjs apply --plan-digest <digest>` with the same flags, only after the embed yes. The engine recomposes, refuses a digest that no longer matches and writes nothing in that case, backs up every path it will touch, writes only inside its own allowlist, then proves the composition against the bytes on disk. A dropped line restores from the backup automatically.

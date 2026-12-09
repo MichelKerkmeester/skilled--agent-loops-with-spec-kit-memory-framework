@@ -14,7 +14,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -291,7 +291,66 @@ const RUN_OPEN_ROW: Record<string, unknown> = {
   },
 };
 
+// The self-check step feeds its adjudication rows to a `while read` loop
+// through a heredoc and calls the gateway once per row. Every child process
+// in that loop inherits the loop's stdin, so a gateway that reads stdin
+// consumes the rows the loop has not reached yet. This lifts the command
+// block out of the workflow as written, from the GATEWAY line to the heredoc
+// terminator, and fills its placeholders so it runs in a scratch folder.
+const SELFCHECK_TERMINATOR = 'DEEP_LOOP_SELFCHECK_ADJUDICATIONS';
+
+function extractSelfcheckBlock(filePath: string, rows: string[]): string {
+  const lines = readFileSync(filePath, 'utf8').split('\n');
+  const loop = lines.findIndex((line) => line.trim().startsWith('while read -r FINDING_ID'));
+  let start = loop;
+  while (start > 0 && !lines[start].trim().startsWith('GATEWAY=')) start -= 1;
+  const end = lines.findIndex(
+    (line, index) => index > loop && line.trim() === SELFCHECK_TERMINATOR,
+  );
+  if (loop < 0 || start <= 0 || end < 0) {
+    throw new Error(`self-check adjudication block not found in ${filePath}`);
+  }
+  const indent = lines[start].match(/^ */)?.[0].length ?? 0;
+  return lines.slice(start, end + 1)
+    .map((line) => line.slice(indent))
+    .join('\n')
+    .replace('{selfcheck_adjudications}', rows.join('\n'))
+    .replace(/\{[a-z0-9_.]+\}/g, (token) => (
+      token === '{state_paths.state_log}' ? 'run/state.jsonl' : '0'
+    ));
+}
+
+// The stub stands in for the gateway at the block's fallback path. It reads
+// stdin the way a node CLI may, then logs the finding id of each call.
+const STUB_GATEWAY = [
+  "const fs = require('node:fs');",
+  'fs.readFileSync(0);',
+  "const eventPath = process.argv[process.argv.indexOf('--event-json') + 1];",
+  "const event = JSON.parse(fs.readFileSync(eventPath, 'utf8'));",
+  "fs.appendFileSync('run/gateway-calls.txt', event.data.findingId + '\\n');",
+].join('\n');
+
 describe('deep-review bookkeeping emission', () => {
+  it('the self-check loop hands every adjudication row to the gateway', () => {
+    const rows = ['F-001 P1', 'F-002 P2'];
+    const block = extractSelfcheckBlock(join(ASSETS_DIR, WORKFLOW_FILE), rows);
+
+    const workDirectory = createTempDir('selfcheck-loop');
+    mkdirSync(join(workDirectory, 'run'));
+    mkdirSync(join(workDirectory, 'scripts'));
+    writeFileSync(join(workDirectory, 'scripts', 'append-mode-event.cjs'), STUB_GATEWAY, 'utf8');
+    writeFileSync(join(workDirectory, 'block.sh'), `${block}\n`, 'utf8');
+
+    const result = spawnSync('bash', ['block.sh'], { cwd: workDirectory, encoding: 'utf8' });
+    expect(result.status, `self-check block failed: ${result.stderr}`).toBe(0);
+
+    const callsPath = join(workDirectory, 'run', 'gateway-calls.txt');
+    const calls = existsSync(callsPath)
+      ? readFileSync(callsPath, 'utf8').split('\n').filter(Boolean)
+      : [];
+    expect(calls).toEqual(['F-001', 'F-002']);
+  });
+
   it('routes only gateway-accepted rows through the append directives', () => {
     const file = WORKFLOW_FILE;
     const filePath = join(ASSETS_DIR, file);

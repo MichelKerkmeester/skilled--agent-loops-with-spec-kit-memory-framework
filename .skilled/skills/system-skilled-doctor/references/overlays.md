@@ -12,7 +12,7 @@ trigger_phrases:
   - "roll back a re-pin"
 importance_tier: normal
 contextType: general
-version: 1.0.59.0
+version: 1.0.65.0
 ---
 
 # Vendored Skilled Overlays
@@ -48,7 +48,7 @@ The engine reads one setting file at the root of the vendored tree, `.skilled-ov
 { "overlayDir": "team-overlays" }
 ```
 
-The value is a path relative to the tree root, written with forward slashes. It names a folder inside the tree, or a folder beside it as a direct sibling `../<name>`, such as `../team-overlays`. With no setting file the folder is `skilled-overlays/`. A backslash or an absolute path is refused with `.skilled-overlays.json must name a relative folder with forward slashes: <value>`. A deeper path such as `../../x` or `../a/b`, the tree's own name as `../<tree>`, a dangling sibling link and a looping link are refused with `.skilled-overlays.json names a folder outside the tree root: <value>`. A sibling link that leads back to the tree, and a sibling name that is a case variant of the tree's own, are refused with `.skilled-overlays.json names a sibling that resolves into the tree root: <value>`. A sibling that resolves to a folder holding the tree root is refused with `.skilled-overlays.json names a sibling that resolves to a folder holding the tree root: <value>`. A folder named inside the tree that resolves outside it, for example through a link, is refused with `.skilled-overlays.json names a folder inside the tree that resolves outside it: <value>`, and one that resolves to the tree root itself with `.skilled-overlays.json names a folder inside the tree that resolves to the tree root: <value>`. When the tree sits in a git repository, a sibling must sit inside that repository too: a sibling that resolves outside the repository's top level, or into its `.git`, is refused by every command, `status`, `apply`, `guard` and `pre-commit`, with exit 2 and `.skilled-overlays.json names a folder outside the git repository at <top>: <value>`. That refusal comes from reading the setting, not from `pre-commit`. A tree in no git repository keeps any direct sibling, and `pre-commit` then has nothing to compare and allows the commit. The folder holds:
+The value is a path relative to the tree root, written with forward slashes. It names a folder inside the tree, or a folder beside it as a direct sibling `../<name>`, such as `../team-overlays`. With no setting file the folder is `skilled-overlays/`. A backslash or an absolute path is refused with `.skilled-overlays.json must name a relative folder with forward slashes: <value>`. A deeper path such as `../../x` or `../a/b`, the tree's own name as `../<tree>`, a dangling sibling link and a looping link are refused with `.skilled-overlays.json names a folder outside the tree root: <value>`. A sibling link that leads back to the tree, and a sibling name that is a case variant of the tree's own, are refused with `.skilled-overlays.json names a sibling that resolves into the tree root: <value>`. A sibling that resolves to a folder holding the tree root is refused with `.skilled-overlays.json names a sibling that resolves to a folder holding the tree root: <value>`. A folder named inside the tree that resolves outside it, for example through a link, is refused with `.skilled-overlays.json names a folder inside the tree that resolves outside it: <value>`, and one that resolves to the tree root itself with `.skilled-overlays.json names a folder inside the tree that resolves to the tree root: <value>`. When the tree sits in a git repository, a sibling must sit inside that repository too: a sibling that resolves outside the repository's top level, or into its `.git`, is refused by every command, `status`, `apply`, `--guard` and `pre-commit`, with exit 2 and `.skilled-overlays.json names a folder outside the git repository at <top>: <value>`. That refusal comes from reading the setting, not from `pre-commit`. A tree in no git repository keeps any direct sibling, and `pre-commit` then has nothing to compare and allows the commit. The folder holds:
 
 | File | What it holds |
 |------|---------------|
@@ -97,7 +97,7 @@ The engine never applies, adopts, captures, stages or flags a documentation-only
 - `apply` never writes it to the tree.
 - `apply --adopt` never takes it over as a source. An adopt that would place a source onto an existing documentation-only README, or would turn one into content by making its folder a `directory` entry, refuses and writes nothing.
 - `apply --capture` never writes into it.
-- `repin --stage` never puts it into the stage folder.
+- `repin --stage` copies it with the rest of the overlay folder, and the staged apply never writes it into the staged tree.
 - No status line, `--json` field, audit finding, `pre-commit` refusal, guard refusal, `LAYOUT` line or relayout move names it as drift, extra, stray, unowned or off-layout. It shows up only in the README check `status --audit` runs, described under [README Checks](#readme-checks).
 
 All of this holds the same way for an overlay folder inside the tree, the default `skilled-overlays/`.
@@ -197,7 +197,9 @@ The engine never reads a `.env` file, even one a manifest entry names. The templ
 }
 ```
 
-A `protectedPaths` value that points outside the entry, an absolute path, an empty value or a `.env` name is refused before anything is read.
+A `protectedPaths` value that points outside the entry, an absolute path in either the POSIX or the Windows form, a drive-relative path such as `C:escape`, a value with a backslash or a null byte, an empty value or a `.env` name is refused before anything is read.
+
+`apply --capture` follows the same file-name rule, and adds one for folders. It refuses a file under a folder whose name contains `token` until the overlay already holds a copy of that file, because such a folder may keep a credential under any name. Only the folders inside the tree and inside the overlay folder count. Each refusal prints `refuse: protected capture path: <path>` and a `Next:` line that says to copy the file into the overlay by hand only if it is safe to keep there.
 
 A refused file blocks only the entry it belongs to. `status` still reports every other overlay, then prints a `MISS` line for the blocked entry that names the file and the fix, such as `add "assets/tokens.css" to this entry's protectedPaths`, and exits 1. `apply` writes nothing while any entry is blocked, and `repin` refuses before its backup.
 
@@ -339,7 +341,7 @@ By default the guard refuses only what an overlay already owns. Every other writ
 {
   "strictWrites": true,
   "generated": [".claude/agents/**", ".skilled/**/graph-metadata.json"],
-  "repin": { "rootFiles": ["REPO RULES.md"] }
+  "repin": { "rootFiles": ["CONTRIBUTING.md"] }
 }
 ```
 
@@ -356,7 +358,7 @@ A path matching a `generated` glob is allowed, because a generator writes it and
 
 A path under a `repin.exclude` folder is never copied by a re-pin, so a write there cannot be lost. With `strictWrites` on, the guard, the commit check and the audit all leave it alone.
 
-`/doctor:overlay apply --adopt <path>` turns the path into a manifest entry. It copies the file or folder into the overlay folder at its layout path, under `framework/` for a path under `.skilled/` and under `root/` for any other, with its leading dots dropped, then appends a `file` or `directory` entry and applies. An upstream file is pinned to upstream's bytes at the manifest's pin, read from the checkout `pin.checkout` names, so a later re-pin reports it as `upstream-moved`. A folder's token-named source files go into the entry's `protectedPaths`. Adopt refuses a generated path, a path an overlay already owns, a `.env` file, a token-named file that is not source or prose, a folder that holds upstream files, and a path whose copy would land under `root/skilled/`.
+`/doctor:overlay apply --adopt <path>` turns the path into a manifest entry. It copies the file or folder into the overlay folder at its layout path, under `framework/` for a path under `.skilled/` and under `root/` for any other, with its leading dots dropped, then appends a `file` or `directory` entry and applies. An upstream file is pinned to upstream's bytes at the manifest's pin, read from the checkout `pin.checkout` names, so a later re-pin reports it as `upstream-moved`. A folder's token-named source files go into the entry's `protectedPaths`. Adopt refuses a generated path, a path an overlay already owns, a `.env` file, a token-named file that does not end in `.md`, `.css`, `.ts`, `.js`, `.cjs`, `.mjs` or `.svelte`, a folder that holds upstream files, and a path whose copy would land under `root/skilled/`.
 
 Adopt takes a path under `repin.exclude` only from its copy in the overlay folder. A re-pin never copies such a path, so it needs no overlay, but a project may still want its own file there carried and checked by an entry. Put the copy at the overlay path first, with the live file moved there or absent, then run `apply --adopt <path>`. The entry is a project addition with no `pinnedSha256`, and the apply writes the file back to the tree. Without that copy, adopt refuses and names the overlay path it looked for.
 
@@ -415,7 +417,7 @@ A re-pin replaces the vendored copy with a newer upstream commit and puts the ov
 - **The runtime folders:** each one whole, so an upstream runtime file that drifted comes back. A project's own files in those folders stay, because upstream never ships them. With no `repin.runtimeFolders` in the manifest they are `.claude`, `.codex`, `.cursor`, `.devin`, `.dsh`, `.opencode`, `.pi` and `.vibe`.
 - **Deleted paths:** whatever upstream removed between the two commits is removed here too.
 
-A path in the manifest's `repin.exclude` list is never copied over, which keeps a project's real folder where upstream ships a link. Root files such as `AGENTS.md` and `REPO RULES.md` are never copied, so a re-pin never overwrites the project's own copy.
+A path in the manifest's `repin.exclude` list is never copied over, which keeps a project's real folder where upstream ships a link. Root files such as `AGENTS.md` and `CONTRIBUTING.md` are never copied, so a re-pin never overwrites the project's own copy.
 
 Name the root files the copy carries from upstream in `repin.rootFiles`. The re-pin report then prints one `root-file` line for each of them that upstream changed, however long the `not-copied` list is. A line that says no overlay owns the file means its upstream change is carried over by hand, or the file is adopted. A line that says to rebase the overlay means an overlay owns it and its source needs the upstream change.
 
@@ -432,7 +434,7 @@ What the overlays write over after the copy, it lists too. Each prints as an `up
 
 ### The Two Runs
 
-1. Run `/doctor:overlay repin --upstream <checkout> --to <commit>`. It first builds the re-pinned tree in a temporary copy and reports how many paths it will copy and delete. The report also lists the blocked overlays, the overlays that now equal upstream, the `not-copied` changes, the `upstream-lost` changes and a `NOTE` line for each insert anchor the new copy no longer holds. The copy has no project install behind it, so it skips the manifest's `regenerate` and `verifyGenerated` steps and prints how many it skipped. A clean stage proves the copy and the overlays, not the generators. It ends `RESULT: STAGED` and exits 0. A stage that lists a blocked overlay or a failed check ends `RESULT: BLOCKED` and exits 1, so `STAGED` always means the copy re-pinned clean.
+1. Run `/doctor:overlay repin --upstream <checkout> --to <commit>`. It first builds the re-pinned tree in a temporary copy and reports how many paths it will copy and delete. The copy holds what the re-pin reads: the repin roots, the root files, the setting file, the overlay folder without `repin-runs/` and the top level of every path the manifest names. It also copies whole the top-level entry a copied link points to inside the tree, so the link resolves in the copy as it does in the tree. A top-level entry upstream changed that the re-pin does not copy is kept by kind only, a folder as an empty folder. So a tree whose root is the project's repository root stages none of its `.git`, and a project folder enters the stage only when the manifest names a path in it, a copied link points into it or upstream changed it, the last as an empty folder. The report also lists the blocked overlays, the overlays that now equal upstream, the `not-copied` changes, the `upstream-lost` changes and a `NOTE` line for each insert anchor the new copy no longer holds. The copy has no project install behind it, so it skips the manifest's `regenerate` and `verifyGenerated` steps and prints how many it skipped. A clean stage proves the copy and the overlays, not the generators. It ends `RESULT: STAGED` and exits 0. A stage that lists a blocked overlay or a failed check ends `RESULT: BLOCKED` and exits 1, so `STAGED` always means the copy re-pinned clean.
 2. Rebase each blocked overlay onto the new upstream file, and drop each entry that now equals upstream. A `file` entry records the rebase in `pinnedSha256`. A `directory` or `skill-root` entry has no hash per file, so once you have read upstream's changes under it, set its `rebasedOnto` to the commit you are re-pinning to. The value holds for that one commit, so the next re-pin asks again. Then run the command again.
 3. When the report lists nothing blocked, approve it. The live run backs up every path it will touch, copies, sets the pin, applies the overlays twice and runs the full check.
 
@@ -462,7 +464,7 @@ refuse: the backup for run <run-id> has an unsupported shape
 
 JSON in another shape prints the first line with the why line `rollback reads backup.json only in the shape a re-pin writes it`.
 
-With a sibling overlay folder, the backup also keeps the overlay folder's own files, as `area: "overlay"` entries under `<run>/overlay-backup/`, and rollback restores each file against its own root. `repin --stage <dir>` copies the tree to `<dir>/<tree name>` and the overlay folder to `<dir>/<overlay name>`, and it writes nothing live. It prints `staged tree root: <dir>/<tree name>`, the folder to pass as `--root` to a later `status`, because `<dir>` itself holds no setting file. It refuses a stage folder inside the overlay folder.
+With a sibling overlay folder, the backup also keeps the overlay folder's own files, as `area: "overlay"` entries under `<run>/overlay-backup/`, and rollback restores each file against its own root. `repin --stage <dir>` copies the tree to `<dir>/<tree name>` and the overlay folder, without its `repin-runs/`, to `<dir>/<overlay name>`, and it writes nothing live. It prints `staged tree root: <dir>/<tree name>`, the folder to pass as `--root` to a later `status`, because `<dir>` itself holds no setting file. It refuses a stage folder inside the overlay folder.
 
 ### Moving an existing tree onto the new layout
 
@@ -480,7 +482,7 @@ The layout path puts each copy under `framework/` when its destination sits unde
 
 A project that already keeps its own overlay folder and replay script moves onto the engine without moving a file first. The engine reads the same manifest shape and the same `sync-state.json` shape, `{ "schemaVersion": 1, "pin", "files" }`, so the folder stays where it is. The first `apply` rewrites the state as schema version 2.
 
-1. **Name the folder.** Add `.skilled-overlays.json` at the root of the vendored copy with `{ "overlayDir": "<folder>" }`. Without it the engine looks in `skilled-overlays/`, and `status` stops with an error that says so.
+1. **Name the folder.** Add `.skilled-overlays.json` at the root of the vendored copy with `{ "overlayDir": "<folder>" }`. Without it the engine looks in `skilled-overlays/`, and `status` stops with an error that says so. When the vendored copy is the project's repository root, the overlay folder sits inside it, for example `{ "overlayDir": "overlays" }`, and a relative `pin.checkout` is read from that root.
 2. **Run `/doctor:overlay status`.** Each entry that walks a token-named file prints a `MISS` line naming the file. Add each one to that entry's `protectedPaths`, by its path relative to the entry.
 3. **Add the `repin` block** from §5 when the copy keeps a real folder where upstream ships a link, or when it vendors a different set of runtime folders.
 4. **Check the generated surfaces.** The manifest's `regenerate` and `verifyGenerated` steps run after an `apply` that wrote something, after one that follows a failed regeneration, which `status` reports on a `REGEN` line, and after the apply a live re-pin makes (a `repin --stage` run skips them). An `apply` that prints `0 changed` with nothing pending runs neither. Each command runs at the tree root, so review the list rather than copying one from a folder you do not trust. A verify step only fails when its command can fail: `skill-graph-freshness.cjs` reports and exits 0 unless it gets `--strict`.

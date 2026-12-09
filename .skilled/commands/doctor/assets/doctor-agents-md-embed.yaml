@@ -30,13 +30,13 @@ mutation_boundaries:
     - ".codex/AGENTS.md, folded into the block and removed"
     - ".cursor/rules/repo-local.md, the generated mirror of a non-empty block; removed when the block is empty"
     - ".cursor/rules/skill-routing.md, rewritten by its own generator, sync-gate1-pointers.cjs, which this engine calls and never composes a byte of"
-    - "REPO RULES.md, the router: shipped rows that are missing are appended and no other row is touched, and a missing file is created only behind --create-router"
+    - "REPO RULES.md, the retired router: no plan composes or names it, and only a restore of a run recorded before its retirement puts it back"
     - "the backup directory the plan prints, .skilled/output/doctor-agents-md/<first 16 characters of the plan digest>/ or the operating system's temporary directory when git does not ignore that path: every path the run touches is copied there before the first write, and the record beside the copies is what restore reads"
   forbidden_targets:
     - "any path outside that allowlist, which the engine checks in code before every write rather than trusting this document"
     - ".skilled/**, which /doctor:update owns, including the manifest this engine reads"
     - ".skilled/commands/doctor/scripts/agents-md-embed.cjs and its lib/, which own the composition and never change here"
-    - "a rule file a REPO RULES.md row points at, which is authored through the create-repo-rule route and never by this one"
+    - "a retired REPO RULES.md a repository still carries, which the check reports and the operator deletes by hand"
     - "the git index, history and remotes"
   invariant: "Nothing is written until the plan has printed its digest and the operator has answered yes to that plan. The plan call composes in memory and writes nothing, the apply refuses a digest that no longer matches and writes nothing in that case, and every path the run touches is copied to the backup before the first byte. The proof that no repository line was dropped runs against the bytes now on disk, and a violation restores from the backup automatically. A no at the question ends the run with STATUS=CANCELLED and nothing written."
 
@@ -49,7 +49,6 @@ upstream_assets:
   section_library: ".skilled/commands/doctor/scripts/lib/agents-md-sections.cjs"
   template_manifest: ".skilled/commands/doctor/assets/agents-md-manifest.json"
   pointer_generator: ".skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/sync-gate1-pointers.cjs, called by the engine and never by this workflow"
-  repo_rules_checker: ".skilled/skills/sk-doc/sk-create-repo-rule/scripts/check-repo-rules.cjs, called by the engine after a router write"
   presentation: ".skilled/commands/doctor/assets/doctor-agents-md-presentation.txt"
 
 # ─────────────────────────────────────────────────────────────────
@@ -62,7 +61,6 @@ inputs:
   plan_digest: "The plan digest the plan printed. It is what makes the approved bytes checkable: the apply recomposes and refuses any digest that no longer matches."
   digest_confirmation: "true once the operator has answered yes to the plan whose digest was on screen. A plan approved at one tree is never applied at another, because the digest would not match."
   keep_claude_md: "--keep-claude-md folds a divergent CLAUDE.md into the block and keeps the file. --remove-claude-md folds it and leaves a one-line @AGENTS.md pointer, which is the default (default false, so the pointer)."
-  create_router: "--create-router creates REPO RULES.md from the shipped rows when it is missing (default false, so a missing router is a note and a finding)."
 
 # ─────────────────────────────────────────────────────────────────
 # WORKFLOW
@@ -79,27 +77,27 @@ workflow:
   phase_2_plan:
     purpose: "Run the read-only plan and keep its notes, its findings and its digest apart"
     activities:
-      - "Run node .skilled/commands/doctor/scripts/agents-md-embed.cjs plan, adding --root \"{root}\" when the operator passed one, --keep-claude-md when the divergent copy is to be kept, --create-router when a missing router is to be created, and --dry-run when the operator asked for one. The plan call writes nothing: it composes every target in memory, prints each target with its action, the diff, the new block, the budget, the survival ledger, the backup folder and the plan digest."
-      - "Keep the engine's exact lines: the target list with the action each target takes, absent included, each note, each diff, the block lines between the engine's `block:` and `block-end:` markers, the budget line, each finding line, the preservation line, the backup line, the backup-fallback line when one prints, the undo line and the plan-digest line. They are what the operator approves, and no other plan is ever the one this run applies."
+      - "Run node .skilled/commands/doctor/scripts/agents-md-embed.cjs plan, adding --root \"{root}\" when the operator passed one, --keep-claude-md when the divergent copy is to be kept, and --dry-run when the operator asked for one. The plan call writes nothing: it composes every target in memory, prints each target with its action, the diff, the new block, the budget, the survival ledger, the backup folder and the plan digest."
+      - "Keep the engine's exact lines: the target list with the action each target takes, each note, each diff, the block lines between the engine's `block:` and `block-end:` markers, the budget line, each finding line, the preservation line, the backup line, the backup-fallback line when one prints, the undo line and the plan-digest line. They are what the operator approves, and no other plan is ever the one this run applies."
       - "Exit 0 with NOTHING TO DO means the repository is already in its target state, which the engine prints without a plan. Render the presentation contract's unchanged result with the engine's own notes, ask nothing, write nothing and go to phase 6 with STATUS=OK."
       - "A finding line that says the composed document is past the byte ceiling is a finding rather than a refusal: every carried line is kept, because preservation outranks the budget. Show it with the plan and let the operator decide. A run whose composition drops a line refuses instead, exits 1 and writes nothing; print the dropped lines, then STATUS=FAIL and stop."
       - "If dry_run is true, render the presentation contract's dry-run result from the plan's own lines, print the dry-run line and go to phase 6 with STATUS=OK. A dry run asks nothing and writes nothing, so it runs no question and no apply."
-      - "Exit 2 means a precondition failed, such as a missing manifest, a symlinked root document, a symlinked REPO RULES.md or Cursor mirror the run would write, or one of the two markers present without the other. Quote the engine's message, name the accepted invocation (/doctor:agents-md embed), and end with STATUS=FAIL. Nothing was written."
+      - "Exit 2 means a precondition failed, such as a missing manifest, a symlinked root document, a symlinked Cursor mirror the run would write, or one of the two markers present without the other. Quote the engine's message, name the accepted invocation (/doctor:agents-md embed), and end with STATUS=FAIL. Nothing was written."
 
   phase_3_approval:
     purpose: "Ask the one embed question against the plan on screen, and write only after its yes"
     activities:
-      - "Ask the embed question once, in the presentation contract's wording, naming the files the plan will create, replace or remove, the backup folder, the router rows the plan would add and the plan digest. The operator answers about the plan the operator has just read, which is this run's plan."
+      - "Ask the embed question once, in the presentation contract's wording, naming the files the plan will create, replace or remove, the backup folder and the plan digest. The operator answers about the plan the operator has just read, which is this run's plan."
       - "Any answer other than yes is a no: print the cancelled result naming the declined embed, state Changed: none, and end with STATUS=CANCELLED ACTION=cancelled. Nothing is written."
       - "Never default an answer, never carry an approval from an earlier run, and never accept a digest the operator has not seen. Phase 4 runs only after this phase's yes."
 
   phase_4_write:
     purpose: "Write the approved composition and nothing else, only after the embed yes"
     activities:
-      - "Run node .skilled/commands/doctor/scripts/agents-md-embed.cjs apply --plan-digest \"{plan_digest}\" with exactly the flags the plan ran with: --root \"{root}\" when it was given, --keep-claude-md or --remove-claude-md as approved, and --create-router when it was approved. Run it only after the embed yes."
+      - "Run node .skilled/commands/doctor/scripts/agents-md-embed.cjs apply --plan-digest \"{plan_digest}\" with exactly the flags the plan ran with: --root \"{root}\" when it was given, and --keep-claude-md or --remove-claude-md as approved. Run it only after the embed yes."
       - "Exit 2 with a message that the plan digest does not match the composition now means the tree changed after the plan, so nothing was written. Quote the engine's message, offer the plan again against the current tree, and end with STATUS=FAIL. Never retry the apply with a recomposed digest of your own: the point of the digest is that the approved bytes are the written bytes."
-      - "Exit 0 means the write ran. Keep exactly the lines the engine printed: its apply line, one wrote or removed line per path, the pointer-sync line, the repo-rules line after a router write, the preservation line, the check-after line, the backup line, the undo line, one copy line per overwritten file and STATUS=OK."
-      - "A nonzero pointer-sync line is the one verdict the run leaves unresolved: the generator rewrites an existing .cursor/rules/skill-routing.md and never creates a missing one, so a repository without that file ends with exit 1 and the mirror still missing. Keep the line as printed, render it in the result's Pointer sync: field, never list .cursor/rules/skill-routing.md in Files changed on the strength of the allowlist that names it, and render a Next: line naming /doctor:runtime-mirrors, whose rows list each generated mirror that drifts with the write form of its checker. The repair chain for the pointer file itself is the presentation's troubleshooting row for A10, because that route does not check it. A repo-rules line that reports an error belongs in Router: the same way."
+      - "Exit 0 means the write ran. Keep exactly the lines the engine printed: its apply line, one wrote or removed line per path, the pointer-sync line, the preservation line, the check-after line, the backup line, the undo line, one copy line per overwritten file and STATUS=OK."
+      - "A nonzero pointer-sync line is the one verdict the run leaves unresolved: the generator rewrites an existing .cursor/rules/skill-routing.md and never creates a missing one, so a repository without that file ends with exit 1 and the mirror still missing. Keep the line as printed, render it in the result's Pointer sync: field, never list .cursor/rules/skill-routing.md in Files changed on the strength of the allowlist that names it, and render a Next: line naming /doctor:runtime-mirrors, whose rows list each generated mirror that drifts with the write form of its checker. The repair chain for the pointer file itself is the presentation's troubleshooting row for A10, because that route does not check it."
       - "Exit 1 means the proof found a dropped line or a `foreign:` line. The engine restored from the backup by itself unless it printed `nothing was restored`, and kept the backup. Quote the lines the proof named, then STATUS=FAIL, and say the tree is as the plan found it when the restore ran. Never repair a file by hand inside this route."
       - "Exit 3 means a write failed after the backup. When the output holds restored:, the engine put every recorded path back: quote the ERROR line, show the backup and undo lines, end with STATUS=FAIL and say the tree is as the plan found it. When it holds nothing was restored, the tree is as the failed write left it: show the backup and undo lines, end with STATUS=FAIL and name the undo command as the next step. When it holds ERROR: the restore failed, the restore itself threw and the tree may be partly written: quote both ERROR lines, show the backup and undo lines, end with STATUS=FAIL and name the undo command as the next step. This outcome takes precedence over the restored: outcome."
       - "An allowlist refusal exits 2 before a backup exists, because every path the run would touch is resolved before the first byte. Quote the message and end with STATUS=FAIL. Nothing was written."
@@ -115,7 +113,7 @@ workflow:
   phase_6_report:
     purpose: "Summarize the run and hand the way back to the operator"
     activities:
-      - "When the write ran and read back, render the presentation contract's embedded result with the paths the engine wrote or removed, the pointer-sync and repo-rules lines as they printed, the backup folder, the re-read verdict, the undo block the engine printed and the next line those lines name."
+      - "When the write ran and read back, render the presentation contract's embedded result with the paths the engine wrote or removed, the pointer-sync line as it printed, the backup folder, the re-read verdict, the undo block the engine printed and the next line those lines name."
       - "Print the engine's undo block exactly as the apply printed it: its Undo: line, the restore command it names and the copy line per overwritten file, in that order and with no path shortened. Never compose an undo of this route's own and never run it here. Never run the undo inside this route."
       - "A no answered a question: render the cancelled result naming what was declined, state Changed: none and end with STATUS=CANCELLED ACTION=cancelled."
       - "A dry run: render the dry-run result with the plan, the digest and the dry-run line, and end with STATUS=OK."

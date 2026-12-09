@@ -1,6 +1,6 @@
 {
   "skill": "sk-doc",
-  "version": "2.10.1.0",
+  "version": "3.0.0.0",
   "resourceContractVersion": 1,
   "description": "Declarative packet registry for the sk-doc parent hub: workflowMode + packetKind + backendKind + toolSurface + advisorRouting for each documentation-authoring workflow packet. The advisor routes the single sk-doc identity; the hub selects the workflow packet. Workflow-only hub (no surface axis), zero named extensions.",
   "discriminator": {
@@ -506,13 +506,12 @@
         "create repo rule",
         "repo rule",
         "project rule",
-        "repo rules.md",
+        "reply rule",
         "repo-rules",
         "add a rule",
         "retire a rule",
         "revise a rule",
-        "trigger table",
-        "rule router"
+        "rule card"
       ],
       "advisorRouting": {
         "routingClass": "metadata"

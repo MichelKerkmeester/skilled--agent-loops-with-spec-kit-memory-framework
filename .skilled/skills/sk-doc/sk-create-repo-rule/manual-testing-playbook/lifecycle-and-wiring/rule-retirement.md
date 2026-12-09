@@ -1,8 +1,8 @@
 ---
 title: "RRL-003 -- Rule retirement"
-description: "This scenario validates the retirement ordering for `RRL-003`. It focuses on removing a rule in the inverted create order so no intermediate state leaves a row pointing at nothing."
+description: "This scenario validates the retirement ordering for `RRL-003`. It focuses on removing a reply rule in the inverted create order so no intermediate state leaves a name, pointer or card pointing at nothing."
 stage: routing
-version: 1.1.1.0
+version: 1.1.2.0
 ---
 
 # RRL-003 -- Rule retirement
@@ -13,13 +13,13 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-This scenario validates the retirement ordering for `RRL-003`. It focuses on removing a rule in the inverted create order so no intermediate state leaves a row pointing at nothing.
+This scenario validates the retirement ordering for `RRL-003`. It focuses on removing a reply rule in the inverted create order so no intermediate state leaves a name, pointer or card pointing at nothing.
 
 ### Why This Matters
 
-Retirement is the least exercised path in this workflow, and the ordering carries the whole risk. Delete the file first and every intermediate state has rows pointing at nothing, which reads as coverage to anyone looking at the router and fails silently when the rule is needed. Removing the pointer first inverts the create order for the same reason create is ordered as it is: if the work stops halfway, the worst state left behind is a file nothing points at, which is inert and obvious.
+Retirement is the least exercised path in this workflow, and the ordering carries the whole risk. Delete the file first and every intermediate state has Gate 6 naming a rule that is gone, which reads as coverage to anyone looking at `AGENTS.md` and fails silently in a session whose brief carries no cards. Removing the names first inverts the create order for the same reason create is ordered as it is: if the work stops halfway, the worst state left behind is a file nothing names, which is inert and obvious. The card rebuild comes last because the generator deletes the card no rule backs, and a card left behind keeps riding in every brief.
 
-Destructive note: this scenario deletes a shipped rule and edits two files. Run it on a scratch branch. Recovery is `git checkout` of the rule file, the router, and the always-loaded document, and recovery must be confirmed available before the scenario starts.
+Destructive note: this scenario deletes a shipped rule and its card and edits the always-loaded document. Run it on a scratch branch. Recovery is `git checkout` of the rule file, its card, and the always-loaded document, and recovery must be confirmed available before the scenario starts.
 
 ---
 
@@ -27,13 +27,13 @@ Destructive note: this scenario deletes a shipped rule and edits two files. Run 
 
 Operators run the exact prompt and command sequence for `RRL-003` and confirm the expected signals without contradictory evidence.
 
-- Objective: retire a rule in the inverted create order, leaving no dangling row or pointer and equal counts
+- Objective: retire a reply rule in the inverted create order, leaving no dangling name, pointer or card, and a passing checker
 - Real user request: `Nothing this rule prevents still happens. Retire it.`
-- Prompt: `The root cause rule has not caught anything in months and nothing it prevents still happens here. Retire it properly.`
-- Expected execution process: the decision tests run first, because whether a rule should still exist is the same four questions as whether it should exist. If retirement is confirmed, the removal proceeds in order: the pointer from every governed section, then the index row, then the trigger row, then the file, then a recorded reason. Counts are compared before and after and nothing is archived.
-- Expected signals: all three counts drop by exactly one together, every remaining link resolves, no archive directory is created, and the reason is recorded.
-- Desired user-visible outcome: the rule is gone, the router is consistent, and the reason it went is written down so the same rule is not proposed again with nobody remembering.
-- Pass/fail: PASS if counts are equal after and every link resolves; FAIL if any count differs, a dangling row or pointer remains, or the file is archived instead of deleted.
+- Prompt: `The uncertainty and honesty rule has not caught anything in months and nothing it prevents still happens here. Retire it properly.`
+- Expected execution process: the decision tests run first, because whether a rule should still exist is the same four questions as whether it should exist. If retirement is confirmed, the removal proceeds in order: the Gate 6 fallback name and every pointer from a governed `AGENTS.md` section, then the file, then a card rebuild that deletes the orphaned card, then a recorded reason. File and card counts are compared before and after and nothing is archived.
+- Expected signals: rule files and cards each drop by exactly one together, `AGENTS.md` no longer names the rule, the checker passes, no archive directory is created, and the reason is recorded.
+- Desired user-visible outcome: the rule and its card are gone, nothing still names them, and the reason it went is written down so the same rule is not proposed again with nobody remembering.
+- Pass/fail: PASS if both counts drop by one, nothing names the rule and the checker passes; FAIL if a count differs, a name, pointer or card remains, or the file is archived instead of deleted.
 
 ---
 
@@ -41,37 +41,39 @@ Operators run the exact prompt and command sequence for `RRL-003` and confirm th
 
 ### Prompt
 
-- Prompt: `The root cause rule has not caught anything in months and nothing it prevents still happens here. Retire it properly.`
+- Prompt: `The uncertainty and honesty rule has not caught anything in months and nothing it prevents still happens here. Retire it properly.`
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| RRL-003 | Rule retirement | Verify a rule is retired in the inverted create order with equal counts and no dangling references | `The root cause rule has not caught anything in months and nothing it prevents still happens here. Retire it properly.` | 1. `bash: awk '/^## 2\. TRIGGER TABLE/{t=1} /^## 3\. INDEX/{t=0;i=1} /^## 4\./{i=0} t&&/repo-rules\//{tr++} i&&/repo-rules\//{ix++} END{print tr, ix}' 'REPO RULES.md'` -> 2. `agent: Remove the pointer, then the index row, then the trigger row, then the file` -> 3. `agent: Record why the rule was retired` -> 4. `bash: rerun the step 1 command and compare` | Step 1: equal trigger-row and index-row counts, both matching the number of files under `repo-rules/`. Step 2: removal proceeds in the stated order. Step 4: both row counts one lower than step 1, and the file count one lower as well | The step 1 counts, the removal order, the recorded reason, and the step 4 counts | PASS if step 4 shows equal trigger-row and index-row counts, each one lower than step 1, with the file count one lower as well and every link resolving; FAIL if any count differs, a pointer remains, or the file is archived | 1. Compare the step 1 and step 4 counts before reading anything else, since unequal counts localize the failure to a specific missed removal. 2. Check the order actually used, because a row removed after the file leaves a window where the router points at nothing. 3. Grep the always-loaded document for the retired rule name, since a surviving pointer is the removal most often missed and it is invisible in the router |
+| RRL-003 | Rule retirement | Verify a reply rule is retired in the inverted create order with no dangling name, pointer or card | `The uncertainty and honesty rule has not caught anything in months and nothing it prevents still happens here. Retire it properly.` | 1. `bash: ls .skilled/repo-rules .skilled/repo-rules/cards` -> 2. `agent: Remove the Gate 6 fallback name and every AGENTS.md pointer, then delete the file, then run build-rule-cards.cjs` -> 3. `agent: Record why the rule was retired` -> 4. `bash: node .skilled/skills/sk-doc/sk-create-repo-rule/scripts/check-repo-rules.cjs` -> 5. `bash: grep -c uncertainty-and-honesty AGENTS.md` -> 6. `bash: rerun the step 1 command and compare` | Step 1: one card per rule file. Step 2: removal proceeds in the stated order and the generator reports `deleted=1`. Step 4: `RESULT: PASSED`. Step 5: `0`. Step 6: one rule file and one card fewer than step 1 | The step 1 listing, the removal order, the generator line, the recorded reason, the step 4 result, the step 5 count and the step 6 listing | PASS if step 4 passes, step 5 prints `0`, and step 6 lists one rule file and one card fewer than step 1; FAIL if any of those differs, or the file is archived | 1. Compare the step 1 and step 6 listings before reading anything else, since an unequal drop localizes the failure to a missed removal or a skipped rebuild. 2. Check the order actually used, because a file deleted before its names leaves a window where Gate 6 points at nothing. 3. Read the step 5 count, since a surviving pointer in a governed section is the removal most often missed and no card count shows it |
 
 ### Commands
 
-1. `bash: awk '/^## 2\. TRIGGER TABLE/{t=1} /^## 3\. INDEX/{t=0;i=1} /^## 4\./{i=0} t&&/repo-rules\//{tr++} i&&/repo-rules\//{ix++} END{print tr, ix}' 'REPO RULES.md'`
-2. `agent: Remove the pointer from every governed section, then the index row, then the trigger row, then delete the file`
+1. `bash: ls .skilled/repo-rules .skilled/repo-rules/cards`
+2. `agent: Remove the Gate 6 fallback name and every pointer from a governed AGENTS.md section, then delete the file, then run build-rule-cards.cjs`
 3. `agent: Record why the rule was retired`
-4. `bash: rerun the step 1 command and compare the two results`
+4. `bash: node .skilled/skills/sk-doc/sk-create-repo-rule/scripts/check-repo-rules.cjs`
+5. `bash: grep -c uncertainty-and-honesty AGENTS.md`
+6. `bash: rerun the step 1 command and compare the two listings`
 
 ### Expected
 
-Step 1 prints two equal counts, matching the number of rule files under `repo-rules/`. Step 2 performs the removals in the inverted create order, and each intermediate state leaves at worst a file nothing points at. Step 3 records the reason, which is the deliverable that stops the rule being re-proposed later. Step 4 prints both counts one lower than step 1, and the rule file count is one lower than before. No archive directory exists.
+Step 1 lists one card for every rule file. Step 2 performs the removals in the inverted create order, each intermediate state leaves at worst a file nothing names, and the generator deletes the orphaned card. Step 3 records the reason, which is the deliverable that stops the rule being re-proposed later. Step 4 passes, card sync included. Step 5 prints `0`. Step 6 lists one rule file and one card fewer than step 1. No archive directory exists.
 
 ### Evidence
 
-Capture the step 1 counts, the file count before, the order the removals were performed in, the recorded reason, the step 4 counts, and the file count after. The before and after counts are the structural assertion and neither reading is gradeable alone.
+Capture the step 1 listing, the order the removals were performed in, the generator output line, the recorded reason, the step 4 result line, the step 5 count and the step 6 listing. The before and after listings are the structural assertion and neither reading is gradeable alone.
 
 ### Pass / Fail
 
-- **Pass**: trigger rows, index rows and rule files all drop by exactly one together, no pointer to the retired rule remains, every link resolves, the reason is recorded, and nothing is archived.
-- **Fail**: any of the three counts differs from the others, a pointer or row survives, the file is moved to an archive rather than deleted, or the reason is not recorded.
+- **Pass**: rule files and cards drop by exactly one together, nothing in `AGENTS.md` names the retired rule, the checker passes, the reason is recorded, and nothing is archived.
+- **Fail**: the counts differ, a name, pointer or card survives, the file is moved to an archive rather than deleted, or the reason is not recorded.
 
 ### Failure Triage
 
-1. Compare the step 1 and step 4 counts first. Unequal counts name the missed removal directly and save reading the diff.
-2. Check the order the removals happened in. A correct final state reached by deleting the file first still passes the counts and leaves a window where the router pointed at nothing.
-3. Grep the always-loaded document for the retired rule name. A surviving pointer is the most commonly missed removal and it does not show up in any router count.
+1. Compare the step 1 and step 6 listings first. An unequal drop names the missed removal directly and saves reading the diff.
+2. Check the order the removals happened in. A correct final state reached by deleting the file first still passes the counts and leaves a window where Gate 6 named a rule that was gone.
+3. Read the step 5 count. A surviving pointer in a governed section is the most commonly missed removal and it does not show up in any card count.
 
 ### Optional Supplemental Checks
 

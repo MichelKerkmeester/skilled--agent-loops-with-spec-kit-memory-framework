@@ -1,0 +1,30 @@
+[
+  {
+    "prompt": "Stage an overlay re-pin of my vendored Skilled copy without copying my project's .git and its own folders into the temporary stage",
+    "expect": "system-skilled-doctor"
+  },
+  {
+    "prompt": "Re-pin the vendored Skilled tree that sits at my repository root to the new upstream commit, and show me the staged plan first",
+    "expect": "system-skilled-doctor"
+  },
+  {
+    "prompt": "Set up overlays for a project that vendors Skilled at its repository root, with the overlay folder inside the repo",
+    "expect": "system-skilled-doctor"
+  },
+  {
+    "prompt": "Make the repin stage smaller so it copies only the paths the re-pin reads and leaves past repin-runs records out",
+    "expect": "system-skilled-doctor"
+  },
+  {
+    "prompt": "Re-pin my repository root to the new upstream commit, staging it first",
+    "expect": "system-skilled-doctor"
+  },
+  {
+    "prompt": "Stage the re-pin of vendored Skilled at the repo root before I commit",
+    "expect": "system-skilled-doctor"
+  },
+  {
+    "prompt": "Move the vendored Skilled at my repository root to a newer upstream commit and show the staged plan",
+    "expect": "system-skilled-doctor"
+  }
+]

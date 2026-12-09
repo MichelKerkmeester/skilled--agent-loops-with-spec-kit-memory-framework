@@ -1,6 +1,6 @@
 {
   "skill": "sk-doc",
-  "version": "2.10.1.0",
+  "version": "3.0.0.0",
   "routerPolicy": {
     "defaultMode": null,
     "ambiguityDelta": 1,
@@ -411,11 +411,10 @@
         "add a repo rule",
         "project rule",
         "repo-local rule",
-        "REPO RULES.md",
         "repo-rules",
         "repo rule file",
-        "trigger table",
-        "rule router",
+        "reply rule",
+        "rule card",
         "retire a repo rule",
         "revise a repo rule",
         "retire a rule",

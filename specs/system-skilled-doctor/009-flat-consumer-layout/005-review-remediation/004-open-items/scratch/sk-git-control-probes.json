@@ -1,0 +1,22 @@
+[
+  {
+    "prompt": "Commit my staged changes with a conventional commit message",
+    "expect": "sk-git"
+  },
+  {
+    "prompt": "Create a git worktree for this feature branch",
+    "expect": "sk-git"
+  },
+  {
+    "prompt": "Push my branch and open a pull request",
+    "expect": "sk-git"
+  },
+  {
+    "prompt": "Rebase my branch onto main and resolve the conflicts",
+    "expect": "sk-git"
+  },
+  {
+    "prompt": "Stage these files and commit them",
+    "expect": "sk-git"
+  }
+]

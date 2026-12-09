@@ -281,6 +281,11 @@
   },
   {
     "workflowMode": "sk-git",
+    "leafResourceId": "references/blast-radius.md",
+    "diskPath": "references/blast-radius.md"
+  },
+  {
+    "workflowMode": "sk-git",
     "leafResourceId": "references/commit-workflows.md",
     "diskPath": "references/commit-workflows.md"
   },

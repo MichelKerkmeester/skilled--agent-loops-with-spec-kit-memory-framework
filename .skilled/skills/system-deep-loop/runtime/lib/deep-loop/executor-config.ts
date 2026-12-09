@@ -403,6 +403,11 @@ export const PI_SUPPORTED_MODELS = [
   // opencode-go instead of DevPass. The literal names its provider, so it maps to exactly
   // one route and the dated literal above keeps DevPass.
   'opencode-go/deepseek-v4.1-flash',
+  // Provider-qualified DeepSeek V4.1 Flash route through the operator's flat-price OpenScale
+  // plan. OpenScale names the model with its vendor path, so the literal carries all three
+  // segments and maps to itself as the selector. Explicit-only: the plan runs two requests at
+  // full speed and queues the rest, so a wide fan-out would mostly wait.
+  'openscale/deepseek/deepseek-v4.1-flash',
   'minimax-m3',
   'gpt-6-luna',
   'gpt-6-sol',
@@ -474,7 +479,9 @@ export function isVibeSupportedModel(model: string): model is VibeSupportedModel
  *
  * DeepSeek's id is bare on cli-pi (`deepseek-v4.1-flash-1017`, fronted by DevPass) and
  * cli-deepseek-harness, and provider-prefixed on cli-opencode
- * (`deepseek/deepseek-v4-flash`, `opencode-go/deepseek-v4.1-flash`); the OpenRouter `-latest`
+ * (`deepseek/deepseek-v4-flash`, `opencode-go/deepseek-v4.1-flash`). The OpenScale literal
+ * (`openscale/deepseek/deepseek-v4.1-flash`) keeps its vendor path on both cli-pi and
+ * cli-opencode, and the trailing segment match pins it too. The OpenRouter `-latest`
  * variant (`deepseek/deepseek-v4-flash-latest`) is the same reasoning family and is pinned
  * too. GLM-5.3-Flash is matched on both its bare DevPass literal (`glm-5.3-flash`) and
  * its OpenRouter vendor-prefixed literal (`z-ai/glm-5.3-flash`); DevPass offers `max`, so the

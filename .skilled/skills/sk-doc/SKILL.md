@@ -2,7 +2,7 @@
 name: sk-doc
 description: "Documentation & component authoring hub: skills, agents, commands, READMEs, catalogs, playbooks, changelogs, goals, frontmatter."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 2.10.1.0
+version: 3.0.0.0
 metadata:
   family: documentation
 ---
@@ -35,7 +35,7 @@ Use this skill for documentation and OpenCode-component authoring, and for docum
 | **sk-create-benchmark** | Author MCP-promotion and behavior packages or inputs | `sk-create-benchmark/` | `/create:benchmark` |
 | **sk-create-changelog** | Author a global component changelog entry (version bump + topology-aware placement). Packet-local changelogs are deprecated | `sk-create-changelog/` | `/create:changelog` |
 | **sk-create-diff** | Produce a local, Git-free before/after review of an edited document (text/Markdown/HTML/DOCX/text-PDF) as a self-contained HTML report | `sk-create-diff/` | `/create:diff` |
-| **sk-create-repo-rule** | Create, revise or retire a repo-local rule under `repo-rules/` and wire it into `REPO RULES.md` (four decision tests refuse most requests) | `sk-create-repo-rule/` | `/create:repo-rule` |
+| **sk-create-repo-rule** | Create, revise or retire a repo-local reply rule under `repo-rules/` and rebuild its card (four decision tests refuse most requests) | `sk-create-repo-rule/` | `/create:repo-rule` |
 | **sk-create-with-human-voice** | Apply the Human Voice Rules to prose, or score prose against them, with a scope gate and a re-scan | `sk-create-with-human-voice/` | `/create:with-human-voice` |
 | **sk-create-frontmatter** | Own the YAML frontmatter contract: per-class field rules, the description budget, and the 4-part `version` derivation | `sk-create-frontmatter/` | — (routes via aliases) |
 | **sk-create-goal** | Author or revise a packet `goal.md`: the durable directive, three to seven self-contained completion criteria, and the phase-parent binding table (session-goal setting stays with the goal hooks) | `sk-create-goal/` | `/create:goal` |

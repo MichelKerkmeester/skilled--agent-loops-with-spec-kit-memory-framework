@@ -8,7 +8,7 @@ trigger_phrases:
   - "goal log and voice"
 importance_tier: important
 contextType: implementation
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # Goal Authoring Standards
@@ -64,6 +64,16 @@ Failure it prevents: A vague criterion or a check that depends on another file l
 Reader check: Does the goal contain three to seven self-contained criteria with an explicit result, and does the objective repeat them verbatim? Yes or no.
 
 Example: "research/lineages/deepseek/deep-research-state.jsonl holds 10 iteration records" (`specs/sk-git/commit-standards/001-crawlable-commit-history/001-research/goal.md:75`). This criterion names an artifact and a count.
+
+### Review loops
+
+Rule: When a decision or criterion repeats a review or a fix-and-review pass until no P0 or P1 is left, cap it in rounds or generations and give it an exit for a round that makes no progress. The exit keeps the unresolved findings as follow-ups. An iteration count does not cap the loop: it limits one review run, not how often the run repeats. The cap and the exit may sit in another decision or criterion of the same goal.
+
+Failure it prevents: An uncapped "review again until clean" ran one packet for 25 rounds. Each round reviewed the records of the round before it and found new P1s in them, so the loop never reached zero.
+
+Reader check: Does every loop that runs until zero P0 or P1 name its round cap and its no-progress exit? Yes or no. `lint-goal-criteria.cjs` reads the Decisions and Completion Criteria sections, prints a `loop_cap` row for a loop that misses either and exits 1. Quoted or backticked wording and the log are not read.
+
+Example: "The review runs again after each fix until a round reports 0 active P0 and 0 active P1, at most 3 rounds. When the P1 count does not fall the review stops and asks, and the remaining findings are recorded as follow-ups."
 
 ---
 

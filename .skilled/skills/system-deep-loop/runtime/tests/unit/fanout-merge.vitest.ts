@@ -588,6 +588,31 @@ describe('mergeResearchRegistries', () => {
   });
 });
 
+// ─── Review merge unit tests (distinct finding identity) ──────────────────
+
+describe('mergeReviewRegistries — distinct finding identity', () => {
+  it('reports one distinct P1 for one finding three lineages filed under three ids', () => {
+    const file = 'specs/demo/acceptance-criteria.md';
+    const data = [
+      { label: 'a', registry: { openFindings: [{ findingId: 'A-1', severity: 'P1', status: 'active', file, title: 'AC-003 certifies a 167-scenario run where the package holds 170' }] } },
+      { label: 'b', registry: { openFindings: [{ findingId: 'B-7', severity: 'P1', status: 'active', file, title: 'AC-003 certifies a 167-scenario run while the package holds 170 leaves' }] } },
+      { label: 'c', registry: { openFindings: [
+        { findingId: 'C-2', severity: 'P1', status: 'active', file, title: 'AC-003 certifies a 167-scenario run while the package holds 170' },
+        { findingId: 'C-3', severity: 'P2', status: 'active', file: 'specs/demo/plan.md', title: 'The rollback sentence undercounts the commit' },
+      ] } },
+    ];
+
+    const result = mergeReviewRegistries(data);
+    expect(result.activeP1).toBe(3);
+    expect(result.distinctActiveP1).toBe(1);
+    expect(result.distinctActiveP2).toBe(1);
+    expect(result.distinctActiveP0).toBe(0);
+    const identities = result.findingIdentities as Array<{ severity: string; findingIds: string[] }>;
+    expect(identities.find((identity) => identity.severity === 'P1')?.findingIds).toHaveLength(3);
+    expect(result.mergedVerdict).toBe('CONDITIONAL');
+  });
+});
+
 // ─── Review merge unit tests (strongest-restriction) ──────────────────────
 
 describe('mergeReviewRegistries — strongest-restriction', () => {

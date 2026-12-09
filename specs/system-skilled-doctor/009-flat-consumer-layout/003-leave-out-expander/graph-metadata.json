@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-doctor/009-flat-consumer-layout/003-leave-out-expander",
+  "spec_folder": "system-skilled-doctor/009-flat-consumer-layout/003-leave-out-expander",
+  "parent_id": "system-skilled-doctor/009-flat-consumer-layout",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "leave out expander",
+      "phase 3 leave out expander",
+      "declarative leaveOut manifest key",
+      "leave out expander plan",
+      "leave out expander tasks",
+      "leave out expander implementation summary"
+    ],
+    "key_topics": [
+      "leave",
+      "expander",
+      "phase",
+      "declarative",
+      "leaveout",
+      "manifest",
+      "key",
+      "plan",
+      "tasks",
+      "implementation",
+      "summary",
+      "engine"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      ".skilled/commands/doctor/scripts/overlay-engine.cjs",
+      ".skilled/commands/doctor/scripts/tests/overlay-engine-remove-items.test.cjs",
+      ".skilled/commands/doctor/overlay.md",
+      ".skilled/skills/system-skilled-doctor/references/overlays.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "overlay-engine.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/overlay-engine.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "overlay-engine-remove-items.test.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/tests/overlay-engine-remove-items.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "overlay.md",
+        "kind": "doc",
+        "path": ".skilled/commands/doctor/overlay.md",
+        "source": "derived"
+      },
+      {
+        "name": "overlays.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-doctor/references/overlays.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Load",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "the",
+        "kind": "key_phrase",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 1: Setup",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The engine's planner map has six overlay kinds (`file`, `directory`, `marked-section`, `json-entry`, `skill-root`, `remove-root`), and none of them is a leave-out",
+    "created_at": "2026-12-08T07:50:15Z",
+    "last_save_at": "2026-12-08T08:06:34.021Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:47df3b1a32e0f24582667e99bbd13e63101eae748293a3517a485dd455a85476",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "d52290982b89f224d82d98b77c44b4a7b620995d0cac5ce5850b7c9c36eb0ed5",
+      "plan.md": "2eba77de9c18a153d5ed46a1f78e8b6cbe1f87ddb2fbb33e7c3d355fef5e7ecd",
+      "tasks.md": "e1ae1f765de356ea0d425c7d3c551230dffa5fabd341f84748701422a7ce408a",
+      "implementation-summary.md": "1f9e317ff385ea147a501cfbff17365d41c2eca3e5541902299585a4233008bd"
+    },
+    "last_active_at": null
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/004-open-items",
+  "spec_folder": "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/004-open-items",
+  "parent_id": "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "open items",
+      "phase 4 open items",
+      "deep review selfcheck stdin",
+      "repository root repin stage scenario",
+      "repin stage routing sk-git",
+      "open items plan",
+      "open items tasks",
+      "004-open-items operator decisions",
+      "open items implementation summary"
+    ],
+    "key_topics": [
+      "open",
+      "items",
+      "phase",
+      "deep",
+      "review",
+      "selfcheck",
+      "stdin",
+      "repository",
+      "root",
+      "repin",
+      "stage",
+      "scenario"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      ".skilled/commands/deep/assets/deep-review.yaml",
+      ".skilled/skills/system-deep-loop/runtime/tests/unit/deep-review-bookkeeping-emission.vitest.ts",
+      ".skilled/commands/deep/assets/compiled/deep-review.contract.markdown",
+      ".skilled/skills/system-skilled-doctor/manual-testing-playbook/overlays/repository-root-repin-stage.md",
+      ".skilled/skills/system-skilled-doctor/manual-testing-playbook/manual-testing-playbook.md",
+      ".skilled/skills/system-skilled-doctor/README.md",
+      ".skilled/commands/doctor/_routes.yaml",
+      ".skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/command-bridges.generated.json",
+      ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/projection.ts",
+      ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/explicit.ts",
+      ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/text.ts",
+      ".skilled/skills/system-skilled-advisor/runtime/tests/scorer/read-only-explainer.vitest.ts",
+      "scratch/skd-015-steps.sh",
+      "scratch/skill-advisor-proposal-20261208T193711Z.md",
+      "scratch/rollback-20261208T193711Z.sh"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "deep-review.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/deep/assets/deep-review.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "deep-review-bookkeeping-emission.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-deep-loop/runtime/tests/unit/deep-review-bookkeeping-emission.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "deep-review.contract.markdown",
+        "kind": "file",
+        "path": ".skilled/commands/deep/assets/compiled/deep-review.contract.markdown",
+        "source": "derived"
+      },
+      {
+        "name": "repository-root-repin-stage.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-doctor/manual-testing-playbook/overlays/repository-root-repin-stage.md",
+        "source": "derived"
+      },
+      {
+        "name": "manual-testing-playbook.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-doctor/manual-testing-playbook/manual-testing-playbook.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-doctor/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "_routes.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/doctor/_routes.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "command-bridges.generated.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-skilled-advisor/runtime/scripts/command-bridges/command-bridges.generated.json",
+        "source": "derived"
+      },
+      {
+        "name": "projection.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/projection.ts",
+        "source": "derived"
+      },
+      {
+        "name": "explicit.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/explicit.ts",
+        "source": "derived"
+      },
+      {
+        "name": "text.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/text.ts",
+        "source": "derived"
+      },
+      {
+        "name": "read-only-explainer.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-advisor/runtime/tests/scorer/read-only-explainer.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "skd-015-steps.sh",
+        "kind": "script",
+        "path": "scratch/skd-015-steps.sh",
+        "source": "derived"
+      },
+      {
+        "name": "skill-advisor-proposal-20261208T193711Z.md",
+        "kind": "doc",
+        "path": "scratch/skill-advisor-proposal-20261208T193711Z.md",
+        "source": "derived"
+      },
+      {
+        "name": "rollback-20261208T193711Z.sh",
+        "kind": "script",
+        "path": "scratch/rollback-20261208T193711Z.sh",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "In `.skilled/commands/deep/assets/deep-review.yaml`, the self-check step runs `node \"$GATEWAY\" .",
+    "created_at": "2026-12-08T19:15:04Z",
+    "last_save_at": "2026-12-08T21:39:52.397Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:b7e1b9a037e6716c2a497f995233d13928c513b23c86cd3845024ddf19c14f57",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "457de9e75d939b5346a35ecba5fab50c6c58df51eef769055a5d3dcb10063947",
+      "plan.md": "451defa0516a793381e51e44db1553a4d1f6ad6dfaea851e00e784dae5da7749",
+      "tasks.md": "1f0a0c6904dccf95bbf55f40cf45cd70391d8250485f5e2834e84077127592a5",
+      "decision-record.md": "e08d62657d99da881105fe0be60095dfc434e135c8fa327a5c9ba3929a75bc66",
+      "implementation-summary.md": "a245df05192184cf8ff69b37aedff9345d02adf4c25e9c5b93ecccf39009fc7f"
+    },
+    "last_active_at": null
+  }
+}

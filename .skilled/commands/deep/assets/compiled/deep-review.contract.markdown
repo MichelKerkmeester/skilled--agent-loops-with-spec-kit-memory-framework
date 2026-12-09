@@ -7,12 +7,12 @@
   "sourceDigests": [
     {
       "path": ".skilled/commands/deep/review.md",
-      "sha256": "c8391c9e336145847f53521898a1f4840277f4d96816fc836a16e7d85a0f9ed0",
+      "sha256": "c96b70deb5e94ac26824d72c04c2407b09bb9fe2a4007c6be35d8c54bbb93540",
       "section": "full"
     },
     {
       "path": ".skilled/commands/deep/assets/deep-review-presentation.txt",
-      "sha256": "96799a2e7f47105e43b3f11491c11ea3e9658804b5b4251f7410561d30153698",
+      "sha256": "269aafe83d3f61393825281d63cd728bb950227f8a4097a1fbf02a8cbddb6da4",
       "section": "full"
     },
     {
@@ -22,27 +22,27 @@
     },
     {
       "path": ".skilled/commands/deep/assets/deep-review.yaml",
-      "sha256": "325e23773e2f377714fbcc6686073c078fda26964139141f08e880919771959b",
+      "sha256": "bb9e4a82b8b2b350c06c09a07aab4ac32f43d9b7fb198a69b9b522831ac30f3e",
       "section": "full"
     },
     {
       "path": ".skilled/skills/system-deep-loop/mode-registry.json",
-      "sha256": "9ba55b347026d38b8f5a5ad099618adcedf5ab55c730b93ef9cdaaf083a2eefa",
+      "sha256": "5019655fd17032fdab13949648f44cfe85d832d9b7720411f878c0b10ee91f85",
       "section": "full"
     },
     {
       "path": ".skilled/skills/system-deep-loop/SKILL.md",
-      "sha256": "0a2371ff97e2bd0630bb74dc2e3e688aeafbacd1f84dac48d8a72b3c9d6ae81d",
+      "sha256": "8750dd12a413d01160074d8997ee7ccca6aea377f1d04f86f314f4f489fd1e78",
       "section": "full"
     },
     {
       "path": ".skilled/skills/system-deep-loop/deep-review/SKILL.md",
-      "sha256": "a4d2b1a89eb4617f3b60663ef6022efbf5b980f6674b7ac4d0ec15f5811f96f5",
+      "sha256": "57755760246efe06a486e193add018430582b03d470208bff327d6b172161b8d",
       "section": "full"
     },
     {
       "path": ".skilled/skills/system-deep-loop/deep-review/references/protocol/loop-protocol.md",
-      "sha256": "bf2bb85c1cbaccaec1d190611547dfeab000294a09d0895a2858bf7dc0d3da45",
+      "sha256": "26ec8c39364d9d76d844e33ebc60cad12faa4e0e4faff5a66ed769ca19ed5fac",
       "section": "full"
     },
     {
@@ -67,7 +67,7 @@
     },
     {
       "path": ".skilled/skills/system-deep-loop/deep-review/assets/prompt-pack-iteration.md.tmpl",
-      "sha256": "96ed8e08e58791ca94e6367c0140c1ab4a89b50edaede8a9c87c66580721d18d",
+      "sha256": "9b7ee852fb7f3047629e69a04b79cecedc9d5d3ff6de3168ab10f84cd219b246",
       "section": "full"
     },
     {
@@ -81,7 +81,7 @@
       "section": "full"
     }
   ],
-  "compiledBodyDigest": "04449347ff3feb69658eb89bec44b7dc2c3df7fb5f747ea4b437896f5bf6c818"
+  "compiledBodyDigest": "4ffb5ecc5dcf76d2367c5d437ba10b018c04e8035c5c09949946df136cce941a"
 }
 GENERATED_COMMAND_CONTRACT_HEADER_END -->
 # Compiled Command Contract: /deep:review
@@ -174,6 +174,9 @@ PRE-BOUND SETUP ANSWERS:
   spec_folder: existing  # one of: existing | new | update-related | phase-folder, or an explicit specs/.opencode/specs path
   execution_mode: AUTONOMOUS  # from :auto suffix
   lineage_mode: auto  # one of: auto | resume | restart | completed-continue (set by --extend=N)
+  rereview: false  # true from --rereview: opens the next generation of a bounded re-review and sets lineage_mode to restart
+  rereview_cap: ""  # optional positive integer N from --rereview-cap=N, only with --rereview: the generation cap, first review included, default the chain's recorded cap, 3 for a new chain
+  rereview_after_stall: false  # true from --rereview-after-stall, only with --rereview: allows a generation after one that stalled
   extend: ""  # optional positive integer N from --extend=N: extends a completed run by N iterations
   extend_minutes: ""  # optional positive integer M from --extend-minutes=M: minutes added to the later of the prior budget and the minutes elapsed, default the prior budget
   frontier_max_depth: ""  # optional positive integer N from --frontier-max-depth=N, expansive depth only: expansiveDepth.maxDepth, default 3
@@ -185,7 +188,7 @@ PRE-BOUND SETUP ANSWERS:
   frontier_scope: none  # internal, written by fan-out for an expansive lineage: comma-separated frontier node ids, or none
   stop_policy: convergence  # one of: convergence | max-iterations
   executor: native  # one of: native | cli-codex | cli-claude-code | cli-opencode | cli-cursor | cli-devin | cli-pi | cli-deepseek-harness | cli-mistral-vibe, the last one fan-out only (`EXECUTOR_KINDS` in `.skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts`)
-  executor_model: ""  # optional, executor-specific (cli-opencode e.g. llmgateway/glm-5.3-flash, minimax-coding-plan/MiniMax-M2.7-highspeed)
+  executor_model: ""  # optional, executor-specific (cli-opencode e.g. llmgateway/glm-5.3-flash, minimax-coding-plan/MiniMax-M2.7-highspeed, and on cli-pi or cli-opencode openscale/deepseek/deepseek-v4.1-flash for the flat-price OpenScale plan)
   executor_config_dir: ""  # optional, cli-claude-code only; maps to CLAUDE_CONFIG_DIR
   executor_reasoning: ""  # optional
   executor_service_tier: ""  # optional
@@ -213,6 +216,9 @@ Rules:
 | `spec_folder` | Y | flag `--spec-folder`, marker `spec_folder`, `scope-extract` → a target/scope path that resolves to an existing spec folder (auto-bound, per `auto_mode_contract` §1 source 3), or target path when target is a spec folder | none | Y, when target is not a spec folder |
 | `execution_mode` | Y | attached suffix `:auto` or marker `execution_mode` | `AUTONOMOUS` under `:auto` | N |
 | `lineage_mode` | Y | flag `--restart`, flag `--lineage-mode=auto|resume|restart`, marker `lineage_mode`, or default | `auto` | N |
+| `rereview` | N | flag `--rereview`; sets `lineage_mode=restart`; refused with `--extend` or `--lineage-mode=resume` | `false` | N |
+| `rereview_cap` | N | flag `--rereview-cap=N` (positive integer), valid only with `--rereview` | the cap the chain's first generation recorded, `3` for a new chain | N |
+| `rereview_after_stall` | N | flag `--rereview-after-stall`, valid only with `--rereview`; pass it only after the operator agreed to continue past a stall | `false` | N |
 | `extend` | N | flag `--extend=N` (positive integer); sets `lineage_mode=completed-continue` on a completed run; refused with fan-out | none | N |
 | `extend_minutes` | N | flag `--extend-minutes=M` (positive integer), valid only with `--extend` | the prior `maxDurationMinutes` | N |
 | `frontier_max_depth` | N | flag `--frontier-max-depth=N` or marker `frontier_max_depth` (positive integer), valid only with `--depth-mode=expansive` on a single-executor run; written to `expansiveDepth.maxDepth` | `3` | N |
@@ -277,6 +283,9 @@ EXECUTE THIS SINGLE CONSOLIDATED PROMPT:
    |-- --spec-folder=PATH -> spec_path = PATH, omit Q1
    |-- --restart -> lineage_mode = restart
    |-- --lineage-mode=auto|resume|restart -> lineage_mode = value
+   |-- --rereview -> rereview = true, lineage_mode = restart (usage error with --extend or --lineage-mode=resume)
+   |-- --rereview-cap=N -> rereview_cap = N (positive integer only; valid only with --rereview)
+   |-- --rereview-after-stall -> rereview_after_stall = true (valid only with --rereview)
    |-- --extend=N -> extend = N, lineage_mode = completed-continue (positive integer only; a completed run only; refused with fan-out)
    |-- --extend-minutes=M -> extend_minutes = M (positive integer only; valid only with --extend)
    |-- --frontier-max-depth=N -> frontier_max_depth = N -> expansiveDepth.maxDepth (positive integer only; valid only with --depth-mode=expansive; refused with fan-out)
@@ -402,6 +411,9 @@ EXECUTE THIS SINGLE CONSOLIDATED PROMPT:
    - spec_path = [derived path]
    - execution_mode = [AUTONOMOUS/INTERACTIVE]
    - lineage_mode = [auto/resume/restart from flag, marker, or default auto; completed-continue from --extend=N]
+   - rereview = [true from --rereview, else false]
+   - rereview_cap = [N from --rereview-cap=N, else unset; valid only with --rereview]
+   - rereview_after_stall = [true from --rereview-after-stall, else false; valid only with --rereview]
    - extend = [N from --extend=N, else unset]
    - extend_minutes = [M from --extend-minutes=M, else unset; valid only with --extend]
    - frontier_max_depth = [N from --frontier-max-depth=N or marker, else unset; valid only with depth_mode `expansive`]

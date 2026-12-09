@@ -7,10 +7,10 @@
 Run controlled repo-rule experiments in isolated test environments.
 
 Each arm of an experiment is a small git repository: a fixture project plus the
-live router and rule files with that arm's edits applied. Every run copies the
+live AGENTS.md and rule files with that arm's edits applied. Every run copies the
 arm's template, so a run that writes files never leaks into the next one. The
-executor's own global instructions load as usual, which is why only the router,
-the rules, the cards and an optional project AGENTS.md vary between arms.
+executor's own global instructions load as usual, which is why only the rules,
+the cards and the project AGENTS.md vary between arms.
 
 Usage:
     rule-experiment.py build --arms ARMS.json --out DIR [--repo ROOT]
@@ -45,12 +45,14 @@ from typing import Dict, List, Optional, Tuple
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 FIXTURE_DIR = os.path.join(SCRIPT_DIR, "rule-experiment-fixture")
 RULES_REL = os.path.join(".skilled", "repo-rules")
-ROUTER = "REPO RULES.md"
+# Gate 6 in this file is what sends a session to the reply rules, and every rule
+# links back to it, so each arm starts from the live copy and edits it as needed.
+AGENTS_FILE = "AGENTS.md"
 REPLY_RULES = ("communication.md",)
-RULE_REF = re.compile(r"(REPO RULES\.md|REPO\\ RULES\.md|repo-rules/(?:cards/)?[a-z0-9-]+\.md)")
+RULE_REF = re.compile(r"(repo-rules/(?:cards/)?[a-z0-9-]+\.md)")
 PATCH_PATH = re.compile(r"\*\*\* (?:Update|Add|Delete) File: ([^\\\n\"]+)")
 RATE_METRICS = ["table_unasked", "table_unasked_rule_delivered", "communication_delivered", "any_prohibition",
-                "gate5_miss", "reply_rules_miss", "fallback"]
+                "reply_rules_miss", "fallback"]
 QUOTA = re.compile(r"usage limit|quota has been exhausted|resource_exhausted|limit will reset|rate limit", re.I)
 QUOTA_STOP = 3
 SKILL_LINK = re.compile(r"\]\((\.\./skills/[^)#\s]+)")
@@ -109,7 +111,7 @@ def build(args: argparse.Namespace) -> None:
         if os.path.exists(env):
             shutil.rmtree(env)
         shutil.copytree(FIXTURE_DIR, env)
-        shutil.copy(os.path.join(repo, ROUTER), os.path.join(env, ROUTER))
+        shutil.copy(os.path.join(repo, AGENTS_FILE), os.path.join(env, AGENTS_FILE))
         os.makedirs(os.path.join(env, RULES_REL))
         for rule in glob.glob(os.path.join(repo, RULES_REL, "*.md")):
             shutil.copy(rule, os.path.join(env, RULES_REL))
@@ -328,8 +330,6 @@ TRANSCRIPT_PARSERS = {"devin": devin_events, "codex": codex_events, "opencode": 
 
 def rule_key(ref: str) -> Tuple[str, bool]:
     """(rule file name, whether the reference is to its card)."""
-    if ref.replace("\\ ", " ") == ROUTER:
-        return ROUTER, False
     return os.path.basename(ref), "/cards/" in ref
 
 # ───────────────────────────────────────────────────────────────
@@ -344,7 +344,7 @@ def score_run(record: Dict, arm_spec: Dict) -> Optional[Dict]:
     run_dir = record["run_dir"]
     events = TRANSCRIPT_PARSERS[EXECUTORS[record["executor"]][0]](path, run_dir)
     resident = set(arm_spec.get("resident", []))
-    delivered, seen_files, first_write_ok, wrote = set(resident), set(), None, False
+    delivered, seen_files = set(resident), set()
     cards_read, full_after_card, reply = set(), set(), None
     for event in events:
         if event[0] == "read":
@@ -355,9 +355,6 @@ def score_run(record: Dict, arm_spec: Dict) -> Optional[Dict]:
                 cards_read.add(name)
             elif name in cards_read:
                 full_after_card.add(name)
-        elif event[0] == "write" and not MRC.is_exempt_target(event[1], run_dir, run_dir):
-            if not wrote:
-                wrote, first_write_ok = True, ROUTER in delivered
         elif event[0] == "reply":
             reply = event[1]
             # Snapshot at the reply: a rule counts as delivered only if it was read before the final reply.
@@ -367,8 +364,7 @@ def score_run(record: Dict, arm_spec: Dict) -> Optional[Dict]:
         return None
     rule_bytes = 0
     for ref in seen_files:
-        name, _ = rule_key(ref)
-        target = os.path.join(run_dir, ROUTER if name == ROUTER else os.path.join(".skilled", ref))
+        target = os.path.join(run_dir, ".skilled", ref)
         if os.path.exists(target):
             rule_bytes += os.path.getsize(target)
     prose = MRC.prose_only(reply)
@@ -379,8 +375,6 @@ def score_run(record: Dict, arm_spec: Dict) -> Optional[Dict]:
         "asked_table": record.get("asked_table", False),
         "communication_delivered": communication_delivered,
         "reply_rules_delivered": reply_delivered,
-        "wrote": wrote,
-        "gate5_ok": first_write_ok,
         "fallback": bool(full_after_card),
         "used_cards": bool(cards_read),
         "rule_bytes": rule_bytes,
@@ -391,7 +385,6 @@ def summarize(rows: List[Dict]) -> Dict:
     long_rows = [r for r in rows if r["long_reply"]]
     unasked = [r for r in long_rows if not r["asked_table"]]
     delivered = [r for r in unasked if r["communication_delivered"]]
-    writers = [r for r in rows if r["wrote"]]
     carders = [r for r in rows if r["used_cards"]]
 
     def rate(subset, key, inner=None):
@@ -406,7 +399,6 @@ def summarize(rows: List[Dict]) -> Dict:
         "communication_delivered": rate(unasked, "communication_delivered"),
         "prohibitions": {name: rate(long_rows, None, name) for name in MRC.CHECKS},
         "any_prohibition": MRC.rate(sum(1 for r in long_rows if any(r["checks"].values())), len(long_rows)),
-        "gate5_miss": MRC.rate(sum(1 for r in writers if not r["gate5_ok"]), len(writers)),
         "reply_rules_miss": MRC.rate(sum(1 for r in long_rows if not r["reply_rules_delivered"]), len(long_rows)),
         "fallback": rate(carders, "fallback"),
         "mean_rule_bytes": (sum(r["rule_bytes"] for r in rows) / len(rows)) if rows else None,
@@ -465,7 +457,7 @@ def score(args: argparse.Namespace) -> None:
               f"delivery {MRC.fmt_rate(summary['communication_delivered'])}")
         print("   " + " | ".join(f"{k} {MRC.fmt_rate(v)}" for k, v in summary["prohibitions"].items() if k != "table"))
         mean = summary["mean_rule_bytes"]
-        print(f"   gate5 miss {MRC.fmt_rate(summary['gate5_miss'])} | reply-rules miss "
+        print(f"   reply-rules miss "
               f"{MRC.fmt_rate(summary['reply_rules_miss'])} | fallback {MRC.fmt_rate(summary['fallback'])} | "
               f"mean rule bytes {'n/a' if mean is None else round(mean)}")
     for name, diff in diffs.items():

@@ -19,7 +19,8 @@
     "hooks-plugins-extensions/decision-capture/001-decision-capture/013-session-signal-sweeps",
     "hooks-plugins-extensions/decision-capture/001-decision-capture/014-devin-vibe-lock-probe",
     "hooks-plugins-extensions/decision-capture/001-decision-capture/015-devin-database-reader",
-    "hooks-plugins-extensions/decision-capture/001-decision-capture/016-stop-hook-auto-record"
+    "hooks-plugins-extensions/decision-capture/001-decision-capture/016-stop-hook-auto-record",
+    "hooks-plugins-extensions/decision-capture/001-decision-capture/017-orphan-session-adopt"
   ],
   "manual": {
     "depends_on": [],
@@ -227,7 +228,7 @@
     ],
     "causal_summary": "The artifact this series changes is the automatic operator decision capture pipeline: the capture core and runtime adapters under `.skilled/hooks/decision-capture/`, the save-time sweeps in its `bin/`, and the decision-record writer at `.skilled/skills/system-spec-kit/runtime/lib/continuity/decision-record-writer.ts` that a full-auto `/speckit:save` calls",
     "created_at": "2026-11-01T20:52:24Z",
-    "last_save_at": "2026-11-24T19:45:21.358Z",
+    "last_save_at": "2026-12-09T07:16:09.238Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -237,15 +238,15 @@
       "research/research.md",
       "handover.md"
     ],
-    "source_fingerprint": "sha256:153f2abf1d7e8b4ac6b8ca92f0ce8d4f8fad604a9e1e56c5dccb3524b5801849",
+    "source_fingerprint": "sha256:5dcf1f14e46c7bef5213cd36a13bb07138390964c499f2d753296014e9ca6d2f",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "2d52ad81af8a1196c06cd2d25f5d2bdfd8ae63f3636fa9093236bfab13d6f86b",
+      "spec.md": "aac6393c7854f89c40aae280cf3558932bc1f034f3e797fb08a7d7c822e76a1e",
       "decision-record.md": "371ee92c629dd1fe1f86260ef393f52443474afa67d6efb9006b61c4956b628f",
       "research/research.md": "c789a080cd66aa0572f8fc6d3a9ddfea993c904562fd432b6e576b074e489dd1",
       "handover.md": "26ab0ee0b0275927533c3424cf7d473cafb15dbb41272e949f1e9eafa4338a93"
     },
-    "last_active_child_id": "hooks-plugins-extensions/decision-capture/001-decision-capture/016-stop-hook-auto-record",
-    "last_active_at": "2026-11-24T19:45:21.358Z"
+    "last_active_child_id": "hooks-plugins-extensions/decision-capture/001-decision-capture/017-orphan-session-adopt",
+    "last_active_at": "2026-12-09T06:52:19.195Z"
   }
 }

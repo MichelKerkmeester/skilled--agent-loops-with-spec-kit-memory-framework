@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "packet_id": "hooks-plugins-extensions/decision-capture/001-decision-capture/017-orphan-session-adopt",
+  "spec_folder": "hooks-plugins-extensions/decision-capture/001-decision-capture/017-orphan-session-adopt",
+  "parent_id": "hooks-plugins-extensions/decision-capture/001-decision-capture",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "orphan session adopt",
+      "phase 17 orphan session adopt",
+      "adopt ended session answers",
+      "orphaned operator answers",
+      "orphan session adopt plan",
+      "orphan session adopt tasks",
+      "orphan session adopt implementation summary"
+    ],
+    "key_topics": [
+      "orphan",
+      "session",
+      "adopt",
+      "phase",
+      "ended",
+      "answers",
+      "orphaned",
+      "operator",
+      "plan",
+      "tasks",
+      "implementation",
+      "summary"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      ".skilled/commands/speckit/save.md",
+      ".skilled/skills/system-spec-kit/runtime/lib/continuity/decision-table-matcher.ts",
+      ".skilled/skills/system-spec-kit/runtime/cli/continuity/match-decision-table.ts",
+      ".skilled/skills/system-spec-kit/runtime/api/index.ts",
+      ".skilled/skills/system-spec-kit/runtime/cli/tests/match-decision-table.vitest.ts",
+      ".skilled/skills/system-spec-kit/runtime/cli/tests/decision-table-matcher.vitest.ts",
+      ".skilled/commands/speckit/assets/save-presentation.txt",
+      "cli/tests/decision-table-matcher.vitest.ts",
+      ".skilled/skills/system-spec-kit/runtime/cli/dist/continuity/match-decision-table.js",
+      ".skilled/skills/system-spec-kit/runtime/cli/dist/core/workflow.js",
+      ".skilled/hooks/decision-capture/bin/sweep-transcript.mjs",
+      "cli/continuity/match-decision-table.ts",
+      "api/index.ts"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "save.md",
+        "kind": "doc",
+        "path": ".skilled/commands/speckit/save.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-table-matcher.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-spec-kit/runtime/lib/continuity/decision-table-matcher.ts",
+        "source": "derived"
+      },
+      {
+        "name": "match-decision-table.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/continuity/match-decision-table.ts",
+        "source": "derived"
+      },
+      {
+        "name": "index.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-spec-kit/runtime/api/index.ts",
+        "source": "derived"
+      },
+      {
+        "name": "match-decision-table.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/tests/match-decision-table.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "decision-table-matcher.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/tests/decision-table-matcher.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "save-presentation.txt",
+        "kind": "file",
+        "path": ".skilled/commands/speckit/assets/save-presentation.txt",
+        "source": "derived"
+      },
+      {
+        "name": "match-decision-table.js",
+        "kind": "code",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/dist/continuity/match-decision-table.js",
+        "source": "derived"
+      },
+      {
+        "name": "workflow.js",
+        "kind": "code",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/dist/core/workflow.js",
+        "source": "derived"
+      },
+      {
+        "name": "sweep-transcript.mjs",
+        "kind": "file",
+        "path": ".skilled/hooks/decision-capture/bin/sweep-transcript.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview One",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Documented",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "`/speckit:save` tells the operator about every orphaned session the scan lists and writes no entry for any of them, so an answer given in a session that ended without a save has no route into a decision record",
+    "created_at": "2026-12-09T06:46:20Z",
+    "last_save_at": "2026-12-09T07:31:37.872Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:c18335823445893463e02f1ff53e71e33fb80c2ca1b2b7597ee972b812640ae9",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "ad0cb5f89bfc4fa205f0191b126c0c5597abc5cd8da7f96230ffcc33300243dd",
+      "plan.md": "b0689f04b6826f6dfcbcd1368e8d0dc154d053b95783d59bc1a79c3d9f227cb5",
+      "tasks.md": "5c5edf709495d17f9137c9c1f306ceec7868ce95ba36fbbf56a4ab1e37be5059",
+      "implementation-summary.md": "1e60900a3fa48ef0c310ff080164663694ba456bc8bccb8db1e951ae1ff24551"
+    },
+    "last_active_at": null
+  }
+}

@@ -1006,8 +1006,11 @@ function evaluateReviewLegalStopGates(review, options = {}) {
       pass: facts.lastClaimAdjudicationPassed !== false || activeP0 + activeP1 === 0,
       skipped: false,
     },
+    // A re-review generation after the first must show the prior generation's
+    // P0 and P1 findings replayed before it may stop, whatever their topic:
+    // otherwise a fix that only moved a finding reads as a fix that closed it.
     fixCompletenessReplayGate: {
-      pass: facts.securitySensitiveFixScope !== true
+      pass: (facts.securitySensitiveFixScope !== true && !(facts.rereviewGeneration > 1))
         || facts.fixReplayPassingRows >= facts.fixReplayRequiredRows,
       skipped: false,
     },
@@ -1829,6 +1832,14 @@ function stopDecisionReviewFacts(options = {}) {
   const lastIteration = iterationRecords.length > 0
     ? iterationRecords[iterationRecords.length - 1]
     : null;
+  const rereview = isPlainObject(config.rereview) ? config.rereview : {};
+  const rereviewGeneration = Number.isInteger(rereview.generation) && rereview.generation >= 1
+    ? rereview.generation
+    : 1;
+  const rereviewPriorFindingCount = Number.isInteger(rereview.priorFindingCount) && rereview.priorFindingCount >= 0
+    ? rereview.priorFindingCount
+    : 0;
+  const fixReplayRequiredRows = stopDecisionNumberFlag(args.fixReplayRequiredRows, 'fixReplayRequiredRows') ?? 0;
 
   return {
     totalDimensions: dimensions.length,
@@ -1849,8 +1860,12 @@ function stopDecisionReviewFacts(options = {}) {
     hotspotSaturated: graphHotspotSaturation(graph),
     lastClaimAdjudicationPassed: lastClaimAdjudicationPassed(stateRows),
     securitySensitiveFixScope: asBoolean(args.securitySensitiveFixScope),
-    fixReplayRequiredRows: stopDecisionNumberFlag(args.fixReplayRequiredRows, 'fixReplayRequiredRows') ?? 0,
+    fixReplayRequiredRows: rereviewGeneration > 1
+      ? Math.max(fixReplayRequiredRows, rereviewPriorFindingCount)
+      : fixReplayRequiredRows,
     fixReplayPassingRows: stopDecisionNumberFlag(args.fixReplayPassingRows, 'fixReplayPassingRows') ?? 0,
+    rereviewGeneration,
+    rereviewPriorFindingCount,
     reviewDepthSchemaVersion: lastIteration !== null && Number.isFinite(lastIteration.reviewDepthSchemaVersion)
       ? lastIteration.reviewDepthSchemaVersion
       : null,

@@ -22,7 +22,7 @@ trigger_phrases:
 | File | Responsibility |
 |---|---|
 | `check-goal.test.cjs` | Runs the positive fixture through every named check, each negative fixture through the packet runner and its own check, and an unfilled copy of each asset template through the placeholder check. Spawns `../check-goal.cjs` to compare a packet folder against its `goal.md` path and to check the not-a-directory exit. |
-| `lint-goal-criteria.test.cjs` | Tests both criteria rules on their pass and fail cases, the parser's count parity with `../check-goal.cjs`, the walker's scratch and `z_archive` exclusions and the report, the JSON output and the exit codes of the command line. |
+| `lint-goal-criteria.test.cjs` | Tests both criteria rules and the loop-cap rule on their pass and fail cases, the parser's count parity with `../check-goal.cjs`, the walker's scratch and `z_archive` exclusions and the report, the JSON output and the exit codes of the command line. |
 | `template-parity.test.cjs` | Tests that each goal template in `../../assets/` keeps the fixed text of `goal.md.tmpl` at that template's level, and that a template missing a fixed line fails and names the line. |
 | `fixtures/` | Builds the throwaway goal packets the checker and lint suites run against. See [`fixtures/README.md`](fixtures/README.md). |
 

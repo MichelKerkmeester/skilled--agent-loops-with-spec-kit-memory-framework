@@ -1,0 +1,23 @@
+{
+  "specFolder": "system-skilled-doctor/009-flat-consumer-layout",
+  "description": "Flat consumer layout: re-pin stage allow-list and declarative leave-out",
+  "keywords": [
+    "flat",
+    "consumer",
+    "layout",
+    "re-pin",
+    "stage",
+    "allow-list",
+    "declarative",
+    "leave-out"
+  ],
+  "lastUpdated": "2026-12-08T07:50:12.557Z",
+  "specId": "009",
+  "folderSlug": "flat-consumer-layout",
+  "parentChain": [
+    "system-skilled-doctor"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

@@ -90,9 +90,11 @@ The FILES table lists every direct file in this folder. Test names are the publi
 | `dependency-seams.vitest.ts` | Executable checks for the dependency seams runtime contract. |
 | `dispatch-failure.vitest.ts` | Executable checks for the dispatch failure runtime contract. |
 | `dispatch-iteration.vitest.ts` | Checks the dispatch-iteration CLI refusals, its `--claude-config-dir` option and Claude dispatch. |
+| `dispatch-iteration-preamble.vitest.ts` | Checks that every single-executor iteration prompt opens with the pre-resolved Gate 3 lines in the same wording as the fan-out lineage prompt. |
 | `dispatch-receipts.vitest.ts` | Executable checks for the dispatch receipts runtime contract. |
 | `divergent-pivot-cli.vitest.ts` | Checks the divergent-pivot CLI usage failures and its retry contract. |
 | `divergent-pivot-seat-scope.vitest.ts` | Executable checks that a divergent pivot counts only its own seat outputs against the per-attempt cap. |
+| `doc-drift-severity-rule.vitest.ts` | Checks that the documentation drift severity rule is stated once in the review doctrine and matched by the deep-review severity table and the iteration prompt. |
 | `event-envelope.vitest.ts` | Executable checks for the event envelope runtime contract. |
 | `event-envelope-upcast-cause.vitest.ts` | Checks that a failed upcast carries the upcaster's error as a non-enumerable `cause`. |
 | `evidence-contract.vitest.ts` | Executable checks for the evidence contract runtime contract. |
@@ -121,6 +123,7 @@ The FILES table lists every direct file in this folder. Test names are the publi
 | `fanout-pool.vitest.ts` | Executable checks for the fanout pool runtime contract. |
 | `fanout-provider-cost.vitest.ts` | Checks the provider cost that `fanout-salvage.cjs` and `fanout-merge.cjs` read from lineage logs. |
 | `fanout-root-resource-map.vitest.ts` | Checks that deep-review skips the root resource-map reducer at a fan-out root. |
+| `fanout-run-reap.vitest.ts` | Checks that a finished lineage that never exits is reaped as a clean exit, and that an incomplete synthesis, a stale report or stop, an incomplete config or changing artifacts never trigger a reap. |
 | `fanout-run.vitest.ts` | Executable checks for the fanout run runtime contract. |
 | `fanout-salvage.vitest.ts` | Executable checks for the fanout salvage runtime contract. |
 | `fanout-signal-stop.vitest.ts` | Checks that a signal stop closes its lineages in the ledger and that the bootstrap forwards every signal until its child closes. |
@@ -130,6 +133,7 @@ The FILES table lists every direct file in this folder. Test names are the publi
 | `fanout-stop.vitest.ts` | Checks the kill semantics of `fanout-run.cjs`. |
 | `frontier-admit-review.vitest.ts` | Executable checks for review frontier admission: target relevance, seeding, the review block and the dimension-scaled budget. |
 | `frontier-admit.vitest.ts` | Executable checks for the frontier node store: check order, prune reasons, seeding, close, graph projection and the seed budget. |
+| `finding-identity.vitest.ts` | Checks `groupFindingIdentities` and `countDistinctFindings`: repeated rows count once, distinct findings stay apart and keys do not depend on row order. |
 | `fs-durability.vitest.ts` | Checks that fsyncPath flushes a file and a directory and throws on a missing path, and that makeTempPath builds distinct sibling temp paths. |
 | `graph-read-only.vitest.ts` | Checks the read-only mode of the graph scripts. |
 | `health-degeneration-harness.vitest.ts` | Executable checks for the health degeneration runtime contract. |
@@ -168,10 +172,14 @@ The FILES table lists every direct file in this folder. Test names are the publi
 | `receipts-and-effect-recovery.vitest.ts` | Executable checks for the receipts and effect recovery runtime contract. |
 | `render-command-contract.vitest.ts` | Executable checks for the render command contract runtime contract. |
 | `replay-fingerprint.vitest.ts` | Executable checks for the replay fingerprint runtime contract. |
+| `rereview.vitest.ts` | Checks the re-review snapshot, changed files, plan refusals, generation outcomes and command line against a temp git repository. |
+| `rereview-workflow-wiring.vitest.ts` | Checks the re-review wiring in the review workflow, and runs the plan step's shell to show a refusal moves the archive back. |
 | `research-depth-mode-golden.vitest.ts` | Executable checks that a default research run keeps its pre-expansive output, apart from the expansive-only persona paragraph the test strips from the lineage prompt. |
 | `result-envelopes.vitest.ts` | Executable checks for the result envelopes runtime contract. |
+| `review-archive-retention.vitest.ts` | Checks that archive retention keeps the newest archive whole, strips only bulk from older ones, removes a symlinked bulk folder as a link, and runs after both restart archive paths and the re-review plan. |
 | `review-dashboard-verdict.vitest.ts` | Checks the provisional review verdict that `reduceReviewState` derives. |
 | `review-depth-mode-golden.vitest.ts` | Executable checks that a default review run keeps its pre-expansive output, apart from the expansive-only persona paragraph the test strips from the lineage prompt. |
+| `review-scope-rules.vitest.ts` | Checks the first-review describing-doc sweep in spec-folder scope discovery and the round-record rule in the iteration prompt. |
 | `review-verdict.vitest.ts` | Checks `deriveReviewVerdict` and the review-verdict CLI. |
 | `runtime-bootstrap.test.cjs` | `node:test` suite for `../../scripts/runtime-bootstrap.cjs`: `tsxChildEnv` drops `NODE_PRESERVE_SYMLINKS` and never mutates `process.env`, `resolveContainmentRepoRoot` honors its precedence order and symlink redirection, and every tsx re-exec entry point builds its child env through `tsxChildEnv`. A regression here reintroduces the `ERR_MODULE_NOT_FOUND` that stalls every executor at iteration 1. |
 | `run-now-yaml-control.vitest.ts` | Executable checks for the run now yaml control runtime contract. |

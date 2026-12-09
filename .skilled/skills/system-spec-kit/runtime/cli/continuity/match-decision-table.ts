@@ -24,6 +24,7 @@ import {
   legacyConsumedLogPath,
   matchRecords,
   parseDecisionTables,
+  parseSourceKeys,
   readConsumedRows,
   recordConsumedKeys,
   summaryLine,
@@ -269,13 +270,15 @@ function runMatch(run: MatchRun): number {
   const consumedKeys = new Set(consumedLines.map((line) => line.key));
   const pendingRecords = queueRecords.filter((record) => !consumedKeys.has(record.key));
 
-  const rows = parseDecisionTables(fs.readFileSync(run.recordPath, 'utf8'));
+  const recordText = fs.readFileSync(run.recordPath, 'utf8');
+  const rows = parseDecisionTables(recordText);
+  const sourceIds = parseSourceKeys(recordText);
   const packet = packetFor(run.projectRoot, run.recordPath);
   // Every captured answer, not only the pending ones: a row already consumed
   // under a different answer has to be refused, and that needs the old answer.
   const answersByKey = new Map(queueRecords.map((record) => [record.key, record.answer] as const));
 
-  const result = matchRecords(pendingRecords, rows, consumedLines, { packet, answersByKey });
+  const result = matchRecords(pendingRecords, rows, consumedLines, { packet, answersByKey, sourceIds });
 
   writeOutcomeLines(queueRecords, consumedKeys, result);
   writeLine(summaryLine(result));

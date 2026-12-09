@@ -1,0 +1,117 @@
+{
+  "topic": "Research five fixes that an audit proposed after a /deep:review remediation loop ran 25 rounds without converging. For EACH fix, establish: feasibility, a concrete design, the exact files it would change (verify every path and line in the repository before citing it), the risks, and whether something in the deep-loop system already covers it in whole or in part. Test each fix against counterarguments and failure cases, not only evidence in its favour, and end with a verdict of adopt, adapt or drop plus a confidence level. Fix 1: a re-review mode for /deep:review that owns \"review until clean\": it stops after a set number of rounds (3 by default), looks only at what changed since the last round plus the files of earlier P0 and P1 findings, and stops to ask when the count of active P1s stops falling. Fix 2: a goal lint rule in .skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs that rejects any \"until 0 P1\" criterion without a round cap and a stall exit. Fix 3: two scope rules: keep a round's own write-ups (the packet's implementation summary, acceptance criteria and continuity docs) out of the next round's review scope, and in round 1 sweep every doc that describes the changed screens or code. Fix 4: a runner fix in .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs: once a reviewer lineage has written its review report and logged its terminal stop, end its process after a short grace wait and count it as succeeded instead of failed. Fix 5: a severity rule: a wrong sentence in a doc is P2 unless it is a step or an expected value that someone will actually run. EVIDENCE (read these, sample the large ones): the audit report /private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md; the audited run in /Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/ (implementation-summary.md and its \"Deep review round\" sections, goal.md amendment log near lines 86-91, acceptance-criteria.md row AC-006, and review-archive/ with one folder per round whose lineage folders are large, so sample them); the deep-loop code and docs under .skilled/skills/system-deep-loop/ and .skilled/commands/deep/ in this repository (the 661 worktree holds uncommitted edits to fanout-run.cjs, so the audit's fanout-run.cjs line numbers may not match this repository). Also report anything the five fixes miss.",
+  "maxIterations": 5,
+  "convergenceThreshold": 0.05,
+  "antiConvergence": {
+    "minIterations": 3,
+    "convergenceMode": "default",
+    "depthMode": "default",
+    "stopPolicy": "fail-closed",
+    "divergent": {}
+  },
+  "expansiveDepth": {
+    "maxDepth": 3,
+    "maxChildrenPerNode": 6,
+    "budgetSplit": {
+      "depth1": 0.5,
+      "depth2": 0.35,
+      "depth3": 0.15
+    },
+    "maxFrontierNodes": null
+  },
+  "stuckThreshold": 3,
+  "maxDurationMinutes": 120,
+  "maxToolCallsPerIteration": 24,
+  "maxMinutesPerIteration": 10,
+  "progressiveSynthesis": true,
+  "specFolder": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops",
+  "createdAt": "2026-12-09T07:17:00.034Z",
+  "status": "complete",
+  "executionMode": "auto",
+  "executor": {
+    "kind": "cli-codex",
+    "model": "gpt-6-luna",
+    "reasoningEffort": "max",
+    "serviceTier": "fast",
+    "timeoutSeconds": 2400,
+    "sandboxMode": null
+  },
+  "lineage": {
+    "sessionId": "2026-12-09T07:17:00.034Z",
+    "parentSessionId": null,
+    "lineageMode": "new",
+    "allowedModes": [
+      "new",
+      "resume",
+      "restart",
+      "completed-continue"
+    ],
+    "deferredModes": [
+      "fork"
+    ],
+    "generation": 1,
+    "continuedFromRun": null
+  },
+  "reducer": {
+    "enabled": true,
+    "version": "1.0",
+    "registryFile": "research/findings-registry.json",
+    "dashboardFile": "research/deep-research-dashboard.md",
+    "strategyFile": "research/deep-research-strategy.md",
+    "machineOwnedSections": [
+      "key-questions",
+      "answered-questions",
+      "what-worked",
+      "what-failed",
+      "exhausted-approaches",
+      "ruled-out-directions",
+      "divergence-frontier",
+      "next-focus"
+    ]
+  },
+  "capabilityMatrixPath": ".skilled/skills/system-deep-loop/deep-research/assets/runtime-capabilities.json",
+  "capabilityMatrixDocPath": ".skilled/skills/system-deep-loop/deep-research/references/guides/capability-matrix.md",
+  "runtimeCapabilityResolver": ".skilled/skills/system-deep-loop/deep-research/scripts/runtime-capabilities.cjs",
+  "reducerScriptPath": ".skilled/skills/system-deep-loop/deep-research/scripts/reduce-state.cjs",
+  "pauseSentinelPath": "research/.deep-research-pause",
+  "archiveRoot": "research_archive",
+  "migrationWindowDays": 28,
+  "fileProtection": {
+    "deep-research-config.json": "immutable",
+    "deep-research-state.jsonl": "append-only",
+    "deep-research-strategy.md": "mutable",
+    "deep-research-dashboard.md": "auto-generated",
+    "findings-registry.json": "auto-generated",
+    "iteration-*.md": "write-once",
+    "research/research.md": "mutable"
+  },
+  "_optimizerManaged": {
+    "description": "Fields managed by the offline loop optimizer (042.004). See optimizer-manifest.json for the canonical tunable/locked field registry.",
+    "manifestPath": ".skilled/skills/system-spec-kit/runtime/cli/optimizer/optimizer-manifest.json",
+    "tunableFields": [
+      "convergenceThreshold",
+      "stuckThreshold",
+      "maxIterations"
+    ],
+    "lockedFields": [
+      "lineage",
+      "reducer",
+      "fileProtection",
+      "sessionId",
+      "status",
+      "antiConvergence.convergenceMode",
+      "antiConvergence.depthMode",
+      "antiConvergence.stopPolicy"
+    ],
+    "promotionMode": "advisory-only"
+  },
+  "minIterations": 3,
+  "stopPolicy": "max-iterations",
+  "minIdeaObservations": 2,
+  "resource_map_present": false,
+  "resource_map": {
+    "emit": true
+  },
+  "nextRunAt": null,
+  "remainingDelayMs": null
+}

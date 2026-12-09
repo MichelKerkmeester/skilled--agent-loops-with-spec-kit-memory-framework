@@ -216,7 +216,7 @@ Fire on session start, stop, or compaction, not tied to a single turn or tool ca
 
 ### Session Start Context
 
-**Injects:** a startup or resume brief: a session-context surface on cold start, or a cached compaction/resume payload. On `source=compact` a `## Packet Purpose` section leads the output: one line with the last active packet's purpose and a `Problem:` line when the packet states one.
+**Injects:** a startup or resume brief: a session-context surface on cold start, or a cached compaction/resume payload. On `source=compact` a `## Packet Purpose` section leads the output: one line with the last active packet's purpose and a `Problem:` line when the packet states one. Every source ends with a `## Reply Rules` section holding the generated cards in `.skilled/repo-rules/cards/`, appended after the token-budget cut so a long brief never truncates them. A project with no cards folder gets no such section. OpenCode runs no session-prime, so a session there reads the reply rules from the files as `AGENTS.md` Gate 6 directs.
 
 - **Trigger:** `session_start` (Pi) / `SessionStart` (Claude/Cursor/Devin/Codex) / `agent/created` (DSH).
 - **Owning module:** `system-spec-kit/runtime/hooks/claude/session-prime.ts`. Emits **plain text**, not a JSON envelope. Every proxy that wraps it (`emitDevinContext`, Pi's `session-start-context.ts`) constructs the envelope on the way out. `session-prime.js` itself does not.

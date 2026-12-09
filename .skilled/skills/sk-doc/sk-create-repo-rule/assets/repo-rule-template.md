@@ -9,7 +9,7 @@ trigger_phrases:
   - "what goes in a rule"
 importance_tier: important
 contextType: reference
-version: 1.1.2.0
+version: 1.1.3.0
 ---
 
 # Repo Rule Template
@@ -17,8 +17,9 @@ version: 1.1.2.0
 Copy everything between the markers into the target repository's rules directory
 (`.skilled/repo-rules/<subject>.md` where a `.skilled` source root exists,
 `repo-rules/<subject>.md` otherwise) and fill it. Angle brackets are placeholders. The
-routed-from link below resolves from `.skilled/repo-rules/`. Under a root `repo-rules/`,
-write `../REPO%20RULES.md` instead.
+applied-by link below resolves from `.skilled/repo-rules/`. Under a root `repo-rules/`,
+write `../AGENTS.md` instead. Rebuild the cards after saving it, because a reply rule
+reaches sessions only through its card.
 Every instruction here is derived from the shipped corpus, not from taste.
 
 ---
@@ -59,7 +60,7 @@ version: 1.0.0.0
 
 # Rule: <Subject>
 
-> Routed from [`REPO RULES.md`](../../REPO%20RULES.md). <When to load this. One clause.>
+> Applied by Gate 6 in [`AGENTS.md`](../../AGENTS.md) through its card in the session brief. <When it fires. One clause.>
 > Expands `AGENTS.md`, never overrides it. Where they appear to disagree, `AGENTS.md` wins and this file is wrong. Say so.
 
 ## Fires when
@@ -124,14 +125,14 @@ not a rule of this set.
 |---------|-----------------|
 | Six-key frontmatter, in order | One key order across every rule, and discovery depends on it |
 | `# Rule: <Subject>` | Every rule |
-| Routed-from line | Every rule, and it is how a reader knows where the file sits |
+| Applied-by line | Every rule, and it is how a reader knows what delivers the file |
 | Subordination line, verbatim | Every rule, the rule declaring its own rank below `AGENTS.md` |
 | `## Fires when` | Every rule, unnumbered |
 | `## The rule` with one bold sentence | Every rule, unnumbered |
 | Uppercase numbered sections, sequential | Every rule |
-| One `---` per numbered section | Every rule and the router, the strongest invariant in the corpus |
+| One `---` per numbered section | Every rule, the strongest invariant in the corpus |
 | Closing `SELF-CHECK` | Every rule, always the last numbered section |
-| A resolving back-link to the router | Every rule |
+| A resolving back-link to `AGENTS.md` | Every rule |
 
 ---
 

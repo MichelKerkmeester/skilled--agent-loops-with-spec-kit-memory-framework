@@ -56,6 +56,8 @@ interface ReviewFacts {
   securitySensitiveFixScope: boolean;
   fixReplayRequiredRows: number;
   fixReplayPassingRows: number;
+  rereviewGeneration?: number;
+  rereviewPriorFindingCount?: number;
   reviewDepthSchemaVersion: number | null;
   reviewDepthApplicability: ReviewApplicability | null;
   searchDebt: unknown[];
@@ -659,6 +661,14 @@ describe('legal-stop gates', () => {
     expect(result.failed).toEqual(['fixCompletenessReplayGate']);
   });
 
+  it('requires replay of every prior finding in a re-review generation after the first', () => {
+    const short = legalGates({ rereviewGeneration: 2, fixReplayRequiredRows: 3, fixReplayPassingRows: 2 });
+    expect(short.failed).toEqual(['fixCompletenessReplayGate']);
+
+    expect(legalGates({ rereviewGeneration: 2, fixReplayRequiredRows: 3, fixReplayPassingRows: 3 }).failed).toEqual([]);
+    expect(legalGates({ rereviewGeneration: 1, fixReplayRequiredRows: 3, fixReplayPassingRows: 0 }).failed).toEqual([]);
+  });
+
   it('fails only the candidate coverage gate when search debt remains and no class is covered', () => {
     const result = legalGates({
       reviewDepthSchemaVersion: 2,
@@ -1128,6 +1138,23 @@ describe('frontierOpen veto', () => {
     }));
 
     expect(decision.reasonDetail).toBe('all_questions_answered');
+  });
+
+  it('raises the required replay rows to the prior generation finding count on a re-review', () => {
+    const graph = { nodes: [], edges: [] };
+    const files = (rereview?: Record<string, number>) => ({
+      config: { maxIterations: 10, ...(rereview ? { rereview } : {}) },
+      registry: {},
+      stateLogRows: [],
+    });
+
+    const second = buildStopDecisionInput({ fixReplayRequiredRows: 1 }, 'review', files({ generation: 2, cap: 3, priorFindingCount: 4 }), graph).review;
+    expect(second?.rereviewGeneration).toBe(2);
+    expect(second?.fixReplayRequiredRows).toBe(4);
+
+    const first = buildStopDecisionInput({ fixReplayRequiredRows: 1 }, 'review', files(), graph).review;
+    expect(first?.rereviewGeneration).toBe(1);
+    expect(first?.fixReplayRequiredRows).toBe(1);
   });
 
   it('carries depthMode into the resolved config only for expansive runs', () => {

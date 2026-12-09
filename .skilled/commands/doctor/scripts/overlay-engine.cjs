@@ -124,6 +124,9 @@ const COMMAND_WORDS = ['status', 'apply', 'repin', 'pre-commit'];
 // A token-named file is adopted only when its extension marks it as source or
 // prose. Any other token-named file may hold a credential, so it is refused.
 const TOKEN_NAME_ADOPT_EXTENSIONS = new Set(['.md', '.css', '.ts', '.js', '.cjs', '.mjs', '.svelte']);
+// A path that opens with a drive letter names a place on that drive on Windows,
+// with or without a slash after the colon, so it is never a path inside the tree.
+const DRIVE_PREFIX = /^[A-Za-z]:/;
 
 const USAGE = [
   'usage: node overlay-engine.cjs status [--root <tree>] [--json] [--audit]',
@@ -218,6 +221,10 @@ function jsonEntryRemedy(entry, ctx, message) {
       `\n  Next: add one entry to ${shellPath(entry.destination)} by hand, or write the whole value with a set ` +
       `operation in ${source}, then ${status}`;
   }
+  if (/^key ".*" appears \d+ times/.test(message)) {
+    return '\n  a key held twice leaves no single copy for the entry set to change, and readers would ignore an edit to the first' +
+      `\n  Next: remove the extra copies of that key from ${shellPath(entry.destination)} by hand, then ${status}`;
+  }
   if (/^anchor ".*" appears \d+ times/.test(message)) {
     return '\n  an anchor has to name exactly one item, or the insert has no single place to go' +
       `\n  Next: edit the match in ${source} so it names one item of ${entry.destination}, then ${status}`;
@@ -253,6 +260,17 @@ function readLiveOrNull(filePath) {
     return fs.readFileSync(filePath);
   } catch (error) {
     if (error && (error.code === 'ENOENT' || error.code === 'ENOTDIR' || error.code === 'EISDIR')) return null;
+    throw error;
+  }
+}
+
+// A link compared by its target, the way git stores it, so a dangling link or
+// one that leads to a folder still has bytes to judge.
+function readLinkTargetOrNull(filePath) {
+  try {
+    return Buffer.from(fs.readlinkSync(filePath));
+  } catch (error) {
+    if (error && (error.code === 'ENOENT' || error.code === 'ENOTDIR' || error.code === 'EINVAL')) return null;
     throw error;
   }
 }
@@ -409,9 +427,37 @@ function collectRemovalPaths(filePath) {
   return paths;
 }
 
+// The permission bits a mode names, or null when it names none. A manifest entry
+// may give its mode as a number or as an octal string. JSON has no octal numbers,
+// so a number above 0o777, such as 644 meant as octal, names no mode rather than
+// its masked low bits, which could leave a file unreadable.
+function permissionBits(mode) {
+  if (typeof mode === 'number' && Number.isInteger(mode)) return mode >= 0 && mode <= 0o777 ? mode : null;
+  if (typeof mode === 'string' && /^0?[0-7]{3}$/.test(mode)) return Number.parseInt(mode, 8) & 0o777;
+  return null;
+}
+
+// Whether a regular file's permission bits differ from the ones a mode names.
+// A path that is no regular file, or a mode that names none, never differs.
+function modeDiffers(filePath, mode) {
+  const wanted = permissionBits(mode);
+  if (wanted === null) return false;
+  let stats;
+  try {
+    stats = fs.lstatSync(filePath);
+  } catch {
+    return false;
+  }
+  return stats.isFile() && (stats.mode & 0o777) !== wanted;
+}
+
 function writeFile(filePath, buffer, mode) {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
   fs.writeFileSync(filePath, buffer, { mode: mode || 0o644 });
+  // The create mode applies only to a new file and passes through the umask, so
+  // a named mode is set again here: an existing destination takes it as well.
+  const bits = permissionBits(mode);
+  if (bits !== null) fs.chmodSync(filePath, bits);
 }
 
 /**
@@ -955,12 +1001,27 @@ function loadState(ctx, manifest) {
       }
     }
   }
+  // Every map is keyed by a path inside the tree, and a later run resolves those
+  // keys against the root, so a key that could leave it is refused in each map.
+  // The link, item, set and key maps are keyed by a path as the manifest spells
+  // it, which may hold a `.` segment, so those keys are judged by where they lead.
+  // A drive letter with no slash after it is relative to that drive's current
+  // folder on Windows, which path.win32.isAbsolute does not count as a root.
+  const leavesTree = (key) => {
+    if (key.includes('\\') || key.includes('\0') || path.isAbsolute(key) || path.win32.isAbsolute(key) ||
+        DRIVE_PREFIX.test(key)) return true;
+    const normalized = path.posix.normalize(key);
+    return normalized === '.' || normalized === '..' || normalized.startsWith('../');
+  };
   for (const [destination, hash] of Object.entries(parsed.files)) {
-    if (path.isAbsolute(destination) || destination.includes('\\') ||
-        destination.split('/').some((part) => part === '..' || part === '.' || part === '') ||
+    if (leavesTree(destination) || destination.split('/').some((part) => part === '..' || part === '.' || part === '') ||
         !/^[a-f0-9]{64}$/i.test(hash)) {
       throw new Error(STATE_FILE + ' has an invalid file entry: ' + destination);
     }
+  }
+  for (const [kind, records] of [['link', links], ['item', items], ['set', sets], ['key', keys]]) {
+    const unsafe = Object.keys(records).find(leavesTree);
+    if (unsafe !== undefined) throw new Error(`${STATE_FILE} has an invalid ${kind} entry: ${unsafe}`);
   }
   return {
     schemaVersion: STATE_SCHEMA_VERSION,
@@ -1343,6 +1404,45 @@ function findMember(node, key) {
   return node.members.find((member) => member.key === key);
 }
 
+/**
+ * The member of an object that holds a key an operation walks or writes. JSON
+ * readers keep the last copy of a repeated key, so an edit to any one copy may
+ * never be read, and no copy is the one to change: a repeated key is refused.
+ * @param {object} node Object node.
+ * @param {string} key Key to find.
+ * @param {Array<string|number>} keys Path down to and including the key, for the message.
+ * @returns {object|undefined} The member, or undefined when the object lacks the key.
+ */
+function soleMember(node, key, keys) {
+  const members = node.members.filter((member) => member.key === key);
+  if (members.length > 1) {
+    throw new Error(`key "${keys.join('.')}" appears ${members.length} times, and JSON readers keep only the last copy`);
+  }
+  return members[0];
+}
+
+/**
+ * `nodeAtPath` for a path an operation edits, refusing a repeated key on the way.
+ * @param {object} root Root node of the parsed document.
+ * @param {Array<string|number>} keys Path to the node.
+ * @returns {object} The node at the path.
+ */
+function editNodeAtPath(root, keys) {
+  let node = root;
+  // An array step is followed too, so every object below an index is checked.
+  for (let index = 0; index < keys.length && node; index += 1) {
+    if (node.type === 'object') {
+      const member = soleMember(node, keys[index], keys.slice(0, index + 1));
+      node = member ? member.value : null;
+    } else if (node.type === 'array') {
+      node = node.items[keys[index]] || null;
+    } else {
+      node = null;
+    }
+  }
+  return nodeAtPath(root, keys);
+}
+
 function matchIndex(arrayNode, match, identityKey) {
   const wanted = match[identityKey];
   const found = [];
@@ -1424,7 +1524,7 @@ function planOperation(operation, root, text, style, edits, options) {
   if (operation.op === 'set') {
     const parentPath = operation.path.slice(0, -1);
     const lastKey = operation.path[operation.path.length - 1];
-    const parent = operation.path.length > 0 ? nodeAtPath(root, parentPath) : null;
+    const parent = operation.path.length > 0 ? editNodeAtPath(root, parentPath) : null;
     // Every set is reported, changed or not, so a value an older engine wrote is
     // recorded by the first apply that still names it. A key stays marked as
     // added for as long as the record says this overlay put it there.
@@ -1436,7 +1536,7 @@ function planOperation(operation, root, text, style, edits, options) {
       .some((record) => record.added === true && samePath(record.path, operation.path));
     // A key the object does not hold yet is added after its last member, so one
     // entry set fits the file before and after upstream starts shipping the key.
-    if (parent && parent.type === 'object' && typeof lastKey === 'string' && !findMember(parent, lastKey)) {
+    if (parent && parent.type === 'object' && typeof lastKey === 'string' && !soleMember(parent, lastKey, operation.path)) {
       const reference = parent.members[parent.members.length - 1];
       if (!reference) throw new Error(`cannot insert into the empty object at ${parentPath.join('.')}`);
       const indent = lineIndent(text, reference.keyStart);
@@ -1448,7 +1548,7 @@ function planOperation(operation, root, text, style, edits, options) {
       reportSet(true);
       return 'changed';
     }
-    const target = nodeAtPath(root, operation.path);
+    const target = editNodeAtPath(root, operation.path);
     const current = JSON.parse(text.slice(target.start, target.end));
     reportSet(wasAdded);
     if (deepEqual(current, operation.value)) {
@@ -1468,11 +1568,11 @@ function planOperation(operation, root, text, style, edits, options) {
   }
 
   if (operation.op === 'setKeyOnItem') {
-    const arrayNode = nodeAtPath(root, operation.path);
+    const arrayNode = editNodeAtPath(root, operation.path);
     const index = matchIndex(arrayNode, operation.match, operation.identityKey);
     if (index < 0) throw new Error(`anchor ${describe(operation.match)} not found under ${operation.path.join('.')}`);
     const item = arrayNode.items[index];
-    const member = findMember(item, operation.key);
+    const member = soleMember(item, operation.key, [...operation.path, operation.key]);
     // Reported on every pass, like a `set`, so a value an older engine wrote is
     // recorded by the first apply that still names it, and a key stays marked as
     // added for as long as the record says this overlay put it there.
@@ -1516,7 +1616,7 @@ function planOperation(operation, root, text, style, edits, options) {
   }
 
   if (operation.op === 'insertItems' || operation.op === 'appendItems') {
-    const arrayNode = nodeAtPath(root, operation.path);
+    const arrayNode = editNodeAtPath(root, operation.path);
     const identityKey = operation.identityKey;
     const recordedItems = options.recordedItems || [];
     // Only an item this overlay put there is reported back as its own: an item
@@ -1608,8 +1708,8 @@ function planOperation(operation, root, text, style, edits, options) {
   }
 
   if (operation.op === 'insertObjectKeys') {
-    const objectNode = nodeAtPath(root, operation.path);
-    if (operation.beforeKey && options.onWarning && !findMember(objectNode, operation.beforeKey)) {
+    const objectNode = editNodeAtPath(root, operation.path);
+    if (operation.beforeKey && options.onWarning && !soleMember(objectNode, operation.beforeKey, [...operation.path, operation.beforeKey])) {
       options.onWarning(`insertObjectKeys before ${describe(operation.beforeKey)} at ${pathLabel(operation.path)} ` +
         'finds no such key, so its keys go at the end of the object; point beforeKey at a key the file holds');
     }
@@ -1624,7 +1724,7 @@ function planOperation(operation, root, text, style, edits, options) {
     const wasAdded = (entry) => (options.recordedSets || [])
       .some((record) => record.added === true && samePath(record.path, [...operation.path, entry.key]));
     for (const entry of operation.entries) {
-      const existing = findMember(objectNode, entry.key);
+      const existing = soleMember(objectNode, entry.key, [...operation.path, entry.key]);
       reportEntry(entry, existing ? wasAdded(entry) : true);
       if (existing) {
         const parsed = JSON.parse(text.slice(existing.value.start, existing.value.end));
@@ -1646,7 +1746,7 @@ function planOperation(operation, root, text, style, edits, options) {
       pending.push(entry);
     }
     if (pending.length === 0) return hasRewritten ? 'changed' : 'unchanged';
-    const anchor = operation.beforeKey ? findMember(objectNode, operation.beforeKey) : null;
+    const anchor = operation.beforeKey ? soleMember(objectNode, operation.beforeKey, [...operation.path, operation.beforeKey]) : null;
     const reference = anchor || objectNode.members[objectNode.members.length - 1];
     if (!reference) throw new Error(`cannot insert into the empty object at ${operation.path.join('.')}`);
     const indent = lineIndent(text, reference.keyStart);
@@ -1717,7 +1817,7 @@ function removalMatches(arrayNode, wanted, identityKey) {
 function planRemoveItems(operation, root, text, edits, options) {
   const label = pathLabel(operation.path);
   const identityKey = operation.identityKey;
-  const arrayNode = nodeAtPath(root, operation.path);
+  const arrayNode = editNodeAtPath(root, operation.path);
   if (arrayNode.type !== 'array') {
     const article = /^[aeiou]/.test(arrayNode.type) ? 'an' : 'a';
     throw new Error(`removeItems at ${label} needs an array there, and the file holds ${article} ${arrayNode.type}`);
@@ -2759,7 +2859,9 @@ function planFileOverlay(entry, ctx, problems, acceptedSha256, { recordedLinks }
     // Guarded paths need a recorded applied hash before restoration after removal.
     return { writes: [output], deletes: [], outputs: [output] };
   }
-  if (Buffer.compare(current, desired) === 0) return { writes: [], deletes: [], outputs: [output] };
+  if (Buffer.compare(current, desired) === 0) {
+    return { writes: modeDiffers(destinationPath, entry.mode) ? [output] : [], deletes: [], outputs: [output] };
+  }
   if (!entry.pinnedSha256) {
     return { writes: [output], deletes: [], outputs: [output] };
   }
@@ -2887,7 +2989,8 @@ function planDirectoryOverlay(entry, ctx, problems, acceptedSha256, { recordedLi
       sourcePath: path.join(sourceDir, rel),
       ...(replacesFolder ? { replacesFolder } : {}),
     });
-    if (!existing || existing.kind !== 'file' || Buffer.compare(existing.buffer, wanted.buffer) !== 0) {
+    if (!existing || existing.kind !== 'file' || Buffer.compare(existing.buffer, wanted.buffer) !== 0 ||
+        existing.mode !== wanted.mode) {
       writes.push(outputs[outputs.length - 1]);
     }
   }
@@ -2895,16 +2998,17 @@ function planDirectoryOverlay(entry, ctx, problems, acceptedSha256, { recordedLi
     if (!desired.has(rel)) {
       const destinationPath = path.join(destinationDir, rel);
       deletes.push(destinationPath);
-      if (current.get(rel).kind === 'file') {
-        // The overlay's copy is the whole folder, so a file it lacks is its own
-        // delete while that file still holds upstream's bytes.
-        outputs.push({
-          filePath: destinationPath,
-          buffer: null,
-          sourcePath: path.join(sourceDir, rel),
-          replacedSubtree: true,
-        });
-      }
+      // The overlay's copy is the whole folder, so a file it lacks is its own
+      // delete while that file still holds upstream's bytes. A link is judged
+      // the same way by its target, so apply never removes a link a person
+      // added there without a word.
+      outputs.push({
+        filePath: destinationPath,
+        buffer: null,
+        sourcePath: path.join(sourceDir, rel),
+        replacedSubtree: true,
+        ...(current.get(rel).kind === 'symlink' ? { isLink: true } : {}),
+      });
     }
   }
   // Deepest first, so a removed folder is empty by the time its own delete runs.
@@ -2933,6 +3037,26 @@ function anchorLineOffset(text, anchor, from = 0) {
     start = newline + 1;
   }
   return found;
+}
+
+/**
+ * The text apply writes for a destination that already holds the begin marker.
+ * Our own block is rewritten in place; the separator that carries it is part of
+ * the fragment, so the text before the marker is kept as it is. With an anchor,
+ * everything from the anchor line on is upstream's and stays, and what sat
+ * between the end marker and the anchor was the old fragment's trailing
+ * separator. Without one, the block ends the file.
+ * @param {object} entry Manifest overlay entry.
+ * @param {string} currentText Destination text holding the begin marker.
+ * @param {string} fragmentText The block to write, from its begin marker on.
+ * @returns {string|null} The rebuilt text, or null when the anchor line is missing.
+ */
+function rebuildAroundBlock(entry, currentText, fragmentText) {
+  const head = currentText.slice(0, currentText.indexOf(entry.beginMarker));
+  const block = fragmentText.slice(fragmentText.indexOf(entry.beginMarker));
+  if (entry.insertBefore === undefined) return `${head}${block}`;
+  const at = anchorLineOffset(currentText, entry.insertBefore, currentText.indexOf(entry.endMarker));
+  return at < 0 ? null : `${head}${block}${currentText.slice(at)}`;
 }
 
 /**
@@ -2999,26 +3123,13 @@ function planMarkedSectionOverlay(entry, ctx, problems, acceptedSha256) {
       problems.push(`${entry.destination} has the begin marker but no end marker; rebase the overlay`);
       return { writes: [], deletes: [], outputs: [] };
     }
-    // Our own block is rewritten in place; the separator that carries it is
-    // part of the fragment, so the text before the marker is kept as it is.
+    expected = rebuildAroundBlock(entry, currentText, fragmentText);
     const head = currentText.slice(0, begin);
-    const block = fragmentText.slice(fragmentText.indexOf(entry.beginMarker));
-    if (anchor === undefined) {
-      expected = `${head}${block}`;
-    } else {
-      // Everything from the anchor on is upstream's and stays; what sat between
-      // the end marker and the anchor was the old fragment's trailing separator.
-      const at = anchorLineOffset(currentText, anchor, endMarkerIndex);
-      const tailAfterBlock = currentText.slice(endMarkerIndex + entry.endMarker.length);
-      if (at >= 0) {
-        expected = `${head}${block}${currentText.slice(at)}`;
-      } else if (head.startsWith(baseText) && tailAfterBlock.trim() === '') {
-        // The block still sits at the end, where the entry put it before it
-        // named an anchor, so the move starts again from the base copy.
-        expected = placeIntoBase();
-      } else {
-        expected = null;
-      }
+    const tailAfterBlock = currentText.slice(endMarkerIndex + entry.endMarker.length);
+    if (expected === null && head.startsWith(baseText) && tailAfterBlock.trim() === '') {
+      // The block still sits at the end, where the entry put it before it
+      // named an anchor, so the move starts again from the base copy.
+      expected = placeIntoBase();
     }
   } else if (currentText === baseText) {
     expected = placeIntoBase();
@@ -3031,7 +3142,7 @@ function planMarkedSectionOverlay(entry, ctx, problems, acceptedSha256) {
     return { writes: [], deletes: [], outputs: [] };
   }
   const output = { filePath: destinationPath, buffer: Buffer.from(expected, 'utf8'), mode: entry.mode, sourcePath: fragmentPath };
-  if (expected === currentText) return { writes: [], deletes: [], outputs: [output] };
+  if (expected === currentText && !modeDiffers(destinationPath, entry.mode)) return { writes: [], deletes: [], outputs: [output] };
   return { writes: [output], deletes: [], outputs: [output] };
 }
 
@@ -3152,7 +3263,7 @@ function planJsonOverlay(entry, ctx, problems, acceptedSha256, { recordedItems, 
   }
   const output = { filePath: destinationPath, buffer: Buffer.from(expected, 'utf8'), mode: entry.mode, sourcePath: specPath };
   const listed = { listedItems, listedSets, listedKeys, warnings };
-  if (expected === currentText) return { writes: [], deletes: [], outputs: [output], ...listed };
+  if (expected === currentText && !modeDiffers(destinationPath, entry.mode)) return { writes: [], deletes: [], outputs: [output], ...listed };
   return { writes: [output], deletes: [], outputs: [output], ...listed };
 }
 
@@ -3215,7 +3326,7 @@ function planSkillRootOverlay(entry, ctx, problems, acceptedSha256, { recordedLi
     const isUnderReplaced = [...replacedSubtrees].some((prefix) => item.path === prefix || item.path.startsWith(`${prefix}/`));
     if (!isUnderReplaced) continue;
     const absolute = path.join(destinationDir, item.path);
-    if (isFile(absolute)) snapshot.set(item.path, fs.readFileSync(absolute));
+    if (isFile(absolute)) snapshot.set(item.path, { buffer: fs.readFileSync(absolute), mode: fs.statSync(absolute).mode & 0o777 });
   }
 
   const writes = [];
@@ -3279,8 +3390,8 @@ function planSkillRootOverlay(entry, ctx, problems, acceptedSha256, { recordedLi
   // A retained path that sits inside a replaced subtree survives the mirror,
   // so it is written back from the snapshot and never deleted in the first
   // place. That keeps the second apply a no-op instead of a delete-and-restore.
-  for (const [rel, buffer] of snapshot) {
-    desired.set(rel, { kind: 'file', buffer, mode: 0o644 });
+  for (const [rel, { buffer, mode }] of snapshot) {
+    desired.set(rel, { kind: 'file', buffer, mode });
   }
 
   const current = walkTree(destinationDir);
@@ -3320,7 +3431,8 @@ function planSkillRootOverlay(entry, ctx, problems, acceptedSha256, { recordedLi
       }
       continue;
     }
-    if (!existing || existing.kind !== 'file' || Buffer.compare(existing.buffer, wanted.buffer) !== 0) {
+    if (!existing || existing.kind !== 'file' || Buffer.compare(existing.buffer, wanted.buffer) !== 0 ||
+      existing.mode !== wanted.mode) {
       writes.push({ filePath: destinationPath, buffer: wanted.buffer, mode: wanted.mode, ...(replacesFolder ? { replacesFolder } : {}) });
     }
   }
@@ -4316,7 +4428,11 @@ function protectedPathsFor(entry, ctx) {
   }
   return entry.protectedPaths.map((value) => {
     const normalized = typeof value === 'string' ? path.posix.normalize(value) : '';
+    // The same spellings resolveRemoveRootPath refuses: a backslash or a drive
+    // letter reads as a separator or a root on Windows, and a null byte cuts the
+    // path short, so each could name a file the entry does not hold.
     const isInside = normalized !== '' && normalized !== '.' && !path.isAbsolute(value) &&
+      !path.win32.isAbsolute(value) && !DRIVE_PREFIX.test(value) && !value.includes('\\') && !value.includes('\0') &&
       normalized !== '..' && !normalized.startsWith('../');
     if (!isInside) {
       throw new Error(entry.id + ': protectedPaths value is not a path inside the entry: ' + String(value) +
@@ -4359,7 +4475,8 @@ function isListedProtectedPath(ctx, record) {
  * Whether a capture must refuse to copy a live file into the overlay folder.
  * A file or marked-section entry names its destination exactly, and a
  * directory or skill-root entry names one through protectedPaths, so only
- * those may capture a token-named path.
+ * those may capture a token-named path. A file under a token-named folder is
+ * refused too, until the overlay holds a copy of it.
  * @param {object} ctx Engine context.
  * @param {{key: string, sourcePath: string, entry?: object}} record Capture record.
  * @param {string} inputPath Path as the caller named it.
@@ -4368,11 +4485,21 @@ function isListedProtectedPath(ctx, record) {
 function isCaptureRestricted(ctx, record, inputPath) {
   const isExactRecord = Boolean(record.entry && EXACT_CAPTURE_SCOPES.has(record.entry.scope)) ||
     isListedProtectedPath(ctx, record);
+  // The file name decides, as it does for a read: an absolute input carries every
+  // folder above the tree, so the input path is tested by its name alone.
   const paths = [inputPath, record.key, sourceRelative(ctx, record.sourcePath)];
-  return paths.some((value) => {
+  const isRefusedName = paths.some((value) => {
     if (isEnvName(value)) return true;
-    return value.toLowerCase().includes('token') && !isExactRecord;
+    return isTokenName(value) && !isExactRecord;
   });
+  if (isRefusedName || isExactRecord) return isRefusedName;
+  // A folder named for tokens may hold credentials under any file name. A copy
+  // the overlay already holds shows the folder is overlay content, but a file
+  // only the live tree holds would be the first secret to reach the overlay.
+  // Only the folders inside the tree and the overlay folder are tested.
+  const isUnderTokenFolder = [record.key, sourceRelative(ctx, record.sourcePath)].some((value) =>
+    value.split('/').slice(0, -1).some(isTokenName));
+  return isUnderTokenFolder && !isFile(record.sourcePath);
 }
 
 /**
@@ -4850,14 +4977,17 @@ function isRebasedOntoPin(entry, manifest) {
 /**
  * Name the sync state of one destination.
  * @param {{output: object, plan: object, key: string, live: Buffer|null, state: object,
- *   manifest: object, upstreamBytes: ((key: string) => Buffer|null)|null}} input
+ *   manifest: object, upstreamBytes: ((key: string) => Buffer|null)|null, baseBytes?: Buffer|null}} input
+ *   `baseBytes` is a marked-section entry's base copy, the file its block is placed into.
  * @returns {string} One of STATUS_NAMES.
  */
-function classifyDestination({ output, plan, key, live, state, manifest, upstreamBytes }) {
+function classifyDestination({ output, plan, key, live, state, manifest, upstreamBytes, baseBytes = null }) {
   const desired = output.buffer;
   const hasState = Object.prototype.hasOwnProperty.call(state.files, key);
   const appliedHash = hasState ? state.files[key] : undefined;
-  if (buffersEqual(live, desired)) return 'in-sync';
+  // Bytes alone do not settle it: an output that names a mode owns the
+  // destination's permission bits too, so a mode apply would set is pending work.
+  if (buffersEqual(live, desired)) return modeDiffers(output.filePath, output.mode) ? 'overlay-edited' : 'in-sync';
   // A path the entry declares removed is the overlay's own deletion, and apply is
   // the only way to carry it out, so a live file there is pending work, never a
   // person's edit to capture.
@@ -4882,6 +5012,10 @@ function classifyDestination({ output, plan, key, live, state, manifest, upstrea
   // holding exactly those bytes, as it does right after a re-copy, is waiting for
   // the overlay, so a moved pin alone does not make it an upstream move.
   if (plan.entry.pinnedSha256 && hashMatches(live, plan.entry.pinnedSha256)) return 'overlay-edited';
+  // A marked-section entry without a pinned hash still names those bytes in its
+  // base copy, and the planner places the block into a destination holding them,
+  // so that destination waits for apply rather than reading as a person's edit.
+  if (baseBytes && live !== null && buffersEqual(live, baseBytes)) return 'overlay-edited';
   // The same holds for a folder overlay rebased onto the pinned commit: a
   // destination holding upstream's bytes at that commit is what the copy left,
   // so it waits for the overlay too.
@@ -5007,10 +5141,13 @@ function analyze(ctx, manifest, state, upstreamBytes = pinnedUpstreamBytes(manif
           output,
           plan,
           key,
-          live: readLiveOrNull(output.filePath),
+          live: output.isLink ? readLinkTargetOrNull(output.filePath) : readLiveOrNull(output.filePath),
           state,
           manifest,
           upstreamBytes,
+          baseBytes: plan.entry.scope === 'marked-section' && typeof plan.entry.base === 'string'
+            ? readBufferOrNull(path.join(ctx.overlayRoot, plan.entry.base))
+            : null,
         });
       if (plan.problems.length > 0 && stateName === 'overlay-edited') stateName = 'both-changed';
       // An entry set the engine cannot apply to a file nobody edited since the
@@ -5040,7 +5177,15 @@ function analyze(ctx, manifest, state, upstreamBytes = pinnedUpstreamBytes(manif
 
 function fixFor(ctx, record) {
   if (record.state === 'overlay-edited') return ENGINE_COMMAND + ' apply';
-  if (record.state === 'live-edited') return ENGINE_COMMAND + ' apply --capture ' + shellPath(record.key);
+  if (record.state === 'live-edited') {
+    const capture = ENGINE_COMMAND + ' apply --capture ' + shellPath(record.key);
+    // No hash is recorded for a link, so a link a person added and one the source
+    // stopped shipping read the same; capture would put the second back.
+    if (record.output && record.output.isLink) {
+      return capture + ', or rm ' + shellPath(record.key) + ' if the overlay stopped shipping it';
+    }
+    return capture;
+  }
   if (record.state === 'cannot-apply') {
     // The fix column is one line, so each reason keeps only its first line; the
     // why and Next lines under a problem print with the BLOCKED line itself.
@@ -5975,8 +6120,9 @@ function applyUnderLock(ctx, manifest, options = {}) {
  * @returns {number} 0 when applied, 1 on conflict, 2 when the lock is held.
  */
 function commandApply(ctx, options = {}) {
-  const manifest = loadManifest(ctx);
-  return withLock(ctx, 'overlay-engine apply', () => applyUnderLock(ctx, manifest), options);
+  // Read under the lock, so a manifest another run rewrote before releasing it
+  // is the one this run plans against.
+  return withLock(ctx, 'overlay-engine apply', () => applyUnderLock(ctx, loadManifest(ctx)), options);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -6132,7 +6278,10 @@ function captureUnderLock(ctx, manifest, inputPath) {
       shellPath(record.sourcePath) + ', then ' + nextEngine(ctx.root, 'status').slice('Next: '.length));
     return EXIT_ERROR;
   }
-  if (!isFile(record.destinationPath)) {
+  // A folder overlay ships links as well as files, so a link a person added
+  // inside one is captured as a link.
+  const isLiveLink = record.entry.scope === 'directory' && readLinkTargetOrNull(record.destinationPath) !== null;
+  if (!isLiveLink && !isFile(record.destinationPath)) {
     console.log('refuse: live destination is not a regular file: ' + record.key);
     console.log('  capture copies one live file over its overlay copy');
     console.log('  Next: once ' + shellPath(record.key) + ' is a regular file again, ' +
@@ -6168,20 +6317,50 @@ function captureUnderLock(ctx, manifest, inputPath) {
     printStoppedByDestination(ctx, record.key);
     return EXIT_CONFLICT;
   }
+  if (isLiveLink) {
+    // The source then ships the same link, and apply leaves the live one as it
+    // is. The state records no hash for a link, so it stays as it was read.
+    ensureSymlink(record.sourcePath, fs.readlinkSync(record.destinationPath));
+    console.log('captured ' + record.key);
+    return EXIT_OK;
+  }
   const live = fs.readFileSync(record.destinationPath);
-  const source = record.entry.scope === 'marked-section'
-    ? extractMarkedSection(record.entry, live)
-    : live;
+  let source = live;
+  if (record.entry.scope === 'marked-section') {
+    try {
+      source = extractMarkedSection(record.entry, live);
+    } catch (error) {
+      if (!/^live file is missing /.test(error.message)) throw error;
+      console.log(`refuse: ${record.key} has no block to capture: ${error.message}`);
+      console.log('  capture copies the block between the markers, up to the anchor line of a placed block, so without them there is no block to copy');
+      console.log(`  Next: put the missing line back in ${shellPath(record.key)} with the edited block in place, then ` +
+        nextEngine(ctx.root, 'apply --capture ' + shellPath(record.key)).slice('Next: '.length));
+      return EXIT_ERROR;
+    }
+    // The capture records the whole live file's hash, so it holds only when
+    // apply, given the captured block, writes that same file back. Text after
+    // the end marker of an unanchored block is not part of that rebuild.
+    const liveText = live.toString('utf8');
+    if (rebuildAroundBlock(record.entry, liveText, source.toString('utf8')) !== liveText) {
+      console.log(`refuse: ${record.key} has text outside its block that apply would not keep`);
+      console.log(`  apply rebuilds the file from the text before ${record.entry.beginMarker} and the captured block, ` +
+        `so text after ${record.entry.endMarker} would be lost`);
+      console.log(`  Next: move that text inside the block or above ${record.entry.beginMarker} in ${shellPath(record.key)}, then ` +
+        nextEngine(ctx.root, 'apply --capture ' + shellPath(record.key)).slice('Next: '.length));
+      return EXIT_ERROR;
+    }
+  }
   fs.mkdirSync(path.dirname(record.sourcePath), { recursive: true });
   fs.writeFileSync(record.sourcePath, source);
 
-  const files = { ...state.files, [record.key]: sha256(live) };
+  // A capture owns only the captured destination's hash, and the pin when no
+  // state was recorded yet. Every other record passes through as it was read, so
+  // the keys an apply added stay retractable and an unfinished regeneration
+  // still runs on the next apply.
   writeStateIfChanged(ctx, {
+    ...state,
     pin: state.exists ? state.pin : manifest.pin.commit,
-    files,
-    links: state.links,
-    items: state.items,
-    sets: state.sets,
+    files: { ...state.files, [record.key]: sha256(live) },
   });
   console.log('captured ' + record.key);
   return EXIT_OK;
@@ -6195,8 +6374,7 @@ function captureUnderLock(ctx, manifest, inputPath) {
  * @returns {number} 0 when captured, 1 when not live-edited, 2 on refusal.
  */
 function commandCapture(ctx, inputPath, options = {}) {
-  const manifest = loadManifest(ctx);
-  return withLock(ctx, 'overlay-engine capture', () => captureUnderLock(ctx, manifest, inputPath), options);
+  return withLock(ctx, 'overlay-engine capture', () => captureUnderLock(ctx, loadManifest(ctx), inputPath), options);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -6623,6 +6801,7 @@ function blobDifference(filePath, blob, format) {
 function unownedDrift(ctx, manifest, job, touched) {
   const isManaged = managedPathTest(ctx, manifest);
   const format = objectFormat(job.upstream);
+  const deleted = new Set(touched.delete);
   const lines = [];
   for (const relativePath of [...touched.copy, ...touched.delete].sort()) {
     if (isManaged(relativePath)) continue;
@@ -6637,6 +6816,10 @@ function unownedDrift(ctx, manifest, job, touched) {
     // through that link is the link target's file, never a copy at this path.
     if (isUnderAny(relativePath, touched.delete)) continue;
     if (!pathExists(filePath)) continue;
+    // A folder whose every file the run deletes is upstream's old shape of this
+    // path, and the deletes clear it before the copy writes the new one. Each of
+    // those deletes is judged against the old pin on its own line.
+    if (isFolderEmptiedByDeletes(ctx.root, relativePath, deleted)) continue;
     if (blobDifference(filePath, job.newBlobs.get(relativePath), format)) {
       lines.push(`refuse: unowned ${relativePath} is not in the old pin, and the tree holds its own copy there` +
         '\n  the re-pin copies upstream over this path, so the copy the tree holds would be lost' +
@@ -6687,11 +6870,34 @@ function treeShapeProblems(root, touched) {
         '\n  the copy writes this path into a folder, and that path is not one' +
         `\n  Next: mv ${shellPath(path.join(root, blockedAt))} ${shellPath(path.join(root, blockedAt) + '.keep')}, then rerun the re-pin` +
         `\n  or, to keep it where it is: add "${relativePath}" to repin.exclude in ${MANIFEST_FILE}, then rerun the re-pin`);
-    } else if (isDirectory(path.join(root, relativePath))) {
+    } else if (isDirectory(path.join(root, relativePath)) && !isFolderEmptiedByDeletes(root, relativePath, deletedFirst)) {
       lines.push(`refuse: ${relativePath} is a folder in the tree where upstream ships a file; list it in repin.exclude to keep it`);
     }
   }
   return lines;
+}
+
+/**
+ * Whether a live path is a folder that holds nothing but paths the run deletes.
+ * The deletes run first and prune each parent they empty, so such a folder is
+ * gone before the copy writes the file or link upstream now ships there. An
+ * empty folder below it is never a delete's parent, so it would stay and block
+ * the write.
+ * @param {string} root Destination tree root.
+ * @param {string} relativePath Path relative to the root.
+ * @param {Set<string>} deleted Paths the run deletes, relative to the root.
+ * @returns {boolean}
+ */
+function isFolderEmptiedByDeletes(root, relativePath, deleted) {
+  if (!isDirectory(path.join(root, relativePath))) return false;
+  const holdsOnlyDeletes = (folder) => {
+    const items = fs.readdirSync(path.join(root, folder), { withFileTypes: true });
+    return items.length > 0 && items.every((item) => {
+      const child = folder + '/' + item.name;
+      return item.isDirectory() ? holdsOnlyDeletes(child) : deleted.has(child);
+    });
+  };
+  return holdsOnlyDeletes(relativePath);
 }
 
 /**
@@ -6826,6 +7032,7 @@ function writeBackup(ctx, manifest, analysis, touched, runDir, meta) {
 
   const entries = [];
   const createdDirs = new Set();
+  const deletedPaths = new Set(touched.delete);
   // Record one path's backup entry, copying a file into backupDir, and say
   // whether the path was missing.
   const backUpEntry = (base, relativePath, group, backupDir, tag) => {
@@ -6839,7 +7046,11 @@ function writeBackup(ctx, manifest, analysis, touched, runDir, meta) {
         if (!error || (error.code !== 'ENOENT' && error.code !== 'ENOTDIR')) throw error;
       }
     }
-    if (!stats) {
+    // A folder the deletes empty is backed up through its files, which are
+    // delete entries, so the file or link the copy puts in its place is the
+    // run's own, and a rollback removes it before it restores those files.
+    if (!stats || (group === 'copy' && base === root && stats.isDirectory() &&
+        isFolderEmptiedByDeletes(root, relativePath, deletedPaths))) {
       entries.push({ path: relativePath, ...tag, group, existed: false });
       return true;
     }
@@ -6849,8 +7060,15 @@ function writeBackup(ctx, manifest, analysis, touched, runDir, meta) {
       return false;
     }
     if (isEnvName(relativePath) || !stats.isFile()) {
+      // repin.exclude drops only a path the copy touches. A path the overlays or
+      // the regenerate steps write is backed up whatever that list holds, so the
+      // way past it is to move it aside; the run writes it again.
+      const isCopied = group === 'copy' || group === 'delete';
       throw new Error('refusing to back up ' + relativePath + (stats.isFile() ? ', a .env path' : ', which is not a file or a link') +
-        `\n  Next: add "${relativePath}" to repin.exclude in ${MANIFEST_FILE}, then rerun the re-pin`);
+        (isCopied
+          ? `\n  Next: add "${relativePath}" to repin.exclude in ${MANIFEST_FILE}, then rerun the re-pin`
+          : '\n  the backup keeps only files and links, and repin.exclude never drops a path the overlays or the regenerate steps write' +
+            `\n  Next: mv ${shellPath(filePath)} ${shellPath(filePath + '.keep')}, then rerun the re-pin`));
     }
     const buffer = fs.readFileSync(filePath);
     writeFile(path.join(backupDir, relativePath), buffer, 0o600);
@@ -7426,14 +7644,23 @@ function repinUnderLock(ctx, job, report) {
     // The tree is final here, so what the run left at each path is recorded for a
     // rollback to compare against before it restores anything.
     if (backup) recordAfterHashes(ctx, runDir, backup);
-    if (!job.isStage && !isClean) console.log(rollbackCommand(ctx, runId));
+    // A rollback restores from the backup, so without one there is nothing to
+    // name: the run stopped before it wrote the tree.
+    if (!job.isStage && !isClean && backup) console.log(rollbackCommand(ctx, runId));
     // A stage that printed a blocked line or a miss is not a rehearsal that
     // passed, so it gets its own word instead of the clean stage's.
     report.result = job.isStage
       ? (isClean ? 'STAGED' : 'BLOCKED')
       : (isClean ? 'PASSED' : 'FAILED');
     console.log('RESULT: ' + report.result);
-    fs.writeFileSync(path.join(runDir, 'report.json'), JSON.stringify(report, null, 2) + '\n');
+    if (backup) {
+      fs.writeFileSync(path.join(runDir, 'report.json'), JSON.stringify(report, null, 2) + '\n');
+    } else {
+      // A run folder without a backup would only hold a run id that rollback
+      // then refuses, so the folder and the id both go.
+      fs.rmSync(runDir, { recursive: true, force: true });
+      report.runId = null;
+    }
     if (failure) return EXIT_ERROR;
     return isClean ? EXIT_OK : EXIT_CONFLICT;
   } finally {
@@ -7467,39 +7694,122 @@ function stageFolderProblem(root, stageDir, overlayRoot) {
 /**
  * Copy a tree byte for byte, links kept as links. The lock file and .env files
  * are left out: the copy takes its own lock, and a .env file is never read.
+ * A copied link has to resolve in the copy the way it resolves in the tree, or
+ * the re-pin of the copy reports a path the live re-pin finds. So when a link
+ * lands inside the tree on a top-level entry the select leaves out or keeps by
+ * kind, the copy takes that entry whole after the walk, and the links inside it
+ * are followed the same way. A link outranks the select, so a link into a
+ * top-level entry the select leaves out by name, such as past run records, brings
+ * that entry in too.
  * @param {string} source Live tree root.
  * @param {string} destination Empty stage folder.
  * @param {string} lockPath The live lock file.
+ * @param {((relativePath: string) => 'all'|'kind'|'none')|null} [select] How much of
+ *   each path, relative to the source, the copy takes: all of it, only its kind
+ *   (a folder copied empty), or nothing. With no select the copy takes everything.
  * @returns {number} Number of .env files left out.
  */
-function copyTreeForStage(source, destination, lockPath) {
+function copyTreeForStage(source, destination, lockPath, select = null) {
   let skipped = 0;
   fs.mkdirSync(destination, { recursive: true });
   const pending = [''];
-  while (pending.length > 0) {
-    const relativePath = pending.pop();
-    for (const dirent of fs.readdirSync(path.join(source, relativePath), { withFileTypes: true })) {
-      const childPath = path.join(relativePath, dirent.name);
-      const fromPath = path.join(source, childPath);
-      const toPath = path.join(destination, childPath);
-      if (path.resolve(fromPath) === path.resolve(lockPath)) continue;
-      const stats = fs.lstatSync(fromPath);
-      if (stats.isSymbolicLink()) {
-        fs.symlinkSync(fs.readlinkSync(fromPath), toPath);
-      } else if (stats.isDirectory()) {
-        fs.mkdirSync(toPath);
-        pending.push(childPath);
-      } else if (stats.isFile()) {
-        if (isEnvName(fromPath)) {
-          skipped += 1;
-          continue;
-        }
-        fs.copyFileSync(fromPath, toPath);
-        fs.chmodSync(toPath, stats.mode & 0o7777);
+  // Top-level entries copied whole, and those a copied link reaches that still wait.
+  const wholeTops = new Set();
+  const linkedTops = [];
+  const choose = (relativePath) => {
+    if (!select) return 'all';
+    if (!relativePath.includes('/') && wholeTops.has(relativePath)) return 'all';
+    return select(relativePath);
+  };
+  const followLink = (fromPath) => {
+    if (!select) return;
+    const inTree = path.relative(source, path.resolve(path.dirname(fromPath), fs.readlinkSync(fromPath)));
+    if (inTree === '' || inTree === '..' || inTree.startsWith('..' + path.sep) || path.isAbsolute(inTree)) return;
+    const top = inTree.split(path.sep)[0];
+    if (!wholeTops.has(top) && select(top) !== 'all') linkedTops.push(top);
+  };
+  const copyEntry = (childPath, choice) => {
+    const fromPath = path.join(source, childPath);
+    const toPath = path.join(destination, childPath);
+    if (path.resolve(fromPath) === path.resolve(lockPath)) return;
+    const stats = fs.lstatSync(fromPath);
+    if (stats.isSymbolicLink()) {
+      fs.symlinkSync(fs.readlinkSync(fromPath), toPath);
+      followLink(fromPath);
+    } else if (stats.isDirectory()) {
+      fs.mkdirSync(toPath);
+      if (choice === 'all') pending.push(childPath);
+    } else if (stats.isFile()) {
+      if (isEnvName(fromPath)) {
+        skipped += 1;
+        return;
+      }
+      fs.copyFileSync(fromPath, toPath);
+      fs.chmodSync(toPath, stats.mode & 0o7777);
+    }
+  };
+  for (;;) {
+    while (pending.length > 0) {
+      const relativePath = pending.pop();
+      for (const dirent of fs.readdirSync(path.join(source, relativePath), { withFileTypes: true })) {
+        const childPath = path.join(relativePath, dirent.name);
+        const choice = choose(toPosix(childPath));
+        if (choice === 'none') continue;
+        if (relativePath === '' && choice === 'all') wholeTops.add(childPath);
+        copyEntry(childPath, choice);
       }
     }
+    const top = linkedTops.shift();
+    if (top === undefined) break;
+    if (wholeTops.has(top) || !pathExists(path.join(source, top))) continue;
+    wholeTops.add(top);
+    // Kept by kind, a folder is in the copy empty, so only its contents follow. A
+    // file or link kept by kind is already whole, and its own link was followed then.
+    const kept = path.join(destination, top);
+    if (isDirectory(kept)) pending.push(top);
+    else if (!pathExists(kept)) copyEntry(top, 'all');
   }
   return skipped;
+}
+
+/**
+ * Choose what a stage copies from the live tree. The tree root may be a project's
+ * repository root, which also holds .git and the project's own folders, and a
+ * re-pin reads none of them. It reads the copied roots, the root files, the
+ * setting file, the overlay folder and every path the manifest names, so each of
+ * those top-level entries is copied whole. A top-level entry upstream changed that
+ * the re-pin does not copy keeps only its kind, a folder copied empty, because the
+ * not-copied list asks only whether the tree holds a real entry there. Past run
+ * records in the overlay folder are never read, so they stay out too.
+ * @param {object} liveCtx Engine context of the live tree.
+ * @param {object} manifest Loaded overlay manifest.
+ * @param {object} job Re-pin job with its settings and both commits.
+ * @returns {(relativePath: string) => 'all'|'kind'|'none'} Select for copyTreeForStage.
+ */
+function stageSelection(liveCtx, manifest, job) {
+  const topOf = (relativePath) => path.posix.normalize(toPosix(relativePath)).split('/')[0];
+  const named = [...job.settings.roots, ...job.settings.rootFiles, SETTING_FILE];
+  for (const entry of manifest.overlays || []) {
+    if (!entry) continue;
+    named.push(entry.destination, ...(Array.isArray(entry.paths) ? entry.paths : []));
+  }
+  for (const link of manifest.layoutLinks || []) {
+    if (link) named.push(link.path, link.replaces && link.replaces.path);
+  }
+  let runsPath = null;
+  if (!liveCtx.overlayOutside) {
+    named.push(liveCtx.overlayLabel);
+    runsPath = toPosix(path.join(liveCtx.overlayLabel, RUNS_FOLDER));
+  }
+  const whole = new Set(named.filter((item) => typeof item === 'string' && item !== '').map(topOf));
+  const changed = diffNames(job.upstream, job.oldCommit, job.newCommit, 'AMTD', []).map(topOf);
+  const kindOnly = new Set(changed.filter((top) => !whole.has(top)));
+  return (relativePath) => {
+    if (relativePath === runsPath) return 'none';
+    // A deeper path is reached only through a top-level entry copied whole.
+    if (relativePath.includes('/') || whole.has(relativePath)) return 'all';
+    return kindOnly.has(relativePath) ? 'kind' : 'none';
+  };
 }
 
 /**
@@ -7554,7 +7864,7 @@ function repinRun(liveCtx, options, report) {
     const problem = stageFolderProblem(liveCtx.root, stageDir, overlayOutside ? liveCtx.overlayRoot : null);
     if (problem) {
       return refuseRepin([problem,
-        '  a stage is a full copy of the tree, written only into an empty folder outside the tree and the overlay folder',
+        '  a stage is a copy of what the re-pin reads, written only into an empty folder outside the tree and the overlay folder',
         '  ' + nextEngine(liveCtx.root, `repin --upstream ${shellPath(upstream)} --to ${shellPath(options.to)} ` +
           '--stage <empty folder outside the tree>')]);
     }
@@ -7574,9 +7884,10 @@ function repinRun(liveCtx, options, report) {
       console.log('note: the overlay lock belongs to a run that has ended: ' + owner);
     }
     const stagedRoot = overlayOutside ? path.join(stageDir, path.basename(liveCtx.root)) : stageDir;
-    let skipped = copyTreeForStage(liveCtx.root, stagedRoot, liveCtx.lockPath);
+    let skipped = copyTreeForStage(liveCtx.root, stagedRoot, liveCtx.lockPath, stageSelection(liveCtx, manifest, job));
     if (overlayOutside) {
-      skipped += copyTreeForStage(liveCtx.overlayRoot, path.join(stageDir, path.basename(liveCtx.overlayRoot)), liveCtx.lockPath);
+      skipped += copyTreeForStage(liveCtx.overlayRoot, path.join(stageDir, path.basename(liveCtx.overlayRoot)), liveCtx.lockPath,
+        (relativePath) => (relativePath === RUNS_FOLDER ? 'none' : 'all'));
     }
     console.log('staged a copy of the tree in ' + stageDir + (skipped > 0 ? ` (${skipped} .env file(s) left out)` : ''));
     // The stage folder then holds two copies and no setting file, so a later
@@ -8150,8 +8461,7 @@ function adoptUnderLock(ctx, manifest, inputPath) {
  * @returns {number} Exit code.
  */
 function commandAdopt(ctx, inputPath, options = {}) {
-  const manifest = loadManifest(ctx);
-  return withLock(ctx, 'overlay-engine adopt', () => adoptUnderLock(ctx, manifest, inputPath), options);
+  return withLock(ctx, 'overlay-engine adopt', () => adoptUnderLock(ctx, loadManifest(ctx), inputPath), options);
 }
 
 function gitTextOrNull(cwd, args, env) {
@@ -8330,17 +8640,6 @@ function trackedTreeKeys(root) {
 }
 
 /**
- * Compare the vendored tree with upstream at the pin, for the paths no overlay
- * owns. The strict write checks judge a write as it is made, so a vendored file
- * that already differs from upstream, or an upstream file the tree lacks, waits
- * for a re-pin to refuse the run unless something reports it first.
- * @param {object} ctx Engine context.
- * @param {object} manifest Loaded overlay manifest.
- * @returns {{isAvailable: boolean, findings: {kind: string, path: string}[]}}
- *   One finding per unowned path that drifted, sorted by path. `isAvailable` is
- *   false when the manifest names no checkout that holds the pin.
- */
-/**
  * Build the test for a vendored path no overlay owns, the only kind of path
  * whose drift from the pin a re-pin would lose.
  * @param {object} ctx Engine context.
@@ -8391,6 +8690,18 @@ function missingPathsNote(missing) {
     `${shown}${more}; restore ${count === 1 ? 'it' : 'them'} from the pinned commit, and run status --audit for the full drift report`;
 }
 
+/**
+ * Compare the vendored tree with upstream at the pin, for the paths no overlay
+ * owns. The strict write checks judge a write as it is made, and a re-pin names
+ * such a path only when it copies or deletes it, so a vendored file that already
+ * differs from upstream, or an upstream file the tree lacks, goes unreported
+ * unless this audit reports it.
+ * @param {object} ctx Engine context.
+ * @param {object} manifest Loaded overlay manifest.
+ * @returns {{isAvailable: boolean, findings: {kind: string, path: string}[]}}
+ *   One finding per unowned path that drifted, sorted by path. `isAvailable` is
+ *   false when the manifest names no checkout that holds the pin.
+ */
 function auditVendoredTree(ctx, manifest) {
   const pin = manifest.pin || {};
   if (typeof pin.checkout !== 'string' || typeof pin.commit !== 'string' || !isDirectory(pin.checkout)) {
@@ -8724,6 +9035,10 @@ function commandPreCommit(ctx) {
     if (isDeletion) {
       console.log('  a re-pin copies the vendored file back, so the next re-pin would undo this deletion');
       console.log(`  Next: put it back: git -C ${gitRoot} restore --staged --worktree -- ${key}`);
+    } else if (isRefusedAdoptName(change.key)) {
+      // Adopt would refuse this name, so the one remedy that works is the restore.
+      console.log('  a re-pin copies upstream over this path, and adopt never takes a name that may hold a credential, so no overlay can keep this change');
+      console.log(`  Next: drop it: git -C ${gitRoot} restore --staged -- ${key}`);
     } else {
       console.log('  a re-pin copies upstream over this path, so the next re-pin would overwrite this change');
       console.log('  ' + nextEngine(ctx.root, `apply --adopt ${key}`));
@@ -9384,6 +9699,7 @@ module.exports = {
   createContext,
   isCaptureRestricted,
   isProtectedReadPath,
+  isRefusedAdoptName,
   loadManifest,
   loadState,
   main,

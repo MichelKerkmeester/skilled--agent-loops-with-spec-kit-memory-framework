@@ -131,7 +131,7 @@ The seven fail-closed rules live in [hard-rules.json](./hard-rules.json): `print
 6. Never pass `--thinking` with a level other than `max`. The row already carries `max`, so a dispatch omits the flag.
 7. Never put a key, dotenv content or a credential value in a prompt or a file in the checkout.
 8. Never dispatch Vibe from inside a Vibe run, and never rely on `vibe` as the process name a guard matches.
-9. Never make Vibe a default route. DevPass, the LLM Gateway route at `llmgateway/deepseek-v4.1-flash-1017`, stays the default on every runtime.
+9. Never make Vibe a default route. OpenScale (`openscale/deepseek/deepseek-v4.1-flash`) is the direct-dispatch default on cli-opencode and cli-pi, and DevPass, the LLM Gateway route at `llmgateway/deepseek-v4.1-flash-1017`, stays the deep-loop fan-out default.
 10. Never build a second Vibe adapter, a packet-local wrapper or a hub row inside this packet.
 
 ### ⚠️ ESCALATE IF

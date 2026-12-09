@@ -695,6 +695,30 @@ describe('fanout-run.cjs — computeLineageTimeoutMs lineage timeout override', 
   });
 });
 
+describe('fanout-run.cjs — root lineage values', () => {
+  const { readRootLineageValues, writeLineageValues } = requireCjs(fanoutRunScript) as {
+    readRootLineageValues: (loopType: string, baseArtifactDir: string) => Record<string, unknown> | null;
+    writeLineageValues: (loopType: string, lineageDir: string, rootValues: Record<string, unknown> | null) => void;
+  };
+
+  it('copies a re-review generation block from the root review config into each lineage config', () => {
+    const root = makeTempDir('fanout-rereview-root-');
+    const rereview = { generation: 2, cap: 3, priorFindingCount: 4 };
+    writeFileSync(join(root, 'deep-review-config.json'), JSON.stringify({ sessionId: 'root-s', generation: 2, rereview }));
+    const lineageDir = join(root, 'lineages', 'a');
+    mkdirSync(lineageDir, { recursive: true });
+    writeFileSync(join(lineageDir, 'deep-review-config.json'), JSON.stringify({ sessionId: 'lin-s', generation: 1 }));
+
+    const values = readRootLineageValues('review', root);
+    expect(values).toMatchObject({ generation: 2, parentSessionId: 'root-s', rereview });
+    writeLineageValues('review', lineageDir, values);
+    expect(JSON.parse(readFileSync(join(lineageDir, 'deep-review-config.json'), 'utf8'))).toMatchObject({ sessionId: 'lin-s', rereview });
+
+    writeFileSync(join(root, 'deep-review-config.json'), JSON.stringify({ sessionId: 'root-s', generation: 1 }));
+    expect(readRootLineageValues('review', root)).not.toHaveProperty('rereview');
+  });
+});
+
 describe('fanout-run.cjs — max-iterations stop-reason tolerance', () => {
   const { isMaxIterationsStopReason, findMaxIterationsPolicyViolation, retainIterationRecords } = requireCjs(fanoutRunScript) as {
     isMaxIterationsStopReason: (stopReason: unknown) => boolean;
@@ -2488,6 +2512,7 @@ describe('fanout-run.cjs — cli-pi adapter', () => {
       // carries an exact selector rather than composing one.
       'deepseek-v4.1-flash-1017': 'llmgateway',
       'opencode-go/deepseek-v4.1-flash': 'opencode-go',
+      'openscale/deepseek/deepseek-v4.1-flash': 'openscale',
       'minimax-m3': 'minimax',
       'gpt-6-luna': 'openai',
       'gpt-6-sol': 'openai',
@@ -2506,6 +2531,7 @@ describe('fanout-run.cjs — cli-pi adapter', () => {
     // exact id Pi lists for that provider instead of `${provider}/${model}`.
     const selectorByModel: Record<string, string> = {
       'opencode-go/deepseek-v4.1-flash': 'opencode-go/deepseek-v4.1-flash',
+      'openscale/deepseek/deepseek-v4.1-flash': 'openscale/deepseek/deepseek-v4.1-flash',
     };
     for (const [model, provider] of Object.entries(providerByModel)) {
       const command = buildLineageCommand(
@@ -2534,9 +2560,10 @@ describe('fanout-run.cjs — cli-pi adapter', () => {
     const binDir = makeTempDir('fanout-run-pi-qualified-selector-');
     writeStubBinary(binDir, 'pi');
     const opts = { env: { ...process.env, PATH: `${binDir}:${process.env.PATH ?? ''}` } };
-    // opencode-go lists the model bare and carries a max tier.
+    // opencode-go lists the model bare and OpenScale under its vendor path. Both carry a max tier.
     const selectorByModel: Record<string, { selector: string; thinking: string }> = {
       'opencode-go/deepseek-v4.1-flash': { selector: 'opencode-go/deepseek-v4.1-flash', thinking: 'max' },
+      'openscale/deepseek/deepseek-v4.1-flash': { selector: 'openscale/deepseek/deepseek-v4.1-flash', thinking: 'max' },
     };
     for (const [model, { selector, thinking }] of Object.entries(selectorByModel)) {
       const command = buildLineageCommand(

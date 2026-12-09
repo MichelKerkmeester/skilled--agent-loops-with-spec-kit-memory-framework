@@ -124,7 +124,7 @@ It asks four questions in one prompt:
 1. **Target repo:** the absolute path of your project.
 2. **Runtimes:** the AI tools you use, from `claude`, `opencode`, `codex`, `cursor`, `devin` and `pi`.
 3. **Link shape:** choose `auto`. [What Gets Linked](#what-gets-linked) explains the shapes.
-4. **Instruction file:** `embed` adds the shipped sections to your project's own `AGENTS.md` and leaves a one-line `CLAUDE.md` that points to it, because Claude Code reads only `CLAUDE.md`. `link` points `AGENTS.md`, `CLAUDE.md` and `REPO RULES.md` at the checkout's copies.
+4. **Instruction file:** `embed` adds the shipped sections to your project's own `AGENTS.md` and leaves a one-line `CLAUDE.md` that points to it, because Claude Code reads only `CLAUDE.md`. `link` points `AGENTS.md` and `CLAUDE.md` at the checkout's copies.
 
 <!-- readme-check
 allow-ref CLAUDE.md | the instruction file in the operator's target repo, which this checkout does not ship

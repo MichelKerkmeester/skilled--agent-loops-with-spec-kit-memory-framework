@@ -1,0 +1,706 @@
+{
+  "sessionId": "2026-12-09T07:17:00.034Z",
+  "parentSessionId": null,
+  "lineageMode": "new",
+  "generation": 1,
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "maxIterationsReached",
+    "totalIterations": 5,
+    "answeredCount": 5,
+    "totalQuestions": 5,
+    "timestamp": "2026-12-09T08:44:02.193Z"
+  },
+  "keyQuestions": [
+    {
+      "id": "question-1-fix-1-a-bounded-re-review-mode-for-deep-review-round-cap-of-3-delta-scope-plus-p",
+      "inboxId": null,
+      "text": "Fix 1, a bounded re-review mode for /deep:review (round cap of 3, delta scope plus prior P0/P1 files, stop-and-ask when active P1s stop falling): is it feasible, how would it be designed, which files change, what are its risks, and what in deep-review already covers part of it (restart lineage, commit-range delta scope, fixCompletenessReplayGate, convergence)?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 1,
+      "resolved": true
+    },
+    {
+      "id": "question-2-fix-2-a-lint-rule-in-sk-create-goal-lint-goal-criteria-cjs-that-rejects-an-until",
+      "inboxId": null,
+      "text": "Fix 2, a lint rule in sk-create-goal lint-goal-criteria.cjs that rejects an \"until 0 P1\" criterion with no round cap and no stall exit: can the lint detect it reliably, what would it false-positive on, and where else (acceptance-criteria templates, authoring standards) must the rule live?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 2,
+      "resolved": true
+    },
+    {
+      "id": "question-3-fix-3-the-two-scope-rules-exclude-a-round-own-write-ups-from-the-next-round-scop",
+      "inboxId": null,
+      "text": "Fix 3, the two scope rules (exclude a round own write-ups from the next round scope; sweep every doc that describes the changed screens or code in round 1): where does deep-review scope discovery live, how would each rule be implemented, and what real findings would each rule hide or catch?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 3,
+      "resolved": true
+    },
+    {
+      "id": "question-4-fix-4-fanout-run-cjs-reaping-a-reviewer-lineage-that-has-written-its-report-and-",
+      "inboxId": null,
+      "text": "Fix 4, fanout-run.cjs reaping a reviewer lineage that has written its report and logged its terminal stop: what does the runner do today on close, stall and timeout, how would a grace-period reap be designed safely, and how should the merge classify a reaped lineage?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 4,
+      "resolved": true
+    },
+    {
+      "id": "question-5-fix-5-the-severity-rule-that-a-wrong-doc-sentence-is-p2-unless-it-is-a-step-or-e",
+      "inboxId": null,
+      "text": "Fix 5, the severity rule that a wrong doc sentence is P2 unless it is a step or expected value someone will run: what do the current severity tables say, would the rule have changed the audited run outcome, and what do all five fixes together still miss?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 5,
+      "resolved": true
+    }
+  ],
+  "openQuestions": [],
+  "resolvedQuestions": [
+    {
+      "id": "question-1-fix-1-a-bounded-re-review-mode-for-deep-review-round-cap-of-3-delta-scope-plus-p",
+      "inboxId": null,
+      "text": "Fix 1, a bounded re-review mode for /deep:review (round cap of 3, delta scope plus prior P0/P1 files, stop-and-ask when active P1s stop falling): is it feasible, how would it be designed, which files change, what are its risks, and what in deep-review already covers part of it (restart lineage, commit-range delta scope, fixCompletenessReplayGate, convergence)?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 1
+    },
+    {
+      "id": "question-2-fix-2-a-lint-rule-in-sk-create-goal-lint-goal-criteria-cjs-that-rejects-an-until",
+      "inboxId": null,
+      "text": "Fix 2, a lint rule in sk-create-goal lint-goal-criteria.cjs that rejects an \"until 0 P1\" criterion with no round cap and no stall exit: can the lint detect it reliably, what would it false-positive on, and where else (acceptance-criteria templates, authoring standards) must the rule live?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 2
+    },
+    {
+      "id": "question-3-fix-3-the-two-scope-rules-exclude-a-round-own-write-ups-from-the-next-round-scop",
+      "inboxId": null,
+      "text": "Fix 3, the two scope rules (exclude a round own write-ups from the next round scope; sweep every doc that describes the changed screens or code in round 1): where does deep-review scope discovery live, how would each rule be implemented, and what real findings would each rule hide or catch?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 3
+    },
+    {
+      "id": "question-4-fix-4-fanout-run-cjs-reaping-a-reviewer-lineage-that-has-written-its-report-and-",
+      "inboxId": null,
+      "text": "Fix 4, fanout-run.cjs reaping a reviewer lineage that has written its report and logged its terminal stop: what does the runner do today on close, stall and timeout, how would a grace-period reap be designed safely, and how should the merge classify a reaped lineage?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 4
+    },
+    {
+      "id": "question-5-fix-5-the-severity-rule-that-a-wrong-doc-sentence-is-p2-unless-it-is-a-step-or-e",
+      "inboxId": null,
+      "text": "Fix 5, the severity rule that a wrong doc sentence is P2 unless it is a step or expected value someone will run: what do the current severity tables say, would the rule have changed the audited run outcome, and what do all five fixes together still miss?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 5
+    }
+  ],
+  "carriedForwardOpenQuestions": [
+    {
+      "text": "Fix 4, fanout-run.cjs reaping a reviewer lineage that has written its review report and logged its terminal stop: what does the runner do today on close, stall and timeout, how would a grace-period reap be designed safely, and how should the merge classify a reaped lineage?",
+      "addedAtIteration": 3,
+      "source": "iteration-markdown"
+    }
+  ],
+  "uncoveredQuestions": [],
+  "keyFindings": [
+    {
+      "id": "finding-1-1-feasible-but-no-current-owner-bounds-generations-the-command-s-restart-flag-open",
+      "text": "**Feasible, but no current owner bounds generations.** The command's restart flag opens a new generation and archives the prior review packet. The workflow reads the prior session ID and generation before that archive. The current restart contract does not start another review after synthesis or cap the number of generations. Per-generation maxIterations and convergence remain inner-loop controls. [SOURCE: .skilled/commands/deep/review.md:110] [SOURCE: .skilled/commands/deep/assets/deep-review.yaml:313] [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/workflow-steps.cjs:36] [SOURCE: .skilled/skills/system-deep-loop/deep-review/references/protocol/loop-protocol.md:626]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/commands/deep/review.md:110",
+        ".skilled/commands/deep/assets/deep-review.yaml:313, 428, 745, 1227, 2070, 2113",
+        ".skilled/skills/system-deep-loop/runtime/scripts/workflow-steps.cjs:36",
+        ".skilled/skills/system-deep-loop/runtime/scripts/convergence.cjs:1009",
+        ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/lifecycle-taxonomy.cjs:45",
+        ".skilled/skills/system-deep-loop/runtime/lib/deep-review-ledger-schema/deep-review-ledger-schema.ts:363",
+        ".skilled/skills/system-deep-loop/deep-review/references/protocol/loop-protocol.md:467, 617, 626",
+        ".skilled/skills/system-deep-loop/deep-review/references/convergence/convergence.md:472",
+        "/private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:7, 13, 17, 29, 31, 34, 50, 51, 55, 62, 68",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/goal.md:48",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/acceptance-criteria.md:59",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/implementation-summary.md:304, 306",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/deep-review-config.json",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/review-report.md"
+      ]
+    },
+    {
+      "id": "finding-1-4-recommended-design-an-outer-generation-loop-with-the-existing-review-run-inside-",
+      "text": "**Recommended design: an outer generation loop with the existing review run inside it.**",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/commands/deep/review.md:110",
+        ".skilled/commands/deep/assets/deep-review.yaml:313, 428, 745, 1227, 2070, 2113",
+        ".skilled/skills/system-deep-loop/runtime/scripts/workflow-steps.cjs:36",
+        ".skilled/skills/system-deep-loop/runtime/scripts/convergence.cjs:1009",
+        ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/lifecycle-taxonomy.cjs:45",
+        ".skilled/skills/system-deep-loop/runtime/lib/deep-review-ledger-schema/deep-review-ledger-schema.ts:363",
+        ".skilled/skills/system-deep-loop/deep-review/references/protocol/loop-protocol.md:467, 617, 626",
+        ".skilled/skills/system-deep-loop/deep-review/references/convergence/convergence.md:472",
+        "/private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:7, 13, 17, 29, 31, 34, 50, 51, 55, 62, 68",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/goal.md:48",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/acceptance-criteria.md:59",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/implementation-summary.md:304, 306",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/deep-review-config.json",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/review-report.md"
+      ]
+    },
+    {
+      "id": "finding-1-3-the-audited-case-needs-an-outer-bound-and-a-coverage-aware-stop-the-goal-amendme",
+      "text": "**The audited case needs an outer bound and a coverage-aware stop.** The goal amendment changed a request to rerun after remediation into an uncapped rule to rerun until active P0 and P1 counts reach zero. The audit reports 25 generations. Round twelve reached 0/0 but failed coverage, and later rounds still found active P1s. Scope grew from 29 to 86 files, while 45% of raw active P0/P1 rows targeted packet-owned docs. These observations mean a zero count alone cannot end the run as clean. [SOURCE: /private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:7] [SOURCE: /private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:13] [SOURCE: /private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:31] [SOURCE: /private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:34] [SOURCE: /private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:55]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/commands/deep/review.md:110",
+        ".skilled/commands/deep/assets/deep-review.yaml:313, 428, 745, 1227, 2070, 2113",
+        ".skilled/skills/system-deep-loop/runtime/scripts/workflow-steps.cjs:36",
+        ".skilled/skills/system-deep-loop/runtime/scripts/convergence.cjs:1009",
+        ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/lifecycle-taxonomy.cjs:45",
+        ".skilled/skills/system-deep-loop/runtime/lib/deep-review-ledger-schema/deep-review-ledger-schema.ts:363",
+        ".skilled/skills/system-deep-loop/deep-review/references/protocol/loop-protocol.md:467, 617, 626",
+        ".skilled/skills/system-deep-loop/deep-review/references/convergence/convergence.md:472",
+        "/private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:7, 13, 17, 29, 31, 34, 50, 51, 55, 62, 68",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/goal.md:48",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/acceptance-criteria.md:59",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/implementation-summary.md:304, 306",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/deep-review-config.json",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/review-report.md"
+      ]
+    },
+    {
+      "id": "finding-1-9-the-main-risks-are-metric-noise-a-dirty-baseline-and-a-scope-blind-spot-round-fo",
+      "text": "**The main risks are metric noise, a dirty baseline and a scope blind spot.** Round fourteen reported 11 P1 rows but only six distinct findings, and the audit says several P1s were later refuted. Use stable finding identity and count distinct active findings, not raw rows. A commit-range diff alone misses uncommitted changes, which this audited spec-folder run used. A changed-files-plus-prior-findings scope can also miss related docs that were not changed yet. The initial full sweep proposed in Fix 3 is still needed. Restart archives also grow: the audited archive reached 7.7 GB, so the new automatic loop needs a retention policy. [SOURCE: /private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:17] [SOURCE: /private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:29] [SOURCE: /private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:31] [SOURCE: /private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:50] [SOURCE: /private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:51] [SOURCE: /private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:68]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/commands/deep/review.md:110",
+        ".skilled/commands/deep/assets/deep-review.yaml:313, 428, 745, 1227, 2070, 2113",
+        ".skilled/skills/system-deep-loop/runtime/scripts/workflow-steps.cjs:36",
+        ".skilled/skills/system-deep-loop/runtime/scripts/convergence.cjs:1009",
+        ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/lifecycle-taxonomy.cjs:45",
+        ".skilled/skills/system-deep-loop/runtime/lib/deep-review-ledger-schema/deep-review-ledger-schema.ts:363",
+        ".skilled/skills/system-deep-loop/deep-review/references/protocol/loop-protocol.md:467, 617, 626",
+        ".skilled/skills/system-deep-loop/deep-review/references/convergence/convergence.md:472",
+        "/private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:7, 13, 17, 29, 31, 34, 50, 51, 55, 62, 68",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/goal.md:48",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/acceptance-criteria.md:59",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/implementation-summary.md:304, 306",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/deep-review-config.json",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/review-report.md"
+      ]
+    },
+    {
+      "id": "finding-1-2-useful-pieces-exist-but-each-covers-only-part-of-re-review-commit-range-scope-di",
+      "text": "**Useful pieces exist, but each covers only part of re-review.** Commit-range scope discovery writes changed files into reviewScopeFiles. Spec-folder discovery includes canonical packet docs, then discovers implementation files and their tests. fixCompletenessReplayGate blocks STOP only when the workflow marks the run security-sensitive and the required replay rows do not pass. The current helper that binds prior lineage does not load a prior finding set. Keep the existing legal-stop gates in any new mode. [SOURCE: .skilled/skills/system-deep-loop/deep-review/references/protocol/loop-protocol.md:467] [SOURCE: .skilled/commands/deep/assets/deep-review.yaml:745] [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/convergence.cjs:1009] [SOURCE: .skilled/skills/system-deep-loop/deep-review/references/convergence/convergence.md:472] [SOURCE: .skilled/commands/deep/assets/deep-review.yaml:1227] [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/workflow-steps.cjs:36]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/commands/deep/review.md:110",
+        ".skilled/commands/deep/assets/deep-review.yaml:313, 428, 745, 1227, 2070, 2113",
+        ".skilled/skills/system-deep-loop/runtime/scripts/workflow-steps.cjs:36",
+        ".skilled/skills/system-deep-loop/runtime/scripts/convergence.cjs:1009",
+        ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/lifecycle-taxonomy.cjs:45",
+        ".skilled/skills/system-deep-loop/runtime/lib/deep-review-ledger-schema/deep-review-ledger-schema.ts:363",
+        ".skilled/skills/system-deep-loop/deep-review/references/protocol/loop-protocol.md:467, 617, 626",
+        ".skilled/skills/system-deep-loop/deep-review/references/convergence/convergence.md:472",
+        "/private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:7, 13, 17, 29, 31, 34, 50, 51, 55, 62, 68",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/goal.md:48",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/acceptance-criteria.md:59",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/implementation-summary.md:304, 306",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/deep-review-config.json",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/review-report.md"
+      ]
+    },
+    {
+      "id": "finding-1-5-add-a-re-review-entry-point-such-as-rereview-of-prior-generation-default-the-cap",
+      "text": "Add a re-review entry point such as --rereview-of=<prior-generation>. Default the cap to three total generations, including the first review. An explicit override may raise the cap.",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/commands/deep/review.md:110",
+        ".skilled/commands/deep/assets/deep-review.yaml:313, 428, 745, 1227, 2070, 2113",
+        ".skilled/skills/system-deep-loop/runtime/scripts/workflow-steps.cjs:36",
+        ".skilled/skills/system-deep-loop/runtime/scripts/convergence.cjs:1009",
+        ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/lifecycle-taxonomy.cjs:45",
+        ".skilled/skills/system-deep-loop/runtime/lib/deep-review-ledger-schema/deep-review-ledger-schema.ts:363",
+        ".skilled/skills/system-deep-loop/deep-review/references/protocol/loop-protocol.md:467, 617, 626",
+        ".skilled/skills/system-deep-loop/deep-review/references/convergence/convergence.md:472",
+        "/private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:7, 13, 17, 29, 31, 34, 50, 51, 55, 62, 68",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/goal.md:48",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/acceptance-criteria.md:59",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/implementation-summary.md:304, 306",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/deep-review-config.json",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/review-report.md"
+      ]
+    },
+    {
+      "id": "finding-1-6-before-each-generation-record-a-snapshot-of-the-reviewed-tree-include-tracked-di",
+      "text": "Before each generation, record a snapshot of the reviewed tree. Include tracked, dirty and untracked paths so a later comparison does not depend on a commit range. Build scope as the changed paths since the previous snapshot, unioned with files named by prior active P0/P1 findings.",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/commands/deep/review.md:110",
+        ".skilled/commands/deep/assets/deep-review.yaml:313, 428, 745, 1227, 2070, 2113",
+        ".skilled/skills/system-deep-loop/runtime/scripts/workflow-steps.cjs:36",
+        ".skilled/skills/system-deep-loop/runtime/scripts/convergence.cjs:1009",
+        ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/lifecycle-taxonomy.cjs:45",
+        ".skilled/skills/system-deep-loop/runtime/lib/deep-review-ledger-schema/deep-review-ledger-schema.ts:363",
+        ".skilled/skills/system-deep-loop/deep-review/references/protocol/loop-protocol.md:467, 617, 626",
+        ".skilled/skills/system-deep-loop/deep-review/references/convergence/convergence.md:472",
+        "/private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:7, 13, 17, 29, 31, 34, 50, 51, 55, 62, 68",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/goal.md:48",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/acceptance-criteria.md:59",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/implementation-summary.md:304, 306",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/deep-review-config.json",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/review-report.md"
+      ]
+    },
+    {
+      "id": "finding-1-8-compare-deduplicated-adjudicated-active-p1s-after-each-generation-if-that-count-",
+      "text": "Compare deduplicated, adjudicated active P1s after each generation. If that count does not fall, stop with a durable stalled result and ask whether to continue. Stop at the cap with remaining findings recorded as follow-ups, never as a clean pass.",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/commands/deep/review.md:110",
+        ".skilled/commands/deep/assets/deep-review.yaml:313, 428, 745, 1227, 2070, 2113",
+        ".skilled/skills/system-deep-loop/runtime/scripts/workflow-steps.cjs:36",
+        ".skilled/skills/system-deep-loop/runtime/scripts/convergence.cjs:1009",
+        ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/lifecycle-taxonomy.cjs:45",
+        ".skilled/skills/system-deep-loop/runtime/lib/deep-review-ledger-schema/deep-review-ledger-schema.ts:363",
+        ".skilled/skills/system-deep-loop/deep-review/references/protocol/loop-protocol.md:467, 617, 626",
+        ".skilled/skills/system-deep-loop/deep-review/references/convergence/convergence.md:472",
+        "/private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:7, 13, 17, 29, 31, 34, 50, 51, 55, 62, 68",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/goal.md:48",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/acceptance-criteria.md:59",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/implementation-summary.md:304, 306",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/deep-review-config.json",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/review-report.md"
+      ]
+    },
+    {
+      "id": "finding-1-7-run-the-normal-review-merge-and-synthesis-path-for-every-generation-stop-clean-o",
+      "text": "Run the normal review, merge and synthesis path for every generation. Stop clean only when merged active P0 and P1 counts are zero and the existing legal-stop and coverage gates pass.",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/commands/deep/review.md:110",
+        ".skilled/commands/deep/assets/deep-review.yaml:313, 428, 745, 1227, 2070, 2113",
+        ".skilled/skills/system-deep-loop/runtime/scripts/workflow-steps.cjs:36",
+        ".skilled/skills/system-deep-loop/runtime/scripts/convergence.cjs:1009",
+        ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/lifecycle-taxonomy.cjs:45",
+        ".skilled/skills/system-deep-loop/runtime/lib/deep-review-ledger-schema/deep-review-ledger-schema.ts:363",
+        ".skilled/skills/system-deep-loop/deep-review/references/protocol/loop-protocol.md:467, 617, 626",
+        ".skilled/skills/system-deep-loop/deep-review/references/convergence/convergence.md:472",
+        "/private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:7, 13, 17, 29, 31, 34, 50, 51, 55, 62, 68",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/goal.md:48",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/acceptance-criteria.md:59",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/implementation-summary.md:304, 306",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/deep-review-config.json",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/review-report.md"
+      ]
+    },
+    {
+      "id": "finding-2-2-a-narrow-pattern-can-catch-explicit-unsafe-language-but-it-cannot-read-every-val",
+      "text": "**A narrow pattern can catch explicit unsafe language, but it cannot read every valid English formulation.** The current parser collects one bullet line per criterion, then runs the existing checks on each line. A new pattern could recognize combinations such as “repeat/rerun review until zero active P1” and require both a maximum number of review rounds and an explicit no-progress exit. It should scan durable Decisions and Completion Criteria, while ignoring the volatile log. Test paraphrases such as “continue after each fix,” “latest pass is clean,” and “stop when the P1 count does not fall.” Quoted examples, a separate criterion that supplies the cap, and instructions to document an unsafe loop are likely false positives unless the rule accounts for context. [SOURCE: .skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:116-120] [SOURCE: .skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:178-218] [SOURCE: .skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:291-322] [SOURCE: .skilled/skills/sk-doc/sk-create-goal/scripts/tests/lint-goal-criteria.test.cjs:145-207]",
+      "addedAtIteration": 2,
+      "sources": [
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/tests/lint-goal-criteria.test.cjs",
+        ".skilled/skills/sk-doc/sk-create-goal/references/authoring-standards.md",
+        ".skilled/skills/system-spec-kit/templates/addons/acceptance-criteria.md.tmpl",
+        ".skilled/skills/sk-doc/sk-create-goal/SKILL.md and its README files",
+        "/private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md",
+        "Audited goal.md and acceptance-criteria.md in the 661 worktree",
+        "specs/system-speckit/runtime-and-release/001-system-speckit-v4/019-memory-decommission-branch-landing/goal.md"
+      ]
+    },
+    {
+      "id": "finding-2-5-do-not-mistake-per-run-iterations-for-a-bound-on-reruns-the-audit-reports-25-gen",
+      "text": "**Do not mistake per-run iterations for a bound on reruns.** The audit reports 25 generations even though the root config's maxIterations was 6; that is an inner-loop limit, not a generation cap. A second goal also places a 10-iteration /deep:review run beside an instruction to rerun until no P0/P1, illustrating why a plain number match would be unsafe. Apply the rule only to an operational review/remediation loop, require the bound to name rounds or generations, and require a no-progress outcome that preserves unresolved findings as follow-ups. A broad scan of every mention of “until,” “zero” or “P1” would overflag discussion, examples and non-loop outcomes. [SOURCE: /private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:11-13] [SOURCE: specs/system-speckit/runtime-and-release/001-system-speckit-v4/019-memory-decommission-branch-landing/goal.md:58]",
+      "addedAtIteration": 2,
+      "sources": [
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/tests/lint-goal-criteria.test.cjs",
+        ".skilled/skills/sk-doc/sk-create-goal/references/authoring-standards.md",
+        ".skilled/skills/system-spec-kit/templates/addons/acceptance-criteria.md.tmpl",
+        ".skilled/skills/sk-doc/sk-create-goal/SKILL.md and its README files",
+        "/private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md",
+        "Audited goal.md and acceptance-criteria.md in the 661 worktree",
+        "specs/system-speckit/runtime-and-release/001-system-speckit-v4/019-memory-decommission-branch-landing/goal.md"
+      ]
+    },
+    {
+      "id": "finding-2-4-put-the-invariant-in-the-authoring-guidance-as-well-as-the-detector-the-goal-sta",
+      "text": "**Put the invariant in the authoring guidance as well as the detector.** The goal standard says each criterion must be one observable result and self-contained, but has no rule for iterative convergence. The acceptance-criteria template asks for one requirement per row and an observable command, which is where the audited repeat-until-zero requirement first entered the closure contract. Add a conditional rule for iterative review/remediation there, and make the goal authoring standard state that such criteria need an outer round cap and a stall exit. Update the linter tests plus the sk-create-goal SKILL.md, README and scripts README to describe the new blocking behavior. The three goal-kind templates point authors to the shared authoring standard, and parity tests keep their fixed text synchronized, so changing those templates is unnecessary unless the shared fixed block itself changes. [SOURCE: .skilled/skills/sk-doc/sk-create-goal/references/authoring-standards.md:58-66] [SOURCE: .skilled/skills/system-spec-kit/templates/addons/acceptance-criteria.md.tmpl:53-60] [SOURCE: .skilled/skills/sk-doc/sk-create-goal/assets/goal-top-level-template.md:30-31] [SOURCE: .skilled/skills/sk-doc/sk-create-goal/scripts/tests/template-parity.test.cjs:20-30] [SOURCE: .skilled/skills/sk-doc/sk-create-goal/SKILL.md:72] [SOURCE: .skilled/skills/sk-doc/sk-create-goal/README.md:154] [SOURCE: .skilled/skills/sk-doc/sk-create-goal/scripts/README.md:20-27]",
+      "addedAtIteration": 2,
+      "sources": [
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/tests/lint-goal-criteria.test.cjs",
+        ".skilled/skills/sk-doc/sk-create-goal/references/authoring-standards.md",
+        ".skilled/skills/system-spec-kit/templates/addons/acceptance-criteria.md.tmpl",
+        ".skilled/skills/sk-doc/sk-create-goal/SKILL.md and its README files",
+        "/private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md",
+        "Audited goal.md and acceptance-criteria.md in the 661 worktree",
+        "specs/system-speckit/runtime-and-release/001-system-speckit-v4/019-memory-decommission-branch-landing/goal.md"
+      ]
+    },
+    {
+      "id": "finding-2-1-the-audited-case-can-evade-a-literal-criterion-only-match-d5-places-the-explicit",
+      "text": "**The audited case can evade a literal criterion-only match.** D5 places the explicit “until” loop in the Decisions section. Its completion criterion describes fixing each round and requiring the newest round to show zero active P0/P1, while AC-006 says the review runs again after the first review and records 24 rounds. The linter's section helper can read Decisions, but its goal reader returns only Completion Criteria items. A detector limited to the criterion text and exact “until 0 P1” wording would miss this split expression. [SOURCE: /private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:7] [SOURCE: /Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/goal.md:48] [SOURCE: /Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/goal.md:63] [SOURCE: /Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/acceptance-criteria.md:59] [SOURCE: .skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:75-113] [SOURCE: .skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:172-218]",
+      "addedAtIteration": 2,
+      "sources": [
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/tests/lint-goal-criteria.test.cjs",
+        ".skilled/skills/sk-doc/sk-create-goal/references/authoring-standards.md",
+        ".skilled/skills/system-spec-kit/templates/addons/acceptance-criteria.md.tmpl",
+        ".skilled/skills/sk-doc/sk-create-goal/SKILL.md and its README files",
+        "/private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md",
+        "Audited goal.md and acceptance-criteria.md in the 661 worktree",
+        "specs/system-speckit/runtime-and-release/001-system-speckit-v4/019-memory-decommission-branch-landing/goal.md"
+      ]
+    },
+    {
+      "id": "finding-2-3-the-current-lint-cannot-reject-anything-its-main-function-returns-0-after-printi",
+      "text": "**The current lint cannot reject anything.** Its main function returns 0 after printing findings, and the module comment says the lint is advisory. The skill README and scripts README repeat that ordinary findings leave the command successful. To make “reject” real, the new rule needs a blocking result or a separate hard-check path, and the create-goal instructions must say that the result blocks handoff. Adding another advisory row alone would repeat the audited failure. [SOURCE: .skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs:573-603] [SOURCE: .skilled/skills/sk-doc/sk-create-goal/scripts/README.md:20-27] [SOURCE: .skilled/skills/sk-doc/sk-create-goal/README.md:154]",
+      "addedAtIteration": 2,
+      "sources": [
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs",
+        ".skilled/skills/sk-doc/sk-create-goal/scripts/tests/lint-goal-criteria.test.cjs",
+        ".skilled/skills/sk-doc/sk-create-goal/references/authoring-standards.md",
+        ".skilled/skills/system-spec-kit/templates/addons/acceptance-criteria.md.tmpl",
+        ".skilled/skills/sk-doc/sk-create-goal/SKILL.md and its README files",
+        "/private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md",
+        "Audited goal.md and acceptance-criteria.md in the 661 worktree",
+        "specs/system-speckit/runtime-and-release/001-system-speckit-v4/019-memory-decommission-branch-landing/goal.md"
+      ]
+    },
+    {
+      "id": "finding-3-3-adapt-the-exclusion-rule-to-remove-volatile-round-records-not-whole-requirement-",
+      "text": "Adapt the exclusion rule to remove volatile round records, not whole requirement files. The current scope intentionally includes canonical packet docs. The audited packet embeds round-by-round evidence in acceptance-criteria.md and implementation-summary.md. It also carries continuity records. The audit counted 46 of 102 raw active P0/P1 rows against packet docs, including findings about prior rounds' own summaries. A blanket exclusion of all three documents from later rounds could also hide a changed acceptance condition or false completion evidence. The safer rule is to keep requirement-bearing text reviewable and move volatile round histories into review-owned records, or support explicit record-section exclusions while the terminal gate still checks the file path. The current line-list scope contract does not express excluded sections. [SOURCE: /private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:33-43] [SOURCE: .skilled/commands/deep/assets/deep-review.yaml:750-755] [SOURCE: /Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/acceptance-criteria.md:59] [SOURCE: /Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/implementation-summary.md:313-324]",
+      "addedAtIteration": 3,
+      "sources": [
+        "[SOURCE: .skilled/commands/deep/assets/deep-review.yaml:428-440,745-777]",
+        "[SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:299-320,2858-2871,5642-5650]",
+        "[SOURCE: .skilled/skills/system-deep-loop/deep-review/SKILL.md:102-105]",
+        "[SOURCE: .skilled/skills/system-deep-loop/deep-review/manual-testing-playbook/initialization-and-state-setup/scope-discovery-and-dimension-ordering.md:47-54]",
+        "[SOURCE: /private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:31-46,49-55,60-70]",
+        "[SOURCE: /Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/implementation-summary.md:291-310,313-324]",
+        "[SOURCE: /Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/acceptance-criteria.md:59]",
+        "[SOURCE: /Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261207T233742Z/lineages/vibe-1/review-scope-files.txt:4-5]",
+        "[SOURCE: /Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T013228Z/lineages/ocgo-1/review-scope-files.txt:83-84]"
+      ]
+    },
+    {
+      "id": "finding-3-4-adopt-a-narrow-sibling-describer-sweep-on-the-first-review-only-seed-its-search-",
+      "text": "Adopt a narrow sibling-describer sweep on the first review only. Seed its search terms from changed paths, public symbols, screen names and visible labels already named in the canonical packet docs. Search an allowlisted documentation surface, then add matching files to the root scope list before fan-out. The audit's late user-guide and terminal-screen findings are concrete examples of files this may have caught earlier. Generic terms such as chat or screen can pull in unrelated history, while exact identifiers can miss prose that uses a synonym. Record the search terms and candidates so reviewers can see why each file entered scope. Fix 3 overall should adapt: adopt this bounded first-pass search, then exclude only volatile round records from later rounds. Confidence: 0.84. [SOURCE: .skilled/commands/deep/assets/deep-review.yaml:745-777] [SOURCE: .skilled/skills/system-deep-loop/deep-review/SKILL.md:102-105] [SOURCE: .skilled/skills/system-deep-loop/deep-review/manual-testing-playbook/initialization-and-state-setup/scope-discovery-and-dimension-ordering.md:47-54] [SOURCE: /private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:31-46]",
+      "addedAtIteration": 3,
+      "sources": [
+        "[SOURCE: .skilled/commands/deep/assets/deep-review.yaml:428-440,745-777]",
+        "[SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:299-320,2858-2871,5642-5650]",
+        "[SOURCE: .skilled/skills/system-deep-loop/deep-review/SKILL.md:102-105]",
+        "[SOURCE: .skilled/skills/system-deep-loop/deep-review/manual-testing-playbook/initialization-and-state-setup/scope-discovery-and-dimension-ordering.md:47-54]",
+        "[SOURCE: /private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:31-46,49-55,60-70]",
+        "[SOURCE: /Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/implementation-summary.md:291-310,313-324]",
+        "[SOURCE: /Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/acceptance-criteria.md:59]",
+        "[SOURCE: /Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261207T233742Z/lineages/vibe-1/review-scope-files.txt:4-5]",
+        "[SOURCE: /Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T013228Z/lineages/ocgo-1/review-scope-files.txt:83-84]"
+      ]
+    },
+    {
+      "id": "finding-3-2-the-audited-run-supports-a-bounded-first-round-sweep-but-not-the-counterfactual-",
+      "text": "The audited run supports a bounded first-round sweep, but not the counterfactual that it would have found every issue. The first sampled scope file has 29 lines and includes acceptance-criteria.md and implementation-summary.md. It does not match the later-known user guide or terminal screen reference. A later sampled scope file includes those two documents at lines 83 and 84. The audit says they first entered scope in round twenty after a fix touched them, then rounds twenty-one through twenty-four found pre-redesign drift in both. Those records show that a round-one sweep could have put the docs in scope earlier. They do not prove which findings reviewers would have produced then. [SOURCE: /Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261207T233742Z/lineages/vibe-1/review-scope-files.txt:4-5] [SOURCE: /Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T013228Z/lineages/ocgo-1/review-scope-files.txt:83-84] [SOURCE: /private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:31-46] [SOURCE: /Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/implementation-summary.md:291-310]",
+      "addedAtIteration": 3,
+      "sources": [
+        "[SOURCE: .skilled/commands/deep/assets/deep-review.yaml:428-440,745-777]",
+        "[SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:299-320,2858-2871,5642-5650]",
+        "[SOURCE: .skilled/skills/system-deep-loop/deep-review/SKILL.md:102-105]",
+        "[SOURCE: .skilled/skills/system-deep-loop/deep-review/manual-testing-playbook/initialization-and-state-setup/scope-discovery-and-dimension-ordering.md:47-54]",
+        "[SOURCE: /private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:31-46,49-55,60-70]",
+        "[SOURCE: /Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/implementation-summary.md:291-310,313-324]",
+        "[SOURCE: /Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/acceptance-criteria.md:59]",
+        "[SOURCE: /Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261207T233742Z/lineages/vibe-1/review-scope-files.txt:4-5]",
+        "[SOURCE: /Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T013228Z/lineages/ocgo-1/review-scope-files.txt:83-84]"
+      ]
+    },
+    {
+      "id": "finding-3-1-the-scope-rules-live-in-the-deep-review-yaml-workflow-for-a-spec-folder-target-s",
+      "text": "The scope rules live in the deep-review YAML workflow. For a spec-folder target, step_scope_discovery validates a goal file manifest when one exists. Without one, it gathers implementation files named in canonical packet docs and their associated tests. In either path, the final list includes the packet's canonical docs plus selected implementation and test files. The default has no rule for sibling describers and no round-specific record filter. In fan-out, the root resolves the same list and binds it to each lineage. The runner validates that list and carries it into the lineage config, so Fix 3 can change scope discovery without changing the runner. [SOURCE: .skilled/commands/deep/assets/deep-review.yaml:428-440] [SOURCE: .skilled/commands/deep/assets/deep-review.yaml:745-777] [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:299-320] [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:2858-2871] [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:5642-5650]",
+      "addedAtIteration": 3,
+      "sources": [
+        "[SOURCE: .skilled/commands/deep/assets/deep-review.yaml:428-440,745-777]",
+        "[SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:299-320,2858-2871,5642-5650]",
+        "[SOURCE: .skilled/skills/system-deep-loop/deep-review/SKILL.md:102-105]",
+        "[SOURCE: .skilled/skills/system-deep-loop/deep-review/manual-testing-playbook/initialization-and-state-setup/scope-discovery-and-dimension-ordering.md:47-54]",
+        "[SOURCE: /private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:31-46,49-55,60-70]",
+        "[SOURCE: /Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/implementation-summary.md:291-310,313-324]",
+        "[SOURCE: /Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/acceptance-criteria.md:59]",
+        "[SOURCE: /Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261207T233742Z/lineages/vibe-1/review-scope-files.txt:4-5]",
+        "[SOURCE: /Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T013228Z/lineages/ocgo-1/review-scope-files.txt:83-84]"
+      ]
+    },
+    {
+      "id": "finding-4-3-a-safe-reaper-is-feasible-in-fanout-run-cjs-with-completion-gates-preserved-star",
+      "text": "**A safe reaper is feasible in fanout-run.cjs, with completion gates preserved.** Start the grace timer only after this invocation’s state log passes the existing legal-stop check, synthesis is complete, the required review report exists and terminal gates pass. Bind the evidence to the current session/run and slot window, and require the artifact signature to stay unchanged through the grace period so a stale report or active synthesis cannot qualify. Then signal the detached process group, wait for close, and run the existing missing-artifact, stop-policy and completion checks before returning a fulfilled worker result. Add cases to runtime/tests/unit/fanout-run.vitest.ts for a completed lineage that hangs, synthesis_incomplete, a stale report, and an artifact that changes during grace. Current code already rejects missing artifacts and a missing or incomplete terminal event; existing tests cover accepted synthesis_complete and rejected synthesis_incomplete. The necessary production edit is fanout-run.cjs. [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:1239-1261,6154-6193,6239-6264] [SOURCE: .skilled/skills/system-deep-loop/runtime/tests/unit/fanout-run.vitest.ts:7903-7921] [SOURCE: /private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:65]",
+      "addedAtIteration": 4,
+      "sources": [
+        ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:3280-3318,3416-3519,6058-6264",
+        ".skilled/skills/system-deep-loop/runtime/scripts/fanout-pool.cjs:575-642",
+        ".skilled/skills/system-deep-loop/runtime/scripts/fanout-merge.cjs:1118-1155",
+        ".skilled/skills/system-deep-loop/runtime/tests/unit/fanout-run.vitest.ts:7903-7921",
+        "/private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:24,65",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/deep-review-state.jsonl:13,15",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/review-report.md:3-5"
+      ]
+    },
+    {
+      "id": "finding-4-4-map-only-validated-reaps-to-success-in-the-merge-contract-fanout-merge-cjs-withh",
+      "text": "**Map only validated reaps to success in the merge contract.** fanout-merge.cjs withholds coverage and labels findings untrusted when runnerStatus is failed; the audited manual kill produced runner_failed:exit. If fanout-run returns a validated reaped lineage through its normal success path and preserves a reaped-after-closeout diagnostic, no merge change is needed. If the implementation introduces a distinct runnerStatus value, fanout-merge.cjs must explicitly recognize it only with the same completion evidence. Its current predicate accepts every status other than failed, so a new status alone would be too permissive. [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-merge.cjs:1118-1155] [SOURCE: /private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:24]",
+      "addedAtIteration": 4,
+      "sources": [
+        ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:3280-3318,3416-3519,6058-6264",
+        ".skilled/skills/system-deep-loop/runtime/scripts/fanout-pool.cjs:575-642",
+        ".skilled/skills/system-deep-loop/runtime/scripts/fanout-merge.cjs:1118-1155",
+        ".skilled/skills/system-deep-loop/runtime/tests/unit/fanout-run.vitest.ts:7903-7921",
+        "/private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:24,65",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/deep-review-state.jsonl:13,15",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/review-report.md:3-5"
+      ]
+    },
+    {
+      "id": "finding-4-1-the-runner-waits-for-process-close-even-after-useful-artifacts-exist-runlineagep",
+      "text": "**The runner waits for process close, even after useful artifacts exist.** runLineageProcess resolves only from the child close event, which occurs after process exit and stdio closure. Its timeout sends SIGTERM to the process group; the close handler then records the run as timed out. The caller treats any signal kill as failure before it checks the required artifacts and legal-stop evidence. The audited round supplies a concrete case: ocgo-2 had a review report and terminal synthesis evidence, yet the manual kill made the merge mark its lineage untrusted. [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:3449-3453,3502-3518,6066-6118] [SOURCE: /private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:24] [SOURCE: /Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/deep-review-state.jsonl:13,15] [SOURCE: /Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/review-report.md:3-5]",
+      "addedAtIteration": 4,
+      "sources": [
+        ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:3280-3318,3416-3519,6058-6264",
+        ".skilled/skills/system-deep-loop/runtime/scripts/fanout-pool.cjs:575-642",
+        ".skilled/skills/system-deep-loop/runtime/scripts/fanout-merge.cjs:1118-1155",
+        ".skilled/skills/system-deep-loop/runtime/tests/unit/fanout-run.vitest.ts:7903-7921",
+        "/private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:24,65",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/deep-review-state.jsonl:13,15",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/review-report.md:3-5"
+      ]
+    },
+    {
+      "id": "finding-4-2-the-stall-signal-is-diagnostic-not-proof-of-failure-or-completion-the-lineage-wa",
+      "text": "**The stall signal is diagnostic, not proof of failure or completion.** The lineage watchdog appends stall_detected with warning severity and stops watching; it does not terminate the child. Artifact writes separately refresh liveness for non-streaming executors. The pool’s pending-lag metric is only defined while queued work is waiting for a slot. Silence or an idle queue therefore cannot safely trigger a successful reap. [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:3280-3318,5736-5752] [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-pool.cjs:575-642] [SOURCE: /private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:24]",
+      "addedAtIteration": 4,
+      "sources": [
+        ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:3280-3318,3416-3519,6058-6264",
+        ".skilled/skills/system-deep-loop/runtime/scripts/fanout-pool.cjs:575-642",
+        ".skilled/skills/system-deep-loop/runtime/scripts/fanout-merge.cjs:1118-1155",
+        ".skilled/skills/system-deep-loop/runtime/tests/unit/fanout-run.vitest.ts:7903-7921",
+        "/private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:24,65",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/deep-review-state.jsonl:13,15",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T030819Z/lineages/ocgo-2/review-report.md:3-5"
+      ]
+    },
+    {
+      "id": "finding-5-4-the-five-proposals-also-leave-archive-growth-without-a-policy-on-restart-the-wor",
+      "text": "The five proposals also leave archive growth without a policy. On restart, the workflow moves every packet child except the lock into the archive. The audited archive reached 7.7 GB, with about 74 MB of containment data per lineage. Keep the reports and registry alongside the state record, then set a retention window for bulky baselines after the review's evidence is no longer needed. Removing baselines too early would weaken later replay and audit work. [SOURCE: .skilled/commands/deep/assets/deep-review.yaml:691-698] [SOURCE: /private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:26-30,67-68]",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/system-deep-loop/deep-review/SKILL.md:141-152",
+        ".skilled/skills/sk-code/sk-code-review/references/review-core.md:39-56",
+        ".skilled/skills/system-deep-loop/deep-review/assets/prompt-pack-iteration.md.tmpl:32,55-57,75-79",
+        ".skilled/commands/deep/assets/deep-review.yaml:691-698,2074-2083,2150-2162",
+        ".skilled/skills/system-deep-loop/runtime/scripts/fanout-merge.cjs:332-360,505-516",
+        ".skilled/skills/system-deep-loop/deep-review/references/state/state-reducer-registry.md:68-83",
+        "/private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:19,26-30,49-55,66-68",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/implementation-summary.md:295-334",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/acceptance-criteria.md:59",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T055901Z/deep-review-findings-registry.json"
+      ]
+    },
+    {
+      "id": "finding-5-3-the-five-proposals-still-leave-duplicate-aggregation-exposed-the-current-synthes",
+      "text": "The five proposals still leave duplicate aggregation exposed. The current synthesis contract computes a content hash and falls back to file plus normalized title. The fanout merge's near-duplicate option defaults off, and the deep-review caller does not pass it. The audit's round fourteen had four identical AC-003 rows because their content hashes were null. This is partial coverage, not a reliable count for a cross-generation stall rule. Make stable content identity available before the P1 trend is calculated, then preserve separate findings when their locations or claims differ. A too-broad text match could collapse distinct bugs. [SOURCE: .skilled/commands/deep/assets/deep-review.yaml:2074-2083,2150-2162] [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-merge.cjs:332-360,505-516] [SOURCE: .skilled/skills/system-deep-loop/deep-review/references/state/state-reducer-registry.md:68-83] [SOURCE: /private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:49-55]",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/system-deep-loop/deep-review/SKILL.md:141-152",
+        ".skilled/skills/sk-code/sk-code-review/references/review-core.md:39-56",
+        ".skilled/skills/system-deep-loop/deep-review/assets/prompt-pack-iteration.md.tmpl:32,55-57,75-79",
+        ".skilled/commands/deep/assets/deep-review.yaml:691-698,2074-2083,2150-2162",
+        ".skilled/skills/system-deep-loop/runtime/scripts/fanout-merge.cjs:332-360,505-516",
+        ".skilled/skills/system-deep-loop/deep-review/references/state/state-reducer-registry.md:68-83",
+        "/private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:19,26-30,49-55,66-68",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/implementation-summary.md:295-334",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/acceptance-criteria.md:59",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T055901Z/deep-review-findings-registry.json"
+      ]
+    },
+    {
+      "id": "finding-5-2-the-proposed-rule-would-likely-lower-some-prose-only-p1-counts-but-the-evidence-",
+      "text": "The proposed rule would likely lower some prose-only P1 counts, but the evidence does not show that it would have made AC-006 pass. Round twenty-four ended with three P1 findings. Two concern observable UI states: the user guide's send-in-flight caption and a screen reference's caption threshold. The third is two changed files missing from review scope. The first two describe observable UI states. Under a broad reading of the exception, they remain P1 when reviewers verify them by running the app. The scope omission also remains P1. The summary records those issues as fixed after that round, while AC-006 remains unmet pending a qualifying post-fix merge. No alternate-severity replay establishes that the rule alone would change the final outcome. [SOURCE: file:///Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/implementation-summary.md] [SOURCE: file:///Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/acceptance-criteria.md]",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/system-deep-loop/deep-review/SKILL.md:141-152",
+        ".skilled/skills/sk-code/sk-code-review/references/review-core.md:39-56",
+        ".skilled/skills/system-deep-loop/deep-review/assets/prompt-pack-iteration.md.tmpl:32,55-57,75-79",
+        ".skilled/commands/deep/assets/deep-review.yaml:691-698,2074-2083,2150-2162",
+        ".skilled/skills/system-deep-loop/runtime/scripts/fanout-merge.cjs:332-360,505-516",
+        ".skilled/skills/system-deep-loop/deep-review/references/state/state-reducer-registry.md:68-83",
+        "/private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:19,26-30,49-55,66-68",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/implementation-summary.md:295-334",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/acceptance-criteria.md:59",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T055901Z/deep-review-findings-registry.json"
+      ]
+    },
+    {
+      "id": "finding-5-1-the-severity-rule-is-feasible-and-mostly-matches-current-policy-but-it-needs-a-s",
+      "text": "The severity rule is feasible and mostly matches current policy, but it needs a sharper boundary. Deep-review already assigns documentation gaps to P2, while sk-code-review assigns documentation polish to P2 and spec mismatches to P1. The shared contract also treats a failed documented promise as a correctness issue when the code says it rejects an input class. Keep generic descriptive drift at P2. Keep a documented step or accepted contract at P1. Also keep a testable expected result at P1 when a real caller or reviewer will act on it. The rule should live in review-core.md, with the deep-review table and iteration prompt kept in sync. The risk is that a broad exception keeps every user-facing description at P1, while a narrow command-only exception hides wrong guidance and expected UI behavior. Verdict for Fix 5: ADAPT, confidence 0.83. [SOURCE: .skilled/skills/system-deep-loop/deep-review/SKILL.md:141-152] [SOURCE: .skilled/skills/sk-code/sk-code-review/references/review-core.md:39-56] [SOURCE: .skilled/skills/system-deep-loop/deep-review/assets/prompt-pack-iteration.md.tmpl:32,55-57,75-79]",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/system-deep-loop/deep-review/SKILL.md:141-152",
+        ".skilled/skills/sk-code/sk-code-review/references/review-core.md:39-56",
+        ".skilled/skills/system-deep-loop/deep-review/assets/prompt-pack-iteration.md.tmpl:32,55-57,75-79",
+        ".skilled/commands/deep/assets/deep-review.yaml:691-698,2074-2083,2150-2162",
+        ".skilled/skills/system-deep-loop/runtime/scripts/fanout-merge.cjs:332-360,505-516",
+        ".skilled/skills/system-deep-loop/deep-review/references/state/state-reducer-registry.md:68-83",
+        "/private/tmp/claude-501/s/108652585039/scratchpad/review-loop-audit.md:19,26-30,49-55,66-68",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/implementation-summary.md:295-334",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/acceptance-criteria.md:59",
+        "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/review-archive/20261209T055901Z/deep-review-findings-registry.json"
+      ]
+    }
+  ],
+  "ruledOutDirections": [
+    {
+      "id": "ruled-out-4369ea1a7bdf",
+      "text": "Treating maxIterations as the generation cap. It limits iterations inside one generation.",
+      "contentHash": "4369ea1a7bdf",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-a40012d89698",
+      "text": "Using --restart alone as the re-review controller. It increments the generation but does not repeat the workflow or impose a cross-generation cap.",
+      "contentHash": "a40012d89698",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-73e4d06620eb",
+      "text": "None. The linter's existing advisory behavior is a real implementation boundary, not a failed research source.",
+      "contentHash": "73e4d06620eb",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-6a6824c18128",
+      "text": "Treating a per-lineage `maxIterations` value as the cap on repeated review generations.",
+      "contentHash": "6a6824c18128",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-8f41776a4e6f",
+      "text": "Recursive enumeration of every archived lineage artifact was too noisy to inspect. Direct scope snapshots and selected summary sections supplied usable evidence.",
+      "contentHash": "8f41776a4e6f",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-5dee166e3d3e",
+      "text": "Treating any process kill as success. The current runner correctly fails generic signal kills and incomplete closeout; only an internally requested reap after validated completion should bypass that failure classification. [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:6093-6118,6239-6264]",
+      "contentHash": "5dee166e3d3e",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-bf27df85e36f",
+      "text": "Using a stall warning, missing stdout or an idle queue as evidence that a lineage is complete. These signals do not prove synthesis or report integrity. [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs:3280-3318] [SOURCE: .skilled/skills/system-deep-loop/runtime/scripts/fanout-pool.cjs:587-642]",
+      "contentHash": "bf27df85e36f",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-f8bb8dd8e15f",
+      "text": "A blanket downgrade for every incorrect sentence. The final round includes observable UI expectations and a review-scope omission, which can still affect a real user or the correctness of the review. [SOURCE: file:///Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign/specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/implementation-summary.md]",
+      "contentHash": "f8bb8dd8e15f",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-397251b88ff3",
+      "text": "The first severity search used guessed paths that did not exist. The prompt template named the actual review-core path, which supplied the shared contract. [SOURCE: .skilled/skills/system-deep-loop/deep-review/assets/prompt-pack-iteration.md.tmpl:32]",
+      "contentHash": "397251b88ff3",
+      "addedAtIteration": 5
+    }
+  ],
+  "rejectedPatterns": [],
+  "rejectedPatternIndex": {
+    "maxEntries": 100,
+    "fuzzyThreshold": 0.85,
+    "entries": []
+  },
+  "rejectedPatternWarnings": [],
+  "suppressedCandidates": [],
+  "minIdeaObservations": 2,
+  "observedIdeas": [],
+  "promotedIdeas": [],
+  "suppressedIdeas": [],
+  "blockedStopHistory": [],
+  "graphConvergenceScore": 0,
+  "graphDecision": null,
+  "graphBlockers": [],
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": "",
+    "activePivotId": null,
+    "activeSourceIteration": null
+  },
+  "metrics": {
+    "iterationsCompleted": 5,
+    "openQuestions": 0,
+    "resolvedQuestions": 5,
+    "carriedForwardOpenQuestions": 1,
+    "keyFindings": 26,
+    "sourceFindings": 26,
+    "rejectedPatterns": 0,
+    "suppressedCandidates": 0,
+    "observedIdeas": 0,
+    "promotedIdeas": 0,
+    "suppressedIdeas": 0,
+    "convergenceScore": 0.75,
+    "coverageBySources": {
+      "code": 70,
+      "other": 11
+    },
+    "completedPivots": 0,
+    "failedPivots": 0,
+    "pivotOverrides": 0
+  },
+  "corruptionWarnings": [],
+  "inboxPath": "/Users/michelkerkmeester/worktrees/public/549-system-skilled-bots-integration/specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/research/inbox.jsonl",
+  "inboxWarnings": [],
+  "status": "COMPLETE",
+  "advisoryEvents": [],
+  "strategyWarnings": []
+}

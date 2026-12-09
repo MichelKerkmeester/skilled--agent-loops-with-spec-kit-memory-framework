@@ -140,7 +140,7 @@ export type { ConsumedLogRow, OperatorDecisionEntry, DecisionRecordWriteResult }
 
 // A hand-written decision record already holds answers the queue captured, so the
 // matcher proves the queue against it and the CLI consumes the row ids it finds.
-export { matchRecords, normalize, parseDecisionTables, summaryLine } from '../lib/continuity/decision-table-matcher.js';
+export { matchRecords, normalize, parseDecisionTables, parseSourceKeys, summaryLine } from '../lib/continuity/decision-table-matcher.js';
 export type { ConsumedDecisionRow, DecisionMatchResult, DecisionQueueRecord } from '../lib/continuity/decision-table-matcher.js';
 
 // The drift gate flag is read by the CLI's validation entry point through the public surface.

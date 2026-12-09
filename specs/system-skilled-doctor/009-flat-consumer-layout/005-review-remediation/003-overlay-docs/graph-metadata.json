@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/003-overlay-docs",
+  "spec_folder": "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/003-overlay-docs",
+  "parent_id": "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "overlay docs",
+      "phase 3 overlay docs",
+      "guard pre-commit entry points docs",
+      "overlay docs plan",
+      "overlay docs tasks",
+      "overlay docs implementation summary"
+    ],
+    "key_topics": [
+      "overlay",
+      "docs",
+      "phase",
+      "guard",
+      "pre-commit",
+      "entry",
+      "points",
+      "plan",
+      "tasks",
+      "implementation",
+      "summary",
+      "engine"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      ".skilled/commands/doctor/overlay.md",
+      ".skilled/commands/doctor/scripts/tests/doctor-overlay-contract.test.cjs",
+      ".skilled/skills/system-skilled-doctor/README.md",
+      ".skilled/skills/system-skilled-doctor/references/overlays.md",
+      ".skilled/commands/doctor/scripts/overlay-engine.cjs",
+      "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/implementation-summary.md",
+      "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/graph-metadata.json",
+      "scratch/suite-baseline.txt",
+      "scratch/quality-gate.txt",
+      "scratch/suite-final.txt"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "overlay.md",
+        "kind": "doc",
+        "path": ".skilled/commands/doctor/overlay.md",
+        "source": "derived"
+      },
+      {
+        "name": "doctor-overlay-contract.test.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/tests/doctor-overlay-contract.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-doctor/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "overlays.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-doctor/references/overlays.md",
+        "source": "derived"
+      },
+      {
+        "name": "overlay-engine.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/overlay-engine.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "graph-metadata.json",
+        "kind": "config",
+        "path": "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/graph-metadata.json",
+        "source": "derived"
+      },
+      {
+        "name": "suite-baseline.txt",
+        "kind": "file",
+        "path": "scratch/suite-baseline.txt",
+        "source": "derived"
+      },
+      {
+        "name": "quality-gate.txt",
+        "kind": "file",
+        "path": "scratch/quality-gate.txt",
+        "source": "derived"
+      },
+      {
+        "name": "suite-final.txt",
+        "kind": "file",
+        "path": "scratch/suite-final.txt",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Three",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Doc",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The engine's `--guard <path>` and `pre-commit` entry points, its only write-time gate, are named in `references/overlays.md` alone",
+    "created_at": "2026-12-08T19:04:58Z",
+    "last_save_at": "2026-12-08T20:42:14.751Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:a868558e9659dca6fc7b675b65bc95349d8036bb9c2fbacd864942ef1fa98d46",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "a6ca4190e045ec54511b54ff62fab3ed51db2c7734578a25cf5715b3f864d6bd",
+      "plan.md": "834de3db084765824c78ec855e22d2efa293c2bd5ab5f65d5b1426413d6b7a4e",
+      "tasks.md": "2f4b36e7b6c5247c4e5398681fe301063aed2e197f60de7ca1c23326fbaa0229",
+      "implementation-summary.md": "f9db8465628ee634ec7efdd5f83c0fae3c0631c8b3291cc988f38ef7b0b59a14"
+    },
+    "last_active_at": null
+  }
+}

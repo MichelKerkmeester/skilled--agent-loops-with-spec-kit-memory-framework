@@ -1,0 +1,32 @@
+## Review Iteration 8 Complete
+
+BINDING: target=.skilled/commands/doctor/scripts/overlay-engine.cjs
+BINDING: maxIterations=10
+BINDING: convergence=0.1
+BINDING: mode=review
+BINDING: dimensions=correctness,security,traceability,maintainability
+BINDING: specFolder=specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation
+
+**Focus:** maintainability re-entry over the strict-write and drift-audit region (`overlay-engine.cjs:7852-8537`), plus the blocked carry-forward the run has held since iteration 6.
+
+**Findings: 2 total — P0=0, P1=0, P2=2**
+1. `R8-P2-001` — the doc contract for `auditVendoredTree` is stranded above `unownedVendoredJudge`, so the helper carries two JSDoc blocks and the audited function none. Counted: exactly one such stacking in 9,487 lines. The lost line is load-bearing — `isAvailable: false` is what makes `status` print `AUDIT skipped` at `:5732`.
+2. `R8-P2-002` — `pre-commit` prints `apply --adopt` as the remedy for an env-named vendored path (`:8813`), and `adopt` refuses exactly that class via `isRefusedAdoptName`/`isEnvName` (`:8057`, `:8181`). The audit judge at `:8440` exempts the class while the pre-commit filter at `:8324` does not — the printed remedy is a command the engine guarantees to reject.
+
+**newFindingsRatio:** 0.057 (2 weighted new against 35 accumulated; three hypotheses ruled out in the same region)
+
+**Dimensions:** maintainability re-entered; all four configured dimensions complete (correctness 1/5, traceability 2/7, security 3/6, maintainability 4/8). No traceability protocol run — `results: []` recorded rather than a pending row.
+
+**Blocked carry-forward cleared.** `:8440` and `:8978` are read: neither is a guard caller. `:8440` is the `!isEnvName` member of `unownedVendoredJudge`, `:8978` is `copyForBackup`'s `isProtectedReadPath` skip. Reading them is what surfaced finding 2. Required evidence also re-confirmed: the capture literal at `:6179-6185` still passes five fields, so `R1-P1-001` and `R6-P1-001` stay live.
+
+**Edge cases:** the dispatch's verdict mapping ("findings this iteration") would give PASS; the agent contract's ACTIVE mapping over five unresolved P1s gives CONDITIONAL, which is emitted, consistent with iterations 5-7. One constraint disclosure: `/tmp/iter-008-record.json` was created for the gateway and removed with `rm -f` after the receipt — the banned-`rm` list and the FINAL-STATE temp-cleanup rule conflicted; the path was agent scratch outside the repo, and this is recorded in the delta and strategy §16 because the iteration file is write-once.
+
+**Integration evidence:** `--guard` → `commandGuard` (`:9430`), refusal via `strictWriteRefusal` (`:6339`), no env-name exemption; `pre-commit` → `commandPreCommit` (`:9433`), dead-end remedy at `:8813`.
+
+**Files written:** `review/iterations/iteration-008.md`; `review/deltas/iter-008.jsonl` (8 lines, first = canonical record); strategy in-place updates (§7, §8, §9, §10, §11, §12, §15, §16); gateway receipt `sequence 21`, `projectionRefreshed: true`, exit 0. State log now holds 8 iteration records for iterations 1-8. No review target, config, registry or reducer output modified.
+
+**Recommended next focus:** name the remediation packet for 5 active P1 and 9 P2 rows — `R1-P1-001` and `R6-P1-001` share one fix at `:6179-6185`, and both new P2s are one-line edits in that same region.
+
+**Status:** complete
+
+Review verdict: CONDITIONAL

@@ -456,7 +456,7 @@ workflow:
 
   step_3_specification:
     purpose: Create comprehensive feature specification
-    activities: [Verify the spec folder exists and never create it in this step, "Estimate complexity and select doc level (L1:<100 LOC, L2:100-499, L3:>=500)", Load and fill spec.md, Generate functional requirements, Define success criteria, "Run the restraint pass on Scope and Files to Change: for each new file, module, option, layer or dependency name what fails today without it (.skilled/repo-rules/prevent-overengineering.md section 2)"]
+    activities: [Verify the spec folder exists and never create it in this step, "Estimate complexity and select doc level (L1:<100 LOC, L2:100-499, L3:>=500)", Load and fill spec.md, Generate functional requirements, Define success criteria, "Run the restraint pass on Scope and Files to Change: for each new file, module, option, layer or dependency name what fails today without it (.skilled/skills/sk-code/shared/references/universal/prevent-overengineering.md section 3)"]
     outputs: [spec.md]
     template: .skilled/skills/system-spec-kit/templates/core/spec.md.tmpl
     template_prompt_contract:

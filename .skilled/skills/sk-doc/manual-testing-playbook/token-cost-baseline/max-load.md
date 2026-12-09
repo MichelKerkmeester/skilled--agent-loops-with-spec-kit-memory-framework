@@ -97,6 +97,7 @@ expected_resources:
   - sk-create-skill/references/README.md
   - sk-create-skill/references/parent-skill/parent-hub-router-schema.md
   - sk-create-skill/references/parent-skill/parent-skills-nested-packets.md
+  - sk-create-skill/references/parent-skill/skill-hub-routing.md
   - sk-create-skill/references/shared/common-pitfalls.md
   - sk-create-skill/references/shared/overview.md
   - sk-create-skill/references/shared/validation-and-packaging.md
@@ -115,7 +116,6 @@ expected_resources:
   - sk-create-frontmatter/references/README.md
   - sk-create-frontmatter/references/frontmatter-versioning.md
   - sk-create-repo-rule/assets/repo-rule-template.md
-  - sk-create-repo-rule/assets/repo-rules-router-template.md
   - sk-create-repo-rule/references/README.md
   - sk-create-repo-rule/references/agents-md-integration.md
   - sk-create-repo-rule/references/creation-standards.md
@@ -299,8 +299,6 @@ expected_leaf_resources:
   - workflow_mode: sk-create-repo-rule
     leaf_resource_id: assets/repo-rule-template.md
   - workflow_mode: sk-create-repo-rule
-    leaf_resource_id: assets/repo-rules-router-template.md
-  - workflow_mode: sk-create-repo-rule
     leaf_resource_id: references/README.md
   - workflow_mode: sk-create-repo-rule
     leaf_resource_id: references/agents-md-integration.md
@@ -376,6 +374,8 @@ expected_leaf_resources:
     leaf_resource_id: references/parent-skill/parent-hub-router-schema.md
   - workflow_mode: sk-create-skill-parent
     leaf_resource_id: references/parent-skill/parent-skills-nested-packets.md
+  - workflow_mode: sk-create-skill-parent
+    leaf_resource_id: references/parent-skill/skill-hub-routing.md
   - workflow_mode: sk-create-with-human-voice
     leaf_resource_id: assets/voice-report-template.md
   - workflow_mode: sk-create-with-human-voice

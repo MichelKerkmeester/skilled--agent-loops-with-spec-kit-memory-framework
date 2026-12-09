@@ -6,7 +6,7 @@ trigger_phrases:
   - "sk-git routing"
 importance_tier: normal
 contextType: general
-version: 1.0.2.0
+version: 1.0.3.0
 router_state: active
 skill_pointer: SKILL.md
 ---
@@ -36,7 +36,7 @@ selects it.
 
 - **WORKSPACE_SETUP** — "worktree / create worktree / numbered worktree / restructure worktrees / workspace / parallel work" requests load `references/worktree-workflows.md` and `assets/worktree-checklist.md`. The near-miss phrasings "dirty workspace", "unclean" and "mixed changes" add weight to this intent without firing it alone.
 - **COMMIT** — "commit / staged / message / conventional commit" requests load `references/commit-workflows.md` and `assets/commit-message-template.md`. "half-staged", "boundary" and "split commit" add weight to the same intent.
-- **FINISH** — "finish / merge / pr / pull request / integrate" requests load `references/finish-workflows.md`, `assets/pr-template.md` and `references/github-mcp-integration.md`, the last one because a PR is opened across providers. "ship", "hotfix", "trunk" and "minimal risk" add weight.
+- **FINISH** — "finish / merge / pr / pull request / integrate" requests load `references/finish-workflows.md`, `assets/pr-template.md`, `references/github-mcp-integration.md`, because a PR is opened across providers, and `references/blast-radius.md`, because a merge, push or release cannot be taken back without a named rollback. "ship", "hotfix", "trunk" and "minimal risk" add weight.
 - **GITKRAKEN_MCP** — "gitkraken / gitlens / launchpad / commit composer / cross-platform pr / multi-provider issue / gitlens start review / gitlens start work" requests load `references/gitkraken-mcp-integration.md` on top of the always-loaded quick reference and nothing further, so the GUI and MCP path stays separate from the CLI flows.
 - **SHARED_PATTERNS** — "convention / pattern / reference / branch naming" requests load `references/shared-patterns.md`, and every request that scores near zero loads it too, then adds the disambiguation checklist rather than defaulting to a family.
 
@@ -93,7 +93,7 @@ UNKNOWN_FALLBACK_CHECKLIST = [
 RESOURCE_MAP = {
     "WORKSPACE_SETUP": ["references/worktree-workflows.md", "assets/worktree-checklist.md"],
     "COMMIT": ["references/commit-workflows.md", "assets/commit-message-template.md"],
-    "FINISH": ["references/finish-workflows.md", "assets/pr-template.md", "references/github-mcp-integration.md"],
+    "FINISH": ["references/finish-workflows.md", "assets/pr-template.md", "references/github-mcp-integration.md", "references/blast-radius.md"],
     "GITKRAKEN_MCP": ["references/gitkraken-mcp-integration.md"],
     "SHARED_PATTERNS": ["references/shared-patterns.md"],
 }

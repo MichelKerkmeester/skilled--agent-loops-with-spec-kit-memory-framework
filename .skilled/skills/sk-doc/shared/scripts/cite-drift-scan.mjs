@@ -397,7 +397,7 @@ export function resolveCitation(citation, { tracked, repoRoot, skillRoot = null,
     }
   }
 
-  // 'REPO RULES.md:2' names one file, so a non-empty lead tries every suffix
+  // 'RELEASE NOTES.md:2' names one file, so a non-empty lead tries every suffix
   // of its words joined to the target, longest first, at the same bases.
   if (typeof citation.lead === 'string' && citation.lead !== '') {
     const leadWords = citation.lead.split(' ');

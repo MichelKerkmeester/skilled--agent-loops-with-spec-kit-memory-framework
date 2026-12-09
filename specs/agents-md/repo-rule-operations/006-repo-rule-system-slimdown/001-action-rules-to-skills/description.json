@@ -1,0 +1,19 @@
+{
+  "specFolder": "agents-md/repo-rule-operations/006-repo-rule-system-slimdown/001-action-rules-to-skills",
+  "description": "Phase 1: action-rules-to-skills",
+  "keywords": [
+    "phase",
+    "action-rules-to-skills"
+  ],
+  "lastUpdated": "2026-12-09T08:18:05.852Z",
+  "specId": "002",
+  "folderSlug": "action-rules-to-skills",
+  "parentChain": [
+    "agents-md",
+    "repo-rule-operations",
+    "006-repo-rule-system-slimdown"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

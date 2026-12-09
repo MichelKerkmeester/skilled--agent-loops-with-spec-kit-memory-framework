@@ -223,15 +223,15 @@ describe('SOURCE_TAGS helper', () => {
   it('resolves a tracked file whose name has a space, end to end', () => {
     const root = makeRepo();
     write(root, {
-      'REPO RULES.md': Array.from({ length: 100 }, (_, i) => `rule ${i + 1}`).join('\n') + '\n',
+      'RELEASE NOTES.md': Array.from({ length: 100 }, (_, i) => `note ${i + 1}`).join('\n') + '\n',
       'README.md': 'one\ntwo\nthree\n',
     });
     git(root, 'add', '-A');
-    git(root, 'commit', '-q', '-m', 'rules');
+    git(root, 'commit', '-q', '-m', 'notes');
     write(root, {
       [`${PACKET}/research/research.md`]: [
-        'Whole path [SOURCE: REPO RULES.md:88].',
-        'Split pieces [SOURCE: `README.md:1`; `REPO RULES.md:90`].',
+        'Whole path [SOURCE: RELEASE NOTES.md:88].',
+        'Split pieces [SOURCE: `README.md:1`; `RELEASE NOTES.md:90`].',
       ].join('\n'),
     });
     const lines = helper(root);
@@ -241,27 +241,27 @@ describe('SOURCE_TAGS helper', () => {
   });
 
   it('reads a spaced path whole by lending the match its lead words', () => {
-    const found = sourceTagCitations('[SOURCE: REPO RULES.md:88]', 'd.md');
+    const found = sourceTagCitations('[SOURCE: RELEASE NOTES.md:88]', 'd.md');
     expect(found).toHaveLength(1);
-    expect(found[0].target).toBe('RULES.md');
-    expect(found[0].lead).toBe('REPO');
+    expect(found[0].target).toBe('NOTES.md');
+    expect(found[0].lead).toBe('RELEASE');
     expect(found[0].targetLine).toBe(88);
   });
 
   it('splits a tag on commas and keeps each citation its own lead', () => {
-    const found = sourceTagCitations('[SOURCE: a.md:1, REPO RULES.md:88]', 'd.md');
+    const found = sourceTagCitations('[SOURCE: a.md:1, RELEASE NOTES.md:88]', 'd.md');
     expect(found).toHaveLength(2);
     expect(found[0].target).toBe('a.md');
     expect(found[0].lead).toBe('');
-    expect(found[1].target).toBe('RULES.md');
-    expect(found[1].lead).toBe('REPO');
+    expect(found[1].target).toBe('NOTES.md');
+    expect(found[1].lead).toBe('RELEASE');
   });
 
   it('splits a tag on semicolons and strips a backtick from each lead', () => {
-    const found = sourceTagCitations('[SOURCE: `README.md:20-30`; `REPO RULES.md:36-50`]', 'd.md');
+    const found = sourceTagCitations('[SOURCE: `README.md:20-30`; `RELEASE NOTES.md:36-50`]', 'd.md');
     expect(found).toHaveLength(2);
-    expect(found[1].target).toBe('RULES.md');
-    expect(found[1].lead).toBe('REPO');
+    expect(found[1].target).toBe('NOTES.md');
+    expect(found[1].lead).toBe('RELEASE');
   });
 
   it('yields nothing when a tag holds a URL or prose but no path:line', () => {

@@ -1,0 +1,1743 @@
+{
+  "sessionId": "2026-12-08T17:29:46.897Z",
+  "parentSessionId": null,
+  "generation": 1,
+  "lineageMode": "new",
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "maxIterationsReached",
+    "totalIterations": 10,
+    "timestamp": "2026-12-08T18:47:25.881Z"
+  },
+  "status": "COMPLETE",
+  "openFindings": [
+    {
+      "findingId": "R1-P1-001",
+      "severity": "P1",
+      "title": "capture writes state without the recorded setKeyOnItem keys",
+      "file": ".skilled/commands/doctor/scripts/overlay-engine.cjs",
+      "line": 6179,
+      "description": "",
+      "findingClass": "cross-consumer",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P1-002",
+      "severity": "P1",
+      "title": "capture token guard matches ancestor path segments",
+      "file": ".skilled/commands/doctor/scripts/overlay-engine.cjs",
+      "line": 4373,
+      "description": "",
+      "findingClass": "class-of-bug",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R2-REFINE-001",
+      "severity": "P1",
+      "title": "R1-P1-001 sharpened: the reference states the state-write and REGEN invariant capture breaks, and capture holds a live state object at the write",
+      "file": ".skilled/commands/doctor/scripts/overlay-engine.cjs",
+      "line": 6179,
+      "description": "",
+      "findingClass": "cross-consumer",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": "R1-P1-001",
+      "dimension": "traceability",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R6-P1-001",
+      "severity": "P1",
+      "title": "A capture clears the pending-regeneration record, turning a documented status failure into a silent pass",
+      "file": ".skilled/commands/doctor/scripts/overlay-engine.cjs",
+      "line": 6179,
+      "description": "",
+      "findingClass": "documented-contract-breach",
+      "deltaStatus": null,
+      "scopeProof": "declared review target; entry point is apply --capture at overlay-engine.cjs:6195, documented at .skilled/commands/doctor/overlay.md:68",
+      "affectedSurfaceHints": [
+        "captureUnderLock state literal 6179-6185",
+        "writeStateIfChanged 988-1016",
+        "loadState.regeneratePending 974",
+        "classifyStatus REGEN and isInSync 5650-5654, 5692",
+        "apply regenerate gate 5920-5926"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 6,
+      "lastSeen": 6,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 6,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P2-001",
+      "severity": "P2",
+      "title": "containment checks case-sensitive while naming folds case",
+      "file": ".skilled/commands/doctor/scripts/overlay-engine.cjs",
+      "line": 322,
+      "description": "",
+      "findingClass": "instance-only",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P2-002",
+      "severity": "P2",
+      "title": "loadState key validation only on the files map",
+      "file": ".skilled/commands/doctor/scripts/overlay-engine.cjs",
+      "line": 950,
+      "description": "",
+      "findingClass": "class-of-bug",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R2-P2-001",
+      "severity": "P2",
+      "title": "The packet's disclosure claim for the recheck run is short by two items: eight needs-review findings reported, six named",
+      "file": "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/implementation-summary.md",
+      "line": 109,
+      "description": "",
+      "findingClass": "documentation-gap",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R3-P2-001",
+      "severity": "P2",
+      "title": "protectedPaths validation accepts a backslash path and a null byte that its sibling relative-path validator refuses",
+      "file": ".skilled/commands/doctor/scripts/overlay-engine.cjs",
+      "line": 4319,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 3,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 3,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R4-P2-001",
+      "severity": "P2",
+      "title": "one secret-name rule is re-derived at five sites, and the third acceptance criterion (adopt extension allowlist) is neither exported nor pinned by the shared guard table",
+      "file": ".skilled/commands/doctor/scripts/overlay-engine.cjs",
+      "line": 4340,
+      "description": "",
+      "findingClass": "class-of-bug",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "maintainability",
+      "firstSeen": 4,
+      "lastSeen": 4,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 4,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "maintainability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R5-P2-001",
+      "severity": "P2",
+      "title": "base-copy marked-section destination classified live-edited when pinnedSha256 is absent; the recommended capture aborts on a raw throw",
+      "file": ".skilled/commands/doctor/scripts/overlay-engine.cjs",
+      "line": 3023,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 5,
+      "lastSeen": 5,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 5,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R7-P2-001",
+      "severity": "P2",
+      "title": "engine hook entry points unnamed in every routing surface",
+      "file": ".skilled/commands/doctor/overlay.md",
+      "line": 64,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 7,
+      "lastSeen": 7,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 7,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R8-P2-001",
+      "severity": "P2",
+      "title": "The doc contract for auditVendoredTree is stranded above unownedVendoredJudge, so the audited function is undocumented and the helper is documented twice",
+      "file": ".skilled/commands/doctor/scripts/overlay-engine.cjs",
+      "line": 8416,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 8,
+      "lastSeen": 8,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 8,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R8-P2-002",
+      "severity": "P2",
+      "title": "pre-commit prints apply --adopt as the remedy for an env-named vendored path, and adopt refuses exactly that name class",
+      "file": ".skilled/commands/doctor/scripts/overlay-engine.cjs",
+      "line": 8323,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 8,
+      "lastSeen": 8,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 8,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    }
+  ],
+  "resolvedFindings": [
+    {
+      "findingId": "R2-P1-001",
+      "severity": "P1",
+      "title": "The checklist's T011 evidence does not reproduce: the cited comment-hygiene check aborts on its own parse error and cannot exit 0 for any file",
+      "file": ".skilled/skills/sk-code/sk-code-quality/scripts/check-comment-hygiene.sh",
+      "line": 169,
+      "description": "",
+      "findingClass": "evidence-integrity",
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "resolved",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "resolution": "false_positive"
+    }
+  ],
+  "blockedStopHistory": [],
+  "terminalGates": null,
+  "persistentSameSeverity": [],
+  "severityChanged": [],
+  "repeatedFindings": [],
+  "dimensionCoverage": {
+    "correctness": true,
+    "security": true,
+    "traceability": true,
+    "maintainability": true
+  },
+  "findingsBySeverity": {
+    "P0": 0,
+    "P1": 4,
+    "P2": 9
+  },
+  "openFindingsCount": 13,
+  "resolvedFindingsCount": 1,
+  "convergenceScore": 1,
+  "graphConvergenceScore": 0,
+  "graphDecision": null,
+  "graphBlockers": [],
+  "graphSignals": {},
+  "candidateCoverage": {
+    "covered": [
+      "authz_gate_bypass",
+      "contract_divergence",
+      "destructive_write",
+      "documentation_gap",
+      "documented_contract_breach",
+      "error_handling",
+      "evidence_integrity",
+      "fail_open_gate",
+      "false_positive_finding",
+      "guard_class_mismatch",
+      "path_containment_escape",
+      "policy_drift",
+      "secret_file_exposure",
+      "state_roundtrip",
+      "state_transition",
+      "symlink_escape",
+      "untested_guard_criterion",
+      "validator_inconsistency"
+    ],
+    "ruledOut": [
+      "authz_gate_bypass",
+      "backup_completeness",
+      "command_injection",
+      "contract_divergence",
+      "destructive_prune",
+      "destructive_write",
+      "documentation_gap",
+      "duplicate_test_helper",
+      "false_positive_finding",
+      "glob_or_pattern_match",
+      "guard_class_mismatch",
+      "path_containment_escape",
+      "policy_drift",
+      "protected_path_bypass",
+      "race_condition",
+      "secret_file_exposure",
+      "state_roundtrip",
+      "state_transition",
+      "symlink_escape",
+      "untested_contract",
+      "wrong_remediation_class"
+    ],
+    "deferred": [],
+    "blocked": [],
+    "byBugClass": {
+      "state_roundtrip": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1,
+          6
+        ]
+      },
+      "guard_class_mismatch": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1,
+          3,
+          7
+        ]
+      },
+      "path_containment_escape": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1,
+          3,
+          6
+        ]
+      },
+      "race_condition": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "glob_or_pattern_match": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "destructive_prune": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1,
+          2
+        ]
+      },
+      "evidence_integrity": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "documentation_gap": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2,
+          7,
+          8
+        ]
+      },
+      "secret_file_exposure": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3
+        ]
+      },
+      "symlink_escape": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3
+        ]
+      },
+      "validator_inconsistency": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3
+        ]
+      },
+      "credential_in_adopted_source": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          3
+        ]
+      },
+      "policy_drift": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          4,
+          7,
+          8
+        ]
+      },
+      "untested_guard_criterion": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          4
+        ]
+      },
+      "duplicate_test_helper": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          4
+        ]
+      },
+      "state_transition": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5,
+          6,
+          9,
+          10
+        ]
+      },
+      "destructive_write": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5
+        ]
+      },
+      "error_handling": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5
+        ]
+      },
+      "protected_path_bypass": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          5
+        ]
+      },
+      "documented_contract_breach": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          6
+        ]
+      },
+      "fail_open_gate": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          6
+        ]
+      },
+      "backup_completeness": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          6
+        ]
+      },
+      "contract_divergence": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          8
+        ]
+      },
+      "false_positive_finding": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          9
+        ]
+      },
+      "untested_contract": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          9
+        ]
+      },
+      "wrong_remediation_class": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          9
+        ]
+      },
+      "authz_gate_bypass": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          10
+        ]
+      },
+      "command_injection": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          10
+        ]
+      }
+    }
+  },
+  "searchDebt": [],
+  "ruledOutCandidates": [
+    {
+      "iteration": 1,
+      "id": "SL-003",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "path_containment_escape",
+      "disposition": "ruled_out",
+      "rationale": "every unlink path is guarded by a parent containment assertion or a full relative-path validation",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:3567",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:3703",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:337"
+      ],
+      "reason": "verified by direct read of both the plan-time read and the write-time guard"
+    },
+    {
+      "iteration": 1,
+      "id": "SL-004",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "race_condition",
+      "disposition": "ruled_out",
+      "rationale": "the shared path is never deleted directly and a second taker cannot delete a freshly written marker",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:5142",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:5180"
+      ],
+      "reason": "verified by direct read; the takeover protocol is race-safe by construction"
+    },
+    {
+      "iteration": 1,
+      "id": "SL-005",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "glob_or_pattern_match",
+      "disposition": "ruled_out",
+      "rationale": "every metacharacter the literal branch can emit is escaped",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:7875"
+      ],
+      "reason": "verified by direct read of the escape class"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-203",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "destructive_prune",
+      "disposition": "ruled_out",
+      "rationale": "closes iteration 1 search debt SL-006 which had recorded the gate as absent",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:485",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:500",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:3477"
+      ],
+      "reason": "the gate is present and threaded, the unguarded removal only fires on a folder the plan's own deletes emptied, and no path creates a folder without content"
+    },
+    {
+      "iteration": 3,
+      "id": "SL-301",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "secret_file_exposure",
+      "disposition": "ruled_out",
+      "rationale": "all three capture routes are guarded and the read walk's own plan-time refusal backs them up",
+      "evidenceRefs": [
+        "overlay-engine.cjs:4373",
+        "overlay-engine.cjs:4341",
+        "overlay-engine.cjs:270",
+        "overlay-engine.cjs:6135",
+        "overlay-engine.cjs:6142",
+        "overlay-engine.cjs:6143",
+        ".skilled/commands/doctor/scripts/tests/overlay-engine-sync.test.cjs:406",
+        ".skilled/commands/doctor/scripts/tests/overlay-engine-fixes.test.cjs:558"
+      ],
+      "reason": "verified by direct read of the guard, the leaf test and the existing assertions"
+    },
+    {
+      "iteration": 3,
+      "id": "SL-302",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "symlink_escape",
+      "disposition": "ruled_out",
+      "rationale": "the plan for such an entry is already blocked, so analyze cannot yield the live-edited state capture requires",
+      "evidenceRefs": [
+        "overlay-engine.cjs:2679",
+        "overlay-engine.cjs:2685",
+        "overlay-engine.cjs:2689",
+        "overlay-engine.cjs:3435",
+        "overlay-engine.cjs:3436",
+        "overlay-engine.cjs:6150"
+      ],
+      "reason": "verified by direct read of the plan-time problem push and capture's state gate"
+    },
+    {
+      "iteration": 4,
+      "id": "SL-402",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/tests/overlay-engine-fixtures.cjs"
+      ],
+      "bugClass": "duplicate_test_helper",
+      "disposition": "ruled_out",
+      "rationale": "the copies are mechanical and carry no policy, so a change to them has no engine consequence",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/tests/overlay-engine-fixtures.cjs:26",
+        ".skilled/commands/doctor/scripts/tests/overlay-engine-fixtures.cjs:209"
+      ],
+      "reason": "verified by reading both ends of the file and the export list"
+    },
+    {
+      "iteration": 5,
+      "id": "SL-001",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "state_transition",
+      "disposition": "ruled_out",
+      "rationale": "composed output equals the live file after a capture, so the two writers' hashes coincide for this scope",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:3004",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:3014",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:2957"
+      ],
+      "reason": "verified by reading the composer's head/tail preservation"
+    },
+    {
+      "iteration": 5,
+      "id": "SL-003",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "destructive_write",
+      "disposition": "ruled_out",
+      "rationale": "the capture target is the fragment, not the base copy",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:6022"
+      ],
+      "reason": "verified by direct read of the record lookup"
+    },
+    {
+      "iteration": 5,
+      "id": "SL-004",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "protected_path_bypass",
+      "disposition": "ruled_out",
+      "rationale": "R1-P1-002 already covers the over-block; no new under-block exists",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:4374"
+      ],
+      "reason": "guard is a superset of the read guard"
+    },
+    {
+      "iteration": 6,
+      "id": "SL-604",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "backup_completeness",
+      "disposition": "ruled_out",
+      "rationale": "no silent gap",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:9282",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:9326",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:8976"
+      ],
+      "reason": "the skip is reported twice and covers exactly the paths the engine refuses to read"
+    },
+    {
+      "iteration": 6,
+      "id": "SL-605",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "state_roundtrip",
+      "disposition": "ruled_out",
+      "rationale": "no third field",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:974",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:6179"
+      ],
+      "reason": "the dropped field set is closed at two, both already filed"
+    },
+    {
+      "iteration": 6,
+      "id": "SL-606",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "state_transition",
+      "disposition": "ruled_out",
+      "rationale": "the hash is optional",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:2763",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:6524"
+      ],
+      "reason": "the downgrade trigger does not fire, so R5-P2-001 stays P2"
+    },
+    {
+      "iteration": 7,
+      "id": "SL-702",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/commands/doctor/overlay.md"
+      ],
+      "bugClass": "documentation_gap",
+      "disposition": "ruled_out",
+      "rationale": "dissolved in the same sweep that raised R7-P2-001",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/overlay.md:110"
+      ],
+      "reason": "documented as an internal workflow step run by the workflow itself with the same upstream, to and root values, so allowed_flags correctly omits it"
+    },
+    {
+      "iteration": 7,
+      "id": "SL-703",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/commands/doctor/_routes.yaml"
+      ],
+      "bugClass": "policy_drift",
+      "disposition": "ruled_out",
+      "rationale": "the invariant holds",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/_routes.yaml:650",
+        ".skilled/commands/doctor/_routes.yaml:672"
+      ],
+      "reason": "both flag sets match the declared engine surface for those targets with no cross-target leak"
+    },
+    {
+      "iteration": 7,
+      "id": "SL-704",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/commands/doctor/overlay.md"
+      ],
+      "bugClass": "guard_class_mismatch",
+      "disposition": "ruled_out",
+      "rationale": "no drift is possible where a second site does not exist",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/overlay.md:6"
+      ],
+      "reason": "the manifest never carries the field, so the frontmatter is the single binding site"
+    },
+    {
+      "iteration": 8,
+      "id": "SL-803",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "contract_divergence",
+      "disposition": "ruled_out",
+      "rationale": "arithmetic checked against the comment instead of asserted",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:7861",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:8435",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:8478"
+      ],
+      "reason": "the fourth consumer is a read-only audit, so the comment's three is correct"
+    },
+    {
+      "iteration": 8,
+      "id": "SL-804",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "policy_drift",
+      "disposition": "ruled_out",
+      "rationale": "a divergence without a reachable case is not a finding",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:7994",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:8324"
+      ],
+      "reason": "no case could be named inside the iteration budget"
+    },
+    {
+      "iteration": 8,
+      "id": "SL-805",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "documentation_gap",
+      "disposition": "ruled_out",
+      "rationale": "shape comparison settled it in one read",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:8423",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:8486"
+      ],
+      "reason": "one stranded block, not two live contracts"
+    },
+    {
+      "iteration": 9,
+      "id": "SL-001",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/skills/sk-code/sk-code-quality/scripts/check-comment-hygiene.sh",
+        "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/tasks.md:60"
+      ],
+      "bugClass": "false_positive_finding",
+      "disposition": "ruled_out",
+      "rationale": "Execution contradicted both halves of the finding; the exit 2 it anchored on is the documented all-skipped code at line 42.",
+      "evidenceRefs": [
+        ".skilled/skills/sk-code/sk-code-quality/scripts/check-comment-hygiene.sh:1",
+        "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/tasks.md:60",
+        ".skilled/skills/sk-code/sk-code-quality/scripts/quality-gate.cjs"
+      ],
+      "reason": "R2-P1-001 withdrawn: the checker runs under its declared interpreter and exits 0 on the exact inputs T011 names."
+    },
+    {
+      "iteration": 9,
+      "id": "SL-002",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:6179-6185"
+      ],
+      "bugClass": "state_transition",
+      "disposition": "ruled_out",
+      "rationale": "No new defect: the re-read re-confirms the two already-filed rows and shows the fix site is singular, so nothing separate is filed and iteration 6 closed third-dropped-field question stays closed.",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:998",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:1016",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:6179-6185"
+      ],
+      "reason": "Any separate case would be R1-P1-001 or R6-P1-001 restated; the literal field set is unchanged and the writer set is fully enumerated."
+    },
+    {
+      "iteration": 9,
+      "id": "SL-003",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/tests/overlay-engine-sync.test.cjs",
+        ".skilled/commands/doctor/scripts/tests/overlay-engine-ux.test.cjs"
+      ],
+      "bugClass": "untested_contract",
+      "disposition": "ruled_out",
+      "rationale": "Recorded as the owed evidence of R1-P1-001 and R6-P1-001 rather than as a separate P2, because one defect surface filed twice would inflate the packet.",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/tests/overlay-engine-sync.test.cjs:1647",
+        ".skilled/commands/doctor/scripts/tests/overlay-engine-sync.test.cjs:1530",
+        ".skilled/commands/doctor/scripts/tests/overlay-engine-ux.test.cjs:212",
+        ".skilled/commands/doctor/scripts/tests/overlay-engine-ux.test.cjs:220"
+      ],
+      "reason": "It is the missing evidence of two filed rows, not an independent defect."
+    },
+    {
+      "iteration": 9,
+      "id": "SL-004",
+      "dimension": "traceability",
+      "targetRefs": [
+        "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/tasks.md:60"
+      ],
+      "bugClass": "wrong_remediation_class",
+      "disposition": "ruled_out",
+      "rationale": "Neither class applies: there is no defect, so only the review own record changes.",
+      "evidenceRefs": [
+        "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/tasks.md:60",
+        ".skilled/skills/sk-code/sk-code-quality/scripts/check-comment-hygiene.sh:42"
+      ],
+      "reason": "A correct row and a working script leave no fix to classify."
+    },
+    {
+      "iteration": 10,
+      "id": "SL-001",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:4157-4161",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:4170",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:4227"
+      ],
+      "bugClass": "command_injection",
+      "disposition": "ruled_out",
+      "rationale": "Shell-free argv execution plus a documented project-local trust boundary; reporting either would report the design rather than a defect.",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:67",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:4157-4161",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:824",
+        ".skilled/skills/system-skilled-doctor/references/overlays.md:486"
+      ],
+      "reason": "runCommand splits argv before spawnSync with no shell option, and the manifest is a project-local authored file whose trust boundary the reference states"
+    },
+    {
+      "iteration": 10,
+      "id": "SL-004",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:4374"
+      ],
+      "bugClass": "authz_gate_bypass",
+      "disposition": "ruled_out",
+      "rationale": "The guard errs toward refusal; the row's defect is over-blocking only, as iteration 3 recorded, so no escalation candidate exists on this path",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:4371-4375"
+      ],
+      "reason": "isEnvName short-circuits to refusal before the token substring test, so the credential direction fails closed"
+    }
+  ],
+  "cleanSearchProof": [
+    {
+      "iteration": 1,
+      "id": "SL-003",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "path_containment_escape",
+      "disposition": "ruled_out",
+      "rationale": "every unlink path is guarded by a parent containment assertion or a full relative-path validation",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:3567",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:3703",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:337"
+      ],
+      "proof": "verified by direct read of both the plan-time read and the write-time guard"
+    },
+    {
+      "iteration": 1,
+      "id": "SL-004",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "race_condition",
+      "disposition": "ruled_out",
+      "rationale": "the shared path is never deleted directly and a second taker cannot delete a freshly written marker",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:5142",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:5180"
+      ],
+      "proof": "verified by direct read; the takeover protocol is race-safe by construction"
+    },
+    {
+      "iteration": 1,
+      "id": "SL-005",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "glob_or_pattern_match",
+      "disposition": "ruled_out",
+      "rationale": "every metacharacter the literal branch can emit is escaped",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:7875"
+      ],
+      "proof": "verified by direct read of the escape class"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-203",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "destructive_prune",
+      "disposition": "ruled_out",
+      "rationale": "closes iteration 1 search debt SL-006 which had recorded the gate as absent",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:485",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:500",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:3477"
+      ],
+      "proof": "the gate is present and threaded, the unguarded removal only fires on a folder the plan's own deletes emptied, and no path creates a folder without content"
+    },
+    {
+      "iteration": 3,
+      "id": "SL-301",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "secret_file_exposure",
+      "disposition": "ruled_out",
+      "rationale": "all three capture routes are guarded and the read walk's own plan-time refusal backs them up",
+      "evidenceRefs": [
+        "overlay-engine.cjs:4373",
+        "overlay-engine.cjs:4341",
+        "overlay-engine.cjs:270",
+        "overlay-engine.cjs:6135",
+        "overlay-engine.cjs:6142",
+        "overlay-engine.cjs:6143",
+        ".skilled/commands/doctor/scripts/tests/overlay-engine-sync.test.cjs:406",
+        ".skilled/commands/doctor/scripts/tests/overlay-engine-fixes.test.cjs:558"
+      ],
+      "proof": "verified by direct read of the guard, the leaf test and the existing assertions"
+    },
+    {
+      "iteration": 3,
+      "id": "SL-302",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "symlink_escape",
+      "disposition": "ruled_out",
+      "rationale": "the plan for such an entry is already blocked, so analyze cannot yield the live-edited state capture requires",
+      "evidenceRefs": [
+        "overlay-engine.cjs:2679",
+        "overlay-engine.cjs:2685",
+        "overlay-engine.cjs:2689",
+        "overlay-engine.cjs:3435",
+        "overlay-engine.cjs:3436",
+        "overlay-engine.cjs:6150"
+      ],
+      "proof": "verified by direct read of the plan-time problem push and capture's state gate"
+    },
+    {
+      "iteration": 4,
+      "id": "SL-402",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/tests/overlay-engine-fixtures.cjs"
+      ],
+      "bugClass": "duplicate_test_helper",
+      "disposition": "ruled_out",
+      "rationale": "the copies are mechanical and carry no policy, so a change to them has no engine consequence",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/tests/overlay-engine-fixtures.cjs:26",
+        ".skilled/commands/doctor/scripts/tests/overlay-engine-fixtures.cjs:209"
+      ],
+      "proof": "verified by reading both ends of the file and the export list"
+    },
+    {
+      "iteration": 5,
+      "id": "SL-001",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "state_transition",
+      "disposition": "ruled_out",
+      "rationale": "composed output equals the live file after a capture, so the two writers' hashes coincide for this scope",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:3004",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:3014",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:2957"
+      ],
+      "proof": "verified by reading the composer's head/tail preservation"
+    },
+    {
+      "iteration": 5,
+      "id": "SL-003",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "destructive_write",
+      "disposition": "ruled_out",
+      "rationale": "the capture target is the fragment, not the base copy",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:6022"
+      ],
+      "proof": "verified by direct read of the record lookup"
+    },
+    {
+      "iteration": 5,
+      "id": "SL-004",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "protected_path_bypass",
+      "disposition": "ruled_out",
+      "rationale": "R1-P1-002 already covers the over-block; no new under-block exists",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:4374"
+      ],
+      "proof": "guard is a superset of the read guard"
+    },
+    {
+      "iteration": 6,
+      "id": "SL-604",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "backup_completeness",
+      "disposition": "ruled_out",
+      "rationale": "no silent gap",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:9282",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:9326",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:8976"
+      ],
+      "proof": "the skip is reported twice and covers exactly the paths the engine refuses to read"
+    },
+    {
+      "iteration": 6,
+      "id": "SL-605",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "state_roundtrip",
+      "disposition": "ruled_out",
+      "rationale": "no third field",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:974",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:6179"
+      ],
+      "proof": "the dropped field set is closed at two, both already filed"
+    },
+    {
+      "iteration": 6,
+      "id": "SL-606",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "state_transition",
+      "disposition": "ruled_out",
+      "rationale": "the hash is optional",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:2763",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:6524"
+      ],
+      "proof": "the downgrade trigger does not fire, so R5-P2-001 stays P2"
+    },
+    {
+      "iteration": 7,
+      "id": "SL-702",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/commands/doctor/overlay.md"
+      ],
+      "bugClass": "documentation_gap",
+      "disposition": "ruled_out",
+      "rationale": "dissolved in the same sweep that raised R7-P2-001",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/overlay.md:110"
+      ],
+      "proof": "documented as an internal workflow step run by the workflow itself with the same upstream, to and root values, so allowed_flags correctly omits it"
+    },
+    {
+      "iteration": 7,
+      "id": "SL-703",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/commands/doctor/_routes.yaml"
+      ],
+      "bugClass": "policy_drift",
+      "disposition": "ruled_out",
+      "rationale": "the invariant holds",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/_routes.yaml:650",
+        ".skilled/commands/doctor/_routes.yaml:672"
+      ],
+      "proof": "both flag sets match the declared engine surface for those targets with no cross-target leak"
+    },
+    {
+      "iteration": 7,
+      "id": "SL-704",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/commands/doctor/overlay.md"
+      ],
+      "bugClass": "guard_class_mismatch",
+      "disposition": "ruled_out",
+      "rationale": "no drift is possible where a second site does not exist",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/overlay.md:6"
+      ],
+      "proof": "the manifest never carries the field, so the frontmatter is the single binding site"
+    },
+    {
+      "iteration": 8,
+      "id": "SL-803",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "contract_divergence",
+      "disposition": "ruled_out",
+      "rationale": "arithmetic checked against the comment instead of asserted",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:7861",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:8435",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:8478"
+      ],
+      "proof": "the fourth consumer is a read-only audit, so the comment's three is correct"
+    },
+    {
+      "iteration": 8,
+      "id": "SL-804",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "policy_drift",
+      "disposition": "ruled_out",
+      "rationale": "a divergence without a reachable case is not a finding",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:7994",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:8324"
+      ],
+      "proof": "no case could be named inside the iteration budget"
+    },
+    {
+      "iteration": 8,
+      "id": "SL-805",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs"
+      ],
+      "bugClass": "documentation_gap",
+      "disposition": "ruled_out",
+      "rationale": "shape comparison settled it in one read",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:8423",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:8486"
+      ],
+      "proof": "one stranded block, not two live contracts"
+    },
+    {
+      "iteration": 9,
+      "id": "SL-001",
+      "dimension": "traceability",
+      "targetRefs": [
+        ".skilled/skills/sk-code/sk-code-quality/scripts/check-comment-hygiene.sh",
+        "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/tasks.md:60"
+      ],
+      "bugClass": "false_positive_finding",
+      "disposition": "ruled_out",
+      "rationale": "Execution contradicted both halves of the finding; the exit 2 it anchored on is the documented all-skipped code at line 42.",
+      "evidenceRefs": [
+        ".skilled/skills/sk-code/sk-code-quality/scripts/check-comment-hygiene.sh:1",
+        "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/tasks.md:60",
+        ".skilled/skills/sk-code/sk-code-quality/scripts/quality-gate.cjs"
+      ],
+      "proof": "R2-P1-001 withdrawn: the checker runs under its declared interpreter and exits 0 on the exact inputs T011 names."
+    },
+    {
+      "iteration": 9,
+      "id": "SL-002",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:6179-6185"
+      ],
+      "bugClass": "state_transition",
+      "disposition": "ruled_out",
+      "rationale": "No new defect: the re-read re-confirms the two already-filed rows and shows the fix site is singular, so nothing separate is filed and iteration 6 closed third-dropped-field question stays closed.",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:998",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:1016",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:6179-6185"
+      ],
+      "proof": "Any separate case would be R1-P1-001 or R6-P1-001 restated; the literal field set is unchanged and the writer set is fully enumerated."
+    },
+    {
+      "iteration": 9,
+      "id": "SL-003",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/tests/overlay-engine-sync.test.cjs",
+        ".skilled/commands/doctor/scripts/tests/overlay-engine-ux.test.cjs"
+      ],
+      "bugClass": "untested_contract",
+      "disposition": "ruled_out",
+      "rationale": "Recorded as the owed evidence of R1-P1-001 and R6-P1-001 rather than as a separate P2, because one defect surface filed twice would inflate the packet.",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/tests/overlay-engine-sync.test.cjs:1647",
+        ".skilled/commands/doctor/scripts/tests/overlay-engine-sync.test.cjs:1530",
+        ".skilled/commands/doctor/scripts/tests/overlay-engine-ux.test.cjs:212",
+        ".skilled/commands/doctor/scripts/tests/overlay-engine-ux.test.cjs:220"
+      ],
+      "proof": "It is the missing evidence of two filed rows, not an independent defect."
+    },
+    {
+      "iteration": 9,
+      "id": "SL-004",
+      "dimension": "traceability",
+      "targetRefs": [
+        "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/tasks.md:60"
+      ],
+      "bugClass": "wrong_remediation_class",
+      "disposition": "ruled_out",
+      "rationale": "Neither class applies: there is no defect, so only the review own record changes.",
+      "evidenceRefs": [
+        "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/tasks.md:60",
+        ".skilled/skills/sk-code/sk-code-quality/scripts/check-comment-hygiene.sh:42"
+      ],
+      "proof": "A correct row and a working script leave no fix to classify."
+    },
+    {
+      "iteration": 10,
+      "id": "SL-001",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:4157-4161",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:4170",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:4227"
+      ],
+      "bugClass": "command_injection",
+      "disposition": "ruled_out",
+      "rationale": "Shell-free argv execution plus a documented project-local trust boundary; reporting either would report the design rather than a defect.",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:67",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:4157-4161",
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:824",
+        ".skilled/skills/system-skilled-doctor/references/overlays.md:486"
+      ],
+      "proof": "runCommand splits argv before spawnSync with no shell option, and the manifest is a project-local authored file whose trust boundary the reference states"
+    },
+    {
+      "iteration": 10,
+      "id": "SL-004",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:4374"
+      ],
+      "bugClass": "authz_gate_bypass",
+      "disposition": "ruled_out",
+      "rationale": "The guard errs toward refusal; the row's defect is over-blocking only, as iteration 3 recorded, so no escalation candidate exists on this path",
+      "evidenceRefs": [
+        ".skilled/commands/doctor/scripts/overlay-engine.cjs:4371-4375"
+      ],
+      "proof": "isEnvName short-circuits to refusal before the token substring test, so the credential direction fails closed"
+    }
+  ],
+  "searchCoverage": {
+    "requiredBugClasses": [
+      "command_injection",
+      "authz_gate_bypass",
+      "state_transition"
+    ],
+    "covered": [
+      "authz_gate_bypass",
+      "state_transition"
+    ],
+    "ruledOut": [
+      "command_injection"
+    ],
+    "deferred": [],
+    "blocked": [],
+    "graphCoverageMode": "graphless_fallback"
+  },
+  "traceability": {
+    "summary": {
+      "required": 5,
+      "executed": 5,
+      "pass": 2,
+      "partial": 3,
+      "fail": 0,
+      "blocked": 0,
+      "notApplicable": 1,
+      "gatingFailures": 1
+    },
+    "results": [
+      {
+        "applicable": true,
+        "evidence": [
+          "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/spec.md:105",
+          ".skilled/commands/doctor/scripts/overlay-engine.cjs:7503",
+          ".skilled/commands/doctor/scripts/overlay-engine.cjs:7537"
+        ],
+        "gateClass": "hard",
+        "protocolId": "spec_code",
+        "status": "pass",
+        "summary": "copyTreeForStage follows every copied link into in-tree top-level entries, matching the spec's changed-files claim; the sibling test assertion at spec.md:106 is outside this scope and unverified"
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/tasks.md:60",
+          ".skilled/skills/sk-code/sk-code-quality/scripts/check-comment-hygiene.sh:1",
+          ".skilled/skills/sk-code/sk-code-quality/scripts/check-comment-hygiene.sh:42",
+          "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/implementation-summary.md:109"
+        ],
+        "gateClass": "hard",
+        "protocolId": "checklist_evidence",
+        "status": "partial",
+        "summary": "T011 now reproduces: the checker exits 0 on both named code files and quality-gate.cjs reports comment-hygiene RAN_CLEAN with 0 findings, so R2-P1-001 is withdrawn; protocol stays partial because T013 is still short by two (R2-P2-001)."
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/skills/system-skilled-doctor/references/overlays.md:75",
+          ".skilled/skills/system-skilled-doctor/references/overlays.md:490",
+          ".skilled/commands/doctor/scripts/overlay-engine.cjs:6179-6185",
+          ".skilled/commands/doctor/scripts/overlay-engine.cjs:974",
+          ".skilled/commands/doctor/scripts/overlay-engine.cjs:1016"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "playbook_capability",
+        "status": "partial",
+        "summary": "The state-write and REGEN invariant still holds in the reference and is still broken by the capture literal, which writes five fields while loadState reads keys and regeneratePending; the protocol's other obligations are unchanged, so it stays partial."
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/commands/doctor/overlay.md:6",
+          ".skilled/skills/system-skilled-doctor/SKILL.md:9",
+          ".skilled/commands/doctor/overlay.md:64",
+          ".skilled/skills/system-skilled-doctor/README.md:48"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "skill_agent",
+        "status": "partial",
+        "summary": "Binding is correct and singular; the two hook entry points are absent from every routing surface (R7-P2-001)"
+      },
+      {
+        "applicable": false,
+        "evidence": [
+          ".skilled/commands/doctor/overlay.md:14"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "agent_cross_runtime",
+        "status": "notApplicable",
+        "summary": "No agent definition and no runtime-mirror entry exists for this capability; nothing to compare"
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/skills/system-spec-kit/feature-catalog/doctor-commands/category-overview.md:51",
+          ".skilled/commands/doctor/overlay.md:59",
+          ".skilled/commands/doctor/_routes.yaml:648"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "feature_catalog_code",
+        "status": "pass",
+        "summary": "Catalog target list and default match the router and the route manifest exactly"
+      }
+    ],
+    "unfinishedCoreProtocols": [
+      "checklist_evidence"
+    ]
+  },
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": ""
+  },
+  "fieldWarnings": [],
+  "corruptionWarnings": []
+}

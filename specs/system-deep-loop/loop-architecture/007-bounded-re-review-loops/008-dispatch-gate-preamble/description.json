@@ -1,0 +1,19 @@
+{
+  "specFolder": "system-deep-loop/loop-architecture/007-bounded-re-review-loops/008-dispatch-gate-preamble",
+  "description": "Phase 8: dispatch-gate-preamble",
+  "keywords": [
+    "phase",
+    "dispatch-gate-preamble"
+  ],
+  "lastUpdated": "2026-12-09T13:35:07.622Z",
+  "specId": "008",
+  "folderSlug": "dispatch-gate-preamble",
+  "parentChain": [
+    "system-deep-loop",
+    "loop-architecture",
+    "007-bounded-re-review-loops"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

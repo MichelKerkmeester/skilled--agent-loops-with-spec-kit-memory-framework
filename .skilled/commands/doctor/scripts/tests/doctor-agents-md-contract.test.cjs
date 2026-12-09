@@ -113,7 +113,6 @@ test('the manifest holds a check, an embed and a restore route, and only check a
   }
   assert.deepEqual(routeFor('check').allowed_flags, ['--json', '--root <dir>']);
   assert.deepEqual([...routeFor('embed').allowed_flags].sort(), [
-    '--create-router',
     '--dry-run',
     '--keep-claude-md',
     '--plan-digest <digest>',
@@ -138,7 +137,7 @@ test('the route manifest header lists every router file in the folder', () => {
 
 test('the writing routes name every place the engines write and nothing else', () => {
   const embed = routeFor('embed').gate3_location;
-  // Exactly the six allowlisted paths, the backup that makes the write reversible and
+  // Exactly the five paths a composition writes, the backup that makes the write reversible and
   // the digest that decides whether the approved bytes are the bytes on disk.
   for (const expected of [
     /AGENTS\.md/,
@@ -146,7 +145,6 @@ test('the writing routes name every place the engines write and nothing else', (
     /\.codex\/AGENTS\.md/,
     /\.cursor\/rules\/repo-local\.md/,
     /\.cursor\/rules\/skill-routing\.md/,
-    /REPO RULES\.md/,
     /backup/i,
     /plan digest/i,
   ]) {
@@ -719,7 +717,6 @@ const PRINTED_FIELDS = new Map([
   ['wrote', { shown: /^Files changed: /mu, kept: /one wrote or removed line per path/u }],
   ['removed', { shown: /^Files changed: /mu, kept: /one wrote or removed line per path/u }],
   ['pointer-sync', { shown: /^Pointer sync: /mu, kept: /the pointer-sync line/u }],
-  ['repo-rules', { shown: /^Router: /mu, kept: /the repo-rules line/u }],
   ['check-after', { shown: /^Re-read: /mu, kept: /the check-after line/u }],
   ['cp', { shown: /one copy line per overwritten file/u, kept: /one copy line per overwritten file/u }],
 ]);
@@ -733,13 +730,13 @@ const RESTORE_FIELDS = new Map([
 
 test('every field the writing engines print has a field in the presentation and a line in the keep-list', (t) => {
   const dir = composedTree(t, 'claude-only');
-  const planned = embedRun(['plan', '--create-router', '--root', dir]);
+  const planned = embedRun(['plan', '--root', dir]);
   trackBackup(t, planned.out);
   assert.equal(planned.code, 0, planned.err);
   const digest = printField(planned.out, 'plan-digest');
   assert.match(digest || '', /^[0-9a-f]{64}$/u, 'the plan prints its digest');
 
-  const applied = embedRun(['apply', '--create-router', '--root', dir, '--plan-digest', digest]);
+  const applied = embedRun(['apply', '--root', dir, '--plan-digest', digest]);
   trackBackup(t, applied.out);
   assert.equal(applied.code, 0, applied.err);
 
@@ -802,28 +799,24 @@ test('every field the writing engines print has a field in the presentation and 
   assert.match(phaseText(RESTORE_WORKFLOW, 'phase_4_write'), /names another root/u);
 });
 
-test('a plan on a repository with no router names the absent target and the backup note', (t) => {
+// A backup placed outside the repository is a line a plan prints that no target carries,
+// so the presentation and the workflow both have to name it.
+test('a plan whose backup falls outside the repository names the backup note', (t) => {
   const dir = composedTree(t, 'foreign');
   const planned = embedRun(['plan', '--root', dir]);
   assert.equal(planned.code, 0, planned.err);
 
-  // Two lines a plan prints that no field carried: the fifth target action, and the note
-  // that explains a backup placed outside the repository.
-  assert.match(planned.out, /^target REPO RULES\.md: absent$/mu);
-  assert.match(planned.out, /^note: /mu);
   assert.match(planned.out, /^backup-fallback: /mu);
+  assert.doesNotMatch(planned.out, /REPO RULES\.md/u, 'the retired router is never a target');
 
-  assert.match(PRESENTATION, /<create\|replace\|remove\|unchanged\|absent>/u);
-  assert.match(PRESENTATION, /`absent` means the path is not there/u);
+  assert.match(PRESENTATION, /<create\|replace\|remove\|unchanged>/u);
   assert.match(PRESENTATION, /^Backup note: /mu);
-  const plan = phaseText(EMBED_WORKFLOW, 'phase_2_plan');
-  assert.match(plan, /absent/u);
-  assert.match(plan, /backup-fallback/u);
+  assert.match(phaseText(EMBED_WORKFLOW, 'phase_2_plan'), /backup-fallback/u);
 });
 
 test('an embed whose pointer sync did not verify names the mirror it could not write', () => {
   const embedded = PRESENTATION.split('### Embedded')[1].split('### Unchanged')[0];
-  for (const name of ['Pointer sync:', 'Router:', 'Next:']) {
+  for (const name of ['Pointer sync:', 'Next:']) {
     assert.match(embedded, new RegExp(`^${name} `, 'mu'), `${name} is not a field of the result`);
   }
 

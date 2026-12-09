@@ -1,0 +1,21 @@
+{
+  "level": "1",
+  "specFolder": "system-skilled-doctor/009-flat-consumer-layout/002-docs-and-release",
+  "description": "Phase 2: docs-and-release",
+  "keywords": [
+    "phase",
+    "docs-and-release"
+  ],
+  "lastUpdated": "2026-12-08T09:00:16.260Z",
+  "specId": "002",
+  "folderSlug": "docs-and-release",
+  "parentChain": [
+    "system-skilled-doctor",
+    "009-flat-consumer-layout"
+  ],
+  "memorySequence": 2,
+  "memoryNameHistory": [
+    "08-12-26_09-54__phase-001-landed-on-local-main-2aa4373af5b.md",
+    "08-12-26_10-00__phase-002-closed-gates-reran-green-on-the-rebased.md"
+  ]
+}

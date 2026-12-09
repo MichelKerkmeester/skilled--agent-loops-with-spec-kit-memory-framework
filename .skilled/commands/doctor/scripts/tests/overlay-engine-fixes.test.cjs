@@ -583,7 +583,9 @@ test('a walked token-named file passes only when its entry lists the exact path 
 });
 
 test('a protectedPaths value that escapes its entry or names a .env file is refused', (t) => {
-  for (const value of ['../guarded.txt', '/tmp/tokens.css', 'assets/.env.local']) {
+  const rows = ['../guarded.txt', '/tmp/tokens.css', 'assets/.env.local',
+    '..\\..\\secrets\\github-token.txt', 'assets/a\0b-token.css', 'C:escape'];
+  for (const value of rows) {
     const fixture = createSyncFixture(t);
     fixture.manifest.overlays.find((entry) => entry.id === 'directory-files').protectedPaths = [value];
     writeManifest(fixture);
@@ -1243,4 +1245,152 @@ test('a nested layout link below a planned link through a looping link outside t
   }
   assert.deepEqual(fs.readdirSync(outside), ['loop']);
   assert.equal(treeDigest(fixture.tree), before);
+});
+
+// JSON readers keep the last copy of a repeated key, so an edit the engine lands
+// on any one copy may have no effect; the entry set is refused instead.
+test('a json-entry set on a key the live file holds twice is refused with the key named', (t) => {
+  const fixture = createWorkspace(t, 'overlay-engine-duplicate-key-');
+  const single = '{\n  "mode": "a"\n}\n';
+  writeFile(fixture.tree, 'settings.json', single);
+  writeFile(fixture.overlayDir, 'json/entries.json', JSON.stringify({
+    target: 'settings.json',
+    style: { indent: 2 },
+    operations: [{ op: 'set', path: ['mode'], value: 'ours' }],
+  }, null, 2) + '\n');
+  fixture.manifest = {
+    schemaVersion: 1,
+    pin: { upstream: 'fixture', commit: 'pin-one' },
+    layoutLinks: [],
+    overlays: [{
+      id: 'settings', scope: 'json-entry', source: 'json/entries.json', destination: 'settings.json',
+      pinnedSha256: sha256(Buffer.from(single)),
+    }],
+    regenerate: [],
+    verifyGenerated: [],
+  };
+  writeManifest(fixture);
+  const run = (args) => runEngine([...args, '--root', fixture.tree], fixture.workspace);
+  assert.equal(run(['apply']).code, 0);
+
+  // A new pin ships the key twice, and the overlay is rebased onto it.
+  const duplicated = '{\n  "mode": "a",\n  "mode": "b"\n}\n';
+  writeFile(fixture.tree, 'settings.json', duplicated);
+  fixture.manifest.overlays[0].pinnedSha256 = sha256(Buffer.from(duplicated));
+  writeManifest(fixture);
+
+  const applied = run(['apply']);
+  assert.notEqual(applied.code, 0, applied.output);
+  assert.match(applied.output, /key "mode" appears 2 times/);
+  assert.match(applied.output, /^ {2}Next: remove the extra copies of that key from settings\.json/m);
+  assert.equal(fs.readFileSync(path.join(fixture.tree, 'settings.json'), 'utf8'), duplicated);
+  const status = run(['status']);
+  assert.equal(status.code, 1, status.output);
+  assert.match(status.output, /^cannot-apply settings\.json .*key "mode" appears 2 times/m);
+});
+
+// The same holds below an array index: a path that steps through an item still
+// crosses each object on the way, so a repeated key there is refused as well.
+test('a json-entry set below an array index refuses a key the item holds twice', (t) => {
+  const fixture = createWorkspace(t, 'overlay-engine-duplicate-key-array-');
+  const single = '{\n  "list": [\n    {\n      "cfg": {\n        "m": 1\n      }\n    }\n  ]\n}\n';
+  writeFile(fixture.tree, 'settings.json', single);
+  writeFile(fixture.overlayDir, 'json/entries.json', JSON.stringify({
+    target: 'settings.json',
+    style: { indent: 2 },
+    operations: [{ op: 'set', path: ['list', 0, 'cfg', 'm'], value: 3 }],
+  }, null, 2) + '\n');
+  fixture.manifest = {
+    schemaVersion: 1,
+    pin: { upstream: 'fixture', commit: 'pin-one' },
+    layoutLinks: [],
+    overlays: [{
+      id: 'settings', scope: 'json-entry', source: 'json/entries.json', destination: 'settings.json',
+      pinnedSha256: sha256(Buffer.from(single)),
+    }],
+    regenerate: [],
+    verifyGenerated: [],
+  };
+  writeManifest(fixture);
+  const run = (args) => runEngine([...args, '--root', fixture.tree], fixture.workspace);
+  assert.equal(run(['apply']).code, 0);
+
+  const duplicated = '{\n  "list": [\n    {\n      "cfg": {\n        "m": 1\n      },\n      "cfg": {\n        "m": 2\n      }\n    }\n  ]\n}\n';
+  writeFile(fixture.tree, 'settings.json', duplicated);
+  fixture.manifest.overlays[0].pinnedSha256 = sha256(Buffer.from(duplicated));
+  writeManifest(fixture);
+
+  const applied = run(['apply']);
+  assert.notEqual(applied.code, 0, applied.output);
+  assert.match(applied.output, /key "list\.0\.cfg" appears 2 times/);
+  assert.equal(fs.readFileSync(path.join(fixture.tree, 'settings.json'), 'utf8'), duplicated);
+  const status = run(['status']);
+  assert.equal(status.code, 1, status.output);
+  assert.match(status.output, /^cannot-apply settings\.json .*key "list\.0\.cfg" appears 2 times/m);
+});
+
+// A writer that rewrites the manifest and releases the lock just before this
+// run takes it must not leave this run planning against the copy it read first.
+// Taking the lock rewrites the manifest here, which stands in for that writer
+// without a timing race.
+function runWithManifestRewrittenOnLock(fixture, rewrite, run) {
+  const engineUnderTest = require(ENGINE);
+  const ctx = engineUnderTest.createContext(fixture.tree);
+  const originalOpen = fs.openSync;
+  let isRewritten = false;
+  fs.openSync = function openWithRewrite(filePath, flags, ...rest) {
+    if (!isRewritten && filePath === ctx.lockPath && flags === 'wx') {
+      isRewritten = true;
+      rewrite();
+    }
+    return originalOpen.call(this, filePath, flags, ...rest);
+  };
+  try {
+    return quietly(() => run(engineUnderTest, ctx));
+  } catch (error) {
+    return { code: null, lines: [String(error && error.message)] };
+  } finally {
+    fs.openSync = originalOpen;
+  }
+}
+
+test('apply reads the manifest once the lock is held', (t) => {
+  const fixture = createSyncFixture(t);
+  seed(fixture);
+  writeFile(fixture.overlayDir, 'files/guarded-two.txt', 'overlay two\n');
+  const applied = runWithManifestRewrittenOnLock(fixture, () => {
+    fixture.manifest.overlays.find((entry) => entry.id === 'guarded-file').source = 'files/guarded-two.txt';
+    writeManifest(fixture);
+  }, (engineUnderTest, ctx) => engineUnderTest.commandApply(ctx));
+  assert.equal(applied.code, 0, applied.lines.join('\n'));
+  assert.equal(fs.readFileSync(path.join(fixture.tree, 'guarded.txt'), 'utf8'), 'overlay two\n');
+});
+
+test('capture reads the manifest once the lock is held', (t) => {
+  const fixture = createSyncFixture(t);
+  seed(fixture);
+  fs.cpSync(path.join(fixture.overlayDir, 'directory-source'), path.join(fixture.overlayDir, 'directory-two'), { recursive: true });
+  writeFile(fixture.tree, 'directory-live/readme.md', 'hand edit\n');
+  const captured = runWithManifestRewrittenOnLock(fixture, () => {
+    fixture.manifest.overlays.find((entry) => entry.id === 'directory-files').source = 'directory-two';
+    writeManifest(fixture);
+  }, (engineUnderTest, ctx) => engineUnderTest.commandCapture(ctx, 'directory-live/readme.md'));
+  assert.equal(captured.code, 0, captured.lines.join('\n'));
+  assert.equal(fs.readFileSync(path.join(fixture.overlayDir, 'directory-two/readme.md'), 'utf8'), 'hand edit\n');
+  assert.equal(fs.readFileSync(path.join(fixture.overlayDir, 'directory-source/readme.md'), 'utf8'), 'directory one\n');
+});
+
+test('adopt reads the manifest once the lock is held', (t) => {
+  const fixture = createSyncFixture(t);
+  seed(fixture);
+  // A project file with its overlay copy in place, so adopt would otherwise write the entry.
+  writeFile(fixture.overlayDir, 'framework/extra.md', 'extra\n');
+  const adopted = runWithManifestRewrittenOnLock(fixture, () => {
+    fixture.manifest.overlays.push({ id: 'extra', scope: 'file', source: 'framework/extra.md', destination: '.skilled/extra.md' });
+    writeManifest(fixture);
+  }, (engineUnderTest, ctx) => engineUnderTest.commandAdopt(ctx, '.skilled/extra.md'));
+  assert.equal(adopted.code, 2, adopted.lines.join('\n'));
+  const owners = readJson(path.join(fixture.overlayDir, 'overlay-manifest.json')).overlays
+    .filter((entry) => entry.destination === '.skilled/extra.md');
+  assert.equal(owners.length, 1, adopted.lines.join('\n'));
 });

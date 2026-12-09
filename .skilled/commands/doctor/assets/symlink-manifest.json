@@ -12,7 +12,6 @@
     "dsh":      [{ "name": ".dsh", "kind": "dir" }]
   },
   "extras": {
-    "repo-rules": [{ "name": "repo-rules", "kind": "dir" }],
     "github":     [{ "name": ".github", "kind": "dir", "merge_only": true }],
     "utcp":       [{ "name": ".utcp_config.json", "kind": "file" }],
     "env":        [
@@ -22,7 +21,6 @@
   },
   "instructions": [
     { "name": "AGENTS.md", "kind": "file", "source": "AGENTS.md" },
-    { "name": "CLAUDE.md", "kind": "file", "source": "AGENTS.md" },
-    { "name": "REPO RULES.md", "kind": "file", "source": "REPO RULES.md" }
+    { "name": "CLAUDE.md", "kind": "file", "source": "AGENTS.md" }
   ]
 }

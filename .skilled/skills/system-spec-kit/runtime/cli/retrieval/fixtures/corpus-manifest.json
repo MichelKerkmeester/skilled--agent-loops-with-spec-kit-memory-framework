@@ -1,5 +1,5 @@
 {
-  "corpusHash": "921727466aa0d66b842ef9ef8dee60afed68eea7ce06f56df4a30a28e4f488a0",
+  "corpusHash": "af9290ac75fc26415264fa4da9d1c8a8139e0f754b5efe3e712ed1024cc58b6d",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 30963,
+  "includedPathCount": 31147,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -370,6 +370,8 @@
     ".skilled/skills/cli-external-orchestration/changelog/v2.0.0.0.md",
     ".skilled/skills/cli-external-orchestration/changelog/v2.1.0.0.md",
     ".skilled/skills/cli-external-orchestration/changelog/v2.1.1.0.md",
+    ".skilled/skills/cli-external-orchestration/changelog/v2.1.2.0.md",
+    ".skilled/skills/cli-external-orchestration/changelog/v2.1.3.0.md",
     ".skilled/skills/cli-external-orchestration/cli-claude-code/README.md",
     ".skilled/skills/cli-external-orchestration/cli-claude-code/ROUTER.md",
     ".skilled/skills/cli-external-orchestration/cli-claude-code/SKILL.md",
@@ -1653,6 +1655,7 @@
     ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v2.0.0.0.md",
     ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v2.0.1.0.md",
     ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v2.0.2.0.md",
+    ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v2.0.3.0.md",
     ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/context-leaf-agent.md",
     ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/deep-research-agent-iterations.md",
     ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/deep-review-agent-audit.md",
@@ -1913,6 +1916,7 @@
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.20.0.md",
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.21.0.md",
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.22.0.md",
+    ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.23.0.md",
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.3.0.md",
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.4.0.md",
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.5.0.md",
@@ -2002,6 +2006,7 @@
     ".skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/env-secret-guard-protect-from-edit.md",
     ".skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md",
     ".skilled/skills/cli-external-orchestration/shared/references/child-dispatch-preamble.md",
+    ".skilled/skills/cli-external-orchestration/shared/references/delegation-and-orchestration.md",
     ".skilled/skills/mcp-browser-use/README.md",
     ".skilled/skills/mcp-browser-use/ROUTER.md",
     ".skilled/skills/mcp-browser-use/SKILL.md",
@@ -3153,6 +3158,7 @@
     ".skilled/skills/sk-code/changelog/v3.11.6.0.md",
     ".skilled/skills/sk-code/changelog/v3.12.0.0.md",
     ".skilled/skills/sk-code/changelog/v3.12.1.0.md",
+    ".skilled/skills/sk-code/changelog/v3.12.10.0.md",
     ".skilled/skills/sk-code/changelog/v3.12.2.0.md",
     ".skilled/skills/sk-code/changelog/v3.12.3.0.md",
     ".skilled/skills/sk-code/changelog/v3.12.4.0.md",
@@ -3160,6 +3166,7 @@
     ".skilled/skills/sk-code/changelog/v3.12.6.0.md",
     ".skilled/skills/sk-code/changelog/v3.12.7.0.md",
     ".skilled/skills/sk-code/changelog/v3.12.8.0.md",
+    ".skilled/skills/sk-code/changelog/v3.12.9.0.md",
     ".skilled/skills/sk-code/changelog/v3.2.0.0.md",
     ".skilled/skills/sk-code/changelog/v3.3.0.0.md",
     ".skilled/skills/sk-code/changelog/v3.4.0.0.md",
@@ -3240,7 +3247,11 @@
     ".skilled/skills/sk-code/shared/references/phase-detection.md",
     ".skilled/skills/sk-code/shared/references/stack-detection.md",
     ".skilled/skills/sk-code/shared/references/universal/code-quality-standards.md",
+    ".skilled/skills/sk-code/shared/references/universal/evidence-and-proof.md",
+    ".skilled/skills/sk-code/shared/references/universal/prevent-overengineering.md",
+    ".skilled/skills/sk-code/shared/references/universal/root-cause-and-debugging.md",
     ".skilled/skills/sk-code/shared/references/universal/rule-overrides.md",
+    ".skilled/skills/sk-code/shared/references/universal/scope-discipline.md",
     ".skilled/skills/sk-code/shared/references/workflow-debug.md",
     ".skilled/skills/sk-code/shared/references/workflow-implement.md",
     ".skilled/skills/sk-code/shared/references/workflow-verify.md",
@@ -6693,6 +6704,7 @@
     ".skilled/skills/sk-doc/changelog/v2.9.7.0.md",
     ".skilled/skills/sk-doc/changelog/v2.9.8.0.md",
     ".skilled/skills/sk-doc/changelog/v2.9.9.0.md",
+    ".skilled/skills/sk-doc/changelog/v3.0.0.0.md",
     ".skilled/skills/sk-doc/feature-catalog/compiled-routing-and-legacy-fallback/compiled-routing-and-legacy-fallback.md",
     ".skilled/skills/sk-doc/feature-catalog/document-validation/changelog-entry-frontmatter-check.md",
     ".skilled/skills/sk-doc/feature-catalog/document-validation/citation-drift-census-across-doc-families.md",
@@ -7229,7 +7241,6 @@
     ".skilled/skills/sk-doc/sk-create-repo-rule/ROUTER.md",
     ".skilled/skills/sk-doc/sk-create-repo-rule/SKILL.md",
     ".skilled/skills/sk-doc/sk-create-repo-rule/assets/repo-rule-template.md",
-    ".skilled/skills/sk-doc/sk-create-repo-rule/assets/repo-rules-router-template.md",
     ".skilled/skills/sk-doc/sk-create-repo-rule/changelog/v1.0.0.0.md",
     ".skilled/skills/sk-doc/sk-create-repo-rule/changelog/v1.1.0.0.md",
     ".skilled/skills/sk-doc/sk-create-repo-rule/changelog/v1.1.1.0.md",
@@ -7240,7 +7251,7 @@
     ".skilled/skills/sk-doc/sk-create-repo-rule/changelog/v1.1.6.0.md",
     ".skilled/skills/sk-doc/sk-create-repo-rule/changelog/v1.1.7.0.md",
     ".skilled/skills/sk-doc/sk-create-repo-rule/changelog/v1.1.8.0.md",
-    ".skilled/skills/sk-doc/sk-create-repo-rule/manual-testing-playbook/lifecycle-and-wiring/router-bootstrap.md",
+    ".skilled/skills/sk-doc/sk-create-repo-rule/changelog/v2.0.0.0.md",
     ".skilled/skills/sk-doc/sk-create-repo-rule/manual-testing-playbook/lifecycle-and-wiring/rule-retirement.md",
     ".skilled/skills/sk-doc/sk-create-repo-rule/manual-testing-playbook/lifecycle-and-wiring/scope-boundary-halt.md",
     ".skilled/skills/sk-doc/sk-create-repo-rule/manual-testing-playbook/manual-testing-playbook.md",
@@ -7300,6 +7311,8 @@
     ".skilled/skills/sk-doc/sk-create-skill/changelog/v1.16.0.0.md",
     ".skilled/skills/sk-doc/sk-create-skill/changelog/v1.16.1.0.md",
     ".skilled/skills/sk-doc/sk-create-skill/changelog/v1.16.2.0.md",
+    ".skilled/skills/sk-doc/sk-create-skill/changelog/v1.16.3.0.md",
+    ".skilled/skills/sk-doc/sk-create-skill/changelog/v1.16.4.0.md",
     ".skilled/skills/sk-doc/sk-create-skill/changelog/v1.2.0.0.md",
     ".skilled/skills/sk-doc/sk-create-skill/changelog/v1.3.0.0.md",
     ".skilled/skills/sk-doc/sk-create-skill/changelog/v1.4.0.0.md",
@@ -7344,6 +7357,7 @@
     ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/compiled-routing-architecture.md",
     ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/parent-hub-router-schema.md",
     ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/parent-skills-nested-packets.md",
+    ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/skill-hub-routing.md",
     ".skilled/skills/sk-doc/sk-create-skill/references/shared/advisor-index-handoff.md",
     ".skilled/skills/sk-doc/sk-create-skill/references/shared/common-pitfalls.md",
     ".skilled/skills/sk-doc/sk-create-skill/references/shared/overview.md",
@@ -7426,6 +7440,8 @@
     ".skilled/skills/sk-git/changelog/v1.11.13.0.md",
     ".skilled/skills/sk-git/changelog/v1.11.14.0.md",
     ".skilled/skills/sk-git/changelog/v1.11.15.0.md",
+    ".skilled/skills/sk-git/changelog/v1.11.16.0.md",
+    ".skilled/skills/sk-git/changelog/v1.11.17.0.md",
     ".skilled/skills/sk-git/changelog/v1.11.2.0.md",
     ".skilled/skills/sk-git/changelog/v1.11.3.0.md",
     ".skilled/skills/sk-git/changelog/v1.11.4.0.md",
@@ -7516,6 +7532,7 @@
     ".skilled/skills/sk-git/manual-testing-playbook/worktree-setup/current-branch-no-worktree.md",
     ".skilled/skills/sk-git/manual-testing-playbook/worktree-setup/fresh-feature-isolated-worktree.md",
     ".skilled/skills/sk-git/manual-testing-playbook/worktree-setup/stay-on-main-no-feature-branches.md",
+    ".skilled/skills/sk-git/references/blast-radius.md",
     ".skilled/skills/sk-git/references/commit-workflows.md",
     ".skilled/skills/sk-git/references/continuous-integration.md",
     ".skilled/skills/sk-git/references/finish-workflows.md",
@@ -7715,6 +7732,7 @@
     ".skilled/skills/system-deep-loop/changelog/v2.1.7.0.md",
     ".skilled/skills/system-deep-loop/changelog/v2.2.0.0.md",
     ".skilled/skills/system-deep-loop/changelog/v2.2.1.0.md",
+    ".skilled/skills/system-deep-loop/changelog/v2.2.2.0.md",
     ".skilled/skills/system-deep-loop/deep-research/README.md",
     ".skilled/skills/system-deep-loop/deep-research/ROUTER.md",
     ".skilled/skills/system-deep-loop/deep-research/SKILL.md",
@@ -8851,6 +8869,10 @@
     ".skilled/skills/system-skilled-doctor/changelog/v1.1.8.0.md",
     ".skilled/skills/system-skilled-doctor/changelog/v1.2.0.0.md",
     ".skilled/skills/system-skilled-doctor/changelog/v1.3.0.0.md",
+    ".skilled/skills/system-skilled-doctor/changelog/v1.3.1.0.md",
+    ".skilled/skills/system-skilled-doctor/changelog/v1.3.1.1.md",
+    ".skilled/skills/system-skilled-doctor/changelog/v1.3.2.0.md",
+    ".skilled/skills/system-skilled-doctor/changelog/v2.0.0.0.md",
     ".skilled/skills/system-skilled-doctor/manual-testing-playbook/doctor-commands/README.md",
     ".skilled/skills/system-skilled-doctor/manual-testing-playbook/doctor-commands/doctor-agents-md-block-devin-quote.md",
     ".skilled/skills/system-skilled-doctor/manual-testing-playbook/doctor-commands/doctor-agents-md-check.md",
@@ -8925,6 +8947,7 @@
     ".skilled/skills/system-skilled-doctor/manual-testing-playbook/overlays/pre-commit-refuses-unowned-change.md",
     ".skilled/skills/system-skilled-doctor/manual-testing-playbook/overlays/relayout-moves-sources.md",
     ".skilled/skills/system-skilled-doctor/manual-testing-playbook/overlays/removed-items-leave-the-file.md",
+    ".skilled/skills/system-skilled-doctor/manual-testing-playbook/overlays/repository-root-repin-stage.md",
     ".skilled/skills/system-skilled-doctor/manual-testing-playbook/overlays/sibling-folder-relayout.md",
     ".skilled/skills/system-skilled-doctor/manual-testing-playbook/overlays/stale-lock-takeover.md",
     ".skilled/skills/system-skilled-doctor/manual-testing-playbook/overlays/stale-root-file-fails-status.md",
@@ -9253,6 +9276,7 @@
     ".skilled/skills/system-spec-kit/changelog/v2.16.1.0.md",
     ".skilled/skills/system-spec-kit/changelog/v2.17.0.0.md",
     ".skilled/skills/system-spec-kit/changelog/v2.17.1.0.md",
+    ".skilled/skills/system-spec-kit/changelog/v2.18.0.0.md",
     ".skilled/skills/system-spec-kit/changelog/v2.2.0.0.md",
     ".skilled/skills/system-spec-kit/changelog/v2.3.0.0.md",
     ".skilled/skills/system-spec-kit/changelog/v2.4.0.0.md",
@@ -9908,6 +9932,38 @@
     "specs/agents-md/repo-rule-operations/005-reply-rule-pruning/plan.md",
     "specs/agents-md/repo-rule-operations/005-reply-rule-pruning/spec.md",
     "specs/agents-md/repo-rule-operations/005-reply-rule-pruning/tasks.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/001-action-rules-to-skills/acceptance-criteria.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/001-action-rules-to-skills/implementation-summary.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/001-action-rules-to-skills/plan.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/001-action-rules-to-skills/spec.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/001-action-rules-to-skills/tasks.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/002-reply-card-delivery/acceptance-criteria.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/002-reply-card-delivery/implementation-summary.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/002-reply-card-delivery/plan.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/002-reply-card-delivery/spec.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/002-reply-card-delivery/tasks.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/003-router-retirement/acceptance-criteria.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/003-router-retirement/implementation-summary.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/003-router-retirement/plan.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/003-router-retirement/spec.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/003-router-retirement/tasks.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/004-reference-routing-wiring/acceptance-criteria.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/004-reference-routing-wiring/implementation-summary.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/004-reference-routing-wiring/plan.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/004-reference-routing-wiring/spec.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/004-reference-routing-wiring/tasks.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment/acceptance-criteria.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment/implementation-summary.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment/plan.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment/spec.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment/tasks.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/006-root-folder-removal/acceptance-criteria.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/006-root-folder-removal/implementation-summary.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/006-root-folder-removal/plan.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/006-root-folder-removal/spec.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/006-root-folder-removal/tasks.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/decision-record.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/spec.md",
     "specs/agents/001-orchestrator-inline-authority/acceptance-criteria.md",
     "specs/agents/001-orchestrator-inline-authority/implementation-summary.md",
     "specs/agents/001-orchestrator-inline-authority/plan.md",
@@ -10734,6 +10790,12 @@
     "specs/cli-external-orchestration/model-rosters/008-glm-5-3-opencode-go-roster/plan.md",
     "specs/cli-external-orchestration/model-rosters/008-glm-5-3-opencode-go-roster/spec.md",
     "specs/cli-external-orchestration/model-rosters/008-glm-5-3-opencode-go-roster/tasks.md",
+    "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/acceptance-criteria.md",
+    "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/decision-record.md",
+    "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/implementation-summary.md",
+    "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/plan.md",
+    "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/spec.md",
+    "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/tasks.md",
     "specs/cli-external-orchestration/opencode-platform/001-layer-3-own-paths-baseline/implementation-summary.md",
     "specs/cli-external-orchestration/opencode-platform/001-layer-3-own-paths-baseline/plan.md",
     "specs/cli-external-orchestration/opencode-platform/001-layer-3-own-paths-baseline/spec.md",
@@ -12074,6 +12136,10 @@
     "specs/hooks-plugins-extensions/decision-capture/001-decision-capture/016-stop-hook-auto-record/plan.md",
     "specs/hooks-plugins-extensions/decision-capture/001-decision-capture/016-stop-hook-auto-record/spec.md",
     "specs/hooks-plugins-extensions/decision-capture/001-decision-capture/016-stop-hook-auto-record/tasks.md",
+    "specs/hooks-plugins-extensions/decision-capture/001-decision-capture/017-orphan-session-adopt/implementation-summary.md",
+    "specs/hooks-plugins-extensions/decision-capture/001-decision-capture/017-orphan-session-adopt/plan.md",
+    "specs/hooks-plugins-extensions/decision-capture/001-decision-capture/017-orphan-session-adopt/spec.md",
+    "specs/hooks-plugins-extensions/decision-capture/001-decision-capture/017-orphan-session-adopt/tasks.md",
     "specs/hooks-plugins-extensions/decision-capture/001-decision-capture/decision-record.md",
     "specs/hooks-plugins-extensions/decision-capture/001-decision-capture/goal.md",
     "specs/hooks-plugins-extensions/decision-capture/001-decision-capture/handover.md",
@@ -17751,6 +17817,7 @@
     "specs/sk-git/live-sync-and-publishing/006-remote-push-approval/spec.md",
     "specs/sk-git/live-sync-and-publishing/006-remote-push-approval/tasks.md",
     "specs/sk-git/live-sync-and-publishing/007-operator-decision-waits/acceptance-criteria.md",
+    "specs/sk-git/live-sync-and-publishing/007-operator-decision-waits/decision-record.md",
     "specs/sk-git/live-sync-and-publishing/007-operator-decision-waits/implementation-summary.md",
     "specs/sk-git/live-sync-and-publishing/007-operator-decision-waits/plan.md",
     "specs/sk-git/live-sync-and-publishing/007-operator-decision-waits/spec.md",
@@ -19744,6 +19811,54 @@
     "specs/system-deep-loop/loop-architecture/006-sk-code-and-readme-alignment/plan.md",
     "specs/system-deep-loop/loop-architecture/006-sk-code-and-readme-alignment/spec.md",
     "specs/system-deep-loop/loop-architecture/006-sk-code-and-readme-alignment/tasks.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/decision-record.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/goal.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/implementation-summary.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/plan.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/research/research.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/spec.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/tasks.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/002-blocking-goal-loop-lint/acceptance-criteria.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/002-blocking-goal-loop-lint/implementation-summary.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/002-blocking-goal-loop-lint/plan.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/002-blocking-goal-loop-lint/spec.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/002-blocking-goal-loop-lint/tasks.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/003-stable-finding-identity/acceptance-criteria.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/003-stable-finding-identity/implementation-summary.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/003-stable-finding-identity/plan.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/003-stable-finding-identity/spec.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/003-stable-finding-identity/tasks.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/004-bounded-re-review-mode/acceptance-criteria.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/004-bounded-re-review-mode/implementation-summary.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/004-bounded-re-review-mode/plan.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/004-bounded-re-review-mode/spec.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/004-bounded-re-review-mode/tasks.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/005-review-scope-rules/acceptance-criteria.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/005-review-scope-rules/implementation-summary.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/005-review-scope-rules/plan.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/005-review-scope-rules/spec.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/005-review-scope-rules/tasks.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/006-finished-lineage-reap/acceptance-criteria.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/006-finished-lineage-reap/implementation-summary.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/006-finished-lineage-reap/plan.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/006-finished-lineage-reap/spec.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/006-finished-lineage-reap/tasks.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/007-doc-drift-severity-rule/acceptance-criteria.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/007-doc-drift-severity-rule/implementation-summary.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/007-doc-drift-severity-rule/plan.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/007-doc-drift-severity-rule/spec.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/007-doc-drift-severity-rule/tasks.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/008-dispatch-gate-preamble/acceptance-criteria.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/008-dispatch-gate-preamble/implementation-summary.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/008-dispatch-gate-preamble/plan.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/008-dispatch-gate-preamble/spec.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/008-dispatch-gate-preamble/tasks.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/009-review-archive-retention/acceptance-criteria.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/009-review-archive-retention/implementation-summary.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/009-review-archive-retention/plan.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/009-review-archive-retention/spec.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/009-review-archive-retention/tasks.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/spec.md",
     "specs/system-deep-loop/review-lineage/001-review-and-cli-lineage/001-review-gateway-iteration-record/acceptance-criteria.md",
     "specs/system-deep-loop/review-lineage/001-review-and-cli-lineage/001-review-gateway-iteration-record/implementation-summary.md",
     "specs/system-deep-loop/review-lineage/001-review-and-cli-lineage/001-review-gateway-iteration-record/plan.md",
@@ -22311,6 +22426,75 @@
     "specs/system-skilled-doctor/008-own-all-doctor-commands/003-alignment-fixes/spec.md",
     "specs/system-skilled-doctor/008-own-all-doctor-commands/003-alignment-fixes/tasks.md",
     "specs/system-skilled-doctor/008-own-all-doctor-commands/spec.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/001-stage-allow-list/implementation-summary.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/001-stage-allow-list/plan.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/001-stage-allow-list/spec.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/001-stage-allow-list/tasks.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/002-docs-and-release/implementation-summary.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/002-docs-and-release/plan.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/002-docs-and-release/spec.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/002-docs-and-release/tasks.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/003-leave-out-expander/implementation-summary.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/003-leave-out-expander/plan.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/003-leave-out-expander/spec.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/003-leave-out-expander/tasks.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/decision-record.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/implementation-summary.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/plan.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/deep-review-dashboard.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/deep-review-strategy.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/iterations/iteration-001.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/iterations/iteration-002.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/iterations/iteration-003.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/iterations/iteration-004.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/iterations/iteration-005.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/iterations/iteration-006.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/iterations/iteration-007.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/iterations/iteration-008.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/iterations/iteration-009.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/iterations/iteration-010.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/prompts/iteration-1.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/prompts/iteration-10.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/prompts/iteration-2.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/prompts/iteration-3.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/prompts/iteration-4.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/prompts/iteration-5.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/prompts/iteration-6.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/prompts/iteration-7.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/prompts/iteration-8.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/prompts/iteration-9.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/resource-map.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/review-report.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/spec.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/tasks.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/001-capture-state-write/implementation-summary.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/001-capture-state-write/plan.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/001-capture-state-write/spec.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/001-capture-state-write/tasks.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/002-capture-guard-and-validators/implementation-summary.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/002-capture-guard-and-validators/plan.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/002-capture-guard-and-validators/spec.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/002-capture-guard-and-validators/tasks.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/003-overlay-docs/implementation-summary.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/003-overlay-docs/plan.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/003-overlay-docs/spec.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/003-overlay-docs/tasks.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/004-open-items/decision-record.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/004-open-items/implementation-summary.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/004-open-items/plan.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/004-open-items/spec.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/004-open-items/tasks.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/spec.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes/decision-record.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes/implementation-summary.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes/plan.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes/spec.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes/tasks.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/007-agents-md-link-target/implementation-summary.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/007-agents-md-link-target/plan.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/007-agents-md-link-target/spec.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/007-agents-md-link-target/tasks.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/spec.md",
     "specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/000-release-and-program-cleanup/001-release-readiness/001-fix-additional-release-readiness-findings/__tier2-h-deferred.md",
     "specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/000-release-and-program-cleanup/001-release-readiness/001-fix-additional-release-readiness-findings/implementation-summary.md",
     "specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/000-release-and-program-cleanup/001-release-readiness/001-fix-additional-release-readiness-findings/plan.md",
@@ -30995,7 +31179,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "89a34bec945ad4790f9916c8b0cd0ff09f862b5d9311a1abf18aa5ac8bf442f3",
+  "manifestHash": "11ca9167c92c35bd2cf2b90df911a383c2e50ab26c00f256400f85f132e81001",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -32054,6 +32238,30 @@
       "reason": "excluded directory"
     },
     {
+      "path": "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/001-action-rules-to-skills/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/002-reply-card-delivery/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/003-router-retirement/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/004-reference-routing-wiring/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/006-root-folder-removal/scratch",
+      "reason": "excluded directory"
+    },
+    {
       "path": "specs/agents-md/repo-rule-operations/z_archive",
       "reason": "excluded directory"
     },
@@ -32915,6 +33123,10 @@
     },
     {
       "path": "specs/cli-external-orchestration/model-rosters/008-glm-5-3-opencode-go-roster/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/scratch",
       "reason": "excluded directory"
     },
     {
@@ -34303,6 +34515,10 @@
     },
     {
       "path": "specs/hooks-plugins-extensions/decision-capture/001-decision-capture/016-stop-hook-auto-record/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/hooks-plugins-extensions/decision-capture/001-decision-capture/017-orphan-session-adopt/scratch",
       "reason": "excluded directory"
     },
     {
@@ -39426,6 +39642,74 @@
       "reason": "excluded directory"
     },
     {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/research/deep-research-audit-ledger",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/research/deep-research-ledger",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/research/deltas",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/research/dispatch-receipts",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/research/iterations",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/research/locks-and-fencing-v1",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/research/prompts",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/002-blocking-goal-loop-lint/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/003-stable-finding-identity/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/004-bounded-re-review-mode/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/005-review-scope-rules/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/006-finished-lineage-reap/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/007-doc-drift-severity-rule/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/008-dispatch-gate-preamble/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/009-review-archive-retention/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/scratch",
+      "reason": "excluded directory"
+    },
+    {
       "path": "specs/system-deep-loop/loop-architecture/z_archive",
       "reason": "excluded directory"
     },
@@ -41255,6 +41539,46 @@
     },
     {
       "path": "specs/system-skilled-doctor/008-own-all-doctor-commands/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/001-stage-allow-list/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/002-docs-and-release/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/003-leave-out-expander/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/001-capture-state-write/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/002-capture-guard-and-validators/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/003-overlay-docs/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/004-open-items/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/007-agents-md-link-target/scratch",
       "reason": "excluded directory"
     },
     {

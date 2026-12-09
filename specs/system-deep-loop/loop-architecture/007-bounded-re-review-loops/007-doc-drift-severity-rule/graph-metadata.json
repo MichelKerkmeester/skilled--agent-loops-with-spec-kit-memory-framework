@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-deep-loop/loop-architecture/007-bounded-re-review-loops/007-doc-drift-severity-rule",
+  "spec_folder": "system-deep-loop/loop-architecture/007-bounded-re-review-loops/007-doc-drift-severity-rule",
+  "parent_id": "system-deep-loop/loop-architecture/007-bounded-re-review-loops",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "doc drift severity rule",
+      "documentation drift p2",
+      "descriptive drift",
+      "doc drift severity rule plan",
+      "doc drift severity rule tasks",
+      "doc drift severity rule acceptance criteria",
+      "doc drift severity rule implementation summary"
+    ],
+    "key_topics": [
+      "doc",
+      "drift",
+      "severity",
+      "rule",
+      "documentation",
+      "descriptive",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "implementation",
+      "summary"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md",
+      ".skilled/skills/sk-code/sk-code-review/references/review-core.md",
+      ".skilled/skills/system-deep-loop/deep-review/SKILL.md",
+      ".skilled/skills/system-deep-loop/deep-review/assets/prompt-pack-iteration.md.tmpl",
+      ".skilled/skills/system-deep-loop/runtime/tests/fixtures/golden-review-default/prompt-pack.md",
+      ".skilled/skills/system-deep-loop/runtime/tests/unit/doc-drift-severity-rule.vitest.ts",
+      ".skilled/skills/system-deep-loop/runtime/tests/unit/README.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "review-core.md",
+        "kind": "doc",
+        "path": ".skilled/skills/sk-code/sk-code-review/references/review-core.md",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-deep-loop/deep-review/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "prompt-pack-iteration.md.tmpl",
+        "kind": "file",
+        "path": ".skilled/skills/system-deep-loop/deep-review/assets/prompt-pack-iteration.md.tmpl",
+        "source": "derived"
+      },
+      {
+        "name": "prompt-pack.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-deep-loop/runtime/tests/fixtures/golden-review-default/prompt-pack.md",
+        "source": "derived"
+      },
+      {
+        "name": "doc-drift-severity-rule.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-deep-loop/runtime/tests/unit/doc-drift-severity-rule.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-deep-loop/runtime/tests/unit/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Documentation Drift",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern One",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Reviewers rated descriptive documentation drift, such as a stale count or an outdated explanation, as P1, which kept review loops open on findings no reader acts on",
+    "created_at": "2026-12-09T13:35:05Z",
+    "last_save_at": "2026-12-09T14:54:56.075Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:09b67a51d646403253db63d39b6c073909be61be1898d71372335c165a8b7735",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "6a56ed18bde8b6df8023009f434ed97943a4c42b8634fb20c5f28cb88a04c124",
+      "plan.md": "24ac1b19d1b7554d110fffde2b57c970840f882628bd3ae0a342c82f102c58ee",
+      "tasks.md": "51ff614e53ac77b2b509b788bbb4cf79b43e9de1d0ddb231819513ac95e5ca89",
+      "implementation-summary.md": "d30a9ba51c6f8a144138f0f6011329bef1286668dde05edd0d7a512b1b1d1e60"
+    },
+    "last_active_at": null
+  }
+}

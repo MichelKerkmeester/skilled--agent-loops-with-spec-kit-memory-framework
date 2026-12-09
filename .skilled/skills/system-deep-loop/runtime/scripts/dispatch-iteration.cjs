@@ -276,8 +276,20 @@ function buildContext(values) {
   };
 }
 
+// The iteration child is a non-interactive worker like a fan-out lineage, and the
+// executor sets AI_SESSION_CHILD=1 for it, but a model only acts on what its prompt
+// says. Without these lines a cli-codex iteration stopped at the documentation-scope
+// question, wrote nothing and exited 0. The wording matches the fan-out lineage prompt.
+function childDispatchPreamble(artifactDir) {
+  return [
+    'GATE 3 IS PRE-RESOLVED. DO NOT ASK THE DOCUMENTATION-SCOPE QUESTION.',
+    'You are a non-interactive dispatched worker: AI_SESSION_CHILD=1 is set, which AGENTS.md defines as the autonomous child-dispatch exemption. Nobody is at a prompt, so no answer can reach you.',
+    `Your write authority is already bound to ${artifactDir}. The dispatcher's answer to every other stop-and-ask rule (Halt Conditions, Logic-Sync, stop-for-yes): follow the workflow within this prompt's write limits, record the conflict in the current iteration, and continue. Never end a turn with a question or A/B/C/D options.`,
+  ].join('\n');
+}
+
 function readPrompt(context) {
-  return withAgentPersona(
+  return childDispatchPreamble(context.artifactDir) + '\n\n' + withAgentPersona(
     context.agent,
     fs.readFileSync(context.promptFile, 'utf8'),
     context.repoRoot,
@@ -1025,4 +1037,5 @@ module.exports = {
   drainStagedEvents,
   main,
   parseArgs,
+  readPrompt,
 };

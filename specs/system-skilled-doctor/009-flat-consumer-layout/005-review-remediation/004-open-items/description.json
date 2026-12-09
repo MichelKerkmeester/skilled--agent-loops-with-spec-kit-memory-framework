@@ -1,0 +1,21 @@
+{
+  "level": "1",
+  "specFolder": "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/004-open-items",
+  "description": "Phase 4: open-items",
+  "keywords": [
+    "phase",
+    "open-items"
+  ],
+  "lastUpdated": "2026-12-08T20:47:35.470Z",
+  "specId": "004",
+  "folderSlug": "open-items",
+  "parentChain": [
+    "system-skilled-doctor",
+    "009-flat-consumer-layout",
+    "005-review-remediation"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "08-12-26_21-47__ran-a-10-iteration-deep-review-of-overlay-engine.md"
+  ]
+}

@@ -228,9 +228,6 @@
     "repo rules",
     "project rule",
     "repo rule file",
-    "REPO RULES.md",
-    "trigger table",
-    "rule router",
     "retire a rule",
     "revise a rule",
     "revise a repo rule",
@@ -395,7 +392,9 @@
     "runtime folder readme",
     "readme for a runtime folder",
     "readme for the runtime folder",
-    "sync doc for the"
+    "sync doc for the",
+    "reply rule",
+    "rule card"
   ],
   "derived": {
     "trigger_phrases": [
@@ -419,7 +418,7 @@
       "box plot",
       "histogram",
       "create changelog",
-      "repo rule router",
+      "reply rule card",
       "repo rules",
       "create repo rule",
       "repo rule",
@@ -482,7 +481,7 @@
       "shared-backbone",
       "create-quality-control-pipeline",
       "document-diff",
-      "repo-rules-router",
+      "reply-rule-cards",
       "packet-goal-authoring",
       "component-creation",
       "chart-corpus",
@@ -759,9 +758,6 @@
     "repo rules",
     "project rule",
     "repo rule file",
-    "REPO RULES.md",
-    "trigger table",
-    "rule router",
     "retire a rule",
     "revise a rule",
     "revise a repo rule",
@@ -924,6 +920,8 @@
     "runtime folder readme",
     "readme for a runtime folder",
     "readme for the runtime folder",
-    "sync doc for the"
+    "sync doc for the",
+    "reply rule",
+    "rule card"
   ]
 }

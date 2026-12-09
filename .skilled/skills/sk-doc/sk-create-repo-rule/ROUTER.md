@@ -6,7 +6,7 @@ trigger_phrases:
   - "sk-create-repo-rule routing"
 importance_tier: normal
 contextType: general
-version: 1.0.2.0
+version: 1.0.3.0
 router_state: active
 skill_pointer: SKILL.md
 ---
@@ -20,12 +20,12 @@ link that points here; this file holds the declaration a reader parses to decide
 
 ## 1. OVERVIEW
 
-Requests reach this skill when they ask for a repo rule, a project rule, a `REPO RULES.md` row or `/create:repo-rule`, when a recurring failure needs a constraint that binds before an action, when an existing rule no longer matches how the work is done or nothing it prevents still happens, and when a repository needs a rule router because it has none.
+Requests reach this skill when they ask for a repo rule, a reply rule or `/create:repo-rule`, when a recurring reply failure needs a constraint, when an existing reply rule no longer matches how the work is done or nothing it prevents still happens, and when a rule card needs rebuilding.
 
 It routes to two resource families:
 
-- `references/`, which opens at `references/decision-tests.md` on every path and continues through the rule anatomy, the creation standards and the `AGENTS.md` wiring orderings.
-- `assets/`, the blank rule template and the router template a repository with no `REPO RULES.md` needs before any rule can load.
+- `references/`, which opens at `references/decision-tests.md` on every path and continues through the rule anatomy, the creation standards and the card and Gate 6 orderings.
+- `assets/`, the blank rule template.
 
 The router answers one question: given a request, which skill-local resources load, in what order, and
 what happens when nothing matches. Every path below stays inside this skill folder, and no resource other than `DEFAULT_RESOURCE`
@@ -39,8 +39,7 @@ loads before an intent selects it.
 
 - **`CREATE`** (weight 5) fires on `add a rule`, `new repo rule`, `make a rule`, `we should always` and `stop doing`; it loads `references/decision-tests.md`, the default, then `references/rule-anatomy.md` and `assets/repo-rule-template.md`.
 - **`REVISE`** (weight 4) fires on `update the rule`, `change the rule`, `the rule is wrong` and `rule is out of date`; it loads `references/rule-anatomy.md` and `references/agents-md-integration.md`.
-- **`RETIRE`** (weight 4) fires on `remove the rule`, `retire`, `delete the rule` and `no longer applies`; it loads `references/agents-md-integration.md`, the pointer-first ordering that retires a rule leaving no dangling row.
-- **`ROUTER`** (weight 3) fires on `no repo rules`, `set up repo rules`, `REPO RULES.md` and `first rule`; it loads `assets/repo-rules-router-template.md`, the prerequisite emitted before any rule when the target repository has no router.
+- **`RETIRE`** (weight 4) fires on `remove the rule`, `retire`, `delete the rule` and `no longer applies`; it loads `references/agents-md-integration.md`, the fallback-name-first ordering that retires a rule leaving no orphaned card.
 
 ---
 
@@ -56,9 +55,8 @@ The packet's resource domains, its loading levels, its prompt-intent projection 
 - `references/decision-tests.md` — whether the request may become a rule at all. Always first.
 - `references/rule-anatomy.md` — what a rule must contain, what varies, the length bands.
 - `references/creation-standards.md` — five reader tests deciding whether a well-formed rule is worth loading.
-- `references/agents-md-integration.md` — the three wiring points, and the create, revise and retire orderings.
+- `references/agents-md-integration.md`: how a rule reaches sessions through its card and Gate 6, and the create, revise and retire orderings.
 - `assets/repo-rule-template.md` — the blank for a new rule.
-- `assets/repo-rules-router-template.md` — the prerequisite, when no router exists.
 
 ### Resource Loading Levels
 
@@ -66,14 +64,13 @@ The packet's resource domains, its loading levels, its prompt-intent projection 
 |-------|--------------|-----------|
 | ALWAYS | Every invocation | `references/decision-tests.md` |
 | CONDITIONAL | The request survived the tests | `rule-anatomy.md`, `assets/repo-rule-template.md` |
-| CONDITIONAL | The target repository has no router | `assets/repo-rules-router-template.md` |
-| CONDITIONAL | Wiring an accepted rule | `agents-md-integration.md` |
+| CONDITIONAL | Carding an accepted rule | `agents-md-integration.md` |
 | CONDITIONAL | A draft exists and is being finished or reviewed | `creation-standards.md` |
 
 ### Smart Router Pseudocode
 
 The canonical resilient router discovers resources at call time, guards and loads only
-what exists, scores the four operations, and returns a disambiguation checklist rather
+what exists, scores the three operations, and returns a disambiguation checklist rather
 than silently loading nothing:
 
 ```python
@@ -87,18 +84,16 @@ INTENT_MODEL = {
     "CREATE": {"weight": 5, "keywords": ["add a rule", "new repo rule", "make a rule", "we should always", "stop doing"]},
     "REVISE": {"weight": 4, "keywords": ["update the rule", "change the rule", "the rule is wrong", "rule is out of date"]},
     "RETIRE": {"weight": 4, "keywords": ["remove the rule", "retire", "delete the rule", "no longer applies"]},
-    "ROUTER": {"weight": 3, "keywords": ["no repo rules", "set up repo rules", "REPO RULES.md", "first rule"]},
 }
 RESOURCE_MAP = {
     "CREATE": ["references/decision-tests.md", "references/rule-anatomy.md", "assets/repo-rule-template.md"],
     "REVISE": ["references/rule-anatomy.md", "references/agents-md-integration.md"],
     "RETIRE": ["references/agents-md-integration.md"],
-    "ROUTER": ["assets/repo-rules-router-template.md"],
 }
 UNKNOWN_FALLBACK_CHECKLIST = [
     "Confirm the behaviour to bind, or the failure that keeps happening",
     "Confirm the operation: create, revise or retire",
-    "Confirm the target repository and whether it already has a REPO RULES.md",
+    "Confirm the rule governs replies, not a specific action an owning skill covers",
 ]
 
 def discover_markdown_resources() -> set[str]:
@@ -149,8 +144,6 @@ def route_repo_rule_request(request):
         }
 
     intent = max(scores, key=scores.get)                      # Tier 2: happy path
-    if target_repo_has_no_router():
-        load_if_available("assets/repo-rules-router-template.md", inventory, loaded, seen)
     for resource in RESOURCE_MAP[intent]:
         load_if_available(resource, inventory, loaded, seen)
     return {"intent": intent, "resources": loaded}

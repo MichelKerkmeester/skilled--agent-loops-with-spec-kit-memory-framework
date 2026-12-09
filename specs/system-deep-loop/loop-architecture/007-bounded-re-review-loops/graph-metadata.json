@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-deep-loop/loop-architecture/007-bounded-re-review-loops",
+  "spec_folder": "system-deep-loop/loop-architecture/007-bounded-re-review-loops",
+  "parent_id": "system-deep-loop/loop-architecture",
+  "children_ids": [
+    "system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes",
+    "system-deep-loop/loop-architecture/007-bounded-re-review-loops/002-blocking-goal-loop-lint",
+    "system-deep-loop/loop-architecture/007-bounded-re-review-loops/003-stable-finding-identity",
+    "system-deep-loop/loop-architecture/007-bounded-re-review-loops/004-bounded-re-review-mode",
+    "system-deep-loop/loop-architecture/007-bounded-re-review-loops/005-review-scope-rules",
+    "system-deep-loop/loop-architecture/007-bounded-re-review-loops/006-finished-lineage-reap",
+    "system-deep-loop/loop-architecture/007-bounded-re-review-loops/007-doc-drift-severity-rule",
+    "system-deep-loop/loop-architecture/007-bounded-re-review-loops/008-dispatch-gate-preamble",
+    "system-deep-loop/loop-architecture/007-bounded-re-review-loops/009-review-archive-retention"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "bounded re review loops parent phase parent spec"
+    ],
+    "key_topics": [
+      "bounded",
+      "review",
+      "loops",
+      "parent",
+      "phase",
+      "spec",
+      "deep",
+      "remediation",
+      "loop",
+      "chat",
+      "packet",
+      "ran"
+    ],
+    "importance_tier": "important",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "001-research-five-fixes/research/research.md",
+      ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs",
+      ".skilled/skills/system-deep-loop/runtime/scripts/fanout-merge.cjs",
+      ".skilled/commands/deep/review.md",
+      ".skilled/commands/deep/assets/deep-review.yaml",
+      ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
+      ".skilled/skills/system-deep-loop/runtime/scripts/dispatch-iteration.cjs",
+      "001-research-five-fixes/decision-record.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "lint-goal-criteria.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "fanout-merge.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-deep-loop/runtime/scripts/fanout-merge.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": ".skilled/commands/deep/review.md",
+        "source": "derived"
+      },
+      {
+        "name": "deep-review.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/deep/assets/deep-review.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "fanout-run.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "dispatch-iteration.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-deep-loop/runtime/scripts/dispatch-iteration.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Documentation Map",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Measured Behavior",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "A `/deep:review` remediation loop on the chat UX packet ran 25 rounds without reaching 0 active P0 and 0 active P1",
+    "created_at": "2026-12-09T13:34:14Z",
+    "last_save_at": "2026-12-09T14:57:06.094Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md"
+    ],
+    "source_fingerprint": "sha256:d40b71a5bcd337f8a3cf5de9cde14d133e3dc2b9a46ceb726002c29d077cb462",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "23334a0ff5621ad876da570db94944e2442d593e326ab935b04d033bdd67da4f"
+    },
+    "last_active_at": null
+  }
+}

@@ -1,7 +1,7 @@
 ---
 title: "DRV-007 -- Scope discovery and dimension ordering"
 description: "Verify that scope discovery resolves target type to a file list and dimensions are ordered by risk priority (Correctness > Security > Traceability > Maintainability)."
-version: 1.11.1.0
+version: 1.11.2.0
 ---
 
 # DRV-007 -- Scope discovery and dimension ordering
@@ -30,7 +30,7 @@ Operators should run this as a real orchestrator-led check rather than a synthet
 - Expected execution process: Inspect the YAML scope discovery step for target type resolution rules, then the dimension ordering step for priority ordering, then the quick reference for the documented dimension table.
 - Desired user-facing outcome: The user can be told which files will be reviewed for their target type and that dimensions are reviewed in risk-priority order.
 - Expected signals: The scope discovery step has resolution rules for each target type (spec-folder, skill, agent, track, files). The dimension ordering step enforces correctness > security > traceability > maintainability. The quick reference dimension table matches.
-- Pass/fail posture: PASS if scope resolution covers all target types and dimension ordering matches the documented priority. FAIL if any target type lacks resolution rules or dimensions are misordered.
+- Pass/fail posture: PASS if scope resolution covers all target types, the spec-folder sweep is first-generation only and recorded, and dimension ordering matches the documented priority. FAIL if any target type lacks resolution rules or dimensions are misordered.
 
 ---
 
@@ -49,11 +49,11 @@ Validate deep-review scope discovery and dimension ordering for target resolutio
 2. `bash: sed -n '/step_scope_discovery/,/step_order_dimensions/p' .skilled/commands/deep/assets/deep-review.yaml`
 3. `bash: rg -n 'correctness.*security.*traceability.*maintainability|priority.*1|priority.*2|priority.*3|priority.*4|D1|D2|D3|D4' .skilled/skills/system-deep-loop/deep-review/references/protocol/quick-reference.md .skilled/commands/deep/assets/deep-review.yaml`
 ### Expected
-The scope discovery step has resolution rules for each target type. The dimension ordering step enforces correctness > security > traceability > maintainability. The quick reference dimension table matches.
+The scope discovery step has resolution rules for each target type. The spec-folder rule ends with a describing-doc sweep that runs on the first generation only, drops generic terms, searches an allowlisted doc surface and records each term and added file in `review/scope-sweep.md`. The dimension ordering step enforces correctness > security > traceability > maintainability. The quick reference dimension table matches.
 ### Evidence
 Capture the scope resolution rules for each target type, the dimension ordering step, and the quick reference dimension table.
 ### Pass/Fail
-PASS if scope resolution covers all target types and dimension ordering matches the documented priority. FAIL if any target type lacks resolution rules or dimensions are misordered.
+PASS if scope resolution covers all target types, the spec-folder sweep is first-generation only and recorded, and dimension ordering matches the documented priority. FAIL if any target type lacks resolution rules or dimensions are misordered.
 ### Failure Triage
 Check the YAML step_scope_discovery resolve block for each target type (spec-folder, skill, agent, track, files) and verify step_order_dimensions has the correct priority sequence.
 ---

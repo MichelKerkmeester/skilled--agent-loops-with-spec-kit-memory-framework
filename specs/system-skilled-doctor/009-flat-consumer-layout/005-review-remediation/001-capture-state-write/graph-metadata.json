@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/001-capture-state-write",
+  "spec_folder": "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/001-capture-state-write",
+  "parent_id": "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "capture state write",
+      "phase 1 capture state write",
+      "capture drops keys regeneratePending",
+      "capture state write plan",
+      "capture state write tasks",
+      "capture state write implementation summary"
+    ],
+    "key_topics": [
+      "capture",
+      "state",
+      "write",
+      "phase",
+      "drops",
+      "keys",
+      "regeneratepending",
+      "plan",
+      "tasks",
+      "implementation",
+      "summary",
+      "captureunderlock"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      ".skilled/commands/doctor/scripts/overlay-engine.cjs",
+      ".skilled/commands/doctor/scripts/tests/overlay-engine-sync.test.cjs",
+      ".skilled/commands/doctor/scripts/tests/overlay-engine-ux.test.cjs",
+      "scratch/capture-state-repro.test.cjs",
+      ".skilled/skills/system-skilled-doctor/references/overlays.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "overlay-engine.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/overlay-engine.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "overlay-engine-sync.test.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/tests/overlay-engine-sync.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "overlay-engine-ux.test.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/tests/overlay-engine-ux.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "capture-state-repro.test.cjs",
+        "kind": "file",
+        "path": "scratch/capture-state-repro.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "overlays.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-doctor/references/overlays.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview One",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Single",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "`captureUnderLock` writes `sync-state.json` with only `pin`, `files`, `links`, `items` and `sets`, so a capture erases the `keys` record and the `regeneratePending` flag",
+    "created_at": "2026-12-08T19:04:57Z",
+    "last_save_at": "2026-12-08T19:35:25.774Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:560f0638e470440185e7660fc42605c163747b4288a3e252d223a585930b687b",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "f85e8e86348acbc64743ef8e3c3aab366e4a017f5401b8e7a14d52201def071d",
+      "plan.md": "d9017ba15bd42c44ffc059a2524f964c51c0669f0dd90bfd406b3918bd3a49d2",
+      "tasks.md": "8095b25bbdcdbb1ab5f868f2ca4934cb1607b2d689a16d2b2f88c76c4442a97d",
+      "implementation-summary.md": "0fc21fcfe41a4961606bb575b56c60a0c68b1596f58cc4a79fccb11ecf978a00"
+    },
+    "last_active_at": null
+  }
+}

@@ -154,6 +154,9 @@ export function isReadOnlyExplainer(promptLower: string): boolean {
     && !/\b(then|and)\s+(add|build|change|configure|create|edit|fix|generate|implement|modify|move|patch|refactor|rename|replace|run|save|start|update|write)\b/.test(promptLower)) {
     return true;
   }
-  const write = /\b(add|build|change|configure|create|disable[sd]?|edit|enable[sd]?|execute|fix|generate|implement|modify|patch|refactor|rename|re-?run|run|save|switch (?:on|off)|turn (?:on|off)|update|write)\b/.test(promptLower);
-  return readOnly && !write && !skillSurface;
+  const write = /\b(add|build|change|configure|create|disable[sd]?|edit|enable[sd]?|execute|fix|generate|implement|modify|patch|refactor|rename|re-?pin|re-?run|run|save|switch (?:on|off)|turn (?:on|off)|update|write)\b/.test(promptLower);
+  // A bare move is as often a question about moving something, so only a move to
+  // a commit inside one sentence counts as asking for it.
+  const moveToCommit = /\bmove\b[^.?!]*?\bto\b[^.?!]*?\bcommits?\b/.test(promptLower);
+  return readOnly && !write && !moveToCommit && !skillSurface;
 }

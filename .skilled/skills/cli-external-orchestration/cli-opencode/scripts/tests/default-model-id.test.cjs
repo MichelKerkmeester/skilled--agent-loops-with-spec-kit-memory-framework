@@ -4,9 +4,9 @@
 // ───────────────────────────────────────────────────────────────────
 'use strict';
 
-// One default serves every dispatch: the llmgateway route, marked with a `✓`
-// row in the roster's `### llmgateway` table. The opencode-go provider stays
-// documented as a non-default route. The roster, the skill's default
+// One default serves every direct dispatch: the openscale route, marked with a `✓`
+// row in the roster's `### openscale` table. The opencode-go and llmgateway providers
+// stay documented as non-default routes. The roster, the skill's default
 // invocation and every scenario document name that default, and they drifted apart
 // when the gateway retired an id: the roster moved to the live slug while the docs kept
 // dispatching the dead one. The roster is the single source, and these tests hold the
@@ -31,9 +31,9 @@ const REPO_ROOT = path.resolve(SKILL_ROOT, '..', '..', '..', '..');
 // checkout runs unless a flag overrides it.
 const OPENCODE_CONFIG = path.join(REPO_ROOT, 'opencode.json');
 
-// The default, the `✓` row of the roster's `### llmgateway` table, dispatched with the
+// The default, the `✓` row of the roster's `### openscale` table, dispatched with the
 // `#max` effort suffix on the id.
-const DEFAULT_ID = 'llmgateway/deepseek-v4.1-flash-1017';
+const DEFAULT_ID = 'openscale/deepseek/deepseek-v4.1-flash';
 
 // The gateway serves two DeepSeek V4.1 Flash releases under separate ids. The older one
 // stays selectable and pinnable, so the roster must keep listing it as a non-default row
@@ -173,8 +173,12 @@ test('the roster lists opencode-go rows but marks no default', () => {
   assertNoRosterDefault('opencode-go');
 });
 
-test('the roster names one llmgateway default', () => {
-  assertSingleRosterDefault('llmgateway', DEFAULT_ID);
+test('the roster names one openscale default', () => {
+  assertSingleRosterDefault('openscale', DEFAULT_ID);
+});
+
+test('the roster lists llmgateway rows but marks no default', () => {
+  assertNoRosterDefault('llmgateway');
 });
 
 test('the roster keeps the previous llmgateway release as a non-default row', () => {
@@ -191,7 +195,7 @@ test('the roster keeps the previous llmgateway release as a non-default row', ()
   assert.ok(notes.includes('2026-10-24'), `${PREVIOUS_RELEASE_ID} carries no 2026-10-24 deactivation note`);
 });
 
-test('the default invocation names the llmgateway default with its effort suffix', () => {
+test('the default invocation names the openscale default with its effort suffix', () => {
   const lines = read(SKILL).split('\n');
   const start = lines.findIndex((line) => line.startsWith('### Default Invocation'));
   assert.notEqual(start, -1, 'SKILL.md has no "### Default Invocation" section');

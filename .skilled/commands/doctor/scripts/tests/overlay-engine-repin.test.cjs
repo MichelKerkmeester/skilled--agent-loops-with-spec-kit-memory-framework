@@ -1699,3 +1699,218 @@ test('repin --stage with a sibling overlay folder refuses the workspace holding 
   assert.equal(treeDigest(fixture.tree), treeBefore);
   assert.equal(treeDigest(fixture.overlayDir), overlayBefore);
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 10. A TREE THAT IS THE PROJECT'S REPOSITORY ROOT
+// ─────────────────────────────────────────────────────────────────────────────
+
+// A project that vendors upstream at its repository root keeps its own folders
+// beside the vendored ones. The stage must copy only what a re-pin reads, yet
+// report the same changes the live run reports.
+const FLAT_OPENCODE_UPSTREAM = '{"model": "upstream"}\n';
+
+function createFlatRootFixture(t) {
+  const fixture = createRepinFixture(t, {
+    oldEntries: { 'opencode.json': FLAT_OPENCODE_UPSTREAM },
+    newEntries: { 'repo-rules/new-rule.md': 'rule\n', 'specs/notes.md': 'notes\n' },
+  });
+  // An overlay whose destination is a root file outside the copied roots and outside rootFiles.
+  writeFile(fixture.overlayDir, 'files/opencode.json', '{"model": "project"}\n');
+  fixture.manifest.overlays.push({
+    id: 'opencode-model',
+    scope: 'file',
+    source: 'files/opencode.json',
+    destination: 'opencode.json',
+    pinnedSha256: sha256(Buffer.from(FLAT_OPENCODE_UPSTREAM)),
+  });
+  writeManifest(fixture);
+  const seeded = fixture.run(['apply']);
+  assert.equal(seeded.code, 0, seeded.output);
+  // Project folders a re-pin never reads, and an earlier run record.
+  writeFile(fixture.tree, '.git/HEAD', 'ref: refs/heads/main\n');
+  writeFile(fixture.tree, 'specs/track/spec.md', 'project spec\n');
+  writeFile(fixture.tree, 'tests/run-all.sh', '#!/bin/sh\n');
+  writeFile(fixture.tree, 'repo-rules/local.md', 'local rule\n');
+  writeFile(fixture.runsDir, 'old-run/report.json', '{}\n');
+  return fixture;
+}
+
+test('repin --stage at a repository root copies only what a re-pin reads and reports what the live run reports', (t) => {
+  const staged = createFlatRootFixture(t);
+  const live = createFlatRootFixture(t);
+  const stageDir = path.join(staged.workspace, 'stage');
+
+  const stageRun = staged.repin(['--stage', stageDir, '--json']);
+  assert.equal(stageRun.code, 0, stageRun.output);
+  const stageReport = JSON.parse(stageRun.stdout);
+  assert.equal(stageReport.result, 'STAGED', stageRun.output);
+
+  for (const projectPath of ['.git', 'specs/track', 'tests', 'repo-rules/local.md', 'skilled-overlays/repin-runs/old-run']) {
+    assert.equal(fs.existsSync(path.join(stageDir, projectPath)), false, projectPath + ' was staged');
+  }
+  // A folder upstream changes but the re-pin does not copy keeps its kind, so the not-copied list still names it.
+  assert.equal(fs.lstatSync(path.join(stageDir, 'repo-rules')).isDirectory(), true);
+  assert.equal(read(stageDir, 'opencode.json'), '{"model": "project"}\n');
+
+  const liveRun = live.repin(['--json']);
+  assert.equal(liveRun.code, 0, liveRun.output);
+  const liveReport = JSON.parse(liveRun.stdout);
+  for (const key of ['notCopied', 'rootFiles', 'upstreamLost', 'copy', 'delete']) {
+    assert.deepEqual(stageReport[key], liveReport[key], key);
+  }
+  assert.ok(stageReport.notCopied.includes('repo-rules/new-rule.md'), stageReport.notCopied.join('\n'));
+  assert.ok(stageReport.notCopied.includes('specs/notes.md'), stageReport.notCopied.join('\n'));
+});
+
+// A link inside a copied entry can point at a top-level folder the manifest never
+// names. The stage has to copy that folder too, or the link dangles in the stage
+// and the staged re-pin blocks on a path the live re-pin finds.
+function assertStageEndsLikeLive(t, addLinkedFolder, fixtureOptions = {}) {
+  const make = () => {
+    const fixture = createRepinFixture(t, fixtureOptions);
+    addLinkedFolder(fixture);
+    writeManifest(fixture);
+    const applied = fixture.run(['apply']);
+    assert.equal(applied.code, 0, applied.output);
+    writeFile(fixture.tree, 'unrelated/notes.md', 'project\n');
+    return fixture;
+  };
+  const staged = make();
+  const live = make();
+  const stageDir = path.join(staged.workspace, 'stage');
+
+  const stageRun = staged.repin(['--stage', stageDir]);
+  assert.equal(stageRun.code, 0, stageRun.output);
+  assert.match(stageRun.output, /^RESULT: STAGED$/m);
+  // Only a folder a copied link reaches joins the stage.
+  assert.equal(fs.existsSync(path.join(stageDir, 'unrelated')), false, 'a folder no link reaches was staged');
+
+  const liveRun = live.repin([]);
+  assert.equal(liveRun.code, 0, liveRun.output);
+  assert.match(liveRun.output, /^RESULT: PASSED$/m);
+  return stageDir;
+}
+
+test('repin --stage copies the folder a layout link points to, so the stage ends as the live re-pin ends', (t) => {
+  const stageDir = assertStageEndsLikeLive(t, (fixture) => {
+    writeFile(fixture.tree, 'project-docs/keep.md', 'project\n');
+    writeFile(fixture.overlayDir, 'files/tool.md', 'tool\n');
+    fixture.manifest.layoutLinks.push({ path: 'docs', target: 'project-docs' });
+    fixture.manifest.overlays.push({ id: 'tool', scope: 'file', source: 'files/tool.md', destination: 'docs/tool.md' });
+  });
+  assert.equal(read(stageDir, 'project-docs/keep.md'), 'project\n');
+  assert.equal(read(stageDir, 'docs/tool.md'), 'tool\n');
+});
+
+test('repin --stage copies the folder a project link points to, so the stage ends as the live re-pin ends', (t) => {
+  const stageDir = assertStageEndsLikeLive(t, (fixture) => {
+    writeFile(fixture.tree, 'proj-skills/mine/SKILL.md', 'mine\n');
+    fs.symlinkSync('../../proj-skills/mine', path.join(fixture.tree, '.skilled/skills/mine'));
+    writeFile(fixture.overlayDir, 'files/mine.md', 'overlay mine\n');
+    fixture.manifest.overlays.push({
+      id: 'mine', scope: 'file', source: 'files/mine.md', destination: '.skilled/skills/mine/SKILL.md',
+    });
+  });
+  assert.equal(read(stageDir, '.skilled/skills/mine/SKILL.md'), 'overlay mine\n');
+});
+
+test('repin --stage with a sibling overlay folder leaves its past run records out of the stage', (t) => {
+  const fixture = createRepinFixture(t, SIBLING);
+  writeFile(fixture.runsDir, 'old-run/report.json', '{}\n');
+  const stageDir = path.join(fixture.workspace, 'stage');
+
+  const staged = fixture.repin(['--stage', stageDir]);
+  assert.equal(staged.code, 0, staged.output);
+  const roots = stagedRoots(fixture, stageDir);
+  assert.equal(fs.existsSync(path.join(roots.overlay, 'overlay-manifest.json')), true);
+  // The staged re-pin writes its own run record there, so only the old one must be absent.
+  assert.equal(fs.existsSync(path.join(roots.overlay, 'repin-runs', 'old-run')), false, 'a past run record was staged');
+  assert.equal(read(fixture.runsDir, 'old-run/report.json'), '{}\n');
+});
+
+// A top-level entry upstream changed is kept by kind. When a copied link reaches
+// it, a folder kept empty still needs its contents, links inside it included,
+// while a file or link kept that way is already whole and must not be copied again.
+test('repin --stage fills a folder kept by kind that a link reaches, and follows the links inside it', (t) => {
+  const stageDir = assertStageEndsLikeLive(t, (fixture) => {
+    writeFile(fixture.tree, 'shared/mine/SKILL.md', 'mine\n');
+    writeFile(fixture.tree, 'deep/notes.md', 'deep\n');
+    fs.symlinkSync('../../deep', path.join(fixture.tree, 'shared/mine/deep'));
+    fs.symlinkSync('../../shared/mine', path.join(fixture.tree, '.skilled/skills/mine'));
+  }, { newEntries: { 'shared/up.md': 'upstream\n' } });
+  assert.equal(read(stageDir, 'shared/mine/SKILL.md'), 'mine\n');
+  assert.equal(read(stageDir, 'deep/notes.md'), 'deep\n');
+});
+
+test('repin --stage keeps a top-level link kept by kind once when another link reaches it', (t) => {
+  const stageDir = assertStageEndsLikeLive(t, (fixture) => {
+    writeFile(fixture.tree, 'proj-shared/mine/SKILL.md', 'mine\n');
+    fs.symlinkSync('proj-shared', path.join(fixture.tree, 'shared'));
+    fs.symlinkSync('../../shared/mine', path.join(fixture.tree, '.skilled/skills/mine'));
+  }, { newEntries: { shared: 'upstream shared\n' } });
+  assert.equal(fs.readlinkSync(path.join(stageDir, 'shared')), 'proj-shared');
+  assert.equal(read(stageDir, '.skilled/skills/mine/SKILL.md'), 'mine\n');
+});
+
+// Upstream may turn a folder into a file or a link. When the run deletes every
+// file the folder holds, the folder is upstream's own, and the delete-then-copy
+// order leaves the path free for the new shape.
+for (const [shape, upstreamValue, readShape] of [
+  ['file', 'now a file\n', (filePath) => fs.readFileSync(filePath, 'utf8')],
+  ['link', { link: 'skills' }, (filePath) => fs.readlinkSync(filePath)],
+]) {
+  test(`a re-pin replaces a folder upstream now ships as a ${shape}, and the rollback puts the folder back`, (t) => {
+    const fixture = createRepinFixture(t, {
+      oldEntries: { '.skilled/x/a.txt': 'a\n', '.skilled/x/sub/b.txt': 'b\n' },
+      newEntries: { '.skilled/x': upstreamValue },
+    });
+    const result = fixture.repin();
+    assert.equal(result.code, 0, result.output);
+    assert.equal(readShape(path.join(fixture.tree, '.skilled/x')), shape === 'file' ? 'now a file\n' : 'skills');
+
+    const runId = fs.readdirSync(fixture.runsDir)[0];
+    const rolledBack = fixture.run(['repin', '--rollback', runId]);
+    assert.equal(rolledBack.code, 0, rolledBack.output);
+    assert.equal(read(fixture.tree, '.skilled/x/a.txt'), 'a\n');
+    assert.equal(read(fixture.tree, '.skilled/x/sub/b.txt'), 'b\n');
+  });
+}
+
+test('a re-pin still refuses a folder upstream now ships as a file while it holds a project file', (t) => {
+  const fixture = createRepinFixture(t, {
+    oldEntries: { '.skilled/x/a.txt': 'a\n' },
+    newEntries: { '.skilled/x': 'now a file\n' },
+  });
+  writeFile(fixture.tree, '.skilled/x/mine.md', 'project file\n');
+  const before = fixture.digest();
+  const result = fixture.repin();
+  assert.equal(result.code, 2, result.output);
+  assert.match(result.output, /^refuse: (unowned )?\.skilled\/x /m);
+  assert.equal(fixture.digest(), before);
+});
+
+// A run that stopped before it wrote the tree has nothing to roll back, so it
+// names no rollback and leaves no run folder a rollback would then refuse.
+test('a re-pin that fails in its backup step prints no rollback line and keeps no run folder', (t) => {
+  const fixture = createRepinFixture(t);
+  fixture.manifest.regenerate[0].outputs.push('gen.fifo');
+  writeManifest(fixture);
+  const fifo = path.join(fixture.tree, 'gen.fifo');
+  const made = spawnSync('mkfifo', [fifo], { encoding: 'utf8' });
+  assert.equal(made.status, 0, made.stderr);
+
+  const result = fixture.repin();
+  assert.equal(result.code, 2, result.output);
+  assert.match(result.output, /^error: refusing to back up gen\.fifo, which is not a file or a link$/m);
+  assert.match(result.output, /failed in its backup step/);
+  assert.doesNotMatch(result.output, ROLLBACK_LINE);
+  assert.doesNotMatch(result.output, /Next: add "gen\.fifo" to repin\.exclude/);
+  assert.deepEqual(fs.existsSync(fixture.runsDir) ? fs.readdirSync(fixture.runsDir) : [], []);
+
+  // Followed, the Next line lets the same re-pin finish.
+  const next = result.output.match(/^ {2}Next: mv '?([^' ]+)'? '?([^' ]+)'?, then rerun the re-pin$/m);
+  assert.ok(next, result.output);
+  fs.renameSync(next[1], next[2]);
+  const rerun = fixture.repin();
+  assert.equal(rerun.code, 0, rerun.output);
+});

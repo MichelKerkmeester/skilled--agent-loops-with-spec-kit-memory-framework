@@ -8,7 +8,7 @@ trigger_phrases:
   - "goal chat slice"
 importance_tier: normal
 contextType: general
-version: 1.2.6.0
+version: 1.2.7.0
 ---
 
 # sk-create-goal
@@ -151,7 +151,9 @@ The goal checker is read-only. It reads the goal and its direct phase-child fold
 
 The cap covers a top-level packet and any folder that is a phase parent, meaning it has phase children or its `spec.md` declares the phase level. Only a phase child that is neither is exempt. Its packet report reads `packet_budget=unknown`. When a parent runs over, cut in the order in section 3 of [the budget and handoff reference](./references/budget-and-handoff.md) and measure again. Never drop a criterion to fit the budget.
 
-The advisory criteria lint checks the two criteria rules the checker leaves alone. It flags a criterion whose subject the line never names. It also flags one whose check needs another document. It is advisory. Plain findings leave the exit code at 0. A usage error exits 2.
+The criteria lint checks the two criteria rules the checker leaves alone. It flags a criterion whose subject the line never names. It also flags one whose check needs another document. Those two rules are advisory and leave the exit code at 0.
+
+The lint also blocks one shape: a review loop that runs until zero P0 or P1 with no round cap or no exit for a round that makes no progress. It reads the Decisions and Completion Criteria sections, prints a `loop_cap` row and exits 1. An iteration count is not a cap, because it limits one run and not how often the run repeats. A usage error exits 2.
 
 ### The Session Boundary
 
@@ -218,7 +220,7 @@ When its objective, decisions, binding table or criteria change. A change inside
 | Goal conformance | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs <packet>` | `RESULT: PASSED (5/5 checks)`, exit 0 |
 | Budget and slice | `node .skilled/hooks/goal/bin/goal.cjs packet <packet> --workspace "$PWD"` | `packet_budget=ok` and the quoted `chat_slice` |
 | Checker, lint and template parity | `node --test .skilled/skills/sk-doc/sk-create-goal/scripts/tests/` | `pass 36` with `fail 0` |
-| Advisory criteria lint | `node .skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs --all` | `errors=0` and `scratch_excluded=`, exit 0 |
+| Criteria lint | `node .skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs <packet>` | `errors=0` and `loop_cap_violations=0`, exit 0 |
 | Playbook package | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package .skilled/skills/sk-doc/sk-create-goal/manual-testing-playbook` | `PASS` with `scenarios=10` and `violations=0`, exit 0 |
 
 ---

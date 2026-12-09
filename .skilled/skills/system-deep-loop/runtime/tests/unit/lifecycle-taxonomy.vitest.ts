@@ -12,6 +12,7 @@ const TAXONOMY = '../../lib/deep-loop/lifecycle-taxonomy.cjs';
 
 const taxonomy = nodeRequire(TAXONOMY) as {
   STOP_REASONS: Record<string, string>;
+  GENERATION_STOP_REASONS: Record<string, string>;
   SESSION_OUTCOMES: Record<string, string>;
 };
 
@@ -36,6 +37,12 @@ describe('lifecycle taxonomy (promoted contract)', () => {
       'rolledBack',
       'advisoryOnly',
     ]);
+  });
+
+  it('declares the two generation stop reasons apart from the session enum', () => {
+    expect(Object.values(taxonomy.GENERATION_STOP_REASONS)).toEqual(['rereviewCapReached', 'rereviewStalled']);
+    expect(Object.isFrozen(taxonomy.GENERATION_STOP_REASONS)).toBe(true);
+    expect(Object.values(taxonomy.STOP_REASONS)).not.toContain('rereviewCapReached');
   });
 
   it('freezes both enums', () => {

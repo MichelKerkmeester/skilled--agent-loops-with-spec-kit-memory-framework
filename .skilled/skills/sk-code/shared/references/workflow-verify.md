@@ -8,7 +8,7 @@ trigger_phrases:
   - "completion claim gate"
 importance_tier: important
 contextType: general
-version: 2.2.7.0
+version: 2.2.8.0
 ---
 
 # Workflow Reference - Verification
@@ -80,7 +80,7 @@ Verification compares against the baseline whenever it states a no-regressions o
 
 No baseline means no broad no-regressions claim. A narrower claim tied to fresh evidence still stands.
 
-The baseline floor belongs to `.skilled/repo-rules/evidence-and-proof.md` section 5 (BASELINES). This table is the sk-code record shape for it. Implementation records its Baseline row before the first edit.
+The baseline floor belongs to `.skilled/skills/sk-code/shared/references/universal/evidence-and-proof.md` section 6 (BASELINES). This table is the sk-code record shape for it. Implementation records its Baseline row before the first edit.
 
 ### Verification Ladder
 
@@ -97,7 +97,7 @@ Climb from the cheapest rung to the most authoritative and name what each rung c
 
 After green evidence for a new or modified test, confirm the test can fail for the right reason when that is feasible. A true red result is an assertion failing against the intended behavior. A compile error, or a command that never reached the assertion, is not a satisfying red. If a test stays green after the guarded behavior is broken, report it as a verification defect and hand back.
 
-This applies the idea behind `.skilled/repo-rules/evidence-and-proof.md` section 4 (THE NEGATIVE CONTROL): a check that passes whether or not the behavior works proves nothing. The before-fix half of that control, reproducing the failure with the same check, is step 2 of the [Debug Loop](./workflow-debug.md#debug-loop).
+This applies the idea behind `.skilled/skills/sk-code/shared/references/universal/evidence-and-proof.md` section 5 (THE NEGATIVE CONTROL): a check that passes whether or not the behavior works proves nothing. The before-fix half of that control, reproducing the failure with the same check, is step 2 of the [Debug Loop](./workflow-debug.md#debug-loop).
 
 ### Pre-Claim Gate Substance
 
@@ -113,7 +113,7 @@ Walk every gate in order before any status claim:
 | Reread | Reread the request and its amendments, and confirm each outcome it asks for is backed by recorded evidence or named as not done. |
 | Claim | State only the narrow claim the evidence supports. |
 
-The Verify row guards against the four ways a green run lies, which `.skilled/repo-rules/evidence-and-proof.md` section 3 lists: it did not run, it ran on the wrong thing, it ran on stale artifacts or it asserted nothing.
+The Verify row guards against the four ways a green run lies, which `.skilled/skills/sk-code/shared/references/universal/evidence-and-proof.md` section 4 lists: it did not run, it ran on the wrong thing, it ran on stale artifacts or it asserted nothing.
 
 ### OpenCode Verification Reality
 

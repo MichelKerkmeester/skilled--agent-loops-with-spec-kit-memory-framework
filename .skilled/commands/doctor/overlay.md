@@ -73,6 +73,8 @@ Load the presentation contract before showing anything the operator reads. That 
 | `--rollback <run-id>` | `repin` | Restore the backup one re-pin run kept, instead of re-pinning |
 | `list`, `?`, `menu` | the command | Show the startup menu and the route manifest, and load no workflow |
 
+The engine also has two entry points that hooks run outside this router: the `overlay-guard` hook runs `--guard <path>` before an agent's write, and a project's git commit hook runs `pre-commit`, both described in section 4 of `.skilled/skills/system-skilled-doctor/references/overlays.md`.
+
 1. Read `.skilled/commands/doctor/assets/doctor-overlay-presentation.txt`.
 2. Read `.skilled/commands/doctor/_routes.yaml` and keep the `/doctor:overlay` routes.
 3. If the bound target is unknown, render the presentation contract's unknown-target failure and stop.
@@ -107,7 +109,7 @@ The following content lives only in `.skilled/commands/doctor/assets/doctor-over
 10. With `--relayout`, the run asks the relayout question once, against that `offLayout` plan. Any answer other than yes is a no, so the run ends as cancelled and nothing is written.
 11. After that yes, `apply --relayout` runs `overlay-engine.cjs apply --relayout` with the same `--root`, then `overlay-engine.cjs apply` with the same `--root`. The engine takes its own lock, copies every source it moves into `<overlay folder>/relayout-runs/<stamp>/`, moves each one onto its layout path, `framework/` for a `.skilled/` destination and `root/` for any other, and points the manifest's fields and layout links there. It refuses with exit 2 rather than overwrite an existing target, and then nothing is written. The run retargets each live link that named a moved copy and prints a `relinked` line for it. The apply that follows writes the destinations from the moved sources.
 12. Any of the four writes is re-read through `overlay-engine.cjs status`, and that verdict is shown beside the engine's own result lines.
-13. `repin` first runs `overlay-engine.cjs repin --stage <dir>` with the same `--upstream`, `--to` and `--root` into a fresh temporary folder, and that report is the plan. The live tree is not touched.
+13. `repin` first runs `overlay-engine.cjs repin --stage <dir>` with the same `--upstream`, `--to` and `--root` into a fresh temporary folder, and that report is the plan. The stage copies only what the re-pin reads: the repin roots, the root files, the setting file, the overlay folder without its `repin-runs/` and the top level of every path the manifest names, plus the top-level entry a copied link points to inside the tree. A project folder outside those is left out, or kept as an empty folder when upstream changed it, and the live tree is not touched.
 14. A stage report that lists a blocked overlay stops the run before the question, because the operator rebases those overlays first and then reruns. A refusal or a failed check on the copy stops it the same way, and nothing is written.
 15. `repin` asks the repin question once, against the stage report on screen. Any answer other than yes is a no, so the run ends as cancelled and nothing is written.
 16. After the yes, `repin` runs `overlay-engine.cjs repin` with the same flags. The engine backs up every path it touches before its first write. When the run fails after that backup, the route shows the engine's rollback line, asks a separate rollback question and runs `overlay-engine.cjs repin --rollback <run-id>` only after that yes.

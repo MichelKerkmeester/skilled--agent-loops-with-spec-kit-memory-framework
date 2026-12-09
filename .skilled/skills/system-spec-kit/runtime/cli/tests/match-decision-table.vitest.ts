@@ -385,6 +385,50 @@ describe('match-decision-table CLI', () => {
     }
   });
 
+  it('matches a queued answer by the source key a writer record names, across projects', () => {
+    // A save run from another project writes the record and consumes the keys
+    // there, so the queue's own project still lists them. The writer's record has
+    // no answer column, only the source key under each appendix id, and that key
+    // is the proof the answer is already recorded.
+    const project = makeProject();
+    writeQueue(project, 'session-alpha', [DRAFT_ROW, UNMATCHED_ROW]);
+    const otherRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'decision-match-other-'));
+    createdRoots.add(otherRoot);
+    const recordPath = path.join(otherRoot, RECORD_FILENAME);
+    fs.writeFileSync(
+      recordPath,
+      [
+        '## Operator Decisions',
+        '',
+        '| ID | Decided | Why | Supersedes | Carried by |',
+        '|----|---------|-----|------------|------------|',
+        '| Q001 | Refresh the cache daily. | Not stated. | None | spec.md |',
+        '| Q002 | Keep the autosaved draft. | Not stated. | None | spec.md |',
+        '',
+        '### Q001',
+        '<!-- source: claude:other:toolu_8:0 -->',
+        '',
+        '### Q002',
+        `<!-- source: ${DRAFT_ROW.key} -->`,
+        '',
+      ].join('\n'),
+    );
+    const recordHashBefore = hashFile(recordPath);
+    const args = ['--project-root', project.root, '--session', 'session-alpha', '--record', recordPath, '--apply'];
+
+    const result = runCli(args);
+
+    expect(result.code).toBe(0);
+    expect(result.stdout.split('\n').filter((line) => line !== '')).toEqual([
+      '1 Q002 1.00',
+      '2 pending no row',
+      'consumed 1, refused 0, pending 1',
+    ]);
+    expect(readConsumed(project).map((row) => [row.key, row.id])).toEqual([[DRAFT_ROW.key, 'Q002']]);
+    expect(hashFile(recordPath)).toBe(recordHashBefore);
+    expect(runCli(['--project-root', project.root, '--scan-orphans']).stdout.trim()).toBe('1 session-alpha');
+  });
+
   it('exits 2 in every mode when the project root is not a directory', () => {
     const project = makeProject();
     const fileRoot = path.join(project.root, 'not-a-folder');

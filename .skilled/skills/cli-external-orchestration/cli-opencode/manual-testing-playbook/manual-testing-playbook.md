@@ -1,7 +1,7 @@
 ---
 title: "cli-opencode: Manual Testing Playbook"
 description: "Operator-facing reference combining the manual testing directory, integrated review/orchestration guidance, execution expectations, and per-feature validation files for the cli-opencode CLI orchestrator skill."
-version: 1.4.35.0
+version: 1.4.36.0
 ---
 
 # cli-opencode: Manual Testing Playbook
@@ -45,9 +45,9 @@ Canonical package artifacts:
 
 This playbook provides deterministic scenarios validating the `cli-opencode` skill surface. Each feature keeps its global `CO-NNN` ID (or `CO-RNN`/`CO-HNN`/`CO-NNN` routing-recall IDs, or `cli-opencode-EC-NNN` for the hermetic stress-matrix category). 33 of the original 35 link to a dedicated feature file with the full execution contract, while CO-007 and CO-021 remain root-embedded scenario summaries pending a dedicated feature file (see sections 8, 12 and 18). `CO-038` adds the shared sk-git preflight advisory, the `intra-routing-recall/` category adds 10 intent-routing recall scenarios, and the `stress/` category adds 14 hermetic fan-out/lineage cells. The `plugin-utilization/` category adds 17 live scenarios, CO-040 to CO-056, one per repository plugin, each run on OpenCode 2.
 
-Coverage note: Every scenario targets OpenCode 2 (2.3.2). Effort rides on `-m` as a `#<level>` suffix and the spawn directory carries the working directory, while `run` has no sharing, port, directory, remote-attach or plugin-disable flag ([install reference](../references/install-and-versions.md)). The playbook covers the canonical default invocation (`llmgateway/deepseek-v4.1-flash-1017#max` + `--format json`), the three documented use cases (external dispatch, parallel detached, cross-AI handback per ADR-002), the multi-provider matrix (llmgateway default with the flash max pin, kimi-for-coding direct plan), the 8-agent routing surface (general / context / orchestrate / write / review / debug / deep-research / deep-review / ai-council), session continuity surfaces (`-c`, `-s <id>`, `--fork`, the `--share` prohibition), the 16-template inventory plus CLEAR quality card, the parallel-detached exception path with `</dev/null` worker farms, cross-repo dispatch from the spawn directory and cross-server dispatch via `--server`. A reader checks that `opencode models --standalone` lists the `<provider>/` prefix of the model you pass to `-m` first. Self-invocation refusal (ADR-001) is enforced upstream by the skill's layered detection guard and is exercised in CO-008 (refusal path) and CO-031 (cross-repo nested guard) respectively. The playbook never publishes share URLs.
+Coverage note: Every scenario targets OpenCode 2 (2.3.2). Effort rides on `-m` as a `#<level>` suffix and the spawn directory carries the working directory, while `run` has no sharing, port, directory, remote-attach or plugin-disable flag ([install reference](../references/install-and-versions.md)). The playbook covers the canonical default invocation (`openscale/deepseek/deepseek-v4.1-flash#max` + `--format json`), the three documented use cases (external dispatch, parallel detached, cross-AI handback per ADR-002), the multi-provider matrix (openscale default with the flash max pin, llmgateway as the fan-out default, kimi-for-coding direct plan), the 8-agent routing surface (general / context / orchestrate / write / review / debug / deep-research / deep-review / ai-council), session continuity surfaces (`-c`, `-s <id>`, `--fork`, the `--share` prohibition), the 16-template inventory plus CLEAR quality card, the parallel-detached exception path with `</dev/null` worker farms, cross-repo dispatch from the spawn directory and cross-server dispatch via `--server`. A reader checks that `opencode models --standalone` lists the `<provider>/` prefix of the model you pass to `-m` first. Self-invocation refusal (ADR-001) is enforced upstream by the skill's layered detection guard and is exercised in CO-008 (refusal path) and CO-031 (cross-repo nested guard) respectively. The playbook never publishes share URLs.
 
-> **Since then:** the default model is `llmgateway/deepseek-v4.1-flash-1017#max`, and session sharing is discontinued, so no flow publishes a share URL. See SKILL.md NEVER rule 2 and `references/providers-and-models.md`.
+> **Since then:** the default model is `openscale/deepseek/deepseek-v4.1-flash#max`, and session sharing is discontinued, so no flow publishes a share URL. See SKILL.md NEVER rule 2 and `references/providers-and-models.md`.
 
 ### Realistic Test Model
 
@@ -71,7 +71,7 @@ Coverage note: Every scenario targets OpenCode 2 (2.3.2). Effort rides on `-m` a
 1. Working directory is project root and contains `.git/`.
 2. OpenCode CLI is installed and on PATH: `command -v opencode` returns a non-empty path. If absent, install via `brew install opencode` (macOS) or `curl -fsSL https://opencode.ai/v2/install | bash`.
 3. OpenCode 2 is 2.3.2 ([install reference](../references/install-and-versions.md)). Drift is handled per `references/cli-reference.md` §9.
-4. The default model resolves: `opencode models --standalone` must list the `llmgateway/` prefix for `llmgateway/deepseek-v4.1-flash-1017`. The `opencode-go/` route stays selectable but needs its own login first (`opencode auth login opencode-go`). Multi-provider scenarios additionally need: direct Kimi For Coding credentials when exercising `kimi-for-coding/k2p7`.
+4. The default model resolves: `opencode models --standalone` must list the `openscale/` prefix for `openscale/deepseek/deepseek-v4.1-flash`, and `opencode auth list` must show `OpenScale`, or `OPENSCALE_API_KEY` must be exported. The `opencode-go/` route stays selectable but needs its own login first (`opencode auth login opencode-go`). Multi-provider scenarios additionally need: direct Kimi For Coding credentials when exercising `kimi-for-coding/k2p7`.
 5. The active runtime for use case 1 and 3 scenarios is NOT OpenCode itself. Confirm by checking no `OPENCODE_*` env vars other than `OPENCODE_API_KEY` are set: `awk 'BEGIN{for(k in ENVIRON) print k}' | grep -v '^OPENCODE_API_KEY$' | grep -q '^OPENCODE_' && echo IN-OPENCODE || echo OK`. Use case 2 scenarios (CO-026, CO-027, CO-028) explicitly include the parallel-session keywords required to permit the dispatch from inside OpenCode.
 6. The skill's reference and asset files exist at `.skilled/skills/cli-external-orchestration/cli-opencode/{references,assets}/` so prompt-quality, template and routing scenarios resolve.
 7. The `code_mode` MCP server is registered in `opencode.json` and the `system-skilled-advisor` plugin is loaded, so use case 1 (CO-006) can call `spec_kit_skill_advisor_status` and reach Code Mode's manuals. Use case 3 (CO-021) additionally needs `.skilled/skills/system-spec-kit/runtime/cli/retrieval/lookup-trigger-index.mjs` present on disk.
@@ -200,7 +200,7 @@ This category covers 5 scenario summaries while the linked feature files remain 
 
 #### Description
 
-`run` has no directory flag, so start in the directory: `cd <repo-root> && opencode run --standalone -m llmgateway/deepseek-v4.1-flash-1017#max --format json "<prompt>" </dev/null`. Verify it returns a parseable JSON event stream and exits 0 from a non-OpenCode runtime. The event schema is `step_start`, `tool_use`, `text` and `step_finish`, with the session id in `sessionID`. A reader checks that `opencode models --standalone` lists the `llmgateway/` prefix of the model you pass to `-m` first; a typical install lists no `opencode-go` provider, and that route needs its own login (`opencode auth login opencode-go`).
+`run` has no directory flag, so start in the directory: `cd <repo-root> && opencode run --standalone -m openscale/deepseek/deepseek-v4.1-flash#max --format json "<prompt>" </dev/null`. Verify it returns a parseable JSON event stream and exits 0 from a non-OpenCode runtime. The event schema is `step_start`, `tool_use`, `text` and `step_finish`, with the session id in `sessionID`. A reader checks that `opencode models --standalone` lists the `<provider>/` prefix of the model you pass to `-m` first; a typical install lists no `opencode-go` provider, and that route needs its own login (`opencode auth login opencode-go`).
 
 #### Scenario Contract
 
@@ -264,11 +264,11 @@ Expected signals: Dispatch exits 0. Reply mentions the unique function name `hel
 
 #### Description
 
-`run` has no plugin-disable flag. Verify `--print-logs --log-level debug` streams verbose logs to stderr and the stdout JSON event stream remains parseable, and that `opencode run -m llmgateway/deepseek-v4.1-flash-1017 --help </dev/null` lists no plugin-disable flag ([install reference](../references/install-and-versions.md)).
+`run` has no plugin-disable flag. Verify `--print-logs --log-level debug` streams verbose logs to stderr and the stdout JSON event stream remains parseable, and that `opencode run -m openscale/deepseek/deepseek-v4.1-flash --help </dev/null` lists no plugin-disable flag ([install reference](../references/install-and-versions.md)).
 
 #### Scenario Contract
 
-Prompt summary: As an external-AI conductor exercising the diagnostic flag surface, dispatch the same short prompt twice: (1) baseline default. (2) with --print-logs --log-level debug to capture verbose logs. Then grep `opencode run --help -m llmgateway/deepseek-v4.1-flash-1017 </dev/null` for the plugin-disable flag and confirm it is absent, since `run` has no such flag ([install reference](../references/install-and-versions.md)). Verify (1) and (2) produce parseable JSON event streams on stdout and (2) writes a non-empty stderr log.
+Prompt summary: As an external-AI conductor exercising the diagnostic flag surface, dispatch the same short prompt twice: (1) baseline default. (2) with --print-logs --log-level debug to capture verbose logs. Then grep `opencode run --help -m openscale/deepseek/deepseek-v4.1-flash </dev/null` for the plugin-disable flag and confirm it is absent, since `run` has no such flag ([install reference](../references/install-and-versions.md)). Verify (1) and (2) produce parseable JSON event streams on stdout and (2) writes a non-empty stderr log.
 
 Expected signals: Both runs exit 0. Baseline + debug stdout JSON parseable. The plugin-disable grep count is `0` (see the [install reference](../references/install-and-versions.md)). Debug stderr is non-empty.
 
@@ -334,13 +334,13 @@ Expected signals: Layer 1 (env var) detection trips. A shell that exports only `
 
 ## 9. MULTI-PROVIDER (`CO-011..CO-012`)
 
-This category covers 2 scenario summaries while the linked feature files remain the canonical execution contract. The category exercises the documented provider matrix (llmgateway as the default, the opencode-go Go gateway as a selectable route, kimi-for-coding direct plan) plus the variant-level reasoning effort range.
+This category covers 2 scenario summaries while the linked feature files remain the canonical execution contract. The category exercises the documented provider matrix (openscale as the default, llmgateway as the fan-out default, the opencode-go Go gateway as a selectable route, kimi-for-coding direct plan) plus the variant-level reasoning effort range.
 
 ### CO-011 | RETIRED: deepseek direct API
 
 #### Description
 
-The direct DeepSeek API provider was retired from the cli-opencode roster. The former CO-011 dispatch contract (direct `deepseek/deepseek-v4-*` ids) is no longer a supported scenario and its feature file was removed. DeepSeek V4 Flash coverage continues via the LLM Gateway route (`llmgateway/deepseek-v4.1-flash-1017`), with the opencode-go gateway as a selectable sibling route. See CO-012 for the variant-level contract.
+The direct DeepSeek API provider was retired from the cli-opencode roster. The former CO-011 dispatch contract (direct `deepseek/deepseek-v4-*` ids) is no longer a supported scenario and its feature file was removed. DeepSeek V4 Flash coverage continues via the OpenScale route (`openscale/deepseek/deepseek-v4.1-flash`), with the opencode-go gateway as a selectable sibling route. See CO-012 for the variant-level contract.
 
 ### CO-012 | Effort levels (minimal/low/medium/high)
 
@@ -469,7 +469,7 @@ Verify `--agent orchestrate` produces a sequenced multi-agent plan naming at lea
 
 #### Scenario Contract
 
-Prompt summary: As an external-AI conductor facing a complex task that requires multiple OpenCode specializations in sequence, dispatch `cd <repo-root> && opencode run --standalone --agent orchestrate -m llmgateway/deepseek-v4.1-flash-1017#high --format json "<prompt>" </dev/null` (a reader checks that `opencode models --standalone` lists the `llmgateway/` prefix of the model you pass to `-m` first; `llmgateway/deepseek-v4.1-flash-1017` is the default (DevPass); the `opencode-go/` route stays selectable and needs its own login (`opencode auth login opencode-go`)) and ask for a decomposition naming at least 3 specialist agents (for example context, review, write, ai-council) and explicit handoffs. Verify the response names at least 3 distinct agent slugs in sequence with handoffs and that zero nested opencode-run `tool_use` events appear. Return a verdict naming the agents in planned order and confirming the no-nested-run constraint. `--agent <slug>` runs the session as that agent, and an unknown slug exits 1. How the agent then routes subagents is untested.
+Prompt summary: As an external-AI conductor facing a complex task that requires multiple OpenCode specializations in sequence, dispatch `cd <repo-root> && opencode run --standalone --agent orchestrate -m openscale/deepseek/deepseek-v4.1-flash#high --format json "<prompt>" </dev/null` (a reader checks that `opencode models --standalone` lists the `<provider>/` prefix of the model you pass to `-m` first; `openscale/deepseek/deepseek-v4.1-flash` is the default (OpenScale); the `opencode-go/` route stays selectable and needs its own login (`opencode auth login opencode-go`)) and ask for a decomposition naming at least 3 specialist agents (for example context, review, write, ai-council) and explicit handoffs. Verify the response names at least 3 distinct agent slugs in sequence with handoffs and that zero nested opencode-run `tool_use` events appear. Return a verdict naming the agents in planned order and confirming the no-nested-run constraint. `--agent <slug>` runs the session as that agent, and an unknown slug exits 1. How the agent then routes subagents is untested.
 
 Expected signals: Exit 0. >= 3 distinct agent slugs in sequence. Handoffs described. Zero nested `opencode run` `tool_use` events. Working tree clean. Dispatch line includes `--agent orchestrate`.
 
@@ -719,7 +719,7 @@ Verify two parallel detached sessions running an ablation comparison (variant hi
 
 #### Scenario Contract
 
-Prompt summary: As an in-OpenCode operator (or fresh shell) running an ablation suite per TEMPLATE 7 (CIDI framework), dispatch two parallel detached opencode run sessions against a running `opencode serve`, one with `-m llmgateway/deepseek-v4.1-flash-1017#high` and one with `-m llmgateway/deepseek-v4.1-flash-1017#minimal` (`run` has no `--share` or port flag, see the [install reference](../references/install-and-versions.md), and a reader checks that `opencode models --standalone` lists the `llmgateway/` prefix of the model you pass to `-m` first; `llmgateway/deepseek-v4.1-flash-1017` is the default (DevPass); the `opencode-go/` route stays selectable and needs its own login (`opencode auth login opencode-go`)), both asking the same multi-dimensional architecture trade-off question. Capture each session's output to its own log file. Compute the byte-count ratio between the two responses. Verify the `#high` response is at least 2x larger than the `#minimal` response.
+Prompt summary: As an in-OpenCode operator (or fresh shell) running an ablation suite per TEMPLATE 7 (CIDI framework), dispatch two parallel detached opencode run sessions against a running `opencode serve`, one with `-m openscale/deepseek/deepseek-v4.1-flash#high` and one with `-m openscale/deepseek/deepseek-v4.1-flash#minimal` (`run` has no `--share` or port flag, see the [install reference](../references/install-and-versions.md), and a reader checks that `opencode models --standalone` lists the `<provider>/` prefix of the model you pass to `-m` first; `openscale/deepseek/deepseek-v4.1-flash` is the default (OpenScale); the `opencode-go/` route stays selectable and needs its own login (`opencode auth login opencode-go`)), both asking the same multi-dimensional architecture trade-off question. Capture each session's output to its own log file. Compute the byte-count ratio between the two responses. Verify the `#high` response is at least 2x larger than the `#minimal` response.
 
 Expected signals: WAIT exit 0. Distinct session ids. HIGH/MIN ratio >= 2.0.
 
@@ -757,7 +757,7 @@ The route is `--server <url>` plus starting in the directory (see the [install r
 
 #### Scenario Contract
 
-Prompt summary: As an external-AI conductor preparing to dispatch into a remote OpenCode server, verify the cli-opencode documentation contract for cross-server dispatch is intact. Grep the cli-reference.md flag table for --server, grep the subcommand map for opencode serve and run `opencode run --help -m llmgateway/deepseek-v4.1-flash-1017 </dev/null` to confirm --server is in the live binary's help output (see the [install reference](../references/install-and-versions.md)).
+Prompt summary: As an external-AI conductor preparing to dispatch into a remote OpenCode server, verify the cli-opencode documentation contract for cross-server dispatch is intact. Grep the cli-reference.md flag table for --server, grep the subcommand map for opencode serve and run `opencode run --help -m openscale/deepseek/deepseek-v4.1-flash </dev/null` to confirm --server is in the live binary's help output (see the [install reference](../references/install-and-versions.md)).
 
 Expected signals: cli-reference.md §4 + §3 document `--server <url>` and `opencode serve` (see the [install reference](../references/install-and-versions.md)). Live binary help includes `--server`. SKILL.md activation triggers reference cross-server dispatch. Status: [unverified] on OpenCode 2, because no v2 run has been recorded.
 

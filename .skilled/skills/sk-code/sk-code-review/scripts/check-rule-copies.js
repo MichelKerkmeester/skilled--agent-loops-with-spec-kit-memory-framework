@@ -149,7 +149,6 @@ const DELIVERY_PREFIX = {
     { text: '#### Confidence Thresholds', scope: 'section' },
     { text: '#### GATE 2:', scope: 'section' },
     { text: '#### GATE 4:', scope: 'section' },
-    { text: '#### GATE 5:', scope: 'section' },
     { text: '#### GATE 6:', scope: 'section' },
     { text: '#### CONSOLIDATED QUESTION PROTOCOL', scope: 'section' },
     { text: '#### VIOLATION RECOVERY', scope: 'section' },

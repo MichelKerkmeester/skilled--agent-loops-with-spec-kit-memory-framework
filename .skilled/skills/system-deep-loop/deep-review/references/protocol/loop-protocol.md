@@ -9,7 +9,7 @@ trigger_phrases:
   - "review synthesis phase"
 importance_tier: important
 contextType: implementation
-version: 1.11.48.0
+version: 1.11.50.0
 ---
 
 # Deep Review Loop Protocol
@@ -626,6 +626,8 @@ The runtime supports four lineage modes. `completed-continue` is live through `-
 | `restart` | fresh | `prior + 1` | prior `review/` tree moved under `review-archive/{timestamp}/` | `restarted` (same field set plus non-null `archivedPath`) | operator wants to clear the workspace and replay with a new angle |
 | `completed-continue` | same | same | none; the prior review report is copied to `review/review-report-v{generation}-r{continuedFromRun}.md` | `extended` (see below) | a completed run needs N more iterations: pass `--extend=N` |
 
+After a restart archive, and after any re-review plan, `review-archive-retention.cjs` keeps the newest archive whole and strips only `containment/baseline`, `vibe-home` and `vibe-output` from the older ones, at the packet root and in each lineage. Reports, registries, state logs, iterations, deltas, logs and quarantined evidence stay, and each pruned archive records what went in its `retention.json`. A retention failure is a warning and never halts the run.
+
 #### Restart prior-lineage fallback
 
 Before the archive, `workflow-steps.cjs prior-lineage` reads the session id and generation of the packet about to be archived, and the new run opens at that generation plus 1 with the prior session as its `parentSessionId`. It reads both from the old root config. When that config is missing, as an older fan-out root never wrote one, it rebuilds them from what the packet still holds, in this order:
@@ -670,6 +672,23 @@ The extended row carries `{"type":"event","event":"extended","sessionId","genera
 ```
 
 Every field in the contract MUST be present on every persisted `resumed` and `restarted` event. `archivedPath` is null for `resumed` and set to the archive destination for `restarted`. `continuedFromRun` is the number of completed iteration records before the lifecycle boundary. Reducer parity tests ensure the dashboard `Lifecycle` section reads exactly those fields.
+
+#### Bounded Re-review
+
+"Review again after each fix until clean" has no end of its own: every round can find new P1s, many in the round's own records. `--rereview` turns that loop into numbered generations with a cap. `runtime/scripts/rereview.cjs` owns the three steps.
+
+1. **Snapshot.** Every review run records `review/rereview-snapshot.json` at its start: the `HEAD` commit plus the content hash of each dirty or untracked file, with the review packet and its archive left out. A resumed run keeps the snapshot its generation started with.
+2. **Plan.** `--rereview` implies `--restart`. After the archive, `rereview.cjs plan` reads the archived packet as the prior generation and writes `review/rereview-plan.json`. It refuses, and the workflow moves the archive back, when the prior generation has no `rereview-state.json` (it did not finish synthesis through this workflow, so a round run by calling the fan-out runner directly cannot extend a chain), when it was clean, when it dispatched no iteration, when it stalled and `--rereview-after-stall` is absent, when no file changed since its snapshot and no file of its active P0 or P1 findings still exists, or when the next generation would pass the cap. The cap counts generations, the first review included, default 3, and only `--rereview-cap` changes it. The plan's scope is the files whose content changed since the prior snapshot plus the files of the prior generation's active P0 and P1 findings, and scope discovery uses it in place of its resolve rules.
+3. **Decide.** At the end of synthesis, on the root only, `rereview.cjs decide` writes `review/rereview-state.json` and appends a `Re-review Decision` section to the review report. The outcome is one of:
+   - `clean`: 0 active P0, 0 active P1, no failed required gate and a PASS verdict. A zero count reached with a failed coverage gate is not clean.
+   - `capReached`: not clean in the last generation the cap allows. The remaining P0 and P1 identities are recorded as follow-ups, and the review does not pass.
+   - `stalled`: the distinct active P0 plus P1 count did not fall from the prior generation. Stop and ask the operator.
+   - `fixAndRerun`: fix the active findings, then run `/deep:review --rereview`.
+   - `notRun`: no iteration ran. Rerun the generation with `--restart`.
+
+`capReached` and `stalled` carry the typed generation stop reasons `rereviewCapReached` and `rereviewStalled` from `lifecycle-taxonomy.cjs` `GENERATION_STOP_REASONS`. They are kept apart from the session `STOP_REASONS`, because each generation's own session still ends on an ordinary stop reason. The stall rule compares distinct counts from `finding-identity.cjs`, so one defect several lineages filed under their own ids counts once.
+
+A generation after the first carries `rereview` in its config: `generation`, `cap` and `priorFindingCount`. The fan-out runner copies it into each lineage config, and the `fixCompletenessReplayGate` then requires closed-gate replay rows for the prior generation's P0 and P1 findings before a stop, whatever their topic.
 
 ### State Validation on Resume
 

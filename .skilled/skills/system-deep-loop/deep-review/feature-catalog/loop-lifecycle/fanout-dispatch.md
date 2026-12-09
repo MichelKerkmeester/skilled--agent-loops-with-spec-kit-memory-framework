@@ -7,7 +7,7 @@ trigger_phrases:
   - "step_fanout_spawn"
   - "strongest-restriction verdict"
   - "multi-executor review"
-version: 1.11.9.0
+version: 1.11.11.0
 ---
 
 # Fan-out loop dispatch
@@ -36,12 +36,27 @@ refused before any lineage spawns, because OpenCode 2 `run` cannot start the reg
 `deep/review` command that adapter needed; `native` runs only as the single executor. When
 complete, control jumps directly to `phase_synthesis`, skipping `phase_init` and `phase_main_loop`.
 
+A lineage that stopped legally, finished synthesis and wrote its report but whose process does
+not exit is reaped. While a lineage runs, the runner checks every 15 seconds that its config is
+complete, its state log holds a legal stop and a synthesis row from this attempt, and its report
+was written in this attempt. Once those hold and its artifacts stay unchanged for 120 seconds,
+the runner ends the process group, then runs the usual completion checks, so the lineage
+succeeds with a `lineage_reaped` warning on the status ledger. Silence, a stall warning or an
+idle queue never count as finished.
+
 **`step_fanout_merge`** (`skip_when: config.fanout is absent`) sits at the top of
 `phase_synthesis`. It calls `fanout-merge.cjs --loop-type review` to produce a consolidated
 `deep-review-findings-registry.json` using strongest-restriction: any active P0 across any
 lineage → `mergedVerdict=FAIL`. The step includes `bind_from_output: {p0_count: active_p0,
 p1_count: active_p1, p2_count: active_p2}` so `step_derive_verdict` uses the merged counts
 from the consolidated registry — not an empty single-executor state log.
+
+The merged registry also carries `distinctActiveP0`, `distinctActiveP1`, `distinctActiveP2` and
+`findingIdentities`, and the merge's stdout carries `distinct_active_p0` and `distinct_active_p1`.
+Each lineage mints its own finding ids, so one defect filed by four lineages is four rows. An
+identity groups rows that name the same file with titles sharing at least half their content
+words (`runtime/lib/deep-loop/finding-identity.cjs`). The verdict still reads the raw counts.
+The distinct counts are what a round-over-round progress check compares.
 
 ### Why This Matters
 

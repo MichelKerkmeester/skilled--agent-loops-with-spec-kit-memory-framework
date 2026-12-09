@@ -7,10 +7,9 @@
 Measure how repo rules reach sessions and whether replies keep their prohibitions.
 
 Reads Claude Code and Codex session transcripts (JSONL) and reports, per runtime:
-delivery receipts by channel and compaction window, the Gate 5 miss rate (a
-non-exempt write with no REPO RULES.md delivery earlier in its window), the reply
-rule miss rate (the first substantive reply of a window without communication.md
-delivered in that window), and five reply prohibitions
+delivery receipts by channel and compaction window, the reply rule miss rate
+(the first substantive reply of a window without communication.md delivered in
+that window), and five reply prohibitions
 split by whether their rule was delivered, by the rule's git blob version, and,
 for tables, by whether a table was asked for. Every rate carries its denominator
 and a Wilson 95% interval.
@@ -18,7 +17,10 @@ and a Wilson 95% interval.
 A reply counts as "after" delivery only when its rule arrived earlier in the same
 compaction window, "before" when the rule arrived elsewhere in the session, and
 "never" otherwise. Injected text counts as delivery when it carries a rule's
-title, as the rule or as its card, and the first line of its rule section.
+title, as the rule or as its card, and the first line of its rule section. A
+session brief's `## Reply Rules` section counts the same way: the session-prime
+hook renders each card there under a `### <title>` heading, and a rule whose
+heading and first rule line both arrive in that section was delivered.
 
 Output is aggregates only. No prompt, reply, command or file path text is printed.
 
@@ -54,7 +56,6 @@ from typing import Dict, Iterator, List, Optional, Tuple
 # ───────────────────────────────────────────────────────────────
 
 MIN_REPLY_CHARS = 400
-INDEX_RULE = "REPO RULES.md"
 REPLY_RULES = ("communication.md",)
 CHANNELS = ("read", "shell", "other", "inject")
 DEFAULT_CHANNELS = ("read", "shell", "inject")
@@ -63,7 +64,6 @@ CLAUDE_WRITE_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
 CLAUDE_SHELL_TOOLS = {"Bash"}
 
 RULE_PATH = re.compile(r"repo-rules/([A-Za-z0-9_.-]+\.md)")
-INDEX_PATH = re.compile(r"REPO(?: |\\ |%20)RULES\.md")
 READ_VERB = re.compile(r"(?:^|[\s;&|(\"'`])(cat|sed|head|tail|nl|awk|less|more|bat|grep|rg)\b")
 PATCH_PATH = re.compile(r"\*\*\* (?:Update|Add|Delete) File: ([^\\\n\"]+)|\*\*\* Move to: ([^\\\n\"]+)")
 WORKTREE_PREFIX = re.compile(r"^\.worktrees/[^/]+/")
@@ -77,6 +77,8 @@ LABEL_FIRST_LINE = re.compile(r"^\s*(#{1,6}\s|\*\*?[A-Z][^*\n]{0,40}:\*?\*?\s*$|
 # build-rule-cards.cjs titles a card "# Card: <rule title without its Rule: prefix>".
 CARD_TITLE = re.compile(r"^#\s+(?:Rule:\s*)?")
 THE_RULE = re.compile(r"^##\s+The rule\s*$")
+# The heading the session-prime hook gives the section that carries the reply-rule cards.
+REPLY_RULES_SECTION = "## Reply Rules"
 
 
 def first_line(text: str) -> str:
@@ -169,10 +171,7 @@ def is_exempt_target(path: str, repo: str, cwd: str) -> bool:
 
 
 def rule_names_in(text: str) -> List[str]:
-    names = set(RULE_PATH.findall(text))
-    if INDEX_PATH.search(text):
-        names.add(INDEX_RULE)
-    return sorted(names)
+    return sorted(set(RULE_PATH.findall(text)))
 
 
 def tool_channel(is_read_tool: bool, is_shell: bool, text: str) -> str:
@@ -192,20 +191,20 @@ class Repo:
         if not os.path.isdir(rules_dir):
             rules_dir = os.path.join(self.root, "repo-rules")
         self.rules_dir = rules_dir
-        self.markers: Dict[str, Tuple[Tuple[str, ...], Optional[str]]] = {}
-        # The folder's own README orients a reader and is never routed, so it is not a rule.
+        self.markers: Dict[str, Tuple[Tuple[str, ...], str, Optional[str]]] = {}
+        # The folder's own README orients a reader and holds no rule, so it is not one.
         rule_paths = [p for p in glob.glob(os.path.join(rules_dir, "*.md")) if os.path.basename(p).lower() != "readme.md"]
-        paths = rule_paths + [os.path.join(self.root, INDEX_RULE)]
-        for path in paths:
+        for path in rule_paths:
             marker = self._marker(path)
             if marker:
                 self.markers[os.path.basename(path)] = marker
         self._versions: Dict[str, List[Tuple[float, str]]] = {}
 
     @staticmethod
-    def _marker(path: str) -> Optional[Tuple[Tuple[str, ...], Optional[str]]]:
+    def _marker(path: str) -> Optional[Tuple[Tuple[str, ...], str, Optional[str]]]:
         """The title lines a rule arrives under, as itself or as its generated card,
-        and the first line of its rule section when it has one."""
+        the heading its card takes inside a brief's reply-rules section, and the
+        first line of its rule section when it has one."""
         try:
             with open(path, errors="ignore") as handle:
                 lines = handle.read().splitlines()
@@ -220,17 +219,21 @@ class Repo:
             if THE_RULE.match(line):
                 body = next((rest.strip() for rest in lines[index + 1:] if rest.strip()), None)
                 break
-        return (heading, f"# Card: {title}"), body
+        return (heading, f"# Card: {title}"), f"### {title}", body
 
     def injected_rules(self, text: str) -> List[str]:
         """Rules whose title and opening rule line both appear in injected text.
 
         A title alone is a mention or a cut-off copy. Requiring the rule's first
-        line as well credits only text that carried the rule itself.
+        line as well credits only text that carried the rule itself. The brief
+        heading counts only inside text that opens a reply-rules section, since a
+        bare third-level heading is too common to name a rule on its own.
         """
         lines = {line.strip() for line in text.splitlines()}
-        return sorted(name for name, (titles, body) in self.markers.items()
-                      if any(title in lines for title in titles) and (body is None or body in lines))
+        in_brief = REPLY_RULES_SECTION in lines
+        return sorted(name for name, (titles, brief_title, body) in self.markers.items()
+                      if (any(title in lines for title in titles) or (in_brief and brief_title in lines))
+                      and (body is None or body in lines))
 
     def versions(self, rule: str) -> List[Tuple[float, str]]:
         """(commit time, short blob id) per commit that touched the rule, oldest first."""
@@ -444,8 +447,6 @@ class RuntimeStats:
         self.distinct_per_window: List[int] = []
         self.same_window_repeats = 0
         self.cross_window_rereads = 0
-        self.gate5_first = [0, 0]  # [eligible, misses]
-        self.gate5_writes = [0, 0]
         self.reply_first = {"write": [0, 0], "read_only": [0, 0]}
         self.reply_rule_missing = {rule: [0, 0] for rule in REPLY_RULES}
         self.checks = {n: {s: [0, 0] for s in ("before", "after", "never")} for n in CHECKS}
@@ -458,8 +459,6 @@ class RuntimeStats:
         seen_rules: set = set()
         window_has_reply = False
         window_count = 1
-        first_write_done = False
-        gate5_first_miss = None
         writes_seen = False
         asked_table = False
         rules = sorted({rule for rule, _ in CHECKS.values()})
@@ -512,12 +511,6 @@ class RuntimeStats:
                 if is_exempt_target(target, self.repo.root, cwd):
                     continue
                 writes_seen = True
-                missed = INDEX_RULE not in window_rules
-                self.gate5_writes[0] += 1
-                self.gate5_writes[1] += missed
-                if not first_write_done:
-                    first_write_done = True
-                    gate5_first_miss = missed
             elif kind == "prompt":
                 asked_table = event[2]
             elif kind == "reply":
@@ -540,9 +533,6 @@ class RuntimeStats:
 
         kind_key = "write" if writes_seen else "read_only"
         self.sessions[kind_key] += 1
-        if gate5_first_miss is not None:
-            self.gate5_first[0] += 1
-            self.gate5_first[1] += gate5_first_miss
         for missed in session_reply_first:
             self.reply_first[kind_key][0] += 1
             self.reply_first[kind_key][1] += missed
@@ -583,8 +573,6 @@ class RuntimeStats:
                 "same_window_repeats": self.same_window_repeats,
                 "cross_window_rereads": self.cross_window_rereads,
             },
-            "gate5_first_write_miss": rate(self.gate5_first[1], self.gate5_first[0]),
-            "gate5_per_write_miss": rate(self.gate5_writes[1], self.gate5_writes[0]),
             "reply_rules_first_reply_miss": {k: rate(v[1], v[0]) for k, v in self.reply_first.items()},
             "reply_rule_missing": {k: rate(v[1], v[0]) for k, v in self.reply_rule_missing.items()},
             "prohibitions": {
@@ -626,8 +614,6 @@ def print_text(results: Dict[str, Dict]) -> None:
         mean = f"{w['mean_distinct_rules']:.2f}" if w["mean_distinct_rules"] is not None else "n/a"
         print(f"windows={w['total']} with_receipt={w['with_receipt']} mean_distinct_rules={mean} "
               f"same_window_repeats={w['same_window_repeats']} cross_window_rereads={w['cross_window_rereads']}")
-        print(f"gate5 miss: first write {fmt_rate(r['gate5_first_write_miss'])} | "
-              f"every write {fmt_rate(r['gate5_per_write_miss'])}")
         first = r["reply_rules_first_reply_miss"]
         print(f"reply rules miss (first reply per window): write sessions {fmt_rate(first['write'])} | "
               f"read-only sessions {fmt_rate(first['read_only'])}")

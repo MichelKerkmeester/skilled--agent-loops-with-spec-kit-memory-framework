@@ -102,7 +102,8 @@ Full sequencing: `references/protocol/loop-protocol.md` (init 9a, iteration 3b, 
 ### Bounded Context Snapshot Replacement
 
 During initialization, capture a bounded, pointer-based context snapshot in `deep-review-strategy.md` `Known Context` before the first dimension runs: target pointers, the claimed behavior to verify, reuse pointers and risk areas.
-Do not create a context-loop report or widen scope beyond the declared target.
+Do not create a context-loop report or widen scope beyond the declared target, apart from the first-review describing-doc sweep, which adds the docs that describe what the packet changed and records in `review/scope-sweep.md` why each one entered scope.
+Round-by-round history belongs to the review packet: the report and iteration files record each round, so a packet doc's record of an earlier round is history, never a finding target.
 
 ### State Packet Location
 
@@ -150,6 +151,7 @@ P0 and P1 also follow the reach calibration in `sk-code-review`'s `references/re
 A blocking finding names an input or call path the code's stated contract allows, or a real caller that sends the failing input.
 "Missing validation" is P1 only when the unvalidated input is in reach. Validation the code never claimed, for input outside its stated contract, is P2 hardening.
 At a trust boundary every value the outside can send is in reach.
+Documentation drift follows `review-core.md` §2 Documentation Drift: descriptive drift is P2, and drift in a documented step, an accepted contract or an expected value a real caller or reviewer acts on stays P1.
 
 The scale has exactly three tiers, and no fourth is reserved.
 A severity outside P0/P1/P2 is not a fourth tier. That covers a `P3` inherited from an older four-level convention, and any unlisted word.

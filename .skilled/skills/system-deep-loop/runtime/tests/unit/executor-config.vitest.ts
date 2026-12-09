@@ -1023,7 +1023,7 @@ describe('CURSOR_SUPPORTED_MODELS / isCursorModelAllowed', () => {
 });
 
 describe('PI_SUPPORTED_MODELS / isPiModelAllowed', () => {
-  it('contains exactly the operator-confirmed picker ids plus the OpenRouter-routed Flash and GLM variants, the DevPass GLM-5.3-Flash literal, and the provider-qualified DeepSeek route for opencode-go', () => {
+  it('contains exactly the operator-confirmed picker ids plus the OpenRouter-routed Flash and GLM variants, the DevPass GLM-5.3-Flash literal, and the provider-qualified DeepSeek routes for opencode-go and OpenScale', () => {
     expect([...PI_SUPPORTED_MODELS].sort()).toEqual([
       'deepseek-v4.1-flash-1017',
       'deepseek/deepseek-v4-flash-vision-exp',
@@ -1033,6 +1033,7 @@ describe('PI_SUPPORTED_MODELS / isPiModelAllowed', () => {
       'gpt-6.1-terra',
       'minimax-m3',
       'opencode-go/deepseek-v4.1-flash',
+      'openscale/deepseek/deepseek-v4.1-flash',
       'qwen3.8-max',
       'z-ai/glm-5.3-flash',
     ]);
@@ -1138,6 +1139,7 @@ describe('isFlashMaxPinnedModel / pinReasoningEffortForModel', () => {
     expect(isFlashMaxPinnedModel('deepseek-v4.1-flash')).toBe(true);
     expect(isFlashMaxPinnedModel('deepseek-v4.1-flash-1017')).toBe(true);
     expect(isFlashMaxPinnedModel('opencode-go/deepseek-v4.1-flash')).toBe(true);
+    expect(isFlashMaxPinnedModel('openscale/deepseek/deepseek-v4.1-flash')).toBe(true);
     expect(isFlashMaxPinnedModel('deepseek/deepseek-v4-flash')).toBe(true);
     expect(isFlashMaxPinnedModel('opencode-go/deepseek-v4-flash')).toBe(true);
     expect(isFlashMaxPinnedModel('deepseek/deepseek-v4-flash-latest')).toBe(true);

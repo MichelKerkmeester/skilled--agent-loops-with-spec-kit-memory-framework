@@ -1,5 +1,5 @@
 {
-  "manifestHash": "89a34bec945ad4790f9916c8b0cd0ff09f862b5d9311a1abf18aa5ac8bf442f3",
+  "manifestHash": "11ca9167c92c35bd2cf2b90df911a383c2e50ab26c00f256400f85f132e81001",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -1084,6 +1084,9 @@
     "004 alignment fixes operator decisions": [
       "004-alignment-fixes operator decisions"
     ],
+    "004 alignment remediation operator decisions": [
+      "004-alignment-remediation operator decisions"
+    ],
     "004 cli fallback envelope and bridge plan": [
       "004-cli-fallback-envelope-and-bridge plan"
     ],
@@ -1230,6 +1233,9 @@
     ],
     "004 node security patch update operator decisions": [
       "004-node-security-patch-update operator decisions"
+    ],
+    "004 open items operator decisions": [
+      "004-open-items operator decisions"
     ],
     "004 p2 triage implementation summary": [
       "004-p2-triage implementation summary"
@@ -1843,6 +1849,9 @@
     "006 remove release size limit operator decisions": [
       "006-remove-release-size-limit operator decisions"
     ],
+    "006 repo rule system slimdown operator decisions": [
+      "006-repo-rule-system-slimdown operator decisions"
+    ],
     "006 research changelog index": [
       "006-research changelog index"
     ],
@@ -1953,6 +1962,9 @@
     ],
     "007 agents implementation summary": [
       "007-agents implementation summary"
+    ],
+    "007 bounded re review loops operator decisions": [
+      "007-bounded-re-review-loops operator decisions"
     ],
     "007 changelog voice rewrite operator decisions": [
       "007-changelog-voice-rewrite operator decisions"
@@ -2070,6 +2082,9 @@
     ],
     "007 open findings follow up operator decisions": [
       "007-open-findings-follow-up operator decisions"
+    ],
+    "007 operator decision waits operator decisions": [
+      "007-operator-decision-waits operator decisions"
     ],
     "007 phase 002 changelog": [
       "007 phase 002 changelog"
@@ -8090,6 +8105,9 @@
     "a file that was untracked at the pre": [
       "a file that was untracked at the pre"
     ],
+    "a finding is a hypothesis": [
+      "a finding is a hypothesis"
+    ],
     "a forkable prompt framework engine": [
       "A Forkable Prompt Framework Engine"
     ],
@@ -8423,6 +8441,27 @@
     "action kind table": [
       "action kind table"
     ],
+    "action rules go to skills": [
+      "action rules go to skills"
+    ],
+    "action rules moved into skills": [
+      "action rules moved into skills"
+    ],
+    "action rules to skills": [
+      "action rules to skills"
+    ],
+    "action rules to skills acceptance criteria": [
+      "action rules to skills acceptance criteria"
+    ],
+    "action rules to skills implementation summary": [
+      "action rules to skills implementation summary"
+    ],
+    "action rules to skills plan": [
+      "action rules to skills plan"
+    ],
+    "action rules to skills tasks": [
+      "action rules to skills tasks"
+    ],
     "actionlint path filter": [
       "actionlint path filter"
     ],
@@ -8708,6 +8747,9 @@
     "add a comment to a notion page": [
       "add a comment to a Notion page"
     ],
+    "add a config option": [
+      "add a config option"
+    ],
     "add a diagram check family": [
       "add a diagram check family"
     ],
@@ -8797,6 +8839,9 @@
     ],
     "added directories line": [
       "added directories line"
+    ],
+    "adding a mode to a hub": [
+      "adding a mode to a hub"
     ],
     "adding new mcp server": [
       "adding new mcp server"
@@ -8888,6 +8933,9 @@
     "adjacent alignment tasks": [
       "adjacent-alignment tasks"
     ],
+    "adjacent defect": [
+      "adjacent defect"
+    ],
     "adjacent upcaster verification": [
       "adjacent upcaster verification"
     ],
@@ -8947,6 +8995,9 @@
     ],
     "adopt deep pi": [
       "adopt deep-pi"
+    ],
+    "adopt ended session answers": [
+      "adopt ended session answers"
     ],
     "adopt parser glm lane": [
       "adopt parser GLM lane"
@@ -9525,6 +9576,9 @@
     ],
     "advisor doctor routing": [
       "advisor doctor routing"
+    ],
+    "advisor does not surface": [
+      "advisor does not surface"
     ],
     "advisor embedding lane removed": [
       "advisor embedding lane removed"
@@ -11457,6 +11511,9 @@
     "agents md check plan": [
       "agents md check plan"
     ],
+    "agents md check symlink resolves": [
+      "agents md check symlink resolves"
+    ],
     "agents md check tasks": [
       "agents md check tasks"
     ],
@@ -11535,6 +11592,18 @@
     "agents md integration tasks": [
       "agents md integration tasks"
     ],
+    "agents md link target": [
+      "agents md link target"
+    ],
+    "agents md link target implementation summary": [
+      "agents md link target implementation summary"
+    ],
+    "agents md link target plan": [
+      "agents md link target plan"
+    ],
+    "agents md link target tasks": [
+      "agents md link target tasks"
+    ],
     "agents md manifest": [
       "agents md manifest"
     ],
@@ -11592,9 +11661,6 @@
     ],
     "agents md plumbing tasks": [
       "agents md plumbing tasks"
-    ],
-    "agents md pointer": [
-      "agents md pointer"
     ],
     "agents md pointers": [
       "agents md pointers"
@@ -12542,9 +12608,6 @@
     "always loaded preamble": [
       "always-loaded preamble"
     ],
-    "always loaded versus triggered": [
-      "always-loaded versus triggered"
-    ],
     "always run workflow consolidation": [
       "always-run workflow consolidation"
     ],
@@ -12592,6 +12655,9 @@
     ],
     "amendment brief": [
       "amendment brief"
+    ],
+    "amendment over absorption": [
+      "amendment over absorption"
     ],
     "an author s own residue sweep searches": [
       "an author s own residue sweep searches"
@@ -14824,8 +14890,23 @@
     "authored write surface quality tasks": [
       "authored write surface quality tasks"
     ],
+    "authoring alignment": [
+      "authoring alignment"
+    ],
+    "authoring alignment acceptance criteria": [
+      "authoring alignment acceptance criteria"
+    ],
     "authoring alignment fixes": [
       "authoring alignment fixes"
+    ],
+    "authoring alignment implementation summary": [
+      "authoring alignment implementation summary"
+    ],
+    "authoring alignment plan": [
+      "authoring alignment plan"
+    ],
+    "authoring alignment tasks": [
+      "authoring alignment tasks"
     ],
     "authoring benchmark and closeout": [
       "authoring benchmark and closeout"
@@ -15706,6 +15787,9 @@
     "baseline authoring run": [
       "baseline authoring run"
     ],
+    "baseline before no regressions": [
+      "baseline before no regressions"
+    ],
     "baseline capture after graph scan": [
       "baseline capture after graph scan"
     ],
@@ -16513,6 +16597,9 @@
     "bind single entry executors to single path tasks": [
       "bind single entry executors to single path tasks"
     ],
+    "bind write authority": [
+      "bind write authority"
+    ],
     "binding after config read": [
       "binding after config read"
     ],
@@ -16876,6 +16963,9 @@
     "blast radius risk levels": [
       "blast radius risk levels"
     ],
+    "blast radius rule moves into the skill": [
+      "blast radius rule moves into the skill"
+    ],
     "blast radius sweep": [
       "blast-radius sweep"
     ],
@@ -17016,6 +17106,21 @@
     ],
     "blocker validation": [
       "blocker validation"
+    ],
+    "blocking goal loop lint": [
+      "blocking goal loop lint"
+    ],
+    "blocking goal loop lint acceptance criteria": [
+      "blocking goal loop lint acceptance criteria"
+    ],
+    "blocking goal loop lint implementation summary": [
+      "blocking goal loop lint implementation summary"
+    ],
+    "blocking goal loop lint plan": [
+      "blocking goal loop lint plan"
+    ],
+    "blocking goal loop lint tasks": [
+      "blocking goal loop lint tasks"
     ],
     "blocking verifier receipt": [
       "blocking verifier receipt"
@@ -17924,6 +18029,39 @@
     ],
     "bounded jsonl atomic trim": [
       "bounded jsonl atomic trim"
+    ],
+    "bounded re review": [
+      "bounded re-review"
+    ],
+    "bounded re review acceptance criteria": [
+      "bounded re-review acceptance criteria"
+    ],
+    "bounded re review implementation summary": [
+      "bounded re-review implementation summary"
+    ],
+    "bounded re review loops": [
+      "bounded re review loops"
+    ],
+    "bounded re review loops goal": [
+      "bounded re review loops goal"
+    ],
+    "bounded re review loops implementation summary": [
+      "bounded re review loops implementation summary"
+    ],
+    "bounded re review loops parent phase parent spec": [
+      "bounded re review loops parent phase parent spec"
+    ],
+    "bounded re review loops plan": [
+      "bounded re review loops plan"
+    ],
+    "bounded re review loops tasks": [
+      "bounded re review loops tasks"
+    ],
+    "bounded re review plan": [
+      "bounded re-review plan"
+    ],
+    "bounded re review tasks": [
+      "bounded re-review tasks"
     ],
     "bounded review loop fanout": [
       "bounded review loop fanout"
@@ -19283,17 +19421,38 @@
     "capture detection guard": [
       "capture detection guard"
     ],
+    "capture drops keys regeneratepending": [
+      "capture drops keys regeneratePending"
+    ],
+    "capture drops sync state keys": [
+      "capture drops sync state keys"
+    ],
     "capture folders detection": [
       "capture folders detection"
     ],
     "capture folders untracked": [
       "capture folders untracked"
     ],
+    "capture guard and validators": [
+      "capture guard and validators"
+    ],
+    "capture guard and validators implementation summary": [
+      "capture guard and validators implementation summary"
+    ],
+    "capture guard and validators plan": [
+      "capture guard and validators plan"
+    ],
+    "capture guard and validators tasks": [
+      "capture guard and validators tasks"
+    ],
     "capture interaction states": [
       "capture interaction states"
     ],
     "capture judgment discipline": [
       "capture judgment discipline"
+    ],
+    "capture keeps text outside block": [
+      "capture keeps text outside block"
     ],
     "capture never copies a capture": [
       "capture never copies a capture"
@@ -19304,11 +19463,29 @@
     "capture page screenshot cli": [
       "capture page screenshot cli"
     ],
+    "capture state write": [
+      "capture state write"
+    ],
+    "capture state write implementation summary": [
+      "capture state write implementation summary"
+    ],
+    "capture state write plan": [
+      "capture state write plan"
+    ],
+    "capture state write tasks": [
+      "capture state write tasks"
+    ],
+    "capture token guard ancestor folder": [
+      "capture token guard ancestor folder"
+    ],
     "capture website css": [
       "capture website css"
     ],
     "captured answers pending nudge": [
       "captured answers pending nudge"
+    ],
+    "card a reply rule": [
+      "card a reply rule"
     ],
     "card pilot decision": [
       "card pilot decision"
@@ -21480,6 +21657,9 @@
     "chat question detection tasks": [
       "chat question detection tasks"
     ],
+    "chat redesign docs alignment": [
+      "chat redesign docs alignment"
+    ],
     "chat reply to prompt": [
       "chat reply to prompt"
     ],
@@ -21542,6 +21722,9 @@
     ],
     "chatgpt oauth sign in": [
       "chatgpt oauth sign-in"
+    ],
+    "cheaper to just do it": [
+      "cheaper to just do it"
     ],
     "cheapest next check": [
       "cheapest next check"
@@ -23660,6 +23843,9 @@
     "claude md backup and relink": [
       "claude md backup and relink"
     ],
+    "claude md link to another repository": [
+      "claude md link to another repository"
+    ],
     "claude md relink verification": [
       "claude md relink verification"
     ],
@@ -25638,6 +25824,12 @@
     "cli external orchestration 2 1 1 0": [
       "cli-external-orchestration 2.1.1.0"
     ],
+    "cli external orchestration 2 1 2 0": [
+      "cli-external-orchestration 2.1.2.0"
+    ],
+    "cli external orchestration 2 1 3 0": [
+      "cli-external-orchestration 2.1.3.0"
+    ],
     "cli external orchestration benchmark": [
       "cli-external-orchestration benchmark"
     ],
@@ -25802,6 +25994,12 @@
     ],
     "cli external orchestration v2 1 1 0": [
       "cli-external-orchestration v2.1.1.0"
+    ],
+    "cli external orchestration v2 1 2 0": [
+      "cli-external-orchestration v2.1.2.0"
+    ],
+    "cli external orchestration v2 1 3 0": [
+      "cli-external-orchestration v2.1.3.0"
     ],
     "cli fallback envelope normalization": [
       "cli fallback envelope normalization"
@@ -26535,6 +26733,9 @@
     "cli opencode 2 0 2 0": [
       "cli-opencode 2.0.2.0"
     ],
+    "cli opencode 2 0 3 0": [
+      "cli-opencode 2.0.3.0"
+    ],
     "cli opencode authoring complete": [
       "cli-opencode authoring complete"
     ],
@@ -26811,6 +27012,9 @@
     "cli opencode v2 0 2 0": [
       "cli-opencode v2.0.2.0"
     ],
+    "cli opencode v2 0 3 0": [
+      "cli-opencode v2.0.3.0"
+    ],
     "cli opencode version detection": [
       "cli-opencode version detection"
     ],
@@ -26930,6 +27134,9 @@
     ],
     "cli pi 1 5 22 0": [
       "cli-pi 1.5.22.0"
+    ],
+    "cli pi 1 5 23 0": [
+      "cli-pi 1.5.23.0"
     ],
     "cli pi 1 5 3 0": [
       "cli-pi 1.5.3.0"
@@ -27150,6 +27357,9 @@
     ],
     "cli pi v1 5 22 0": [
       "cli-pi v1.5.22.0"
+    ],
+    "cli pi v1 5 23 0": [
+      "cli-pi v1.5.23.0"
     ],
     "cli pi v1 5 3 0": [
       "cli-pi v1.5.3.0"
@@ -33284,6 +33494,9 @@
     "consumer skilled link plan": [
       "consumer skilled link plan"
     ],
+    "consumer vendors skilled at the repository root": [
+      "consumer vendors skilled at the repository root"
+    ],
     "consumers and routing": [
       "consumers and routing"
     ],
@@ -33322,6 +33535,9 @@
     ],
     "containment auto scope tasks": [
       "containment auto-scope tasks"
+    ],
+    "containment baseline prune": [
+      "containment baseline prune"
     ],
     "containment branch subsumed": [
       "containment branch subsumed"
@@ -34567,6 +34783,9 @@
     "copyable goal slice": [
       "copyable goal slice"
     ],
+    "copytreeforstage allow list": [
+      "copyTreeForStage allow list"
+    ],
     "core addendum": [
       "core addendum"
     ],
@@ -35544,6 +35763,9 @@
     ],
     "create review packet": [
       "create review packet"
+    ],
+    "create router flag removed": [
+      "create router flag removed"
     ],
     "create router reference check": [
       "create router reference check"
@@ -37394,9 +37616,6 @@
     "dangling main field": [
       "dangling main field"
     ],
-    "dangling router row": [
-      "dangling router row"
-    ],
     "dark chrome warm cast": [
       "dark chrome warm cast"
     ],
@@ -38173,6 +38392,12 @@
     ],
     "declaration module header alignment": [
       "declaration module header alignment"
+    ],
+    "declarative leaveout expander": [
+      "declarative leaveOut expander"
+    ],
+    "declarative leaveout manifest key": [
+      "declarative leaveOut manifest key"
     ],
     "declare a sub track": [
       "declare a sub-track"
@@ -42312,6 +42537,12 @@
     "deep review sealed artifacts tasks": [
       "deep review sealed artifacts tasks"
     ],
+    "deep review selfcheck stdin": [
+      "deep review selfcheck stdin"
+    ],
+    "deep review selfcheck stdin repin routing": [
+      "deep review selfcheck stdin repin routing"
+    ],
     "deep review sequence": [
       "deep review sequence"
     ],
@@ -43099,6 +43330,12 @@
     "delegation eligibility gate": [
       "delegation eligibility gate"
     ],
+    "delegation rule before any dispatch": [
+      "delegation rule before any dispatch"
+    ],
+    "delegation rule moves into the skill": [
+      "delegation rule moves into the skill"
+    ],
     "delete a block": [
       "Delete a block"
     ],
@@ -43191,6 +43428,9 @@
     ],
     "delete pending rescan workaround": [
       "DELETE pending rescan workaround"
+    ],
+    "delete repo rules router": [
+      "delete repo rules router"
     ],
     "delete semantic shadow lane": [
       "delete semantic shadow lane"
@@ -43713,6 +43953,21 @@
     "describe cdp domain": [
       "describe cdp domain"
     ],
+    "describing doc sweep": [
+      "describing doc sweep"
+    ],
+    "describing doc sweep acceptance criteria": [
+      "describing doc sweep acceptance criteria"
+    ],
+    "describing doc sweep implementation summary": [
+      "describing doc sweep implementation summary"
+    ],
+    "describing doc sweep plan": [
+      "describing doc sweep plan"
+    ],
+    "describing doc sweep tasks": [
+      "describing doc sweep tasks"
+    ],
     "description budget chronology": [
       "description budget chronology"
     ],
@@ -43770,6 +44025,9 @@
     ],
     "descriptions json z guard": [
       "descriptions json z guard"
+    ],
+    "descriptive drift": [
+      "descriptive drift"
     ],
     "design agent decide path": [
       "design agent decide path"
@@ -44231,6 +44489,9 @@
     ],
     "deterministic stop decision tasks": [
       "deterministic stop decision tasks"
+    ],
+    "deviate from the approved plan": [
+      "deviate from the approved plan"
     ],
     "device and inode comparison": [
       "device and inode comparison"
@@ -45009,6 +45270,9 @@
     "diagram upgrade research goal": [
       "diagram upgrade research goal"
     ],
+    "did it actually route": [
+      "did it actually route"
+    ],
     "diff budget": [
       "diff budget"
     ],
@@ -45261,6 +45525,9 @@
     "directory conventions skilled": [
       "directory conventions skilled"
     ],
+    "directory overlay foreign link": [
+      "directory overlay foreign link"
+    ],
     "directory overlay upstream moved after rebase": [
       "directory overlay upstream-moved after rebase"
     ],
@@ -45416,6 +45683,21 @@
     ],
     "dispatch failure row through the append gateway": [
       "dispatch failure row through the append gateway"
+    ],
+    "dispatch gate preamble": [
+      "dispatch gate preamble"
+    ],
+    "dispatch gate preamble acceptance criteria": [
+      "dispatch gate preamble acceptance criteria"
+    ],
+    "dispatch gate preamble implementation summary": [
+      "dispatch gate preamble implementation summary"
+    ],
+    "dispatch gate preamble plan": [
+      "dispatch gate preamble plan"
+    ],
+    "dispatch gate preamble tasks": [
+      "dispatch gate preamble tasks"
     ],
     "dispatch guard": [
       "dispatch guard"
@@ -45783,6 +46065,9 @@
     "dist vs source target": [
       "dist vs source target"
     ],
+    "distinct active p1 count": [
+      "distinct active p1 count"
+    ],
     "distinctive components": [
       "distinctive components"
     ],
@@ -45956,6 +46241,21 @@
     ],
     "doc contract normalization tasks sk code": [
       "doc contract normalization tasks sk-code"
+    ],
+    "doc drift severity rule": [
+      "doc drift severity rule"
+    ],
+    "doc drift severity rule acceptance criteria": [
+      "doc drift severity rule acceptance criteria"
+    ],
+    "doc drift severity rule implementation summary": [
+      "doc drift severity rule implementation summary"
+    ],
+    "doc drift severity rule plan": [
+      "doc drift severity rule plan"
+    ],
+    "doc drift severity rule tasks": [
+      "doc drift severity rule tasks"
     ],
     "doc drift validator": [
       "doc drift validator"
@@ -48107,6 +48407,9 @@
     "documentation drift findings": [
       "documentation drift findings"
     ],
+    "documentation drift p2": [
+      "documentation drift p2"
+    ],
     "documentation drift review": [
       "documentation drift review"
     ],
@@ -48203,6 +48506,9 @@
     "does the cache extension pay off": [
       "does the cache extension pay off"
     ],
+    "does this need to exist": [
+      "does this need to exist"
+    ],
     "does this section earn its place": [
       "does this section earn its place"
     ],
@@ -48220,6 +48526,9 @@
     ],
     "domain tuned reranker finetune": [
       "domain tuned reranker finetune"
+    ],
+    "don t put the conclusion in the brief": [
+      "don't put the conclusion in the brief"
     ],
     "done claim evidence check": [
       "done claim evidence check"
@@ -49521,6 +49830,9 @@
     ],
     "duplicate state log rows lineage": [
       "duplicate state log rows lineage"
+    ],
+    "duplicated json key refused": [
+      "duplicated json key refused"
     ],
     "duplicated status enum drift": [
       "duplicated status enum drift"
@@ -52429,6 +52741,9 @@
     "existing issue fixes tasks": [
       "existing issue fixes tasks"
     ],
+    "exit 0 with no output": [
+      "exit 0 with no output"
+    ],
     "exit code claim tested": [
       "exit-code claim tested"
     ],
@@ -53767,6 +54082,9 @@
     ],
     "fan out loop dispatch": [
       "fan-out loop dispatch"
+    ],
+    "fan out openscale route": [
+      "fan-out openscale route"
     ],
     "fan out opt in closure criteria": [
       "fan-out opt-in closure criteria"
@@ -55320,7 +55638,8 @@
       "final state pass"
     ],
     "final state proof": [
-      "final state proof"
+      "final state proof",
+      "final-state proof"
     ],
     "final state sweep acceptance": [
       "final state sweep acceptance"
@@ -55408,6 +55727,9 @@
     ],
     "finding class classification": [
       "finding class classification"
+    ],
+    "finding identity grouping": [
+      "finding identity grouping"
     ],
     "finding lifecycle": [
       "finding lifecycle"
@@ -55644,6 +55966,21 @@
     "finish hook dedup closeout": [
       "finish hook dedup closeout"
     ],
+    "finished lineage reap": [
+      "finished lineage reap"
+    ],
+    "finished lineage reap acceptance criteria": [
+      "finished lineage reap acceptance criteria"
+    ],
+    "finished lineage reap implementation summary": [
+      "finished lineage reap implementation summary"
+    ],
+    "finished lineage reap plan": [
+      "finished lineage reap plan"
+    ],
+    "finished lineage reap tasks": [
+      "finished lineage reap tasks"
+    ],
     "finite state logic": [
       "finite state logic"
     ],
@@ -55670,9 +56007,6 @@
     ],
     "first publish waived": [
       "first publish waived"
-    ],
-    "first rule in a repository": [
-      "first rule in a repository"
     ],
     "first run setup": [
       "first run setup",
@@ -56170,6 +56504,9 @@
     "fix the gap detector over capping": [
       "fix the gap detector over-capping"
     ],
+    "fix the producer not the symptom": [
+      "fix the producer not the symptom"
+    ],
     "fix the stale lock reclaim race": [
       "fix the stale lock reclaim race"
     ],
@@ -56406,6 +56743,15 @@
     ],
     "flash variant max pin": [
       "flash variant max pin"
+    ],
+    "flat consumer layout phase parent spec": [
+      "flat consumer layout phase parent spec"
+    ],
+    "flat consumer layout release note": [
+      "flat consumer layout release note"
+    ],
+    "flat layout v4 3 0 0 notes": [
+      "flat layout v4.3.0.0 notes"
     ],
     "flat packets beside sub tracks": [
       "flat packets beside sub-tracks"
@@ -57213,6 +57559,9 @@
     "four decision tests": [
       "four decision tests"
     ],
+    "four discipline rules": [
+      "four discipline rules"
+    ],
     "four indexing gates": [
       "four indexing gates"
     ],
@@ -57440,6 +57789,24 @@
     ],
     "fresh regression remediation rollup": [
       "fresh regression remediation rollup"
+    ],
+    "fresh review fixes": [
+      "fresh review fixes"
+    ],
+    "fresh review fixes decision record": [
+      "fresh review fixes decision record"
+    ],
+    "fresh review fixes implementation summary": [
+      "fresh review fixes implementation summary"
+    ],
+    "fresh review fixes plan": [
+      "fresh review fixes plan"
+    ],
+    "fresh review fixes seven overlay engine findings": [
+      "fresh review fixes seven overlay engine findings"
+    ],
+    "fresh review fixes tasks": [
+      "fresh review fixes tasks"
     ],
     "fresh review session": [
       "fresh review session"
@@ -58111,6 +58478,9 @@
     "frozen evidence hygiene ok decision": [
       "frozen evidence hygiene-ok decision"
     ],
+    "frozen scope": [
+      "frozen scope"
+    ],
     "frozen sha gate": [
       "frozen sha gate"
     ],
@@ -58615,6 +58985,9 @@
     "gate 3 option merge tasks": [
       "gate 3 option merge tasks"
     ],
+    "gate 3 pre resolved iteration": [
+      "gate 3 pre-resolved iteration"
+    ],
     "gate 3 preamble": [
       "gate 3 preamble"
     ],
@@ -58704,6 +59077,9 @@
     ],
     "gate 6 adoption without windows": [
       "gate 6 adoption without windows"
+    ],
+    "gate 6 fallback list": [
+      "gate 6 fallback list"
     ],
     "gate 6 guard unresolved": [
       "gate 6 guard unresolved"
@@ -62119,6 +62495,9 @@
     "guard order disjoint": [
       "guard order disjoint"
     ],
+    "guard pre commit entry points docs": [
+      "guard pre-commit entry points docs"
+    ],
     "guard retirement notes": [
       "guard retirement notes"
     ],
@@ -64680,6 +65059,9 @@
     "hover template enforcement": [
       "hover template enforcement"
     ],
+    "how a green run lies": [
+      "how a green run lies"
+    ],
     "how do i add a new doctor route": [
       "how do I add a new doctor route"
     ],
@@ -65031,6 +65413,9 @@
     "hub router vocabulary plugin removal": [
       "hub router vocabulary plugin removal"
     ],
+    "hub routing": [
+      "hub routing"
+    ],
     "hub routing and validation acceptance criteria": [
       "hub routing and validation acceptance criteria"
     ],
@@ -65084,6 +65469,9 @@
     ],
     "hub routing reachability timeline": [
       "hub routing reachability timeline"
+    ],
+    "hub routing rule": [
+      "hub routing rule"
     ],
     "hub routing surface removed": [
       "hub routing surface removed"
@@ -66783,6 +67171,9 @@
     ],
     "installer helper copies match": [
       "installer helper copies match"
+    ],
+    "installing is a mutation": [
+      "installing is a mutation"
     ],
     "instance only opt out": [
       "instance only opt out"
@@ -69783,6 +70174,18 @@
     "leave nothing open untested unverified undocumented": [
       "leave nothing open untested unverified undocumented"
     ],
+    "leave out expander": [
+      "leave out expander"
+    ],
+    "leave out expander implementation summary": [
+      "leave out expander implementation summary"
+    ],
+    "leave out expander plan": [
+      "leave out expander plan"
+    ],
+    "leave out expander tasks": [
+      "leave out expander tasks"
+    ],
     "ledger authority": [
       "ledger authority"
     ],
@@ -70596,6 +70999,9 @@
     "lineage delta resource map": [
       "lineage delta resource map"
     ],
+    "lineage does not exit": [
+      "lineage does not exit"
+    ],
     "lineage exclusion closure gate": [
       "lineage exclusion closure gate"
     ],
@@ -70658,6 +71064,9 @@
     ],
     "lineage pruning rule plan": [
       "lineage pruning rule plan"
+    ],
+    "lineage reaped": [
+      "lineage_reaped"
     ],
     "lineage reducer compliance": [
       "lineage reducer compliance"
@@ -71816,6 +72225,9 @@
     "loop body execution": [
       "loop body execution"
     ],
+    "loop cap lint rule": [
+      "loop_cap lint rule"
+    ],
     "loop dispatch warnings": [
       "loop dispatch warnings"
     ],
@@ -71926,6 +72338,9 @@
     ],
     "loopback event intake listener": [
       "loopback event intake listener"
+    ],
+    "loosen the assertion": [
+      "loosen the assertion"
     ],
     "louvain naming decision": [
       "louvain naming decision"
@@ -72818,6 +73233,9 @@
     ],
     "marked screenshots": [
       "marked screenshots"
+    ],
+    "marked section capture drops text after block": [
+      "marked section capture drops text after block"
     ],
     "marked section insertbefore": [
       "marked section insertBefore"
@@ -78510,6 +78928,9 @@
     "microservices data flow diagram": [
       "microservices data flow diagram"
     ],
+    "might need it later": [
+      "might need it later"
+    ],
     "migrate generated json": [
       "migrate generated json"
     ],
@@ -79575,6 +79996,9 @@
     "mode intent vocabulary": [
       "mode intent vocabulary"
     ],
+    "mode not routed": [
+      "mode not routed"
+    ],
     "mode one document quality": [
       "mode one document quality"
     ],
@@ -80235,6 +80659,9 @@
     "move rehearsal plan": [
       "move rehearsal plan"
     ],
+    "move repo rules into skills": [
+      "move repo rules into skills"
+    ],
     "move skill graph handlers": [
       "move skill_graph_ handlers"
     ],
@@ -80255,6 +80682,9 @@
     ],
     "moved path in historical spec docs": [
       "moved path in historical spec docs"
+    ],
+    "moved reference trigger phrase trim": [
+      "moved reference trigger phrase trim"
     ],
     "mps auto detect cocoindex": [
       "mps auto-detect cocoindex"
@@ -80523,6 +80953,9 @@
     "name stem hop suffix": [
       "name_stem hop suffix"
     ],
+    "name the mechanism": [
+      "name the mechanism"
+    ],
     "named colour tokens": [
       "named colour tokens"
     ],
@@ -80534,6 +80967,9 @@
     ],
     "named refusals and remembered tree": [
       "named refusals and remembered tree"
+    ],
+    "named rollback before it runs": [
+      "named rollback before it runs"
     ],
     "named sub track research": [
       "named sub-track research"
@@ -80717,6 +81153,9 @@
     ],
     "native trial log 13 rows": [
       "native trial log 13 rows"
+    ],
+    "natural checkpoint": [
+      "natural checkpoint"
     ],
     "natural human vs rcaf": [
       "natural human vs rcaf"
@@ -81075,6 +81514,12 @@
     "never switch off workflow": [
       "never switch off workflow"
     ],
+    "never weaken a check": [
+      "never weaken a check"
+    ],
+    "new abstraction layer": [
+      "new abstraction layer"
+    ],
     "new broken citation blocks": [
       "new broken citation blocks"
     ],
@@ -81364,9 +81809,6 @@
     "no resource map flag plumbing yaml": [
       "no-resource-map flag plumbing YAML"
     ],
-    "no router exists": [
-      "no router exists"
-    ],
     "no sandbox flag": [
       "no-sandbox flag"
     ],
@@ -81627,6 +82069,9 @@
     ],
     "normalizer lint guardrail": [
       "normalizer lint guardrail"
+    ],
+    "not caused by my change": [
+      "not caused by my change"
     ],
     "not on a feature branch": [
       "not on a feature branch"
@@ -83075,6 +83520,9 @@
     "once per compaction rule hook": [
       "once per compaction rule hook"
     ],
+    "one advisor identity": [
+      "one advisor identity"
+    ],
     "one authored mode vocabulary": [
       "one authored mode vocabulary"
     ],
@@ -83158,6 +83606,9 @@
     ],
     "one mode vocabulary": [
       "one mode vocabulary"
+    ],
+    "one model is one opinion": [
+      "one model is one opinion"
     ],
     "one page carrying every chart form twice once": [
       "one page carrying every chart form twice once"
@@ -83309,6 +83760,9 @@
     "open horizons check": [
       "open horizons check"
     ],
+    "open items": [
+      "open items"
+    ],
     "open items and alignment": [
       "open items and alignment"
     ],
@@ -83336,6 +83790,9 @@
     "open items closeout timeline": [
       "open items closeout timeline"
     ],
+    "open items implementation summary": [
+      "open items implementation summary"
+    ],
     "open items ledger": [
       "open items ledger"
     ],
@@ -83348,6 +83805,9 @@
     "open items ledger tasks": [
       "open items ledger tasks"
     ],
+    "open items plan": [
+      "open items plan"
+    ],
     "open items research": [
       "open items research"
     ],
@@ -83359,6 +83819,9 @@
     ],
     "open items research tasks": [
       "open items research tasks"
+    ],
+    "open items tasks": [
+      "open items tasks"
     ],
     "open knowledge format": [
       "open knowledge format"
@@ -83603,8 +84066,8 @@
     "opencode deep loop guard": [
       "opencode deep loop guard"
     ],
-    "opencode default model llmgateway flash": [
-      "opencode default model llmgateway flash"
+    "opencode default model openscale flash": [
+      "opencode default model openscale flash"
     ],
     "opencode destructive scope violation": [
       "opencode destructive scope violation"
@@ -83849,6 +84312,12 @@
     ],
     "opencode nested run waiver": [
       "opencode nested run waiver"
+    ],
+    "opencode openscale deepseek route": [
+      "opencode openscale deepseek route"
+    ],
+    "opencode openscale default": [
+      "opencode openscale default"
     ],
     "opencode overlay guard": [
       "opencode overlay guard"
@@ -84316,6 +84785,30 @@
     ],
     "openrouter session affinity fix": [
       "openrouter session affinity fix"
+    ],
+    "openscale deepseek provider": [
+      "openscale deepseek provider"
+    ],
+    "openscale deepseek provider acceptance criteria": [
+      "openscale deepseek provider acceptance criteria"
+    ],
+    "openscale deepseek provider decision record": [
+      "openscale deepseek provider decision record"
+    ],
+    "openscale deepseek provider implementation summary": [
+      "openscale deepseek provider implementation summary"
+    ],
+    "openscale deepseek provider plan": [
+      "openscale deepseek provider plan"
+    ],
+    "openscale deepseek provider tasks": [
+      "openscale deepseek provider tasks"
+    ],
+    "openscale deepseek v4 1 flash provider for cli": [
+      "openscale deepseek v4 1 flash provider for cli"
+    ],
+    "openscale unlimited plan pi opencode": [
+      "openscale unlimited plan pi opencode"
     ],
     "operability review": [
       "operability review"
@@ -84986,6 +85479,18 @@
     "orphan row dependency check": [
       "orphan row dependency check"
     ],
+    "orphan session adopt": [
+      "orphan session adopt"
+    ],
+    "orphan session adopt implementation summary": [
+      "orphan session adopt implementation summary"
+    ],
+    "orphan session adopt plan": [
+      "orphan session adopt plan"
+    ],
+    "orphan session adopt tasks": [
+      "orphan session adopt tasks"
+    ],
     "orphan sweep backstop": [
       "orphan sweep backstop"
     ],
@@ -85073,6 +85578,9 @@
     "orphan temp process sweep": [
       "orphan temp process sweep"
     ],
+    "orphan universal references": [
+      "orphan universal references"
+    ],
     "orphan worker reaping": [
       "orphan worker reaping"
     ],
@@ -85100,6 +85608,9 @@
     "orphaned model server reap": [
       "orphaned model server reap"
     ],
+    "orphaned operator answers": [
+      "orphaned operator answers"
+    ],
     "orphaned project daemon": [
       "orphaned project daemon"
     ],
@@ -85111,6 +85622,9 @@
     ],
     "orphaned project daemon not reaped": [
       "orphaned project daemon not reaped"
+    ],
+    "orphaned rule card": [
+      "orphaned rule card"
     ],
     "orphaned timer check": [
       "orphaned timer check"
@@ -85442,8 +85956,23 @@
     "overlay apply failure state record": [
       "overlay apply failure state record"
     ],
+    "overlay apply mode only change": [
+      "overlay apply mode only change"
+    ],
+    "overlay docs": [
+      "overlay docs"
+    ],
     "overlay docs and release shipped": [
       "overlay docs and release shipped"
+    ],
+    "overlay docs implementation summary": [
+      "overlay docs implementation summary"
+    ],
+    "overlay docs plan": [
+      "overlay docs plan"
+    ],
+    "overlay docs tasks": [
+      "overlay docs tasks"
     ],
     "overlay engine": [
       "overlay engine"
@@ -85457,6 +85986,9 @@
     "overlay engine decision record": [
       "overlay engine decision record"
     ],
+    "overlay engine deep review findings": [
+      "overlay engine deep review findings"
+    ],
     "overlay engine goal": [
       "overlay engine goal"
     ],
@@ -85469,6 +86001,9 @@
     "overlay engine improvements": [
       "overlay engine improvements"
     ],
+    "overlay engine keeps your edits": [
+      "overlay engine keeps your edits"
+    ],
     "overlay engine one state source": [
       "overlay engine one state source"
     ],
@@ -85478,8 +86013,14 @@
     "overlay engine pycache": [
       "overlay engine pycache"
     ],
+    "overlay engine re pin flat tree": [
+      "overlay engine re-pin flat tree"
+    ],
     "overlay engine relayout target": [
       "overlay engine relayout target"
+    ],
+    "overlay engine review remediation": [
+      "overlay engine review remediation"
     ],
     "overlay engine stale lock takeover": [
       "overlay engine stale lock takeover"
@@ -85586,6 +86127,9 @@
     "overlay repin": [
       "overlay repin"
     ],
+    "overlay repin stage": [
+      "overlay repin stage"
+    ],
     "overlay replaced subtree repin": [
       "overlay replaced subtree repin"
     ],
@@ -85660,6 +86204,9 @@
     ],
     "overview renumbering": [
       "overview renumbering"
+    ],
+    "overwriting an untracked file": [
+      "overwriting an untracked file"
     ],
     "own all doctor commands phase parent spec": [
       "own all doctor commands phase parent spec"
@@ -86554,6 +87101,9 @@
     ],
     "parent hub readme": [
       "parent hub readme"
+    ],
+    "parent hub request": [
+      "parent hub request"
     ],
     "parent hub router decision": [
       "parent hub router decision"
@@ -88217,6 +88767,9 @@
     "phase 1 broken references": [
       "phase 1 broken references"
     ],
+    "phase 1 capture state write": [
+      "phase 1 capture state write"
+    ],
     "phase 1 carried by rule": [
       "phase 1 carried by rule"
     ],
@@ -88405,6 +88958,9 @@
     ],
     "phase 1 spec template anchor nesting": [
       "phase 1 spec template anchor nesting"
+    ],
+    "phase 1 stage allow list": [
+      "phase 1 stage allow list"
     ],
     "phase 1 standalone agent and council command": [
       "phase 1 standalone agent and council command"
@@ -89219,6 +89775,9 @@
     "phase 17 ollama advisor analysis": [
       "phase 17 ollama advisor analysis"
     ],
+    "phase 17 orphan session adopt": [
+      "phase 17 orphan session adopt"
+    ],
     "phase 17 over engineering cuts": [
       "phase 17 over engineering cuts"
     ],
@@ -89414,6 +89973,9 @@
     "phase 2 builtin runner": [
       "phase 2 builtin runner"
     ],
+    "phase 2 capture guard and validators": [
+      "phase 2 capture guard and validators"
+    ],
     "phase 2 check plumbing": [
       "phase 2 check plumbing"
     ],
@@ -89464,6 +90026,9 @@
     ],
     "phase 2 devin lane": [
       "phase 2 devin lane"
+    ],
+    "phase 2 docs and release": [
+      "phase 2 docs and release"
     ],
     "phase 2 doctor git setup": [
       "phase 2 doctor git setup"
@@ -90212,6 +90777,9 @@
     "phase 3 launch flag replay": [
       "phase 3 launch flag replay"
     ],
+    "phase 3 leave out expander": [
+      "phase 3 leave out expander"
+    ],
     "phase 3 lifecycle lock and limits": [
       "phase 3 lifecycle lock and limits"
     ],
@@ -90248,6 +90816,9 @@
     "phase 3 orchestrate task package agent names": [
       "phase 3 orchestrate task package agent names"
     ],
+    "phase 3 overlay docs": [
+      "phase 3 overlay docs"
+    ],
     "phase 3 plain chat command reach": [
       "phase 3 plain chat command reach"
     ],
@@ -90283,6 +90854,9 @@
     ],
     "phase 3 review remediation": [
       "phase 3 review remediation"
+    ],
+    "phase 3 router retirement": [
+      "phase 3 router retirement"
     ],
     "phase 3 runtime council removal": [
       "phase 3 runtime council removal"
@@ -90479,6 +91053,9 @@
     "phase 4 alignment fixes": [
       "phase 4 alignment fixes"
     ],
+    "phase 4 alignment remediation": [
+      "phase 4 alignment remediation"
+    ],
     "phase 4 approval index and send queue": [
       "phase 4 approval index and send queue"
     ],
@@ -90647,6 +91224,9 @@
     "phase 4 offer lookup at claim": [
       "phase 4 offer lookup at claim"
     ],
+    "phase 4 open items": [
+      "phase 4 open items"
+    ],
     "phase 4 opencode devin live capture": [
       "phase 4 opencode devin live capture"
     ],
@@ -90670,6 +91250,9 @@
     ],
     "phase 4 reference evidence research": [
       "phase 4 reference evidence research"
+    ],
+    "phase 4 reference routing wiring": [
+      "phase 4 reference routing wiring"
     ],
     "phase 4 router version parity": [
       "phase 4 router version parity"
@@ -90793,6 +91376,9 @@
     ],
     "phase 5 answer flow": [
       "phase 5 answer flow"
+    ],
+    "phase 5 authoring alignment": [
+      "phase 5 authoring alignment"
     ],
     "phase 5 authoring card routing": [
       "phase 5 authoring card routing"
@@ -91289,6 +91875,9 @@
     "phase 6 rg flood control": [
       "phase 6 rg flood control"
     ],
+    "phase 6 root folder removal": [
+      "phase 6 root folder removal"
+    ],
     "phase 6 runtime folder readmes": [
       "phase 6 runtime folder readmes"
     ],
@@ -91396,6 +91985,9 @@
     ],
     "phase 7 advisor name mention scoring": [
       "phase 7 advisor name mention scoring"
+    ],
+    "phase 7 agents md link target": [
+      "phase 7 agents md link target"
     ],
     "phase 7 barter review fixes": [
       "phase 7 barter review fixes"
@@ -93365,6 +93957,12 @@
     ],
     "pi openrouter roster": [
       "pi openrouter roster"
+    ],
+    "pi openscale deepseek route": [
+      "pi openscale deepseek route"
+    ],
+    "pi openscale provider": [
+      "pi openscale provider"
     ],
     "pi overlay guard": [
       "pi overlay guard"
@@ -95816,6 +96414,9 @@
     "pre write overlay guard": [
       "pre write overlay guard"
     ],
+    "pre write pass": [
+      "pre-write pass"
+    ],
     "pre write restraint": [
       "pre-write restraint"
     ],
@@ -95935,6 +96536,9 @@
     ],
     "preload tasks offline": [
       "preload tasks offline"
+    ],
+    "premature abstraction": [
+      "premature abstraction"
     ],
     "premature research stop guard": [
       "premature research stop guard"
@@ -97095,6 +97699,9 @@
     ],
     "protected workflow set": [
       "protected workflow set"
+    ],
+    "protectedpaths backslash null byte": [
+      "protectedPaths backslash null byte"
     ],
     "protocol and catalog alignment": [
       "protocol and catalog alignment"
@@ -98834,6 +99441,9 @@
     "read task notes": [
       "read task notes"
     ],
+    "read the executor contract": [
+      "read the executor contract"
+    ],
     "read time event upcaster": [
       "read-time event upcaster"
     ],
@@ -99797,6 +100407,9 @@
     "rebuild sentinel corruption handling tasks": [
       "rebuild sentinel corruption handling tasks"
     ],
+    "rebuild the rule cards": [
+      "rebuild the rule cards"
+    ],
     "rebuilds and runtime verification": [
       "rebuilds and runtime verification"
     ],
@@ -100617,6 +101230,21 @@
     ],
     "reference rewrite verification checklist": [
       "reference rewrite verification checklist"
+    ],
+    "reference routing wiring": [
+      "reference routing wiring"
+    ],
+    "reference routing wiring acceptance criteria": [
+      "reference routing wiring acceptance criteria"
+    ],
+    "reference routing wiring implementation summary": [
+      "reference routing wiring implementation summary"
+    ],
+    "reference routing wiring plan": [
+      "reference routing wiring plan"
+    ],
+    "reference routing wiring tasks": [
+      "reference routing wiring tasks"
     ],
     "reference sweep historical mentions": [
       "reference sweep historical mentions"
@@ -103753,6 +104381,9 @@
     "repeated directives fallback": [
       "repeated directives fallback"
     ],
+    "repeated json key refused": [
+      "repeated json key refused"
+    ],
     "repeated reference material": [
       "repeated reference material"
     ],
@@ -103780,6 +104411,9 @@
     "repin dsh to rc 3": [
       "repin dsh to rc.3"
     ],
+    "repin folder becomes file upstream": [
+      "repin folder becomes file upstream"
+    ],
     "repin goal": [
       "repin goal"
     ],
@@ -103798,8 +104432,20 @@
     "repin plan": [
       "repin plan"
     ],
+    "repin stage allow list": [
+      "repin stage allow list"
+    ],
+    "repin stage dangling link": [
+      "repin stage dangling link"
+    ],
+    "repin stage link target": [
+      "repin stage link target"
+    ],
     "repin stage report": [
       "repin stage report"
+    ],
+    "repin stage routing sk git": [
+      "repin stage routing sk-git"
     ],
     "repin stage with a sibling overlay folder": [
       "repin stage with a sibling overlay folder"
@@ -103864,6 +104510,21 @@
     "replayable deep loop observability": [
       "replayable deep-loop observability"
     ],
+    "reply card delivery": [
+      "reply card delivery"
+    ],
+    "reply card delivery acceptance criteria": [
+      "reply card delivery acceptance criteria"
+    ],
+    "reply card delivery implementation summary": [
+      "reply card delivery implementation summary"
+    ],
+    "reply card delivery plan": [
+      "reply card delivery plan"
+    ],
+    "reply card delivery tasks": [
+      "reply card delivery tasks"
+    ],
     "reply harness blinded judge": [
       "reply harness blinded judge"
     ],
@@ -103888,6 +104549,15 @@
     "reply harness label gate": [
       "reply harness label gate"
     ],
+    "reply rule card delivery": [
+      "reply rule card delivery"
+    ],
+    "reply rule cards": [
+      "reply rule cards"
+    ],
+    "reply rule cards in the session brief": [
+      "reply rule cards in the session brief"
+    ],
     "reply rule gate decision": [
       "reply rule gate decision"
     ],
@@ -103900,6 +104570,9 @@
     "reply rule miss rate": [
       "reply rule miss rate"
     ],
+    "reply rule or action rule": [
+      "reply rule or action rule"
+    ],
     "reply rule pruning": [
       "reply rule pruning"
     ],
@@ -103911,6 +104584,18 @@
     ],
     "reply rule pruning tasks": [
       "reply rule pruning tasks"
+    ],
+    "reply rule requests": [
+      "reply rule requests"
+    ],
+    "reply rule scope boundary": [
+      "reply rule scope boundary"
+    ],
+    "reply rules in the session brief": [
+      "reply rules in the session brief"
+    ],
+    "reply rules session brief": [
+      "reply rules session brief"
     ],
     "reply to comment": [
       "reply to comment"
@@ -104002,6 +104687,9 @@
     "repo rule advisor verdict": [
       "repo rule advisor verdict"
     ],
+    "repo rule authoring mode alignment": [
+      "repo rule authoring mode alignment"
+    ],
     "repo rule compliance baseline": [
       "repo rule compliance baseline"
     ],
@@ -104035,6 +104723,9 @@
     "repo rule routed from link": [
       "repo rule routed from link"
     ],
+    "repo rule routing": [
+      "repo rule routing"
+    ],
     "repo rule routing section moved": [
       "repo rule routing section moved"
     ],
@@ -104059,6 +104750,9 @@
     "repo rule system integration tasks": [
       "repo rule system integration tasks"
     ],
+    "repo rule system slimdown": [
+      "repo rule system slimdown"
+    ],
     "repo rule template": [
       "repo rule template"
     ],
@@ -104067,9 +104761,6 @@
     ],
     "repo rules checker skips readme": [
       "repo rules checker skips readme"
-    ],
-    "repo rules md scaffold": [
-      "REPO RULES.md scaffold"
     ],
     "repo rules readme": [
       "repo rules readme"
@@ -104089,6 +104780,9 @@
     "repo rules relocation reconciliation": [
       "repo-rules relocation reconciliation"
     ],
+    "repo rules router retired": [
+      "repo rules router retired"
+    ],
     "repo rules source migration": [
       "repo rules source migration"
     ],
@@ -104103,6 +104797,9 @@
     ],
     "repo rules source migration tasks": [
       "repo rules source migration tasks"
+    ],
+    "repo rules symlink extra": [
+      "repo-rules symlink extra"
     ],
     "repo rules symlink farm": [
       "repo rules symlink farm"
@@ -104278,6 +104975,9 @@
     ],
     "repository quality json": [
       "repository/quality.json"
+    ],
+    "repository root repin stage scenario": [
+      "repository root repin stage scenario"
     ],
     "repository root resolution": [
       "repository root resolution"
@@ -104665,6 +105365,12 @@
     "reread the request": [
       "reread the request"
     ],
+    "rereview generation cap": [
+      "rereview generation cap"
+    ],
+    "rereview stall stop": [
+      "rereview stall stop"
+    ],
     "rerun 24 scenarios post 032": [
       "rerun 24 scenarios post-032"
     ],
@@ -104916,6 +105622,9 @@
     ],
     "research findings remediation": [
       "research findings remediation"
+    ],
+    "research five proposed fixes for deep review loops": [
+      "research five proposed fixes for deep review loops"
     ],
     "research fixes and core consolidation": [
       "research fixes and core consolidation"
@@ -105926,6 +106635,9 @@
     "restraint and routing gates acceptance criteria": [
       "restraint and routing gates acceptance criteria"
     ],
+    "restraint ladder": [
+      "restraint ladder"
+    ],
     "restraint pass at scope": [
       "restraint pass at scope"
     ],
@@ -106202,6 +106914,9 @@
     "retire fundamentals tasks": [
       "retire fundamentals tasks"
     ],
+    "retire gate 5": [
+      "retire gate 5"
+    ],
     "retire governor and proof directives acceptance criteria": [
       "retire governor and proof directives acceptance criteria"
     ],
@@ -106249,6 +106964,9 @@
     ],
     "retire sweep": [
       "retire sweep"
+    ],
+    "retire the repo rules router": [
+      "retire the repo rules router"
     ],
     "retire the sealed holdout row": [
       "retire the sealed holdout row"
@@ -106315,6 +107033,9 @@
     ],
     "retired prefix criterion restated": [
       "retired prefix criterion restated"
+    ],
+    "retired router check": [
+      "retired router check"
     ],
     "retired skill benchmark removal": [
       "retired skill-benchmark removal"
@@ -106787,6 +107508,9 @@
     "reverse parent research review folders": [
       "reverse parent research review folders"
     ],
+    "reversibility ladder": [
+      "reversibility ladder"
+    ],
     "revert drill": [
       "revert drill"
     ],
@@ -106918,6 +107642,24 @@
     ],
     "review answer invalid": [
       "review answer invalid"
+    ],
+    "review archive retention": [
+      "review archive retention"
+    ],
+    "review archive retention acceptance criteria": [
+      "review archive retention acceptance criteria"
+    ],
+    "review archive retention implementation summary": [
+      "review archive retention implementation summary"
+    ],
+    "review archive retention plan": [
+      "review archive retention plan"
+    ],
+    "review archive retention tasks": [
+      "review archive retention tasks"
+    ],
+    "review archive size": [
+      "review-archive size"
     ],
     "review auto resume": [
       "review auto resume"
@@ -107982,6 +108724,12 @@
     "review trigger split": [
       "review trigger split"
     ],
+    "review until clean loop": [
+      "review until clean loop"
+    ],
+    "review until clean round cap": [
+      "review until clean round cap"
+    ],
     "review verdict": [
       "review verdict"
     ],
@@ -108388,6 +109136,9 @@
     "rollback runbook deleted": [
       "rollback runbook deleted"
     ],
+    "rollback sentence": [
+      "rollback sentence"
+    ],
     "rollback snapshot refresh": [
       "rollback snapshot refresh"
     ],
@@ -108507,6 +109258,18 @@
     ],
     "root farm reference inventory": [
       "root farm reference inventory"
+    ],
+    "root folder removal acceptance criteria": [
+      "root folder removal acceptance criteria"
+    ],
+    "root folder removal implementation summary": [
+      "root folder removal implementation summary"
+    ],
+    "root folder removal plan": [
+      "root folder removal plan"
+    ],
+    "root folder removal tasks": [
+      "root folder removal tasks"
     ],
     "root gate closeout": [
       "root gate closeout"
@@ -108628,6 +109391,9 @@
     "root release docs alignment tasks": [
       "root release docs alignment tasks"
     ],
+    "root repo rules folder removal": [
+      "root repo-rules folder removal"
+    ],
     "root resolution preflight": [
       "root resolution preflight"
     ],
@@ -108723,6 +109489,9 @@
     ],
     "round four remediation": [
       "round four remediation"
+    ],
+    "round record exclusion": [
+      "round record exclusion"
     ],
     "round three criteria": [
       "round three criteria"
@@ -109129,8 +109898,20 @@
     "router resolver closure": [
       "router resolver closure"
     ],
-    "router scope boundary": [
-      "router scope boundary"
+    "router retirement": [
+      "router retirement"
+    ],
+    "router retirement acceptance criteria": [
+      "router retirement acceptance criteria"
+    ],
+    "router retirement implementation summary": [
+      "router retirement implementation summary"
+    ],
+    "router retirement plan": [
+      "router retirement plan"
+    ],
+    "router retirement tasks": [
+      "router retirement tasks"
     ],
     "router section numbering": [
       "router section numbering"
@@ -109177,9 +109958,6 @@
     ],
     "router sync verifier header": [
       "router sync verifier header"
-    ],
-    "router template": [
-      "router template"
     ],
     "router triad summary": [
       "router triad summary"
@@ -109828,6 +110606,9 @@
     ],
     "rule delivery trace": [
       "rule delivery trace"
+    ],
+    "rule files as skill references": [
+      "rule files as skill references"
     ],
     "rule header split": [
       "rule header split"
@@ -111971,6 +112752,9 @@
     "scope change scan rejected": [
       "scope_change_scan_rejected"
     ],
+    "scope drift": [
+      "scope drift"
+    ],
     "scope drift zero node parser crash": [
       "scope drift zero node parser crash"
     ],
@@ -112003,6 +112787,9 @@
     ],
     "scope policy rerun": [
       "scope policy rerun"
+    ],
+    "scope sweep review": [
+      "scope sweep review"
     ],
     "scoped backfill boundary": [
       "scoped backfill boundary"
@@ -113087,6 +113874,9 @@
     "searchresult mutable default fix": [
       "searchresult mutable default fix"
     ],
+    "second attempt at the same fix": [
+      "second attempt at the same fix"
+    ],
     "second client reaps starting daemon": [
       "second client reaps starting daemon"
     ],
@@ -113636,6 +114426,9 @@
     "sender dialog after prepare tasks": [
       "sender dialog after prepare tasks"
     ],
+    "sending is publishing": [
+      "sending is publishing"
+    ],
     "sendsessionaffinityheaders opencode": [
       "sendSessionAffinityHeaders opencode"
     ],
@@ -114068,6 +114861,9 @@
     ],
     "session precedence tasks": [
       "session-precedence tasks"
+    ],
+    "session prime reply cards": [
+      "session prime reply cards"
     ],
     "session process cleanup": [
       "session process cleanup"
@@ -116030,6 +116826,9 @@
     "single exclusion manifest": [
       "single exclusion manifest"
     ],
+    "single executor child preamble": [
+      "single-executor child preamble"
+    ],
     "single executor silent native fallback deep loop": [
       "single executor silent native fallback deep loop"
     ],
@@ -116366,6 +117165,9 @@
     "sk code 3 12 1 0": [
       "sk-code 3.12.1.0"
     ],
+    "sk code 3 12 10 0": [
+      "sk-code 3.12.10.0"
+    ],
     "sk code 3 12 2 0": [
       "sk-code 3.12.2.0"
     ],
@@ -116386,6 +117188,9 @@
     ],
     "sk code 3 12 8 0": [
       "sk-code 3.12.8.0"
+    ],
+    "sk code 3 12 9 0": [
+      "sk-code 3.12.9.0"
     ],
     "sk code 3 2 0 0": [
       "sk-code 3.2.0.0"
@@ -118673,6 +119478,9 @@
     "sk code v3 12 1 0": [
       "sk-code v3.12.1.0"
     ],
+    "sk code v3 12 10 0": [
+      "sk-code v3.12.10.0"
+    ],
     "sk code v3 12 2 0": [
       "sk-code v3.12.2.0"
     ],
@@ -118693,6 +119501,9 @@
     ],
     "sk code v3 12 8 0": [
       "sk-code v3.12.8.0"
+    ],
+    "sk code v3 12 9 0": [
+      "sk-code v3.12.9.0"
     ],
     "sk code v3 2 0 0": [
       "sk-code v3.2.0.0"
@@ -120277,6 +121088,9 @@
     "sk create repo rule 1 1 8 0": [
       "sk-create-repo-rule 1.1.8.0"
     ],
+    "sk create repo rule 2 0 0 0": [
+      "sk-create-repo-rule 2.0.0.0"
+    ],
     "sk create repo rule conversation plan": [
       "sk create repo rule conversation plan"
     ],
@@ -120334,6 +121148,9 @@
     "sk create repo rule v1 1 8 0": [
       "sk-create-repo-rule v1.1.8.0"
     ],
+    "sk create repo rule v2 0 0 0": [
+      "sk-create-repo-rule v2.0.0.0"
+    ],
     "sk create skill": [
       "sk create skill"
     ],
@@ -120381,6 +121198,12 @@
     ],
     "sk create skill 1 16 2 0": [
       "sk-create-skill 1.16.2.0"
+    ],
+    "sk create skill 1 16 3 0": [
+      "sk-create-skill 1.16.3.0"
+    ],
+    "sk create skill 1 16 4 0": [
+      "sk-create-skill 1.16.4.0"
     ],
     "sk create skill 1 2 0 0": [
       "sk-create-skill 1.2.0.0"
@@ -120534,6 +121357,12 @@
     ],
     "sk create skill v1 16 2 0": [
       "sk-create-skill v1.16.2.0"
+    ],
+    "sk create skill v1 16 3 0": [
+      "sk-create-skill v1.16.3.0"
+    ],
+    "sk create skill v1 16 4 0": [
+      "sk-create-skill v1.16.4.0"
     ],
     "sk create skill v1 2 0 0": [
       "sk-create-skill v1.2.0.0"
@@ -121679,6 +122508,9 @@
     "sk doc 2 9 9 0": [
       "sk-doc 2.9.9.0"
     ],
+    "sk doc 3 0 0 0": [
+      "sk-doc 3.0.0.0"
+    ],
     "sk doc aligned code readmes": [
       "sk-doc aligned code readmes"
     ],
@@ -122219,6 +123051,9 @@
     "sk doc v2 9 9 0": [
       "sk-doc v2.9.9.0"
     ],
+    "sk doc v3 0 0 0": [
+      "sk-doc v3.0.0.0"
+    ],
     "sk doc validation off switch": [
       "sk-doc validation off switch"
     ],
@@ -122312,6 +123147,12 @@
     ],
     "sk git 1 11 15 0": [
       "sk-git 1.11.15.0"
+    ],
+    "sk git 1 11 16 0": [
+      "sk-git 1.11.16.0"
+    ],
+    "sk git 1 11 17 0": [
+      "sk-git 1.11.17.0"
     ],
     "sk git 1 11 2 0": [
       "sk-git 1.11.2.0"
@@ -122648,6 +123489,12 @@
     ],
     "sk git v1 11 15 0": [
       "sk-git v1.11.15.0"
+    ],
+    "sk git v1 11 16 0": [
+      "sk-git v1.11.16.0"
+    ],
+    "sk git v1 11 17 0": [
+      "sk-git v1.11.17.0"
     ],
     "sk git v1 11 2 0": [
       "sk-git v1.11.2.0"
@@ -126353,6 +127200,9 @@
     "small skill changelogs tasks": [
       "small skill changelogs tasks"
     ],
+    "smaller re pin stage": [
+      "smaller re-pin stage"
+    ],
     "smart embedder precedence chain": [
       "smart embedder precedence chain"
     ],
@@ -129504,6 +130354,21 @@
     "stable deep loop identity tasks": [
       "stable deep-loop identity tasks"
     ],
+    "stable finding identity": [
+      "stable finding identity"
+    ],
+    "stable finding identity acceptance criteria": [
+      "stable finding identity acceptance criteria"
+    ],
+    "stable finding identity implementation summary": [
+      "stable finding identity implementation summary"
+    ],
+    "stable finding identity plan": [
+      "stable finding identity plan"
+    ],
+    "stable finding identity tasks": [
+      "stable finding identity tasks"
+    ],
     "stable head reorder absolute relevance": [
       "stable head reorder absolute relevance"
     ],
@@ -129579,17 +130444,38 @@
     "stage a chunking defaults": [
       "stage A chunking defaults"
     ],
+    "stage allow list": [
+      "stage allow list"
+    ],
+    "stage allow list implementation summary": [
+      "stage allow list implementation summary"
+    ],
+    "stage allow list plan": [
+      "stage allow list plan"
+    ],
+    "stage allow list tasks": [
+      "stage allow list tasks"
+    ],
     "stage b enrichment contract": [
       "stage b enrichment contract"
     ],
     "stage b writer compile path": [
       "stage b writer compile path"
     ],
+    "stage blocked while live passes": [
+      "stage blocked while live passes"
+    ],
     "stage by object id": [
       "stage by object id"
     ],
+    "stage dangling link blocked": [
+      "stage dangling link blocked"
+    ],
     "stage one stage two routing proof": [
       "stage one stage two routing proof"
+    ],
+    "stage only what the re pin reads": [
+      "stage only what the re-pin reads"
     ],
     "stage two keyword replay": [
       "stage-two keyword replay"
@@ -129662,6 +130548,9 @@
     ],
     "staged trio publication": [
       "staged trio publication"
+    ],
+    "stakes read": [
+      "stakes read"
     ],
     "stale advisor references sweep": [
       "stale advisor references sweep"
@@ -130749,6 +131638,9 @@
     "stop evaluator": [
       "stop evaluator"
     ],
+    "stop for a yes": [
+      "stop for a yes"
+    ],
     "stop gold derivation": [
       "stop gold derivation"
     ],
@@ -131385,6 +132277,9 @@
     ],
     "stuck detection": [
       "stuck detection"
+    ],
+    "stuck escalation format": [
+      "stuck escalation format"
     ],
     "stuck recovery pivots to least covered dimension": [
       "stuck recovery pivots to least-covered dimension"
@@ -132455,6 +133350,9 @@
     "symmetric damping invariant future reducer": [
       "symmetric damping invariant future reducer"
     ],
+    "symptom fix smells": [
+      "symptom fix smells"
+    ],
     "sync claude user hooks": [
       "sync claude user hooks"
     ],
@@ -132797,6 +133695,9 @@
     "system deep loop 2 2 1 0": [
       "system-deep-loop 2.2.1.0"
     ],
+    "system deep loop 2 2 2 0": [
+      "system-deep-loop 2.2.2.0"
+    ],
     "system deep loop architecture": [
       "system-deep-loop architecture"
     ],
@@ -133066,6 +133967,9 @@
     ],
     "system deep loop v2 2 1 0": [
       "system-deep-loop v2.2.1.0"
+    ],
+    "system deep loop v2 2 2 0": [
+      "system-deep-loop v2.2.2.0"
     ],
     "system deep research bugs": [
       "system deep research bugs"
@@ -133832,6 +134736,18 @@
     "system skilled doctor 1 3 0 0": [
       "system-skilled-doctor 1.3.0.0"
     ],
+    "system skilled doctor 1 3 1 0": [
+      "system-skilled-doctor 1.3.1.0"
+    ],
+    "system skilled doctor 1 3 1 1": [
+      "system-skilled-doctor 1.3.1.1"
+    ],
+    "system skilled doctor 1 3 2 0": [
+      "system-skilled-doctor 1.3.2.0"
+    ],
+    "system skilled doctor 2 0 0 0": [
+      "system-skilled-doctor 2.0.0.0"
+    ],
     "system skilled doctor benchmark": [
       "system-skilled-doctor benchmark"
     ],
@@ -133906,6 +134822,18 @@
     ],
     "system skilled doctor v1 3 0 0": [
       "system-skilled-doctor v1.3.0.0"
+    ],
+    "system skilled doctor v1 3 1 0": [
+      "system-skilled-doctor v1.3.1.0"
+    ],
+    "system skilled doctor v1 3 1 1": [
+      "system-skilled-doctor v1.3.1.1"
+    ],
+    "system skilled doctor v1 3 2 0": [
+      "system-skilled-doctor v1.3.2.0"
+    ],
+    "system skilled doctor v2 0 0 0": [
+      "system-skilled-doctor v2.0.0.0"
     ],
     "system spec gate": [
       "system-spec-gate"
@@ -134341,6 +135269,9 @@
     ],
     "system spec kit 2 17 1 0": [
       "system-spec-kit 2.17.1.0"
+    ],
+    "system spec kit 2 18 0 0": [
+      "system-spec-kit 2.18.0.0"
     ],
     "system spec kit 2 6 1 0": [
       "system-spec-kit 2.6.1.0"
@@ -135022,6 +135953,9 @@
     ],
     "system spec kit v2 17 1 0": [
       "system-spec-kit v2.17.1.0"
+    ],
+    "system spec kit v2 18 0 0": [
+      "system-spec-kit v2.18.0.0"
     ],
     "system spec kit v2 2 0 0": [
       "system-spec-kit v2.2.0.0"
@@ -136764,6 +137698,9 @@
     "the 046 remediation shipped complete and the luna": [
       "the 046 remediation shipped complete and the luna"
     ],
+    "the brief carries evidence": [
+      "the brief carries evidence"
+    ],
     "the catalogue has twenty one forms and five": [
       "the catalogue has twenty one forms and five"
     ],
@@ -136817,6 +137754,9 @@
     ],
     "the deferred lifecycle closed": [
       "The Deferred Lifecycle, Closed"
+    ],
+    "the delegate said complete": [
+      "the delegate said complete"
     ],
     "the derivation driven repaint of every example fresh": [
       "the derivation driven repaint of every example fresh"
@@ -136889,6 +137829,9 @@
     ],
     "the migration promised to re run the mode": [
       "the migration promised to re run the mode"
+    ],
+    "the mode is registered but nothing routes": [
+      "the mode is registered but nothing routes"
     ],
     "the mutation suite covered twelve of the forty": [
       "the mutation suite covered twelve of the forty"
@@ -137729,6 +138672,9 @@
     ],
     "total trigger index candidate count": [
       "total trigger-index candidate count"
+    ],
+    "touch a file outside the ask": [
+      "touch a file outside the ask"
     ],
     "touch target size": [
       "touch target size"
@@ -138621,14 +139567,8 @@
     "trigger regeneration migration": [
       "trigger regeneration migration"
     ],
-    "trigger row and index row": [
-      "trigger row and index row"
-    ],
     "trigger sanitization rules": [
       "trigger sanitization rules"
-    ],
-    "trigger table": [
-      "trigger table"
     ],
     "trigger text normalization": [
       "trigger text normalization"
@@ -138918,6 +139858,9 @@
     "two data folders collapsed": [
       "two data folders collapsed"
     ],
+    "two delegates disagree": [
+      "two delegates disagree"
+    ],
     "two draft criteria": [
       "two draft criteria"
     ],
@@ -138929,6 +139872,9 @@
     ],
     "two hubs still named one packet": [
       "two hubs still named one packet"
+    ],
+    "two is not a pattern": [
+      "two is not a pattern"
     ],
     "two lanes alignment": [
       "two lanes alignment"
@@ -138993,11 +139939,15 @@
     "two root gate resolution": [
       "two root gate resolution"
     ],
+    "two routing stages": [
+      "two routing stages"
+    ],
     "two stage replay evidence": [
       "two stage replay evidence"
     ],
     "two stage routing": [
-      "two stage routing"
+      "two stage routing",
+      "two-stage routing"
     ],
     "two stage routing evidence": [
       "two stage routing evidence"
@@ -139449,6 +140399,9 @@
     "unbuilt spec kit runtime notice": [
       "unbuilt spec-kit runtime notice"
     ],
+    "uncapped review loop goal lint": [
+      "uncapped review loop goal lint"
+    ],
     "uncertainty weighted average": [
       "uncertainty weighted average"
     ],
@@ -139604,6 +140557,9 @@
     ],
     "universal formatting principles": [
       "universal formatting principles"
+    ],
+    "universal rules move into sk code": [
+      "universal rules move into sk-code"
     ],
     "unknown access role veto": [
       "unknown access role veto"
@@ -142222,6 +143178,9 @@
     "verify before acting on a finding": [
       "verify before acting on a finding"
     ],
+    "verify before claiming done": [
+      "verify before claiming done"
+    ],
     "verify command rules": [
       "verify command rules"
     ],
@@ -143669,6 +144628,9 @@
     "warp like terminal look": [
       "warp like terminal look"
     ],
+    "watch it fail first": [
+      "watch it fail first"
+    ],
     "watched crash test": [
       "watched crash test"
     ],
@@ -144095,6 +145057,9 @@
     "what happens at each checkpoint": [
       "what happens at each checkpoint"
     ],
+    "what only the operator can verify": [
+      "what only the operator can verify"
+    ],
     "what plugins are installed": [
       "what plugins are installed"
     ],
@@ -144332,12 +145297,18 @@
     "which voice reference to load": [
       "which voice reference to load"
     ],
+    "while i was in there": [
+      "while I was in there"
+    ],
     "who consumes trigger phrases": [
       "who consumes trigger_phrases"
     ],
     "who reads frontmatter templates": [
       "who reads frontmatter templates",
       "who reads frontmatter-templates"
+    ],
+    "who still speaks the old contract": [
+      "who still speaks the old contract"
     ],
     "whole epic rollup": [
       "whole-epic rollup"
@@ -144431,9 +145402,6 @@
     "winner short slug benchmark": [
       "{{WINNER_SHORT_SLUG}} benchmark"
     ],
-    "wire a rule": [
-      "wire a rule"
-    ],
     "wire cli pi into the deep loop fanout": [
       "wire cli-pi into the deep-loop fanout"
     ],
@@ -144451,6 +145419,9 @@
     ],
     "wire executor builders tasks": [
       "wire executor builders tasks"
+    ],
+    "wire moved references into routing": [
+      "wire moved references into routing"
     ],
     "wire the audited dispatch": [
       "wire the audited dispatch"

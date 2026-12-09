@@ -24,7 +24,8 @@ const {
   classifyCriterion,
   lintCriterion,
   walkGoalFiles,
-  lintWorkspace
+  lintWorkspace,
+  readLoopCapFindings
 } = require('../lint-goal-criteria.cjs');
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -82,6 +83,41 @@ const GOOD = [
   '<!-- /ANCHOR:completion -->',
   ''
 ].join('\n');
+
+// A goal whose decisions carry a review loop; the decision and criterion
+// lines vary per case, and the log below the durable slice never counts.
+function loopGoal({ decision, criteria = ['- [ ] `npm test` exits 0'], log = [] }) {
+  return [
+    '---',
+    'title: x',
+    '---',
+    '# Goal',
+    '',
+    '### Decisions',
+    '',
+    '| ID | Decision |',
+    '|----|----------|',
+    '| D1 | ' + decision + ' |',
+    '',
+    '<!-- ANCHOR:completion -->',
+    '## 3. COMPLETION CRITERIA',
+    '',
+    ...criteria,
+    '<!-- /ANCHOR:completion -->',
+    '',
+    '<!-- ANCHOR:log -->',
+    '## 4. LOG',
+    '',
+    ...log,
+    '<!-- /ANCHOR:log -->',
+    ''
+  ].join('\n');
+}
+
+// The audited goal's decision before its amendment: review again after each
+// fix until a round reports zero, with no round cap and no exit.
+const UNCAPPED_DECISION =
+  'Its findings are fixed, then the review runs again after each fix, until a round reports 0 active P0 and 0 active P1.';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 4. TESTS
@@ -246,6 +282,7 @@ test('the walker excludes scratch paths and z_archive', () => {
       rule4_violations: 2,
       rule5_violations: 1,
       both_violations: 1,
+      loop_cap_violations: 0,
       placeholder: 0,
       lexical_unscored: 0,
       no_input: 0,
@@ -302,6 +339,112 @@ test('the report prints per-rule counts and each flagged line', () => {
 
     assert.equal(json.status, 0);
     assert.equal(JSON.parse(json.stdout).summary.rule5_violations, 1);
+  } finally {
+    remove();
+  }
+});
+
+test('an uncapped review loop in the decisions is flagged with both gaps', () => {
+  const { findings, error } = readLoopCapFindings(loopGoal({ decision: UNCAPPED_DECISION }));
+
+  assert.equal(error, null);
+  assert.equal(findings.length, 1);
+  assert.equal(findings[0].line, 10);
+  assert.deepEqual(findings[0].missing, ['round cap', 'no-progress exit']);
+});
+
+test('an uncapped loop in a completion criterion is flagged on its own line', () => {
+  const content = loopGoal({
+    decision: 'The review runs on the changed files only',
+    criteria: [
+      '- [ ] `npm test` exits 0',
+      '- [ ] The review is rerun until no P0 or P1 remains in `review/registry.json`'
+    ]
+  });
+  const { findings } = readLoopCapFindings(content);
+
+  assert.equal(findings.length, 1);
+  assert.equal(findings[0].line, 16);
+});
+
+test('a per-run iteration count is not a round cap', () => {
+  const decision =
+    'The review loop is /deep:review, 10 iterations, no early convergence. The loop is rerun until a pass reports no P0 or P1, and a stalled pass stops and asks';
+  const { findings } = readLoopCapFindings(loopGoal({ decision }));
+
+  assert.equal(findings.length, 1);
+  assert.deepEqual(findings[0].missing, ['round cap']);
+});
+
+test('a loop with a round cap and a no-progress exit passes', () => {
+  const capped = readLoopCapFindings(loopGoal({
+    decision:
+      'The review runs again after each fix until a round reports 0 active P0 and 0 active P1, at most 3 rounds. When the P1 count does not fall the review stops and asks, and the remaining findings are recorded as follow-ups.'
+  }));
+  const lastRound = readLoopCapFindings(loopGoal({
+    decision: UNCAPPED_DECISION + ' Round twenty-eight is the last: if it is not clean the review stops and its remaining findings go to the operator.'
+  }));
+
+  assert.deepEqual(capped.findings, []);
+  assert.deepEqual(lastRound.findings, []);
+});
+
+test('a cap given in a separate criterion counts for the whole goal', () => {
+  const { findings } = readLoopCapFindings(loopGoal({
+    decision: UNCAPPED_DECISION,
+    criteria: [
+      '- [ ] The review runs no more than 3 rounds, and a round whose P1 count does not fall stops the loop with its findings kept as follow-ups'
+    ]
+  }));
+
+  assert.deepEqual(findings, []);
+});
+
+test('a single review run named a loop is not a repeat', () => {
+  const { findings } = readLoopCapFindings(loopGoal({
+    decision: 'The review runs once',
+    criteria: [
+      '- [ ] A `/deep:review` loop over the packet code reports 0 P0, and every P1 is fixed or accepted in `decision-record.md`'
+    ]
+  }));
+
+  assert.deepEqual(findings, []);
+});
+
+test('quoted loop wording and the log section are not flagged', () => {
+  const quoted = readLoopCapFindings(loopGoal({
+    decision: 'Never write "review again until 0 active P1" without a cap'
+  }));
+  const logged = readLoopCapFindings(loopGoal({
+    decision: 'The review runs once over the changed files',
+    log: ['| Round 4 | The review runs again until a round reports 0 active P1 |']
+  }));
+
+  assert.deepEqual(quoted.findings, []);
+  assert.deepEqual(logged.findings, []);
+});
+
+test('an uncapped loop exits 1 and prints a loop_cap row; rule 4 and 5 rows stay advisory', () => {
+  const { root, write, remove } = createWalkRoot();
+  try {
+    write('specs/a/goal.md', loopGoal({ decision: UNCAPPED_DECISION }));
+    write('specs/b/goal.md', GOOD);
+
+    const flagged = spawnSync(process.execPath, [LINT, '--root', root, 'specs/a'], { encoding: 'utf8' });
+    assert.equal(flagged.status, 1);
+    const lines = flagged.stdout.split('\n');
+    assert.ok(lines.includes('loop_cap_violations=1'));
+    assert.ok(lines.includes('loop_cap specs/a/goal.md:10: missing round cap | no-progress exit'));
+
+    const advisory = spawnSync(process.execPath, [LINT, '--root', root, 'specs/b'], { encoding: 'utf8' });
+    assert.equal(advisory.status, 0);
+    assert.ok(advisory.stdout.split('\n').includes('loop_cap_violations=0'));
+
+    const json = spawnSync(process.execPath, [LINT, '--root', root, '--all', '--json'], { encoding: 'utf8' });
+    assert.equal(json.status, 1);
+    const report = JSON.parse(json.stdout);
+    assert.equal(report.summary.loop_cap_violations, 1);
+    assert.equal(report.loop_cap[0].id, 'specs/a/goal.md:10');
   } finally {
     remove();
   }

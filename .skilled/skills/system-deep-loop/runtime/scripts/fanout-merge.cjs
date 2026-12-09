@@ -26,6 +26,7 @@ const {
   findingKeys,
 } = require('../lib/deep-loop/iteration-findings.cjs');
 const { assertKnownFlags } = require('./lib/cli-guards.cjs');
+const { countDistinctFindings } = require('../lib/deep-loop/finding-identity.cjs');
 const {
   readLineageProviderCostUsd,
   summarizeProviderCost,
@@ -1264,6 +1265,10 @@ function mergeReviewRegistries(lineageData, options = {}) {
   const activeP0 = mergedFindings.filter((f) => f.severity === 'P0' && (f.disposition ?? f.status) === 'active').length;
   const activeP1 = mergedFindings.filter((f) => f.severity === 'P1' && (f.disposition ?? f.status) === 'active').length;
   const activeP2 = mergedFindings.filter((f) => f.severity === 'P2' && (f.disposition ?? f.status) === 'active').length;
+  // Lineages mint their own ids, so one defect filed by several lineages is several
+  // rows. The verdict keeps reading the raw rows; the distinct counts are what a
+  // round-over-round progress check compares, so a repeat is not read as no progress.
+  const distinct = countDistinctFindings(mergedFindings.filter((f) => (f.disposition ?? f.status) === 'active'));
 
   const failedRequiredGateIds = [...new Set(lineageData.flatMap((lineage) => lineageFailedRequiredGateIds(lineage)))].sort();
 
@@ -1323,6 +1328,10 @@ function mergeReviewRegistries(lineageData, options = {}) {
     activeP0,
     activeP1,
     activeP2,
+    distinctActiveP0: distinct.P0,
+    distinctActiveP1: distinct.P1,
+    distinctActiveP2: distinct.P2,
+    findingIdentities: distinct.identities.map(({ identityKey, file, severity, findingIds }) => ({ identityKey, file, severity, findingIds })),
     searchDebt: mergedSearchDebt,
     ...mergeReviewCoverageSurfaces(lineageData),
     ...(untrustedLineages.length > 0 ? { untrustedLineages } : {}),
@@ -1925,7 +1934,7 @@ async function main() {
     attribution_path: attributionPath,
     ...(reconstructionWarnings.length > 0 ? { reconstruction_warnings: reconstructionWarnings } : {}),
     ...(loopType === 'review'
-      ? { merged_verdict: mergedRegistry.mergedVerdict, active_p0: mergedRegistry.activeP0, active_p1: mergedRegistry.activeP1, active_p2: mergedRegistry.activeP2, search_debt: mergedRegistry.searchDebt.length, failed_required_gate_ids: mergedRegistry.failedRequiredGateIds, ...(mergedRegistry.untrustedLineages ? { untrusted_lineages: mergedRegistry.untrustedLineages } : {}), ...(mergedRegistry.frontier?.partitionGuard ? { frontier_partition_guard: mergedRegistry.frontier.partitionGuard } : {}) }
+      ? { merged_verdict: mergedRegistry.mergedVerdict, active_p0: mergedRegistry.activeP0, active_p1: mergedRegistry.activeP1, active_p2: mergedRegistry.activeP2, distinct_active_p0: mergedRegistry.distinctActiveP0, distinct_active_p1: mergedRegistry.distinctActiveP1, search_debt: mergedRegistry.searchDebt.length, failed_required_gate_ids: mergedRegistry.failedRequiredGateIds, ...(mergedRegistry.untrustedLineages ? { untrusted_lineages: mergedRegistry.untrustedLineages } : {}), ...(mergedRegistry.frontier?.partitionGuard ? { frontier_partition_guard: mergedRegistry.frontier.partitionGuard } : {}) }
       : {
         key_findings: mergedRegistry.keyFindings?.length ?? 0,
         ...(mergedRegistry.untrustedLineages ? { untrusted_lineages: mergedRegistry.untrustedLineages } : {}),

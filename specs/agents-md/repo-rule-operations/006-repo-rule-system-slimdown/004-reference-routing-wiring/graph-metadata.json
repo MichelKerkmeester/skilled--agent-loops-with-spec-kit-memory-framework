@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "packet_id": "agents-md/repo-rule-operations/006-repo-rule-system-slimdown/004-reference-routing-wiring",
+  "spec_folder": "agents-md/repo-rule-operations/006-repo-rule-system-slimdown/004-reference-routing-wiring",
+  "parent_id": "agents-md/repo-rule-operations/006-repo-rule-system-slimdown",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "reference routing wiring",
+      "phase 4 reference routing wiring",
+      "wire moved references into routing",
+      "orphan universal references",
+      "reference routing wiring plan",
+      "reference routing wiring tasks",
+      "reference routing wiring acceptance criteria",
+      "reference routing wiring implementation summary"
+    ],
+    "key_topics": [
+      "reference",
+      "routing",
+      "wiring",
+      "phase",
+      "wire",
+      "moved",
+      "references",
+      "orphan",
+      "universal",
+      "plan",
+      "tasks",
+      "acceptance"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md",
+      ".skilled/skills/sk-code/ROUTER.md",
+      ".skilled/skills/sk-code/SKILL.md",
+      "shared/README.md",
+      ".skilled/skills/cli-external-orchestration/SKILL.md",
+      ".skilled/skills/sk-git/ROUTER.md",
+      ".skilled/skills/sk-doc/ROUTER.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "ROUTER.md",
+        "kind": "doc",
+        "path": ".skilled/skills/sk-code/ROUTER.md",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".skilled/skills/sk-code/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "shared/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement Phase",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Each",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Two",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Verification Checklist",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Phase 1 moved seven rules into skill folders, but no router or skill doc names them, so an agent reaches them only through `AGENTS.md` links",
+    "created_at": "2026-12-09T12:19:16Z",
+    "last_save_at": "2026-12-09T12:32:19.663Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:8aaf419c4b3476b1d140ba519580ab3950e6ae9b3f5bcc244603638b6526e567",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "96ab7b1c16fc55c86b435d07b661e23ae611a62e24ef34de726407f9b2970a7a",
+      "plan.md": "ead11a7807e49bf3d43f17e2901f38f66c0df17f41584986855ce64c8d17e019",
+      "tasks.md": "a93b16323413c30aee19d90db5daa8ac20b9a8dcf66953331aa785e2197a6172",
+      "implementation-summary.md": "8f995fa89dba0a1ddc1c93519a6d12c43978d95d78986ae96ee13848158a9365"
+    },
+    "last_active_at": null
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation",
+  "spec_folder": "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation",
+  "parent_id": "system-skilled-doctor/009-flat-consumer-layout",
+  "children_ids": [
+    "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/001-capture-state-write",
+    "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/002-capture-guard-and-validators",
+    "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/003-overlay-docs",
+    "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/004-open-items"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "overlay engine review remediation",
+      "capture drops sync state keys",
+      "capture token guard ancestor folder",
+      "overlay engine deep review findings",
+      "deep review selfcheck stdin repin routing"
+    ],
+    "key_topics": [
+      "overlay",
+      "engine",
+      "review",
+      "remediation",
+      "capture",
+      "drops",
+      "sync",
+      "state",
+      "keys",
+      "token",
+      "guard",
+      "ancestor"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      ".skilled/commands/doctor/scripts/overlay-engine.cjs",
+      "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/review-report.md",
+      ".skilled/commands/doctor/scripts/tests/doctor-overlay-contract.test.cjs",
+      ".skilled/commands/deep/assets/deep-review.yaml",
+      ".skilled/commands/doctor/_routes.yaml",
+      ".skilled/skills/system-skilled-doctor/references/overlays.md",
+      ".skilled/commands/doctor/overlay.md",
+      ".skilled/skills/system-skilled-doctor/README.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "overlay-engine.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/overlay-engine.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "review-report.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-doctor/009-flat-consumer-layout/004-alignment-remediation/review/review-report.md",
+        "source": "derived"
+      },
+      {
+        "name": "doctor-overlay-contract.test.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/tests/doctor-overlay-contract.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "deep-review.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/deep/assets/deep-review.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "_routes.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/doctor/_routes.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "overlays.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-doctor/references/overlays.md",
+        "source": "derived"
+      },
+      {
+        "name": "overlay.md",
+        "kind": "doc",
+        "path": ".skilled/commands/doctor/overlay.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-doctor/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Every",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The deep review of `.skilled/commands/doctor/scripts/overlay-engine.cjs` (`../004-alignment-remediation/review/review-report.md`, verdict CONDITIONAL) left 4 P1 and 9 P2 findings",
+    "created_at": "2026-12-08T19:04:56Z",
+    "last_save_at": "2026-12-08T20:47:35.489Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md"
+    ],
+    "source_fingerprint": "sha256:c0faf3dd02e48df9de4be7ab19b21c08e5356c02c85adead9ede288746b42240",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "5409bf9e4231ba2fa9ba0dc7c343961629c76e3446ae1215de1b9b192a415077"
+    },
+    "last_active_child_id": "system-skilled-doctor/009-flat-consumer-layout/005-review-remediation/004-open-items",
+    "last_active_at": "2026-12-08T20:47:35.489Z"
+  }
+}

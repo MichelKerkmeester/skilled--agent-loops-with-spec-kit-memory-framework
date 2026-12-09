@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "packet_id": "agents-md/repo-rule-operations/006-repo-rule-system-slimdown/001-action-rules-to-skills",
+  "spec_folder": "agents-md/repo-rule-operations/006-repo-rule-system-slimdown/001-action-rules-to-skills",
+  "parent_id": "agents-md/repo-rule-operations/006-repo-rule-system-slimdown",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "action rules to skills",
+      "move repo rules into skills",
+      "rule files as skill references",
+      "action rules to skills plan",
+      "action rules to skills tasks",
+      "action rules to skills acceptance criteria",
+      "action rules to skills implementation summary"
+    ],
+    "key_topics": [
+      "action",
+      "rules",
+      "skills",
+      "move",
+      "repo",
+      "rule",
+      "files",
+      "skill",
+      "references",
+      "plan",
+      "tasks",
+      "acceptance"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md",
+      ".skilled/repo-rules/README.md",
+      "scratch/convert-rule.py",
+      ".skilled/commands/doctor/assets/agents-md-manifest.json",
+      ".skilled/agents/orchestrate.md",
+      "scratch/baseline.txt",
+      "scratch/pointers-before.txt",
+      "scratch/after.txt"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/repo-rules/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "convert-rule.py",
+        "kind": "file",
+        "path": "scratch/convert-rule.py",
+        "source": "derived"
+      },
+      {
+        "name": "agents-md-manifest.json",
+        "kind": "config",
+        "path": ".skilled/commands/doctor/assets/agents-md-manifest.json",
+        "source": "derived"
+      },
+      {
+        "name": "orchestrate.md",
+        "kind": "doc",
+        "path": ".skilled/agents/orchestrate.md",
+        "source": "derived"
+      },
+      {
+        "name": "baseline.txt",
+        "kind": "file",
+        "path": "scratch/baseline.txt",
+        "source": "derived"
+      },
+      {
+        "name": "pointers-before.txt",
+        "kind": "file",
+        "path": "scratch/pointers-before.txt",
+        "source": "derived"
+      },
+      {
+        "name": "after.txt",
+        "kind": "file",
+        "path": "scratch/after.txt",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Progress",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Other",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Current Role",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The seven action rules load only when a session reads the router and then the rule, a path skipped before 19.1% of first writes",
+    "created_at": "2026-12-09T08:18:05Z",
+    "last_save_at": "2026-12-09T08:31:17.902Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:f924a3f89450b23c201bb429d91d9e1cf56cb1e0093f5c565f8ae3bd543e701b",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "530aa7af226caa054dbee13e0dfa0100dff8f0dcbbe6d25022552313d6d80af3",
+      "plan.md": "b84cf4bfab8f53f101ca537976f50e8a4372dfac11ea471aad61a29acd12911b",
+      "tasks.md": "1b9e0de3ba5936caba3d2486983da32bc3c8a5853afd9f85b0c93de2124a4945",
+      "implementation-summary.md": "561aea9db98d4420217c39925512893b72b7aaf1547460f362c6f6b3c9555551"
+    },
+    "last_active_at": null
+  }
+}

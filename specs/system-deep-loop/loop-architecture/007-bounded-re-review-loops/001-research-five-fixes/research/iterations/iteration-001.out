@@ -1,0 +1,11 @@
+## Iteration 1 Recorded
+
+**Focus:** Fix 1, the bounded `/deep:review` re-review mode. The recommendation is **ADAPT**, with confidence **0.84**. The current workflow has per-generation convergence and restart lineage, but no cross-generation cap or owner. The design and risks are in the [iteration report](/Users/michelkerkmeester/worktrees/public/549-system-skilled-bots-integration/specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/research/iterations/iteration-001.md).
+
+**Artifacts:** [iteration-001.md](/Users/michelkerkmeester/worktrees/public/549-system-skilled-bots-integration/specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/research/iterations/iteration-001.md), [iter-001.jsonl](/Users/michelkerkmeester/worktrees/public/549-system-skilled-bots-integration/specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/research/deltas/iter-001.jsonl) and the progressive [research.md](/Users/michelkerkmeester/worktrees/public/549-system-skilled-bots-integration/specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/research/research.md).
+
+**Verification:** The append gateway exited 0, returned receipt `event-cdfb6902-6cd2-477e-a076-a67f1cbd60f4` and refreshed the projection with exactly one iteration row. The delta has five cited findings. Strict packet validation still exits 2 with `RESULT: FAILED`: generated metadata integrity and description drift errors remain. All 31 source tags resolve. The gateway input remains at `/private/tmp/deep-research-event-007-bounded-rereview-20261209T071700Z.json`.
+
+**Status: error for packet closure.** The iteration record is `complete`, but the repository completion gate failed. Its suggested metadata repair writes outside this iteration’s authorized paths. The packet owner must run that repair and rerun strict validation.
+
+**Routing:** User directed → system-deep-loop/deep-research. **Repo rules loaded:** prevent-overengineering, evidence-and-proof, delegation-and-orchestration, uncertainty-and-honesty, communication and communication-handoff.

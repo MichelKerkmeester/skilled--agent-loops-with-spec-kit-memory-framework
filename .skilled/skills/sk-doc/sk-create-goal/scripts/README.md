@@ -1,12 +1,12 @@
 ---
 title: "sk-create-goal scripts: goal checker and criteria lint"
-description: "Read-only checker and advisory criteria lint for packet goal files, with the node:test suites and fixtures."
+description: "Read-only checker and criteria lint for packet goal files, with the node:test suites and fixtures."
 trigger_phrases:
   - "check-goal script"
   - "goal conformance checker"
   - "goal template parity test"
   - "goal criteria lint"
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # sk-create-goal scripts: goal checker and criteria lint
@@ -17,14 +17,14 @@ version: 1.0.3.0
 
 `scripts/` holds the read-only checker the mode runs before it hands off an authored or revised `goal.md`. It catches five things the system-spec-kit validator does not catch on its own: a phase child with no binding row, leftover template placeholders, a criterion count outside three to seven, a parent over the 4,000-character durable budget and a stray `---` line that closed the frontmatter early.
 
-Beside it sits an advisory lint for rules 4 and 5, which the checker does not test: each criterion self-contained and checkable without opening another file.
+Beside it sits a criteria lint. Its rules 4 and 5, which the checker does not test, are advisory: each criterion self-contained and checkable without opening another file. Its loop-cap rule is blocking: a review loop that runs until zero P0 or P1 must name a round cap and a no-progress exit.
 
 Current state:
 
 - `check-goal.cjs` reads goal files and never writes one.
 - Durable-slice cutting and budget lookup come from the goal hooks' `goal-slice.cjs`, so the checker measures a goal the same way `goal.cjs packet` does.
 - Placeholder detection covers system-spec-kit's `goal.md.tmpl` wording and the wording of the three templates in `../assets/`, which the checker reads at load time.
-- `lint-goal-criteria.cjs` reads goal files and writes nothing. It always exits 0, so it never blocks a handoff.
+- `lint-goal-criteria.cjs` reads goal files and writes nothing. It exits 1 only for a `loop_cap` finding, so rule 4 and rule 5 rows never block a handoff.
 - The lint copies the checker's criterion parser instead of importing it, because the checker exports only packet-level runners. A parity test holds the two to the same criteria count.
 
 ---
@@ -34,10 +34,10 @@ Current state:
 ```text
 scripts/
 +-- check-goal.cjs               # CLI and exported checks
-+-- lint-goal-criteria.cjs       # Advisory lint for criteria rules 4 and 5
++-- lint-goal-criteria.cjs       # Criteria rules 4 and 5, blocking loop cap
 +-- tests/
 |   +-- check-goal.test.cjs      # Positive, negative and unfilled-template controls
-|   +-- lint-goal-criteria.test.cjs # Both rules, the walker and parser parity
+|   +-- lint-goal-criteria.test.cjs # All three rules, the walker and parser parity
 |   +-- template-parity.test.cjs # Asset templates against goal.md.tmpl
 |   `-- fixtures/
 |       `-- goal-fixtures.cjs    # Builds the positive and negative packets
@@ -51,9 +51,9 @@ scripts/
 | File | Responsibility |
 |---|---|
 | `check-goal.cjs` | Runs the five named checks on one packet, or on every active goal with `--all`. Exports `CHECKS`, `checkMissingBindingRows`, `checkPlaceholders`, `checkCriteriaCount`, `checkParentBudget`, `checkFrontmatterFence`, `checkGoalPacket` and `scanCorpus`. |
-| `lint-goal-criteria.cjs` | Lints the criteria of one packet, or of every active goal with `--all`, for rules 4 and 5. Skips `z_archive` and counts `scratch` goals apart. Prints counts and flagged lines, or JSON with `--json`, and always exits 0. |
+| `lint-goal-criteria.cjs` | Lints the criteria of one packet, or of every active goal with `--all`, for rules 4 and 5. Skips `z_archive` and counts `scratch` goals apart. Also flags a review loop with no round cap or no-progress exit in the Decisions and Completion Criteria. Prints counts and flagged lines, or JSON with `--json`. Exits 1 when a `loop_cap` row exists, otherwise 0. |
 | `tests/check-goal.test.cjs` | Proves the positive fixture passes every check, each negative fixture fails only its named check, and an unfilled copy of each asset template fails the placeholder check. |
-| `tests/lint-goal-criteria.test.cjs` | Holds each rule to its pass and fail cases, the walker to its scratch and archive exclusions, the parser to the checker's criteria count and the command line to exit 0. |
+| `tests/lint-goal-criteria.test.cjs` | Holds each rule to its pass and fail cases, the walker to its scratch and archive exclusions, the loop-cap rule to real loop wording, the parser to the checker's criteria count and the command line to its exit codes. |
 | `tests/template-parity.test.cjs` | Fails when an asset template's fixed text drifts from `goal.md.tmpl` at that template's level. |
 | `tests/fixtures/goal-fixtures.cjs` | Writes throwaway goal packets into a temporary directory for the checker tests. |
 
@@ -71,7 +71,7 @@ The checker imports only Node built-ins and `../../../../hooks/goal/lib/goal-sli
 The lint imports the same `goal-slice.cjs` and nothing else outside Node. It makes no model call and spawns no process.
 
 ```text
-specs/**/goal.md ──▶ lint-goal-criteria.cjs (rules 4 and 5) ──▶ report or JSON, exit 0
+specs/**/goal.md ──▶ lint-goal-criteria.cjs (rules 4, 5, loop cap) ──▶ report or JSON, exit 0 or 1
 ```
 
 ---
@@ -91,7 +91,7 @@ node .skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs <packe
 node .skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs --all [--json]
 ```
 
-The lint takes the same `<packet>`, `--all` and `--root` and always exits 0.
+The lint takes the same `<packet>`, `--all` and `--root`. It exits 1 when any goal it read has a `loop_cap` row, 2 on a usage error and 0 otherwise.
 
 ---
 

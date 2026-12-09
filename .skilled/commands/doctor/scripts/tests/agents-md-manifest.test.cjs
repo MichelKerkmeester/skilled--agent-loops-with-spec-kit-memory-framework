@@ -123,12 +123,12 @@ test('source gate: this worktree is the source repository', { skip: NOT_SOURCE }
 // 4. SEGMENTER
 // ─────────────────────────────────────────────────────────────────────────────
 
-test('segmenter: 44 sections tile the root document and their start bytes match the table', { skip: NOT_SOURCE }, () => {
+test('segmenter: 43 sections tile the root document and their start bytes match the table', { skip: NOT_SOURCE }, () => {
   const { sections, block } = segment(rootText, manifest.markers, manifest.sections);
   assert.ok(block, 'the published template carries the repository block');
 
-  assert.equal(sections.length, 44, 'the shipped surface is 44 headings deep');
-  assert.equal(manifest.sections.length, 44, 'every authored entry is one shipped section');
+  assert.equal(sections.length, 43, 'the shipped surface is 43 headings deep');
+  assert.equal(manifest.sections.length, 43, 'every authored entry is one shipped section');
   assert.equal(sections[0].start, 0, 'the first section starts at byte 0');
 
   for (let index = 0; index < sections.length; index += 1) {
@@ -151,7 +151,7 @@ test('segmenter: every authored match prefix finds exactly one section, at its h
 
   assert.deepEqual(unregistered, [], 'no heading is left unregistered');
   assert.deepEqual(unmatched, [], 'no authored entry matches nothing');
-  assert.equal(matched.length, 44);
+  assert.equal(matched.length, 43);
 
   for (const row of matched) {
     assert.equal(row.section.heading.includes(row.entry.match), true, `${row.entry.id}: the match prefix is part of the heading`);
@@ -301,7 +301,7 @@ test('generator: a CI job names its own checkout, so another root is still refus
 test('derived key: --check passes and names the section and pin counts', { skip: NOT_SOURCE }, () => {
   const result = runGenerator(['--check']);
   assert.equal(result.code, 0, `exit 0, stdout=${result.out} stderr=${result.err}`);
-  assert.match(result.out, new RegExp(`PASS: 44 sections, ${manifest.pins.length} pins, derived matches AGENTS\\.md`));
+  assert.match(result.out, new RegExp(`PASS: 43 sections, ${manifest.pins.length} pins, derived matches AGENTS\\.md`));
 });
 
 test('derived key: a one-byte edit to a copy of a derived body exits 1', (t) => {
@@ -340,14 +340,6 @@ test('derived key: --write composes the same derived key and writes only the man
   assert.deepEqual(writes, [path.resolve(copy)], 'exactly one path is written, and it is the manifest');
   const written = JSON.parse(fs.readFileSync(copy, 'utf8'));
   assert.deepEqual(written.derived.sections, manifest.derived.sections);
-});
-
-test('derived key: the router rows come from the router file', { skip: NOT_SOURCE }, () => {
-  const composed = composeDerived({ root: REPO_ROOT, manifest });
-  assert.equal(composed.ok, true, JSON.stringify(composed.errors));
-  assert.ok(composed.derived.repo_rules.trigger_rows.length >= 10, 'the trigger table is carried');
-  assert.ok(composed.derived.repo_rules.index_rows.length >= 10, 'the index table is carried');
-  assert.deepEqual(composed.derived.repo_rules, manifest.derived.repo_rules);
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -506,7 +498,6 @@ test('history: the derived key holds one entry per distinct body', { skip: NOT_S
 test('history: a checkout holding no release tags skips the comparison and passes', { skip: NOT_SOURCE }, (t) => {
   const dir = scratch(t);
   fs.copyFileSync(path.join(REPO_ROOT, manifest.root_file), path.join(dir, manifest.root_file));
-  fs.copyFileSync(path.join(REPO_ROOT, manifest.router_file), path.join(dir, manifest.router_file));
   const copy = copyManifest(dir);
   const git = (...args) => spawnSync('git', ['-C', dir, ...args], { encoding: 'utf8' });
 
@@ -519,7 +510,7 @@ test('history: a checkout holding no release tags skips the comparison and passe
   const result = runGenerator(['--check', '--root', dir, '--manifest', copy]);
   assert.equal(result.code, 0, `exit 0, stdout=${result.out} stderr=${result.err}`);
   assert.match(result.out, /history was not compared because no release tags are available/);
-  assert.match(result.out, /PASS: 44 sections/);
+  assert.match(result.out, /PASS: 43 sections/);
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -554,10 +545,10 @@ test('classifier: a body is current, stale-known, edited or unknown-base', { ski
 // ─────────────────────────────────────────────────────────────────────────────
 
 test('manifest: every required key is present and the file sits at its documented path', () => {
-  for (const key of ['schema_version', 'source_repository', 'root_file', 'router_file', 'markers', 'budget', 'history', 'sections', 'pins', 'runtime_copies', 'derived']) {
+  for (const key of ['schema_version', 'source_repository', 'root_file', 'markers', 'budget', 'history', 'sections', 'pins', 'runtime_copies', 'derived']) {
     assert.ok(Object.prototype.hasOwnProperty.call(manifest, key), `manifest key ${key}`);
   }
-  assert.equal(manifest.sections.length, 44);
+  assert.equal(manifest.sections.length, 43);
   assert.equal(manifest.root_file, 'AGENTS.md');
   assert.equal(fs.existsSync(path.join(REPO_ROOT, MANIFEST_RELATIVE)), true, 'the manifest lives at its documented path');
 });

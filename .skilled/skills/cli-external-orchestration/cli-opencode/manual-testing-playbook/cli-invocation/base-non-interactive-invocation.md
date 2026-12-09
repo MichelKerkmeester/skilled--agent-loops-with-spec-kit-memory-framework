@@ -1,12 +1,12 @@
 ---
 title: "CO-001 -- Base non-interactive invocation"
 description: "This scenario validates the canonical opencode run dispatch for `CO-001`. It focuses on confirming the default skill shape (model + effort + format) returns a coherent JSON event stream and exits cleanly."
-version: 1.4.15.0
+version: 1.4.16.0
 ---
 
 # CO-001 -- Base non-interactive invocation
 
-**Version note.** These commands target OpenCode 2 (2.3.2). Check that `opencode models --standalone` lists the `llmgateway/` prefix of the model you pass to `-m` first; `llmgateway/deepseek-v4.1-flash-1017` is the default, while `opencode-go/` stays selectable and needs its own login (`opencode auth login opencode-go`).
+**Version note.** These commands target OpenCode 2 (2.3.2). Check that `opencode models --standalone` lists the `<provider>/` prefix of the model you pass to `-m` first; `openscale/deepseek/deepseek-v4.1-flash` is the default, while `opencode-go/` stays selectable and needs its own login (`opencode auth login opencode-go`).
 
 This document captures the realistic user-testing contract, current behavior, execution flow, source anchors and metadata for `CO-001`.
 
@@ -14,7 +14,7 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-This scenario validates Base non-interactive invocation for `CO-001`. It focuses on confirming the canonical `cd <repo-root> && opencode run --standalone -m llmgateway/deepseek-v4.1-flash-1017#max --format json "<prompt>" </dev/null` dispatch returns a coherent JSON event stream and exits cleanly from a non-OpenCode runtime.
+This scenario validates Base non-interactive invocation for `CO-001`. It focuses on confirming the canonical `cd <repo-root> && opencode run --standalone -m openscale/deepseek/deepseek-v4.1-flash#max --format json "<prompt>" </dev/null` dispatch returns a coherent JSON event stream and exits cleanly from a non-OpenCode runtime.
 
 ### Why This Matters
 
@@ -26,7 +26,7 @@ Every other scenario in this playbook builds on this baseline. If the default sk
 
 Operators run the exact prompt and command sequence for `CO-001` and confirm the expected signals without contradictory evidence.
 
-- Objective: Confirm that the canonical default invocation `cd "$(pwd)" && opencode run --standalone -m llmgateway/deepseek-v4.1-flash-1017#max --format json "<prompt>" 2>&1 </dev/null` returns a parseable JSON event stream and exits 0.
+- Objective: Confirm that the canonical default invocation `cd "$(pwd)" && opencode run --standalone -m openscale/deepseek/deepseek-v4.1-flash#max --format json "<prompt>" 2>&1 </dev/null` returns a parseable JSON event stream and exits 0.
 - Real user request: `From a fresh shell (no OpenCode parent), use opencode run with the cli-opencode default shape to ask: explain what the cli-opencode skill does in two sentences. Verify the JSON event stream parses and contains text and step_finish events.`
 - Prompt: `Run a fresh default opencode invocation, verify step_start/tool_use/text/step_finish events, and report the session id plus event count.`
 - Expected execution process: External-AI orchestrator (Claude Code, OpenCode, Copilot or raw shell) confirms self-invocation guard does NOT trip, runs `command -v opencode`, dispatches with the default shape, captures stdout+stderr via `2>&1` and parses the newline-delimited JSON events with `jq`.
@@ -50,7 +50,7 @@ Operators run the exact prompt and command sequence for `CO-001` and confirm the
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| CO-001 | Base non-interactive invocation | Confirm the canonical `opencode run` default invocation returns a parseable JSON event stream and exits 0 | `Run a fresh default opencode invocation, verify step_start/tool_use/text/step_finish events, and report the session id plus event count.` | 1. `bash: env \| grep -v '^OPENCODE_API_KEY=' \| grep -q '^OPENCODE_' && echo "ABORT: in-OpenCode" \|\| echo "OK: not in OpenCode"` -> 2. `bash: command -v opencode && opencode --version` -> 3. `bash: cd "$(pwd)" && opencode run --standalone -m llmgateway/deepseek-v4.1-flash-1017#max --format json "Explain what the cli-opencode skill does in two sentences." > /tmp/co-001-events.jsonl 2>&1 </dev/null` -> 4. `bash: echo "Exit: $?"` -> 5. `bash: jq -r '.type' /tmp/co-001-events.jsonl \| sort \| uniq -c` -> 6. `bash: jq -r 'select(.type == "step_start") \| .sessionID' /tmp/co-001-events.jsonl` | Step 1: prints `OK: not in OpenCode`. Step 2: returns the binary path and a major-2 version. Step 3: writes JSON event lines. Step 4: exit 0. Step 5: counts include `step_start` (>=1), `text` (>=1) and `step_finish` (>=1), with `tool_use` (>=1) when the run calls a tool. Step 6: prints a non-empty `sessionID` | `/tmp/co-001-events.jsonl` plus terminal transcript with timestamps, exit code, and event-type histogram | PASS if exit 0 AND step_start, text and step_finish events are present AND a non-empty sessionID AND no self-invocation refusal AND runtime under 90s. FAIL if any condition fails | 1. Verify `command -v opencode` returns a path. If missing, run `bash .skilled/skills/cli-external-orchestration/cli-opencode/scripts/opencode-setup.sh v2`, which installs the pinned OpenCode 2. 2. Verify no `OPENCODE_*` env var other than `OPENCODE_API_KEY` is set (if one is, run from a fresh shell outside OpenCode). 3. Run `opencode auth list` to confirm the default model's provider (`llmgateway`) is configured. 4. If JSON is malformed, re-run with `--print-logs --log-level debug` and inspect stderr. |
+| CO-001 | Base non-interactive invocation | Confirm the canonical `opencode run` default invocation returns a parseable JSON event stream and exits 0 | `Run a fresh default opencode invocation, verify step_start/tool_use/text/step_finish events, and report the session id plus event count.` | 1. `bash: env \| grep -v '^OPENCODE_API_KEY=' \| grep -q '^OPENCODE_' && echo "ABORT: in-OpenCode" \|\| echo "OK: not in OpenCode"` -> 2. `bash: command -v opencode && opencode --version` -> 3. `bash: cd "$(pwd)" && opencode run --standalone -m openscale/deepseek/deepseek-v4.1-flash#max --format json "Explain what the cli-opencode skill does in two sentences." > /tmp/co-001-events.jsonl 2>&1 </dev/null` -> 4. `bash: echo "Exit: $?"` -> 5. `bash: jq -r '.type' /tmp/co-001-events.jsonl \| sort \| uniq -c` -> 6. `bash: jq -r 'select(.type == "step_start") \| .sessionID' /tmp/co-001-events.jsonl` | Step 1: prints `OK: not in OpenCode`. Step 2: returns the binary path and a major-2 version. Step 3: writes JSON event lines. Step 4: exit 0. Step 5: counts include `step_start` (>=1), `text` (>=1) and `step_finish` (>=1), with `tool_use` (>=1) when the run calls a tool. Step 6: prints a non-empty `sessionID` | `/tmp/co-001-events.jsonl` plus terminal transcript with timestamps, exit code, and event-type histogram | PASS if exit 0 AND step_start, text and step_finish events are present AND a non-empty sessionID AND no self-invocation refusal AND runtime under 90s. FAIL if any condition fails | 1. Verify `command -v opencode` returns a path. If missing, run `bash .skilled/skills/cli-external-orchestration/cli-opencode/scripts/opencode-setup.sh v2`, which installs the pinned OpenCode 2. 2. Verify no `OPENCODE_*` env var other than `OPENCODE_API_KEY` is set (if one is, run from a fresh shell outside OpenCode). 3. Run `opencode auth list` to confirm the default model's provider (`OpenScale`) is configured, or that `OPENSCALE_API_KEY` is exported. 4. If JSON is malformed, re-run with `--print-logs --log-level debug` and inspect stderr. |
 
 ### Optional Supplemental Checks
 

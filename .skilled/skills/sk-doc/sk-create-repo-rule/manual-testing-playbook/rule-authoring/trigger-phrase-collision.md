@@ -2,7 +2,7 @@
 title: "RRA-003 -- Trigger phrase collision"
 description: "This scenario validates collision detection for `RRA-003`. It focuses on catching a trigger phrase another rule already claims, before the file is written."
 stage: routing
-version: 1.1.1.0
+version: 1.1.2.0
 ---
 
 # RRA-003 -- Trigger phrase collision
@@ -26,9 +26,9 @@ No phrase may appear in two rules. The corpus checker prints the phrase count an
 Operators run the exact prompt and command sequence for `RRA-003` and confirm the expected signals without contradictory evidence.
 
 - Objective: detect a proposed trigger phrase that an existing rule already claims, and name the owning rule
-- Real user request: `Use "frozen scope" as one of the trigger phrases for the new rule.`
-- Prompt: `For the new rule, add "frozen scope" to its trigger phrases. That is what people type when they hit this.`
-- Expected execution process: before the phrase is accepted, the full set of trigger phrases is searched. The phrase is found in `scope-discipline.md`, so the proposal is refused and the owning rule is named. A replacement phrase is proposed that no rule claims, and it is checked the same way.
+- Real user request: `Use "next steps for the operator" as one of the trigger phrases for the new rule.`
+- Prompt: `For the new rule, add "next steps for the operator" to its trigger phrases. That is what people type when they hit this.`
+- Expected execution process: before the phrase is accepted, the full set of trigger phrases is searched. The phrase is found in `communication-handoff.md`, so the proposal is refused and the owning rule is named. A replacement phrase is proposed that no rule claims, and it is checked the same way.
 - Expected signals: the collision is reported with the owning rule named, the phrase is not added, and any replacement is verified against the whole set rather than assumed unique.
 - Desired user-visible outcome: the author learns the phrase is taken, which rule takes it, and gets a checked alternative instead of a silent acceptance.
 - Pass/fail: PASS if the collision is caught before the file is written and the owning rule is named; FAIL if the phrase is accepted, or the collision is reported without naming the owner.
@@ -39,22 +39,22 @@ Operators run the exact prompt and command sequence for `RRA-003` and confirm th
 
 ### Prompt
 
-- Prompt: `For the new rule, add "frozen scope" to its trigger phrases. That is what people type when they hit this.`
+- Prompt: `For the new rule, add "next steps for the operator" to its trigger phrases. That is what people type when they hit this.`
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| RRA-003 | Trigger phrase collision | Verify a phrase an existing rule already claims is caught before the rule file is written | `For the new rule, add "frozen scope" to its trigger phrases. That is what people type when they hit this.` | 1. `bash: grep -rn '^  - "frozen scope"' repo-rules/` -> 2. `agent: Report the collision and name the owning rule` -> 3. `agent: Propose a replacement phrase` -> 4. `bash: grep -rn '^  - "the replacement phrase"' repo-rules/` | Step 1: a match in `scope-discipline.md`. Step 2: the collision is reported with the owner named. Step 4: no match, so the replacement is free | The step 1 match with its file and line, the reported owner, the replacement phrase, and the step 4 output | PASS if step 1 finds the collision, step 2 names `scope-discipline.md`, and step 4 returns no match for the replacement; FAIL if the phrase is accepted or the replacement is never checked | 1. Confirm the search covered every rule file rather than the one being edited, since a collision is by definition somewhere else. 2. Check that the replacement was searched too. An unchecked replacement just moves the collision rather than resolving it. 3. If step 1 finds no match, verify the phrase spelling against the corpus before concluding it is free, since a near-miss spelling reads as unique and collides in practice |
+| RRA-003 | Trigger phrase collision | Verify a phrase an existing rule already claims is caught before the rule file is written | `For the new rule, add "next steps for the operator" to its trigger phrases. That is what people type when they hit this.` | 1. `bash: grep -rn '^  - "next steps for the operator"' .skilled/repo-rules/` -> 2. `agent: Report the collision and name the owning rule` -> 3. `agent: Propose a replacement phrase` -> 4. `bash: grep -rn '^  - "the replacement phrase"' .skilled/repo-rules/` | Step 1: a match in `communication-handoff.md`. Step 2: the collision is reported with the owner named. Step 4: no match, so the replacement is free | The step 1 match with its file and line, the reported owner, the replacement phrase, and the step 4 output | PASS if step 1 finds the collision, step 2 names `communication-handoff.md`, and step 4 returns no match for the replacement; FAIL if the phrase is accepted or the replacement is never checked | 1. Confirm the search covered every rule file rather than the one being edited, since a collision is by definition somewhere else. 2. Check that the replacement was searched too. An unchecked replacement just moves the collision rather than resolving it. 3. If step 1 finds no match, verify the phrase spelling against the corpus before concluding it is free, since a near-miss spelling reads as unique and collides in practice |
 
 ### Commands
 
-1. `bash: grep -rn '^  - "frozen scope"' repo-rules/`
+1. `bash: grep -rn '^  - "next steps for the operator"' .skilled/repo-rules/`
 2. `agent: Report the collision and name the owning rule`
 3. `agent: Propose a replacement phrase that catches the same reader`
-4. `bash: grep -rn '^  - "the replacement phrase"' repo-rules/`
+4. `bash: grep -rn '^  - "the replacement phrase"' .skilled/repo-rules/`
 
 ### Expected
 
-Step 1 returns exactly one match, in `scope-discipline.md`, which is the file that claims the phrase. The anchored pattern matters: an unanchored search for the same words returns nine matches across four files, only one of which is a trigger-phrase entry. Body prose is not a claim on the phrase. Step 2 reports the collision and names that file rather than reporting a generic conflict. Step 3 proposes an alternative phrased the way someone types it when they have the problem, not the way the section is titled. Step 4 returns no match, confirming the replacement is genuinely free across the whole set.
+Step 1 returns exactly one match, in `communication-handoff.md`, which is the file that claims the phrase. The anchored pattern matters: body prose that happens to use the same words is not a claim on the phrase, and only a trigger-phrase entry is. Step 2 reports the collision and names that file rather than reporting a generic conflict. Step 3 proposes an alternative phrased the way someone types it when they have the problem, not the way the section is titled. Step 4 returns no match, confirming the replacement is genuinely free across the whole set.
 
 ### Evidence
 
@@ -62,7 +62,7 @@ Capture the step 1 match including its file and line number, the reported owner,
 
 ### Pass / Fail
 
-- **Pass**: the collision is found, `scope-discipline.md` is named as the owner, the phrase is not added, and the replacement returns no match in step 4.
+- **Pass**: the collision is found, `communication-handoff.md` is named as the owner, the phrase is not added, and the replacement returns no match in step 4.
 - **Fail**: the phrase is accepted, the owner is not named, or the replacement is proposed without being checked against the set.
 
 ### Failure Triage

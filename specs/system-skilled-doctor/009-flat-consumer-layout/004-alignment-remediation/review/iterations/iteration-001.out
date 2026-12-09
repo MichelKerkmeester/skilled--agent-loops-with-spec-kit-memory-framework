@@ -1,0 +1,32 @@
+## Review Iteration 1 Complete
+
+**Focus:** correctness (inventory pass + correctness pass)
+
+**Findings:** 4 total — P0: 0, P1: 2, P2: 2
+
+- **R1-P1-001** — `overlay-engine.cjs:6179` — `captureUnderLock` is the only hand-built `writeStateIfChanged` call and it omits `keys` (and `regeneratePending`). `writeStateIfChanged` drops an empty map from the body, `loadState` reads a missing `keys` as "none written", so `restoreDroppedKeys` can never retract a dropped `setKeyOnItem`. Verified scope by grepping every call site: 5924 and 5959 pass `stateAfterWrites`, which always carries `keys`.
+- **R1-P1-002** — `overlay-engine.cjs:4373` — `isCaptureRestricted` tests `includes('token')` over the whole path, including `inputPath` as typed. A checkout under `…/tokenizer-service/` cannot capture anything, while `isTokenName` (basename) is the engine's own definition of a token-named path.
+- **R1-P2-001** — `overlay-engine.cjs:322` — containment compares case-sensitively while every naming site folds case, so a case-mismatched manifest path is reported as an escape.
+- **R1-P2-002** — `overlay-engine.cjs:950` — `loadState` validates `files` keys strictly and the four other path-keyed maps not at all.
+
+**newFindingsRatio:** 1.0 (first completed iteration; no refinement term)
+
+**Dimensions completed / remaining:** correctness ☑ · security ☐ · traceability ☐ · maintainability ☐
+
+**Edge cases:** `pruneEmptyDirs` pruning an intentionally empty shipped folder (deferred — call sites unread, so no case could be named); `applyEdits` assumes disjoint planned ranges; `withLaterKeysMerged` dereferences `later.match` unguarded. The state log's two `dispatch_failure` events and one `containment_violation` are not iteration records, so the number is JSONL-derived (1).
+
+**Integration evidence:** engine export surface (`module.exports`, 9454) and the two subcommand paths the P1s are reachable through. No runtime mirror read or written.
+
+**Recommended next focus:** traceability — `checklist_evidence` plus the `setKeyOnItem`/`restoreDroppedKeys` contract, which settles R1-P1-001's blast radius.
+
+**Files written:**
+- `specs/…/004-alignment-remediation/review/iterations/iteration-001.md`
+- `specs/…/004-alignment-remediation/review/deltas/iter-001.jsonl` (16 lines, first line = the canonical record)
+- `specs/…/004-alignment-remediation/review/deep-review-strategy.md` (in place)
+- ledger record via `append-mode-event.cjs` → exit 0, receipt `event-2383b080…`, `projectionRefreshed: true`, exactly one `type:"iteration"` record in the projection
+
+**Status:** `complete`
+
+Verdict this iteration: **CONDITIONAL** (two active P1, no P0).
+
+One note on the workspace: `git status` shows two pre-existing modifications (`cli-opencode/references/providers-and-models.md`, `system-skilled-bots/003-openbot-parity-build/description.json`) and two pre-existing untracked `decision-record.md` files. None were created or touched by this iteration — the doctor-packet one is the file the earlier `containment_violation` event preserved.

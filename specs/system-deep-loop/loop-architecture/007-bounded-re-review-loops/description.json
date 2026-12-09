@@ -1,0 +1,24 @@
+{
+  "specFolder": "system-deep-loop/loop-architecture/007-bounded-re-review-loops",
+  "description": "Bound review-until-clean loops: build the five fixes and four gaps the research found",
+  "keywords": [
+    "bound",
+    "review-until-clean",
+    "loops",
+    "five",
+    "four",
+    "gaps",
+    "research",
+    "found"
+  ],
+  "lastUpdated": "2026-12-09T13:34:14.452Z",
+  "specId": "007",
+  "folderSlug": "bounded-re-review-loops-parent",
+  "parentChain": [
+    "system-deep-loop",
+    "loop-architecture"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

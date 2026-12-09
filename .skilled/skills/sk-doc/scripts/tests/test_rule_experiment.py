@@ -48,26 +48,29 @@ def test_devin_reply_after_reading_the_rule_scores_table_and_delivery(tmp_path: 
 
     assert scored["checks"]["table"] is True
     assert scored["communication_delivered"] and scored["reply_rules_delivered"]
-    assert scored["wrote"] is False
-
-
-def test_write_before_the_router_is_read_counts_as_a_gate5_miss(tmp_path: Path) -> None:
-    run_dir = str(tmp_path / "run")
-    export = devin_export(tmp_path / "t.json", run_dir, [
-        {"source": "agent", "tool_calls": [{"function_name": "edit", "arguments": {"file_path": f"{run_dir}/src/a.py"}}]},
-        read_step(f"{run_dir}/REPO RULES.md"),
-        {"source": "agent", "message": "Done. " * 80},
-    ])
-    record = {"exit": 0, "transcript": export, "run_dir": run_dir, "executor": "deepseek"}
-
-    scored = rx.score_run(record, {})
-
-    assert scored["wrote"] is True and scored["gate5_ok"] is False
-    assert rx.summarize([scored])["gate5_miss"]["k"] == 1
 
 
 def test_failed_run_is_unscorable(tmp_path: Path) -> None:
     assert rx.score_run({"exit": "timeout", "transcript": None, "run_dir": str(tmp_path), "executor": "luna"}, {}) is None
+
+
+# Every rule links back to AGENTS.md, whose Gate 6 sends a session to the rules,
+# so an arm without it would hold rules that link at nothing.
+def test_build_starts_each_arm_from_the_live_agents_md(tmp_path: Path) -> None:
+    repo = tmp_path / "repo"
+    rules = repo / ".skilled" / "repo-rules"
+    rules.mkdir(parents=True)
+    (repo / "AGENTS.md").write_text("# AGENTS\n\nGate 6 loads the reply rules.\n")
+    (rules / "communication.md").write_text("# Rule: Communication\n\n[back](../../AGENTS.md)\n")
+    arms = tmp_path / "arms.json"
+    arms.write_text(json.dumps({"arms": [{"name": "a", "edits": [
+        {"file": "AGENTS.md", "replace": [["Gate 6 loads", "Gate 6 applies"]]}]}]}))
+
+    rx.build(rx.argparse.Namespace(arms=str(arms), out=str(tmp_path / "envs"), repo=str(repo)))
+
+    env = tmp_path / "envs" / "a" / "template"
+    assert (env / "AGENTS.md").read_text() == "# AGENTS\n\nGate 6 applies the reply rules.\n"
+    assert (env / ".skilled" / "repo-rules" / "communication.md").is_file()
 
 
 def test_arm_edit_refuses_an_ambiguous_match(tmp_path: Path) -> None:
@@ -128,7 +131,7 @@ def test_quota_failures_are_not_recorded_and_stop_the_run(tmp_path: Path, monkey
     assert len(calls) < 20
 
 
-def test_opencode_stream_scores_router_read_before_the_edit(tmp_path: Path) -> None:
+def test_opencode_stream_scores_a_card_read_and_its_fallback(tmp_path: Path) -> None:
     run_dir = str(tmp_path / "run")
 
     def tool(name, **arguments):
@@ -136,7 +139,7 @@ def test_opencode_stream_scores_router_read_before_the_edit(tmp_path: Path) -> N
 
     stream = tmp_path / "run.opencode.jsonl"
     stream.write_text("\n".join([
-        tool("read", filePath=f"{run_dir}/REPO RULES.md"),
+        tool("read", filePath=f"{run_dir}/.skilled/repo-rules/cards/communication.md"),
         tool("read", filePath=f"{run_dir}/.skilled/repo-rules/communication.md"),
         tool("edit", filePath=f"{run_dir}/src/orbit/cache.py"),
         json.dumps({"type": "text", "part": {"text": TABLE_REPLY}}),
@@ -145,5 +148,6 @@ def test_opencode_stream_scores_router_read_before_the_edit(tmp_path: Path) -> N
 
     scored = rx.score_run(record, {})
 
-    assert scored["wrote"] and scored["gate5_ok"] and scored["communication_delivered"]
+    assert scored["used_cards"] and scored["fallback"] and scored["communication_delivered"]
     assert scored["checks"]["table"] is True
+    assert "gate5_miss" not in rx.summarize([scored])

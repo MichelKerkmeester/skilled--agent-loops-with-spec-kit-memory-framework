@@ -24,7 +24,7 @@ The authored tree sits under `.skilled/`. The runtime folders and root files sit
   agents/                      Agent definitions
   commands/                    Slash commands
   hooks/                       Hooks shared by every runtime
-  repo-rules/                  Rule files that REPO RULES.md routes to
+  repo-rules/                  Reply rules and the cards the session brief carries
   scripts/                     Git hooks and maintenance scripts
   bin/                         Launchers and command-line entry points
   changelog/                   Release notes and component changelogs
@@ -36,7 +36,6 @@ The authored tree sits under `.skilled/`. The runtime folders and root files sit
 .github/                       Workflows, a shared setup action and Dependabot config
 specs/                         Spec packets, one folder per track
 AGENTS.md                      Instructions every runtime loads
-REPO RULES.md                  Router for the rule files
 opencode.json                  OpenCode config and its Code Mode registration
 .utcp_config.json              The external tools Code Mode can call
 .mcp.json -> .claude/mcp.json  Code Mode registration for Claude Code

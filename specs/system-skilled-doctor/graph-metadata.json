@@ -11,7 +11,8 @@
     "system-skilled-doctor/005-barter-upstream-fixes",
     "system-skilled-doctor/006-parent-skill-check-target-root",
     "system-skilled-doctor/007-overlay-framework-root-layout",
-    "system-skilled-doctor/008-own-all-doctor-commands"
+    "system-skilled-doctor/008-own-all-doctor-commands",
+    "system-skilled-doctor/009-flat-consumer-layout"
   ],
   "manual": {
     "depends_on": [],

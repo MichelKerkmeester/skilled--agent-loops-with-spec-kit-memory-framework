@@ -1,0 +1,13 @@
+## Iteration 5 recorded
+
+Fix 5 is feasible, but its P2 exception needs a clear rule for testable UI expectations. **Verdict: ADAPT, confidence 0.83.** The five proposals also leave duplicate finding aggregation and archive retention unresolved.
+
+The iteration narrative is in [iteration-005.md](/Users/michelkerkmeester/worktrees/public/549-system-skilled-bots-integration/specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/research/iterations/iteration-005.md), and the structured findings are in [iter-005.jsonl](/Users/michelkerkmeester/worktrees/public/549-system-skilled-bots-integration/specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/research/deltas/iter-005.jsonl). Progressive synthesis was updated in [research.md](/Users/michelkerkmeester/worktrees/public/549-system-skilled-bots-integration/specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/research/research.md).
+
+The gateway returned **exit 0**, receipt sequence 14, and refreshed the state projection with exactly one iteration 5 record. Artifact checks passed: five delta rows, four cited findings and the required narrative sections.
+
+**Packet-level completion remains blocked.** `validate.sh --strict` exited 2 with `RESULT: FAILED`. It still reports unresolved external citations in prior iterations 003 and 004 and an unlinked Q001 decision. Those files are outside this iteration’s write authority, so I left them unchanged. The durable iteration record is `complete`; this turn’s final status is **error** because the required strict gate did not pass.
+
+**REPO RULES:** Loaded prevent-overengineering, evidence-and-proof, delegation-and-orchestration, uncertainty-and-honesty, communication and communication-handoff. HVR and its publish supplement were applied. **Skill routing:** User directed → `@deep-research`.
+
+Next action: the packet owner must resolve the existing strict-validator findings before relying on packet-wide completion status.

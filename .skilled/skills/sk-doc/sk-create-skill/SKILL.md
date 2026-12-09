@@ -2,7 +2,7 @@
 name: sk-create-skill
 description: Scaffold OpenCode skills and two-axis sk-doc parent hubs, including standalone, nested workflow, and surface packets.
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 1.16.2.0
+version: 1.16.4.0
 ---
 
 # Create Skill
@@ -333,6 +333,7 @@ Use these only for overflow detail, exhaustive examples, or schema checks beyond
 - `references/parent-skill/parent-skills-nested-packets.md` - detailed parent-hub and nested-packet model.
 - `references/parent-skill/parent-hub-router-schema.md` - full router and registry schema.
 - `references/parent-skill/compiled-routing-architecture.md` - which hubs the compiled router serves, the shadow-child-to-cohort chain, and why `--compiled-routing ready` mints onboarding evidence, not compiled-serving.
+- `references/parent-skill/skill-hub-routing.md` - the two routing stages to check before reporting a hub mode as routed.
 - `assets/skill/skill-md-template.md` - standalone skill SKILL.md template.
 - `../sk-create-readme/assets/skill-readme-template.md` - skill README template, owned by the `sk-create-readme` mode that writes the README step.
 - `assets/skill/skill-reference-template.md` - reference markdown template.

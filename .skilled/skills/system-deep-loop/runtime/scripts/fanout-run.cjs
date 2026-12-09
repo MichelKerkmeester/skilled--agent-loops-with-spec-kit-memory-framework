@@ -1120,14 +1120,18 @@ function lineageFieldsOf(loopType, config) {
  * The lineage values every lineage of this run inherits from the root config, or null.
  *
  * Each lineage is a new session one level under the root session, in the root's generation.
- * A missing or partial root config yields null, so nothing is invented in its place.
+ * A missing or partial root config yields null, so nothing is invented in its place. A
+ * review re-review generation also hands down its rereview block, because each lineage's
+ * own stop check is what must demand the replay of the prior generation's findings.
  */
 function readRootLineageValues(loopType, baseArtifactDir) {
   const config = readJsonRecord(path.join(baseArtifactDir, LINEAGE_CONFIG_BY_LOOP_TYPE[loopType]));
   const fields = config ? lineageFieldsOf(loopType, config) : null;
   if (!fields || !Number.isInteger(fields.generation)) return null;
   if (typeof fields.sessionId !== 'string' || fields.sessionId.trim() === '') return null;
-  return { generation: fields.generation, parentSessionId: fields.sessionId, lineageMode: 'new' };
+  const values = { generation: fields.generation, parentSessionId: fields.sessionId, lineageMode: 'new' };
+  if (loopType === 'review' && isRecord(config.rereview)) values.rereview = config.rereview;
+  return values;
 }
 
 /**
@@ -2227,6 +2231,63 @@ function finishedLineageSkipReason({ loopType, lineageDir, lineage, stopPolicy }
   const stop = checkLineageStopEvidence(stateRead.records, lineageCompletionPolicy(loopType, lineageDir));
   if (!stop.complete && stop.failure !== 'no_terminal_event') return null;
   return `${LINEAGE_CONFIG_BY_LOOP_TYPE[loopType]} is complete and its artifacts are on disk`;
+}
+
+// A lineage can stop legally, close out and write its report, then hang without exiting:
+// the runner settles a lineage only on process close, so one such lineage held a slot for
+// thirty minutes and was then killed by hand and marked failed. A finished lineage is reaped
+// once every completion check passes for this attempt and its artifacts stay unchanged
+// through the grace window. Silence, a stall warning or an idle queue never count.
+const LINEAGE_REAP_GRACE_MS = 120_000;
+const LINEAGE_REAP_POLL_MS = 15_000;
+// A reaped child that ignores SIGTERM this long gets SIGKILL, so the slot still frees.
+const LINEAGE_REAP_KILL_AFTER_MS = 10_000;
+
+function lastSynthesisOutcome(records) {
+  const last = [...records].reverse().find((record) => record
+    && record.type === 'event'
+    && typeof record.event === 'string'
+    && (SYNTHESIS_EVENT_NAMES.has(record.event) || record.event === 'synthesis_incomplete'));
+  return last || null;
+}
+
+/**
+ * Whether a still-running lineage has finished in this attempt and may be reaped.
+ *
+ * Every check is bound to this attempt's window, so a report or a stop row an earlier
+ * attempt left behind never makes a live lineage look finished. The signature lets the
+ * caller require the artifacts to stay unchanged through the grace window, so a lineage
+ * still writing its synthesis is never cut off.
+ *
+ * @param {Object} params - Readiness inputs.
+ * @param {string} params.loopType - `review` or `research`.
+ * @param {string} params.lineageDir - The lineage's artifact directory.
+ * @param {string} params.windowStartIso - When this attempt started.
+ * @param {string} params.nowIso - The time of this check.
+ * @param {Function} params.checkCompletion - The post-attempt completion check.
+ * @returns {{ready: boolean, reason: string, signature: string|null}} The verdict.
+ */
+function lineageReapReadiness({ loopType, lineageDir, windowStartIso, nowIso, checkCompletion }) {
+  const notReady = (reason) => ({ ready: false, reason, signature: null });
+  if (lineageConfigStatus(loopType, lineageDir) !== 'complete') return notReady('config is not complete');
+  const stateRead = readLineageStateRecords(loopType, lineageDir);
+  if (stateRead.missing || stateRead.parseError) return notReady('state log is missing or unreadable');
+  const completion = checkCompletion(stateRead.records, {
+    ...lineageCompletionPolicy(loopType, lineageDir),
+    windowStart: windowStartIso,
+    windowEnd: nowIso,
+  });
+  if (!completion.complete) return notReady(`no legal stop in this attempt: ${completion.detail}`);
+  const windowStartMs = Date.parse(windowStartIso);
+  const synthesis = lastSynthesisOutcome(stateRead.records);
+  if (!synthesis || synthesis.event === 'synthesis_incomplete') return notReady('synthesis is not complete');
+  const synthesisMs = Date.parse(synthesis.timestamp);
+  if (!Number.isFinite(synthesisMs) || synthesisMs < windowStartMs) return notReady('synthesis row predates this attempt');
+  for (const artifactPath of expectedLineageArtifactPaths(loopType, lineageDir)) {
+    if (!hasNonEmptyFile(artifactPath)) return notReady(`${path.basename(artifactPath)} is missing`);
+    if (fs.statSync(artifactPath).mtimeMs < windowStartMs) return notReady(`${path.basename(artifactPath)} predates this attempt`);
+  }
+  return { ready: true, reason: '', signature: JSON.stringify(computeLineageArtifactSignature(lineageDir)) };
 }
 
 const FINISHED_LINEAGE_MISMATCH_REASON = 'finished_lineage_mismatch';
@@ -3453,12 +3514,50 @@ function runLineageProcess(command, cmdArgs, opts) {
     let timedOut = false;
     let settled = false;
     let spawnError;
+    let reaped = null;
+    let reapTimer = null;
+    let killTimer = null;
 
     const timer = setTimeout(() => {
       timedOut = true;
       terminateLineageProcess(child, 'SIGTERM');
     }, timeoutMs);
     timer.unref?.();
+
+    // The probe returns a signature while the lineage looks finished, else null. The same
+    // signature must hold for the whole grace window before the reap.
+    if (typeof opts.reapProbe === 'function') {
+      const graceMs = Number.isFinite(opts.reapGraceMs) ? opts.reapGraceMs : LINEAGE_REAP_GRACE_MS;
+      const pollMs = Number.isFinite(opts.reapPollMs) ? opts.reapPollMs : LINEAGE_REAP_POLL_MS;
+      let candidate = null;
+      reapTimer = setInterval(() => {
+        if (settled || reaped || timedOut) return;
+        let signature = null;
+        try {
+          signature = opts.reapProbe();
+        } catch {
+          signature = null;
+        }
+        const now = Date.now();
+        if (signature === null || signature === undefined) {
+          candidate = null;
+          return;
+        }
+        if (!candidate || candidate.signature !== signature) {
+          candidate = { signature, since: now };
+          return;
+        }
+        if (now - candidate.since < graceMs) return;
+        reaped = { graceMs };
+        clearTimeout(timer);
+        clearInterval(reapTimer);
+        terminateLineageProcess(child, 'SIGTERM');
+        const killAfterMs = Number.isFinite(opts.reapKillAfterMs) ? opts.reapKillAfterMs : LINEAGE_REAP_KILL_AFTER_MS;
+        killTimer = setTimeout(() => terminateLineageProcess(child, 'SIGKILL'), killAfterMs);
+        killTimer.unref?.();
+      }, pollMs);
+      reapTimer.unref?.();
+    }
 
     const abortHandler = () => {
       terminateLineageProcess(child, 'SIGTERM');
@@ -3512,16 +3611,22 @@ function runLineageProcess(command, cmdArgs, opts) {
       settled = true;
       activeLineageProcesses.delete(child);
       clearTimeout(timer);
+      if (reapTimer) clearInterval(reapTimer);
+      if (killTimer) clearTimeout(killTimer);
       opts.abortSignal?.removeEventListener?.('abort', abortHandler);
-      const effectiveSignal = timedOut ? 'SIGTERM' : signal;
+      // A reaped lineage had already finished; the signal only ended a process that would
+      // not exit, so it reads as a clean exit and the usual completion checks then judge it.
+      const effectiveSignal = reaped ? null : (timedOut ? 'SIGTERM' : signal);
+      const effectiveStatus = reaped ? 0 : (timedOut ? null : code);
       if (typeof opts.onExit === 'function') {
-        opts.onExit({ status: timedOut ? null : code, signal: effectiveSignal, pid: child.pid, exitedAtMs: Date.now() });
+        opts.onExit({ status: effectiveStatus, signal: effectiveSignal, pid: child.pid, exitedAtMs: Date.now() });
       }
       resolvePromise({
-        status: timedOut ? null : code,
+        status: effectiveStatus,
         signal: effectiveSignal,
         stdout,
         stderr,
+        ...(reaped ? { reaped: { ...reaped, signal: signal ?? null } } : {}),
         ...(spawnError ? { error: spawnError } : {}),
       });
     });
@@ -3772,7 +3877,8 @@ function buildClaudeLineageCommand(lineage, prompt, resolvedSandbox, resolvedPer
 // Mirrors isFlashMaxPinnedModel in executor-config.ts. DeepSeek V4 Flash and
 // GLM-5.3-Flash are reasoning models whose top tier is `max`, pinned there by operator
 // policy — never dispatched below max. DeepSeek is bare on cli-pi as the 4.1 line,
-// provider-prefixed on cli-opencode, and its OpenRouter `-latest` variant is the same family
+// provider-prefixed on cli-opencode, the OpenScale literal keeps its vendor path on both
+// runtimes, and its OpenRouter `-latest` variant is the same family
 // and pinned too; on
 // cli-pi the bare literal reaches DevPass, whose ladder tops at `max`;
 // GLM-5.3-Flash matches its bare DevPass literal and its OpenRouter `z-ai/` literal.
@@ -4106,6 +4212,9 @@ const PI_ALLOWED_MODELS = new Set([
   // opencode-go instead of DevPass. The literal names its provider, so it maps to exactly
   // one route and the dated literal above keeps DevPass.
   'opencode-go/deepseek-v4.1-flash',
+  // Provider-qualified DeepSeek V4.1 Flash route through the flat-price OpenScale plan.
+  // Explicit-only: the plan runs two requests at full speed and queues the rest.
+  'openscale/deepseek/deepseek-v4.1-flash',
   'minimax-m3',
   'gpt-6-luna',
   'gpt-6-sol',
@@ -4341,6 +4450,7 @@ function buildDevinLineageCommand(lineage, prompt, resolvedSandbox, resolvedPerm
 const PI_MODEL_PROVIDERS = new Map([
   ['deepseek-v4.1-flash-1017', 'llmgateway'],
   ['opencode-go/deepseek-v4.1-flash', 'opencode-go'],
+  ['openscale/deepseek/deepseek-v4.1-flash', 'openscale'],
   ['minimax-m3', 'minimax'],
   ['gpt-6-luna', 'openai'],
   ['gpt-6-sol', 'openai'],
@@ -4361,9 +4471,11 @@ const PI_MODEL_PROVIDERS = new Map([
 ]);
 // A provider-qualified literal already carries its route, so the default
 // `${provider}/${model}` composition would repeat the provider. These literals map to the
-// exact selector Pi lists for them instead: opencode-go names the model bare.
+// exact selector Pi lists for them instead: opencode-go names the model bare, and OpenScale
+// names it with its vendor path.
 const PI_MODEL_SELECTORS = new Map([
   ['opencode-go/deepseek-v4.1-flash', 'opencode-go/deepseek-v4.1-flash'],
+  ['openscale/deepseek/deepseek-v4.1-flash', 'openscale/deepseek/deepseek-v4.1-flash'],
 ]);
 // Map each shared reasoningEffort level to the name Pi's `--thinking` uses (from the
 // installed `pi --help`): the config's 'none' is Pi's 'off', and the config's 'ultra'
@@ -5933,6 +6045,16 @@ async function main() {
           onExit: ({ pid, exitedAtMs }) => {
             lineageProcessLiveness.set(livenessKey, { alive: false, pid, exitedAtMs });
           },
+          reapProbe: () => {
+            const readiness = lineageReapReadiness({
+              loopType,
+              lineageDir,
+              windowStartIso: slotWindowStartIso,
+              nowIso: new Date().toISOString(),
+              checkCompletion: checkLineageCompletion,
+            });
+            return readiness.ready ? readiness.signature : null;
+          },
           ...(typeof input === 'string' ? { input } : {}),
         };
         result = await dispatchExecutorEffect({
@@ -6294,6 +6416,23 @@ async function main() {
         ...slotAccounting,
         ...(vibeOutcome ? { outcome: vibeOutcome } : {}),
       };
+      if (result.reaped) {
+        // Every completion check above passed after the reap, so the lineage succeeds; the
+        // note says its process had to be ended, which a reader of the ledger should know.
+        output.reaped = result.reaped;
+        appendFanoutStatusLedger(ledgerPath, {
+          type: 'event',
+          event: 'lineage_reaped',
+          status: 'warning',
+          severity: 'warning',
+          at: new Date().toISOString(),
+          label: lineage.label,
+          run_id: runId,
+          attempt,
+          grace_ms: result.reaped.graceMs,
+          note: 'the lineage had stopped legally and closed out but did not exit, so its process was ended',
+        });
+      }
       if (containmentContested !== null) output.containmentContested = containmentContested;
       if (containmentFindings !== null) {
         // Every artifact and stop-policy gate has passed by the time this output is built,
@@ -6468,7 +6607,9 @@ module.exports = {
   buildLoopPrompt,
   normalizeReviewFocus,
   readReviewScopeFile,
+  readRootLineageValues,
   writeLineageValues,
+  lineageReapReadiness,
   normalizeDepthMode,
   partitionFrontierNodes,
   resolveFrontierPartition,

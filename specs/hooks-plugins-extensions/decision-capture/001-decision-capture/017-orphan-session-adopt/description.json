@@ -1,0 +1,21 @@
+{
+  "level": "1",
+  "specFolder": "hooks-plugins-extensions/decision-capture/001-decision-capture/017-orphan-session-adopt",
+  "description": "Phase 17: orphan-session-adopt",
+  "keywords": [
+    "phase",
+    "orphan-session-adopt"
+  ],
+  "lastUpdated": "2026-12-09T06:52:19.123Z",
+  "specId": "017",
+  "folderSlug": "orphan-session-adopt",
+  "parentChain": [
+    "hooks-plugins-extensions",
+    "decision-capture",
+    "001-decision-capture"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "09-12-26_07-52__orphan-session-adopt-amended-the-save-command.md"
+  ]
+}

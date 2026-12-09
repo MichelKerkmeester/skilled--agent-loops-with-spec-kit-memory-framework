@@ -1,5 +1,5 @@
 ---
-description: Create, revise or retire a repo rule under repo-rules/, wired into REPO RULES.md. :auto/:confirm.
+description: Create, revise or retire a reply rule under repo-rules/ and rebuild its card. :auto/:confirm.
 argument-hint: "<what the rule should bind> [create|revise|retire] [--rule <name>] [:auto|:confirm]"
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob
 ---
@@ -10,11 +10,11 @@ This command is a thin router. It separates execution routing from user-facing p
 
 ## 1. ROUTER CONTRACT
 
-Route /create:repo-rule to its presentation contract and workflow YAML for authoring, revising or retiring a repo-local rule and wiring it into that repository's `REPO RULES.md`.
+Route /create:repo-rule to its presentation contract and workflow YAML for authoring, revising or retiring a repo-local reply rule and rebuilding the card that carries it into every session brief.
 
-Do not author the rule from this document. Rule anatomy, the decision tests that refuse most requests, the quality standards and the wiring contract are owned by `sk-create-repo-rule`; the workflow YAML owns setup, execution mode and artifact writes.
+Do not author the rule from this document. Rule anatomy, the decision tests that refuse most requests, the quality standards and the card and Gate 6 contract are owned by `sk-create-repo-rule`; the workflow YAML owns setup, execution mode and artifact writes.
 
-> **Most invocations end in a refusal, and that is the designed outcome.** Four decision tests run before anything is written. A refusal names the test it failed and where the content belongs instead — usually `AGENTS.md`, a section inside an existing rule, or a sibling `sk-doc` mode.
+> **Most invocations end in a refusal, and that is the designed outcome.** Four decision tests run before anything is written. A refusal names the test it failed and where the content belongs instead: usually `AGENTS.md`, the references of the skill that owns the action, a section inside an existing rule, or a sibling `sk-doc` mode.
 
 ---
 
@@ -36,7 +36,7 @@ Do not author the rule from this document. Rule anatomy, the decision tests that
 3. Load the sk-doc hub, then `sk-create-repo-rule/SKILL.md`, then the presentation contract.
 4. Execute the selected workflow asset step by step.
 
-> **`retire` deletes a file and removes two router rows.** It runs interactively unless the operator wrote the `retire` operation and `:auto` together in the same invocation. An operation inferred as `retire` never runs unattended, however the suffix was set.
+> **`retire` deletes a rule file and its card and edits `AGENTS.md`.** It runs interactively unless the operator wrote the `retire` operation and `:auto` together in the same invocation. An operation inferred as `retire` never runs unattended, however the suffix was set.
 
 ---
 
@@ -58,6 +58,6 @@ Startup questions, refusal wording, the decision-test report, success and failur
 ## 6. WORKFLOW SUMMARY
 
 The bound workflow YAML (`create-repo-rule-auto.yaml` for `:auto`, `create-repo-rule-confirm.yaml` for `:confirm` or an omitted mode) runs the repo-rule workflow step by step after Phase 0 verification and setup resolution.
-It runs the four decision tests first, stops on a refusal and names the failed test with its destination, and only reaches template filling, the creation standards and router wiring when all four pass.
+It runs the four decision tests first, stops on a refusal and names the failed test with its destination, and only reaches template filling, the creation standards, the card rebuild and the Gate 6 fallback name when all four pass.
 `:auto` executes autonomously except for an inferred `retire`, which always stays interactive (see section 3).
 All prompts, dashboards, refusal wording and result display come from the presentation contract, not this router.

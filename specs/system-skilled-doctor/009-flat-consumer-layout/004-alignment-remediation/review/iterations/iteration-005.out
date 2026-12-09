@@ -1,0 +1,14 @@
+## Review Iteration 5 Complete
+
+**Verdict: CONDITIONAL** — 0 P0, 4 active P1 (all carried forward), 1 new P2.
+
+- **Focus:** correctness (dispatch header) / cross-reference closure (strategy §12) — the two agreed on the ground covered, so no precedence question arose this time.
+- **Findings:** 1 new (P2). `R5-P2-001` — a `marked-section` destination still holding the entry's own `base` copy is classified `live-edited` when the entry omits `pinnedSha256`, because `classifyDestination` rediscovers the base copy only through that optional field; the capture `status` then prints aborts on an unguarded `extractMarkedSection` throw, reaching `main`'s bare-message handler with no `refuse:`/`Next:` pair. Severity held at P2 by reachability (confidence 0.65), not by doubt about the mechanism: every marked-section fixture sets `pinnedSha256`, so the suite never drives this state.
+- **P1 re-check (this iteration's stated purpose):** all four re-confirmed against current content — `R1-P1-001` (capture state write at `overlay-engine.cjs:6179` still omits `keys`), `R1-P1-002` (guard at `:4368-4376` still tests `token` over the whole path), `R2-P1-001` (re-ran T011's own verify command: `bash -n` exits 2 at the checker's line 169), `R2-REFINE-001` (anchors unchanged in the ranges read).
+- **newFindingsRatio:** 0.0625 — 1 new P2 by weight against 3 re-confirmed P1; the iteration confirmed rather than discovered. Convergence 0.96 remains telemetry only (stop policy = max-iterations).
+- **Edge cases:** dispatch/strategy dimension disagreement (resolved, same ground); reachability of `R5-P2-001` rests on `pinnedSha256` being optional and the validation search was not exhaustive; no test executed in this lane, so the "untested" claim comes from fixtures, not a coverage report.
+- **Confirmed clean:** capture's whole-file state hash is *not* a divergence for `marked-section` — the composer rebuilds the destination from its current text around the block (`:3004`, `:3014`), so composed == live after a capture. Same evidence dissolved the "capture destroys surrounding text" and "capture span disagrees with composer span" hypotheses; all three are recorded in strategy §10 rather than left as debt.
+- **Recommended next focus (iteration 6):** re-read `R2-REFINE-001`'s doc anchors (`references/overlays.md:75`, `:490`; `doctor/overlay.md:68`) and decide whether the four active P1s leave the loop as one remediation packet.
+- **Files written:** `review/iterations/iteration-005.md`; gateway record through `append-mode-event.cjs` (exit 0, receipt seq 15, projection refreshed — state log now holds iterations 1–5 with full route proof); `review/deltas/iter-005.jsonl` (8 rows, line 1 byte-identical to the state-log record); `review/deep-review-strategy.md` in-place (§7–§16).
+- **Scope:** review target unmodified (`git diff --stat` on `.skilled/commands/doctor/scripts/` = 0 lines).
+- **Status:** `complete`.

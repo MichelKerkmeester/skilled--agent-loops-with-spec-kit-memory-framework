@@ -2,7 +2,7 @@
 name: sk-code
 description: "Implement, debug and verify code: TypeScript, Python, shell, Rust, JSON; quality and review workflow modes with stack surface packets."
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
-version: 3.12.8.0
+version: 3.12.10.0
 metadata:
   family: sk-code
 ---
@@ -170,6 +170,7 @@ After adding or removing a surface, run `/doctor:sk-code setup`. It checks the h
 - Workflow mode packets: `sk-code-quality/SKILL.md`, `sk-code-review/SKILL.md`.
 - Surface evidence packets: `sk-code-ci/SKILL.md`, `sk-code-frontend/SKILL.md`, `sk-code-skilled/SKILL.md`.
 - Shared workflow doctrine: `shared/references/workflow-implement.md`, `shared/references/workflow-debug.md`, `shared/references/workflow-verify.md` (symlinked into each surface).
+- Universal discipline: `shared/references/universal/scope-discipline.md` and `prevent-overengineering.md` load with implementation, `root-cause-and-debugging.md` with debugging and `evidence-and-proof.md` with verification.
 - Registry: `mode-registry.json` (two-axis: `packetKind` discriminates workflow vs surface).
 - Hub router signals + surface bundling: `hub-router.json`.
 - Surface router and shared controls: `ROUTER.md`.

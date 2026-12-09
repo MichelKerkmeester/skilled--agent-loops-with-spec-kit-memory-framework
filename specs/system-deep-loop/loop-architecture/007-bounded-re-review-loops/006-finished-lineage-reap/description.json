@@ -1,0 +1,19 @@
+{
+  "specFolder": "system-deep-loop/loop-architecture/007-bounded-re-review-loops/006-finished-lineage-reap",
+  "description": "Phase 6: finished-lineage-reap",
+  "keywords": [
+    "phase",
+    "finished-lineage-reap"
+  ],
+  "lastUpdated": "2026-12-09T13:35:04.744Z",
+  "specId": "006",
+  "folderSlug": "finished-lineage-reap",
+  "parentChain": [
+    "system-deep-loop",
+    "loop-architecture",
+    "007-bounded-re-review-loops"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

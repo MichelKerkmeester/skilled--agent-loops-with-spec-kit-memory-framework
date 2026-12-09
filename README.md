@@ -24,7 +24,7 @@ Built for Claude Code, Codex, OpenCode, Pi Agent, Devin, Cursor CLI, DeepSeek Ha
 
 **What's inside**
 
-- **Gate System** - six gates check every request before the agent acts: prior context, the right skill, a spec folder and the repository rules
+- **Gate System** - five gates check every request before the agent acts: prior context, the right skill, a spec folder, workflow tiebreakers and the reply rules
 - **Skill Advisor** - routes every prompt to the right skill and workflow using lane fusion and a live skill graph, so you never need to remember a command
 - **Spec Kit Framework** - spec folders with plans, tasks and a 43-rule validator, grouped into tracks, sub-tracks and phases, with progress saved into each folder and found again by keyword search after any reset or compaction
 - **Session Handover** - endless sessions: near the context limit, the work moves to a fresh session in the same terminal, which keeps the goal, the session name, the running command, the launch flags and, except on Vibe, the model
@@ -131,7 +131,7 @@ From request to documented result:
                               │
                               ▼
          ┌──────────────────────────────────────────┐
-         │       GATE SYSTEM (6 mandatory gates)    │
+         │       GATE SYSTEM (5 mandatory gates)    │
          │                                          │
          │  Gate 1: Context     Gate 2: Skills      │
          │  Surface relevant    Auto-load the right │
@@ -141,8 +141,7 @@ From request to documented result:
          │  Every file change needs documentation   │
          │                                          │
          │  Gate 4: Workflow tiebreakers            │
-         │  Gate 5: Repo rules load (HARD BLOCK)    │
-         │  Gate 6: Reply rules load (HARD BLOCK)   │
+         │  Gate 6: Reply rules (HARD BLOCK)        │
          └──────────────────────┬───────────────────┘
                                 │
                                 ▼
@@ -192,11 +191,11 @@ From request to documented result:
 
 ### Gates
 
-Six gates run before the agent acts. They are defined in [AGENTS.md](AGENTS.md), which every runtime reads.
+Five gates run before the agent acts. They are defined in [AGENTS.md](AGENTS.md), which every runtime reads.
 
-Gate 1 surfaces prior context for each new message from a committed trigger index. Gate 2 routes the request to a skill through the skill advisor. Gate 3 asks which spec folder the work belongs to, before the first file write. It is a hard block. Gate 4 settles ties between a skill route and a CLI executor. Gate 5 loads the repository rules before the first write. Gate 6 loads the reply rules before every substantive answer.
+Gate 1 surfaces prior context for each new message from a committed trigger index. Gate 2 routes the request to a skill through the skill advisor. Gate 3 asks which spec folder the work belongs to, before the first file write. It is a hard block. Gate 4 settles ties between a skill route and a CLI executor. Gate 6 applies the reply rules before every substantive answer. A session hook puts short cards for them in the session brief, and the agent opens the full rule when a card does not settle the question. There is no Gate 5, and Gate 6 keeps its number.
 
-Four more rules run after the work. The agent checks the final state, proves completion with fresh evidence, saves continuity through one writer and keeps the bound goal in view. Ten rule files expand these rules, and a router file at the repository root names the ones each action needs.
+Four more rules run after the work. The agent checks the final state, proves completion with fresh evidence, saves continuity through one writer and keeps the bound goal in view. Rule files expand these rules. A rule about an action, such as proof, scope or an irreversible step, lives in the skill that owns that action. The three reply rules live in `.skilled/repo-rules/`.
 
 ### Skill Routing
 

@@ -582,8 +582,89 @@ test('token-named paths pass only when a manifest entry names them exactly, and 
     assert.equal(engine.isCaptureRestricted(ctx, record, name), true, name);
   }
   assert.equal(engine.isProtectedReadPath(path.join(fixture.tree, 'x.svelte')), false);
-  const nested = { key: 'tokens/readme.md', sourcePath: path.join(ctx.overlayRoot, 'x.md'), entry: walkedEntry };
-  assert.equal(engine.isCaptureRestricted(ctx, nested, 'tokens/readme.md'), true);
+  // A folder whose name holds token refuses a file under it only while the
+  // overlay holds no copy of that file, and a folder above the tree never does.
+  const nestedSource = path.join(ctx.overlayRoot, 'tokens/readme.md');
+  const nested = { key: 'tokens/readme.md', sourcePath: nestedSource, entry: walkedEntry };
+  assert.equal(engine.isCaptureRestricted(ctx, nested, 'tokens/readme.md'), true, 'no overlay copy yet');
+  writeFile(ctx.overlayRoot, 'tokens/readme.md', '# Readme\n');
+  assert.equal(engine.isCaptureRestricted(ctx, nested, 'tokens/readme.md'), false, 'overlay copy present');
+  const ancestor = { key: 'readme.md', sourcePath: path.join(ctx.overlayRoot, 'readme.md'), entry: walkedEntry };
+  assert.equal(engine.isCaptureRestricted(ctx, ancestor, '/srv/tokenizer-service/tree/readme.md'), false);
+  // Adopt takes a token-named file only with a source-code or style extension,
+  // and never a .env file.
+  for (const extension of ['.md', '.css', '.ts', '.js', '.cjs', '.mjs', '.svelte']) {
+    assert.equal(engine.isRefusedAdoptName('design-tokens' + extension), false, 'adopt ' + extension);
+  }
+  assert.equal(engine.isRefusedAdoptName('api-token.json'), true);
+  assert.equal(engine.isRefusedAdoptName('.env.local'), true);
+});
+
+test('a state file whose link, item, set or key map names an unsafe path is refused', (t) => {
+  const fixture = createFixture(t);
+  seedState(fixture);
+  const saved = fs.readFileSync(fixture.statePath, 'utf8');
+  const unsafeKeys = ['../escape', 'a/../../escape', '/etc/escape', 'C:/escape', 'C:escape', 'a\\escape', 'a\0escape'];
+  for (const [field, value] of [['links', 'target'], ['items', []], ['sets', []], ['keys', []]]) {
+    for (const key of unsafeKeys) {
+      const state = JSON.parse(saved);
+      state[field] = { ...(state[field] || {}), [key]: value };
+      fs.writeFileSync(fixture.statePath, JSON.stringify(state, null, 2) + '\n');
+      const status = fixture.run(['status']);
+      assert.equal(status.code, 2, field + ' ' + JSON.stringify(key) + ': ' + status.output);
+      assert.match(status.output, /sync-state\.json has an invalid \w+ entry: /, field + ' ' + JSON.stringify(key));
+    }
+  }
+  fs.writeFileSync(fixture.statePath, saved);
+  assert.equal(fixture.run(['status']).code, 0);
+});
+
+test('a marked-section destination holding its base copy waits for apply', (t) => {
+  const fixture = createFixture(t);
+  delete fixture.manifest.overlays.find((entry) => entry.id === 'marked-block').pinnedSha256;
+  writeManifest(fixture);
+  seedState(fixture);
+  writeFile(fixture.tree, 'marked.md', '# Header\n');
+
+  const status = fixture.run(['status']);
+  assert.doesNotMatch(status.output, /live-edited marked\.md/);
+  assert.match(status.output, /overlay-edited marked\.md/);
+  const applied = fixture.run(['apply']);
+  assert.equal(applied.code, 0, applied.output);
+  assert.match(fs.readFileSync(path.join(fixture.tree, 'marked.md'), 'utf8'), /<!-- BEGIN BLOCK -->\nold block/);
+});
+
+test('capture takes a file under a token-named folder', (t) => {
+  const fixture = createFixture(t);
+  writeFile(fixture.overlayDir, 'directory-source/design-tokens/readme.md', 'design one\n');
+  writeFile(fixture.tree, 'directory-live/design-tokens/readme.md', 'design one\n');
+  seedState(fixture);
+  const key = 'directory-live/design-tokens/readme.md';
+  const sourcePath = path.join(fixture.overlayDir, 'directory-source/design-tokens/readme.md');
+
+  writeFile(fixture.tree, key, 'relative edit\n');
+  const relative = fixture.run(['apply', '--capture', key]);
+  assert.equal(relative.code, 0, relative.output);
+  assert.equal(fs.readFileSync(sourcePath, 'utf8'), 'relative edit\n');
+
+  writeFile(fixture.tree, key, 'absolute edit\n');
+  const absolute = fixture.run(['apply', '--capture', path.join(fixture.tree, key)]);
+  assert.equal(absolute.code, 0, absolute.output);
+  assert.equal(fs.readFileSync(sourcePath, 'utf8'), 'absolute edit\n');
+});
+
+test('capture refuses a live-only file under a token-named folder the overlay holds no copy of', (t) => {
+  const fixture = createFixture(t);
+  seedState(fixture);
+  const key = 'directory-live/tokens/prod.json';
+  writeFile(fixture.tree, key, '{"token":"ghp_REAL"}\n');
+  assert.match(fixture.run(['status']).output, /live-edited directory-live\/tokens\/prod\.json/);
+
+  const refused = fixture.run(['apply', '--capture', key]);
+  assert.equal(refused.code, 2, refused.output);
+  assert.match(refused.output, /^refuse: protected capture path: directory-live\/tokens\/prod\.json$/m);
+  assert.match(refused.output, /^ {2}Next: copy it into the overlay by hand only if it is safe to keep there, then /m);
+  assert.equal(fs.existsSync(path.join(fixture.overlayDir, 'directory-source/tokens/prod.json')), false);
 });
 
 test('status --json reports each out-of-sync destination with its fix, and an error as JSON', (t) => {
@@ -755,6 +836,28 @@ function createPinnedSetFixture(t, pinned, { checkout = true } = {}) {
 
 const TOP_PATH = ['rows', 'a', 'top'];
 const PINNED_ROWS = { rows: { a: { top: 'sk-code' } } };
+
+// The set records are keyed by the destination as the manifest spells it, so a
+// spelling with a `./` segment must load again on the next run.
+test('a set on a ./-prefixed destination is recorded, loads again and returns to the pin', (t) => {
+  const fixture = createPinnedSetFixture(t, PINNED_ROWS);
+  fixture.manifest.overlays[0].destination = './baseline.json';
+  writeManifest(fixture);
+  fixture.writeOperations([{ op: 'set', path: TOP_PATH, value: 'sk-doc' }]);
+  seedState(fixture);
+  assert.equal(readJson(fixture.livePath).rows.a.top, 'sk-doc');
+  assert.equal((readJson(fixture.statePath).sets['./baseline.json'] || []).length, 1);
+
+  const status = fixture.run(['status']);
+  assert.equal(status.code, 0, status.output);
+  assert.match(status.output, /RESULT: PASSED/);
+
+  fixture.writeOperations([]);
+  const applied = fixture.run(['apply']);
+  assert.equal(applied.code, 0, applied.output);
+  assert.equal(fixture.readLive(), fixture.seed);
+  assert.equal(fixture.run(['status']).code, 0);
+});
 
 test('apply returns a value to the pin once its set leaves the entry set', (t) => {
   const fixture = createPinnedSetFixture(t, PINNED_ROWS);
@@ -1694,6 +1797,43 @@ test('a dropped setKeyOnItem whose value was edited by hand is refused, not remo
   assert.equal(fixture.readLive(), liveBefore);
 });
 
+// A capture owns only the captured destination's hash. A key record it lost
+// would leave a key the overlay added marked as upstream's on the next apply, so
+// a later drop of that setKeyOnItem could never take it back.
+test('capture keeps the setKeyOnItem keys an apply recorded', (t) => {
+  const fixture = createFixture(t);
+  const listSeed = '{\n  "items": [\n    {\n      "id": "a"\n    }\n  ]\n}\n';
+  writeFile(fixture.tree, 'list.json', listSeed);
+  writeFile(fixture.overlayDir, 'json/list.json', JSON.stringify({
+    target: 'list.json',
+    style: { indent: 2, primitiveArrays: 'inline' },
+    operations: [
+      { op: 'setKeyOnItem', path: ['items'], identityKey: 'id', match: { id: 'a' }, key: 'enabled', value: true },
+    ],
+  }, null, 2) + '\n');
+  fixture.manifest.overlays.push({
+    id: 'keyed-list',
+    scope: 'json-entry',
+    source: 'json/list.json',
+    destination: 'list.json',
+    pinnedSha256: sha256(Buffer.from(listSeed)),
+  });
+  writeManifest(fixture);
+  seedState(fixture);
+  const recorded = readJson(fixture.statePath).keys;
+  assert.deepEqual(recorded, {
+    'list.json': [{ path: ['items'], identityKey: 'id', identity: 'a', key: 'enabled', value: true, added: true }],
+  });
+
+  writeFile(fixture.tree, 'guarded.txt', 'hand edit\n');
+  const captured = fixture.run(['apply', '--capture', 'guarded.txt']);
+
+  assert.equal(captured.code, 0, captured.output);
+  const state = readJson(fixture.statePath);
+  assert.deepEqual(state.keys, recorded, 'the capture dropped the keys record');
+  assert.equal(state.files['guarded.txt'], sha256(Buffer.from('hand edit\n')));
+});
+
 // A marked block with `insertBefore` lands just before that line rather than at
 // the end, so a closing section such as RELATED RESOURCES stays the last one.
 const PLACED_BASE = '# Header\n\n## Notes\n\nupstream notes\n\n## Related\n\n- link\n';
@@ -1780,6 +1920,30 @@ test('naming an anchor moves a block that an earlier apply appended at the end',
   assert.equal(fixture.run(['status']).code, 0);
 });
 
+// A capture copies the block between the markers, up to the anchor line of a
+// placed block, so a live file missing either one has no block to copy.
+test('a capture of a marked-section file without its markers refuses with a Next line', (t) => {
+  const unmarked = createFixture(t);
+  seedState(unmarked);
+  writeFile(unmarked.tree, 'marked.md', '# Header\n\nhand-written text with no block\n');
+  const refused = unmarked.run(['apply', '--capture', 'marked.md']);
+  assert.notEqual(refused.code, 0, refused.output);
+  assert.doesNotMatch(refused.output, /\[overlay-engine\]/);
+
+  // The block moved below its anchor line, where an apply before the anchor was
+  // named left it, and was then edited by hand.
+  const fixture = createPlacedFixture(t);
+  seedState(fixture);
+  const sourceBefore = fs.readFileSync(path.join(fixture.overlayDir, 'marked/block.md'), 'utf8');
+  writeFile(fixture.tree, 'marked.md', PLACED_BASE + '<!-- BEGIN BLOCK -->\n## Overlay\n\nhand block\n<!-- END BLOCK -->\n');
+  const captured = fixture.run(['apply', '--capture', 'marked.md']);
+  assert.equal(captured.code, 2, captured.output);
+  assert.match(captured.output, /^refuse: marked\.md has no block to capture: live file is missing the insertBefore line$/m);
+  assert.match(captured.output, /^ {2}Next: /m);
+  assert.doesNotMatch(captured.output, /\[overlay-engine\]/);
+  assert.equal(fs.readFileSync(path.join(fixture.overlayDir, 'marked/block.md'), 'utf8'), sourceBefore);
+});
+
 // An overlay folder beside the tree, named `../overlays` by the setting file,
 // works for every command, and each report shows its label as given.
 
@@ -1829,4 +1993,98 @@ test('capture writes a live edit back into the sibling overlay folder', (t) => {
   assert.equal(fs.existsSync(path.join(fixture.tree, 'overlays')), false);
   const status = fixture.run(['status']);
   assert.equal(status.code, 0, status.output);
+});
+
+// A marked block is rebuilt as the text before its begin marker plus the block,
+// so a capture that also recorded text written after the end marker would hand
+// the next apply a hash it then overwrites with less.
+test('a marked-section capture refuses live text after the block that apply would drop', (t) => {
+  const fixture = createFixture(t);
+  seedState(fixture);
+  const fragmentPath = path.join(fixture.overlayDir, 'marked/block.md');
+  const fragmentBefore = fs.readFileSync(fragmentPath, 'utf8');
+  const withNotes = '# Header\n\n<!-- BEGIN BLOCK -->\nhand-edited block\n<!-- END BLOCK -->\n\n## My notes\nkeep me\n';
+  writeFile(fixture.tree, 'marked.md', withNotes);
+
+  const refused = fixture.run(['apply', '--capture', 'marked.md']);
+  assert.equal(refused.code, 2, refused.output);
+  assert.match(refused.output, /^refuse: marked\.md has text outside its block that apply would not keep$/m);
+  assert.match(refused.output, /^ {2}Next: move that text inside the block .*apply --capture marked\.md$/m);
+  assert.equal(fs.readFileSync(fragmentPath, 'utf8'), fragmentBefore);
+  assert.equal(fs.readFileSync(path.join(fixture.tree, 'marked.md'), 'utf8'), withNotes);
+
+  // Followed, the Next line keeps the notes through the capture and the apply.
+  const inside = '# Header\n\n<!-- BEGIN BLOCK -->\nhand-edited block\n\n## My notes\nkeep me\n<!-- END BLOCK -->\n';
+  writeFile(fixture.tree, 'marked.md', inside);
+  const captured = fixture.run(['apply', '--capture', 'marked.md']);
+  assert.equal(captured.code, 0, captured.output);
+  const applied = fixture.run(['apply']);
+  assert.equal(applied.code, 0, applied.output);
+  assert.equal(fs.readFileSync(path.join(fixture.tree, 'marked.md'), 'utf8'), inside);
+  assert.equal(fixture.run(['status']).code, 0);
+});
+
+// The engine keeps no record of a link a person adds inside a directory
+// destination, so apply must stop on it the way it stops on such a file.
+test('a link a person adds inside a directory overlay reads live-edited and stops apply', (t) => {
+  const fixture = createFixture(t);
+  seedState(fixture);
+  const linkPath = path.join(fixture.tree, 'directory-live/my-link');
+  fs.symlinkSync('readme.md', linkPath);
+  writeFile(fixture.overlayDir, 'directory-source/readme.md', 'directory two\n');
+
+  const status = fixture.run(['status']);
+  assert.equal(status.code, 1, status.output);
+  assert.match(status.output, /^live-edited directory-live\/my-link {2}.*apply --capture directory-live\/my-link, or rm directory-live\/my-link if the overlay stopped shipping it$/m);
+  const stopped = fixture.run(['apply']);
+  assert.equal(stopped.code, 1, stopped.output);
+  assert.equal(fs.readlinkSync(linkPath), 'readme.md');
+
+  const captured = fixture.run(['apply', '--capture', 'directory-live/my-link']);
+  assert.equal(captured.code, 0, captured.output);
+  assert.equal(fs.readlinkSync(path.join(fixture.overlayDir, 'directory-source/my-link')), 'readme.md');
+  const applied = fixture.run(['apply']);
+  assert.equal(applied.code, 0, applied.output);
+  assert.equal(fs.readlinkSync(linkPath), 'readme.md');
+  assert.equal(fs.readFileSync(path.join(fixture.tree, 'directory-live/readme.md'), 'utf8'), 'directory two\n');
+  assert.equal(fixture.run(['status']).code, 0);
+});
+
+// JSON has no octal numbers, so a mode written as 644 is the decimal 644. Its low
+// bits name no mode anyone meant, so it must never reach an existing file.
+test('a manifest mode written as a decimal 644 leaves an existing destination as it is', (t) => {
+  const fixture = createFixture(t);
+  seedState(fixture);
+  const guarded = path.join(fixture.tree, 'guarded.txt');
+  fs.chmodSync(guarded, 0o644);
+  fixture.manifest.overlays.find((entry) => entry.id === 'guarded-file').mode = 644;
+  writeManifest(fixture);
+  const applied = fixture.run(['apply']);
+  assert.equal(applied.code, 0, applied.output);
+  assert.equal(fs.statSync(guarded).mode & 0o777, 0o644);
+  assert.equal(fixture.run(['status']).code, 0);
+});
+
+test('a mode change in a source or in the manifest reaches an existing destination', (t) => {
+  const fixture = createFixture(t);
+  seedState(fixture);
+  const modeOf = (relativePath) => fs.statSync(path.join(fixture.tree, relativePath)).mode & 0o777;
+
+  fs.chmodSync(path.join(fixture.overlayDir, 'directory-source/readme.md'), 0o755);
+  const sourceStatus = fixture.run(['status']);
+  assert.equal(sourceStatus.code, 1, sourceStatus.output);
+  assert.match(sourceStatus.output, /^overlay-edited directory-live\/readme\.md /m);
+  const sourceApply = fixture.run(['apply']);
+  assert.equal(sourceApply.code, 0, sourceApply.output);
+  assert.equal(modeOf('directory-live/readme.md'), 0o755);
+
+  fixture.manifest.overlays.find((entry) => entry.id === 'guarded-file').mode = 0o600;
+  writeManifest(fixture);
+  const manifestStatus = fixture.run(['status']);
+  assert.equal(manifestStatus.code, 1, manifestStatus.output);
+  assert.match(manifestStatus.output, /^overlay-edited guarded\.txt /m);
+  const manifestApply = fixture.run(['apply']);
+  assert.equal(manifestApply.code, 0, manifestApply.output);
+  assert.equal(modeOf('guarded.txt'), 0o600);
+  assert.equal(fixture.run(['status']).code, 0);
 });

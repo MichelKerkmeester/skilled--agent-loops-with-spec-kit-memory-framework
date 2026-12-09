@@ -77,6 +77,42 @@
           }
         }
       }
+    },
+    "openscale": {
+      "name": "OpenScale",
+      "baseUrl": "https://api.openscale.so/v1",
+      "api": "openai-completions",
+      "apiKey": "!security find-generic-password -s openscale-api-key -w",
+      "compat": {
+        "sendSessionAffinityHeaders": true
+      },
+      "models": [
+        {
+          "id": "deepseek/deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash (OpenScale)",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "minimal": null,
+            "low": "low",
+            "medium": null,
+            "high": "high",
+            "xhigh": null,
+            "max": "max"
+          },
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1048568,
+          "maxTokens": 384000,
+          "cost": {
+            "input": 0.06,
+            "output": 0.24,
+            "cacheRead": 0.003,
+            "cacheWrite": 0
+          }
+        }
+      ]
     }
   }
 }

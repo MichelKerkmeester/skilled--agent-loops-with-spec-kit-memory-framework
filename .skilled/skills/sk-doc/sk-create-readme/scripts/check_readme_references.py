@@ -1293,7 +1293,7 @@ def run_self_test() -> int:
 
         for relative in (
             "elsewhere/graph-metadata.json", "elsewhere/addons/x.md",
-            "templates/phase.spec.md.tmpl", "REPO RULES.md",
+            "templates/phase.spec.md.tmpl", "RELEASE NOTES.md",
             ".skilled/skills/tool/SKILL.md", ".skilled/skills/tool/scripts/run.py",
             "docs/pkg/a.py", "docs/pkg/sub/b.py",
         ):
@@ -1304,7 +1304,7 @@ def run_self_test() -> int:
         (root / "docs" / "README.md").write_text(
             "Run `/doctor:git` or `/deep:*`, edit `~/.zshrc`, pipe to `/dev/null`, call `/api/embed`.\n"
             "Pick `openai/gpt-6` over `HTTP/UDS`, match `*.ts` and `.d.ts`.\n"
-            "Read `graph-metadata.json`, `addons/`, the `phase.spec.md` template and `REPO RULES.md`.\n"
+            "Read `graph-metadata.json`, `addons/`, the `phase.spec.md` template and `RELEASE NOTES.md`.\n"
             "Run `tool/scripts/run.py` with `<path/to/file.md>`.\n\n"
             "```bash\ncodex exec \\\n  \"Edit src/missing.ts now\" \\\n```\n\n"
             "```text\npkg/\n├── a.py\n└── sub/\n    └── b.py\n```\n\n"

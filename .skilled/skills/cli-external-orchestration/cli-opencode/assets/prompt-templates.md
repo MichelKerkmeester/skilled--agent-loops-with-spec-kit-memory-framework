@@ -10,7 +10,7 @@ trigger_phrases:
   - "minimax dispatch scaffold"
 importance_tier: normal
 contextType: implementation
-version: 1.4.16.0
+version: 1.4.17.0
 ---
 
 # OpenCode CLI - Prompt Templates
@@ -78,12 +78,12 @@ At the end of your response, include a structured handback inside delimiters:
 ```bash
 # OpenCode 2 (recommended, 2.3.2):
 cd "$REPO_ROOT" && opencode run --standalone \
-  -m llmgateway/deepseek-v4.1-flash-1017#max \
+  -m openscale/deepseek/deepseek-v4.1-flash#max \
   --format json \
   "<prompt-from-template>" </dev/null 2>&1
 ```
 
-The default model is `llmgateway/deepseek-v4.1-flash-1017` (LLM Gateway, DevPass), dispatched as `llmgateway/deepseek-v4.1-flash-1017#max`. Confirm that `opencode models --standalone` lists the `llmgateway/` prefix of the model you pass to `-m` first. `opencode-go` stays a selectable provider, but it is not the default, and a typical install lists none, so that route needs its own login first (`opencode auth login opencode-go`) before `-m opencode-go/deepseek-v4.1-flash#max` resolves.
+The default model is `openscale/deepseek/deepseek-v4.1-flash` (the OpenScale plan), dispatched as `openscale/deepseek/deepseek-v4.1-flash#max`. Confirm that `opencode models --standalone` lists the `<provider>/` prefix of the model you pass to `-m` first. `opencode-go` stays a selectable provider, but it is not the default, and a typical install lists none, so that route needs its own login first (`opencode auth login opencode-go`) before `-m opencode-go/deepseek-v4.1-flash#max` resolves.
 
 ---
 
@@ -115,7 +115,7 @@ Success criteria:
 ```bash
 # OpenCode 2 (recommended, 2.3.2):
 cd "$REPO_ROOT" && opencode run --standalone \
-  -m llmgateway/deepseek-v4.1-flash-1017#max \
+  -m openscale/deepseek/deepseek-v4.1-flash#max \
   --format json \
   "<prompt-from-template>" </dev/null 2>&1
 ```
@@ -159,7 +159,7 @@ Memory Epilogue: include MEMORY_HANDBACK delimiters as in Template 1.
 ```bash
 # OpenCode 2 (recommended, 2.3.2):
 cd "$REPO_ROOT" && opencode run --standalone \
-  -m llmgateway/deepseek-v4.1-flash-1017#max \
+  -m openscale/deepseek/deepseek-v4.1-flash#max \
   --format json \
   "<prompt-from-template>" </dev/null 2>&1
 ```
@@ -176,7 +176,7 @@ Dispatch a task to a specific agent slug. See `../references/agent-delegation.md
 ```bash
 # OpenCode 2 (recommended, 2.3.2):
 cd /repo && opencode run --standalone \
-  -m llmgateway/deepseek-v4.1-flash-1017#max \
+  -m openscale/deepseek/deepseek-v4.1-flash#max \
   --agent orchestrate \
   --format json \
   "Use the <slug> subagent: <prompt>" </dev/null 2>&1
@@ -224,7 +224,7 @@ Context: Spec folder: <path> (pre-approved, skip Gate 3).
 ```bash
 # OpenCode 2 (recommended, 2.3.2):
 cd /repo && opencode run --standalone \
-  -m llmgateway/deepseek-v4.1-flash-1017#max \
+  -m openscale/deepseek/deepseek-v4.1-flash#max \
   --format json \
   "<prompt>" </dev/null 2>&1
 ```
@@ -282,7 +282,7 @@ Input: <input data path>
 ```bash
 # OpenCode 2 (recommended, 2.3.2):
 cd /repo && opencode run --standalone \
-  -m llmgateway/deepseek-v4.1-flash-1017#max \
+  -m openscale/deepseek/deepseek-v4.1-flash#max \
   --format json \
   "<prompt>" </dev/null 2>&1
 ```
@@ -314,7 +314,7 @@ Constraints:
 # OpenCode 2 (recommended, 2.3.2):
 for n in $(seq 1 8); do
   cd /repo && opencode run --standalone \
-    -m llmgateway/deepseek-v4.1-flash-1017#max \
+    -m openscale/deepseek/deepseek-v4.1-flash#max \
     --format json \
     "Worker $n: <prompt>" > "logs/worker-$n.log" 2>&1 </dev/null &
 done
@@ -348,7 +348,7 @@ Format: structured JSON event stream. Memory Epilogue at the end.
 ```bash
 # OpenCode 2 (recommended, 2.3.2):
 cd /repo && opencode run --standalone \
-  -m llmgateway/deepseek-v4.1-flash-1017#max \
+  -m openscale/deepseek/deepseek-v4.1-flash#max \
   --format json \
   "<prompt>" </dev/null 2>&1
 ```
@@ -374,7 +374,7 @@ Target: an implementation-ready plan that another agent can execute.
 ```bash
 # OpenCode 2 (recommended, 2.3.2):
 cd /repo && opencode run --standalone \
-  -m llmgateway/deepseek-v4.1-flash-1017#max \
+  -m openscale/deepseek/deepseek-v4.1-flash#max \
   --agent orchestrate \
   --format json \
   "Dispatch @ai-council: <prompt>" </dev/null 2>&1
@@ -399,7 +399,7 @@ Format: markdown.
 ```bash
 # OpenCode 2 (recommended, 2.3.2):
 cd /repo && opencode run --standalone \
-  -m llmgateway/deepseek-v4.1-flash-1017#max \
+  -m openscale/deepseek/deepseek-v4.1-flash#max \
   --agent markdown \
   --format json \
   "<prompt>" </dev/null 2>&1
@@ -586,7 +586,7 @@ Output:
 ```bash
 # OpenCode 2 (recommended, 2.3.2):
 cd "$REPO_ROOT" && opencode run --standalone \
-  -m llmgateway/deepseek-v4.1-flash-1017#max \
+  -m openscale/deepseek/deepseek-v4.1-flash#max \
   --format json \
   "<prompt-from-template>" </dev/null 2>&1
 ```

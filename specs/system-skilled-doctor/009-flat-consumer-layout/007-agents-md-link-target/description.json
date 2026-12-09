@@ -1,0 +1,20 @@
+{
+  "level": "1",
+  "specFolder": "system-skilled-doctor/009-flat-consumer-layout/007-agents-md-link-target",
+  "description": "Phase 7: agents-md-link-target",
+  "keywords": [
+    "phase",
+    "agents-md-link-target"
+  ],
+  "lastUpdated": "2026-12-09T12:22:24.897Z",
+  "specId": "007",
+  "folderSlug": "agents-md-link-target",
+  "parentChain": [
+    "system-skilled-doctor",
+    "009-flat-consumer-layout"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "09-12-26_13-22__fixed-agents-md-check-cjs-so-a-linked-runtime.md"
+  ]
+}

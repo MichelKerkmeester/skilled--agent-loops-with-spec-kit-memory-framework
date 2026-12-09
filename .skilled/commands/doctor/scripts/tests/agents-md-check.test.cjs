@@ -149,55 +149,6 @@ function writeManifest(t, patch) {
   return target;
 }
 
-// The router a fixture case reads, built from the rows the manifest ships so the case
-// stays a statement about the template and not a copy of it. A router whose trigger row
-// or index row is absent would make A11 report a missing row rather than the shape a
-// case plants, which is the one thing every router case below needs to keep apart.
-function routerRow(cells) {
-  return `| ${cells.join(' | ')} |`;
-}
-
-function completeRouter() {
-  const shipped = (manifest.derived && manifest.derived.repo_rules) || { trigger_rows: [], index_rows: [] };
-  return [
-    '# REPO RULES',
-    '',
-    '---',
-    '',
-    '## 1. HOW TO USE THIS',
-    '',
-    'Read the rule the action fires.',
-    '',
-    '---',
-    '',
-    '## 2. TRIGGER TABLE',
-    '',
-    routerRow(['You are about to…', 'Load', 'It settles']),
-    '|---|---|---|',
-    ...shipped.trigger_rows.map(routerRow),
-    '',
-    '---',
-    '',
-    '## 3. INDEX',
-    '',
-    routerRow(['Rule', 'Summary']),
-    '|---|---|',
-    ...shipped.index_rows.map(routerRow),
-    '',
-  ].join('\n');
-}
-
-// A checker stand-in that prints the one line A11 carries through. The cases below ask
-// what the row says about the document it read, and a stub keeps the answer from
-// depending on a rule corpus the fixture does not carry.
-function writeRouterChecker(t) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agents-md-check-router-tool-'));
-  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
-  const target = path.join(dir, 'check-repo-rules.cjs');
-  fs.writeFileSync(target, "console.log('[repo-rules-check] RESULT: PASSED (11/11 checks)');\n", 'utf8');
-  return target;
-}
-
 function treeDigest(dir) {
   const hash = crypto.createHash('sha256');
   for (const file of listFiles(dir).sort()) {
@@ -327,7 +278,7 @@ test('a block placed between shipped sections is reported by A7 with its positio
 
   const run = runJson(['--root', fixture.dir]);
   assert.equal(rowOf(run.report, 'A1').detail, 'adopted', 'every shipped section is still current');
-  assert.equal(rowOf(run.report, 'A2').detail, '44/44 matched', 'the sections below the block are shipped ones');
+  assert.equal(rowOf(run.report, 'A2').detail, `${manifest.sections.length}/${manifest.sections.length} matched`, 'the sections below the block are shipped ones');
   assert.equal(rowOf(run.report, 'A8').state, 'PASS', 'nothing below the block is unmarked content');
 
   const block = rowOf(run.report, 'A7');
@@ -566,6 +517,36 @@ test('a symlinked copy where the checklist expects no file is a finding', (t) =>
   assert.equal(codex.kind, 'symlink where none belongs');
 });
 
+// A link is judged by the file it reaches. A CLAUDE.md that links to another repository's
+// AGENTS.md carries the right file name, yet Claude loads that other document and never
+// this one.
+test('a CLAUDE.md link to another repository\'s AGENTS.md is a finding', (t) => {
+  const fixture = buildFixture(t, 'pure');
+  const other = path.join(path.dirname(fixture.dir), 'other');
+  fs.mkdirSync(other);
+  fs.writeFileSync(path.join(other, 'AGENTS.md'), '# Another repository\n', 'utf8');
+  fs.symlinkSync('../other/AGENTS.md', path.join(fixture.dir, 'CLAUDE.md'));
+
+  const report = buildReport({ root: fixture.dir });
+  const copies = report.rows.find((row) => row.id === 'A10');
+  const claude = copies.entries.find((entry) => entry.path === 'CLAUDE.md');
+  assert.equal(claude.state, 'FINDING', 'a link that reaches another document is not a pass');
+  assert.equal(claude.kind, 'symlink elsewhere');
+});
+
+// A dangling link loads nothing, so Claude has no route to the root document even though
+// the link text ends in AGENTS.md.
+test('a dangling CLAUDE.md link is a finding', (t) => {
+  const fixture = buildFixture(t, 'pure');
+  fs.symlinkSync('../nowhere/AGENTS.md', path.join(fixture.dir, 'CLAUDE.md'));
+
+  const report = buildReport({ root: fixture.dir });
+  const copies = report.rows.find((row) => row.id === 'A10');
+  const claude = copies.entries.find((entry) => entry.path === 'CLAUDE.md');
+  assert.equal(claude.state, 'FINDING', 'a link that reaches nothing is not a pass');
+  assert.equal(claude.kind, 'broken symlink');
+});
+
 // Claude Code reads only CLAUDE.md, so a tree without one leaves Claude with no route to
 // the root document. That is a missing route, not a copy that is wrong, so the row stays a
 // pass and the line still prints what Claude never loads.
@@ -738,39 +719,23 @@ test('this repository reports STATUS=OK and a pure install state', { skip: NOT_S
   assert.match(run.out, /^A1 install state: pure/m);
 });
 
-test('A11 embeds the repo-rules checker\'s own summary line instead of re-deriving it', () => {
+test('A11 passes when the retired router is absent', () => {
   const report = buildReport({ root: REPO_ROOT });
   const row = report.rows.find((entry) => entry.id === 'A11');
   assert.equal(row.state, 'PASS');
-  assert.match(row.detail, /\[repo-rules-check\] RESULT: PASSED \(\d+\/\d+ checks\)/);
+  assert.match(row.detail, /^no REPO RULES\.md, as shipped$/u);
 });
 
-// A table row of another width is a defect in the document a reader has to be sent to,
-// and the rule it names still arrives as a row. Dropping it above the row comparison
-// reports the one thing the document does not have, a missing row, and hides the reason.
-test('A11 reports a router row of the wrong width as malformed', (t) => {
+// A router left behind still tells a model to open it before every first write, and every
+// row in it names a rule that has moved, so its presence is the defect.
+test('A11 reports a surviving router as a finding that says to delete it', (t) => {
   const fixture = buildFixture(t, 'pure');
-  const router = completeRouter();
-  const rows = router.split('\n');
-  const at = rows.findIndex((line) => line.startsWith('| Add a file, module, class'));
-  assert.notEqual(at, -1, 'the shipped prevent-overengineering row is in the trigger table');
-  const cells = rows[at].replace(/^\|/u, '').replace(/\|$/u, '').split('|').map((cell) => cell.trim());
-  rows[at] = `| ${cells.slice(0, -1).join(' | ')} | a | b |`;
-  fs.writeFileSync(path.join(fixture.dir, 'REPO RULES.md'), rows.join('\n'), 'utf8');
+  fs.writeFileSync(path.join(fixture.dir, 'REPO RULES.md'), '# REPO RULES\n', 'utf8');
 
-  const report = buildReport({
-    root: fixture.dir,
-    tools: { repoRules: writeRouterChecker(t) },
-  });
-  const routerRow = report.rows.find((entry) => entry.id === 'A11');
-  assert.equal(routerRow.state, 'FINDING', `a malformed row is a finding: ${JSON.stringify(routerRow.lines)}`);
-  const malformed = routerRow.lines.find((line) => line.startsWith('malformed trigger row at line '));
-  assert.ok(malformed, `A11 names the malformed row: ${JSON.stringify(routerRow.lines)}`);
-  assert.match(malformed, new RegExp(`^malformed trigger row at line ${at + 1}: 4 cells where the header has 3$`, 'u'));
-  assert.ok(!routerRow.lines.some((line) => line.includes('missing trigger row for prevent-overengineering.md')),
-    'the row still names its rule, so it is not reported missing');
-  assert.match(routerRow.detail, /^0 shipped row\(s\) missing, 1 malformed row\(s\); /u,
-    'the detail says why the row is a finding when nothing is missing');
+  const report = buildReport({ root: fixture.dir });
+  const row = report.rows.find((entry) => entry.id === 'A11');
+  assert.equal(row.state, 'FINDING');
+  assert.ok(row.lines.some((line) => line.includes('delete it')), `A11 says to delete it: ${JSON.stringify(row.lines)}`);
 });
 
 test('A12 reports INFO outside the source repository and runs inside it', (t) => {

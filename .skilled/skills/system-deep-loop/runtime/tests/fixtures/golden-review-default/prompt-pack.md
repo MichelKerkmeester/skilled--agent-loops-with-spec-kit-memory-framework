@@ -46,6 +46,10 @@ correctness, security, traceability, maintainability
 Record each protocol you ran this iteration as one `traceabilityChecks.results[]` entry keyed `protocolId`. Record each core protocol at least once in the run, and when one does not apply to the target, record it with status `notApplicable` and `applicable: false`. Leave out protocols you did not run rather than recording them as `pending` or `deferred`. A result that raises an earlier `partial` to `pass` needs a file:line reference in `evidenceRefs`, or it stays `partial`.
 
 
+## ROUND RECORDS
+
+A packet doc's record of an earlier review round is history, not a requirement: a round number, a per-round finding count, a run note or a status line about a review that already ran. Do not file a finding against such a record, even when a later round has made it stale. Requirement text, acceptance conditions and completion claims stay in scope, so a changed acceptance condition or a false completion claim is still a finding.
+
 ## QUALITY GATES
 
 evidence, scope, coverage
@@ -55,6 +59,8 @@ evidence, scope, coverage
 `FAIL | CONDITIONAL | PASS`, PASS may set `hasAdvisories=true` when only P2 remain.
 
 Severity scale: `P0`, `P1`, `P2`, and nothing else -- no fourth tier is reserved. A `P3` or any other unlisted rating is not a tier: collapse it to the tier its impact matches (a `P3` becomes `P2`) and keep the original rating visible in the finding. An out-of-scale severity is unranked downstream, sorts below every P2, and cannot raise the verdict, so leaving it unconverted loses the finding.
+
+Documentation drift: descriptive drift is P2; drift in a documented step, an accepted contract or an expected value a real caller or reviewer acts on stays P1 (`sk-code-review` `references/review-core.md` §2 Documentation Drift).
 
 ### Iteration Final-Line Contract (MANDATORY)
 
