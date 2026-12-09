@@ -1,0 +1,3 @@
+I haven’t started the research or written files. The supplied `AGENTS.md` Gate 3 requires a folder choice before any write, and says interactive sessions must ask. The dispatched “never halt to ask” instruction doesn’t resolve that separate gate.
+
+Reply with `specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops` to choose **A) Existing** and continue.

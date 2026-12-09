@@ -1,0 +1,11 @@
+## Iteration 4 Complete
+
+Fix 4 is feasible with an adapted reaper. The runner should reap only after current-run synthesis, the matching review report and terminal gates are verified, then preserve its existing completion checks. **Verdict: ADAPT, confidence 0.86.**
+
+The findings and citations are in [iteration-004.md](/Users/michelkerkmeester/worktrees/public/549-system-skilled-bots-integration/specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/research/iterations/iteration-004.md). The delta is [iter-004.jsonl](/Users/michelkerkmeester/worktrees/public/549-system-skilled-bots-integration/specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/research/deltas/iter-004.jsonl), and progressive synthesis was updated in [research.md](/Users/michelkerkmeester/worktrees/public/549-system-skilled-bots-integration/specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/research/research.md).
+
+**Findings:** Four findings, new information ratio 0.63. The runner waits for child close; timeouts send SIGTERM and signal kills count as failures. Stall warnings alone do not prove completion. A validated reap can use the normal success path; a distinct runner status would need an explicit merge trust rule.
+
+**Verification:** The append gateway returned exit 0 with receipt sequence 12 and refreshed the state projection. The final check passed: four total iteration records, exactly one for iteration 4, four cited findings and valid delta records. The projection omits stable identity fields, so the check confirmed those on the gateway input. Initial verification probes assumed a different normalized shape; the corrected check passed. Tests were not run because this was research-only. Scoped status shows research packet files as untracked; nothing was staged.
+
+**Remaining:** Fix 5 and cross-cutting gaps are open. Next focus is the severity rule and whether deduplication and archive retention remain unresolved. No operator input is needed.

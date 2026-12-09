@@ -1,0 +1,21 @@
+## Iteration 3 Complete
+
+**Fix 3 verdict: ADAPT.** Add a bounded first-round search for sibling docs that describe changed screens or code. In later rounds, exclude volatile round records while keeping requirement-bearing content reviewable. The fan-out runner already passes the root scope to each lineage, so the scope change belongs in the workflow instructions and their documentation.
+
+The archive shows the user guide and terminal screen reference entered scope late, followed by stale-description findings. A first-round sweep could have surfaced those docs earlier, but the archive cannot prove the reviewers would have found the same issues. Excluding whole acceptance or summary files could hide real requirement changes. Duplicate findings and archive growth also remain unaddressed.
+
+- Findings: 4, with 1 fully new, 3 partially new and 0 redundant
+- New information ratio: 0.63
+- Questions answered: Fix 3
+- Questions remaining: Fix 4 and Fix 5
+- Recommended next focus: Fix 4, runner close, timeout and stall behavior
+
+**Artifacts and verification**
+
+- [Iteration narrative](/Users/michelkerkmeester/worktrees/public/549-system-skilled-bots-integration/specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/research/iterations/iteration-003.md)
+- [Delta](/Users/michelkerkmeester/worktrees/public/549-system-skilled-bots-integration/specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/research/deltas/iter-003.jsonl)
+- [Progressive synthesis](/Users/michelkerkme/worktrees/public/549-system-skilled-bots-integration/specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/research/research.md)
+- The gateway returned **exit 0**, receipt sequence 9, and the state projection shows iteration 3 exactly once. The payload retains all required identity fields.
+- Final artifact checks passed, including citation paths and line bounds. No tests ran. Packet-level strict validation remains for the five-iteration close-out.
+
+The iteration is complete; the packet remains at 3 of 5 iterations. Nothing is blocked on you.
