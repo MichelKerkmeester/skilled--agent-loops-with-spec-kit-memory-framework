@@ -1,34 +1,34 @@
 ---
-title: "Feature Specification: Phase 3: stable-finding-identity"
-description: "[YOUR_VALUE_HERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]"
+title: "Feature Specification: Stable finding identity across lineage rows"
+description: "The review merge groups rows that name one file with largely the same title into one identity and reports distinct active P0, P1 and P2 counts beside the raw ones."
 trigger_phrases:
   - "stable finding identity"
-  - "phase 3 stable finding identity"
+  - "distinct active p1 count"
+  - "finding identity grouping"
 importance_tier: "normal"
-contextType: "general"
+contextType: "implementation"
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: spec-core | v2.4 -->
-# Feature Specification: Phase 3: stable-finding-identity
+# Feature Specification: Stable finding identity across lineage rows
 
 <!-- SPECKIT_LEVEL: 2 -->
 ---
 
 <!-- ANCHOR:metadata -->
 ## 1. METADATA
-<!-- FILL: Fill every row: level, priority, status, date and branch. Use the real branch name. GOOD: Priority P1. Status Draft. Branch `feat/rotate-logs-keep`. WEAK: Priority TBD. Status maybe. -->
 
 | Field | Value |
 |-------|-------|
 | **Level** | 2 |
-| **Priority** | [YOUR_VALUE_HERE: P0/P1/P2] |
-| **Status** | Draft |
+| **Priority** | P1 |
+| **Status** | Complete |
 | **Created** | 2026-12-09 |
-| **Branch** | `scaffold/003-stable-finding-identity` |
+| **Branch** | `worktrees/666-bounded-re-review-build` |
 | **Parent Spec** | ../spec.md |
 | **Phase** | 3 of 9 |
 | **Predecessor** | 002-blocking-goal-loop-lint |
 | **Successor** | 004-bounded-re-review-mode |
-| **Handoff Criteria** | [To be defined during planning] |
+| **Handoff Criteria** | The merged registry carries distinct counts the bounded re-review mode can compare between generations |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -36,35 +36,42 @@ contextType: "general"
 <!-- ANCHOR:phase-context -->
 ## Phase Context
 
-This is **Phase 3** of the Build the bounded re-review fixes specification.
+This is **Phase 3** of the bounded re-review build.
 
-**Scope Boundary**: [To be defined during planning]
+**Scope Boundary**: A new identity helper and the review merge's output. The verdict and the raw counts do not change.
 
 **Dependencies**:
-- [To be defined during planning]
+- Research section 12A item 1 and section 6's stall-rule risk
 
 **Deliverables**:
-- [To be defined during planning]
+- `finding-identity.cjs`
+- Distinct counts and identities in the merged review registry and the merge's stdout
 <!-- /ANCHOR:phase-context -->
 
 ---
 
 <!-- ANCHOR:problem -->
 ## 2. PROBLEM & PURPOSE
-<!-- FILL: State the problem in two sentences: what breaks, and for whom. GOOD: The rotate-logs script never deletes old archives, so a host that copies `logs/archive` fills its disk. WEAK: The script has issues with output. -->
 
 ### Problem Statement
-[YOUR_VALUE_HERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]
+Each lineage mints its own finding ids, and the merge keys findings by those ids, so one defect four lineages filed appears as four active rows. Round 14 of the audited run reported 11 active P1 rows; four were one AC-003 finding with four ids and four wordings of its title. A stall rule that compares raw P1 counts between rounds would read those repeats as no progress.
 
 ### Purpose
-[YOUR_VALUE_HERE: One-sentence outcome statement. What does success look like?]
+A caller can compare the number of distinct active findings between review rounds, so repeated rows stop reading as lack of progress.
 <!-- /ANCHOR:problem -->
 
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
-<!-- FILL: Run the command this change affects and paste the command and its verbatim output. Quote every number the spec states about current behavior from this block. Write `N/A:` and a reason when no command applies. GOOD: `bash scripts/rotate-logs.sh` with 10 archives, then `ls logs/archive | wc -l` prints 10. WEAK: The script deletes old logs. -->
 ```text
-[YOUR_VALUE_HERE: command and its verbatim output]
+$ node measure-identity.cjs (raw merged counts from each archived registry, before this change)
+20261208T155338Z raw P0/P1 0/11
+20261208T212315Z raw P0/P1 0/5
+20261209T030819Z raw P0/P1 0/4
+Round 14 (20261208T155338Z) P1 rows on acceptance-criteria.md:
+  R3-P1-001--022506c9e0b2 AC-003 certifies a 167-scenario validator run where the package holds 170
+  R14-P1-002              AC-003 certifies a 167-scenario validator run while the package holds 170
+  V2-P1-002               AC-003 certifies a 167-scenario validator run while the package holds 170 leaves
+  R14-P1-001--d212799c7e8c AC-003 certifies a 167-scenario validator run while the package holds 170 scenarios
 ```
 <!-- /ANCHOR:measured-behavior -->
 
@@ -72,42 +79,49 @@ This is **Phase 3** of the Build the bounded re-review fixes specification.
 
 <!-- ANCHOR:scope -->
 ## 3. SCOPE
-<!-- FILL: List three to five things this change does, each starting with a verb. Before you list a new file, module, option, layer or dependency, name what fails today without it, or drop it. GOOD: Add a `--keep <n>` option that deletes all but the newest n archives in `logs/archive/`. WEAK: Update the script and docs. -->
 
 ### In Scope
-- [YOUR_VALUE_HERE: Deliverable 1]
-- [YOUR_VALUE_HERE: Deliverable 2]
-- [YOUR_VALUE_HERE: Deliverable 3]
+- `finding-identity.cjs`: path normalization, title tokens, grouping by file and title overlap, distinct counts
+- `distinctActiveP0`, `distinctActiveP1`, `distinctActiveP2` and `findingIdentities` in the merged review registry
+- `distinct_active_p0` and `distinct_active_p1` in the merge's stdout summary
+- Tests, the lib and test README rows and the fan-out feature-catalog paragraph
 
 ### Out of Scope
-- [YOUR_VALUE_HERE: Excluded item 1] - [YOUR_VALUE_HERE: why]
-- [YOUR_VALUE_HERE: Excluded item 2] - [YOUR_VALUE_HERE: why]
+- Changing the verdict: it keeps reading raw rows, because collapsing rows could only lower a count the strongest-restriction rule relies on
+- Turning on the existing near-duplicate merge option: it keys on body text, which differs between lineages for one finding, so it would not have joined the round 14 rows
+- Cross-generation matching of identities: the bounded re-review mode needs distinct counts per generation, not a join between them
 
 ### Files to Change
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| [YOUR_VALUE_HERE: path/to/file.js] | [YOUR_VALUE_HERE: Modify/Create/Delete] | [YOUR_VALUE_HERE: Brief description] |
+| `.skilled/skills/system-deep-loop/runtime/lib/deep-loop/finding-identity.cjs` | Create | Identity grouping and distinct counts |
+| `.skilled/skills/system-deep-loop/runtime/scripts/fanout-merge.cjs` | Modify | Report distinct counts and identities |
+| `.skilled/skills/system-deep-loop/runtime/tests/unit/finding-identity.vitest.ts` | Create | Grouping cases |
+| `.skilled/skills/system-deep-loop/runtime/tests/unit/fanout-merge.vitest.ts` | Modify | Merge-level distinct count case |
+| `.skilled/skills/system-deep-loop/runtime/lib/deep-loop/README.md`, `.skilled/skills/system-deep-loop/runtime/tests/unit/README.md` | Modify | Rows for the new module and test |
+| `.skilled/skills/system-deep-loop/deep-review/feature-catalog/loop-lifecycle/fanout-dispatch.md` | Modify | Describe the distinct counts |
 <!-- /ANCHOR:scope -->
 
 ---
 
 <!-- ANCHOR:requirements -->
 ## 4. REQUIREMENTS
-<!-- FILL: Write one testable requirement per row. Name the exact command or output. GOOD: With 10 archives, `bash scripts/rotate-logs.sh --keep 3` exits 0 and `ls logs/archive | wc -l` prints 3. WEAK: The option should work well. -->
 REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes the highest REQ id plus one. validate.sh does not link ids between files.
 
 ### P0 - Blockers (MUST complete)
 
 | ID | Requirement |
 |----|-------------|
-| REQ-001 | [YOUR_VALUE_HERE: Requirement description] |
+| REQ-001 | Rows on the same normalized file whose title content words overlap at 0.5 or more share one identity, transitively, and rows on different files never do. |
+| REQ-002 | The merged review registry reports distinct active counts per severity beside the unchanged raw counts and verdict. |
 
 ### P1 - Required (complete OR user-approved deferral)
 
 | ID | Requirement |
 |----|-------------|
-| REQ-002 | [YOUR_VALUE_HERE: Requirement description] |
+| REQ-003 | An identity's key does not depend on row order, and an identity takes the highest severity of its rows. |
+| REQ-004 | Untitled rows never join, so a missing title cannot collapse distinct findings. |
 
 > Acceptance criteria for these requirements live in `acceptance-criteria.md`,
 > which is the document that decides whether this packet may close.
@@ -117,81 +131,67 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 <!-- ANCHOR:success-criteria -->
 ## 5. SUCCESS CRITERIA
-<!-- FILL: Write one measurable outcome per line. A command can prove it. GOOD: With 10 archives in `logs/archive`, `bash scripts/rotate-logs.sh --keep 3` leaves 3. WEAK: The feature is successful. -->
 
-- **SC-001**: [YOUR_VALUE_HERE: Primary measurable outcome]
-- **SC-002**: [YOUR_VALUE_HERE: Secondary measurable outcome]
+- **SC-001**: Round 14's four AC-003 rows count as one distinct P1.
+- **SC-002**: No archived round groups two distinct defects, checked by listing every multi-row group.
 <!-- /ANCHOR:success-criteria -->
 
 ---
 
 <!-- ANCHOR:risks -->
 ## 6. RISKS & DEPENDENCIES
-<!-- FILL: Name one dependency and one risk. Give each a concrete mitigation. GOOD: A script that reads `--keep` with no value could delete every archive. Mitigation: reject a missing value with exit 2 and test it. WEAK: There may be some risk. -->
 
 | Type | Item | Impact | Mitigation |
 |------|------|--------|------------|
-| Dependency | [YOUR_VALUE_HERE: System/API] | [YOUR_VALUE_HERE: What if blocked] | [YOUR_VALUE_HERE: Fallback plan] |
-| Risk | [YOUR_VALUE_HERE: Risk description] | [YOUR_VALUE_HERE: High/Med/Low] | [YOUR_VALUE_HERE: Mitigation strategy] |
+| Risk | A rewording that shares under half its words stays a separate identity | Low | Distinct is never above raw, so the miss only keeps the count as high as before |
+| Risk | Two distinct defects on one file with similar titles join | Med | Every multi-row group in 26 archived rounds was read by hand; none joined distinct defects |
+| Dependency | Lineage findings carry `file` and `title` | Low | Rows without a title never join |
 <!-- /ANCHOR:risks -->
-
----
-
 
 ---
 
 <!-- ANCHOR:nfr -->
 ## L2: NON-FUNCTIONAL REQUIREMENTS
-<!-- FILL: Name one measurable limit per line. Write `N/A` and one reason when the packet runs no service, or delete the whole section. GOOD: The option adds under 5 ms to a run. WEAK: Performance is good. -->
 <!-- /ANCHOR:nfr -->
 
 ### Performance
-- **NFR-P01**: [YOUR_VALUE_HERE: Response time target - e.g., <200ms p95]
-- **NFR-P02**: [YOUR_VALUE_HERE: Throughput target - e.g., 100 req/sec]
+- **NFR-P01**: Pairwise grouping over a round's active rows: 52 rows at most in the archive, well under a millisecond scale concern.
 
 ### Security
-- **NFR-S01**: [YOUR_VALUE_HERE: Auth requirement - e.g., JWT tokens required]
-- **NFR-S02**: [YOUR_VALUE_HERE: Data protection - e.g., TLS + encrypted at rest]
+- **NFR-S01**: No new file write outside the review packet the run already owns.
 
 ### Reliability
-- **NFR-R01**: [YOUR_VALUE_HERE: Uptime target - e.g., 99.9%]
-- **NFR-R02**: [YOUR_VALUE_HERE: Error rate - e.g., <1%]
+- **NFR-R01**: Deterministic: the same inputs give the same output and order.
 
 ---
 
 <!-- ANCHOR:edge-cases -->
 ## L2: EDGE CASES
-<!-- FILL: Name the empty input, the maximum input and the failure path. One line each. Write `N/A` with one reason, or delete the whole section. GOOD: Empty input: an empty `logs/archive/` deletes nothing and exits 0. Maximum: `--keep 3` over 10,000 archives keeps the newest 3. Failure path: a missing `--keep` value exits 2 with usage. WEAK: Handle edge cases. -->
 
-- Empty input: [YOUR_VALUE_HERE: How system handles]
-- Maximum input: [YOUR_VALUE_HERE: Limit and behavior]
-- Failure path: [YOUR_VALUE_HERE: Exit code and message]
+- Empty input: no rows gives zero counts and no identities.
+- Untitled rows: each stays its own identity.
+- Path spellings: `./a\\b.md:12` and `a/b.md` normalize to the same path.
 <!-- /ANCHOR:edge-cases -->
 
 ---
 
 <!-- ANCHOR:complexity -->
 ## L2: COMPLEXITY ASSESSMENT
-<!-- FILL: Score each row with the number the change earns. The total must match the level. Write `N/A` with one reason, or delete the whole section. GOOD: Scope 6/25: one option in `scripts/rotate-logs.sh`. Total 18/100. WEAK: Complexity is medium. -->
 
 | Dimension | Score | Notes |
 |-----------|-------|-------|
-| Scope | [YOUR_VALUE_HERE: /25] | [YOUR_VALUE_HERE: Files, LOC, systems] |
-| Risk | [YOUR_VALUE_HERE: /25] | [YOUR_VALUE_HERE: Auth, API, breaking changes] |
-| Research | [YOUR_VALUE_HERE: /20] | [YOUR_VALUE_HERE: Investigation needs] |
-| **Total** | **[YOUR_VALUE_HERE: /70]** | **Level 2** |
+| Scope | 6/25 | One new module, one call site, tests and three doc rows |
+| Risk | 6/25 | Additive registry fields; the verdict is untouched |
+| Research | 8/20 | Threshold measured on 26 archived rounds |
+| **Total** | **20/70** | **Level 2** |
 <!-- /ANCHOR:complexity -->
 
 ---
 
 <!-- ANCHOR:questions -->
 ## 10. OPEN QUESTIONS
-<!-- FILL: Write each open question as one line. Write `None` when nothing blocks. GOOD: Does a missing `--keep` value delete every archive? Decision: no, a missing value exits 2. WEAK: Edge cases are unclear. -->
 
-- [YOUR_VALUE_HERE: Question 1 requiring clarification]
-- [YOUR_VALUE_HERE: Question 2 requiring clarification]
+- None open. The overlap threshold of 0.5 was measured on the archive.
 <!-- /ANCHOR:questions -->
 
 ---
-
-

@@ -132,16 +132,16 @@
     ],
     "causal_summary": "A `/deep:review` remediation loop on the chat UX packet ran 25 rounds without reaching 0 active P0 and 0 active P1",
     "created_at": "2026-12-09T13:34:14Z",
-    "last_save_at": "2026-12-09T13:51:10.084Z",
+    "last_save_at": "2026-12-09T14:08:27.748Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md"
     ],
-    "source_fingerprint": "sha256:6589eec14a3571049a293ea698d76af511c09b8dfbe9876dc89024cee70add3d",
+    "source_fingerprint": "sha256:e09786423c3e27315442e3a68c15ec9cd2be7999f0d3cde11e952e215071adc5",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "b53e1b0847ee9f47d90857b489ca460a10d18a636e378fb78a8e20c34ab41941"
+      "spec.md": "a445f5e235454602f198a734996b6105cc1eefbb3d3519704c30bb43daa45376"
     },
     "last_active_at": null
   }

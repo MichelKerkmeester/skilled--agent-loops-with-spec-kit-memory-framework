@@ -7,7 +7,7 @@ trigger_phrases:
   - "step_fanout_spawn"
   - "strongest-restriction verdict"
   - "multi-executor review"
-version: 1.11.9.0
+version: 1.11.10.0
 ---
 
 # Fan-out loop dispatch
@@ -42,6 +42,13 @@ complete, control jumps directly to `phase_synthesis`, skipping `phase_init` and
 lineage → `mergedVerdict=FAIL`. The step includes `bind_from_output: {p0_count: active_p0,
 p1_count: active_p1, p2_count: active_p2}` so `step_derive_verdict` uses the merged counts
 from the consolidated registry — not an empty single-executor state log.
+
+The merged registry also carries `distinctActiveP0`, `distinctActiveP1`, `distinctActiveP2` and
+`findingIdentities`, and the merge's stdout carries `distinct_active_p0` and `distinct_active_p1`.
+Each lineage mints its own finding ids, so one defect filed by four lineages is four rows. An
+identity groups rows that name the same file with titles sharing at least half their content
+words (`runtime/lib/deep-loop/finding-identity.cjs`). The verdict still reads the raw counts.
+The distinct counts are what a round-over-round progress check compares.
 
 ### Why This Matters
 
