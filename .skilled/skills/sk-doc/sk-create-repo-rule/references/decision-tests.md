@@ -9,7 +9,7 @@ trigger_phrases:
   - "where does this content belong"
 importance_tier: important
 contextType: reference
-version: 1.1.3.0
+version: 1.1.4.0
 ---
 
 # Decision Tests: May This Rule Exist?
@@ -52,8 +52,10 @@ rule can be correct, well-written, and still belong somewhere else entirely.
 1. Must it bind as a hard blocker or a gate, whatever else is in context? **Yes** → it
    belongs in `AGENTS.md`. Refuse the rule.
 2. Does it govern a specific action, such as a commit, a debugging loop, a dispatch or an
-   edit to a skill hub? **Yes** → it belongs in the references of the skill that owns that action,
-   where it loads with that skill. Refuse the rule.
+   edit to a skill hub? **Yes** → it belongs in the references of the skill that owns that
+   action, added to that skill's `ROUTER.md` load set for the intent that fires it and to
+   its `SKILL.md` references list. A reference no router loads is reachable only by a
+   link. Refuse the rule.
 3. Does it govern how a reply reads, what a turn hands back, or how a reply reports what
    it does not know? **Yes** → continue to test 2.
 
@@ -150,7 +152,7 @@ Refusing is not the end of the decision. Every refusal routes somewhere:
 | Refused by | Belongs in |
 |------------|-----------|
 | Test 1, hard blocker | `AGENTS.md`, as a compressed row |
-| Test 1, action rule | The references of the skill that owns the action |
+| Test 1, action rule | The references of the skill that owns the action, added to that skill's `ROUTER.md` load set and its `SKILL.md` references list |
 | Test 2, routing | `AGENTS.md` §2, or the skill its router resolves |
 | Test 3 part 1, single row | A section, not a file |
 | Test 3 part 2, has a home | A new section inside the rule that already owns it |

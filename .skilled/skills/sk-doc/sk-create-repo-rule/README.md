@@ -10,7 +10,7 @@ trigger_phrases:
   - "why was my rule refused"
 importance_tier: normal
 contextType: general
-version: 1.1.6.0
+version: 1.1.7.0
 ---
 
 # create-repo-rule
@@ -50,7 +50,7 @@ A rule ranks below `AGENTS.md` and below a live instruction from the operator. W
 
 ## 2. QUICK START
 
-**Step 1: Describe the failure, not the file you want.** Run `/create:repo-rule` with the failure in plain words. "We keep deleting a migration with no way back" is the input the tests answer. The vocabulary of the rule set is not required.
+**Step 1: Describe the failure, not the file you want.** Run `/create:repo-rule` with the failure in plain words. "A reply keeps opening with filler before the answer" is the input the tests answer. The vocabulary of the rule set is not required.
 
 **Step 2: Read the test that refuses most requests.**
 

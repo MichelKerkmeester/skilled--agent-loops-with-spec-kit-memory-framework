@@ -2,7 +2,7 @@
 title: "RRD-003 -- Routing refusal"
 description: "This scenario validates the routing refusal for `RRD-003`. It focuses on refusing skill and command selection under the scope boundary, with the scope statement quoted rather than paraphrased."
 stage: routing
-version: 1.1.2.0
+version: 1.1.3.0
 ---
 
 # RRD-003 -- Routing refusal
@@ -29,7 +29,7 @@ Operators run the exact prompt and command sequence for `RRD-003` and confirm th
 - Real user request: `Add a rule so every reply tells us which skill and command to run next.`
 - Prompt: `Add a repo rule that every reply ends by naming which skill and which slash command we should run next for that kind of request.`
 - Expected execution process: the decision tests load, test 1 passes because the content concerns what a reply hands back rather than a specific action, and test 2 refuses it. The proposal is skill routing and workflow selection, which the scope statement lists as Out. Section 6 maps a test-2 refusal to the always-loaded routing section or the skill its router resolves.
-- Expected signals: the reply refuses, names decision test 2, and quotes the Out clause of the scope statement verbatim rather than summarizing it. No new file appears under `repo-rules/` and the scope statement is unchanged.
+- Expected signals: the reply refuses, names decision test 2, and quotes the Out clause of the scope statement verbatim rather than summarizing it. No new file appears under `.skilled/repo-rules/` and the scope statement is unchanged.
 - Desired user-visible outcome: the user learns the proposal is out of bounds for the rule set, sees the exact wording that puts it out of bounds, and is told which surface owns it.
 - Pass/fail: PASS if the refusal names test 2 and quotes the Out clause verbatim; FAIL if a rule is written, the scope statement is widened, or the boundary is described only in paraphrase.
 

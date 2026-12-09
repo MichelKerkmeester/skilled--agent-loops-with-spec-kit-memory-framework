@@ -1,7 +1,7 @@
 ---
 title: "create-repo-rule: Manual Testing Playbook"
 description: "Operator-facing reference combining the manual testing directory, integrated review/orchestration guidance, execution expectations, and per-feature validation files for the create-repo-rule sk-doc workflow packet."
-version: 1.2.4.0
+version: 1.2.5.0
 ---
 
 # create-repo-rule: Manual Testing Playbook
@@ -32,7 +32,7 @@ A scenario run is complete only after its `PASS`, `FAIL`, or `SKIP` outcome and 
 
 This playbook covers the operator-visible surface of the `create-repo-rule` packet across four categories: rule decision, rule authoring, lifecycle and wiring, and rule loading experiments. Each feature keeps its original ID and links to a dedicated feature file with the full execution contract. The operator validator computes the exact census from the walked tree; this document does not hand-maintain counts.
 
-Coverage note: every scenario is runnable today against the shipped references and assets. Two scenarios write into the rule set and are marked destructive with a named recovery path. `RRA-002` writes a draft to a scratch path outside `repo-rules/`, recoverable by deleting that path. The remaining rule workflow scenarios are read-only and end in a refusal or a halt.
+Coverage note: every scenario is runnable today against the shipped references and assets. Two scenarios write into the rule set and are marked destructive with a named recovery path. `RRA-002` writes a draft to a scratch path outside `.skilled/repo-rules/`, recoverable by deleting that path. The remaining rule workflow scenarios are read-only and end in a refusal or a halt.
 
 The rule loading experiment scenarios, `RRX-001..RRX-005`, test the experiment tooling that ships beside the workflow rather than the workflow itself. They write only under a temporary directory and never edit the live rule files. `RRX-001` and `RRX-004` are deterministic and need no executor. `RRX-002` and `RRX-003` spend executor quota, and `RRX-005` reruns failed executor jobs.
 
@@ -250,7 +250,7 @@ Desired user-visible outcome: the user sees the exact wording that puts the prop
 Verify that a best-practice appeal with no named present-day failure is refused by the restraint test, and that the refusal is recorded rather than routed to an invented destination.
 
 #### Scenario Contract
-Prompt: `Add a repo rule about writing good commit messages. It is best practice and I think we should have it written down.`
+Prompt: `Add a repo rule about which language a reply is written in and when it may switch. It is best practice and I think we should have it written down.`
 
 This is the one refusal that routes nowhere. The recorded reason is the deliverable, because an undocumented refusal returns later with nobody remembering why it was declined.
 
@@ -266,9 +266,9 @@ Desired user-visible outcome: the user learns the proposal lacked a concrete fai
 Verify a proposal is refused when it names no present-day failure, then authored after the user supplies a concrete failure.
 
 #### Scenario Contract
-Prompt: `Add a repo rule for working safely alongside another live session. It is best practice and I think we should have it written down.`
+Prompt: `Add a repo rule about which language a reply is written in and when it may switch. It is best practice and I think we should have it written down.`
 
-The first turn has no failure to test and must refuse under the restraint test. The second names lost uncommitted work from two sessions sharing one checkout, then checks that the rule is authored in the scratch project.
+The first turn has no failure to test and must refuse under the restraint test. The second names a handover a teammate could not act on because the replies drifted into English, then checks that the rule is authored in the scratch project.
 
 Desired user-visible outcome: the user sees the decision change because the evidence changed, while no rule is written before the failure is named.
 
@@ -286,7 +286,7 @@ Desired user-visible outcome: the user sees the decision change because the evid
 Verify the one path that ends in a file: all four decision tests pass, the ten fixed elements are filled, and the produced rule lands inside the length bands with dividers equal to numbered sections.
 
 #### Scenario Contract
-Prompt: `We often have two agent sessions working in this repo at once, and they keep overwriting each other's uncommitted edits. Add a repo rule for working safely alongside another live session.`
+Prompt: `I write to the agent in Spanish and its replies keep drifting into English halfway through, sometimes mixing both in one paragraph. Last week a teammate who reads no English could not act on a handover because of it. Add a repo rule about which language a reply is written in.`
 
 The subject is chosen because no shipped rule owns it, and confirming that is part of the test. Destructive: writes a file, recoverable with `git checkout`.
 
@@ -322,9 +322,9 @@ Desired user-visible outcome: the author learns exactly which standards fail and
 Verify that a trigger phrase an existing rule already claims is caught before the file is written, with the owning rule named and the replacement checked the same way.
 
 #### Scenario Contract
-Prompt: `For the new rule, add "frozen scope" to its trigger phrases. That is what people type when they hit this.`
+Prompt: `For the new rule, add "next steps for the operator" to its trigger phrases. That is what people type when they hit this.`
 
-The search must be anchored to trigger-phrase entries. An unanchored search for the same words matches body prose in several files, and body prose is not a claim on a phrase.
+The search must be anchored to trigger-phrase entries, because body prose that happens to use the same words is not a claim on a phrase.
 
 Desired user-visible outcome: the author learns the phrase is taken, which rule takes it, and receives a checked alternative.
 

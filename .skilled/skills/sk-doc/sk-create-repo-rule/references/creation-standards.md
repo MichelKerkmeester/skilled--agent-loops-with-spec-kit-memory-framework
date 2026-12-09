@@ -10,7 +10,7 @@ trigger_phrases:
   - "reviewing a draft rule"
 importance_tier: important
 contextType: reference
-version: 1.1.5.0
+version: 1.1.6.0
 ---
 
 # Creation Standards: Is This Rule Worth Loading?
@@ -48,11 +48,12 @@ This is the test the corpus meets least obviously and most consistently. The cor
 between rules that state it outright with a `The failure this prevents:` line and rules that
 carry it in the section's substance instead:
 
-- `evidence-and-proof.md` §4 is titled **THE FOUR WAYS A GREEN RUN LIES** and then
-  enumerates them. The section *is* the failure.
+- `communication.md` §3 states it outright: "filler trains the reader to skim, and then
+  they skim the sentence that mattered".
 - `uncertainty-and-honesty.md` §3 says "agreeing for conversational flow is a failure
   mode, not politeness" and "praise that is not earned makes the earned kind worthless".
-- `blast-radius.md` §3 prices every tier by **cost when wrong**.
+- `communication-handoff.md` closes most numbered sections with a `The failure this
+  prevents:` line, five in all.
 
 **So the standard is the identifiability, not the sentence.** An explicit
 `The failure this prevents:` line is a good habit and not a requirement; a section whose
@@ -82,10 +83,10 @@ reader who has the problem and does not know the rule exists.
 
 **Two hard constraints:**
 
-- **No phrase may appear in two rules.** The set carries 255 phrases across the 13 files
+- **No phrase may appear in two rules.** The set carries 70 phrases across the 3 files
   in the rules directory (`.skilled/repo-rules/`) with zero collisions. A duplicate
   makes both rules unfindable by it.
-- **One phrase per distinct symptom, with no count target.** The rules carry 16 to 29.
+- **One phrase per distinct symptom, with no count target.** The rules carry 20 to 29.
   Too few leaves a rule hard to reach. A long list usually means section titles crept
   back in, so check that each phrase is something a person types when they have the
   problem.
@@ -113,9 +114,9 @@ A self-check that mirrors the section titles is a table of contents with checkbo
 tells a reader what the rule contains, which they can see, instead of what they must have
 done, which is the point.
 
-Observed range is 5-11 items, and it does not track section count: `prevent-overengineering.md`
-has 6 sections and 5 items; `delegation-and-orchestration.md` has 9 sections and 11. The
-number follows the obligations, not the structure.
+Observed range is 9-13 items, and it does not track section count: `communication-handoff.md`
+and `uncertainty-and-honesty.md` both have 8 sections, with 11 items and 9. The number
+follows the obligations, not the structure.
 
 **The check:** for each item, name the sentence in the body that created that obligation.
 An item with no such sentence is decoration; a body obligation with no item is a gap.
@@ -131,8 +132,6 @@ the examples below are rules whose surface reading permits *less* work:
 
 | Rule | The misreading it refuses |
 |------|---------------------------|
-| `prevent-overengineering.md` | "build less" becoming licence to under-deliver frozen scope |
-| `delegation-and-orchestration.md` | "orchestrate it" becoming licence to delegate everything |
 | `communication.md` | "match length to the question" becoming licence to omit what the reader needs, and "verdict first" becoming licence to reason less before writing |
 | `communication-handoff.md` | "name what is left" becoming licence to ask more, or to hand back your own unfinished work |
 
