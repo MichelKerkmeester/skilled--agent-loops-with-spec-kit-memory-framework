@@ -8,15 +8,15 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes"
-    last_updated_at: "2026-12-09T18:59:39Z"
+    last_updated_at: "2026-12-09T20:37:02Z"
     last_updated_by: "generate-context"
-    recent_action: "Fixed round 27 findings and started review round 28"
-    next_safe_action: "Run synthesis for round 28 when its lineages finish"
+    recent_action: "Fixed round 28 findings and recorded the round"
+    next_safe_action: "Run the push of the open items fixes to main"
     packet_purpose: "Purpose: The crate's comments and docs, the playbook and every published picture show the screen the code draws today."
     blockers: []
     key_files:
-      - "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/implementation-summary.md"
-      - "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/goal.md"
+      - "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/acceptance-criteria.md"
+      - "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/plan.md"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "1632a4b0-e191-4b19-85e3-f92598c89261"
@@ -25,10 +25,10 @@ _memory:
       runtime: "claude"
       sessionId: "ad01e5b5-c3a4-499d-9ac1-753116c08cdb"
       workspace: "/Users/michelkerkmeester/worktrees/public/661-openbot-chat-ux-redesign"
-      savedAt: "2026-12-09T18:59:39Z"
+      savedAt: "2026-12-09T20:37:02Z"
       locatorKind: "transcript_path"
       version: 1
-    completion_pct: 90
+    completion_pct: 95
     open_questions: []
     answered_questions: []
 ---
@@ -372,6 +372,15 @@ The round reviewed only round twenty-six's fixes and the question it left open, 
 | The goal's closure criterion and D5 would accept round twenty-five's 0/0 although its scope gate failed (ocgo-4) | Fixed: the goal is amended so a round closes the phase only with 0 active P0, 0 active P1 and no required gate failed, the ground Q191 refused round twenty-five on |
 | The round-twenty-five and round-twenty-six sections and Q191 misstate how many of vibe-3's passes were flagged (vibe-3, ocgo-2) | Fixed during the round, checked against the archives: round twenty-five flagged passes 1 to 5 of vibe-3's nine and round twenty-six all seven of its seven, as both sections and Q191 now say |
 | The round-twenty-six section names the wrong frontier questions as exhausted (ocgo-3, vibe-2, vibe-3) | Fixed during the round, checked against the archive: F-1-005, the root page's terminal-screen section other than BOT-190 to BOT-194, is the round's one exhausted question and the other six were answered, as the section now says |
+
+### Deep review round twenty-eight: 0 P0, 8 P1, the last round
+
+Round twenty-eight ran through `/deep:review` with `--restart` as generation 28, the first generation of a bounded re-review chain, on the same seven lineages, from 19:29 to 21:00 local time, 48 iterations in all. All seven succeeded and the runner exited 0. `fanout-merge.cjs` merged them: 0 P0, 8 P1 and 0 P2, merged verdict `FAIL` with the coverage and evidence gates failed (evidence in vibe-1 and vibe-2 on uncited findings, coverage in vibe-2). F-1-003 and F-1-004, the root BOT-190 to BOT-194 cells, closed as `exhausted` with the reason `stuck`, and ocgo-2 and ocgo-3 count as untrusted for unexamined passes. Under Q192 this was the last round, so its findings went to the operator, who chose to fix them and merge with AC-006 still `Unmet`.
+
+| P1 finding | Outcome |
+|------------|---------|
+| AC-006's Then clause and the closing note close the phase on 0 active P0 and 0 active P1 alone, without the no-failed-gate condition goal D5 and Q191 require (six lineages) | Fixed: both now ask for 0 active P0 and 0 active P1 with no required gate failed, and T009 and CHK-023 say the same |
+| `plan.md`'s Definition of Done and its review row state the same rule without the gate half (ocgo-3, vibe-3) | Fixed: both now add no failed required gate |
 
 ### Terminal screenshots retaken
 

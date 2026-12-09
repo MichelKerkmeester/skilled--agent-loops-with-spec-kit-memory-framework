@@ -45,7 +45,7 @@ The comment, the screens README and the playbook cells change to match the code 
 
 - [ ] All acceptance criteria met
 - [x] `cargo test --release` passes and `write-frames.sh` exits 0 with no `still failing:` line
-- [ ] A deep review round reports no open P0 or P1
+- [ ] A deep review round reports no open P0 or P1 and no failed required gate
 <!-- /ANCHOR:quality-gates -->
 
 ---
@@ -85,7 +85,7 @@ Follow the ordered tasks in `tasks.md`. Setup measures the open items, Implement
 | Unit | The gallery option, both halves | `cargo test --release --test gallery` |
 | Integration | The crate suites and the frame documents | `cargo test --release`, `write-frames.sh` |
 | Manual | Retaken pictures read as images | The Read tool on the PNGs |
-| Review | The whole change | `/deep:review` fan-out, expansive frontier, repeated rounds until one reports 0 P0 and 0 P1 |
+| Review | The whole change | `/deep:review` fan-out, expansive frontier, repeated rounds until one reports 0 P0 and 0 P1 with no required gate failed |
 <!-- /ANCHOR:testing -->
 
 ---

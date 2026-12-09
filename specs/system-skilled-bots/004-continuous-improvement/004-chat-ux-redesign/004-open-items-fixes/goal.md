@@ -82,6 +82,7 @@ and findings belong here.
 | Gallery icons and shot 108 | Done | `components/index.md` and `terminal-screen/index.md` record the redrawn pictures, and shot 108 draws its emoji and CJK text with no empty box |
 | Round twenty-seven fixes | Done | 11 P1 come to six defects; REQ-006 and the fix paragraph now carry the two-minute tolerance; D5 and the review criterion now also require no failed required gate, the ground Q191 refused round twenty-five's 0/0 on (its scope gate failed); the other four were fixed while the round ran |
 | Review round twenty-eight | In progress | /deep:review --restart, generation 28, seven DeepSeek lineages; operator answers saved to decision-record.md |
+| Review round twenty-eight | Done, not clean | FAIL: 0 P0, 8 P1 (two defects: AC-006 and plan.md lacked the failed-gate condition), coverage and evidence gates failed; on the operator's answer both were fixed and the phase merges with AC-006 Unmet and the BOT-190 to BOT-194 root cells uncovered |
 
 ### Deviations and findings
 
