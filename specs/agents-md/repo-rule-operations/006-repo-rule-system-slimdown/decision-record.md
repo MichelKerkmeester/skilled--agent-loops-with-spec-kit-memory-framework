@@ -40,6 +40,7 @@ _memory:
 | Q004 | Keep every auto-detected bump | The chosen option's stated reason: the doctor and repo-rule packets removed behavior, and the sk-doc hub major follows the sk-design v3 precedent. | None | commit f58bfa5c470 |
 | Q005 | Add an sk-create-skill patch entry | The moved hub routing reference had no entry in the packet it moved into. | None | .skilled/skills/sk-doc/sk-create-skill/changelog/v1.16.3.0.md |
 | Q006 | Defer the Barter repin until the slimdown merges | The chosen option's stated reason: never pin Barter to a commit main lacks, and wait for the live Barter session. | None | commit 2b63f54124a |
+| Q007 | Re-pin the live Barter tree to d399ba4c025 now | The staged re-pin printed RESULT: STAGED with 380/380 checks, and the run backs up every touched path for the doctor's rollback. | None | 005-authoring-alignment/implementation-summary.md |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -164,6 +165,25 @@ Repin to branch now
 Answer:
 ```text
 Defer until merged (Recommended)
+```
+
+### Q007
+<!-- source: claude:8a0b16a2-2034-49e4-bbf7-7a9cef72dc8e:toolu_01VZgKA5hTkHDqN9UJSSKVJK:0 -->
+
+Question:
+```text
+The staged re-pin of barter/ai-speckit onto Skilled d399ba4c025 passed (RESULT: STAGED, 380/380 checks). Re-pin the live tree to d399ba4c025 now? It backs up every touched path to overlays/repin-runs/<run-id>/, which the doctor's rollback can restore. Afterwards I delete the leftover REPO RULES.md, .skilled/repo-rules/barter-*.md and the 8 dangling root repo-rules/ links, then run record-base.
+```
+
+Options:
+```text
+Yes, re-pin now
+No, stop here
+```
+
+Answer:
+```text
+Yes, re-pin now
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->
