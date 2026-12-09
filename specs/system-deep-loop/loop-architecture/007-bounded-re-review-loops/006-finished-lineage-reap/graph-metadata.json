@@ -12,7 +12,8 @@
   "derived": {
     "trigger_phrases": [
       "finished lineage reap",
-      "phase 6 finished lineage reap",
+      "lineage does not exit",
+      "lineage_reaped",
       "finished lineage reap plan",
       "finished lineage reap tasks",
       "finished lineage reap acceptance criteria",
@@ -22,24 +23,28 @@
       "finished",
       "lineage",
       "reap",
-      "phase",
+      "exit",
       "plan",
       "tasks",
       "acceptance",
       "criteria",
       "implementation",
       "summary",
-      "yourvaluehere",
-      "broken"
+      "runner",
+      "settles"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
       "acceptance-criteria.md",
-      "implementation-summary.md"
+      "implementation-summary.md",
+      ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
+      ".skilled/skills/system-deep-loop/runtime/tests/unit/fanout-run-reap.vitest.ts",
+      ".skilled/skills/system-deep-loop/deep-review/feature-catalog/loop-lifecycle/fanout-dispatch.md",
+      ".skilled/skills/system-deep-loop/runtime/tests/unit/README.md"
     ],
     "entities": [
       {
@@ -73,13 +78,31 @@
         "source": "derived"
       },
       {
-        "name": "Feature Specification",
-        "kind": "proper_noun",
-        "path": "spec.md",
+        "name": "fanout-run.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
         "source": "derived"
       },
       {
-        "name": "Status Draft",
+        "name": "fanout-run-reap.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-deep-loop/runtime/tests/unit/fanout-run-reap.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "fanout-dispatch.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-deep-loop/deep-review/feature-catalog/loop-lifecycle/fanout-dispatch.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-deep-loop/runtime/tests/unit/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -109,6 +132,12 @@
         "source": "derived"
       },
       {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
         "name": "Implementation Plan",
         "kind": "proper_noun",
         "path": "plan.md",
@@ -121,7 +150,7 @@
         "source": "derived"
       },
       {
-        "name": "Clean Architecture",
+        "name": "Pattern Readiness",
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
@@ -133,7 +162,7 @@
         "source": "derived"
       },
       {
-        "name": "Data Flow",
+        "name": "Data Flow While",
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
@@ -161,35 +190,11 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
-      },
-      {
-        "name": "Verification Checklist",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Verification Protocol",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Completion Impact",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Acceptance Criteria",
-        "kind": "proper_noun",
-        "path": "acceptance-criteria.md",
-        "source": "derived"
       }
     ],
-    "causal_summary": "[YOURVALUEHERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]",
+    "causal_summary": "The runner settles a lineage only when its process closes",
     "created_at": "2026-12-09T13:35:03Z",
-    "last_save_at": "2026-12-09T13:35:10.147Z",
+    "last_save_at": "2026-12-09T14:44:12.673Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -199,13 +204,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:9dd475e033c684fe1909a1b1f6aab3ea11eb5b65bebe1d9b4bb531909337cbb0",
+    "source_fingerprint": "sha256:4a4e1af1c123e46e99e3acb0ef8b15424c86d07d02fd087afd171b252f18b099",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "8fa3bf30bd4bdbc0267c6aaac8f3693b498fdf02f68af0276f770c89f57f80ed",
-      "plan.md": "5f8ef9df16536a5a06f512df6bdfe47385f91ef8b40abb34548fd50cd47791a1",
-      "tasks.md": "dcdfa9b23cd29138e0e1bed977e4129a1f9ce9aa633ef54e9635211aca141791",
-      "implementation-summary.md": "382f1c426af9a91365defb78fe098c957e8bd615650feafd6a9c839089d3dc19"
+      "spec.md": "ef04ddbd297fc671ae78eb4d3e661c13f21a06b2aa80e103030f6fa7d2729337",
+      "plan.md": "f4778fec6efdfe00182ee73f4f315beb978facbd069248715e7dac8169764e29",
+      "tasks.md": "b6c8f864a76eeb417bad545e76d0cd92dabf7b8ca2292422affc8fd0f1d80f86",
+      "implementation-summary.md": "e4c987a5eb5004379d7c2324f357137bbc775330e6db96d95bc9d60ac0043b0e"
     },
     "last_active_at": null
   }

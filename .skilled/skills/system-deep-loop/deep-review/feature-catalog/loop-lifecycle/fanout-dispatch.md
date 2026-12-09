@@ -7,7 +7,7 @@ trigger_phrases:
   - "step_fanout_spawn"
   - "strongest-restriction verdict"
   - "multi-executor review"
-version: 1.11.10.0
+version: 1.11.11.0
 ---
 
 # Fan-out loop dispatch
@@ -35,6 +35,14 @@ the terminal scope gate inside every lineage reads the run's scope rather than a
 refused before any lineage spawns, because OpenCode 2 `run` cannot start the registered
 `deep/review` command that adapter needed; `native` runs only as the single executor. When
 complete, control jumps directly to `phase_synthesis`, skipping `phase_init` and `phase_main_loop`.
+
+A lineage that stopped legally, finished synthesis and wrote its report but whose process does
+not exit is reaped. While a lineage runs, the runner checks every 15 seconds that its config is
+complete, its state log holds a legal stop and a synthesis row from this attempt, and its report
+was written in this attempt. Once those hold and its artifacts stay unchanged for 120 seconds,
+the runner ends the process group, then runs the usual completion checks, so the lineage
+succeeds with a `lineage_reaped` warning on the status ledger. Silence, a stall warning or an
+idle queue never count as finished.
 
 **`step_fanout_merge`** (`skip_when: config.fanout is absent`) sits at the top of
 `phase_synthesis`. It calls `fanout-merge.cjs --loop-type review` to produce a consolidated

@@ -2225,6 +2225,63 @@ function finishedLineageSkipReason({ loopType, lineageDir, lineage, stopPolicy }
   return `${LINEAGE_CONFIG_BY_LOOP_TYPE[loopType]} is complete and its artifacts are on disk`;
 }
 
+// A lineage can stop legally, close out and write its report, then hang without exiting:
+// the runner settles a lineage only on process close, so one such lineage held a slot for
+// thirty minutes and was then killed by hand and marked failed. A finished lineage is reaped
+// once every completion check passes for this attempt and its artifacts stay unchanged
+// through the grace window. Silence, a stall warning or an idle queue never count.
+const LINEAGE_REAP_GRACE_MS = 120_000;
+const LINEAGE_REAP_POLL_MS = 15_000;
+// A reaped child that ignores SIGTERM this long gets SIGKILL, so the slot still frees.
+const LINEAGE_REAP_KILL_AFTER_MS = 10_000;
+
+function lastSynthesisOutcome(records) {
+  const last = [...records].reverse().find((record) => record
+    && record.type === 'event'
+    && typeof record.event === 'string'
+    && (SYNTHESIS_EVENT_NAMES.has(record.event) || record.event === 'synthesis_incomplete'));
+  return last || null;
+}
+
+/**
+ * Whether a still-running lineage has finished in this attempt and may be reaped.
+ *
+ * Every check is bound to this attempt's window, so a report or a stop row an earlier
+ * attempt left behind never makes a live lineage look finished. The signature lets the
+ * caller require the artifacts to stay unchanged through the grace window, so a lineage
+ * still writing its synthesis is never cut off.
+ *
+ * @param {Object} params - Readiness inputs.
+ * @param {string} params.loopType - `review` or `research`.
+ * @param {string} params.lineageDir - The lineage's artifact directory.
+ * @param {string} params.windowStartIso - When this attempt started.
+ * @param {string} params.nowIso - The time of this check.
+ * @param {Function} params.checkCompletion - The post-attempt completion check.
+ * @returns {{ready: boolean, reason: string, signature: string|null}} The verdict.
+ */
+function lineageReapReadiness({ loopType, lineageDir, windowStartIso, nowIso, checkCompletion }) {
+  const notReady = (reason) => ({ ready: false, reason, signature: null });
+  if (lineageConfigStatus(loopType, lineageDir) !== 'complete') return notReady('config is not complete');
+  const stateRead = readLineageStateRecords(loopType, lineageDir);
+  if (stateRead.missing || stateRead.parseError) return notReady('state log is missing or unreadable');
+  const completion = checkCompletion(stateRead.records, {
+    ...lineageCompletionPolicy(loopType, lineageDir),
+    windowStart: windowStartIso,
+    windowEnd: nowIso,
+  });
+  if (!completion.complete) return notReady(`no legal stop in this attempt: ${completion.detail}`);
+  const windowStartMs = Date.parse(windowStartIso);
+  const synthesis = lastSynthesisOutcome(stateRead.records);
+  if (!synthesis || synthesis.event === 'synthesis_incomplete') return notReady('synthesis is not complete');
+  const synthesisMs = Date.parse(synthesis.timestamp);
+  if (!Number.isFinite(synthesisMs) || synthesisMs < windowStartMs) return notReady('synthesis row predates this attempt');
+  for (const artifactPath of expectedLineageArtifactPaths(loopType, lineageDir)) {
+    if (!hasNonEmptyFile(artifactPath)) return notReady(`${path.basename(artifactPath)} is missing`);
+    if (fs.statSync(artifactPath).mtimeMs < windowStartMs) return notReady(`${path.basename(artifactPath)} predates this attempt`);
+  }
+  return { ready: true, reason: '', signature: JSON.stringify(computeLineageArtifactSignature(lineageDir)) };
+}
+
 const FINISHED_LINEAGE_MISMATCH_REASON = 'finished_lineage_mismatch';
 // Said before the recorded values, so a long topic cannot push the remedy out of a clipped line.
 const FINISHED_LINEAGE_REFUSAL_GUIDANCE = ', so it is refused rather than respawned into its finished '
@@ -3449,12 +3506,50 @@ function runLineageProcess(command, cmdArgs, opts) {
     let timedOut = false;
     let settled = false;
     let spawnError;
+    let reaped = null;
+    let reapTimer = null;
+    let killTimer = null;
 
     const timer = setTimeout(() => {
       timedOut = true;
       terminateLineageProcess(child, 'SIGTERM');
     }, timeoutMs);
     timer.unref?.();
+
+    // The probe returns a signature while the lineage looks finished, else null. The same
+    // signature must hold for the whole grace window before the reap.
+    if (typeof opts.reapProbe === 'function') {
+      const graceMs = Number.isFinite(opts.reapGraceMs) ? opts.reapGraceMs : LINEAGE_REAP_GRACE_MS;
+      const pollMs = Number.isFinite(opts.reapPollMs) ? opts.reapPollMs : LINEAGE_REAP_POLL_MS;
+      let candidate = null;
+      reapTimer = setInterval(() => {
+        if (settled || reaped || timedOut) return;
+        let signature = null;
+        try {
+          signature = opts.reapProbe();
+        } catch {
+          signature = null;
+        }
+        const now = Date.now();
+        if (signature === null || signature === undefined) {
+          candidate = null;
+          return;
+        }
+        if (!candidate || candidate.signature !== signature) {
+          candidate = { signature, since: now };
+          return;
+        }
+        if (now - candidate.since < graceMs) return;
+        reaped = { graceMs };
+        clearTimeout(timer);
+        clearInterval(reapTimer);
+        terminateLineageProcess(child, 'SIGTERM');
+        const killAfterMs = Number.isFinite(opts.reapKillAfterMs) ? opts.reapKillAfterMs : LINEAGE_REAP_KILL_AFTER_MS;
+        killTimer = setTimeout(() => terminateLineageProcess(child, 'SIGKILL'), killAfterMs);
+        killTimer.unref?.();
+      }, pollMs);
+      reapTimer.unref?.();
+    }
 
     const abortHandler = () => {
       terminateLineageProcess(child, 'SIGTERM');
@@ -3508,16 +3603,22 @@ function runLineageProcess(command, cmdArgs, opts) {
       settled = true;
       activeLineageProcesses.delete(child);
       clearTimeout(timer);
+      if (reapTimer) clearInterval(reapTimer);
+      if (killTimer) clearTimeout(killTimer);
       opts.abortSignal?.removeEventListener?.('abort', abortHandler);
-      const effectiveSignal = timedOut ? 'SIGTERM' : signal;
+      // A reaped lineage had already finished; the signal only ended a process that would
+      // not exit, so it reads as a clean exit and the usual completion checks then judge it.
+      const effectiveSignal = reaped ? null : (timedOut ? 'SIGTERM' : signal);
+      const effectiveStatus = reaped ? 0 : (timedOut ? null : code);
       if (typeof opts.onExit === 'function') {
-        opts.onExit({ status: timedOut ? null : code, signal: effectiveSignal, pid: child.pid, exitedAtMs: Date.now() });
+        opts.onExit({ status: effectiveStatus, signal: effectiveSignal, pid: child.pid, exitedAtMs: Date.now() });
       }
       resolvePromise({
-        status: timedOut ? null : code,
+        status: effectiveStatus,
         signal: effectiveSignal,
         stdout,
         stderr,
+        ...(reaped ? { reaped: { ...reaped, signal: signal ?? null } } : {}),
         ...(spawnError ? { error: spawnError } : {}),
       });
     });
@@ -5929,6 +6030,16 @@ async function main() {
           onExit: ({ pid, exitedAtMs }) => {
             lineageProcessLiveness.set(livenessKey, { alive: false, pid, exitedAtMs });
           },
+          reapProbe: () => {
+            const readiness = lineageReapReadiness({
+              loopType,
+              lineageDir,
+              windowStartIso: slotWindowStartIso,
+              nowIso: new Date().toISOString(),
+              checkCompletion: checkLineageCompletion,
+            });
+            return readiness.ready ? readiness.signature : null;
+          },
           ...(typeof input === 'string' ? { input } : {}),
         };
         result = await dispatchExecutorEffect({
@@ -6275,6 +6386,23 @@ async function main() {
         ...slotAccounting,
         ...(vibeOutcome ? { outcome: vibeOutcome } : {}),
       };
+      if (result.reaped) {
+        // Every completion check above passed after the reap, so the lineage succeeds; the
+        // note says its process had to be ended, which a reader of the ledger should know.
+        output.reaped = result.reaped;
+        appendFanoutStatusLedger(ledgerPath, {
+          type: 'event',
+          event: 'lineage_reaped',
+          status: 'warning',
+          severity: 'warning',
+          at: new Date().toISOString(),
+          label: lineage.label,
+          run_id: runId,
+          attempt,
+          grace_ms: result.reaped.graceMs,
+          note: 'the lineage had stopped legally and closed out but did not exit, so its process was ended',
+        });
+      }
       if (containmentContested !== null) output.containmentContested = containmentContested;
       if (containmentFindings !== null) {
         // Every artifact and stop-policy gate has passed by the time this output is built,
@@ -6451,6 +6579,7 @@ module.exports = {
   readReviewScopeFile,
   readRootLineageValues,
   writeLineageValues,
+  lineageReapReadiness,
   normalizeDepthMode,
   partitionFrontierNodes,
   resolveFrontierPartition,

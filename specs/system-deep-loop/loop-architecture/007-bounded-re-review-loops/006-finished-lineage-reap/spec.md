@@ -1,34 +1,34 @@
 ---
-title: "Feature Specification: Phase 6: finished-lineage-reap"
-description: "[YOUR_VALUE_HERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]"
+title: "Feature Specification: Reap a finished lineage that does not exit"
+description: "The fan-out runner ends a lineage process that stopped legally, finished synthesis and wrote its report in this attempt but did not exit, once its artifacts stay unchanged for 120 seconds, and the lineage then succeeds."
 trigger_phrases:
   - "finished lineage reap"
-  - "phase 6 finished lineage reap"
+  - "lineage does not exit"
+  - "lineage_reaped"
 importance_tier: "normal"
-contextType: "general"
+contextType: "implementation"
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: spec-core | v2.4 -->
-# Feature Specification: Phase 6: finished-lineage-reap
+# Feature Specification: Reap a finished lineage that does not exit
 
 <!-- SPECKIT_LEVEL: 2 -->
 ---
 
 <!-- ANCHOR:metadata -->
 ## 1. METADATA
-<!-- FILL: Fill every row: level, priority, status, date and branch. Use the real branch name. GOOD: Priority P1. Status Draft. Branch `feat/rotate-logs-keep`. WEAK: Priority TBD. Status maybe. -->
 
 | Field | Value |
 |-------|-------|
 | **Level** | 2 |
-| **Priority** | [YOUR_VALUE_HERE: P0/P1/P2] |
-| **Status** | Draft |
+| **Priority** | P1 |
+| **Status** | Complete |
 | **Created** | 2026-12-09 |
-| **Branch** | `scaffold/006-finished-lineage-reap` |
+| **Branch** | `worktrees/666-bounded-re-review-build` |
 | **Parent Spec** | ../spec.md |
 | **Phase** | 6 of 9 |
 | **Predecessor** | 005-review-scope-rules |
 | **Successor** | 007-doc-drift-severity-rule |
-| **Handoff Criteria** | [To be defined during planning] |
+| **Handoff Criteria** | A lineage that finished but hangs frees its slot and counts as succeeded, and nothing short of a validated finish triggers a reap |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -36,35 +36,38 @@ contextType: "general"
 <!-- ANCHOR:phase-context -->
 ## Phase Context
 
-This is **Phase 6** of the Build the bounded re-review fixes specification.
+This is **Phase 6** of the bounded re-review build.
 
-**Scope Boundary**: [To be defined during planning]
+**Scope Boundary**: The fan-out runner's lineage process wrapper and its dispatch options. The merge, the pool and the stall watchdog do not change.
 
 **Dependencies**:
-- [To be defined during planning]
+- Research section 9: the gates a reap must pass and the four test cases
 
 **Deliverables**:
-- [To be defined during planning]
+- `lineageReapReadiness` in `fanout-run.cjs`
+- A reap path in `runLineageProcess` with a grace window and a SIGKILL fallback
+- A `lineage_reaped` warning on the status ledger
 <!-- /ANCHOR:phase-context -->
 
 ---
 
 <!-- ANCHOR:problem -->
 ## 2. PROBLEM & PURPOSE
-<!-- FILL: State the problem in two sentences: what breaks, and for whom. GOOD: The rotate-logs script never deletes old archives, so a host that copies `logs/archive` fills its disk. WEAK: The script has issues with output. -->
 
 ### Problem Statement
-[YOUR_VALUE_HERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]
+The runner settles a lineage only when its process closes. In audited round 22, lineage `ocgo-2` wrote its report and logged its stop, then did not exit; it was killed by hand 30 minutes later, and the kill turned its findings untrusted with `runner_failed:exit`. The stall watchdog only warns, and the pool's lag ceiling applies only while work is queued.
 
 ### Purpose
-[YOUR_VALUE_HERE: One-sentence outcome statement. What does success look like?]
+A lineage that has finished stops holding a slot, and its findings count instead of being thrown away.
 <!-- /ANCHOR:problem -->
 
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
-<!-- FILL: Run the command this change affects and paste the command and its verbatim output. Quote every number the spec states about current behavior from this block. Write `N/A:` and a reason when no command applies. GOOD: `bash scripts/rotate-logs.sh` with 10 archives, then `ls logs/archive | wc -l` prints 10. WEAK: The script deletes old logs. -->
 ```text
-[YOUR_VALUE_HERE: command and its verbatim output]
+From the research audit of round 22 (read, not re-run here):
+ocgo-2: report written, stop logged, process still alive
+killed by hand after 30 minutes
+merge: runner_failed:exit, findings untrusted
 ```
 <!-- /ANCHOR:measured-behavior -->
 
@@ -72,42 +75,47 @@ This is **Phase 6** of the Build the bounded re-review fixes specification.
 
 <!-- ANCHOR:scope -->
 ## 3. SCOPE
-<!-- FILL: List three to five things this change does, each starting with a verb. Before you list a new file, module, option, layer or dependency, name what fails today without it, or drop it. GOOD: Add a `--keep <n>` option that deletes all but the newest n archives in `logs/archive/`. WEAK: Update the script and docs. -->
 
 ### In Scope
-- [YOUR_VALUE_HERE: Deliverable 1]
-- [YOUR_VALUE_HERE: Deliverable 2]
-- [YOUR_VALUE_HERE: Deliverable 3]
+- `lineageReapReadiness`: complete config, a legal stop and a synthesis row in this attempt, no `synthesis_incomplete` after it, and a report written in this attempt
+- `runLineageProcess`: poll the probe, require one signature for the grace window, end the process group, SIGKILL after 10 seconds, report a clean exit with a `reaped` note
+- Dispatch wiring and a `lineage_reaped` ledger row on the success path
+- Tests for the four research cases, an incomplete config and the SIGKILL fallback
 
 ### Out of Scope
-- [YOUR_VALUE_HERE: Excluded item 1] - [YOUR_VALUE_HERE: why]
-- [YOUR_VALUE_HERE: Excluded item 2] - [YOUR_VALUE_HERE: why]
+- A new runner status: the merge accepts every status other than failed, so a reaped lineage goes through the normal success path
+- Treating silence, a stall warning or an idle queue as finished
+- Bounding generations: phase 004 does that
 
 ### Files to Change
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| [YOUR_VALUE_HERE: path/to/file.js] | [YOUR_VALUE_HERE: Modify/Create/Delete] | [YOUR_VALUE_HERE: Brief description] |
+| `.skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs` | Modify | Readiness, reap path, dispatch wiring and ledger row |
+| `.skilled/skills/system-deep-loop/runtime/tests/unit/fanout-run-reap.vitest.ts` | Create | Readiness and process cases |
+| `.skilled/skills/system-deep-loop/deep-review/feature-catalog/loop-lifecycle/fanout-dispatch.md` | Modify | Describe the reap |
+| `.skilled/skills/system-deep-loop/runtime/tests/unit/README.md` | Modify | Test row |
 <!-- /ANCHOR:scope -->
 
 ---
 
 <!-- ANCHOR:requirements -->
 ## 4. REQUIREMENTS
-<!-- FILL: Write one testable requirement per row. Name the exact command or output. GOOD: With 10 archives, `bash scripts/rotate-logs.sh --keep 3` exits 0 and `ls logs/archive | wc -l` prints 3. WEAK: The option should work well. -->
 REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes the highest REQ id plus one. validate.sh does not link ids between files.
 
 ### P0 - Blockers (MUST complete)
 
 | ID | Requirement |
 |----|-------------|
-| REQ-001 | [YOUR_VALUE_HERE: Requirement description] |
+| REQ-001 | A lineage whose config is complete, whose state log holds a legal stop and a completed synthesis from this attempt, and whose report was written in this attempt is reaped once its artifacts stay unchanged through the grace window, and it succeeds. |
+| REQ-002 | An incomplete synthesis, a report or stop from an earlier attempt, an incomplete config or artifacts that keep changing never trigger a reap. |
 
 ### P1 - Required (complete OR user-approved deferral)
 
 | ID | Requirement |
 |----|-------------|
-| REQ-002 | [YOUR_VALUE_HERE: Requirement description] |
+| REQ-003 | A reaped lineage still passes every post-exit completion check before it succeeds, and the reap is named on the status ledger. |
+| REQ-004 | A reaped child that ignores SIGTERM is killed after 10 seconds so the slot frees. |
 
 > Acceptance criteria for these requirements live in `acceptance-criteria.md`,
 > which is the document that decides whether this packet may close.
@@ -117,81 +125,69 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 <!-- ANCHOR:success-criteria -->
 ## 5. SUCCESS CRITERIA
-<!-- FILL: Write one measurable outcome per line. A command can prove it. GOOD: With 10 archives in `logs/archive`, `bash scripts/rotate-logs.sh --keep 3` leaves 3. WEAK: The feature is successful. -->
 
-- **SC-001**: [YOUR_VALUE_HERE: Primary measurable outcome]
-- **SC-002**: [YOUR_VALUE_HERE: Secondary measurable outcome]
+- **SC-001**: A real child that never exits is reaped and resolves as exit 0 with a `reaped` note.
+- **SC-002**: A child whose artifacts keep changing runs to its timeout and fails as before.
 <!-- /ANCHOR:success-criteria -->
 
 ---
 
 <!-- ANCHOR:risks -->
 ## 6. RISKS & DEPENDENCIES
-<!-- FILL: Name one dependency and one risk. Give each a concrete mitigation. GOOD: A script that reads `--keep` with no value could delete every archive. Mitigation: reject a missing value with exit 2 and test it. WEAK: There may be some risk. -->
 
 | Type | Item | Impact | Mitigation |
 |------|------|--------|------------|
-| Dependency | [YOUR_VALUE_HERE: System/API] | [YOUR_VALUE_HERE: What if blocked] | [YOUR_VALUE_HERE: Fallback plan] |
-| Risk | [YOUR_VALUE_HERE: Risk description] | [YOUR_VALUE_HERE: High/Med/Low] | [YOUR_VALUE_HERE: Mitigation strategy] |
+| Risk | A lineage still writing after its synthesis row is cut off | Low | The artifact signature must hold for 120 seconds, and the post-exit checks still run |
+| Risk | A stale report or stop from an earlier attempt looks finished | Low | Every check is bound to this attempt's start; tested with both |
+| Risk | Polling cost on large lineage folders | Low | One readiness check every 15 seconds; the signature walk runs only once the cheap checks pass |
 <!-- /ANCHOR:risks -->
-
----
-
 
 ---
 
 <!-- ANCHOR:nfr -->
 ## L2: NON-FUNCTIONAL REQUIREMENTS
-<!-- FILL: Name one measurable limit per line. Write `N/A` and one reason when the packet runs no service, or delete the whole section. GOOD: The option adds under 5 ms to a run. WEAK: Performance is good. -->
 <!-- /ANCHOR:nfr -->
 
 ### Performance
-- **NFR-P01**: [YOUR_VALUE_HERE: Response time target - e.g., <200ms p95]
-- **NFR-P02**: [YOUR_VALUE_HERE: Throughput target - e.g., 100 req/sec]
+- **NFR-P01**: The probe runs every 15 seconds and walks the lineage folder only after the config, state log and report checks pass.
 
 ### Security
-- **NFR-S01**: [YOUR_VALUE_HERE: Auth requirement - e.g., JWT tokens required]
-- **NFR-S02**: [YOUR_VALUE_HERE: Data protection - e.g., TLS + encrypted at rest]
+- **NFR-S01**: No new file write outside the review packet the run already owns.
 
 ### Reliability
-- **NFR-R01**: [YOUR_VALUE_HERE: Uptime target - e.g., 99.9%]
-- **NFR-R02**: [YOUR_VALUE_HERE: Error rate - e.g., <1%]
+- **NFR-R01**: Deterministic: the same inputs give the same output and order.
 
 ---
 
 <!-- ANCHOR:edge-cases -->
 ## L2: EDGE CASES
-<!-- FILL: Name the empty input, the maximum input and the failure path. One line each. Write `N/A` with one reason, or delete the whole section. GOOD: Empty input: an empty `logs/archive/` deletes nothing and exits 0. Maximum: `--keep 3` over 10,000 archives keeps the newest 3. Failure path: a missing `--keep` value exits 2 with usage. WEAK: Handle edge cases. -->
 
-- Empty input: [YOUR_VALUE_HERE: How system handles]
-- Maximum input: [YOUR_VALUE_HERE: Limit and behavior]
-- Failure path: [YOUR_VALUE_HERE: Exit code and message]
+- Config not complete: never ready.
+- `synthesis_incomplete` after `synthesis_complete`: not ready.
+- Report mtime before the attempt: not ready.
+- Terminal row before the attempt: not ready.
+- Signature changes inside the window: the window restarts.
 <!-- /ANCHOR:edge-cases -->
 
 ---
 
 <!-- ANCHOR:complexity -->
 ## L2: COMPLEXITY ASSESSMENT
-<!-- FILL: Score each row with the number the change earns. The total must match the level. Write `N/A` with one reason, or delete the whole section. GOOD: Scope 6/25: one option in `scripts/rotate-logs.sh`. Total 18/100. WEAK: Complexity is medium. -->
 
 | Dimension | Score | Notes |
 |-----------|-------|-------|
-| Scope | [YOUR_VALUE_HERE: /25] | [YOUR_VALUE_HERE: Files, LOC, systems] |
-| Risk | [YOUR_VALUE_HERE: /25] | [YOUR_VALUE_HERE: Auth, API, breaking changes] |
-| Research | [YOUR_VALUE_HERE: /20] | [YOUR_VALUE_HERE: Investigation needs] |
-| **Total** | **[YOUR_VALUE_HERE: /70]** | **Level 2** |
+| Scope | 6/25 | One file plus tests and two doc rows |
+| Risk | 10/25 | Ends processes; guarded by attempt-bound checks |
+| Research | 8/20 | Gates and cases from research section 9 |
+| **Total** | **24/70** | **Level 2** |
 <!-- /ANCHOR:complexity -->
 
 ---
 
 <!-- ANCHOR:questions -->
 ## 10. OPEN QUESTIONS
-<!-- FILL: Write each open question as one line. Write `None` when nothing blocks. GOOD: Does a missing `--keep` value delete every archive? Decision: no, a missing value exits 2. WEAK: Edge cases are unclear. -->
 
-- [YOUR_VALUE_HERE: Question 1 requiring clarification]
-- [YOUR_VALUE_HERE: Question 2 requiring clarification]
+- None open. The 120-second grace is the research's figure.
 <!-- /ANCHOR:questions -->
 
 ---
-
-
