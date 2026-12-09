@@ -1,5 +1,5 @@
 {
-  "manifestHash": "fe1ef886bc94dfbafbc80f1dadb0f6357360a1768e3b0958658728186f3abe22",
+  "manifestHash": "bf2a3187218b80e07b34e1226640b14aebf47520aa9f6767faf5b9f3e959acb4",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -1962,6 +1962,9 @@
     ],
     "007 agents implementation summary": [
       "007-agents implementation summary"
+    ],
+    "007 bounded re review loops operator decisions": [
+      "007-bounded-re-review-loops operator decisions"
     ],
     "007 changelog voice rewrite operator decisions": [
       "007-changelog-voice-rewrite operator decisions"
@@ -17104,6 +17107,21 @@
     "blocker validation": [
       "blocker validation"
     ],
+    "blocking goal loop lint": [
+      "blocking goal loop lint"
+    ],
+    "blocking goal loop lint acceptance criteria": [
+      "blocking goal loop lint acceptance criteria"
+    ],
+    "blocking goal loop lint implementation summary": [
+      "blocking goal loop lint implementation summary"
+    ],
+    "blocking goal loop lint plan": [
+      "blocking goal loop lint plan"
+    ],
+    "blocking goal loop lint tasks": [
+      "blocking goal loop lint tasks"
+    ],
     "blocking verifier receipt": [
       "blocking verifier receipt"
     ],
@@ -18011,6 +18029,39 @@
     ],
     "bounded jsonl atomic trim": [
       "bounded jsonl atomic trim"
+    ],
+    "bounded re review": [
+      "bounded re-review"
+    ],
+    "bounded re review acceptance criteria": [
+      "bounded re-review acceptance criteria"
+    ],
+    "bounded re review implementation summary": [
+      "bounded re-review implementation summary"
+    ],
+    "bounded re review loops": [
+      "bounded re review loops"
+    ],
+    "bounded re review loops goal": [
+      "bounded re review loops goal"
+    ],
+    "bounded re review loops implementation summary": [
+      "bounded re review loops implementation summary"
+    ],
+    "bounded re review loops parent phase parent spec": [
+      "bounded re review loops parent phase parent spec"
+    ],
+    "bounded re review loops plan": [
+      "bounded re review loops plan"
+    ],
+    "bounded re review loops tasks": [
+      "bounded re review loops tasks"
+    ],
+    "bounded re review plan": [
+      "bounded re-review plan"
+    ],
+    "bounded re review tasks": [
+      "bounded re-review tasks"
     ],
     "bounded review loop fanout": [
       "bounded review loop fanout"
@@ -33485,6 +33536,9 @@
     "containment auto scope tasks": [
       "containment auto-scope tasks"
     ],
+    "containment baseline prune": [
+      "containment baseline prune"
+    ],
     "containment branch subsumed": [
       "containment branch subsumed"
     ],
@@ -43899,6 +43953,21 @@
     "describe cdp domain": [
       "describe cdp domain"
     ],
+    "describing doc sweep": [
+      "describing doc sweep"
+    ],
+    "describing doc sweep acceptance criteria": [
+      "describing doc sweep acceptance criteria"
+    ],
+    "describing doc sweep implementation summary": [
+      "describing doc sweep implementation summary"
+    ],
+    "describing doc sweep plan": [
+      "describing doc sweep plan"
+    ],
+    "describing doc sweep tasks": [
+      "describing doc sweep tasks"
+    ],
     "description budget chronology": [
       "description budget chronology"
     ],
@@ -43956,6 +44025,9 @@
     ],
     "descriptions json z guard": [
       "descriptions json z guard"
+    ],
+    "descriptive drift": [
+      "descriptive drift"
     ],
     "design agent decide path": [
       "design agent decide path"
@@ -45612,6 +45684,21 @@
     "dispatch failure row through the append gateway": [
       "dispatch failure row through the append gateway"
     ],
+    "dispatch gate preamble": [
+      "dispatch gate preamble"
+    ],
+    "dispatch gate preamble acceptance criteria": [
+      "dispatch gate preamble acceptance criteria"
+    ],
+    "dispatch gate preamble implementation summary": [
+      "dispatch gate preamble implementation summary"
+    ],
+    "dispatch gate preamble plan": [
+      "dispatch gate preamble plan"
+    ],
+    "dispatch gate preamble tasks": [
+      "dispatch gate preamble tasks"
+    ],
     "dispatch guard": [
       "dispatch guard"
     ],
@@ -45978,6 +46065,9 @@
     "dist vs source target": [
       "dist vs source target"
     ],
+    "distinct active p1 count": [
+      "distinct active p1 count"
+    ],
     "distinctive components": [
       "distinctive components"
     ],
@@ -46151,6 +46241,21 @@
     ],
     "doc contract normalization tasks sk code": [
       "doc contract normalization tasks sk-code"
+    ],
+    "doc drift severity rule": [
+      "doc drift severity rule"
+    ],
+    "doc drift severity rule acceptance criteria": [
+      "doc drift severity rule acceptance criteria"
+    ],
+    "doc drift severity rule implementation summary": [
+      "doc drift severity rule implementation summary"
+    ],
+    "doc drift severity rule plan": [
+      "doc drift severity rule plan"
+    ],
+    "doc drift severity rule tasks": [
+      "doc drift severity rule tasks"
     ],
     "doc drift validator": [
       "doc drift validator"
@@ -48301,6 +48406,9 @@
     ],
     "documentation drift findings": [
       "documentation drift findings"
+    ],
+    "documentation drift p2": [
+      "documentation drift p2"
     ],
     "documentation drift review": [
       "documentation drift review"
@@ -55620,6 +55728,9 @@
     "finding class classification": [
       "finding class classification"
     ],
+    "finding identity grouping": [
+      "finding identity grouping"
+    ],
     "finding lifecycle": [
       "finding lifecycle"
     ],
@@ -55854,6 +55965,21 @@
     ],
     "finish hook dedup closeout": [
       "finish hook dedup closeout"
+    ],
+    "finished lineage reap": [
+      "finished lineage reap"
+    ],
+    "finished lineage reap acceptance criteria": [
+      "finished lineage reap acceptance criteria"
+    ],
+    "finished lineage reap implementation summary": [
+      "finished lineage reap implementation summary"
+    ],
+    "finished lineage reap plan": [
+      "finished lineage reap plan"
+    ],
+    "finished lineage reap tasks": [
+      "finished lineage reap tasks"
     ],
     "finite state logic": [
       "finite state logic"
@@ -58858,6 +58984,9 @@
     ],
     "gate 3 option merge tasks": [
       "gate 3 option merge tasks"
+    ],
+    "gate 3 pre resolved iteration": [
+      "gate 3 pre-resolved iteration"
     ],
     "gate 3 preamble": [
       "gate 3 preamble"
@@ -70870,6 +70999,9 @@
     "lineage delta resource map": [
       "lineage delta resource map"
     ],
+    "lineage does not exit": [
+      "lineage does not exit"
+    ],
     "lineage exclusion closure gate": [
       "lineage exclusion closure gate"
     ],
@@ -70932,6 +71064,9 @@
     ],
     "lineage pruning rule plan": [
       "lineage pruning rule plan"
+    ],
+    "lineage reaped": [
+      "lineage_reaped"
     ],
     "lineage reducer compliance": [
       "lineage reducer compliance"
@@ -72089,6 +72224,9 @@
     ],
     "loop body execution": [
       "loop body execution"
+    ],
+    "loop cap lint rule": [
+      "loop_cap lint rule"
     ],
     "loop dispatch warnings": [
       "loop dispatch warnings"
@@ -105218,6 +105356,12 @@
     "reread the request": [
       "reread the request"
     ],
+    "rereview generation cap": [
+      "rereview generation cap"
+    ],
+    "rereview stall stop": [
+      "rereview stall stop"
+    ],
     "rerun 24 scenarios post 032": [
       "rerun 24 scenarios post-032"
     ],
@@ -105469,6 +105613,9 @@
     ],
     "research findings remediation": [
       "research findings remediation"
+    ],
+    "research five proposed fixes for deep review loops": [
+      "research five proposed fixes for deep review loops"
     ],
     "research fixes and core consolidation": [
       "research fixes and core consolidation"
@@ -107487,6 +107634,24 @@
     "review answer invalid": [
       "review answer invalid"
     ],
+    "review archive retention": [
+      "review archive retention"
+    ],
+    "review archive retention acceptance criteria": [
+      "review archive retention acceptance criteria"
+    ],
+    "review archive retention implementation summary": [
+      "review archive retention implementation summary"
+    ],
+    "review archive retention plan": [
+      "review archive retention plan"
+    ],
+    "review archive retention tasks": [
+      "review archive retention tasks"
+    ],
+    "review archive size": [
+      "review-archive size"
+    ],
     "review auto resume": [
       "review auto resume"
     ],
@@ -108550,6 +108715,12 @@
     "review trigger split": [
       "review trigger split"
     ],
+    "review until clean loop": [
+      "review until clean loop"
+    ],
+    "review until clean round cap": [
+      "review until clean round cap"
+    ],
     "review verdict": [
       "review verdict"
     ],
@@ -109294,6 +109465,9 @@
     ],
     "round four remediation": [
       "round four remediation"
+    ],
+    "round record exclusion": [
+      "round record exclusion"
     ],
     "round three criteria": [
       "round three criteria"
@@ -112589,6 +112763,9 @@
     ],
     "scope policy rerun": [
       "scope policy rerun"
+    ],
+    "scope sweep review": [
+      "scope sweep review"
     ],
     "scoped backfill boundary": [
       "scoped backfill boundary"
@@ -116624,6 +116801,9 @@
     ],
     "single exclusion manifest": [
       "single exclusion manifest"
+    ],
+    "single executor child preamble": [
+      "single-executor child preamble"
     ],
     "single executor silent native fallback deep loop": [
       "single executor silent native fallback deep loop"
@@ -130150,6 +130330,21 @@
     "stable deep loop identity tasks": [
       "stable deep-loop identity tasks"
     ],
+    "stable finding identity": [
+      "stable finding identity"
+    ],
+    "stable finding identity acceptance criteria": [
+      "stable finding identity acceptance criteria"
+    ],
+    "stable finding identity implementation summary": [
+      "stable finding identity implementation summary"
+    ],
+    "stable finding identity plan": [
+      "stable finding identity plan"
+    ],
+    "stable finding identity tasks": [
+      "stable finding identity tasks"
+    ],
     "stable head reorder absolute relevance": [
       "stable head reorder absolute relevance"
     ],
@@ -140179,6 +140374,9 @@
     ],
     "unbuilt spec kit runtime notice": [
       "unbuilt spec-kit runtime notice"
+    ],
+    "uncapped review loop goal lint": [
+      "uncapped review loop goal lint"
     ],
     "uncertainty weighted average": [
       "uncertainty weighted average"

@@ -2,10 +2,10 @@
   "counts": {
     "duplicate-phrase": 49,
     "missing-frontmatter": 7728,
-    "ok": 21736,
-    "valid-empty-list": 1581
+    "ok": 21783,
+    "valid-empty-list": 1582
   },
-  "documentsScanned": 31094,
+  "documentsScanned": 31142,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -27,7 +27,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "fe1ef886bc94dfbafbc80f1dadb0f6357360a1768e3b0958658728186f3abe22",
+  "manifestHash": "bf2a3187218b80e07b34e1226640b14aebf47520aa9f6767faf5b9f3e959acb4",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -45,7 +45,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 48511,
+      "ok": 48577,
       "prose-sentence": 23,
       "single-token": 154,
       "stop-word-only": 1,
@@ -43173,6 +43173,13 @@
     {
       "category": "valid-empty-list",
       "line": 3,
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/research/research.md",
+      "rawKey": "trigger_phrases",
+      "reason": "declared empty trigger list"
+    },
+    {
+      "category": "valid-empty-list",
+      "line": 3,
       "path": "specs/system-skilled-advisor/codebase-conformance/001-advisor-audit-and-state-containment/002-advisor-surface-audit/disposition-table.md",
       "rawKey": "trigger_phrases",
       "reason": "declared empty trigger list"
@@ -66279,6 +66286,74 @@
     },
     {
       "path": "specs/system-deep-loop/loop-architecture/006-sk-code-and-readme-alignment/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/research/deep-research-audit-ledger",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/research/deep-research-ledger",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/research/deltas",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/research/dispatch-receipts",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/research/iterations",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/research/locks-and-fencing-v1",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/research/prompts",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/002-blocking-goal-loop-lint/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/003-stable-finding-identity/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/004-bounded-re-review-mode/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/005-review-scope-rules/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/006-finished-lineage-reap/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/007-doc-drift-severity-rule/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/008-dispatch-gate-preamble/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/009-review-archive-retention/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/scratch",
       "reason": "excluded directory"
     },
     {

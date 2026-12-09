@@ -1,5 +1,5 @@
 {
-  "corpusHash": "c5f70f70d7b5ba60e55bd70a75b7fe85ef17ae1f1fca7debb6047cf296234d24",
+  "corpusHash": "84d0c0f0d7726537859be4ef64462b7c9a13ef7443e78b16925164896995692b",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 31094,
+  "includedPathCount": 31142,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -19806,6 +19806,54 @@
     "specs/system-deep-loop/loop-architecture/006-sk-code-and-readme-alignment/plan.md",
     "specs/system-deep-loop/loop-architecture/006-sk-code-and-readme-alignment/spec.md",
     "specs/system-deep-loop/loop-architecture/006-sk-code-and-readme-alignment/tasks.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/decision-record.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/goal.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/implementation-summary.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/plan.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/research/research.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/spec.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/tasks.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/002-blocking-goal-loop-lint/acceptance-criteria.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/002-blocking-goal-loop-lint/implementation-summary.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/002-blocking-goal-loop-lint/plan.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/002-blocking-goal-loop-lint/spec.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/002-blocking-goal-loop-lint/tasks.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/003-stable-finding-identity/acceptance-criteria.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/003-stable-finding-identity/implementation-summary.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/003-stable-finding-identity/plan.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/003-stable-finding-identity/spec.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/003-stable-finding-identity/tasks.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/004-bounded-re-review-mode/acceptance-criteria.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/004-bounded-re-review-mode/implementation-summary.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/004-bounded-re-review-mode/plan.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/004-bounded-re-review-mode/spec.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/004-bounded-re-review-mode/tasks.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/005-review-scope-rules/acceptance-criteria.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/005-review-scope-rules/implementation-summary.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/005-review-scope-rules/plan.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/005-review-scope-rules/spec.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/005-review-scope-rules/tasks.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/006-finished-lineage-reap/acceptance-criteria.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/006-finished-lineage-reap/implementation-summary.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/006-finished-lineage-reap/plan.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/006-finished-lineage-reap/spec.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/006-finished-lineage-reap/tasks.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/007-doc-drift-severity-rule/acceptance-criteria.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/007-doc-drift-severity-rule/implementation-summary.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/007-doc-drift-severity-rule/plan.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/007-doc-drift-severity-rule/spec.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/007-doc-drift-severity-rule/tasks.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/008-dispatch-gate-preamble/acceptance-criteria.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/008-dispatch-gate-preamble/implementation-summary.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/008-dispatch-gate-preamble/plan.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/008-dispatch-gate-preamble/spec.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/008-dispatch-gate-preamble/tasks.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/009-review-archive-retention/acceptance-criteria.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/009-review-archive-retention/implementation-summary.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/009-review-archive-retention/plan.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/009-review-archive-retention/spec.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/009-review-archive-retention/tasks.md",
+    "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/spec.md",
     "specs/system-deep-loop/review-lineage/001-review-and-cli-lineage/001-review-gateway-iteration-record/acceptance-criteria.md",
     "specs/system-deep-loop/review-lineage/001-review-and-cli-lineage/001-review-gateway-iteration-record/implementation-summary.md",
     "specs/system-deep-loop/review-lineage/001-review-and-cli-lineage/001-review-gateway-iteration-record/plan.md",
@@ -31126,7 +31174,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "fe1ef886bc94dfbafbc80f1dadb0f6357360a1768e3b0958658728186f3abe22",
+  "manifestHash": "bf2a3187218b80e07b34e1226640b14aebf47520aa9f6767faf5b9f3e959acb4",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -39582,6 +39630,74 @@
     },
     {
       "path": "specs/system-deep-loop/loop-architecture/006-sk-code-and-readme-alignment/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/research/deep-research-audit-ledger",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/research/deep-research-ledger",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/research/deltas",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/research/dispatch-receipts",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/research/iterations",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/research/locks-and-fencing-v1",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/research/prompts",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/002-blocking-goal-loop-lint/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/003-stable-finding-identity/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/004-bounded-re-review-mode/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/005-review-scope-rules/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/006-finished-lineage-reap/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/007-doc-drift-severity-rule/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/008-dispatch-gate-preamble/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/009-review-archive-retention/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-deep-loop/loop-architecture/007-bounded-re-review-loops/scratch",
       "reason": "excluded directory"
     },
     {
