@@ -366,6 +366,11 @@
   },
   {
     "workflowMode": "system-skilled-doctor",
+    "leafResourceId": "manual-testing-playbook/overlays/repository-root-repin-stage.md",
+    "diskPath": "manual-testing-playbook/overlays/repository-root-repin-stage.md"
+  },
+  {
+    "workflowMode": "system-skilled-doctor",
     "leafResourceId": "manual-testing-playbook/overlays/sibling-folder-relayout.md",
     "diskPath": "manual-testing-playbook/overlays/sibling-folder-relayout.md"
   },
