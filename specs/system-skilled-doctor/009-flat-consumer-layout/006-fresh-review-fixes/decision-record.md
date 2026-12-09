@@ -235,6 +235,7 @@ Inside a directory overlay, a live file the source does not ship is deleted only
 | Q002 | This packet holds the seven overlay engine findings; the other seven live in the other repository's packet. | Relayed by the parent session as already decided by the operator. | None | spec.md |
 | Q003 | The remediation lives in a new phase child, 006-fresh-review-fixes, under 009-flat-consumer-layout. | Relayed by the parent session as already decided by the operator. | None | specs/system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes |
 | Q004 | Both /speckit:plan and /speckit:implement run in :auto mode. | Relayed by the parent session as already decided by the operator. | None | plan.md |
+| Q005 | Skilled's v4.3.0.0 release notes describe both overlay engine review rounds, the Dec 8 remediation and these fixes. | Not stated. | None | .skilled/changelog/skilled/v4.3.0.0.md |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -302,6 +303,25 @@ Options: none
 Answer:
 ```text
 both workflows run :auto
+```
+
+### Q005
+<!-- source: claude:2c68a594-358c-4faa-8f6d-9d779e248ea9:toolu_01VF8R2T5FKYYe9thf8dPZSK:1 -->
+
+Question:
+```text
+Skilled's v4.3.0.0 System Skilled Doctor section covers only the re-pin stage. Which overlay engine fixes should it add?
+```
+
+Options:
+```text
+Both review rounds (Recommended)
+Today's fixes only
+```
+
+Answer:
+```text
+Both review rounds (Recommended)
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->

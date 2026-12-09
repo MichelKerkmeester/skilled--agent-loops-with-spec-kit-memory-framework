@@ -199,7 +199,7 @@
     ],
     "causal_summary": "The engine loses or refuses work in seven places",
     "created_at": "2026-12-09T07:07:24Z",
-    "last_save_at": "2026-12-09T07:54:11.482Z",
+    "last_save_at": "2026-12-09T08:15:48.586Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -209,14 +209,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:5d41befdc36ed523291cc33bfc7f34628cf795d858792ab129f0b3848913e09d",
+    "source_fingerprint": "sha256:36677ea3b6f6cd1aac1e0ffd4fcaf655e92d9c4fd35f79f1b8f9779266fdc0fc",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "b69d6cf519ac665d993227bb1104644540b06b9de47c6d06fde5cb1ac38a1180",
       "plan.md": "06db8c6b66cc96f2443878fda82c1adecd824540eeaf4200c47fe967dd33c4ad",
       "tasks.md": "25af0f8299c52dc0d3cacf435311e246c4093ddc27f09b375845e78e2e6a7e13",
-      "decision-record.md": "62ee0f13674964993cf6c146bf3a6cefdf2ea3a609eaef1efab92f29d1529932",
-      "implementation-summary.md": "3961eca791e5d07c56efc89ce6aebea14e6003e47131526d583d3529555c9911"
+      "decision-record.md": "b9a26b9f6cd7cc8e0435ae232a971e55b0985d5a10b27bdaa1e3c28b2bd57088",
+      "implementation-summary.md": "4216ec1ebcc83ba8a4163ab225bf6f99133ce2f56dcc1ce85931eb9f109fd71f"
     },
     "last_active_at": null
   }

@@ -123,7 +123,7 @@
     ],
     "causal_summary": "`repin --stage` copies the whole live tree root into the stage folder through `copyTreeForStage` (`.skilled/commands/doctor/scripts/overlay-engine.cjs:7475`, called at `:7577`)",
     "created_at": "2026-12-08T07:50:12Z",
-    "last_save_at": "2026-12-09T07:54:11.503Z",
+    "last_save_at": "2026-12-09T08:15:48.633Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -135,6 +135,6 @@
       "spec.md": "8e4ebfafde3581b8c66847c7f983a460fc776254e404678b2dd9f2afb8a8074f"
     },
     "last_active_child_id": "system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes",
-    "last_active_at": "2026-12-09T07:54:11.503Z"
+    "last_active_at": "2026-12-09T08:15:48.633Z"
   }
 }
