@@ -1,5 +1,5 @@
 {
-  "corpusHash": "03e8ee0463e43f913ee6fc95529defcd321a7394f276691f252329f57ac1596b",
+  "corpusHash": "8193624949d37218e53f060e4ad2a0ce9e40a2be6245f8fcb7a5e1495c52d009",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 31185,
+  "includedPathCount": 31186,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -22150,6 +22150,7 @@
     "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/003-docs-pictures-and-merge/spec.md",
     "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/003-docs-pictures-and-merge/tasks.md",
     "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/acceptance-criteria.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/decision-record.md",
     "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/goal.md",
     "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/implementation-summary.md",
     "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/plan.md",
@@ -31217,7 +31218,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "b4d7f5f5e05d66adbfbd91abe26c8cb3c1bbc06739b38a300ad5389fc9e47fae",
+  "manifestHash": "381daca106164b6845659be4653080c9dd65edaafc5c52685878982572cb92de",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
