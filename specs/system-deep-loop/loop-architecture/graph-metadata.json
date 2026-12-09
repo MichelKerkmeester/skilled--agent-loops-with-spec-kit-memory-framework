@@ -10,8 +10,7 @@
     "system-deep-loop/loop-architecture/004-workflow-logic-hardening",
     "system-deep-loop/loop-architecture/005-state-log-route-proof",
     "system-deep-loop/loop-architecture/006-sk-code-and-readme-alignment",
-    "system-deep-loop/loop-architecture/007-bounded-re-review-loops",
-    "system-deep-loop/loop-architecture/007-bounded-re-review-loops-parent"
+    "system-deep-loop/loop-architecture/007-bounded-re-review-loops"
   ],
   "manual": {
     "depends_on": [],
