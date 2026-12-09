@@ -11,13 +11,15 @@ version: 2.0.0.0
 turns a user's request — a behaviour they want, or a failure they keep hitting — into a
 reply rule in the target repository's rules directory (`.skilled/repo-rules/` where a
 `.skilled` source root exists, `repo-rules/` otherwise), and rebuilds the generated card
-that carries it into every session brief.
+that carries it into every session brief. The SessionStart hook injects cards only from
+`.skilled/repo-rules/cards/`, so a repository that keeps its rules at the root gets no
+injected cards and relies on the Gate 6 fallback read.
 
 A reply rule governs how a substantive reply reads, what a turn hands back, or how it
 reports what it does not know. `AGENTS.md` Gate 6 applies every one of them through its
 card. **A rule that governs a specific action** (a commit, a debugging loop, a dispatch,
 a skill-hub edit) is not a reply rule. It belongs in the references of the skill that owns
-that action, where it loads with that skill.
+that action, added to that skill's `ROUTER.md` load set so it loads with that skill.
 
 **Most requests should not become a rule.** The four decision tests in
 `references/decision-tests.md` refuse more than they admit, and running them first is the

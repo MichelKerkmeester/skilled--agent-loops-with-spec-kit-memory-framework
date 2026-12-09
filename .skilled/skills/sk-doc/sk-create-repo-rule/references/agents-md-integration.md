@@ -11,7 +11,7 @@ trigger_phrases:
   - "rule lifecycle"
 importance_tier: important
 contextType: reference
-version: 1.1.7.0
+version: 1.1.8.0
 ---
 
 # Integration and Lifecycle: Carding, Revising and Retiring a Reply Rule
@@ -66,7 +66,10 @@ Before writing the rule, confirm `decision-tests.md` §2 and §3 admit it: it is
 rule, not an action rule and not routing.
 
 An action rule filed here loads on every reply and helps none of them. Its home is the
-references of the skill that owns the action, where it loads at the moment of need. The
+references of the skill that owns the action, where it loads at the moment of need. That
+load is real only once the reference sits in the skill's `ROUTER.md` load set for the
+intent that fires it and in its `SKILL.md` references list. A reference no router loads
+is reachable only by a link. The
 set made that move once already, when seven action rules left this folder for their
 owning skills.
 

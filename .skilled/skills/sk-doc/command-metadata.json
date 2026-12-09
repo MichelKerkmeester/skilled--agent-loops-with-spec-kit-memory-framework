@@ -414,7 +414,7 @@
       }
     ],
     "discriminator": {
-      "whenToUse": "Use this command when the deliverable constrains what may be done before an action \u2014 a rule loaded by a trigger table.",
+      "whenToUse": "Use this command when the deliverable constrains how every substantive reply reads: a reply rule delivered as a session-brief card.",
       "preferSiblingWhen": [
         {
           "sibling": "/create:sk-skill",

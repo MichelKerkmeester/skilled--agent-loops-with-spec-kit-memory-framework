@@ -1,7 +1,7 @@
 ---
 title: "CO-012 -- Effort levels (minimal/low/medium/high)"
 description: "This scenario validates the `#<level>` effort suffix for `CO-012`. It focuses on confirming the `llmgateway/deepseek-v4.1-flash-1017` effort range (minimal through the skill-verified `high` default) maps to reasoning effort and produces materially different response depth between extremes."
-version: 1.4.14.0
+version: 1.4.15.0
 ---
 
 # CO-012 -- Effort levels (minimal/low/medium/high)
@@ -14,7 +14,7 @@ This document captures the realistic user-testing contract, current behavior, ex
 
 ## 1. OVERVIEW
 
-This scenario validates effort levels for `CO-012`. It focuses on confirming the `#<level>` suffix accepts the documented per-provider range and that the response depth materially differs between extremes when the same prompt is dispatched. The reader confirms that `opencode models --standalone` lists the `<provider>/` prefix of the model you pass to `-m` first. Underlying-model conventions apply: the DeepSeek-family reasoning models (via the opencode-go and LLM Gateway routes) accept reasoning-effort levels.
+This scenario validates effort levels for `CO-012`. It focuses on confirming the `#<level>` suffix accepts the documented per-provider range and that the response depth materially differs between extremes when the same prompt is dispatched. The reader confirms that `opencode models --standalone` lists the `<provider>/` prefix of the model you pass to `-m` first. Underlying-model conventions apply: the DeepSeek-family reasoning models (via the OpenScale, opencode-go and LLM Gateway routes) accept reasoning-effort levels.
 
 ### Why This Matters
 
@@ -56,7 +56,7 @@ For full-spectrum validation, run the low/medium/high/xhigh sweep against `opena
 
 | Model | Effort range to sweep |
 |---|---|
-| `llmgateway/deepseek-v4.1-flash-1017` | Reasoning model pinned to `#max` (its top thinking tier) by policy, and the default. Treat any other value as unverified until smoke-tested. The reader confirms that `opencode models --standalone` lists the `llmgateway/` prefix of the model you pass to `-m` first. The `opencode-go/` route stays selectable but needs its own login first (`opencode auth login opencode-go`) |
+| `llmgateway/deepseek-v4.1-flash-1017` | Reasoning model pinned to `#max` (its top thinking tier) by policy, and the deep-loop fan-out default. Treat any other value as unverified until smoke-tested. The reader confirms that `opencode models --standalone` lists the `llmgateway/` prefix of the model you pass to `-m` first. The `opencode-go/` route stays selectable but needs its own login first (`opencode auth login opencode-go`) |
 | `openai/gpt-6-sol` | The level rides on the model id (`-m openai/gpt-6-sol#<level>`), mapping to OpenAI reasoning effort. Which levels it accepts is unverified on 2.3.2 |
 
 

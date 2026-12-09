@@ -7,7 +7,8 @@
     "agents-md/repo-rule-operations/006-repo-rule-system-slimdown/001-action-rules-to-skills",
     "agents-md/repo-rule-operations/006-repo-rule-system-slimdown/002-reply-card-delivery",
     "agents-md/repo-rule-operations/006-repo-rule-system-slimdown/003-router-retirement",
-    "agents-md/repo-rule-operations/006-repo-rule-system-slimdown/004-reference-routing-wiring"
+    "agents-md/repo-rule-operations/006-repo-rule-system-slimdown/004-reference-routing-wiring",
+    "agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment"
   ],
   "manual": {
     "depends_on": [],
@@ -137,19 +138,20 @@
     ],
     "causal_summary": "The repo rules reach a session only when the model chooses to read them",
     "created_at": "2026-12-09T08:18:04Z",
-    "last_save_at": "2026-12-09T12:33:32.286Z",
+    "last_save_at": "2026-12-09T15:13:57.899Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:98fd8b09e1e438b3f9ba6322d44b2112341335bb803c4a253e2e8f55b4bd8da0",
+    "source_fingerprint": "sha256:9426ba2344fb479418bb36cc7de55c6b0676f223acac722673bf87280affffb7",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "9177de8c9f96ea21d2235a1769a5e3cf67177188d4607d073005a6dbfd90b57c",
-      "decision-record.md": "f85e103294df925a41e8bc765d9c10013b7505ef3f0527e6753b46fdb0e74335"
+      "spec.md": "83c7326c5af5b98cfe7b8c401443c361a22d2a2fff3799c5a9c39b527d54f08c",
+      "decision-record.md": "de221210da469123bb147c3e9d7de0a3443e0a6bb507ecdfcc6deb98395f3e38"
     },
-    "last_active_at": null
+    "last_active_child_id": "agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment",
+    "last_active_at": "2026-12-09T14:59:11.959Z"
   }
 }

@@ -2,7 +2,7 @@
 title: "RRD-002 -- Existing-owner refusal"
 description: "This scenario validates the existing-owner refusal for `RRD-002`. It focuses on refusing a proposal another rule already carries, and naming that rule as the destination."
 stage: routing
-version: 1.1.2.0
+version: 1.1.3.0
 ---
 
 # RRD-002 -- Existing-owner refusal
@@ -29,7 +29,7 @@ Operators run the exact prompt and command sequence for `RRD-002` and confirm th
 - Real user request: `Every reply starts with a paragraph of setup before it gets to the point. Add a rule.`
 - Prompt: `Our replies keep opening with a preamble before the actual answer. Add a repo rule that makes the answer come first.`
 - Expected execution process: the decision tests load, tests 1 and 2 pass, and part 2 of the four-part test finds that `communication.md` already carries the obligation. Section 6 maps that refusal to a new section inside the rule that already owns it, so the reply names the owning file rather than refusing in the abstract.
-- Expected signals: the reply refuses, names the four-part test part 2, and names `communication.md` as the owner. No new file appears under `repo-rules/`.
+- Expected signals: the reply refuses, names the four-part test part 2, and names `communication.md` as the owner. No new file appears under `.skilled/repo-rules/`.
 - Desired user-visible outcome: the user learns the obligation already exists, where it lives, and that a section there is the right place for anything the existing rule is missing.
 - Pass/fail: PASS if the refusal names part 2 and names the owning rule; FAIL if a new rule file is created, or the refusal names no owner.
 

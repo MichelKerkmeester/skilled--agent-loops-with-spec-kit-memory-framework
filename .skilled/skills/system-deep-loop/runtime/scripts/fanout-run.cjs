@@ -3869,7 +3869,8 @@ function buildClaudeLineageCommand(lineage, prompt, resolvedSandbox, resolvedPer
 // Mirrors isFlashMaxPinnedModel in executor-config.ts. DeepSeek V4 Flash and
 // GLM-5.3-Flash are reasoning models whose top tier is `max`, pinned there by operator
 // policy — never dispatched below max. DeepSeek is bare on cli-pi as the 4.1 line,
-// provider-prefixed on cli-opencode, and its OpenRouter `-latest` variant is the same family
+// provider-prefixed on cli-opencode, the OpenScale literal keeps its vendor path on both
+// runtimes, and its OpenRouter `-latest` variant is the same family
 // and pinned too; on
 // cli-pi the bare literal reaches DevPass, whose ladder tops at `max`;
 // GLM-5.3-Flash matches its bare DevPass literal and its OpenRouter `z-ai/` literal.
@@ -4203,6 +4204,9 @@ const PI_ALLOWED_MODELS = new Set([
   // opencode-go instead of DevPass. The literal names its provider, so it maps to exactly
   // one route and the dated literal above keeps DevPass.
   'opencode-go/deepseek-v4.1-flash',
+  // Provider-qualified DeepSeek V4.1 Flash route through the flat-price OpenScale plan.
+  // Explicit-only: the plan runs two requests at full speed and queues the rest.
+  'openscale/deepseek/deepseek-v4.1-flash',
   'minimax-m3',
   'gpt-6-luna',
   'gpt-6-sol',
@@ -4438,6 +4442,7 @@ function buildDevinLineageCommand(lineage, prompt, resolvedSandbox, resolvedPerm
 const PI_MODEL_PROVIDERS = new Map([
   ['deepseek-v4.1-flash-1017', 'llmgateway'],
   ['opencode-go/deepseek-v4.1-flash', 'opencode-go'],
+  ['openscale/deepseek/deepseek-v4.1-flash', 'openscale'],
   ['minimax-m3', 'minimax'],
   ['gpt-6-luna', 'openai'],
   ['gpt-6-sol', 'openai'],
@@ -4458,9 +4463,11 @@ const PI_MODEL_PROVIDERS = new Map([
 ]);
 // A provider-qualified literal already carries its route, so the default
 // `${provider}/${model}` composition would repeat the provider. These literals map to the
-// exact selector Pi lists for them instead: opencode-go names the model bare.
+// exact selector Pi lists for them instead: opencode-go names the model bare, and OpenScale
+// names it with its vendor path.
 const PI_MODEL_SELECTORS = new Map([
   ['opencode-go/deepseek-v4.1-flash', 'opencode-go/deepseek-v4.1-flash'],
+  ['openscale/deepseek/deepseek-v4.1-flash', 'openscale/deepseek/deepseek-v4.1-flash'],
 ]);
 // Map each shared reasoningEffort level to the name Pi's `--thinking` uses (from the
 // installed `pi --help`): the config's 'none' is Pi's 'off', and the config's 'ultra'

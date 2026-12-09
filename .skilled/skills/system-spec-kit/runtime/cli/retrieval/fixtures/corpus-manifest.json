@@ -1,5 +1,5 @@
 {
-  "corpusHash": "fba483c4da3cb32061e8723ad8ae4e9a5d1b7896055263f0728d040d835bd893",
+  "corpusHash": "c5f70f70d7b5ba60e55bd70a75b7fe85ef17ae1f1fca7debb6047cf296234d24",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 31075,
+  "includedPathCount": 31094,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -1655,6 +1655,7 @@
     ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v2.0.0.0.md",
     ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v2.0.1.0.md",
     ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v2.0.2.0.md",
+    ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v2.0.3.0.md",
     ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/context-leaf-agent.md",
     ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/deep-research-agent-iterations.md",
     ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/deep-review-agent-audit.md",
@@ -1915,6 +1916,7 @@
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.20.0.md",
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.21.0.md",
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.22.0.md",
+    ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.23.0.md",
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.3.0.md",
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.4.0.md",
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.5.0.md",
@@ -7730,6 +7732,7 @@
     ".skilled/skills/system-deep-loop/changelog/v2.1.7.0.md",
     ".skilled/skills/system-deep-loop/changelog/v2.2.0.0.md",
     ".skilled/skills/system-deep-loop/changelog/v2.2.1.0.md",
+    ".skilled/skills/system-deep-loop/changelog/v2.2.2.0.md",
     ".skilled/skills/system-deep-loop/deep-research/README.md",
     ".skilled/skills/system-deep-loop/deep-research/ROUTER.md",
     ".skilled/skills/system-deep-loop/deep-research/SKILL.md",
@@ -9949,6 +9952,11 @@
     "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/004-reference-routing-wiring/plan.md",
     "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/004-reference-routing-wiring/spec.md",
     "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/004-reference-routing-wiring/tasks.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment/acceptance-criteria.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment/implementation-summary.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment/plan.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment/spec.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment/tasks.md",
     "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/decision-record.md",
     "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/spec.md",
     "specs/agents/001-orchestrator-inline-authority/acceptance-criteria.md",
@@ -10777,6 +10785,12 @@
     "specs/cli-external-orchestration/model-rosters/008-glm-5-3-opencode-go-roster/plan.md",
     "specs/cli-external-orchestration/model-rosters/008-glm-5-3-opencode-go-roster/spec.md",
     "specs/cli-external-orchestration/model-rosters/008-glm-5-3-opencode-go-roster/tasks.md",
+    "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/acceptance-criteria.md",
+    "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/decision-record.md",
+    "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/implementation-summary.md",
+    "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/plan.md",
+    "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/spec.md",
+    "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/tasks.md",
     "specs/cli-external-orchestration/opencode-platform/001-layer-3-own-paths-baseline/implementation-summary.md",
     "specs/cli-external-orchestration/opencode-platform/001-layer-3-own-paths-baseline/plan.md",
     "specs/cli-external-orchestration/opencode-platform/001-layer-3-own-paths-baseline/spec.md",
@@ -17798,6 +17812,7 @@
     "specs/sk-git/live-sync-and-publishing/006-remote-push-approval/spec.md",
     "specs/sk-git/live-sync-and-publishing/006-remote-push-approval/tasks.md",
     "specs/sk-git/live-sync-and-publishing/007-operator-decision-waits/acceptance-criteria.md",
+    "specs/sk-git/live-sync-and-publishing/007-operator-decision-waits/decision-record.md",
     "specs/sk-git/live-sync-and-publishing/007-operator-decision-waits/implementation-summary.md",
     "specs/sk-git/live-sync-and-publishing/007-operator-decision-waits/plan.md",
     "specs/sk-git/live-sync-and-publishing/007-operator-decision-waits/spec.md",
@@ -22422,6 +22437,10 @@
     "specs/system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes/plan.md",
     "specs/system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes/spec.md",
     "specs/system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes/tasks.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/007-agents-md-link-target/implementation-summary.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/007-agents-md-link-target/plan.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/007-agents-md-link-target/spec.md",
+    "specs/system-skilled-doctor/009-flat-consumer-layout/007-agents-md-link-target/tasks.md",
     "specs/system-skilled-doctor/009-flat-consumer-layout/spec.md",
     "specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/000-release-and-program-cleanup/001-release-readiness/001-fix-additional-release-readiness-findings/__tier2-h-deferred.md",
     "specs/system-speckit/memory-search-and-knowledge/001-graph-and-context-optimization/000-release-and-program-cleanup/001-release-readiness/001-fix-additional-release-readiness-findings/implementation-summary.md",
@@ -31107,7 +31126,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "befafac0522430b5de2b9aeb5f7a3ebd789e6ab405e4765063aae7b961f15b65",
+  "manifestHash": "fe1ef886bc94dfbafbc80f1dadb0f6357360a1768e3b0958658728186f3abe22",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -32182,6 +32201,10 @@
       "reason": "excluded directory"
     },
     {
+      "path": "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment/scratch",
+      "reason": "excluded directory"
+    },
+    {
       "path": "specs/agents-md/repo-rule-operations/z_archive",
       "reason": "excluded directory"
     },
@@ -33043,6 +33066,10 @@
     },
     {
       "path": "specs/cli-external-orchestration/model-rosters/008-glm-5-3-opencode-go-roster/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/scratch",
       "reason": "excluded directory"
     },
     {
@@ -41423,6 +41450,10 @@
     },
     {
       "path": "specs/system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/007-agents-md-link-target/scratch",
       "reason": "excluded directory"
     },
     {

@@ -2,10 +2,10 @@
   "counts": {
     "duplicate-phrase": 49,
     "missing-frontmatter": 7728,
-    "ok": 21717,
+    "ok": 21736,
     "valid-empty-list": 1581
   },
-  "documentsScanned": 31075,
+  "documentsScanned": 31094,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -27,7 +27,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "befafac0522430b5de2b9aeb5f7a3ebd789e6ab405e4765063aae7b961f15b65",
+  "manifestHash": "fe1ef886bc94dfbafbc80f1dadb0f6357360a1768e3b0958658728186f3abe22",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -36,7 +36,7 @@
       "generic-workflow-word": 71,
       "numeric-only": 38,
       "prose-sentence": 14,
-      "single-token": 352,
+      "single-token": 349,
       "stop-word-only": 9,
       "template-default": 22
     },
@@ -45,9 +45,9 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 48553,
+      "ok": 48511,
       "prose-sentence": 23,
-      "single-token": 158,
+      "single-token": 154,
       "stop-word-only": 1,
       "template-default": 19
     }
@@ -58898,6 +58898,10 @@
       "reason": "excluded directory"
     },
     {
+      "path": "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment/scratch",
+      "reason": "excluded directory"
+    },
+    {
       "path": "specs/agents-md/repo-rule-operations/z_archive",
       "reason": "excluded directory"
     },
@@ -59759,6 +59763,10 @@
     },
     {
       "path": "specs/cli-external-orchestration/model-rosters/008-glm-5-3-opencode-go-roster/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/scratch",
       "reason": "excluded directory"
     },
     {
@@ -68139,6 +68147,10 @@
     },
     {
       "path": "specs/system-skilled-doctor/009-flat-consumer-layout/006-fresh-review-fixes/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-doctor/009-flat-consumer-layout/007-agents-md-link-target/scratch",
       "reason": "excluded directory"
     },
     {

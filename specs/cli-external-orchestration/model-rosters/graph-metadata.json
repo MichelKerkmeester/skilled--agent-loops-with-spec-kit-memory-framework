@@ -11,7 +11,8 @@
     "cli-external-orchestration/model-rosters/005-gpt-6-1-terra-roster",
     "cli-external-orchestration/model-rosters/006-remove-llmgateway-luna-route",
     "cli-external-orchestration/model-rosters/007-hy4-flash-free-opencode-roster",
-    "cli-external-orchestration/model-rosters/008-glm-5-3-opencode-go-roster"
+    "cli-external-orchestration/model-rosters/008-glm-5-3-opencode-go-roster",
+    "cli-external-orchestration/model-rosters/009-openscale-deepseek-provider"
   ],
   "manual": {
     "depends_on": [],

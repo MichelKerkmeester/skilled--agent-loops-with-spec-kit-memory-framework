@@ -9,7 +9,7 @@ trigger_phrases:
   - "pi tool surface"
 importance_tier: normal
 contextType: implementation
-version: 1.5.7.0
+version: 1.5.8.0
 ---
 
 # Pi CLI Unique Capabilities
@@ -173,6 +173,6 @@ Devin's built-in surface is materially larger (file ops, shell, fetch, `run_suba
 ### When to Name a Provider-Specific Model
 
 - The task specifically needs a GPT-6 tier (`gpt-6-luna`/`sol`) or GPT-6.1 Terra (`gpt-6.1-terra`) — dispatch through the built-in `openai` provider per the authenticated roster in `cli-reference.md` §13
-- When the task has no model-specific requirement, name `llmgateway/deepseek-v4.1-flash-1017`, the repository default in `.pi/settings.json`, explicitly. Pi's builtin `google` default has no authenticated model here
+- When the task has no model-specific requirement, name `openscale/deepseek/deepseek-v4.1-flash` at `--thinking max`, the skill default for a direct dispatch, explicitly. Pi's builtin `google` default has no authenticated model here
 
 **Avoid for:** Any model or provider not named in the authenticated roster — Pi's own documentation-only provider breadth is not a license to guess at an unconfirmed model id.

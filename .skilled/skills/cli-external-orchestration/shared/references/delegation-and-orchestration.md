@@ -2,31 +2,17 @@
 title: "Delegation and orchestration"
 description: "Delegating makes you the orchestrator; brief with evidence, and no single model's verdict closes a question."
 trigger_phrases:
-  - "orchestrate posture"
   - "one model is one opinion"
-  - "second lens"
-  - "diverge the lens"
   - "the brief carries evidence"
   - "don't put the conclusion in the brief"
-  - "accepting a return"
   - "the delegate said complete"
-  - "verify the citation"
-  - "scope travels with the work"
   - "bind write authority"
   - "read the executor contract"
-  - "delegate or not"
   - "cheaper to just do it"
-  - "repair loop for a failed check"
   - "two delegates disagree"
-  - "fan out lineage"
-  - "sub-agent"
-  - "CLI executor"
-  - "deep loop"
-  - "sub-agent result"
-  - "delegate to another model"
 importance_tier: important
 contextType: implementation
-version: 1.1.1.0
+version: 1.1.1.1
 ---
 
 # Delegation and orchestration

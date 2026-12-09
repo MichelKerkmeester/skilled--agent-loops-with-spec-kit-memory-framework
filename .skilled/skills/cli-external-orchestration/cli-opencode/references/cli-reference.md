@@ -10,7 +10,7 @@ trigger_phrases:
   - "opencode version drift"
 importance_tier: important
 contextType: implementation
-version: 1.4.33.0
+version: 1.4.34.0
 ---
 
 # OpenCode CLI - Complete Command Reference
@@ -135,16 +135,16 @@ The skill builds every dispatch from a base shape and overlays use-case-specific
 ```bash
 cd "$REPO_ROOT" && opencode run --standalone \
   --agent <agent-slug> \
-  -m llmgateway/deepseek-v4.1-flash-1017#max \
+  -m openscale/deepseek/deepseek-v4.1-flash#max \
   --format json \
   "<prompt>" </dev/null
 ```
 
-The working directory moves into the `cd`, and the effort level rides on `-m` as the `#max` suffix. A child dispatch adds `--standalone`. `llmgateway/deepseek-v4.1-flash-1017` is the single default; a reader confirms that `opencode models --standalone` lists the `llmgateway/` prefix first.
+The working directory moves into the `cd`, and the effort level rides on `-m` as the `#max` suffix. A child dispatch adds `--standalone`. `openscale/deepseek/deepseek-v4.1-flash` is the single default for a direct dispatch. A reader confirms that `opencode models --standalone` lists the `openscale/` prefix and that `opencode auth list` shows `OpenScale` first.
 
 | Flag | Default | Reason |
 |------|---------|--------|
-| `-m` | `llmgateway/deepseek-v4.1-flash-1017#max` | The DevPass LLM Gateway fronts the latency-optimized flash model, with max-tier effort as the `#max` suffix on the model id. The operator may override it (e.g. any live OpenAI GPT-6 slug: `openai/gpt-6-sol`, `openai/gpt-6-sol-fast`, `openai/gpt-6-luna`, `openai/gpt-6-luna-fast`, `openai/gpt-6.1-terra`, `openai/gpt-6.1-terra-fast`) |
+| `-m` | `openscale/deepseek/deepseek-v4.1-flash#max` | The operator's flat-price OpenScale plan fronts the latency-optimized flash model, with max-tier effort as the `#max` suffix on the model id. The operator may override it (e.g. any live OpenAI GPT-6 slug: `openai/gpt-6-sol`, `openai/gpt-6-sol-fast`, `openai/gpt-6-luna`, `openai/gpt-6-luna-fast`, `openai/gpt-6.1-terra`, `openai/gpt-6.1-terra-fast`) |
 | `--agent` | per use case | Required for use case 1 / 3, optional for use case 2 |
 | `--format json` | json | Structured event stream is what external runtimes parse |
 
@@ -157,7 +157,7 @@ The working directory moves into the `cd`, and the effort level rides on `-m` as
 ALWAYS append `</dev/null` AFTER the prompt argument and BEFORE the stdout/stderr redirects:
 
 ```bash
-opencode run --standalone -m llmgateway/deepseek-v4.1-flash-1017#max "<prompt>" </dev/null > stdout.log 2> stderr.log
+opencode run --standalone -m openscale/deepseek/deepseek-v4.1-flash#max "<prompt>" </dev/null > stdout.log 2> stderr.log
 #                                                                        ^^^^^^^^^^
 #                                                                        redirects stdin from /dev/null → immediate EOF
 ```
@@ -177,17 +177,19 @@ Before the first dispatch in a session, run a one-shot auth pre-flight so a miss
 ```bash
 # Pre-flight: `models` takes no provider argument, so list once on a private server and filter per provider
 V2_MODELS=$(opencode models --standalone 2>/dev/null)
-printf '%s\n' "$V2_MODELS" | grep '^llmgateway/'  >/dev/null && LLMGATEWAY_OK=1 || LLMGATEWAY_OK=0    # LLM Gateway (DevPass); the default route
+printf '%s\n' "$V2_MODELS" | grep '^openscale/'   >/dev/null && OPENSCALE_OK=1 || OPENSCALE_OK=0      # OpenScale plan; the default route
+opencode auth list 2>/dev/null | grep -q '^OpenScale' || [ -n "${OPENSCALE_API_KEY-}" ] || OPENSCALE_OK=0  # the repo config lists openscale/ ids with no key, so check for a stored or exported key too
+printf '%s\n' "$V2_MODELS" | grep '^llmgateway/'  >/dev/null && LLMGATEWAY_OK=1 || LLMGATEWAY_OK=0    # LLM Gateway (DevPass); the deep-loop fan-out default
 printf '%s\n' "$V2_MODELS" | grep '^opencode-go/' >/dev/null && OPENCODE_GO_OK=1 || OPENCODE_GO_OK=0  # OpenCode Go gateway (2.0.32 lists none here unless logged in separately)
-DEFAULT_OK=$LLMGATEWAY_OK                                                                             # the default is on LLM Gateway
+DEFAULT_OK=$OPENSCALE_OK                                                                              # the default is on OpenScale
 MINIMAX_TOKEN_OK=0; MINIMAX_DIRECT_OK=0                                                               # 2.0.32 lists no minimax provider
-echo "default=$DEFAULT_OK opencode_go=$OPENCODE_GO_OK minimax_token=$MINIMAX_TOKEN_OK minimax_direct=$MINIMAX_DIRECT_OK llmgateway=$LLMGATEWAY_OK"
+echo "default=$DEFAULT_OK opencode_go=$OPENCODE_GO_OK minimax_token=$MINIMAX_TOKEN_OK minimax_direct=$MINIMAX_DIRECT_OK llmgateway=$LLMGATEWAY_OK openscale=$OPENSCALE_OK"
 ```
 
 | State | DEFAULT_OK | Action |
 |-------|----------------|--------|
-| Default available | 1 | Proceed with `-m llmgateway/deepseek-v4.1-flash-1017#max` (confirm that `opencode models --standalone` lists the `llmgateway/` prefix first) |
-| Default missing | 0 | **ASK user** before substituting (offer A: openai/gpt-6-sol, B: set up the default provider `llmgateway` and retry, C: name a different model). Do not dispatch until configured |
+| Default available | 1 | Proceed with `-m openscale/deepseek/deepseek-v4.1-flash#max` (the pre-flight above already checked the `openscale/` listing and the stored credential) |
+| Default missing | 0 | **ASK user** before substituting (offer A: openai/gpt-6-sol, B: store the OpenScale key for the default provider `openscale` and retry, C: name a different model). Do not dispatch until configured |
 
 **MiniMax routing** (default = Token Plan, Direct API is the pay-per-token alternative):
 
@@ -201,7 +203,10 @@ echo "default=$DEFAULT_OK opencode_go=$OPENCODE_GO_OK minimax_token=$MINIMAX_TOK
 **Login / setup command shapes** (the AI surfaces these to the user, who runs them in their own terminal):
 
 ```bash
-# Default: LLM Gateway (DevPass). Interactive: pick "DevPass (LLM Gateway)".
+# Default: OpenScale. Not an `opencode auth login` provider: import the Keychain key with the
+# command in .pi/custom-providers.md §6, so the key never reaches a command line or the environment.
+
+# LLM Gateway (DevPass), the deep-loop fan-out default. Interactive: pick "DevPass (LLM Gateway)".
 opencode auth login llmgateway
 
 # MiniMax Token Plan: DEFAULT MiniMax path (subscription). Interactive: pick "MiniMax Token Plan (minimax.io)".
@@ -225,11 +230,11 @@ Surface these verbatim to the operator when the pre-flight decision tree lands o
 **Default missing, fallback configured:**
 
 ```text
-The skill default is not configured on this machine (`llmgateway/deepseek-v4.1-flash-1017`).
+The skill default is not configured on this machine (`openscale/deepseek/deepseek-v4.1-flash`).
 A configured fallback is available. Pick one:
   A) Use `-m openai/gpt-6-sol#high` (OpenAI flagship persona, configured now, paid)
   B) Use `kimi-for-coding/k2p7` (Kimi For Coding plan, configured now: subscription)
-  C) Run the default provider's login first (`opencode auth login llmgateway`), then retry the original dispatch
+  C) Store the default provider's key first (the OpenScale import in .pi/custom-providers.md §6), then retry the original dispatch
   D) Name a different model: paste the `-m <provider/model>` you want to use
 ```
 
@@ -239,7 +244,8 @@ A configured fallback is available. Pick one:
 No supported providers are configured on this machine. Run one:
   - `opencode auth login`                   (MiniMax Token Plan: default MiniMax path; pick "MiniMax Token Plan (minimax.io)" → provider minimax-coding-plan; model minimax-coding-plan/MiniMax-M3)
   - `opencode auth login minimax`           (MiniMax Direct API: pay-per-token; needs MINIMAX_API_KEY; model minimax/MiniMax-M3)
-  - `opencode auth login`                   (LLM Gateway: pick "DevPass (LLM Gateway)" → provider llmgateway; the default route, model llmgateway/deepseek-v4.1-flash-1017)
+  - OpenScale Keychain import            (the default route, model openscale/deepseek/deepseek-v4.1-flash; command in .pi/custom-providers.md §6)
+  - `opencode auth login`                   (LLM Gateway: pick "DevPass (LLM Gateway)" → provider llmgateway; the fan-out default, model llmgateway/deepseek-v4.1-flash-1017)
   - `opencode auth login`                   (Kimi For Coding plan: Kimi/Moonshot coding subscription; provider kimi-for-coding; model kimi-for-coding/k2p7)
   - `opencode auth login`                   (Z.AI GLM Coding Plan: GLM coding subscription; provider zai-coding-plan; model zai-coding-plan/glm-5.2)
   - `opencode auth login openai`            (OpenAI premium alternative: paid)
@@ -252,7 +258,7 @@ Which would you like to set up? Confirm when login finishes; the skill will retr
 
 ## 5. MODEL SELECTION
 
-The default is `-m llmgateway/deepseek-v4.1-flash-1017#max` (DevPass LLM Gateway, with flash max-tier-pinned by policy), once `opencode models --standalone` lists the `llmgateway/` prefix. Reasoning effort is expressed as the `#<level>` suffix on the model id, which maps to a provider-specific effort scale. The model string is always `provider/model-id`. List with `opencode models --standalone` and filter for the `<provider>/` prefix.
+The default is `-m openscale/deepseek/deepseek-v4.1-flash#max` (the OpenScale plan, with flash max-tier-pinned by policy), once `opencode models --standalone` lists the `openscale/` prefix and the OpenScale credential is stored. Reasoning effort is expressed as the `#<level>` suffix on the model id, which maps to a provider-specific effort scale. The model string is always `provider/model-id`. List with `opencode models --standalone` and filter for the `<provider>/` prefix.
 
 **Full provider/model roster, the GPT-6 slug grid and the per-provider effort map (`-m provider/model#<level>`) → [providers-and-models.md](./providers-and-models.md).**
 
@@ -327,7 +333,7 @@ There is no per-session directory under `~/.opencode/state/<sessionID>/` on a st
 
 This reference is pinned to OpenCode 2 at 2.3.2, the only supported version. If the live binary reports a different version, do the following:
 
-1. Run `opencode run --help -m llmgateway/deepseek-v4.1-flash-1017 </dev/null` and diff the flag list against Section 4.
+1. Run `opencode run --help -m openscale/deepseek/deepseek-v4.1-flash </dev/null` and diff the flag list against Section 4.
 2. Run `opencode --help` and diff the subcommand list against Section 3.
 3. If a flag was renamed, prefer the new name in the dispatch. If a flag was removed, fall back to the closest analogue and surface the drift in the calling AI's response.
 4. If the live binary reports a major version other than 2, the resolvers classify it `unknown`. A deep-loop lineage refuses it, and the dispatch guard checks every rule against it. Re-validate the entire skill against the new flag table and bump the cli-opencode minor version.

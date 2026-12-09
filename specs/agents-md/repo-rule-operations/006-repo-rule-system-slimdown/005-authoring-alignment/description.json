@@ -1,0 +1,22 @@
+{
+  "level": "2",
+  "specFolder": "agents-md/repo-rule-operations/006-repo-rule-system-slimdown/005-authoring-alignment",
+  "description": "Phase 5: authoring-alignment",
+  "keywords": [
+    "phase",
+    "authoring-alignment"
+  ],
+  "lastUpdated": "2026-12-09T14:59:11.928Z",
+  "specId": "005",
+  "folderSlug": "authoring-alignment",
+  "parentChain": [
+    "agents-md",
+    "repo-rule-operations",
+    "006-repo-rule-system-slimdown"
+  ],
+  "memorySequence": 2,
+  "memoryNameHistory": [
+    "09-12-26_15-58__aligned-sk-create-repo-rule-docs-command-metadata.md",
+    "09-12-26_15-59__aligned-sk-create-repo-rule-docs-command-metadata.md"
+  ]
+}

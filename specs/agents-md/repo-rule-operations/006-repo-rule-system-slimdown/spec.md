@@ -98,6 +98,7 @@ Rules that govern an action travel with the skill that owns the action, the repl
 | 2 | 002-reply-card-delivery/ | Generate reply-rule cards and inject them at session start | Complete |
 | 3 | 003-router-retirement/ | Delete the router and Gate 5, rescope the checker, doctor and CI | Complete |
 | 4 | 004-reference-routing-wiring/ | Wire the moved references into their owning skills' routers and docs | Complete |
+| 5 | 005-authoring-alignment/ | Align the authoring mode, its command and its playbook with the slimmed system | Complete |
 
 ### Phase Transition Rules
 
@@ -113,6 +114,7 @@ Rules that govern an action travel with the skill that owns the action, the repl
 | 001-action-rules-to-skills | 002-reply-card-delivery | Only the three reply rules remain in `.skilled/repo-rules/` | `ls .skilled/repo-rules/*.md` lists three rules and the README |
 | 002-reply-card-delivery | 003-router-retirement | A startup session brief carries the three cards | `session-prime` test passes |
 | 003-router-retirement | 004-reference-routing-wiring | The router is gone and the moved references are reachable only through `AGENTS.md` | `verify-router-sync.cjs` reports four orphans |
+| 004-reference-routing-wiring | 005-authoring-alignment | A review finds the authoring mode still teaching the pre-slimdown corpus | `check-repo-rules.cjs` 7/7 and the mode docs validate |
 <!-- /ANCHOR:phase-map -->
 
 ---
