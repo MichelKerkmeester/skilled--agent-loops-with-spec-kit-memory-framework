@@ -5,7 +5,7 @@ trigger_phrases:
   - "bots-ui style sheet"
   - "change a colour a weight or a glyph"
   - "terminal style inks and roles"
-version: 1.0.0.1
+version: 1.0.0.2
 ---
 
 # bots-tui src/style: the style sheet and its resolver
@@ -39,7 +39,7 @@ See the result in every component:
 cargo test -q --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --test gallery -- --nocapture
 ```
 
-The run prints all 35 components in all 159 states with colour, and writes the same frames under the target folder so two runs can be compared.
+The run prints all 36 components in all 161 states with colour, and writes the same frames under the target folder so two runs can be compared.
 
 ### 2.2 A weight
 

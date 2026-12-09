@@ -2,8 +2,9 @@
 // MODULE: Palette Layout
 // ───────────────────────────────────────────────────────────────────
 
-//! Where the command menu and the help panel dock in the main pane: the rows each of them draws,
-//! the entry and key windows they page through and the rows the pane above them keeps.
+//! Where the command menu, the help panel and the health page dock in the main pane: the rows
+//! each of them draws, the entry and key windows they page through and the rows the pane above
+//! them keeps.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
@@ -14,7 +15,7 @@ use ratatui::layout::Rect;
 use crate::ids::BotId;
 use crate::layout::frame::body_rect;
 use crate::layout::overlay::{dock, rule_rows};
-use crate::state::{State, Verb};
+use crate::state::{HealthRow, State, Verb};
 use crate::style::metrics::PANEL_MARGIN;
 
 // ───────────────────────────────────────────────────────────────────
@@ -31,6 +32,18 @@ const CONFIRM_GAP: usize = 1;
 // ───────────────────────────────────────────────────────────────────
 // 3. TYPES
 // ───────────────────────────────────────────────────────────────────
+
+/// The health page at one main pane: the rectangle it draws in, its rows wrapped to the panel's
+/// width, and the rows under its title it shows at once.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct HealthPage {
+    /// The panel's own rectangle, its rule on the first row and its title on the next.
+    pub panel: Rect,
+    /// Every row under the title, in draw order, each one cell row tall.
+    pub rows: Vec<HealthRow>,
+    /// The rows of that list the panel shows at once under its title.
+    pub room: usize,
+}
 
 /// The command menu at one main pane: the rectangle it draws in, the entries it reaches and
 /// whether its confirm line stands under them.
@@ -141,6 +154,52 @@ pub fn help(state: &State, main: Rect) -> Help {
     Help { panel, rows, room }
 }
 
+/// The health page at one main pane.
+///
+/// The page is as tall as its title and rows, so a short page takes no row the pane above needs,
+/// and a page the pane does not hold pages through the state's own health scroll, its title kept.
+pub fn health(state: &State, main: Rect) -> HealthPage {
+    let rows = health_page_rows(state, usize::from(main.width.saturating_sub(PANEL_MARGIN)));
+    let content = u16::try_from(rows.len().saturating_add(1)).unwrap_or(u16::MAX);
+    let (_, panel) = dock(main, content);
+    let room = rows.len().min(under_rule(main).saturating_sub(1));
+    HealthPage { panel, rows, room }
+}
+
+/// The health page's rows at one width, each detail indented under its bot and each one wrapped
+/// to a cell row, so the scroll counts the rows the panel draws.
+///
+/// A bot's heading is drawn on one row, cut at the edge as a list row is, because a name and a
+/// state word are short and a heading that wrapped would read as a detail.
+pub fn health_page_rows(state: &State, width: usize) -> Vec<HealthRow> {
+    let width = width.max(1);
+    let mut rows: Vec<HealthRow> = Vec::new();
+    let wrapped = |text: &str, indent: usize| -> Vec<String> {
+        let pad = " ".repeat(indent);
+        crate::text::wrap(text, width.saturating_sub(indent).max(1))
+            .into_iter()
+            .map(|line| format!("{pad}{line}"))
+            .collect()
+    };
+    for row in crate::state::health_rows(state) {
+        match row {
+            HealthRow::Detail(text) => {
+                rows.extend(wrapped(&text, 2).into_iter().map(HealthRow::Detail));
+            }
+            // The command sits deeper than the details, so it reads as the thing to copy.
+            HealthRow::Fix(text) => rows.extend(wrapped(&text, 4).into_iter().map(HealthRow::Fix)),
+            HealthRow::Listener(text) => {
+                rows.extend(wrapped(&text, 0).into_iter().map(HealthRow::Listener));
+            }
+            HealthRow::Note(text) => {
+                rows.extend(wrapped(&text, 0).into_iter().map(HealthRow::Note))
+            }
+            other => rows.push(other),
+        }
+    }
+    rows
+}
+
 /// The theme list's own rectangle at one main pane: its rule, its title row and one row per theme
 /// it offers.
 pub fn themes(state: &State, main: Rect) -> Rect {
@@ -162,7 +221,10 @@ pub fn chat_input_drawn(state: &State) -> bool {
 /// above the input instead, so they take only the rows left, page their content there and never
 /// cover the input. Elsewhere, and on a body that keeps the input, they dock to the whole pane.
 pub fn panels_main(state: &State, main: Rect) -> Rect {
-    let open = state.palette.is_some() || state.help.is_some() || state.themes.is_some();
+    let open = state.palette.is_some()
+        || state.help.is_some()
+        || state.health.is_some()
+        || state.themes.is_some();
     if !(chat_input_drawn(state) && open) {
         return main;
     }
@@ -173,6 +235,9 @@ pub fn panels_main(state: &State, main: Rect) -> Rect {
     if state.help.is_some() {
         kept = kept.min(help(state, main).panel.y.saturating_sub(main.y));
     }
+    if state.health.is_some() {
+        kept = kept.min(health(state, main).panel.y.saturating_sub(main.y));
+    }
     if state.themes.is_some() {
         kept = kept.min(themes(state, main).y.saturating_sub(main.y));
     }
@@ -182,8 +247,8 @@ pub fn panels_main(state: &State, main: Rect) -> Rect {
     above_input(state, main)
 }
 
-/// The rows of a main pane above the Chat input: its row, where the body holds them the two rules
-/// around it, and the pane's own bottom rule under all of it.
+/// The rows of a main pane above the Chat input: its row, where the body holds it the rounded frame
+/// around it, and the pane's own bottom row under all of it.
 pub fn above_input(state: &State, main: Rect) -> Rect {
     let composer = if crate::layout::chat::chat_composer_framed(state) {
         3
@@ -267,6 +332,9 @@ pub fn pane(state: &State, main: Rect) -> Rect {
     }
     if state.help.is_some() {
         kept = kept.min(help(state, main).panel.y.saturating_sub(main.y));
+    }
+    if state.health.is_some() {
+        kept = kept.min(health(state, main).panel.y.saturating_sub(main.y));
     }
     if state.themes.is_some() {
         kept = kept.min(themes(state, main).y.saturating_sub(main.y));

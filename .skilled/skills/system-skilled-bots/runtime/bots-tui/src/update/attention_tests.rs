@@ -16,7 +16,9 @@ use crate::model::{
     ActivityGroup, ActivityRow, InboxItem, ItemState, RunState, StatusLastRun, StatusPayload,
     StatusRow,
 };
-use crate::state::{activity_key, AnswerOk, ChatMode, Msg, Phase, Remote, Scope, Size, State};
+use crate::state::{
+    activity_key, AnswerOk, ChatMode, Command, Msg, Phase, Remote, Scope, Size, State,
+};
 use crate::update::update;
 
 // ───────────────────────────────────────────────────────────────────
@@ -673,4 +675,347 @@ fn alt_n_keeps_a_half_typed_answer() {
     assert_eq!(open.buffer, "ok", "the typed answer came back");
     assert_eq!(open.phase, Phase::Typing);
     assert_eq!(open.caret, 2);
+}
+
+/// Whether any effect writes: an answer, a verb or a chat send, the effects nothing here may ask
+/// for before the operator presses Enter.
+fn writes(effects: &[crate::state::Effect]) -> bool {
+    use crate::state::Effect;
+    effects.iter().any(|effect| {
+        matches!(
+            effect,
+            Effect::Answer { .. }
+                | Effect::Verb { .. }
+                | Effect::ChatSend { .. }
+                | Effect::ChatSendTo { .. }
+        )
+    })
+}
+
+/// The command menu lists each waiting question as an `answer` entry, oldest first, after the
+/// commands and before the keys, with its text made printable; with nothing waiting it lists none.
+#[test]
+fn the_menu_lists_each_waiting_item_oldest_first() {
+    let mut state = desk();
+    state.inbox.rows[1].question = "Merge\u{1b}[31m now?".to_string();
+    press(&mut state, Key::Ctrl('p'));
+    let listed = crate::state::palette_listed(&state);
+    let answers: Vec<(usize, &str)> = listed
+        .iter()
+        .enumerate()
+        .filter(|(_, entry)| matches!(entry.command, Command::Answer(_)))
+        .map(|(at, entry)| (at, entry.detail.as_str()))
+        .collect();
+    assert_eq!(
+        answers
+            .iter()
+            .map(|(_, detail)| *detail)
+            .collect::<Vec<_>>(),
+        ["gamma: Question i1?", "beta: Merge?[31m now?"],
+        "{listed:?}"
+    );
+    let bot = listed
+        .iter()
+        .position(|entry| entry.command == Command::Bot)
+        .expect("the bot command is listed");
+    let first_key = listed
+        .iter()
+        .position(|entry| matches!(entry.command, Command::Key(_)))
+        .expect("the keys are listed");
+    assert!(answers.iter().all(|(at, _)| *at > bot && *at < first_key));
+
+    // A question the payload left empty still lists its item, named by its bot, so it stays
+    // reachable from the menu.
+    let mut blank = desk();
+    blank.inbox.rows[0].question = String::new();
+    press(&mut blank, Key::Ctrl('p'));
+    assert!(crate::state::palette_listed(&blank).iter().any(|entry| {
+        entry.command == Command::Answer(ItemId("i1".to_string())) && entry.detail == "gamma: "
+    }));
+
+    let mut quiet = desk();
+    quiet.inbox.rows.clear();
+    press(&mut quiet, Key::Ctrl('p'));
+    assert!(!crate::state::palette_listed(&quiet)
+        .iter()
+        .any(|entry| matches!(entry.command, Command::Answer(_))));
+}
+
+/// Choosing an `answer` entry lands where the next-waiting key would: the Inbox tab, that row and
+/// its prompt, with the menu closed and nothing sent. A typed bot name narrows the list to its
+/// question first.
+#[test]
+fn a_menu_answer_lands_where_alt_n_would() {
+    let mut walked = desk();
+    press(&mut walked, Key::Alt('n'));
+    press(&mut walked, Key::Alt('n'));
+
+    let mut state = desk();
+    press(&mut state, Key::Ctrl('p'));
+    for c in "beta".chars() {
+        press(&mut state, Key::Char(c));
+    }
+    let listed = crate::state::palette_listed(&state);
+    assert_eq!(
+        listed.first().map(|entry| entry.command.clone()),
+        Some(Command::Answer(ItemId("i2".to_string()))),
+        "{listed:?}"
+    );
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert!(!writes(&effects), "{effects:?}");
+    assert!(state.palette.is_none());
+    assert_eq!(state.active_tab, Tab::Inbox);
+    assert_eq!(state.inbox_view.selected, walked.inbox_view.selected);
+    assert_eq!(
+        state.overlay.as_ref().map(|open| open.item_id.clone()),
+        walked.overlay.as_ref().map(|open| open.item_id.clone())
+    );
+    assert_eq!(
+        state.overlay.as_ref().map(|open| open.item_id.0.as_str()),
+        Some("i2")
+    );
+}
+
+/// A question whose word opens with the typed letters never outranks the key those letters name,
+/// nor arms Enter: `ref` runs `r refresh` with the answer listed below it, and a needle only the
+/// question holds lists the answer with no row armed, so Enter opens nothing.
+#[test]
+fn a_question_word_never_arms_its_answer() {
+    let mut state = desk();
+    state.inbox.rows[0].question = "refresh the docs?".to_string();
+    press(&mut state, Key::Ctrl('p'));
+    for c in "ref".chars() {
+        press(&mut state, Key::Char(c));
+    }
+    let listed = crate::state::palette_listed(&state);
+    assert_eq!(
+        listed.first().map(|entry| entry.command.clone()),
+        Some(Command::Key("r refresh")),
+        "{listed:?}"
+    );
+    assert!(
+        listed
+            .iter()
+            .any(|entry| entry.command == Command::Answer(ItemId("i1".to_string()))),
+        "the question still lists its answer: {listed:?}"
+    );
+    assert!(crate::state::palette_armed(&state));
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert!(state.palette.is_none());
+    assert!(state.overlay.is_none(), "no prompt opened");
+    assert_eq!(state.active_tab, Tab::Chat);
+    assert!(
+        effects
+            .iter()
+            .any(|effect| matches!(effect, crate::state::Effect::FetchRefresh { .. })),
+        "{effects:?}"
+    );
+
+    let mut state = desk();
+    state.inbox.rows[0].question = "refresh the docs?".to_string();
+    press(&mut state, Key::Ctrl('p'));
+    for c in "docs".chars() {
+        press(&mut state, Key::Char(c));
+    }
+    let listed = crate::state::palette_listed(&state);
+    assert_eq!(
+        listed.first().map(|entry| entry.command.clone()),
+        Some(Command::Answer(ItemId("i1".to_string()))),
+        "{listed:?}"
+    );
+    assert!(!crate::state::palette_armed(&state));
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert!(!writes(&effects), "{effects:?}");
+    assert!(state.overlay.is_none(), "an unarmed Enter opens no prompt");
+}
+
+/// A desk whose `beta` bot has a failed run selected on the Activity tab.
+fn failed_on_activity(reason: Option<&str>, detail: Option<&str>) -> State {
+    let mut state = desk();
+    state.active_tab = Tab::Activity;
+    let group = ActivityGroup {
+        id: "today".to_string(),
+        title: "Today".to_string(),
+        rows: vec![ActivityRow {
+            bot_id: "beta".to_string(),
+            state: RunState::Failed,
+            at: "2026-12-01T00:03:00.000Z".to_string(),
+            run_id: Some("r9".to_string()),
+            reason: reason.map(str::to_string),
+            detail: detail.map(str::to_string),
+            ..ActivityRow::default()
+        }],
+    };
+    state.activity_view.selected = Some(activity_key(&group, &group.rows[0]));
+    state.activity.rows = vec![group];
+    state.activity.last_ok_at = Some(state.now);
+    state
+}
+
+/// On a selected failed Activity row, the ask key opens the Chat tab on its bot with an unsent
+/// line naming the run and its reason, ready to send with Enter; a run with no reason still asks.
+#[test]
+fn a_failed_row_becomes_an_unsent_chat_draft() {
+    let mut state = failed_on_activity(Some("timeout"), Some("budget"));
+    let effects = update(&mut state, Msg::Key(Key::Char('a')));
+    assert!(!writes(&effects), "{effects:?}");
+    assert_eq!(state.active_tab, Tab::Chat);
+    assert_eq!(state.chat_view.bot, Some(BotId("beta".to_string())));
+    assert_eq!(
+        state.chat_view.draft,
+        "Run r9 failed: timeout (budget). What went wrong?"
+    );
+    assert_eq!(state.chat_view.mode, ChatMode::Typing);
+    assert_eq!(state.chat_view.caret, state.chat_view.draft.chars().count());
+
+    let mut bare = failed_on_activity(None, None);
+    press(&mut bare, Key::Char('a'));
+    assert_eq!(bare.chat_view.draft, "Run r9 failed. What went wrong?");
+
+    // A bot the Chat tab cannot reach has no conversation to ask in, so the key does nothing.
+    let mut stranger = failed_on_activity(Some("timeout"), None);
+    stranger.activity.rows[0].rows[0].bot_id = "zeta".to_string();
+    let group = stranger.activity.rows[0].clone();
+    stranger.activity_view.selected = Some(activity_key(&group, &group.rows[0]));
+    assert!(update(&mut stranger, Msg::Key(Key::Char('a'))).is_empty());
+    assert_eq!(stranger.active_tab, Tab::Activity);
+}
+
+/// Off the Activity tab the key asks about the shown bot's last run, the one the bots column
+/// marks, and the footer names it there.
+#[test]
+fn the_shown_bots_failed_run_becomes_a_draft_from_another_tab() {
+    let mut state = desk();
+    if let Some(run) = state.status.rows.rows[0].last_run.as_mut() {
+        run.exit_reason = Some("hub-down".to_string());
+        run.exit_class = Some("hub".to_string());
+    }
+    assert!(crate::components::footer_keys::labels(&state, FooterLine::One).contains(&"a ask"));
+    let effects = update(&mut state, Msg::Key(Key::Char('a')));
+    assert!(!writes(&effects), "{effects:?}");
+    assert_eq!(state.chat_view.bot, Some(BotId("alpha".to_string())));
+    assert_eq!(
+        state.chat_view.draft,
+        "Run r1 failed: hub-down (hub). What went wrong?"
+    );
+
+    // A last run that ended well offers nothing.
+    let calm = desk();
+    assert!(!crate::components::footer_keys::labels(&calm, FooterLine::One).contains(&"a ask"));
+}
+
+/// A draft already in the composer is set aside as Ctrl+S would set it aside, never overwritten,
+/// and with a set-aside draft already held the composer is left as it stands.
+#[test]
+fn the_failure_draft_sets_a_typed_draft_aside() {
+    let mut state = failed_on_activity(Some("timeout"), None);
+    state.chat_view.draft = "half a line".to_string();
+    press(&mut state, Key::Char('a'));
+    assert_eq!(
+        state.chat_view.draft,
+        "Run r9 failed: timeout. What went wrong?"
+    );
+    assert_eq!(state.chat_view.stash, "half a line");
+    let notice = state.toast.as_ref().map(|toast| toast.text.as_str());
+    assert!(
+        notice.is_some_and(|text| text.contains("Ctrl+S")),
+        "{notice:?}"
+    );
+
+    // A second press finds its own line in the composer and sets nothing more aside.
+    state.active_tab = Tab::Activity;
+    state.chat_view.mode = ChatMode::Main;
+    press(&mut state, Key::Char('a'));
+    assert_eq!(state.chat_view.stash, "half a line");
+
+    let mut full = failed_on_activity(Some("timeout"), None);
+    full.chat_view.draft = "mine".to_string();
+    full.chat_view.stash = "older".to_string();
+    press(&mut full, Key::Char('a'));
+    assert_eq!(full.active_tab, Tab::Chat);
+    assert_eq!(full.chat_view.draft, "mine");
+    assert_eq!(full.chat_view.stash, "older");
+    let notice = full.toast.as_ref().map(|toast| toast.text.as_str());
+    assert!(
+        notice.is_some_and(|text| text.contains("not written")),
+        "{notice:?}"
+    );
+}
+
+/// Gives one bot of the desk a new last run, as a status read that lands would.
+fn new_run(state: &mut State, bot_id: &str, run: &str) {
+    if let Some(row) = state
+        .status
+        .rows
+        .rows
+        .iter_mut()
+        .find(|row| row.bot_id == bot_id)
+    {
+        *row = bot(bot_id, run);
+    }
+}
+
+/// Whether one bot of the desk reads as unseen.
+fn reads_unseen(state: &State, bot_id: &str) -> bool {
+    state
+        .status
+        .rows
+        .rows
+        .iter()
+        .find(|row| row.bot_id == bot_id)
+        .is_some_and(|row| crate::state::unseen(state, row))
+}
+
+/// While the terminal has lost focus the shown bot's new run stays unseen, and the report that
+/// brings focus back marks it seen. A bot the pane stopped showing meanwhile stays unseen.
+#[test]
+fn focus_a_run_that_lands_unfocused_stays_unseen_until_focus_returns() {
+    let mut state = desk();
+    update(&mut state, Msg::Focus { focused: false });
+    assert_eq!(state.focus, crate::state::Focus::Unfocused);
+    new_run(&mut state, "alpha", "r2");
+    update(&mut state, Msg::Branch { name: None });
+    assert!(reads_unseen(&state, "alpha"), "marked seen while unfocused");
+    update(&mut state, Msg::Focus { focused: true });
+    assert_eq!(state.focus, crate::state::Focus::Focused);
+    assert!(!reads_unseen(&state, "alpha"), "focus came back unseen");
+
+    // A run that lands unfocused on a bot the pane no longer shows when focus returns stays news.
+    let mut state = desk();
+    update(&mut state, Msg::Focus { focused: false });
+    new_run(&mut state, "alpha", "r2");
+    update(&mut state, Msg::Branch { name: None });
+    state.chat_view.bot = Some(BotId("beta".to_string()));
+    update(&mut state, Msg::Focus { focused: true });
+    assert!(
+        reads_unseen(&state, "alpha"),
+        "a bot not shown was marked seen"
+    );
+}
+
+/// A terminal that never reported focus marks the shown run seen at once, as the screen always
+/// did, and so does a focused one.
+#[test]
+fn focus_unknown_and_focused_mark_the_shown_run_at_once() {
+    let mut state = desk();
+    assert_eq!(state.focus, crate::state::Focus::Unknown);
+    new_run(&mut state, "alpha", "r2");
+    update(&mut state, Msg::Branch { name: None });
+    assert!(
+        !reads_unseen(&state, "alpha"),
+        "unknown focus left the run unseen"
+    );
+
+    let mut state = desk();
+    update(&mut state, Msg::Focus { focused: true });
+    new_run(&mut state, "alpha", "r2");
+    update(&mut state, Msg::Branch { name: None });
+    assert!(
+        !reads_unseen(&state, "alpha"),
+        "focused left the run unseen"
+    );
+    // A bot the pane does not show stays news whatever the focus.
+    new_run(&mut state, "beta", "r2");
+    update(&mut state, Msg::Branch { name: None });
+    assert!(reads_unseen(&state, "beta"));
 }

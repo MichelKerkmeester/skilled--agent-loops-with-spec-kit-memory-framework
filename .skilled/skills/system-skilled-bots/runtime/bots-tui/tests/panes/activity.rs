@@ -101,7 +101,8 @@ fn activity_groups_draw_in_payload_order() {
 }
 
 /// The 80x24 body is each group's heading over its own rows, with the question under a needs-you
-/// row and every age at the list's right end, and the quiet groups folded to their headings.
+/// row, every age at the list's right end, the working run counting how long it has worked, and
+/// the quiet groups folded to their headings.
 #[test]
 fn activity_body_reads_the_counts_over_its_rows() {
     let state = frame_state("Shell, Activity tab, rows", 80, 24);
@@ -115,7 +116,7 @@ fn activity_body_reads_the_counts_over_its_rows() {
         "     Which channel?".to_string(),
         String::new(),
         " Working 1".to_string(),
-        row_with_age("   \u{25d1} nightly-report", "now"),
+        row_with_age("   \u{25d1} nightly-report", "24s"),
         String::new(),
         " \u{25b8} Scheduled 2".to_string(),
         " \u{25b8} Done 1".to_string(),

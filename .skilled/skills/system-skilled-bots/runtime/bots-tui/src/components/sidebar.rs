@@ -13,10 +13,11 @@
 use ratatui::text::{Line, Span};
 use unicode_width::UnicodeWidthStr;
 
+use crate::components::activity_row::{reason, working_age};
 use crate::components::clip_spans;
 use crate::components::status_mark::{marker, state_color};
-use crate::model::{parse_utc, InboxItem, ItemState, RunState, StatusRow};
-use crate::state::{bot_name, bot_working, bots_by_attention, run_failed, unseen, State};
+use crate::model::{calm_state_word, parse_utc, InboxItem, ItemState, RunState, StatusRow};
+use crate::state::{bot_name, bots_by_attention, run_failed, unseen, working_row, State};
 use crate::style::look::{Look, Surface};
 use crate::text::age::age;
 use crate::text::printable;
@@ -46,8 +47,13 @@ enum News {
         /// The age of the newest item, which the first line carries at its right edge.
         age: String,
     },
-    /// A working row in a fresh Activity read.
-    Working,
+    /// A working row in a fresh Activity read, with how long its run has worked when its start
+    /// parses.
+    Working(Option<String>),
+    /// A working row in a fresh Activity read that carries a reason: its run died and the run's
+    /// child still holds the bot, so the work is no longer a live run's. It keeps the run's age
+    /// when its start parses, the age its Activity row draws.
+    NeedsLook(Option<String>),
     /// A status word the last run does not already explain.
     Word(String),
     /// No run has been recorded.
@@ -83,7 +89,7 @@ fn open_items<'a>(state: &'a State, bot: &str) -> Vec<&'a InboxItem> {
 /// but the healthy ones and the ones a run line already reads.
 fn status_word(row: &StatusRow) -> Option<String> {
     let word = row.state.as_str();
-    if word.is_empty() || matches!(word, "ok" | "held" | "never-run" | "completed") {
+    if calm_state_word(word) {
         return None;
     }
     Some(printable(word))
@@ -109,8 +115,12 @@ fn news(state: &State, row: &StatusRow) -> News {
             age: age(state.now, &newest.at),
         };
     }
-    if bot_working(state, &row.bot_id) {
-        return News::Working;
+    if let Some(working) = working_row(state, &row.bot_id) {
+        let age = working_age(state.now, working);
+        if reason(working).is_some() {
+            return News::NeedsLook(age);
+        }
+        return News::Working(age);
     }
     if let Some(word) = status_word(row) {
         return News::Word(word);
@@ -246,7 +256,7 @@ fn name_column(tiles: bool) -> usize {
 fn news_state(news: &News) -> Option<RunState> {
     match news {
         News::NeedsYou { .. } => Some(RunState::NeedsYou),
-        News::Working => Some(RunState::Working),
+        News::Working(_) | News::NeedsLook(_) => Some(RunState::Working),
         News::Failed(_) => Some(RunState::Failed),
         _ => None,
     }
@@ -305,7 +315,12 @@ fn first_line(
     }
     let age = match news {
         News::NeedsYou { age, .. } => Some(age.as_str()),
-        News::Working => Some("now"),
+        // A working bot's age stands once: the second line's `Working 43m` carries it, so the
+        // first line keeps its edge clear the way a finished run's does. A run that needs a look
+        // says no age below, so the first line carries it, the way an open item's age stands
+        // above its question.
+        News::Working(_) => None,
+        News::NeedsLook(age) => age.as_deref(),
         // A run that ended since the operator last showed this bot says so where an age would
         // stand, until the bot is shown.
         _ if fresh => Some("new"),
@@ -327,7 +342,9 @@ fn second_line(look: &Look, news: &News, width: usize) -> Line<'static> {
     let meta = look.role(|roles| roles.row_meta);
     let (state, text) = match news {
         News::NeedsYou { text, .. } => (Some(RunState::NeedsYou), text.clone()),
-        News::Working => (Some(RunState::Working), "Working".to_string()),
+        News::Working(Some(age)) => (Some(RunState::Working), format!("Working {age}")),
+        News::Working(None) => (Some(RunState::Working), "Working".to_string()),
+        News::NeedsLook(_) => (Some(RunState::Working), "Needs a look".to_string()),
         News::Failed(age) => (Some(RunState::Failed), format!("Run failed {age}")),
         News::Word(word) => (None, word.clone()),
         News::NoRun => (None, "No run yet".to_string()),
@@ -341,7 +358,14 @@ fn second_line(look: &Look, news: &News, width: usize) -> Line<'static> {
         ));
         spans.push(Span::raw(" "));
     }
-    spans.push(Span::styled(text, meta));
+    // A run that needs a look is the column's one warning, so its words take the stale warning's
+    // ink where every other line keeps the quiet one.
+    let ink = if matches!(news, News::NeedsLook(_)) {
+        look.role(|roles| roles.flag_stale)
+    } else {
+        meta
+    };
+    spans.push(Span::styled(text, ink));
     clip_spans(spans, width, look.glyph(|glyphs| glyphs.ellipsis))
 }
 
@@ -746,8 +770,8 @@ mod tests {
                 format!(" D  digest {NEEDS_YOU}           7d ago"),
                 format!("    {NEEDS_YOU} Which channel?         "),
                 "                             ".to_string(),
-                format!(" N  nightly-report {WORKING}      now"),
-                format!("    {WORKING} Working                "),
+                format!(" N  nightly-report {WORKING}         "),
+                format!("    {WORKING} Working 7d             "),
                 "                             ".to_string(),
                 " A  archive                  ".to_string(),
                 "    Run ended 7d ago         ".to_string(),
@@ -766,8 +790,8 @@ mod tests {
                 " D  digest !           7d ago".to_string(),
                 "    ! Which channel?         ".to_string(),
                 "                             ".to_string(),
-                " N  nightly-report *      now".to_string(),
-                "    * Working                ".to_string(),
+                " N  nightly-report *         ".to_string(),
+                "    * Working 7d             ".to_string(),
                 "                             ".to_string(),
                 " A  archive                  ".to_string(),
                 "    Run ended 7d ago         ".to_string(),
@@ -840,7 +864,7 @@ mod tests {
     }
 
     /// The second rule: a working row draws its glyph while the Activity read is under half a
-    /// minute old, and the first line ends with the word the row speaks about now.
+    /// minute old, and the first line leaves its age to the second.
     #[test]
     fn a_working_row_counts_only_a_fresh_read() {
         let look = look_at(Tier::C16, true);
@@ -850,7 +874,7 @@ mod tests {
             vec!["hello"],
         );
         let (first, second) = bot_lines(&fresh, &look);
-        assert_eq!(first, " H  hello *               now");
+        assert_eq!(first, " H  hello *");
         assert_eq!(second, "    * Working");
 
         let stale = with_working(
@@ -872,6 +896,58 @@ mod tests {
         );
         let (_, second) = bot_lines(&other, &look);
         assert_eq!(second, "    Run ended 7d ago");
+    }
+
+    /// The same state with the first working row's start and its reason set, as a case names them.
+    fn working_since(mut state: State, at: &str, why: Option<&str>) -> State {
+        let row = &mut state.activity.rows[0].rows[0];
+        row.at = at.to_string();
+        row.reason = why.map(str::to_string);
+        state
+    }
+
+    /// A working bot's second line says how long its run has worked, the age its Activity row
+    /// draws, and the first line states no age of its own above it.
+    #[test]
+    fn a_working_line_names_how_long_the_run_has_worked() {
+        let look = look_at(Tier::C16, true);
+        let state = with_working(
+            state_of(vec![bot("hello", "ok", Some(run(None, None)))]),
+            0,
+            vec!["hello"],
+        );
+        let state = working_since(state, "2026-12-02T20:37:00.000Z", None);
+        let (first, second) = bot_lines(&state, &look);
+        assert_eq!(first, " H  hello *");
+        assert_eq!(second, "    * Working 43m");
+    }
+
+    /// A working row whose run died while its child holds the bot asks for a look in the warn ink
+    /// instead of reading as work, with the run's age on the first line, and with none there when
+    /// the run's start does not parse.
+    #[test]
+    fn a_dead_run_that_holds_its_bot_needs_a_look() {
+        let look = look_at(Tier::C16, true);
+        let state = with_working(
+            state_of(vec![bot("hello", "ok", Some(run(None, None)))]),
+            0,
+            vec!["hello"],
+        );
+        let state = working_since(state, "2026-12-02T20:37:00.000Z", Some("leftover-child"));
+        let (first, second) = bot_lines(&state, &look);
+        assert_eq!(first, " H  hello *               43m");
+        assert_eq!(second, "    * Needs a look");
+        let lines = sidebar_lines(&state, &look, None, 29, 40);
+        let words = lines[1]
+            .spans
+            .last()
+            .expect("the second line holds its words");
+        assert_eq!(words.style, look.role(|roles| roles.flag_stale));
+
+        let odd = working_since(state, "not a time", Some("leftover-child"));
+        let (first, second) = bot_lines(&odd, &look);
+        assert_eq!(first, " H  hello *");
+        assert_eq!(second, "    * Needs a look");
     }
 
     /// The third rule: a status word of its own, which no run line already reads, is drawn alone and

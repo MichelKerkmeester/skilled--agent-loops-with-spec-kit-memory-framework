@@ -215,6 +215,9 @@ fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     if state.help.is_some() {
         crate::components::help_panel::draw_help(frame, panels, state, &look);
     }
+    if state.health.is_some() {
+        crate::components::health_page::draw_health(frame, panels, state, &look);
+    }
     if state.themes.is_some() {
         crate::components::theme_list::draw_themes(frame, panels, state, &look);
     }

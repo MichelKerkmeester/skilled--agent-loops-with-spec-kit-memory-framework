@@ -1880,7 +1880,8 @@ fn status_row_controls(cols: u16, rows: u16) -> State {
 }
 
 /// The shell with two working rows behind a read thirty-eight seconds old, so the status row
-/// counts them and names the age of the read it came from.
+/// counts them and names the age of the read it came from. Each working row carries the dispatch
+/// instant the runtime sends, so the rows draw how long their runs have worked.
 fn status_row_working(cols: u16, rows: u16) -> State {
     let read_at = at("2026-11-25T21:14:04.000Z");
     let mut state = shell(cols, rows);
@@ -1893,11 +1894,13 @@ fn status_row_working(cols: u16, rows: u16) -> State {
                 ActivityRow {
                     bot_id: "hello".to_string(),
                     state: RunState::Working,
+                    at: "2026-11-25T21:11:04.000Z".to_string(),
                     ..ActivityRow::default()
                 },
                 ActivityRow {
                     bot_id: "digest".to_string(),
                     state: RunState::Working,
+                    at: "2026-11-25T21:14:00.000Z".to_string(),
                     ..ActivityRow::default()
                 },
                 ActivityRow {

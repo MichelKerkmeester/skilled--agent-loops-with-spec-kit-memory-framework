@@ -88,6 +88,9 @@ pub(super) fn stack_of(state: &State, palette_open: bool, help_open: bool) -> Ve
     if help_open {
         return vec![Context::Help];
     }
+    if state.health.is_some() {
+        return vec![Context::Health];
+    }
     if state.themes.is_some() {
         return vec![Context::Themes];
     }
@@ -140,6 +143,7 @@ pub(super) fn cond_with(state: &State, palette_open: bool) -> Cond {
         held: state.active_tab == Tab::Chat && chat_held(state).is_some(),
         queued: state.chat_view.queued.is_some(),
         needs_you_row: needs_you_row(state),
+        failed_run: super::failed_draft(state).is_some(),
         word_start: chat
             && state.chat_view.mode == ChatMode::Typing
             && (state.chat_view.caret == 0

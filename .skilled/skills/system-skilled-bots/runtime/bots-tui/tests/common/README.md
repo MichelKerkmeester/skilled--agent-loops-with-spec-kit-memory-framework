@@ -4,7 +4,7 @@ description: "The fixture builder and the frame loader that the crate integratio
 trigger_phrases:
   - "bots-tui shared test helpers"
   - "integration test fixture and frame loader"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # bots-tui tests/common: the shared test helpers
@@ -29,7 +29,7 @@ A target uses the folder by declaring `mod common` at its own root. `answer_flow
 
 `mod.rs` carries `#![allow(dead_code)]` because each test binary uses only some of the helpers, so a helper that no target calls in that binary must not fail the build.
 
-`fixture()` names the folder after the process id and the test name, removes any folder a rerun left behind, then creates it again. The `Program` it returns runs `bash` with `FIXTURE` as its first argument, followed by `--fixture-log` and the log path, then `--fixture-scenario` and the scenario name. `FIXTURE` is `CARGO_MANIFEST_DIR` plus `/tests/fixtures/bots`, so the fake CLI is the one the crate ships. A read gets ten seconds and an answer gets thirty.
+`fixture()` names the folder after the process id and the test name, removes any folder a rerun left behind, then creates it again. A private guard field removes the folder when the `Fixture` drops, so a run leaves no folder behind, and a test can still move `program` out and keep the folder to the end of the test. The `Program` it returns runs `bash` with `FIXTURE` as its first argument, followed by `--fixture-log` and the log path, then `--fixture-scenario` and the scenario name. `FIXTURE` is `CARGO_MANIFEST_DIR` plus `/tests/fixtures/bots`, so the fake CLI is the one the crate ships. A read gets ten seconds and an answer gets thirty.
 
 `Fixture::logged()` reads the log back as one string per line and returns an empty vector before the first call.
 

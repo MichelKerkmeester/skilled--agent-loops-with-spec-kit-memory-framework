@@ -325,6 +325,12 @@ pub(super) fn open_waiting_after(state: &mut State, after: Option<&ItemId>) -> V
         });
         return Vec::new();
     };
+    open_waiting(state, next)
+}
+
+/// Opens one waiting item's prompt on the Inbox tab from any tab, the landing the next-waiting key
+/// and the command menu's answer entries share, so both leave the operator in the same place.
+pub(super) fn open_waiting(state: &mut State, next: ItemId) -> Vec<Effect> {
     // A typed answer the prompt left behind is kept for its item, so the walk loses no words.
     if let Some(open) = state.overlay.as_ref() {
         if !open.buffer.is_empty() && open.phase != crate::state::Phase::Sending {

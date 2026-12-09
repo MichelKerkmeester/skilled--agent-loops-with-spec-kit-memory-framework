@@ -58,8 +58,8 @@ use bots_tui::style::sheet::SHEET;
 /// The state count of each component, alphabetical, so a component cannot lose a state unnoticed.
 ///
 /// A component is a file under `src/components`, named without its `.rs`, and its count is the
-/// number of gallery entries it holds. The counts add up to the library's 159 states.
-const STATES: [(&str, usize); 35] = [
+/// number of gallery entries it holds. The counts add up to the library's 161 states.
+const STATES: [(&str, usize); 36] = [
     ("activity_row", 12),
     ("chat_status", 3),
     ("composer", 7),
@@ -70,6 +70,7 @@ const STATES: [(&str, usize); 35] = [
     ("footer_keys", 9),
     ("group_heading", 5),
     ("header", 6),
+    ("health_page", 2),
     ("help_panel", 2),
     ("highlight", 2),
     ("inbox_row", 5),
@@ -100,6 +101,10 @@ const STATES: [(&str, usize); 35] = [
 /// The columns and rows a draw gets beyond its own area, a margin in which a draw that escapes the
 /// area lands in a cell a test can see.
 const MARGIN: u16 = 2;
+
+/// The variable that turns the Nerd Font icons on in the shown gallery. The font is never
+/// detected, so a run that renders the frames in a Nerd Font face asks for the icons by name.
+const NERD_FONT: &str = "BOTS_GALLERY_NERD_FONT";
 
 /// The sequence that ends a row, so no colour or weight runs past the row that set it.
 const RESET: &str = "\u{1b}[0m";
@@ -176,6 +181,13 @@ fn look_at(tier: Tier, ascii: bool) -> Look {
 /// The look the gallery draws with: the sheet, the 16-colour tier and neither flag set.
 fn default_look() -> Look {
     look_at(Tier::C16, false)
+}
+
+/// The look the shown gallery draws with: the default look, with the Nerd Font icons on when the
+/// run sets `BOTS_GALLERY_NERD_FONT` to `1`. A picture rendered in a Nerd Font face then shows the
+/// icons the screen draws under `--nerd-font`, and a plain run prints the frames it always did.
+fn shown_look(nerd_font: Option<&str>) -> Look {
+    default_look().with_nerd_font(matches!(nerd_font, Some("1")))
 }
 
 /// The component file names under `src/components`, less `mod.rs`, so a new file cannot go unseen.
@@ -871,11 +883,12 @@ fn every_key_reaches_a_cell() {
 /// Every component and every state of it printed as ANSI, so `-- --nocapture` shows the library in
 /// the terminal, and the same frames written under the target folder for a later comparison. Each
 /// file takes the component's name in kebab case, because a picture rendered from it keeps the
-/// stem and the repository's names are kebab case.
+/// stem and the repository's names are kebab case. `BOTS_GALLERY_NERD_FONT=1` draws them with
+/// the Nerd Font icons on.
 #[test]
 fn gallery_shows_every_component() {
     let entries = all();
-    let look = default_look();
+    let look = shown_look(std::env::var(NERD_FONT).ok().as_deref());
     let folder = Path::new(env!("CARGO_TARGET_TMPDIR")).join("gallery");
     std::fs::create_dir_all(&folder).expect("the gallery folder is made under the target tmpdir");
 
@@ -899,6 +912,33 @@ fn gallery_shows_every_component() {
         std::fs::write(&ansi_path, body(&ansi)).expect("the gallery ansi file writes");
         let plain_path = folder.join(format!("{stem}.txt"));
         std::fs::write(&plain_path, body(&plain)).expect("the gallery text file writes");
+    }
+}
+
+/// The value `1` makes the shown look draw a Nerd Font icon, a private-use code point, in some
+/// state, so a picture taken that way shows the icons. An unset variable or any other value draws
+/// none, so a plain run prints the frames it always did.
+#[test]
+fn shown_look_draws_the_icons_only_for_the_value_one() {
+    let icon = |symbol: char| ('\u{e000}'..='\u{f8ff}').contains(&symbol) || symbol >= '\u{f0000}';
+    let draws_an_icon = |value: Option<&str>| {
+        let look = shown_look(value);
+        all().iter().any(|entry| {
+            draw_entry(entry, &look)
+                .content
+                .iter()
+                .any(|cell| cell.symbol().chars().any(icon))
+        })
+    };
+    assert!(
+        draws_an_icon(Some("1")),
+        "no gallery state draws a Nerd Font icon"
+    );
+    for value in [None, Some("0"), Some("true")] {
+        assert!(
+            !draws_an_icon(value),
+            "the value {value:?} draws a Nerd Font icon"
+        );
     }
 }
 

@@ -4,7 +4,7 @@ description: "The crate's integration test targets, the modules each one loads, 
 trigger_phrases:
   - "bots-tui integration tests"
   - "bots-ui test targets and fake bots CLI"
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # bots-tui tests: the crate integration tests
@@ -117,7 +117,7 @@ The six redesign checks that live in `panes/wide.rs` are listed in [`panes/READM
 
 | File | Responsibility |
 |---|---|
-| `common/fixture.rs` | `FIXTURE` names the fake CLI. `fixture(name, scenario)` makes a temp folder named after the process and the test, then returns a `Fixture` whose `program` runs `bash` with the fake CLI first, the log path and the scenario. `Fixture::logged()` returns the calls the fake CLI appended, and an empty list before the first call. |
+| `common/fixture.rs` | `FIXTURE` names the fake CLI. `fixture(name, scenario)` makes a temp folder named after the process and the test, removed when the fixture drops, then returns a `Fixture` whose `program` runs `bash` with the fake CLI first, the log path and the scenario. `Fixture::logged()` returns the calls the fake CLI appended, and an empty list before the first call. |
 | `common/frames.rs` | `load_frame(heading, size)` reads `../design/mockups.md` and `load_frame_in(doc, heading, size)` reads a named document. Both find the `### <heading>` section, then the `**<size>**` line, then the `text` fence and pad every line to the declared width so a drawn line compares without trimming. `write_rows(doc, heading, size, drawn, rows)` writes the named rows a test just drew back into the document, and it returns at once unless `BOTS_FRAMES_WRITE` reads `1`. A row outside the frame or outside what the caller drew stops the run rather than writing a wrong line, and the write goes through a temporary file and a rename under one lock, so two test threads never interleave inside a document. |
 
 `fixtures/bots` is a bash script that stands in for the bots CLI. It appends each call to `--fixture-log` before it can fail or stall, prints the payload from `fixtures/payloads/` for `status`, `activity`, `inbox`, `routines` and `chat --list`, answers `answer` with `bots: answered` and answers each of the five operator verbs with `bots: <verb> done`. A `--fixture-scenario` name picks the behaviour: `ok`, `slow`, `run-slow`, `hold-answer`, `slow-hold-answer`, `fail-VERB`, `refuse-REASON`, `verb-refuse-REASON`, `empty`, `warn` and the `chat-*` names. A chat send appends to `chat-appended.jsonl` beside the log, and the transcript reads it back, so a test sees what it sent on the next call.

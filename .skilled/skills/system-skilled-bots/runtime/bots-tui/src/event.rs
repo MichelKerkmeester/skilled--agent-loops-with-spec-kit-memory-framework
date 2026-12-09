@@ -587,6 +587,10 @@ pub fn map_event(event: Event) -> Option<Msg> {
         // cannot approve.
         Event::Paste(text) => Some(Msg::Paste(text)),
         Event::Resize(cols, rows) => Some(Msg::Resize { cols, rows }),
+        // Focus events arrive only from a terminal that honours the focus reports the guard asks
+        // for, and inside tmux only with its `focus-events` option on.
+        Event::FocusGained => Some(Msg::Focus { focused: true }),
+        Event::FocusLost => Some(Msg::Focus { focused: false }),
         // Mouse events arrive only while `--mouse` turned capture on.
         Event::Mouse(mouse) => match mouse.kind {
             MouseEventKind::ScrollUp => Some(Msg::Wheel { up: true }),
@@ -614,7 +618,6 @@ pub fn map_event(event: Event) -> Option<Msg> {
             MouseEventKind::Up(MouseButton::Left) => Some(Msg::Release),
             _ => None,
         },
-        _ => None,
     }
 }
 
@@ -859,6 +862,36 @@ mod tests {
 
         let f5 = KeyEvent::new(KeyCode::F(5), KeyModifiers::NONE);
         assert_eq!(map_key(f5), Some(Key::Other));
+    }
+
+    /// The terminal's two focus reports map to one focus message each, so the reducer learns the
+    /// terminal's focus from the events crossterm parses out of `ESC [ I` and `ESC [ O`.
+    #[test]
+    fn focus_reports_map_to_the_focus_message() {
+        assert_eq!(
+            map_event(Event::FocusGained),
+            Some(Msg::Focus { focused: true })
+        );
+        assert_eq!(
+            map_event(Event::FocusLost),
+            Some(Msg::Focus { focused: false })
+        );
+    }
+
+    /// A focus report is never part of the start-up answer, so one that lands inside a held
+    /// candidate goes out at once and the answer around it is still dropped whole.
+    #[test]
+    fn focus_a_report_inside_a_held_answer_passes_and_the_answer_is_still_dropped() {
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        let mut events = late_reply("1e1e/1e1e/1e1e");
+        events.insert(3, Event::FocusLost);
+        let (rx, source) = spawn_scripted(Swallow::Armed, Duration::from_secs(2), events);
+        source.join().unwrap();
+        let got: Vec<Msg> = rx.try_iter().collect();
+        assert!(typed(&got).is_empty(), "{got:?}");
+        assert!(got.contains(&Msg::Focus { focused: false }), "{got:?}");
     }
 
     #[test]

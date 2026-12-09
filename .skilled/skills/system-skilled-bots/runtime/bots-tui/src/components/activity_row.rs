@@ -14,10 +14,11 @@ use unicode_width::UnicodeWidthStr;
 
 use crate::components::clip_spans;
 use crate::components::status_mark::{marker, state_color};
-use crate::model::{ActivityGroup, ActivityRow, ItemState, RunState};
-use crate::state::{activity_key, ActivityKey, State};
+use crate::ids::EpochMs;
+use crate::model::{parse_utc, ActivityGroup, ActivityRow, ItemState, RunState};
+use crate::state::{activity_key, quiet_for, ActivityKey, State};
 use crate::style::look::{Look, Surface};
-use crate::text::age::age;
+use crate::text::age::{age, span};
 use crate::text::printable;
 
 // ───────────────────────────────────────────────────────────────────
@@ -34,10 +35,18 @@ pub fn state_word(row: &ActivityRow) -> String {
     }
 }
 
-/// The time column of an activity row.
+/// How long a working row's run has worked, from its `at`, which the runtime sets to the run's
+/// dispatch. A clock behind the runtime's reads no time at all rather than a span that runs the
+/// wrong way, and an `at` that does not parse has no age.
+pub fn working_age(now: EpochMs, row: &ActivityRow) -> Option<String> {
+    parse_utc(&row.at).map(|at| span((now - at).max(0)))
+}
+
+/// The time column of an activity row. A working row counts how long its run has worked, so a run
+/// that has ground for an hour never reads like one that just began.
 pub fn activity_time(state: &State, row: &ActivityRow) -> String {
     match row.state {
-        RunState::Working => "now".to_string(),
+        RunState::Working => working_age(state.now, row).unwrap_or_else(|| "?".to_string()),
         RunState::Recurring => match row.schedule.as_deref() {
             Some(schedule) => printable(schedule),
             None => age(state.now, &row.at),
@@ -59,10 +68,17 @@ pub fn question(state: &State, row: &ActivityRow) -> Option<String> {
         .map(|item| printable(&item.question))
 }
 
-/// Why a failed or a stopped row ended, from a payload that carries it, and what it rests on.
-/// A payload with no reason, an older one, leaves the row on its one line.
+/// Why a failed or a stopped row ended, or why a working row's run is in trouble, from a payload
+/// that carries it, and what it rests on. A payload with no reason, an older one, leaves the row
+/// on its one line.
+///
+/// The runtime gives a working row a reason only when its run died and the run's executor child
+/// still holds the bot, so a reason there means the work on screen is no longer a live run's.
 pub fn reason(row: &ActivityRow) -> Option<(String, Option<String>)> {
-    if !matches!(row.state, RunState::Failed | RunState::Stopped) {
+    if !matches!(
+        row.state,
+        RunState::Failed | RunState::Stopped | RunState::Working
+    ) {
         return None;
     }
     let reason = printable(row.reason.as_deref()?.trim());
@@ -79,8 +95,13 @@ pub fn reason(row: &ActivityRow) -> Option<(String, Option<String>)> {
 
 /// What a working row's run is doing, from a payload that carries its progress: the last event it
 /// printed and how long ago, then how much it has written, or that it has written nothing yet.
-pub fn progress(state: &State, look: &Look, row: &ActivityRow) -> Option<String> {
-    if row.state != RunState::Working {
+///
+/// A row with a reason draws that reason instead, because the progress of a run that died says
+/// nothing about the child still holding its bot. A quiet row, which the caller has already judged
+/// with `quiet`, leaves the age to the quiet word in front of it, so the line never states one span
+/// twice and the last output's instant is read once for the quiet check and once for its age.
+pub fn progress(state: &State, look: &Look, row: &ActivityRow, quiet: bool) -> Option<String> {
+    if row.state != RunState::Working || reason(row).is_some() {
         return None;
     }
     let progress = row.progress.as_ref()?;
@@ -94,11 +115,23 @@ pub fn progress(state: &State, look: &Look, row: &ActivityRow) -> Option<String>
         .filter(|event| !event.is_empty())
         .unwrap_or_else(|| "output".to_string());
     let separator = look.glyph(|glyphs| glyphs.separator);
+    let size = bytes(progress.output_bytes);
+    if quiet {
+        return Some(format!("last {event} {separator} {size}"));
+    }
     Some(format!(
-        "last {event} {} {separator} {}",
-        age(state.now, at),
-        bytes(progress.output_bytes)
+        "last {event} {} {separator} {size}",
+        age(state.now, at)
     ))
+}
+
+/// The word a working row leads its progress with once its run has written nothing for longer
+/// than the quiet bound, with how long. A dead run says its reason instead.
+pub fn quiet(state: &State, row: &ActivityRow) -> Option<String> {
+    if reason(row).is_some() {
+        return None;
+    }
+    quiet_for(state.now, row).map(|still| format!("quiet {}", span(still)))
 }
 
 /// A byte count in the largest unit that keeps it at one decimal place or more.
@@ -132,7 +165,7 @@ pub fn done_unseen(state: &State, row: &ActivityRow) -> bool {
 
 /// How many display lines one activity row takes: its name line and, under a needs-you row, the
 /// question it waits on, under a failed or stopped row the reason it ended, or under a working row
-/// what its run is doing.
+/// why it needs a look or else what its run is doing.
 pub fn activity_row_lines(state: &State, row: &ActivityRow) -> usize {
     let asks = row.state == RunState::NeedsYou && question(state, row).is_some();
     let doing = row.state == RunState::Working && row.progress.is_some();
@@ -213,23 +246,40 @@ pub fn activity_row_line(
             ));
         }
     }
+    let separator = look.glyph(|glyphs| glyphs.separator);
+    // A working row that needs a look says so in the stale warning's ink, the one ink the sheet
+    // keeps for a reading not to be trusted as it stands, so no new colour enters the sheet.
+    let warn = look.role(|roles| roles.flag_stale);
     if let Some((reason, detail)) = reason(row) {
-        // The reason takes the quiet ink and the state's ink stays on the glyph above it.
-        let separator = look.glyph(|glyphs| glyphs.separator);
-        let text = match detail {
-            Some(detail) => format!("    {reason} {separator} {detail}"),
-            None => format!("    {reason}"),
+        // The reason of an ended run takes the quiet ink and the state's ink stays on the glyph
+        // above it. A working run's reason is the warning itself, so its word takes the warn ink.
+        let ink = if row.state == RunState::Working {
+            warn
+        } else {
+            meta
         };
-        lines.push(clip_spans(vec![Span::styled(text, meta)], width, ellipsis));
+        let mut spans = vec![
+            Span::styled("    ".to_string(), meta),
+            Span::styled(reason, ink),
+        ];
+        if let Some(detail) = detail {
+            spans.push(Span::styled(format!(" {separator} {detail}"), meta));
+        }
+        lines.push(clip_spans(spans, width, ellipsis));
     }
-    if let Some(doing) = progress(state, look, row) {
+    // The quiet word is judged once per row, and the progress line takes that judgement rather
+    // than reading the last output's instant again.
+    let quiet = quiet(state, row);
+    if let Some(doing) = progress(state, look, row, quiet.is_some()) {
         // What the run is doing sits under its name in the quiet ink, so the working glyph above
-        // stays the one moving thing on the row.
-        lines.push(clip_spans(
-            vec![Span::styled(format!("    {doing}"), meta)],
-            width,
-            ellipsis,
-        ));
+        // stays the one moving thing on the row, and only a quiet spell takes the warn ink.
+        let mut spans = vec![Span::styled("    ".to_string(), meta)];
+        if let Some(quiet) = quiet {
+            spans.push(Span::styled(quiet, warn));
+            spans.push(Span::styled(format!(" {separator} "), meta));
+        }
+        spans.push(Span::styled(doing, meta));
+        lines.push(clip_spans(spans, width, ellipsis));
     }
     lines
 }
@@ -396,6 +446,124 @@ mod tests {
         let mut done = row("nightly", RunState::Done);
         done.reason = Some("completed".to_string());
         assert_eq!(activity_row_lines(&state, &done), 1);
+    }
+
+    /// The look the plain-text cases draw with, so a case can compare a span's ink to a role.
+    fn plain_look() -> Look {
+        Look::new(
+            &crate::style::sheet::SHEET,
+            crate::style::look::Tier::C16,
+            false,
+            false,
+        )
+    }
+
+    /// A state whose clock stands this many milliseconds after the rows' own `at`.
+    fn after_dispatch(ms: EpochMs) -> State {
+        State {
+            now: parse_utc("2026-11-25T21:12:04.000Z").unwrap_or_default() + ms,
+            ..State::default()
+        }
+    }
+
+    /// A working row's time column counts how long its run has worked from its dispatch, and the
+    /// name line carries that span at its right end where it used to read `now`.
+    #[test]
+    fn a_working_row_counts_how_long_it_has_worked() {
+        let state = after_dispatch(3 * 60_000 + 20_000);
+        let live = row("nightly", RunState::Working);
+        assert_eq!(activity_time(&state, &live), "3m");
+        assert!(
+            drawn(&state, &live)[0].ends_with(" 3m"),
+            "{:?}",
+            drawn(&state, &live)
+        );
+        assert_eq!(activity_time(&after_dispatch(9_000), &live), "9s");
+    }
+
+    /// A working row whose `at` does not parse has no age to count, and one dispatched ahead of the
+    /// screen's clock reads no time at all rather than a span that runs the wrong way.
+    #[test]
+    fn a_working_row_with_no_usable_start_reads_no_span() {
+        let mut odd = row("nightly", RunState::Working);
+        odd.at = "not a time".to_string();
+        assert_eq!(activity_time(&after_dispatch(60_000), &odd), "?");
+        let live = row("nightly", RunState::Working);
+        assert_eq!(activity_time(&after_dispatch(-90_000), &live), "0s");
+    }
+
+    /// A working row whose run died while its child holds the bot draws the runtime's reason and
+    /// its detail in place of the progress, with the reason word in the warn ink.
+    #[test]
+    fn a_dead_working_row_says_why_instead_of_its_progress() {
+        use crate::model::RunProgress;
+        let look = plain_look();
+        let state = after_dispatch(60_000);
+        let mut dead = row("nightly", RunState::Working);
+        dead.reason = Some("leftover-child".to_string());
+        dead.detail = Some("child pid 42".to_string());
+        dead.progress = Some(RunProgress {
+            output_bytes: 2048,
+            last_output_at: Some("2026-11-25T21:12:04.000Z".to_string()),
+            last_event: Some("assistant".to_string()),
+        });
+        assert_eq!(activity_row_lines(&state, &dead), 2);
+        let lines = activity_row_line(&state, &look, &ActivityGroup::default(), &dead, None, 40);
+        assert_eq!(lines.len(), 2);
+        assert_eq!(
+            drawn(&state, &dead)[1],
+            "    leftover-child \u{b7} child pid 42"
+        );
+        assert_eq!(lines[1].spans[1].style, look.role(|roles| roles.flag_stale));
+    }
+
+    /// A working row whose reason is blank keeps its progress line, and the reason of a failed row
+    /// keeps the quiet ink, so only a working run's trouble reads as a warning.
+    #[test]
+    fn a_blank_reason_leaves_a_working_row_its_progress() {
+        use crate::model::RunProgress;
+        let look = plain_look();
+        let state = after_dispatch(60_000);
+        let mut live = row("nightly", RunState::Working);
+        live.reason = Some("  ".to_string());
+        live.progress = Some(RunProgress {
+            output_bytes: 0,
+            last_output_at: None,
+            last_event: None,
+        });
+        assert_eq!(drawn(&state, &live)[1], "    no output yet");
+        let mut ended = row("nightly", RunState::Failed);
+        ended.reason = Some("timed out".to_string());
+        let lines = activity_row_line(&state, &look, &ActivityGroup::default(), &ended, None, 40);
+        assert_eq!(lines[1].spans[1].style, look.role(|roles| roles.row_meta));
+    }
+
+    /// A working row whose log has been still past the quiet bound leads its progress with how
+    /// long, in the warn ink, and drops the age the quiet word already states.
+    #[test]
+    fn a_quiet_working_row_says_how_long_it_has_been_quiet() {
+        use crate::model::RunProgress;
+        use crate::state::QUIET_MS;
+        let look = plain_look();
+        let state = after_dispatch(QUIET_MS + 60_000);
+        let mut live = row("nightly", RunState::Working);
+        live.progress = Some(RunProgress {
+            output_bytes: 2048,
+            last_output_at: Some("2026-11-25T21:12:04.000Z".to_string()),
+            last_event: Some("assistant".to_string()),
+        });
+        assert_eq!(
+            drawn(&state, &live)[1],
+            "    quiet 6m \u{b7} last assistant \u{b7} 2.0 KB"
+        );
+        let lines = activity_row_line(&state, &look, &ActivityGroup::default(), &live, None, 40);
+        assert_eq!(lines[1].spans[1].style, look.role(|roles| roles.flag_stale));
+        // At the bound itself the run is not yet quiet, so the line reads as it always has.
+        let state = after_dispatch(QUIET_MS);
+        assert_eq!(
+            drawn(&state, &live)[1],
+            "    last assistant 5m ago \u{b7} 2.0 KB"
+        );
     }
 
     /// A done row whose run the operator has not looked at takes a weight on its glyph and its name,

@@ -365,10 +365,10 @@ mod tests {
     /// The columns every case draws at.
     const COLS: u16 = 78;
 
-    /// The rows of a body tall enough to hold the two rules.
+    /// The rows of a body tall enough to hold the rounded frame.
     const TALL_ROWS: u16 = 24;
 
-    /// The rows of a body too short for the rules, so the composer draws its bare row.
+    /// The rows of a body too short for the frame, so the composer draws its bare row.
     const SHORT_ROWS: u16 = 10;
 
     /// One look for every case, so two cases read as the same frame.
@@ -388,7 +388,7 @@ mod tests {
             size: Size { cols: COLS, rows },
             ..State::default()
         };
-        // A landed transcript read is what lets the chat pane keep a bot and draw its two rules.
+        // A landed transcript read is what lets the chat pane keep a bot and frame its composer.
         state.chat.last_ok_at = Some(0);
         state.chat_view.bot = Some(hello());
         state.chat_view.mode = mode;
@@ -546,7 +546,7 @@ mod tests {
         );
     }
 
-    /// A body too short for the rules draws the bare row, with no rule and no bot label, and the
+    /// A body too short for the frame draws the bare row, with no frame and no bot label, and the
     /// draft row the caret sits on.
     #[test]
     fn composer_draws_one_bare_row_under_the_rule_height() {

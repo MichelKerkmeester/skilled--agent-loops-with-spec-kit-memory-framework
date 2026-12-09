@@ -93,7 +93,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
  │     Which channel?                                                         │
  │                                                                            │
  │ Working 1                                                                  │
- │   ◑ nightly-report                                                     now │
+ │   ◑ nightly-report                                                     24s │
  │                                                                            │
  │ ▸ Scheduled 2                                                              │
  │ ▸ Done 1                                                                   │
@@ -122,7 +122,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
       │ │     Which channel?                                  │ │ by ada                                              │
       │ │                                                     │ │                                                     │
       │ │ Working 1                                           │ │ Activity 1                                          │
-      │ │   ◑ nightly-report                              now │ │   ✓ Done · 12m ago                                  │
+      │ │   ◑ nightly-report                              24s │ │   ✓ Done · 12m ago                                  │
       │ │                                                     │ │                                                     │
       │ │ Scheduled 2                                         │ │                                                     │
       │ │   ◌ digest                                    in 3h │ │                                                     │
@@ -473,7 +473,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
  │     Which channel?                                                         │
  │                                                                            │
  │ Working 1                                                                  │
- │   ◑ nightly-report                                                     now │
+ │   ◑ nightly-report                                                     24s │
  │                                                                            │
  │ ▸ Scheduled 1                                                              │
  │ ▸ Done 1                                                                   │
@@ -502,7 +502,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
       │ │     Which channel?                                  │ │ by ada                                              │
       │ │                                                     │ │                                                     │
       │ │ Working 1                                           │ │ Activity 1                                          │
-      │ │   ◑ nightly-report                              now │ │   ✓ Done · 12m ago                                  │
+      │ │   ◑ nightly-report                              24s │ │   ✓ Done · 12m ago                                  │
       │ │                                                     │ │                                                     │
       │ │ Scheduled 1                                         │ │                                                     │
       │ │   ◌ digest                                    in 3h │ │                                                     │
@@ -1233,7 +1233,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
  │     Which channel?                                                         │
  │                                                                            │
  │ Working 1                                                                  │
- │   ◑ nightly-report                                                     now │
+ │   ◑ nightly-report                                                     24s │
  │                                                                            │
  │ ▸ Scheduled 2                                                              │
  │ ▸ Done 1                                                                   │
@@ -1262,7 +1262,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
       │ │     Which channel?                                  │ │ by ada                                              │
       │ │                                                     │ │                                                     │
       │ │ Working 1                                           │ │ Activity 1                                          │
-      │ │   ◑ nightly-report                              now │ │   ✓ Done · 12m ago                                  │
+      │ │   ◑ nightly-report                              24s │ │   ✓ Done · 12m ago                                  │
       │ │                                                     │ │                                                     │
       │ │ Scheduled 2                                         │ │                                                     │
       │ │   ◌ digest                                    in 3h │ │                                                     │

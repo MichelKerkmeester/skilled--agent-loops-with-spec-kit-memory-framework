@@ -1,11 +1,11 @@
 ---
 title: "bots-tui src/layout: where things go on the screen"
-description: "The geometry of the bots-ui frame: the three bands, the body split beside the bots pane, a pane's rule, list, detail pane and dock, the answer panel's docked rows and the menu and help panel windows."
+description: "The geometry of the bots-ui frame: the three bands, the body split beside the bots pane, a pane's rule, list, detail pane and dock, the answer panel's docked rows and the menu, help panel, health page and theme list docks."
 trigger_phrases:
   - "bots-tui layout geometry"
   - "frame bands and pane geometry"
   - "answer panel rows and palette confirm fit"
-version: 1.0.0.1
+version: 1.0.1.0
 ---
 
 # bots-tui src/layout: where things go on the screen
@@ -16,7 +16,7 @@ version: 1.0.0.1
 
 `layout/` owns where things go on the screen. A function here takes a rectangle, a state or both and returns a rectangle, a line list, a count or a line range. Nothing in the folder draws a cell, so a component asks where its view is and then draws into it.
 
-`frame.rs` splits the terminal into the three bands the shell uses and splits the body beside the bots pane. `pane.rs` splits a body into the title rows and the list window, gives a list body its detail pane or the four-line dock under it and hands out the blank rows between groups. `chat.rs` measures the chat pane: the display lines of the transcript with the turn marks, the facts lines and the working line among them, the rows the transcript's window, the draft and the composer take, the viewer's sizes and the scroll steps the chat keys move by. `overlay.rs` docks the answer panel to the bottom of the main pane, turns its content into lines, records the line range each list row takes, places the cursor mark and clamps the view to the content. `palette.rs` docks the command menu and the help panel under one rule, gives each of them its entry window and its rows and decides whether the confirm line can be read whole.
+`frame.rs` splits the terminal into the three bands the shell uses and splits the body beside the bots pane. `pane.rs` splits a body into the title rows and the list window, gives a list body its detail pane or the four-line dock under it and hands out the blank rows between groups. `chat.rs` measures the chat pane: the display lines of the transcript with the turn marks, the facts lines and the working line among them, the rows the transcript's window, the draft and the composer take, the viewer's sizes and the scroll steps the chat keys move by. `overlay.rs` docks the answer panel to the bottom of the main pane, turns its content into lines, records the line range each list row takes, places the cursor mark and clamps the view to the content. `palette.rs` docks four panels to the bottom of the main pane, each under its own rule: the command menu, the help panel, the health page and the theme list. It gives the menu its entry window and decides whether its confirm line can be read whole, gives the help panel and the health page their rows and the rows each shows at once, sizes the theme list to its title and one row per theme, and returns the rows the pane above keeps while any of them is open. On the Chat tab, where those panels would leave the pane no row above its input, `panels_main` docks them above the input instead. It also maps a click to the menu entry or the theme row under it. `screens::draw_shell` draws the four into that one rectangle in this order, so the help panel lands over the menu and the health page and the theme list over both. The answer panel docks through `overlay.rs`, and the Chat tab's fields dock in `screens/mod.rs` through `overlay::dock`.
 
 The folder holds no style. It names no colour, no weight, no border and no glyph. The sizes it measures with come from `style::metrics`, so the frame, the key logic and the layout read one set of numbers.
 
@@ -30,7 +30,7 @@ layout/
 ├── frame.rs    # the three bands, the body split and the body rectangle
 ├── pane.rs     # a pane's geometry by kind and the blank rows between groups
 ├── overlay.rs  # the answer panel's dock, lines, rows, mark and view
-├── palette.rs  # the menu and the help panel, their windows and the confirm line
+├── palette.rs  # the menu, the help panel, the health page and the theme list, their windows and the confirm line
 ├── chat.rs     # the transcript's lines, rows, windows and scroll steps, and the viewer's sizes
 └── README.md
 ```
@@ -45,7 +45,7 @@ layout/
 | `frame.rs` | `TOO_SMALL`, `Bands`, `BodySplit`, `bands`, `split_body`, `body_rect` |
 | `pane.rs` | `PaneKind`, `Geometry`, `geometry`, `rhythm` |
 | `overlay.rs` | `Ink`, `Run`, `ContentLine`, `Content`, `ListLayout`, `rule_rows`, `dock`, `split`, `content`, `ask_shown`, `status_text`, `grant_confirm_text`, `answer_value`, `view_size`, `layout` |
-| `palette.rs` | `Menu`, `HelpRow`, `Help`, `menu`, `help`, `pane`, `help_rows`, `palette_window`, `window_start`, `confirm_text`, `confirm_view`, `palette_confirm_shown` |
+| `palette.rs` | `Menu`, `HelpRow`, `Help`, `HealthPage`, `menu`, `help`, `health`, `health_page_rows`, `themes`, `panels_main`, `above_input`, `chat_input_drawn`, `menu_entry_at`, `theme_row_at`, `pane`, `help_rows`, `palette_window`, `window_start`, `confirm_text`, `confirm_view`, `palette_confirm_shown` |
 | `chat.rs` | `TextLine`, `ChatLine`, `ChatScroll`, `viewer_lines`, `viewer_width`, `viewer_rows`, `viewer_max`, `chat_width`, `chat_composer_framed`, `chat_transcript_rows`, `chat_window_rows`, `chat_draft_width`, `chat_draft_rows`, `chat_draft_drawn_rows`, `chat_text_lines`, `chat_turn_lines`, `chat_lines`, `transcript_matches`, `chat_window`, `chat_max_scroll`, `chat_scroll` |
 
 `mod.rs` declares the five modules and holds no code of its own.
@@ -128,7 +128,9 @@ A list row wraps its label at the width left after the number column and the ind
 
 `help(state, main)` returns a `Help`: the panel's own rectangle, every row of the key list and the rows it shows at once. The panel is as tall as its key list, so a list the pane holds whole takes no row the pane above needs.
 
-`pane(state, main)` returns the rows of the main pane the pane above keeps while a panel is open. The answer panel is already taken off the rectangle the caller passes. The command menu, the help panel and the theme list dock to the bottom of what is left, and the help panel draws over the menu, so the one that starts higher decides where the pane's own rows end.
+`health(state, main)` returns a `HealthPage` the same way: the page's own rectangle, every row under its title wrapped to the panel's width, a detail indented under its bot and the fix command deeper still, and the rows it shows at once under the kept title. `health_page_rows` is that wrap, so the scroll counts the rows the page draws.
+
+`pane(state, main)` returns the rows of the main pane the pane above keeps while a panel is open. The answer panel is already taken off the rectangle the caller passes. The command menu, the help panel, the health page and the theme list dock to the bottom of what is left, and the help panel draws over the menu, so the one that starts higher decides where the pane's own rows end.
 
 `help_rows(state, width)` lays the key list out with one section name before the keys it heads and one blank row between two sections. A row holds one key in a cell of `HELP_CELL` (24) columns with its description beside it, or the description on the rows under it where fewer than `HELP_DESCRIPTION_MIN` (16) columns are left beside the cell, so no word is cut.
 

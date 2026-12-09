@@ -611,6 +611,12 @@ impl<'t, B: Backend> App<'t, B> {
         if !self.bell {
             return;
         }
+        // A terminal that has focus is being watched, so the news is on the screen already. The
+        // caller has recorded it as named either way, so it is never posted late on a focus loss.
+        // A terminal that never reports focus rings as it always did.
+        if self.state.focus == crate::state::Focus::Focused {
+            return;
+        }
         if let Some(notifier) = self.notifier.as_mut() {
             let _ = notifier.notify(&mut self.out, text);
             // tmux drops the wrapped sequence by default and while the pane is hidden, so the
@@ -1480,8 +1486,12 @@ mod tests {
         }
     }
 
-    /// An App on the chat tab with a bot chosen and the draft open for typing.
-    fn typing_app<'t>(terminal: &'t mut Terminal<TestBackend>, name: &str) -> App<'t, TestBackend> {
+    /// An App on the chat tab with a bot chosen and the draft open for typing, and the folder its
+    /// program logs to, which the caller keeps until the App is gone.
+    fn typing_app<'t>(
+        terminal: &'t mut Terminal<TestBackend>,
+        name: &str,
+    ) -> (App<'t, TestBackend>, crate::cli::TestDir) {
         let dir = test_dir(name);
         let program = test_program(&dir.join("argv.log"), "ok");
         let mut app = App::new(terminal, program, Options::default());
@@ -1489,7 +1499,7 @@ mod tests {
         app.state.active_tab = Tab::Chat;
         app.state.chat_view.bot = Some(BotId("hello".into()));
         app.state.chat_view.mode = ChatMode::Typing;
-        app
+        (app, dir)
     }
 
     /// An App on the Activity tab with the menu's confirm line open on a pause.
@@ -1525,7 +1535,7 @@ mod tests {
     #[test]
     fn tx_10_forty_characters_in_one_tick_insert_as_one_draft_edit() {
         let mut terminal = test_terminal();
-        let mut app = typing_app(&mut terminal, "tx-10-forty");
+        let (mut app, _dir) = typing_app(&mut terminal, "tx-10-forty");
         let text = "abcdefghij".repeat(4);
         let t0 = Instant::now();
         feed_burst(&mut app, &text, t0);
@@ -1543,7 +1553,7 @@ mod tests {
     #[test]
     fn tx_10_slow_typing_stays_per_key() {
         let mut terminal = test_terminal();
-        let mut app = typing_app(&mut terminal, "tx-10-slow");
+        let (mut app, _dir) = typing_app(&mut terminal, "tx-10-slow");
         let t0 = Instant::now();
         let step = Duration::from_millis(50);
         assert_eq!(app.feed(Msg::Key(Key::Char('a')), t0), None);
@@ -1560,7 +1570,7 @@ mod tests {
     #[test]
     fn tx_10_a_burst_then_a_real_enter_sends_the_whole_burst() {
         let mut terminal = test_terminal();
-        let mut app = typing_app(&mut terminal, "tx-10-enter");
+        let (mut app, _dir) = typing_app(&mut terminal, "tx-10-enter");
         let t0 = Instant::now();
         feed_burst(&mut app, "one\ntwo", t0);
         assert_eq!(app.flush_burst(t0 + Duration::from_millis(20)), None);
@@ -1594,7 +1604,7 @@ mod tests {
     #[test]
     fn tx_10_a_burst_over_ten_lines_lands_as_one_chip() {
         let mut terminal = test_terminal();
-        let mut app = typing_app(&mut terminal, "tx-10-chip");
+        let (mut app, _dir) = typing_app(&mut terminal, "tx-10-chip");
         let text = (1..=11)
             .map(|n| format!("line {n}"))
             .collect::<Vec<_>>()
@@ -1652,7 +1662,7 @@ mod tests {
     /// Types a text at one instant into a fresh draft and returns the draft once the run is over.
     fn burst_draft(name: &str, text: &str) -> String {
         let mut terminal = test_terminal();
-        let mut app = typing_app(&mut terminal, name);
+        let (mut app, _dir) = typing_app(&mut terminal, name);
         let t0 = Instant::now();
         feed_burst(&mut app, text, t0);
         assert_eq!(app.flush_burst(t0 + Duration::from_millis(200)), None);
@@ -1679,7 +1689,7 @@ mod tests {
     #[test]
     fn tx_10_a_short_non_ascii_first_line_is_not_sent() {
         let mut terminal = test_terminal();
-        let mut app = typing_app(&mut terminal, "tx-10-cjk");
+        let (mut app, _dir) = typing_app(&mut terminal, "tx-10-cjk");
         let t0 = Instant::now();
         feed_burst(&mut app, "你好\n世界世界", t0);
         assert_eq!(app.flush_burst(t0 + Duration::from_millis(200)), None);
@@ -1694,7 +1704,7 @@ mod tests {
     #[test]
     fn tx_10_a_held_key_lands_before_a_bracketed_paste() {
         let mut terminal = test_terminal();
-        let mut app = typing_app(&mut terminal, "tx-10-held-paste");
+        let (mut app, _dir) = typing_app(&mut terminal, "tx-10-held-paste");
         let t0 = Instant::now();
         assert_eq!(app.feed(Msg::Key(Key::Char('a')), t0), None);
         assert_eq!(app.feed(Msg::Paste("b".to_string()), t0), None);

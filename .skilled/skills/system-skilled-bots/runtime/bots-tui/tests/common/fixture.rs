@@ -3,7 +3,8 @@
 // ───────────────────────────────────────────────────────────────────
 
 //! Builds a fresh fixture folder and the program that runs the fake bots CLI.
-//! Each test gets its own folder and log, so two tests never read each other's calls.
+//! Each test gets its own folder and log, so two tests never read each other's calls, and the
+//! folder is removed when the test drops its fixture, so runs do not pile folders up.
 
 use std::path::PathBuf;
 use std::time::Duration;
@@ -21,6 +22,19 @@ pub struct Fixture {
     pub log: PathBuf,
     /// The program every call starts from.
     pub program: Program,
+    /// Removes the folder when the fixture drops. It is a field of its own so a test can still
+    /// move the program out of the fixture and keep the folder until the test ends.
+    _folder: Folder,
+}
+
+/// One fixture folder, removed with everything in it when it drops.
+struct Folder(PathBuf);
+
+impl Drop for Folder {
+    fn drop(&mut self) {
+        // A folder a still-running child holds open is left for the next run's fresh start.
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
 }
 
 /// Makes a fresh fixture folder for one test.
@@ -49,7 +63,12 @@ pub fn fixture(name: &str, scenario: &str) -> Fixture {
         answer_timeout: Duration::from_secs(30),
     };
 
-    Fixture { dir, log, program }
+    Fixture {
+        _folder: Folder(dir.clone()),
+        dir,
+        log,
+        program,
+    }
 }
 
 impl Fixture {

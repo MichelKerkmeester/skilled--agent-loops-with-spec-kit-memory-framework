@@ -356,10 +356,11 @@ pub fn activity_detail(
     }
     let mut parts: Vec<String> = Vec::new();
     match row.state {
-        // A run at work has no outcome yet, so the one fact about it is that it works now.
+        // A run at work has no outcome yet, so the one fact about it is how long it has worked,
+        // dated the way the row and the dock date it so the three never disagree.
         RunState::Working => {
             parts.push("working".to_string());
-            parts.push("now".to_string());
+            parts.push(activity_time(state, row));
         }
         // An ask is dated from its own question, so the state word the ask already names is not
         // repeated in front of it.
@@ -1087,10 +1088,10 @@ mod tests {
         assert_eq!(ask(Some("memory-proposal"), &[]), "Waiting for your answer");
     }
 
-    /// A run at work says it works now and carries the actor under it, because the work has no
-    /// outcome the page could name yet.
+    /// A run at work says how long it has worked and carries the actor under it, because the work
+    /// has no outcome the page could name yet, and the dock dates it the same way.
     #[test]
-    fn a_working_row_says_it_works_now() {
+    fn a_working_row_says_how_long_it_has_worked() {
         let look = bare();
         let separator = look.glyph(|glyphs| glyphs.separator);
         let at_work = ActivityRow {
@@ -1101,11 +1102,25 @@ mod tests {
         let expected = [
             "nightly-report \u{b7} working".to_string(),
             String::new(),
-            format!("working {separator} now"),
+            format!("working {separator} 7d"),
             "by ada".to_string(),
         ];
         let lines = drawn(&activity_detail(&state, &at_work, 47, &look));
         assert_eq!(lines[..], expected[..]);
+        let dock = drawn(&activity_dock(&state, &at_work, 44, &look));
+        assert!(
+            dock[0].ends_with(&format!("working {separator} 7d")),
+            "{dock:?}"
+        );
+
+        // A start that does not parse has no age, so the page says so with the mark every other
+        // unreadable time draws.
+        let odd = ActivityRow {
+            at: "not a time".to_string(),
+            ..at_work
+        };
+        let lines = drawn(&activity_detail(&state, &odd, 47, &look));
+        assert_eq!(lines[2], format!("working {separator} ?"));
     }
 
     /// A fact too wide for the column breaks at its last separator, and the separator at the break

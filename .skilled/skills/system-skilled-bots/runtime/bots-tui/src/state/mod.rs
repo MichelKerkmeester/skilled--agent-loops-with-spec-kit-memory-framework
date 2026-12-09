@@ -12,6 +12,9 @@ mod chat;
 /// The key contexts the screen is in, the conditions a key row reads and the exit hint.
 mod context;
 
+/// The health page's data and the rows it draws from the status read.
+mod health;
+
 /// The help panel's data, groups and lines.
 mod help;
 
@@ -48,8 +51,9 @@ use crate::style::metrics::{
 };
 
 pub use attention::{
-    baseline_seen, bot_working, bots_by_attention, failed_runs, next_needs_you, note_seen,
-    run_failed, shown_bot, step_bot, step_order, unseen, unseen_count, waiting_items,
+    baseline_seen, bot_working, bots_by_attention, failed_draft, failed_runs, next_needs_you,
+    note_seen, quiet_for, run_failed, shown_bot, step_bot, step_order, unseen, unseen_count,
+    waiting_items, working_row, QUIET_MS,
 };
 pub use chat::{
     chat_bots, chat_held, chat_held_step_words, chat_queued_line, chat_unanswered,
@@ -68,6 +72,8 @@ pub use context::{
 use context::{cond_with, help_stack, stack_of};
 pub(crate) use context::{detail_open, selected_row};
 
+pub use health::{health_rows, Health, HealthRow, CALM_LINE};
+
 pub use help::{help_groups, help_key_rows, help_lines, help_title, Help};
 
 pub use identity::{
@@ -85,7 +91,8 @@ pub use overlay::{
 };
 
 pub use palette::{
-    menu_bot, palette_armed, palette_listed, theme_choices, Command, MenuEntry, Palette, ThemeList,
+    initials_at, menu_bot, palette_armed, palette_listed, theme_choices, Command, MenuEntry,
+    Palette, ThemeList,
 };
 
 pub(crate) use palette::palette_keys;
@@ -105,6 +112,21 @@ pub use status::{
 // ───────────────────────────────────────────────────────────────────
 // 2. TYPES
 // ───────────────────────────────────────────────────────────────────
+
+/// Whether the terminal has focus, as its focus reports last said.
+///
+/// Three states rather than a flag, because a terminal that never reports focus must keep the
+/// screen's behaviour from before it asked: seen marks land and notices post, as they always did.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Focus {
+    /// No report has arrived, so the screen does not know and acts as it did before it asked.
+    #[default]
+    Unknown,
+    /// The last report said the terminal gained focus.
+    Focused,
+    /// The last report said the terminal lost focus.
+    Unfocused,
+}
 
 /// The five states a data pane draws, derived and never stored.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -238,6 +260,10 @@ pub struct State {
     pub palette: Option<Palette>,
     /// The help panel, absent while it is closed.
     pub help: Option<Help>,
+    /// The health page, absent while it is closed.
+    pub health: Option<Health>,
+    /// Whether the terminal has focus, unknown until its first focus report.
+    pub focus: Focus,
     /// Whether the selected list row's detail is open over the body.
     pub detail: bool,
     /// Whether the Chat tab's fields are open in the panel docked under the transcript.
@@ -365,6 +391,8 @@ impl Default for State {
             overlay_view: Default::default(),
             palette: Default::default(),
             help: Default::default(),
+            health: None,
+            focus: Focus::Unknown,
             detail: false,
             chat_detail: false,
             drill_origin: None,

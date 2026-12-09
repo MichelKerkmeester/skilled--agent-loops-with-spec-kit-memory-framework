@@ -5,7 +5,7 @@ trigger_phrases:
   - "bots-tui reducer"
   - "message to effect"
   - "key action routing and reads"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # bots-tui src/update: the reducer that changes the screen state
@@ -32,7 +32,7 @@ update/
 ├── lists.rs           # the list moves, drill and back, selection and scroll
 ├── overlay.rs         # the answer panel's keys, paging and reply
 ├── reads.rs           # refresh, fetch replies, generations and identity
-├── shell.rs           # the tabs, the palette, the help panel and quit
+├── shell.rs           # the tabs, the palette, the help panel, the health page and quit
 ├── test_support.rs    # fixtures the reducer tests share, under cfg(test)
 ├── attention_tests.rs # the keys and clicks that take the operator to what needs them, under cfg(test)
 └── README.md
@@ -46,13 +46,13 @@ update/
 |---|---|
 | `mod.rs` | `update`, `mark_touched`, `on_tick`, `tick_exit_hint`, `on_resize`, `on_key`, `on_wheel`, `on_click`, `select_region`, `press_cell`, `open_at`, `select_rows`, `copy_selection`, `on_drag`, `on_multi_click`, `click_panel`, `click_chat`, `click_row`, `apply`, `plain_look`, `readline_edit`, `palette_on_paste` |
 | `answers.rs` | `on_answered`, `send_verb`, `on_verb_sent` |
-| `chat.rs` | `scroll_lines`, `scroll_page`, `off_rest_lines`, `close_chat_lines`, `history_search_key`, `transcript_search_key`, `transcript_search_jump`, `viewer_key`, `early_draft`, `chat_first_choice`, `start_bot`, `picker_position`, `picker_select`, `reconcile_picker`, `clear_transcript`, `choose_chat_bot`, `on_chat_action`, `removed_notice`, `on_chat_sent`, `draft_for_send`, `take_sent_draft`, `start_chat_send`, `restore_failed_text`, `file_list_key`, `EDITOR_UNSET`, `on_editor_done`, `restore_queued_text`, `add_send_note`, `list_conversations`, `on_conversations_listed`, `list_owed_conversations`, `open_rename`, `rename_key`, `on_renamed`, `keep_chips_whole`, `chat_on_paste` |
-| `lists.rs` | `on_list_action`, `on_drill_action`, `reconcile_selection`, `clamp_scroll` |
+| `chat.rs` | `scroll_lines`, `scroll_page`, `off_rest_lines`, `close_chat_lines`, `history_search_key`, `transcript_search_key`, `transcript_search_jump`, `viewer_key`, `early_draft`, `chat_first_choice`, `start_bot`, `picker_position`, `picker_select`, `reconcile_picker`, `clear_transcript`, `choose_chat_bot`, `draft_failed_run`, `on_chat_action`, `removed_notice`, `on_chat_sent`, `draft_for_send`, `take_sent_draft`, `start_chat_send`, `restore_failed_text`, `file_list_key`, `EDITOR_UNSET`, `on_editor_done`, `restore_queued_text`, `add_send_note`, `list_conversations`, `on_conversations_listed`, `list_owed_conversations`, `open_rename`, `rename_key`, `on_renamed`, `keep_chips_whole`, `chat_on_paste` |
+| `lists.rs` | `on_list_action`, `on_drill_action`, `reconcile_selection`, `clamp_scroll`, `open_waiting` |
 | `overlay.rs` | `on_overlay_action`, `pick_row`, `max_top`, `row_shown`, `range_shown`, `reveal_row`, `open_grant_confirm`, `move_toward_shown`, `move_range_toward_shown`, `page_view`, `reconcile_overlay`, `overlay_on_answered`, `overlay_on_paste` |
 | `reads.rs` | `refresh`, `merge_refresh`, `on_fetched`, `RowsSnapshot`, `rows_snapshot`, `rows_changed`, `seed_history`, `generation_of`, `set_in_flight`, `store_read`, `mark_read_failed`, `issue_fetch`, `issue_chat_fetch`, `keep_answered_rows`, `trim_slash`, `own_identity`, `scoped`, `learn_identity`, `keep_own_rows` |
 | `shell.rs` | `arm_first_row`, `scroll_help`, `on_shell_action` |
 | `test_support.rs` | `item`, `inbox_read`, `unchanged`, `overlay`, `activity_row`, `status_payload`, `inbox_payload`, `activity_payload`, `deliver`, `phase_of`, `answers` |
-| `attention_tests.rs` | `alt_n_opens_the_next_waiting_item_from_anywhere`, `a_landed_answer_moves_on_only_after_the_next_key`, `the_bots_column_sorts_by_attention`, `a_click_or_alt_j_k_selects_a_bot`, `alt_j_on_a_list_passes_a_bot_with_no_row`, `an_unseen_run_counts_on_the_activity_tab_until_its_bot_is_shown`, `the_footer_leads_with_the_selected_rows_action`, `the_finish_line_draws_on_the_chat_tab`, `a_finished_send_holds_its_window_once`, `a_finished_send_is_named_once_when_the_read_lands_late`, `a_send_leaves_another_run_of_its_bot_to_finish_on_its_own`, `alt_j_keeps_its_order_across_a_status_read`, `alt_j_walks_past_an_unseen_bot_without_skipping`, `alt_n_keeps_a_half_typed_answer` |
+| `attention_tests.rs` | `alt_n_opens_the_next_waiting_item_from_anywhere`, `a_landed_answer_moves_on_only_after_the_next_key`, `the_bots_column_sorts_by_attention`, `a_click_or_alt_j_k_selects_a_bot`, `alt_j_on_a_list_passes_a_bot_with_no_row`, `an_unseen_run_counts_on_the_activity_tab_until_its_bot_is_shown`, `the_footer_leads_with_the_selected_rows_action`, `the_finish_line_draws_on_the_chat_tab`, `a_finished_send_holds_its_window_once`, `a_finished_send_is_named_once_when_the_read_lands_late`, `a_send_leaves_another_run_of_its_bot_to_finish_on_its_own`, `alt_j_keeps_its_order_across_a_status_read`, `alt_j_walks_past_an_unseen_bot_without_skipping`, `alt_n_keeps_a_half_typed_answer`, `the_menu_lists_each_waiting_item_oldest_first`, `a_menu_answer_lands_where_alt_n_would`, `a_failed_row_becomes_an_unsent_chat_draft`, `the_shown_bots_failed_run_becomes_a_draft_from_another_tab`, `the_failure_draft_sets_a_typed_draft_aside` |
 
 `mod.rs` declares the six shipped modules and imports the helpers its entry points call. `test_support.rs` and `attention_tests.rs` sit behind `#[cfg(test)]`, so the import table reads them as test code and never as shipped modules.
 
@@ -110,7 +110,7 @@ While the prompt is answerable and its confirm line is closed, `y` approves once
 
 ### The shell and the writes
 
-`on_shell_action` owns the tabs, the palette and the help panel. A tab change ends a pending drill, closes the Chat tab's own lines and asks the chat pane for its first bot before it refreshes. The help panel scrolls by a row or a page and stops at its last page. The palette arms its first row on the first arrow, resets that arming when its filter changes and runs the entry the filter holds. A verb entry waits on its confirm line, a key entry runs the action it names, the bot entry opens the chosen bot on the Chat tab, the filter entry narrows the active list and the print entry writes the conversation on exit. A confirm line sends only when the frame shows it whole. `Close` clears the palette and the help panel first, then the prompt and then the chat pane.
+`on_shell_action` owns the tabs, the palette, the help panel and the health page, which opens on `OpenHealth` without a read and shares the help panel's scroll keys and close. A tab change ends a pending drill, closes the Chat tab's own lines and asks the chat pane for its first bot before it refreshes. The help panel and the health page scroll by a row or a page and stop at their last page. A focus report sets the state's focus and returns no effect, and the `note_seen` the reducer runs after every message reads it. The palette arms its first row on the first arrow, resets that arming when its filter changes and runs the entry the filter holds. A verb entry waits on its confirm line, a key entry runs the action it names, the bot entry opens the chosen bot on the Chat tab, the filter entry narrows the active list and the print entry writes the conversation on exit. A confirm line sends only when the frame shows it whole. `Close` clears the palette and the help panel first, then the prompt and then the chat pane.
 
 `answers.rs` takes the two writes. `on_answered` removes the pending answer, draws a warning or clears its own line, records the outcome word the answered row draws and hands the reply to the open panel. `send_verb` marks one operator verb pending and returns its effect. `on_verb_sent` removes that pending entry, draws a refusal or reads again on a landed verb.
 

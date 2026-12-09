@@ -35,6 +35,10 @@ static MOUSE: AtomicBool = AtomicBool::new(false);
 /// Whether the installed guard turned colour-scheme reports on, so every leave turns them off and
 /// a return turns them on again. Off unless the screen follows the terminal's theme.
 static SCHEME: AtomicBool = AtomicBool::new(false);
+/// Whether the installed guard turned focus reports on, so every leave turns them off and a return
+/// turns them on again. A report reaching a shell or an editor after the screen left would type
+/// `ESC [ I` into it, so the flag is undone on the same paths as mouse capture.
+static FOCUS: AtomicBool = AtomicBool::new(false);
 /// Whether a frame's bracket is open, so a leave that interrupts a draw closes it first and a clean
 /// leave writes no stray close.
 static SYNC_OPEN: AtomicBool = AtomicBool::new(false);
@@ -89,6 +93,9 @@ pub enum Mode {
     /// Colour-scheme reports, mode 2031, so the terminal says when it switches between light and
     /// dark. On only while the screen follows the terminal's theme.
     ColorSchemeReports,
+    /// Focus reports, mode 1004, so the terminal says when its window or pane gains or loses
+    /// focus. A terminal that does not support them ignores both sequences and never reports.
+    FocusChange,
 }
 
 /// The terminal mode calls the guard makes.
@@ -223,6 +230,12 @@ impl Modes for CrosstermModes {
             (Mode::MouseCapture, false) => {
                 crossterm::execute!(std::io::stdout(), crossterm::event::DisableMouseCapture)
             }
+            (Mode::FocusChange, true) => {
+                crossterm::execute!(std::io::stdout(), crossterm::event::EnableFocusChange)
+            }
+            (Mode::FocusChange, false) => {
+                crossterm::execute!(std::io::stdout(), crossterm::event::DisableFocusChange)
+            }
             (Mode::SyncUpdate, true) => {
                 write_sync_bracket(&mut std::io::stdout(), on, stdout_is_terminal())
             }
@@ -255,6 +268,10 @@ fn leave_all(modes: &dyn Modes) {
     // turned on, so no report reaches a shell or an editor that would type it.
     if SCHEME.load(Ordering::SeqCst) {
         let _ = modes.set(Mode::ColorSchemeReports, false);
+    }
+    // Focus reports go on after capture, so they go off before it, and only when they were on.
+    if FOCUS.load(Ordering::SeqCst) {
+        let _ = modes.set(Mode::FocusChange, false);
     }
     // Capture is on after the rest, so it goes off before them, and only when it was turned on.
     if MOUSE.load(Ordering::SeqCst) {
@@ -331,7 +348,26 @@ impl Guard {
         mouse: bool,
         scheme: bool,
     ) -> std::io::Result<Guard> {
+        Guard::install_reporting(modes, mouse, false, scheme)
+    }
+
+    /// Turns the modes on as `install_following` does, and focus reports after mouse capture when
+    /// `focus` is set, and returns the guard that turns them all off.
+    ///
+    /// Focus reports sit between capture and the scheme reports, so the scheme reports stay the
+    /// last mode on and the first one off.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error when a mode cannot be turned on or the signal handler cannot be installed.
+    pub fn install_reporting(
+        modes: Arc<dyn Modes>,
+        mouse: bool,
+        focus: bool,
+        scheme: bool,
+    ) -> std::io::Result<Guard> {
         MOUSE.store(false, Ordering::SeqCst);
+        FOCUS.store(false, Ordering::SeqCst);
         SCHEME.store(false, Ordering::SeqCst);
         SYNC_OPEN.store(false, Ordering::SeqCst);
         for mode in [
@@ -355,11 +391,21 @@ impl Guard {
                 return Err(error);
             }
         }
+        if focus {
+            FOCUS.store(true, Ordering::SeqCst);
+            if let Err(error) = modes.set(Mode::FocusChange, true) {
+                leave_all(modes.as_ref());
+                MOUSE.store(false, Ordering::SeqCst);
+                FOCUS.store(false, Ordering::SeqCst);
+                return Err(error);
+            }
+        }
         if scheme {
             SCHEME.store(true, Ordering::SeqCst);
             if let Err(error) = modes.set(Mode::ColorSchemeReports, true) {
                 leave_all(modes.as_ref());
                 MOUSE.store(false, Ordering::SeqCst);
+                FOCUS.store(false, Ordering::SeqCst);
                 SCHEME.store(false, Ordering::SeqCst);
                 return Err(error);
             }
@@ -402,6 +448,7 @@ impl Guard {
         if !self.restored.swap(true, Ordering::SeqCst) {
             leave_all(self.modes.as_ref());
             MOUSE.store(false, Ordering::SeqCst);
+            FOCUS.store(false, Ordering::SeqCst);
             SCHEME.store(false, Ordering::SeqCst);
         }
 
@@ -501,8 +548,8 @@ pub fn run_outside<T>(f: impl FnOnce() -> T) -> T {
     out
 }
 
-/// Turns every mode on again after a stop, capture and then the scheme reports last, each only
-/// when the guard turned it on.
+/// Turns every mode on again after a stop, capture, then focus reports, then the scheme reports
+/// last, each only when the guard turned it on.
 ///
 /// The shell may have changed the modes while the screen was stopped, so every mode is set again
 /// in the order the guard installs them, and one failure cannot skip the rest.
@@ -519,6 +566,9 @@ fn enter_all(modes: &dyn Modes) {
     }
     if MOUSE.load(Ordering::SeqCst) {
         let _ = modes.set(Mode::MouseCapture, true);
+    }
+    if FOCUS.load(Ordering::SeqCst) {
+        let _ = modes.set(Mode::FocusChange, true);
     }
     if SCHEME.load(Ordering::SeqCst) {
         let _ = modes.set(Mode::ColorSchemeReports, true);
@@ -1153,6 +1203,85 @@ mod tests {
         assert!(reports(&plain.entries()).is_empty());
     }
 
+    /// With focus reports the guard turns them on after capture and before the scheme reports, off
+    /// before capture on a quit, around the editor, across a stop and on a panic, and on again once
+    /// the screen has the terminal back. A refused report undoes every mode, and a guard installed
+    /// without them never names the mode.
+    #[test]
+    fn focus_reports_are_off_on_every_way_out_and_back_on_after() {
+        let _serial = serial();
+        let focus = |entries: &[(Mode, bool)]| -> Vec<bool> {
+            entries
+                .iter()
+                .filter(|(mode, _)| *mode == Mode::FocusChange)
+                .map(|(_, on)| *on)
+                .collect()
+        };
+        clear_active();
+        let modes = Arc::new(RecordingModes::new(None));
+        let dyn_modes: Arc<dyn Modes> = modes.clone();
+        let guard = Guard::install_reporting(dyn_modes, true, true, true).unwrap();
+        let entries = modes.entries();
+        assert_eq!(
+            entries[6..].to_vec(),
+            vec![
+                (Mode::MouseCapture, true),
+                (Mode::FocusChange, true),
+                (Mode::ColorSchemeReports, true),
+            ],
+            "{entries:?}"
+        );
+        run_outside(|| ());
+        assert_eq!(focus(&modes.entries()), vec![true, false, true]);
+        let left = modes.entries().len();
+        leave_all(modes.as_ref());
+        let mut expected = vec![
+            (Mode::ColorSchemeReports, false),
+            (Mode::FocusChange, false),
+            (Mode::MouseCapture, false),
+        ];
+        expected.extend(six_offs());
+        assert_eq!(modes.entries()[left..].to_vec(), expected);
+        enter_all(modes.as_ref());
+        assert_eq!(
+            focus(&modes.entries()),
+            vec![true, false, true, false, true]
+        );
+        let result = std::panic::catch_unwind(|| panic!("guard test panic"));
+        assert!(result.is_err());
+        assert_eq!(focus(&modes.entries()).last(), Some(&false));
+        drop(guard);
+        assert_eq!(
+            focus(&modes.entries()),
+            vec![true, false, true, false, true, false]
+        );
+
+        clear_active();
+        let quit = Arc::new(RecordingModes::new(None));
+        let dyn_quit: Arc<dyn Modes> = quit.clone();
+        drop(Guard::install_reporting(dyn_quit, false, true, false).unwrap());
+        assert_eq!(focus(&quit.entries()), vec![true, false]);
+
+        clear_active();
+        let refused = Arc::new(RecordingModes::new(Some(Mode::FocusChange)));
+        let dyn_refused: Arc<dyn Modes> = refused.clone();
+        assert!(Guard::install_reporting(dyn_refused, true, true, true).is_err());
+        let mut undone = vec![(Mode::FocusChange, false), (Mode::MouseCapture, false)];
+        undone.extend(six_offs());
+        assert_eq!(refused.offs(), undone);
+        assert!(!refused
+            .entries()
+            .contains(&(Mode::ColorSchemeReports, true)));
+
+        clear_active();
+        let plain = Arc::new(RecordingModes::new(None));
+        let dyn_plain: Arc<dyn Modes> = plain.clone();
+        let guard = Guard::install_following(dyn_plain, true, true).unwrap();
+        run_outside(|| ());
+        drop(guard);
+        assert!(focus(&plain.entries()).is_empty());
+    }
+
     #[test]
     fn restore_runs_on_panic() {
         let _serial = serial();
@@ -1226,7 +1355,8 @@ mod tests {
 
         let mut terminal =
             ratatui::Terminal::new(ratatui::backend::TestBackend::new(80, 24)).unwrap();
-        let log = crate::cli::test_dir("signal_becomes_terminate_event").join("argv.log");
+        let dir = crate::cli::test_dir("signal_becomes_terminate_event");
+        let log = dir.join("argv.log");
         let code = crate::app::run(
             &mut terminal,
             Box::new(crate::event::ScriptedEvents::new(vec![message.unwrap()])),

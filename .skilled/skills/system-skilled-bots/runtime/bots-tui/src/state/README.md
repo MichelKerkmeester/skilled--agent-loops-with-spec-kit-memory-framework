@@ -5,7 +5,7 @@ trigger_phrases:
   - "bots-tui screen state"
   - "remote payload and pane view"
   - "state questions for the reducer and the frame"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # bots-tui src/state: the screen state and the questions the screen asks of it
@@ -30,6 +30,7 @@ state/
 ├── attention.rs # the waiting items, the attention order of the bots and the unseen runs
 ├── chat.rs     # the chat view, picker rows, searches, held asks and notices
 ├── context.rs  # the key context stack, the conditions a row reads and the exit hint
+├── health.rs   # the health page's scroll and the rows it draws from the status read
 ├── help.rs     # the help panel's groups, title and rows
 ├── identity.rs # a bot's alias, a conversation's title and the rename prompt
 ├── messages.rs # the messages, the effects and the replies
@@ -46,19 +47,20 @@ state/
 
 | File | Key items |
 |---|---|
-| `mod.rs` | `PaneState`, `Remote`, `Size`, `PaneView`, `DrillOrigin`, `RowFilters`, `State`, `Selection`, `RowCount`, `utc`, `start_state`, `PaneView::default`, `Remote::pane_state`, `State::identity_pending`, `State::too_small`, `State::body_rows`, `State::page_rows`, `State::detail_column`, `State::wide`, `State::sidebar` |
-| `attention.rs` | `waiting_items`, `next_needs_you`, `bot_working`, `run_failed`, `unseen`, `unseen_count`, `shown_bot`, `baseline_seen`, `note_seen`, `bots_by_attention`, `step_bot`, `step_order`, `failed_runs` |
+| `mod.rs` | `PaneState`, `Remote`, `Size`, `PaneView`, `DrillOrigin`, `RowFilters`, `State`, `Focus`, `Selection`, `RowCount`, `utc`, `start_state`, `PaneView::default`, `Remote::pane_state`, `State::identity_pending`, `State::too_small`, `State::body_rows`, `State::page_rows`, `State::detail_column`, `State::wide`, `State::sidebar` |
+| `attention.rs` | `waiting_items`, `next_needs_you`, `bot_working`, `working_row`, `quiet_for`, `QUIET_MS`, `run_failed`, `unseen`, `unseen_count`, `shown_bot`, `baseline_seen`, `note_seen`, `bots_by_attention`, `step_bot`, `step_order`, `failed_runs`, `failed_draft` |
 | `chat.rs` | `ChatSending`, `ChatQueued`, `FileList`, `ChatView`, `ChatMode`, `PickerRow`, `HistorySearch`, `TranscriptSearch`, `HELD_REASONS`, `FILE_LIST_MAX`, `NoticeKey`, `print_text`, `chat_bots`, `picker_rows`, `picker_highlighted_row`, `history_matches`, `chat_queued_line`, `file_list_filter`, `file_list_matches`, `file_list_passes`, `refusal_of`, `refusal_words`, `chat_held`, `chat_held_step_words`, `notice_key_label`, `chat_unanswered`, `ChatView::sending_to_chosen` |
 | `context.rs` | `ExitHint`, `EXIT_HINT_MS`, `exit_hint_text`, `context_stack`, `cond`, `chat_fields_open` |
+| `health.rs` | `Health`, `HealthRow`, `CALM_LINE`, `health_rows` |
 | `help.rs` | `Help`, `help_groups`, `help_title`, `help_lines`, `help_key_rows` |
 | `identity.rs` | `RenamePrompt`, `trusted_aliases`, `rebuild_aliases`, `bot_alias`, `bot_name`, `bot_name_with_id`, `conversation_title`, `shown_title` |
 | `messages.rs` | `Msg`, `Read`, `Payload`, `AnswerOk`, `ReadError`, `AnswerError`, `ChatOk`, `ChatError`, `FailKind`, `Effect`, `Scope`, `Verb`, `Verb::word` |
 | `overlay.rs` | `GRANT_HOURS`, `Overlay`, `OverlayView`, `Phase`, `grant_expiry`, `ListRow`, `list_rows`, `row_label` |
-| `palette.rs` | `Palette`, `ThemeList`, `Command`, `MenuEntry`, `theme_choices`, `Command::name`, `menu_bot`, `palette_listed`, `palette_armed` |
+| `palette.rs` | `Palette`, `ThemeList`, `Command`, `MenuEntry`, `theme_choices`, `Command::name`, `menu_bot`, `palette_listed`, `palette_armed`, `initials_at` |
 | `rows.rs` | `ActivityKey`, `tab_filter`, `filtered_view`, `activity_key` |
 | `status.rs` | `FINISHED_MS`, `Finished`, `Announced`, `Toast`, `TOAST_MS`, `StatusLine`, `Source`, `Outcome`, `AnsweredRow`, `is_notice`, `read_failure_text`, `open_count`, `bot_count`, `working_count`, `finished_run`, `spinner_moving`, `first_run` |
 
-`mod.rs` declares the ten modules and re-exports what the rest of the crate names. `status` is a public module, so the reducer names `state::status::Toast`, and the other nine are private and reached through their re-exports. The helpers another folder calls stay `pub(crate)`: `utc`, `history_preview`, `detail_open`, `selected_row`, `palette_keys`, `activity_keys`, `inbox_keys` and `routine_keys`. The helpers only this folder calls are `pub(super)`, among them `stack_of`, `stack_with`, `help_stack`, `cond_with`, `help_labels`, `palette_needle`, `entry_at_word_start` and `entry_inside_word`, and `mod.rs` re-exports `stack_of`, `help_stack` and `cond_with` privately.
+`mod.rs` declares the eleven modules and re-exports what the rest of the crate names. `status` is a public module, so the reducer names `state::status::Toast`, and the other ten are private and reached through their re-exports. The helpers another folder calls stay `pub(crate)`: `utc`, `history_preview`, `detail_open`, `selected_row`, `palette_keys`, `activity_keys`, `inbox_keys` and `routine_keys`. The helpers only this folder calls are `pub(super)`, among them `stack_of`, `stack_with`, `help_stack`, `cond_with`, `help_labels`, `palette_needle`, `entry_at_word_start` and `entry_inside_word`, and `mod.rs` re-exports `stack_of`, `help_stack` and `cond_with` privately.
 
 ### The state, the remote payload and the pane view
 
@@ -78,13 +80,17 @@ A refusal is read once. `refusal_of` pulls the reason and detail out of the JSON
 
 ### The key questions and the exit hint
 
-`context_stack` returns the contexts the key table resolves against, front first. `stack_of` orders them: the too-small screen alone, then the overlay, the palette, the help panel, the theme list, the detail page and finally the active tab's contexts. The Inbox tab adds `Inbox` and `List`. Activity and Routines add `Main` and `List`. Chat adds `Main` at rest or `Chat` while typing or picking.
+`context_stack` returns the contexts the key table resolves against, front first. `stack_of` orders them: the too-small screen alone, then the overlay, the palette, the help panel, the health page, the theme list, the detail page and finally the active tab's contexts. The Inbox tab adds `Inbox` and `List`. Activity and Routines add `Main` and `List`. Chat adds `Main` at rest or `Chat` while typing or picking.
 
 `cond` returns the `Cond` facts a row reads. It covers the tab, the prompt's phase and the chat draft, and it gates the chat facts on no overlay and no palette holding the keys. `detail_open` counts the Chat fields panel as the open detail, `selected_row` reads the active list's selection and `chat_fields_open` asks for the Chat tab's docked fields.
 
 `exit_hint_text` draws the hint at a row width. A queued line is named first because the quit abandons it, then an unsent draft or stash and the short form stands when the long one does not fit the width.
 
 ### The panels, the rows and the status line
+
+`Health` keeps the health page's scroll. `health_rows` builds the page from the status read: a heading and its detail rows for each bot whose state word is not `ok` or that carries a detail, in `bots_by_attention` order, the fix command as a row of its own, then a line per listener that is down, or `CALM_LINE` when neither applies. A read that has not landed, a failed first read and an older read behind a failed one each draw a line that says so. Every payload string passes through `printable` there, once.
+
+`Focus` is `Unknown` until the terminal reports focus, then `Focused` or `Unfocused`. `note_seen` marks the shown bot's run seen only while the focus is not `Unfocused`, so a run that lands while the screen is unfocused stays unseen until the focus comes back.
 
 `Overlay` captures the item id, its options and the item as it stood on open, and `Phase` is `Idle`, `Typing`, `Sending`, `Refused` or `Gone`. `OverlayView` keeps the cursor, the first shown line, the grant confirm flag and the killed text. `list_rows` builds the numbered rows a prompt draws: the approve, grant, deny and type rows of a decision, or one choice row per option, deny and type. The grant row appears only on a decision item that carries a grant of another kind, and never while the prompt types. `row_label` names the bot as it is given, `<alias> (<id>)` from the panel, and writes the end of a standing grant in the reader's zone, and `grant_expiry` is `GRANT_HOURS` past the tick time.
 

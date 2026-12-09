@@ -90,6 +90,11 @@ pub enum Msg {
         /// The scheme is dark.
         dark: bool,
     },
+    /// The terminal's window or pane gained or lost focus, reported under mode 1004.
+    Focus {
+        /// The terminal now has focus.
+        focused: bool,
+    },
     /// The time.
     Tick {
         /// Milliseconds since the Unix epoch.

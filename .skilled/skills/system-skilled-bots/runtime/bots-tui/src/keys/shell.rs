@@ -584,6 +584,42 @@ pub const SHELL_ROWS: &[Row] = &[
         description: "Show the next or the previous bot in the column",
         line: FooterLine::Help,
     },
+    Row {
+        context: Context::Main,
+        key: KeyMatch::Exact(Key::Char('a')),
+        when: &[When::FailedRun],
+        action: Action::AskFailed,
+        label: "a ask",
+        description: "Write the bot a line asking why its run failed; Enter sends it",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Inbox,
+        key: KeyMatch::Exact(Key::Char('a')),
+        when: &[When::FailedRun],
+        action: Action::AskFailed,
+        label: "a ask",
+        description: "Write the bot a line asking why its run failed; Enter sends it",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Main,
+        key: KeyMatch::Exact(Key::Alt('s')),
+        when: &[],
+        action: Action::OpenHealth,
+        label: "Alt+S health",
+        description: "Open the health page: what each bot needs from you",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Inbox,
+        key: KeyMatch::Exact(Key::Alt('s')),
+        when: &[],
+        action: Action::OpenHealth,
+        label: "Alt+S health",
+        description: "Open the health page: what each bot needs from you",
+        line: FooterLine::Help,
+    },
 ];
 
 /// The SHELL_ROWS rows that come before the chat rows: the main context's tab and palette keys, ahead of its two quit keys.

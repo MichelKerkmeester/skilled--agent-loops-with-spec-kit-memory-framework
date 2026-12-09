@@ -397,7 +397,10 @@ fn activity_body(
             if line >= window.end || window.full() {
                 break;
             }
-            let held = state.overlay.is_some() || state.palette.is_some() || state.help.is_some();
+            let held = state.overlay.is_some()
+                || state.palette.is_some()
+                || state.help.is_some()
+                || state.health.is_some();
             let row_look = if held { look.held() } else { *look };
             let mut drawn = activity_row_line(state, &row_look, group, row, selected, g.width);
             // A panel that is open holds the keys, so only its own list says where they act.

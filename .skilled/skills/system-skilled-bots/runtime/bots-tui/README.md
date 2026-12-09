@@ -5,7 +5,7 @@ trigger_phrases:
   - "bots-ui terminal screen"
   - "bots ui build and run"
   - "terminal screen keys and glyphs"
-version: 1.2.1.0
+version: 1.2.2.0
 ---
 
 # bots-ui: the terminal screen for skilled bots
@@ -113,6 +113,8 @@ node .skilled/bin/bots.cjs ui
 
 The verb refuses with `ui-unavailable` when the crate folder is missing and `ui-not-built` when the binary is missing. At a terminal and outside a bot run, a missing binary first offers `cargo build --release --locked`, and only a typed `yes` runs it. It passes `--mono` when `NO_COLOR` is set, `--ascii` when you run `node .skilled/bin/bots.cjs ui --ascii` and `--bell` when you run `bots ui --bell`.
 
+The verb draws the screen in the terminal it was run in, whatever that terminal is, and passes `--nerd-font` only when you run `bots ui --nerd-font`. `bots ui --terminal ghostty`, `wezterm`, `kitty` or `terminal` opens a new window of that terminal instead, on macOS at a desktop terminal, in JetBrainsMono Nerd Font with `--nerd-font` passed. Over SSH, inside tmux or screen, without a TTY and off macOS a named terminal runs in place too.
+
 The binary also runs directly:
 
 ```bash
@@ -134,7 +136,7 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | `--mono` | Draws with the Mono palette and no colour. The binary also draws mono when `NO_COLOR` is set to a value that is not empty or `TERM` is `dumb`. It draws mono as well when stdout is not a terminal, so a piped or redirected screen writes no colour. |
 | `--ascii` | Draws every cell from the ASCII set. |
 | `--nerd-font` | Draws the Nerd Font icons: the bot's icon before its name on the composer's frame and in the welcome block, and the branch icon on the chat status line. The font is never detected, so without the flag these icons draw nothing. An `--ascii` frame draws its plain stand-ins whatever the flag. Off by default. |
-| `--bell` | When a read lists a waiting item no earlier notice named, posts one desktop notification naming its bot and the first words of its question, `bots: <bot> asks: <question>`, with `(+<n> more)` when one read brings several. An item rings once however many reads list it, and an item answered and another raised between two reads still rings for the new one. iTerm2, WezTerm and Ghostty get OSC 9 and Kitty, found by `TERM=xterm-kitty` or `KITTY_WINDOW_ID`, gets OSC 99. Inside tmux the OSC 9 form is wrapped for tmux and followed by the plain bell, since tmux drops the wrap unless `allow-passthrough` is on, and any other terminal gets the plain bell. A stdout that is not a terminal only ever gets the bell. Off by default. |
+| `--bell` | When a read lists a waiting item no earlier notice named, posts one desktop notification naming its bot and the first words of its question, `bots: <bot> asks: <question>`, with `(+<n> more)` when one read brings several. An item rings once however many reads list it, and an item answered and another raised between two reads still rings for the new one. iTerm2, WezTerm and Ghostty get OSC 9 and Kitty, found by `TERM=xterm-kitty` or `KITTY_WINDOW_ID`, gets OSC 99. Inside tmux the OSC 9 form is wrapped for tmux and followed by the plain bell, since tmux drops the wrap unless `allow-passthrough` is on, and any other terminal gets the plain bell. A stdout that is not a terminal only ever gets the bell. A notice or bell posts only while the terminal reports the screen unfocused, or while it has reported no focus at all, and an item that arrives while the screen is focused counts as named and never posts later. Inside tmux the focus reports need `set -g focus-events on`. Off by default. |
 | `--bell-failed` | Turns `--bell` on and also posts `bots: <bot> run failed` once for each run that fails while the screen is open, sharing one notice with the failure notice the same run files. The runs that had failed before the first status read post nothing. Off by default. |
 | `--no-mouse` | Leaves the mouse to the terminal. The screen captures it by default, so the wheel scrolls and a click acts, except under `TERM=dumb`, a piped stdout or an input that is not a terminal. `--mouse` is still accepted and changes nothing. While it holds the mouse the screen selects text itself: a drag, a double-click (word, path or link) or a triple-click (line) selects, the release copies through `pbcopy`, `wl-copy`, `xclip` or `xsel`, the tmux buffer inside tmux (loaded with `-w`, so tmux 3.2 and later pass it to the terminal's clipboard) and OSC 52 over SSH outside tmux, a transcript copy joining wrapped lines back as the message reads, `Ctrl+Shift+C` copies again and `Cmd`-click (`Ctrl`-click off macOS) opens an `http` or `https` link. The terminal's own selection still works past the capture: `Fn`-drag in macOS Terminal, `Option`-drag in iTerm2, `Shift`-drag elsewhere. `--no-mouse` gives the terminal back its copy-on-select. |
 | `--no-motion` | Holds the working mark still: the spinner draws the working glyph `◑` (`*` under ASCII) and the loop stays on its one-second tick while a chat send is out, so a slow link or a screen reader gets no redraw per step. `BOTS_NO_MOTION=1` does the same, and `bots ui` passes the variable through; `bots ui` forwards the flag. |
@@ -156,9 +158,11 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | Main screen and inbox | `Ctrl+P` or `/` | Open the command menu |
 | Main screen and inbox | `?` | Open the key help panel |
 | Main screen and inbox | `r` | Read the visible tab again at once |
+| Main screen and inbox | `a` | Open the Chat tab on the bot of a failed run with `Run <run id> failed: <reason>. What went wrong?` in the composer, sending nothing until `Enter`. Bound only while a failed run of a chat bot is in reach: the selected failed Activity row, or on another tab the shown bot's last run. A draft already in the composer is set aside as `Ctrl+S` sets one aside, or kept with a notice when one is set aside already |
 | Main screen and inbox | `Ctrl+C` and `Ctrl+D` | Exit on a second press, the first draws an exit hint |
 | Main screen and inbox | `Ctrl+L` | Repaint the whole screen |
 | Main screen and inbox | `Ctrl+Z` | Suspend the screen to the shell, and stay and say so where the shell holds no job control |
+| Main screen and inbox | `Alt+S` | Open the health page under the pane: a block per bot that needs a look, with its state word, a missing or moved path, its reinstall reasons, the repair command to copy and never run, its holder and the launchd jobs not loaded, a line per listener that is down, or `Nothing needs a look.` |
 | Main screen | `Alt+T` | Open the theme list. `Up` and `Down` preview the theme under the cursor on the whole screen, `Enter` keeps it and `Esc` puts back the theme the list opened on. Without Option as Meta the `--theme` flag is the fallback |
 | Chat tab | `Alt+H` | Turn the colouring of a reply's fenced code blocks off and back on |
 | Main screen and inbox | `Esc` | Return to the tab and row a drill left, after `Enter` on a Routines row or a needs-you Activity row, while footer line 1 reads `Esc back`. The first `Esc` closes an open prompt, menu, help panel or detail and keeps the way back, and the next one returns. A tab key or the menu's bot command drops the way back, and with no drill pending `Esc` does nothing |
@@ -189,7 +193,7 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | Chat, typing | `Alt+D` | Delete the word after the caret where the terminal sends Option as Meta |
 | Chat, typing | `Ctrl+U` | Clear the draft and keep it as the newest history line |
 | Chat, typing | `Ctrl+G` | Open the draft in `VISUAL`, else `EDITOR`, on an owner-only temporary file; the screen steps aside until the editor exits, then the file is the draft and is removed. With neither set, or an editor that fails, the status row says so and the draft stays |
-| Chat, typing | `Ctrl+S` | Set the draft aside, bring it back or swap it with the draft. The top edge of the composer's frame reads `stash` while it holds text |
+| Chat, typing | `Ctrl+S` | Set the draft aside, bring it back or swap it with the draft. The top edge of the composer's frame reads `stash` while a draft is set aside |
 | Chat, typing | `Backspace` | Delete the character before the caret, or the whole paste chip when the caret is just after one |
 | Chat, typing | `Esc` or `Ctrl+C` | Leave typing and keep the draft |
 | Chat, typing | `Ctrl+D` | Exit |
@@ -205,7 +209,8 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | Chat, no message typed | `d` | Open the conversation's fields in a panel docked under the transcript at every width. `d` or `Esc` closes it, and while a message is typed `d` is a letter of the message |
 | Detail | `d` or `Esc` | Close the detail and return to the list with the same row selected. The footer reads `d/Esc close` on line 1 and `Ctrl+D exit` on line 2 |
 | Command menu | `Up` and `Down` | Select the entry above or below |
-| Command menu | Any printable character | Filter the commands, those whose name or a detail word starts with the text first |
+| Command menu | Any printable character | Filter the entries, those whose name or a detail word starts with the text first, then those that hold it inside a word, then those whose name's words start with its letters in order, so `nw` finds `Alt+N next waiting`. A key entry matches on its label alone and an `answer` entry starts a word only on its bot's name. Every matched letter of the name draws bold |
+| Command menu | `Enter` on `answer` | Land where `Alt+N` would for that waiting item, on the Inbox tab with its row selected and its prompt open, sending nothing. The menu lists one `answer` per waiting item, oldest first, after its commands and before its keys |
 | Command menu | `Backspace` | Delete the last filter character |
 | Command menu | `Enter` | Run a read command at once, and draw a confirm line for `run`, `stop`, `pause`, `resume`, `enable` and `disable` |
 | Command menu, Chat tab | `Enter` on `print` | Write the shown conversation to the shell as plain text once the screen exits cleanly, after the terminal is restored; `print` is a menu command, not a key |
@@ -218,6 +223,9 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | Help panel | `PgUp` and `PgDn` | Page by the panel's own height |
 | Help panel | `?` or `Esc` | Close the panel |
 | Help panel | `Ctrl+C` | Close the panel |
+| Health page | `Up` and `Down` | Scroll one row |
+| Health page | `PgUp` and `PgDn` | Page by the page's own height |
+| Health page | `Esc`, `Alt+S` or `Ctrl+C` | Close the page |
 | Answer overlay | `Up` and `Down` | Move the cursor one row |
 | Answer overlay | `y` | Approve once |
 | Answer overlay | `n` | Deny |
@@ -257,7 +265,7 @@ A bot reads by its alias wherever the screen names it: the bots column, its comp
 
 A conversation reads by its title. The pane's title reads `<bot> · <title> · <n> messages`, the picker lists a named conversation as `<title> (<name>)`, and the Chat fields add a `title` line. The picker cuts a long title before its ` (<name>)`, so the name `--conversation` takes stays whole. The title comes from the list read's `title`, which the screen cleans again before it draws: control characters become one space, format characters such as bidi marks and zero-width spaces leave, the joiners emoji are built with stay, at most 320 characters are kept and the cut at the pane's width counts display cells, so a wide character is never split. A conversation with no title, or a list from a runtime that sends none, draws as before.
 
-The send runs on a chat worker thread of its own, in its own process group with stdout closed, so the other tabs keep reading while a run lasts minutes. A send that exits 0, 1 or 5 appended a reply, so the pane reads the transcript again. A send that exits 6 saved the line and queued it behind a bot busy with another run, so the line stays out of the draft, the pane reads the transcript again, and the notice row draws the CLI's own sentence with no failed mark and no key beside it. The exit code is what marks that row, not the sentence, so a reworded line still draws as a wait, and the next send that lands clean takes the line off the row. A send that exits 1, 2 or 4 puts its line back in the draft behind `Enter send again`, and the first line the bots CLI wrote itself shows in the notice row. Exit 1 appended the line and its failed reply before it failed, while exit 2 and a refusal at 4 appended nothing. A run drains an executor whose own stderr the CLI echoes on the same stream, so the notice row and the status bar's failure line never carry a line the executor wrote. A send that leaves nothing but executor chatter draws no line there. Quitting never waits for a send: the run goes on and its reply lands in the conversation file.
+The send runs on a chat worker thread of its own, in its own process group with stdout closed, so the other tabs keep reading while a run lasts minutes. A send that exits 0, 1 or 5 appended a reply, so the pane reads the transcript again. A send that exits 6 saved the line and queued it behind a bot busy with another run, so the line stays out of the draft, the pane reads the transcript again, and the notice row draws the CLI's own sentence with no failed mark and no key beside it. The exit code is what marks that row, not the sentence, so a reworded line still draws as a wait, and the next send that lands clean takes the line off the row. A send that exits 1, 2 or 4 puts its line back in the draft behind `Enter sends it again`, and the first line the bots CLI wrote itself shows in the notice row. Exit 1 appended the line and its failed reply before it failed, while exit 2 and a refusal at 4 appended nothing. A run drains an executor whose own stderr the CLI echoes on the same stream, so the notice row and the status bar's failure line never carry a line the executor wrote. A send that leaves nothing but executor chatter draws no line there. Quitting never waits for a send: the run goes on and its reply lands in the conversation file.
 
 The command menu's six verbs call `bots <verb> --repo <checkout> -- <bot>`. The five flag verbs, `stop`, `pause`, `resume`, `enable` and `disable`, run on the read worker under a 30-second bound. `run` takes a thread of its own and waits with no deadline, because a bot run lasts as long as its own bound.
 
@@ -332,7 +340,7 @@ The `ui` verb returns 4 when the crate folder is missing, the binary is missing 
 | `src/cli/` | Runs the bots verbs as child processes, the one refresh call `read_refresh`, the chat calls and the verb writes included |
 | `src/data.rs` | The worker thread that runs every read, the merged refresh as `Job::FetchRefresh`, the answer and the four flag verbs, the thread each menu `run` takes and the chat worker that runs each send |
 | `src/event.rs` | The terminal events and the clock |
-| `src/terminal.rs` | The terminal guard, the signal handling, the start-up OSC 11 background query, the mode-2031 colour-scheme reports, the synchronized-output bracket around each frame and the suspend |
+| `src/terminal.rs` | The terminal guard, the signal handling, the focus reports turned on beside mouse capture and off on every way out, the start-up OSC 11 background query, the mode-2031 colour-scheme reports, the synchronized-output bracket around each frame and the suspend |
 | `src/input/` | The pseudo-terminal interposer in front of crossterm's own reader: the saved real terminal, the copy thread, the filter that takes the mode-2031 colour-scheme reports out, the pause around the editor and a stop, and the restore |
 | `src/notify_osc.rs` | The OSC 9 desktop notification and the check of which terminals show it, an adapted port under Apache-2.0 |
 | `src/paste_burst.rs` | The paste-burst detector that takes a fast run of keys as one paste, an adapted port under Apache-2.0 |
@@ -340,7 +348,7 @@ The `ui` verb returns 4 when the crate folder is missing, the binary is missing 
 | `src/text/` | The pure string functions: the sanitizers, the cut, the pad, the count and the age forms |
 | `src/style/` | The styling: `sheet.rs` holds the inks, roles, glyphs, border, column widths and the four surface pairs, `look.rs` the types, the resolver and `Look::on`, which scopes a part to one surface, `mod.rs` the theme, `metrics.rs` the sizes and `ascii.rs` the fallback table |
 | `src/layout/` | The three bands, a pane's geometry, the answer panel's rows and the palette's fit |
-| `src/components/` | The 35 visual parts of the screen, one part per file |
+| `src/components/` | The 36 visual parts of the screen, one part per file |
 | `src/screens/` | The band split, the draw order, the ASCII pass and the four pane screens |
 
 ---

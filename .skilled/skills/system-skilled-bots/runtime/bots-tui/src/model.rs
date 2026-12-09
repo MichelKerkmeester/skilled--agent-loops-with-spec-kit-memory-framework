@@ -94,6 +94,41 @@ pub struct StatusRow {
     pub last_run: Option<StatusLastRun>,
     /// The alias the bot's `BOT.md` gives it, absent when it has none or in an older payload.
     pub alias: Option<String>,
+    /// Every state word that applies to the bot, the shown `state` first. Empty in an older payload.
+    pub flags: Vec<String>,
+    /// How the checkout path reads: `present`, `missing` or `unreadable`. Absent with no path and
+    /// in an older payload.
+    pub path_state: Option<String>,
+    /// The path a relinked row moved from, absent when it did not move and in an older payload.
+    pub previous_path: Option<String>,
+    /// Whether the bot has a schedule installed, absent in an older payload.
+    pub installed: Option<bool>,
+    /// The launchd jobs installed for the bot, each as launchd reported it. Empty in an older
+    /// payload.
+    pub launchd: Vec<LaunchdJob>,
+    /// Why the installed schedule needs a reinstall, from the installer's check. Empty when it
+    /// needs none and in an older payload.
+    pub reinstall: Vec<String>,
+    /// The command that repairs a stale schedule, for the operator to run. The screen only shows
+    /// it. Absent when nothing needs repair and in an older payload.
+    pub fix: Option<String>,
+    /// The open item that holds the bot, absent when nothing does and in an older payload.
+    pub held_by: Option<String>,
+}
+
+/// One launchd job of a bot, as the status read reports it.
+///
+/// The job's run count and last exit code can be a number or the word `unknown`, and no screen
+/// reads them, so they are left unparsed rather than given a type that one of the two would break.
+#[derive(Clone, Debug, Default, PartialEq, Deserialize)]
+#[serde(default)]
+pub struct LaunchdJob {
+    /// The job's launchd label.
+    pub label: String,
+    /// `loaded`, `not-loaded`, or `unknown` when launchd could not be read.
+    pub presence: String,
+    /// The job's own state line, such as `running` or `not running`.
+    pub state: String,
 }
 
 /// The last run a bot recorded, as the sidebar line reads it.
@@ -443,6 +478,13 @@ pub enum ItemState {
 // ───────────────────────────────────────────────────────────────────
 // 3. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
+
+/// Whether a bot's state word is calm: empty, or one of the words that say nothing beyond the last
+/// run. The bots column and the health page both read this one set, so a word that leaves one quiet
+/// leaves the other quiet too.
+pub fn calm_state_word(word: &str) -> bool {
+    word.is_empty() || matches!(word, "ok" | "held" | "never-run" | "completed")
+}
 
 /// The contract major an absent `version` key reads as.
 fn contract_one() -> u32 {
@@ -993,6 +1035,67 @@ mod tests {
         let null: StatusRow = serde_json::from_str(r#"{"kind":"bot","lastRun":null}"#)
             .expect("a row whose last run is null parses");
         assert!(null.last_run.is_none());
+    }
+
+    /// A bot row carries what the health page reads: its flags, its path state, the launchd jobs as
+    /// launchd reported them, its holder and its fix. A job's run count and exit code, a number or
+    /// the word `unknown`, never stop a row from parsing.
+    #[test]
+    fn status_health_fields_parse() {
+        let status: StatusPayload = serde_json::from_str(include_str!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/tests/fixtures/payloads/status.json"
+        )))
+        .expect("the status sample parses");
+        let archive = &status.rows[0];
+        assert_eq!(archive.flags, vec!["ok".to_string()]);
+        assert_eq!(archive.path_state.as_deref(), Some("present"));
+        assert_eq!(archive.installed, Some(true));
+        assert_eq!(
+            archive.launchd,
+            vec![LaunchdJob {
+                label: "com.skilled.bots.skilled-scratch_2fhello.archive.0".to_string(),
+                presence: "not-loaded".to_string(),
+                state: "not loaded".to_string(),
+            }]
+        );
+        assert!(archive.reinstall.is_empty());
+        assert_eq!(archive.fix, None);
+        assert_eq!(archive.held_by, None);
+        let digest = &status.rows[1];
+        assert_eq!(digest.flags, vec!["held".to_string()]);
+        assert_eq!(digest.held_by.as_deref(), Some("20261125T210504Z-3f9d2b11"));
+        assert_eq!(digest.launchd[0].presence, "loaded");
+
+        let stale: StatusRow = serde_json::from_str(
+            r#"{"kind":"bot","botId":"d","state":"needs-reinstall","flags":["missing","needs-reinstall"],
+                "path":"/new","pathState":"missing","previousPath":"/old","installed":true,
+                "launchd":[{"label":"l","presence":"unknown","state":"unknown","runs":"unknown","lastExitCode":"unknown"}],
+                "reinstall":["checkout moved"],"fix":"bots schedule install d","heldBy":null}"#,
+        )
+        .expect("a row that needs a reinstall parses");
+        assert_eq!(stale.previous_path.as_deref(), Some("/old"));
+        assert_eq!(stale.reinstall, vec!["checkout moved".to_string()]);
+        assert_eq!(stale.fix.as_deref(), Some("bots schedule install d"));
+        assert_eq!(stale.launchd[0].presence, "unknown");
+    }
+
+    /// A row from an older payload names none of the health fields and still parses, each field
+    /// empty, so the screen keeps reading a runtime that predates them.
+    #[test]
+    fn status_row_without_health_fields_parses_empty() {
+        let older: StatusRow =
+            serde_json::from_str(r#"{"kind":"bot","identity":"o/r","botId":"b","state":"ok"}"#)
+                .expect("an older bot row parses");
+        assert_eq!(older.bot_id, "b");
+        assert!(older.flags.is_empty());
+        assert_eq!(older.path_state, None);
+        assert_eq!(older.previous_path, None);
+        assert_eq!(older.installed, None);
+        assert!(older.launchd.is_empty());
+        assert!(older.reinstall.is_empty());
+        assert_eq!(older.fix, None);
+        assert_eq!(older.held_by, None);
     }
 
     /// A grant ending within a day reads as a bare time, and exactly 24 hours is still within.

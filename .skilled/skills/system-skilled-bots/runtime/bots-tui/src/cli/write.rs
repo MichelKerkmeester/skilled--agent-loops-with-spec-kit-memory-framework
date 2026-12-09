@@ -8,7 +8,7 @@
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
-use std::io::{Read as _, Write as _};
+use std::io::{Read as _, Seek as _, SeekFrom, Write as _};
 use std::os::unix::process::CommandExt;
 use std::path::PathBuf;
 use std::process::Stdio;
@@ -348,11 +348,12 @@ pub fn chat_send(program: &Program, bot: &BotId, text: &str) -> Result<ChatOk, C
 ///
 /// The child leads its own process group, so a signal to the screen's group does not stop the
 /// run. Its stdout is null, because the reply is read from the transcript. The draft goes to its
-/// stdin as one line. Its stderr goes to a temporary file that is read after it exits and then
-/// removed, so no pipe reader has to outlive the screen. The executor's own stderr is echoed onto
-/// that same file, so the line the warning carries is the CLI's own first line and never one a
-/// child wrote. A child that exits 6 saved the line and queued it behind a bot busy with another
-/// run, so that line comes back as the notice rather than a composed exit line.
+/// stdin as one line. Its stderr goes to a temporary file that is read after it exits, so no pipe
+/// reader has to outlive the screen. The file's name is removed as soon as the send holds it open,
+/// so a screen that quits or dies mid-send leaves nothing behind. The executor's own stderr is
+/// echoed onto that same file, so the line the warning carries is the CLI's own first line and
+/// never one a child wrote. A child that exits 6 saved the line and queued it behind a bot busy
+/// with another run, so that line comes back as the notice rather than a composed exit line.
 ///
 /// # Errors
 ///
@@ -396,14 +397,21 @@ pub fn chat_send_watched(
     on_step: &mut dyn FnMut(&str),
 ) -> Result<ChatOk, ChatError> {
     let stderr_path = chat_stderr_path();
+    let not_started = |error: std::io::Error| ChatError {
+        kind: FailKind::Spawn,
+        line: format!("bots-ui: chat send did not start: {error}"),
+    };
     let file = std::fs::OpenOptions::new()
         .write(true)
         .create_new(true)
         .open(&stderr_path)
-        .map_err(|error| ChatError {
-            kind: FailKind::Spawn,
-            line: format!("bots-ui: chat send did not start: {error}"),
-        })?;
+        .map_err(not_started)?;
+    let reader = std::fs::File::open(&stderr_path);
+    // The child writes through its handle and the screen reads through its own, so the name is
+    // no longer needed. Removing it now means a quit, which returns without waiting for the send
+    // and ends this thread with the process, leaves no file in the temp folder.
+    let _ = std::fs::remove_file(&stderr_path);
+    let mut reader = reader.map_err(not_started)?;
 
     // Only a named send carries `--conversation`, so the bot's own conversation keeps the argv it had.
     let argv = match conversation {
@@ -418,13 +426,7 @@ pub fn chat_send_watched(
         .spawn()
     {
         Ok(child) => child,
-        Err(error) => {
-            let _ = std::fs::remove_file(&stderr_path);
-            return Err(ChatError {
-                kind: FailKind::Spawn,
-                line: format!("bots-ui: chat send did not start: {error}"),
-            });
-        }
+        Err(error) => return Err(not_started(error)),
     };
 
     // The draft goes in as one line and stdin is then dropped, so the child reads it and sees EOF.
@@ -432,12 +434,11 @@ pub fn chat_send_watched(
         let _ = stdin.write_all(format!("{text}\n").as_bytes());
     }
 
-    let code = watch_send(&mut child, &stderr_path, stop, grace, on_step);
+    let code = watch_send(&mut child, &mut reader, stop, grace, on_step);
 
-    let stderr = std::fs::read(&stderr_path)
+    let stderr = read_whole(&mut reader)
         .map(|bytes| String::from_utf8_lossy(&bytes).into_owned())
         .unwrap_or_default();
-    let _ = std::fs::remove_file(&stderr_path);
     let stderr = without_progress(&stderr);
     let cli = cli_line(&stderr);
     let first = first_line(&stderr);
@@ -474,7 +475,7 @@ const SEND_POLL: Duration = Duration::from_millis(100);
 /// Returns the child's exit code, -1 when a signal ended it or the wait failed.
 fn watch_send(
     child: &mut std::process::Child,
-    stderr_path: &std::path::Path,
+    stderr: &mut std::fs::File,
     stop: &AtomicBool,
     grace: Duration,
     on_step: &mut dyn FnMut(&str),
@@ -493,7 +494,7 @@ fn watch_send(
                 return -1;
             }
         }
-        if let Some(step) = last_step(stderr_path) {
+        if let Some(step) = last_step(stderr) {
             if shown.as_deref() != Some(step.as_str()) {
                 on_step(&step);
                 shown = Some(step);
@@ -515,12 +516,21 @@ fn watch_send(
 }
 
 /// The step the last progress line in a send's stderr file names, or none before the first.
-fn last_step(stderr_path: &std::path::Path) -> Option<String> {
-    let bytes = std::fs::read(stderr_path).ok()?;
+fn last_step(stderr: &mut std::fs::File) -> Option<String> {
+    let bytes = read_whole(stderr).ok()?;
     let stderr = String::from_utf8_lossy(&bytes);
     stderr
         .lines()
         .rev()
         .find_map(progress_step)
         .map(str::to_string)
+}
+
+/// Everything a send's stderr file holds so far, read from its start through the screen's own
+/// handle, which moves only its own offset and never the child's.
+fn read_whole(stderr: &mut std::fs::File) -> std::io::Result<Vec<u8>> {
+    stderr.seek(SeekFrom::Start(0))?;
+    let mut bytes = Vec::new();
+    stderr.read_to_end(&mut bytes)?;
+    Ok(bytes)
 }

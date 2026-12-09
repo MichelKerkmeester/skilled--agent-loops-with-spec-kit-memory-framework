@@ -423,8 +423,15 @@ fn swallow_for(end: QueryEnd) -> Swallow {
 /// is dropped last.
 pub fn run(args: Args) -> i32 {
     // A screen that crashed with its editor open left its draft file behind, so a start removes
-    // every draft whose screen is gone.
-    external_editor::sweep_stale_drafts(&std::env::temp_dir());
+    // every draft whose screen is gone. The sweep reads every name in the shared temp folder,
+    // which on a busy machine holds hundreds of thousands and takes seconds to list, so it runs on
+    // a thread of its own rather than hold back the first frame. Nothing waits on it: it removes
+    // only the drafts of screens that are gone, never this one's, and a sweep cut short by an
+    // exit is finished by the next start.
+    let temp = std::env::temp_dir();
+    let _ = std::thread::Builder::new()
+        .name("bots-ui-sweep".to_string())
+        .spawn(move || external_editor::sweep_stale_drafts(&temp));
     // A screen that may ask the terminal for its background also follows its colour-scheme
     // reports, so a switch between light and dark redraws the frame at once. A terminal that never
     // reports keeps the start-up reading.
@@ -446,9 +453,12 @@ pub fn run(args: Args) -> i32 {
     };
     let follow = wants_follow && interposer.is_some();
     input::set_following(follow);
-    let guard = match terminal::Guard::install_following(
+    // Focus reports are always asked for: they decide when a run counts as seen and when a notice
+    // is worth posting, and a terminal that never sends one keeps the screen's behaviour unchanged.
+    let guard = match terminal::Guard::install_reporting(
         Arc::new(terminal::CrosstermModes),
         args.mouse,
+        true,
         follow,
     ) {
         Ok(guard) => guard,

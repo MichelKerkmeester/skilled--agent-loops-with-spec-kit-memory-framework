@@ -38,7 +38,7 @@ tests/gallery.rs
 | `lists.rs` | `group_heading`, `status_mark`, `activity_row`, `inbox_row`, `routine_row`, `detail_block` | 38 |
 | `chat.rs` | `welcome`, `picker_row`, `turn`, `markdown`, `highlight`, `scroll_marker`, `working_line`, `composer` | 36 |
 | `states.rs` | `loading`, `error_body`, `empty_state`, `first_run` | 13 |
-| `panels.rs` | `panel`, `overlay_panel`, `palette_panel`, `palette_confirm`, `help_panel`, `theme_list` | 25 |
+| `panels.rs` | `panel`, `overlay_panel`, `palette_panel`, `palette_confirm`, `help_panel`, `theme_list`, `health_page` | 27 |
 
 The five counts add up to the 155 states the `STATES` table in `tests/gallery.rs` names. That table holds one row for each of the 34 component files under `src/components`, and every component named in this folder's entries has a row there.
 

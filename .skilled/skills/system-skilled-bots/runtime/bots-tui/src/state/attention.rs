@@ -11,8 +11,10 @@
 
 use std::cmp::Reverse;
 
-use crate::ids::{ItemId, Tab};
-use crate::model::{parse_utc, InboxItem, ItemState, RunState, StatusLastRun, StatusRow};
+use crate::ids::{BotId, EpochMs, ItemId, Tab};
+use crate::model::{
+    parse_utc, ActivityRow, InboxItem, ItemState, RunState, StatusLastRun, StatusRow,
+};
 
 use super::{ActivityKey, State};
 
@@ -23,6 +25,14 @@ use super::{ActivityKey, State};
 /// The age of the last good Activity read past which its working rows describe the last poll
 /// rather than the screen, so no bot is said to be working from it.
 const FRESH_MS: i64 = 30_000;
+
+/// How long a working run's output log may stay still before its row calls the run quiet.
+///
+/// Five minutes is a third of the executor's default 900-second timeout, so a quiet run is named
+/// while most of its budget is left. It is thirty times the ten-second poll of a quiet screen and
+/// ten times `FRESH_MS`, so a late read alone never calls a run quiet. An executor can think or
+/// wait on one tool call that long, so the row says quiet and never says the run has stalled.
+pub const QUIET_MS: EpochMs = 300_000;
 
 // ───────────────────────────────────────────────────────────────────
 // 3. CORE LOGIC
@@ -81,21 +91,42 @@ pub fn next_needs_you(state: &State, after: Option<&ItemId>) -> Option<ItemId> {
     }
 }
 
-/// Whether the last good Activity read holds a working row for this bot, while that read is fresh
+/// The first working row the last good Activity read holds for this bot, while that read is fresh
 /// enough to describe the screen rather than the poll before it.
-pub fn bot_working(state: &State, bot: &str) -> bool {
-    let Some(at) = state.activity.last_ok_at else {
-        return false;
-    };
+///
+/// A bot's lease admits one run at a time, and a dead run's leftover child holds that lease until
+/// it ends, so a bot has one working row and the first is that one.
+pub fn working_row<'a>(state: &'a State, bot: &str) -> Option<&'a ActivityRow> {
+    let at = state.activity.last_ok_at?;
     if state.now - at >= FRESH_MS {
-        return false;
+        return None;
     }
     state
         .activity
         .rows
         .iter()
         .flat_map(|group| group.rows.iter())
-        .any(|row| row.bot_id == bot && row.state == RunState::Working)
+        .find(|row| row.bot_id == bot && row.state == RunState::Working)
+}
+
+/// Whether the last good Activity read holds a working row for this bot, while that read is fresh
+/// enough to describe the screen rather than the poll before it.
+pub fn bot_working(state: &State, bot: &str) -> bool {
+    working_row(state, bot).is_some()
+}
+
+/// How long a working run has written nothing, once that is longer than `QUIET_MS`.
+///
+/// A run that has written nothing yet is never judged, because several executor kinds print
+/// nothing until they end, so their silence is the normal shape of their work and the row's own
+/// `no output yet` already says it.
+pub fn quiet_for(now: EpochMs, row: &ActivityRow) -> Option<EpochMs> {
+    if row.state != RunState::Working {
+        return None;
+    }
+    let last = parse_utc(row.progress.as_ref()?.last_output_at.as_deref()?)?;
+    let still = now - last;
+    (still > QUIET_MS).then_some(still)
 }
 
 /// Whether a last run failed, by the class its exit carries.
@@ -207,7 +238,14 @@ pub fn baseline_seen(state: &mut State) {
 
 /// Counts the last run of the bot the main pane draws as seen, so a bot the operator looks at never
 /// reads as unseen. A bot no status read has named yet is left to the baseline.
+///
+/// While the terminal has lost focus nobody is looking, so a run that lands then stays unseen. The
+/// caller runs this after every message, so the focus report that brings focus back marks the run
+/// seen if its bot is still shown. A terminal that never reports focus marks as it always did.
 pub fn note_seen(state: &mut State) {
+    if state.focus == super::Focus::Unfocused {
+        return;
+    }
     let Some(shown) = shown_bot(state).map(str::to_string) else {
         return;
     };
@@ -310,6 +348,71 @@ pub fn failed_runs(state: &State) -> Vec<(String, String)> {
         .filter(|row| row.last_run.as_ref().is_some_and(run_failed))
         .map(|row| (row.bot_id.clone(), last_run_id(row).to_string()))
         .collect()
+}
+
+/// The failed run the ask key acts on, as its bot and the unsent line that asks about it.
+///
+/// On the Activity tab the selected row decides, so the line never names a run the row does not
+/// show. Every other tab reads the shown bot's last run, the one the bots column marks. A bot the
+/// Chat tab cannot reach has no conversation to ask in, so it offers nothing.
+pub fn failed_draft(state: &State) -> Option<(BotId, String)> {
+    let (bot, run_id, reason, detail) = match state.active_tab {
+        Tab::Activity => {
+            let selected = state.activity_view.selected.as_ref()?;
+            let row = state
+                .activity
+                .rows
+                .iter()
+                .flat_map(|group| group.rows.iter().map(move |row| (group, row)))
+                .find(|(group, row)| &super::activity_key(group, row) == selected)
+                .map(|(_, row)| row)
+                .filter(|row| row.state == RunState::Failed)?;
+            (
+                row.bot_id.as_str(),
+                row.run_id.as_deref(),
+                row.reason.as_deref(),
+                row.detail.as_deref(),
+            )
+        }
+        _ => {
+            let shown = shown_bot(state)?;
+            let row = bot_rows(state).find(|row| row.bot_id == shown)?;
+            let run = row.last_run.as_ref().filter(|run| run_failed(run))?;
+            (
+                row.bot_id.as_str(),
+                run.run_id.as_deref(),
+                run.exit_reason.as_deref(),
+                run.exit_class.as_deref(),
+            )
+        }
+    };
+    let bot = BotId(bot.to_string());
+    if !super::chat::chat_bots(state).contains(&bot) {
+        return None;
+    }
+    Some((bot, failed_line(run_id, reason, detail)))
+}
+
+/// The line that asks a bot about one failed run, naming the run and the reason it carries.
+///
+/// Every part is payload text that lands in the composer and may be sent, so each is made
+/// printable first. A part the payload leaves out drops from the line and the question stays.
+fn failed_line(run_id: Option<&str>, reason: Option<&str>, detail: Option<&str>) -> String {
+    let clean = |text: Option<&str>| {
+        text.map(|text| crate::text::printable(text.trim()))
+            .filter(|text| !text.is_empty())
+    };
+    let run = match clean(run_id) {
+        Some(id) => format!("Run {id} failed"),
+        None => "The last run failed".to_string(),
+    };
+    let why = match (clean(reason), clean(detail)) {
+        (Some(reason), Some(detail)) => format!(": {reason} ({detail})"),
+        (Some(reason), None) => format!(": {reason}"),
+        (None, Some(detail)) => format!(": {detail}"),
+        (None, None) => String::new(),
+    };
+    format!("{run}{why}. What went wrong?")
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -466,5 +569,74 @@ mod tests {
         note_seen(&mut state);
         assert_eq!(unseen_count(&state), 1);
         assert!(unseen(&state, &state.status.rows.rows[0]));
+    }
+
+    /// A working row whose run last wrote at one instant, so a case reads its quiet spell.
+    fn wrote_at(state: RunState, last_output_at: Option<&str>) -> ActivityRow {
+        ActivityRow {
+            bot_id: "nightly".to_string(),
+            state,
+            progress: Some(crate::model::RunProgress {
+                output_bytes: 10,
+                last_output_at: last_output_at.map(str::to_string),
+                last_event: None,
+            }),
+            ..ActivityRow::default()
+        }
+    }
+
+    /// A run whose log has been still for longer than the bound is quiet for that long, and one
+    /// still for exactly the bound is not yet.
+    #[test]
+    fn a_run_is_quiet_only_past_the_bound() {
+        let last = "2026-12-01T00:00:00.000Z";
+        let wrote = parse_utc(last).expect("the case writes a parseable instant");
+        let row = wrote_at(RunState::Working, Some(last));
+        assert_eq!(
+            quiet_for(wrote + QUIET_MS + 1_000, &row),
+            Some(QUIET_MS + 1_000)
+        );
+        assert_eq!(quiet_for(wrote + QUIET_MS, &row), None);
+    }
+
+    /// A run that has written nothing yet, a row with no progress and a row that is not working
+    /// are never called quiet, however long ago they began.
+    #[test]
+    fn a_run_with_no_output_is_never_quiet() {
+        let late = parse_utc("2026-12-02T00:00:00.000Z").expect("the case writes an instant");
+        assert_eq!(quiet_for(late, &wrote_at(RunState::Working, None)), None);
+        let bare = ActivityRow {
+            state: RunState::Working,
+            ..ActivityRow::default()
+        };
+        assert_eq!(quiet_for(late, &bare), None);
+        let done = wrote_at(RunState::Done, Some("2026-12-01T00:00:00.000Z"));
+        assert_eq!(quiet_for(late, &done), None);
+    }
+
+    /// The working row of a bot comes from a fresh read alone, and the bot with no working row has
+    /// none.
+    #[test]
+    fn the_working_row_comes_from_a_fresh_read() {
+        let mut state = State {
+            now: 100_000,
+            activity: Remote {
+                rows: vec![crate::model::ActivityGroup {
+                    rows: vec![wrote_at(RunState::Working, None)],
+                    ..crate::model::ActivityGroup::default()
+                }],
+                last_ok_at: Some(90_000),
+                ..Remote::default()
+            },
+            ..State::default()
+        };
+        assert_eq!(
+            working_row(&state, "nightly").map(|row| row.bot_id.as_str()),
+            Some("nightly")
+        );
+        assert!(working_row(&state, "digest").is_none());
+        state.now = 90_000 + FRESH_MS;
+        assert!(working_row(&state, "nightly").is_none());
+        assert!(!bot_working(&state, "nightly"));
     }
 }

@@ -603,8 +603,9 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
     // A body of one row gives its only row to the picker's highlighted bot, so the bot Enter picks
     // is the bot on screen.
     let title = if mode != ChatMode::Picking {
-        // The caption names the conversation on the pane's top rule, which costs no row, because
-        // the tab bar already says which screen this is.
+        // The caption names the conversation as plain text on the pane's first row, where a ruled
+        // pane's top edge would stand, so it costs the transcript no row, and the tab bar already
+        // says which screen this is.
         match bot {
             Some(bot) => Line::from(chat_title(state, Some(bot), pane, ellipsis, look)),
             None => Line::default(),
@@ -829,8 +830,8 @@ mod tests {
         (state, area)
     }
 
-    /// The caption is the pane's title on its top rule, so the tab bar's own name is never repeated
-    /// over a turn, and the first line under it is the first turn.
+    /// The caption is the pane's title on its first row, so the tab bar's own name is never
+    /// repeated over a turn, and the first line under it is the first turn.
     #[test]
     fn the_caption_names_the_bot_and_its_messages() {
         let (state, area) = state_at(140, 40);
@@ -1174,7 +1175,7 @@ mod tests {
     }
 
     /// A body under the height the rules need gives the composer one bare row, and the caption
-    /// stays on the pane's rule, so the newest turn stays on screen in a phone's landscape.
+    /// stays on the pane's first row, so the newest turn stays on screen in a phone's landscape.
     #[test]
     fn a_short_body_drops_the_composer_rules() {
         let (state, area) = state_at(92, 11);

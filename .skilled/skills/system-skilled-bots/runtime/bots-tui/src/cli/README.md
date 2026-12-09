@@ -5,7 +5,7 @@ trigger_phrases:
   - "bots-tui cli client"
   - "bots CLI child process reads and writes"
   - "argv, deadline and failure line of a bots call"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # bots-tui src/cli: the bots CLI client of the bots-ui screen
@@ -43,7 +43,7 @@ cli/
 
 | File | Key items |
 |---|---|
-| `mod.rs` | The five module declarations, the re-exports, `test_dir`, `test_program` |
+| `mod.rs` | The five module declarations, the re-exports, `test_dir` with its `TestDir` guard, `test_program` |
 | `argv.rs` | `Program`, `Program::production`, `read_argv`, `answer_argv`, `verb_argv`, `chat_transcript_argv`, `chat_transcript_in_argv`, `chat_list_argv`, `chat_rename_argv`, `chat_send_argv`, `chat_send_in_argv`, `verb`, `rerun_command` |
 | `child.rs` | `Stop`, `ReadOutput`, `CHAT_SEND_COUNT`, `command`, `poll_step`, `wait_for`, `wait_with`, `read_output` |
 | `parse.rs` | `parse_payload`, `parse_transcript`, `parse_transcript_as`, `parse_conversations`, `check_version_for`, `no_payload_for`, `exit_line`, `first_line`, `refusal_name`, `run_helper` |
@@ -88,7 +88,7 @@ Each argv builder starts from `leading`, adds the verb and its flags, passes `--
 
 `answer_detached` and `send_verb_detached` start a write with no pipes and never wait for it, so a write still completes when its overlay has closed and the quit path is not held open.
 
-`chat_send` and `chat_send_in` carry their own shape. The child leads its own process group, so a signal to the screen's group does not stop the run. Its stdout is null because the reply is read from the transcript, and the draft goes to its stdin as one line before stdin closes. Its stderr goes to a temporary file, unique across processes and calls, that is read once the child exits and then removed, so no pipe reader has to outlive the screen. Exit 2 and exit 4 are the usage and refusal codes and become errors. Exit 5 means the run parked and appended a reply. Exit 6 means the line was saved and queued behind a bot busy with another run, so the CLI's own first stderr line comes back as the notice. Any other code returns its exit line as a warning. A run drains an executor whose own stderr the CLI echoes onto the same stream, so every one of those lines is taken from `cli_line` first and never from the executor's chatter.
+`chat_send` and `chat_send_in` carry their own shape. The child leads its own process group, so a signal to the screen's group does not stop the run. Its stdout is null because the reply is read from the transcript, and the draft goes to its stdin as one line before stdin closes. Its stderr goes to a temporary file, unique across processes and calls. The send opens a second, read-only handle on that file and unlinks the name before the child starts, so a quit that ends the process mid-send leaves no file behind and no pipe reader has to outlive the screen. The child writes through its own handle, and `read_whole` reads the stream from its start through the screen's handle, both while the run works and once the child exits. Exit 2 and exit 4 are the usage and refusal codes and become errors. Exit 5 means the run parked and appended a reply. Exit 6 means the line was saved and queued behind a bot busy with another run, so the CLI's own first stderr line comes back as the notice. Any other code returns its exit line as a warning. A run drains an executor whose own stderr the CLI echoes onto the same stream, so every one of those lines is taken from `cli_line` first and never from the executor's chatter.
 
 `without_progress` drops the progress line the send prints before its reply and the executor's audit note, so neither becomes the warning the screen draws in the failure ink. The audit note is a diagnostic of a send that went through. `cli_line` then picks the first line the bots CLI wrote itself, which every one of its lines marks with a `bots: ` prefix, so the executor's own warnings on that stream never reach the notice row. A send whose CLI wrote no line at all falls back to the first line of any kind.
 
@@ -106,7 +106,7 @@ Each argv builder starts from `leading`, adds the verb and its flags, passes `--
 | Payload shapes | The only `Deserialize` in the folder is the refresh document it reads itself. The wire shapes come from `model`, and the version every payload carries is checked against `crate::CONTRACT`. |
 | Imports | The crate modules this folder may name are `ids`, `model`, `state` and `lib`, as the import table in `tests/architecture.rs` has it. It names no ratatui path. |
 
-Under `#[cfg(test)]`, `mod.rs` also holds `test_dir` and `test_program`: a fresh temporary folder and a `Program` pointed at the fixture script under `tests/fixtures/`, with its log path and its scenario. A test therefore runs a scripted child, reads the argv the fixture logged and never touches a live state root.
+Under `#[cfg(test)]`, `mod.rs` also holds `test_dir` and `test_program`: a fresh temporary folder, held by a `TestDir` guard that removes it when the test drops it, and a `Program` pointed at the fixture script under `tests/fixtures/`, with its log path and its scenario. A test therefore runs a scripted child, reads the argv the fixture logged and never touches a live state root.
 
 ---
 

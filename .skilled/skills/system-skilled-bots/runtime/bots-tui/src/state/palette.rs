@@ -8,10 +8,13 @@
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
-use crate::ids::{BotId, Tab};
+use crate::ids::{BotId, ItemId, Tab};
 use crate::keys::{self, Action, Context, KeyMatch};
+use crate::text::printable;
 
+use super::attention::waiting_items;
 use super::chat::chat_bots;
+use super::identity::bot_name;
 use super::messages::Verb;
 use super::{activity_key, cond_with, help_stack, stack_of, State, ThemeName};
 
@@ -44,7 +47,7 @@ pub struct ThemeList {
 }
 
 /// One command the menu lists.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Command {
     /// An operator verb on the bot the opening tab names, sent after a confirm line.
     Verb(Verb),
@@ -56,6 +59,9 @@ pub enum Command {
     Filter,
     /// Write the shown conversation to the shell as plain text once the screen exits.
     Print,
+    /// Open the prompt of the waiting item with this id on the Inbox tab, as the next-waiting key
+    /// lands on an item, sending nothing.
+    Answer(ItemId),
 }
 
 /// One entry the menu draws: its command and the line beside the command's name.
@@ -82,13 +88,14 @@ pub fn theme_choices(state: &State) -> &'static [ThemeName] {
 
 impl Command {
     /// The name the menu draws and the filter matches.
-    pub fn name(self) -> &'static str {
+    pub fn name(&self) -> &'static str {
         match self {
             Command::Verb(verb) => verb.word(),
             Command::Key(label) => label,
             Command::Bot => "bot",
             Command::Filter => "filter",
             Command::Print => "print",
+            Command::Answer(_) => "answer",
         }
     }
 }
@@ -124,7 +131,7 @@ pub fn menu_bot(state: &State) -> Option<BotId> {
 }
 
 /// The commands the menu lists where it was opened: the word-start matches in table order, then the matches
-/// inside a word in table order.
+/// inside a word, then the names whose word initials spell the needle, each in table order.
 pub fn palette_listed(state: &State) -> Vec<MenuEntry> {
     let bot = menu_bot(state);
     let mut entries: Vec<MenuEntry> = Vec::new();
@@ -165,6 +172,19 @@ pub fn palette_listed(state: &State) -> Vec<MenuEntry> {
             detail: "rows whose bot id contains <text>".to_string(),
         });
     }
+    // A waiting question is a command on any tab, so its entries close the commands and the keys
+    // follow them. The questions keep the order the next-waiting key walks, oldest first, and a
+    // verb a needle also names still ranks first because it stands earlier in the table.
+    for item in waiting_items(state) {
+        entries.push(MenuEntry {
+            command: Command::Answer(item.id.clone()),
+            detail: printable(&format!(
+                "{}: {}",
+                bot_name(state, &item.bot_id),
+                item.question
+            )),
+        });
+    }
     // The keys of the opening context follow the commands, each described as the help panel
     // describes it.
     let (stack, facts) = (help_stack(state), cond_with(state, false));
@@ -179,12 +199,16 @@ pub fn palette_listed(state: &State) -> Vec<MenuEntry> {
     let (at_start, elsewhere): (Vec<MenuEntry>, Vec<MenuEntry>) = entries
         .into_iter()
         .partition(|entry| entry_at_word_start(entry, &needle));
+    // An abbreviation is a looser guess than letters typed in a run, so its rows come last.
+    let (inside, rest): (Vec<MenuEntry>, Vec<MenuEntry>) = elsewhere
+        .into_iter()
+        .partition(|entry| entry_inside_word(entry, &needle));
     at_start
         .into_iter()
+        .chain(inside)
         .chain(
-            elsewhere
-                .into_iter()
-                .filter(|entry| entry_inside_word(entry, &needle)),
+            rest.into_iter()
+                .filter(|entry| initials_at(entry.command.name(), &needle).is_some()),
         )
         .collect()
 }
@@ -265,19 +289,30 @@ pub(super) fn palette_needle(state: &State) -> String {
 /// Whether one word of the entry's name, or one word of its detail, opens with the needle.
 ///
 /// A key's detail is its help description, prose that would match almost any needle, so a key
-/// entry matches on its label alone.
+/// entry matches on its label alone. An answer's detail is the bot's shown name, then `: ` and
+/// the question, and only the name counts here: a question is free text whose words can open
+/// with any command's letters, so a word in it would rank the answer first and arm Enter on it
+/// where the operator typed a key. The question still matches inside a word, which lists the
+/// answer as a near match that only an arrow arms. The split is at the first `: `, so a shown name
+/// that holds one is cut short, which arms less and never more.
 pub(super) fn entry_at_word_start(entry: &MenuEntry, needle: &str) -> bool {
     let named = entry
         .command
         .name()
         .split_whitespace()
         .any(|word| word.to_lowercase().starts_with(needle));
+    let detail = match entry.command {
+        Command::Key(_) => "",
+        Command::Answer(_) => entry
+            .detail
+            .split_once(": ")
+            .map_or(entry.detail.as_str(), |(name, _)| name),
+        _ => entry.detail.as_str(),
+    };
     named
-        || (!matches!(entry.command, Command::Key(_))
-            && entry
-                .detail
-                .split_whitespace()
-                .any(|word| word.to_lowercase().starts_with(needle)))
+        || detail
+            .split_whitespace()
+            .any(|word| word.to_lowercase().starts_with(needle))
 }
 
 /// Whether the entry holds the needle inside its name or its detail, the near match that ranks after every
@@ -286,4 +321,29 @@ pub(super) fn entry_inside_word(entry: &MenuEntry, needle: &str) -> bool {
     entry.command.name().to_lowercase().contains(needle)
         || (!matches!(entry.command, Command::Key(_))
             && entry.detail.to_lowercase().contains(needle))
+}
+
+/// The character positions in a name whose letters the needle spells as the first letters of the
+/// name's words, in order, case-blind, absent when it spells no such run.
+///
+/// A word may be passed over, so `nw` finds `Alt+N next waiting`. The leftmost word that fits each
+/// letter is taken, which finds a match whenever one exists. Only the name is read, because the
+/// menu draws its bold on the name and a match it could not show would read as no reason at all.
+pub fn initials_at(name: &str, needle: &str) -> Option<Vec<usize>> {
+    let mut wanted = needle.chars().flat_map(char::to_lowercase).peekable();
+    wanted.peek()?;
+    let mut found = Vec::new();
+    let mut previous = ' ';
+    for (at, c) in name.chars().enumerate() {
+        let starts = previous.is_whitespace() && !c.is_whitespace();
+        previous = c;
+        let Some(&next) = wanted.peek() else {
+            break;
+        };
+        if starts && c.to_lowercase().eq(std::iter::once(next)) {
+            found.push(at);
+            wanted.next();
+        }
+    }
+    wanted.peek().is_none().then_some(found)
 }

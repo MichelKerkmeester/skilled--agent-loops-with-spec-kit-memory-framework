@@ -151,18 +151,22 @@ fn entry_line(
     let row = look.role(|roles| roles.row);
     let mut spans = vec![mark];
     // The letters the filter matched draw in the menu's bold, so the operator sees why the entry
-    // is listed. Ascii and mono keep the weight, since it is a modifier and not a colour.
-    let chars: Vec<char> = name.chars().collect();
-    match match_span(&chars, needle) {
-        Some((from, to)) => {
-            spans.push(Span::styled(chars[..from].iter().collect::<String>(), row));
-            spans.push(Span::styled(
-                chars[from..to].iter().collect::<String>(),
-                strong(look),
-            ));
-            spans.push(Span::styled(chars[to..].iter().collect::<String>(), row));
+    // is listed, each initial on its own for an abbreviation. Ascii and mono keep the weight,
+    // since it is a modifier and not a colour.
+    let matched = matched_letters(name, needle);
+    let mut run = String::new();
+    let mut bold = false;
+    for (at, c) in name.chars().enumerate() {
+        let here = matched.contains(&at);
+        if here != bold && !run.is_empty() {
+            let style = if bold { strong(look) } else { row };
+            spans.push(Span::styled(std::mem::take(&mut run), style));
         }
-        None => spans.push(Span::styled(name.to_string(), row)),
+        bold = here;
+        run.push(c);
+    }
+    if !run.is_empty() {
+        spans.push(Span::styled(run, if bold { strong(look) } else { row }));
     }
     let pad = columns.saturating_sub(UnicodeWidthStr::width(name));
     spans.push(Span::styled(" ".repeat(pad), row));
@@ -173,8 +177,19 @@ fn entry_line(
     Line::from(spans)
 }
 
-/// The characters of a name the needle matches, case-blind: at the start of a word where one
-/// matches, as the menu ranks it, and else at the first place it lands inside a word.
+/// The character positions of a name the needle matches, case-blind: one run at the start of a
+/// word where one matches, as the menu ranks it, else one run at the first place it lands inside
+/// a word, and only where no run matches, the initials of the name's words that spell it.
+fn matched_letters(name: &str, needle: &str) -> Vec<usize> {
+    let chars: Vec<char> = name.chars().collect();
+    match match_span(&chars, needle) {
+        Some((from, to)) => (from..to).collect(),
+        None => crate::state::initials_at(name, needle).unwrap_or_default(),
+    }
+}
+
+/// The one run of a name's characters the needle matches, case-blind: at the start of a word
+/// where one matches, and else at the first place it lands inside a word.
 fn match_span(name: &[char], needle: &str) -> Option<(usize, usize)> {
     let needle: Vec<char> = needle.chars().collect();
     if needle.is_empty() || needle.len() > name.len() {
@@ -292,6 +307,47 @@ mod tests {
         assert!(rows[14].trim_end().ends_with("0 of 0"), "{:?}", rows[14]);
         assert_eq!(rows[16].trim_end(), " /zz");
         assert_eq!(rows[18].trim_end(), " Nothing matches zz.");
+    }
+
+    /// The columns of one drawn row that carry the menu's bold, read from the frame's cells.
+    fn bold_columns(filter: &str, label: &str) -> Vec<usize> {
+        let state = state_with(filter, 80, 19);
+        let mut terminal =
+            Terminal::new(TestBackend::new(80, 19)).expect("the test terminal opens");
+        let look = look();
+        terminal
+            .draw(|frame| draw_palette(frame, frame.area(), &state, &look))
+            .expect("the panel draws");
+        let buffer = terminal.backend().buffer();
+        let bold = strong(&look).add_modifier;
+        let y = (0..19u16)
+            .find(|&y| {
+                (0..80u16)
+                    .map(|x| buffer[(x, y)].symbol())
+                    .collect::<String>()
+                    .contains(label)
+            })
+            .expect("the entry is drawn");
+        let row: String = (0..80u16).map(|x| buffer[(x, y)].symbol()).collect();
+        let from = row.find(label).expect("the label is on the row");
+        let start = row[..from].chars().count();
+        (0..label.chars().count())
+            .filter(|at| {
+                let x = u16::try_from(start + at).expect("the column fits");
+                buffer[(x, y)].modifier.contains(bold)
+            })
+            .collect()
+    }
+
+    /// An abbreviation draws each initial it matched in the menu's bold and no other letter, and a
+    /// run of letters draws the whole run, so the operator sees why each entry is listed.
+    #[test]
+    fn menu_bolds_every_matched_letter() {
+        assert!(!strong(&look()).add_modifier.is_empty());
+        // `nw` spells the initials of `next waiting`, at the sixth and eleventh characters.
+        assert_eq!(bold_columns("nw", "Alt+N next waiting"), vec![6, 11]);
+        // `ref` runs from the start of `refresh`, so the lone `r` key before it stays plain.
+        assert_eq!(bold_columns("ref", "r refresh"), vec![2, 3, 4]);
     }
 
     /// A pane shorter than the menu keeps the head alone and takes no row of its own, so the panel

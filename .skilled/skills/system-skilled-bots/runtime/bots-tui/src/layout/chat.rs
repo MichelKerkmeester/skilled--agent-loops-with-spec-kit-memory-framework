@@ -95,8 +95,8 @@ pub fn viewer_max(state: &State) -> usize {
 
 /// The columns the transcript and the composer draw in: the chat pane's text columns.
 pub fn chat_width(state: &State) -> usize {
-    // The transcript is cut to the text columns inside the chat pane's rule, which is what the
-    // pane draws in at every width.
+    // The transcript is cut to the chat pane's text columns, the ones a ruled pane keeps inside
+    // its rule, which is what the open pane draws in at every width.
     crate::layout::pane::geometry(
         crate::layout::frame::body_rect(state),
         crate::layout::pane::PaneKind::Chat,
@@ -104,7 +104,7 @@ pub fn chat_width(state: &State) -> usize {
     .width
 }
 
-/// Whether the chat composer draws its two rules: a body of nine rows or more with a bot chosen.
+/// Whether the chat composer draws its rounded frame: a body of nine rows or more with a bot chosen.
 ///
 /// The composer draws in every state a chosen bot's read can leave the pane in, loading and failed
 /// included, so a key that types always types into a row the screen shows.
@@ -253,7 +253,7 @@ pub fn chat_search_line(state: &State) -> Option<String> {
 }
 
 /// The rows above the transcript's window: the row the folded ask takes and the rows of the lines
-/// that dock above the composer. The caption stands on the pane's rule and takes none.
+/// that dock above the composer. The caption stands on the pane's first row and takes none.
 pub(super) fn chat_head_rows(state: &State) -> usize {
     usize::from(chat_ask_item(state).is_some())
         + usize::from(chat_notice_row(state))
@@ -349,7 +349,9 @@ pub fn chat_draft_rows(state: &State) -> Vec<String> {
     wrap_draft(&state.chat_view.draft, chat_draft_width(state))
 }
 
-/// The draft rows the composer draws: at most five, and only while the transcript keeps three rows.
+/// The draft rows the composer draws. An unframed composer draws one. A framed one always draws its
+/// first row, however short the body, and one more for each further draft row while the transcript
+/// window keeps three rows, up to `COMPOSER_MAX_ROWS`, six.
 pub fn chat_draft_drawn_rows(state: &State) -> usize {
     if !chat_composer_framed(state) {
         return 1;

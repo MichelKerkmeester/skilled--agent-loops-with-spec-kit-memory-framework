@@ -30,7 +30,7 @@
 #   empty             the four read verbs print empty payloads
 #   warn              inbox prints its payload plus a did-not-read warning
 #   refresh-garbage   inbox --with prints "not json" instead of the document
-#   refresh-slow      only inbox --with sleeps two seconds, so a plain inbox read answers at once
+#   refresh-slow      only inbox --with stalls until the read deadline kills it, so a plain inbox read answers at once
 #   chat-empty        chat --transcript prints the empty transcript
 #   chat-refuse-REASON  chat --message exits 4 with "bots: REASON"
 #   chat-usage        chat --message exits 2 with an empty-message error
@@ -193,9 +193,11 @@ if [ "$SCENARIO" = "slow" ]; then
   SCENARIO="ok"
 fi
 
-# Only the refresh call sleeps here, so a plain inbox read still answers at once.
+# Only the refresh call stalls here, so a plain inbox read still answers at once. It stalls until
+# the read deadline kills its process group, so the deadline a test picks is never capped by a
+# sleep of the fixture's own; the minute only stops a call that no deadline ends.
 if [ "$SCENARIO" = "refresh-slow" ] && [ "$VERB" = "inbox" ] && [ -n "$WITH" ]; then
-  sleep 2
+  sleep 60
 fi
 
 # Only the run verb sleeps here, so every read and every other verb answers at once.

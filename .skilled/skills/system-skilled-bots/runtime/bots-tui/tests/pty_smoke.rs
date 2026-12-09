@@ -1198,11 +1198,7 @@ fn suspend_the_job_and_continue_it(dir: &Path, line: &str, answer: bool) {
 /// Proves the built binary answers one inbox item when it runs on a real terminal.
 #[test]
 fn answers_one_item_in_a_pseudo_terminal() {
-    let dir = std::env::temp_dir().join(format!("bots-tui-pty-{}", std::process::id()));
-    if dir.exists() {
-        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
-    }
-    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let dir = case_dir("");
     let tree = dir.join("tree");
     let repo = dir.join("repo");
     std::fs::create_dir_all(&repo).expect("the repo folder is created");
@@ -1290,18 +1286,13 @@ fn answers_one_item_in_a_pseudo_terminal() {
 
     let _ = reader.join();
     drop(keys);
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// Proves the screen saves the terminal title, names itself before the first read, names the
 /// waiting count in it and restores it.
 #[test]
 fn ui_16_the_title_names_the_waiting_count_and_exit_restores_it() {
-    let dir = std::env::temp_dir().join(format!("bots-tui-pty-title-{}", std::process::id()));
-    if dir.exists() {
-        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
-    }
-    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let dir = case_dir("title");
 
     let mut session = start_screen(&dir);
 
@@ -1359,19 +1350,13 @@ fn ui_16_the_title_names_the_waiting_count_and_exit_restores_it() {
         "the screen names itself before the first read names the count"
     );
     assert!(named < restored, "the title is restored after it is set");
-
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// Proves the binary wires the notifier from its environment: under `--bell` on a listed terminal
 /// outside tmux, a refresh that raises the open count writes one OSC 9 notification naming it.
 #[test]
 fn tx_01_the_binary_posts_osc9_on_a_listed_terminal_when_a_refresh_raises_the_count() {
-    let dir = std::env::temp_dir().join(format!("bots-tui-pty-osc9-{}", std::process::id()));
-    if dir.exists() {
-        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
-    }
-    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let dir = case_dir("osc9");
 
     let open = fixture_open_items();
     assert!(
@@ -1410,7 +1395,6 @@ fn tx_01_the_binary_posts_osc9_on_a_listed_terminal_when_a_refresh_raises_the_co
     );
 
     drop(session);
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// Proves Ctrl+Z hands the terminal back: a screen running as a job of an interactive shell stops
@@ -1418,11 +1402,7 @@ fn tx_01_the_binary_posts_osc9_on_a_listed_terminal_when_a_refresh_raises_the_co
 /// on a continue.
 #[test]
 fn ui_32_ctrl_z_stops_the_screen_and_a_continue_redraws_it() {
-    let dir = std::env::temp_dir().join(format!("bots-tui-pty-suspend-{}", std::process::id()));
-    if dir.exists() {
-        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
-    }
-    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let dir = case_dir("suspend");
 
     let repo = dir.join("repo");
     let tree = dir.join("tree");
@@ -1433,8 +1413,6 @@ fn ui_32_ctrl_z_stops_the_screen_and_a_continue_redraws_it() {
         tree.display(),
     );
     suspend_the_job_and_continue_it(&dir, &line, true);
-
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// A screen that follows the theme, with the interposer in front of crossterm, stops on Ctrl+Z
@@ -1452,18 +1430,13 @@ fn interposer_ctrl_z_stops_and_continues_a_following_screen() {
         tree.display(),
     );
     suspend_the_job_and_continue_it(&dir, &line, true);
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// Proves a terminal that never answers a cursor position request still gets the whole frame back
 /// after a continue, because the repaint asks the terminal nothing.
 #[test]
 fn ui_32_a_terminal_that_never_answers_still_gets_its_frame_back() {
-    let dir = std::env::temp_dir().join(format!("bots-tui-pty-silent-{}", std::process::id()));
-    if dir.exists() {
-        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
-    }
-    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let dir = case_dir("silent");
 
     let repo = dir.join("repo");
     let tree = dir.join("tree");
@@ -1474,8 +1447,6 @@ fn ui_32_a_terminal_that_never_answers_still_gets_its_frame_back() {
         tree.display(),
     );
     suspend_the_job_and_continue_it(&dir, &line, false);
-
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// Proves Ctrl+Z stops the screen's whole process group, so a launcher parent that shares the
@@ -1486,11 +1457,7 @@ fn ui_32_a_terminal_that_never_answers_still_gets_its_frame_back() {
 /// stays that parent in the same group.
 #[test]
 fn ui_32_ctrl_z_stops_a_launcher_parent_with_the_screen() {
-    let dir = std::env::temp_dir().join(format!("bots-tui-pty-launcher-{}", std::process::id()));
-    if dir.exists() {
-        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
-    }
-    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let dir = case_dir("launcher");
 
     let repo = dir.join("repo");
     let tree = dir.join("tree");
@@ -1505,19 +1472,13 @@ fn ui_32_ctrl_z_stops_a_launcher_parent_with_the_screen() {
     let quoted = screen.replace('\'', r"'\''");
     let line = format!("sh -c '{quoted}; :'\n");
     suspend_the_job_and_continue_it(&dir, &line, true);
-
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// Proves a screen that leads its own session keeps running after Ctrl+Z, because no shell holds
 /// job control over it and a stop nothing could continue would freeze the screen.
 #[test]
 fn ui_32_an_orphaned_screen_keeps_running_after_ctrl_z() {
-    let dir = std::env::temp_dir().join(format!("bots-tui-pty-orphan-{}", std::process::id()));
-    if dir.exists() {
-        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
-    }
-    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let dir = case_dir("orphan");
 
     let mut session = start_screen(&dir);
     let pid = session.running.child.id() as libc::pid_t;
@@ -1565,8 +1526,6 @@ fn ui_32_an_orphaned_screen_keeps_running_after_ctrl_z() {
     let _ = session.reader.join();
     stop.store(true, Ordering::SeqCst);
     let _ = answering.join();
-
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// Proves `Ctrl+J` reaches the screen as its own key: in raw mode the terminal sends byte 0x0A and
@@ -1574,11 +1533,7 @@ fn ui_32_an_orphaned_screen_keeps_running_after_ctrl_z() {
 /// the first one.
 #[test]
 fn ui_19_ctrl_j_reaches_the_screen_as_its_own_key() {
-    let dir = std::env::temp_dir().join(format!("bots-tui-pty-ctrl-j-{}", std::process::id()));
-    if dir.exists() {
-        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
-    }
-    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let dir = case_dir("ctrl-j");
     let log = dir.join("argv.log");
 
     let mut session = start_screen(&dir);
@@ -1628,8 +1583,6 @@ fn ui_19_ctrl_j_reaches_the_screen_as_its_own_key() {
         std::thread::sleep(POLL);
     }
     let _ = session.reader.join();
-
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// Proves `--version` still exits cleanly when nothing is left to read its output.
@@ -1827,11 +1780,7 @@ fn kill_and_fail(running: &mut Running, what: &str) -> ! {
 /// SIGTERM needed.
 #[test]
 fn hangup_the_screen_exits_when_its_terminal_hangs_up() {
-    let dir = std::env::temp_dir().join(format!("bots-tui-pty-hangup-{}", std::process::id()));
-    if dir.exists() {
-        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
-    }
-    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let dir = case_dir("hangup");
 
     let mut held = start_held_screen(&dir, false, true);
 
@@ -1855,18 +1804,12 @@ fn hangup_the_screen_exits_when_its_terminal_hangs_up() {
         Some(128 + libc::SIGHUP),
         "the screen quits through the hang-up signal"
     );
-
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// Proves a SIGTERM still ends the screen while its terminal stays open.
 #[test]
 fn hangup_a_sigterm_with_the_terminal_open_still_ends_the_screen() {
-    let dir = std::env::temp_dir().join(format!("bots-tui-pty-sigterm-{}", std::process::id()));
-    if dir.exists() {
-        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
-    }
-    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let dir = case_dir("sigterm");
 
     let mut held = start_held_screen(&dir, false, true);
 
@@ -1894,20 +1837,13 @@ fn hangup_a_sigterm_with_the_terminal_open_still_ends_the_screen() {
 
     held.stop.store(true, Ordering::SeqCst);
     held.holder.join().expect("the holder thread ends");
-
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// Proves a hang-up still ends the screen with the hang-up signal's code when stderr is the
 /// hung-up terminal too, so no write on the way out panics and turns the code into 101.
 #[test]
 fn hangup_with_stderr_on_the_terminal_still_quits_with_the_hangup_code() {
-    let dir =
-        std::env::temp_dir().join(format!("bots-tui-pty-hangup-stderr-{}", std::process::id()));
-    if dir.exists() {
-        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
-    }
-    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let dir = case_dir("hangup-stderr");
 
     let mut held = start_held_screen(&dir, true, true);
 
@@ -1931,19 +1867,13 @@ fn hangup_with_stderr_on_the_terminal_still_quits_with_the_hangup_code() {
         Some(128 + libc::SIGHUP),
         "the screen quits through the hang-up signal, not through a panic on the dead terminal"
     );
-
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// Proves a closed terminal ends the screen with the hang-up code even when the kernel sends no
 /// signal, because the child keeps the test's own session and only the screen's own watch sees it.
 #[test]
 fn pf_01_a_closed_terminal_without_a_signal_ends_the_screen() {
-    let dir = std::env::temp_dir().join(format!("bots-tui-pty-closed-{}", std::process::id()));
-    if dir.exists() {
-        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
-    }
-    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let dir = case_dir("closed");
 
     let mut held = start_held_screen(&dir, false, false);
 
@@ -1967,8 +1897,6 @@ fn pf_01_a_closed_terminal_without_a_signal_ends_the_screen() {
         Some(128 + libc::SIGHUP),
         "the screen quits through its own hang-up watch"
     );
-
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// Proves every byte the Orca phone app's key rail sends reaches the action the operator needs with
@@ -1980,11 +1908,7 @@ fn pf_01_a_closed_terminal_without_a_signal_ends_the_screen() {
 /// here instead of on a phone.
 #[test]
 fn vr_16_phone_rail_bytes_reach_every_action() {
-    let dir = std::env::temp_dir().join(format!("bots-tui-pty-phone-{}", std::process::id()));
-    if dir.exists() {
-        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
-    }
-    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let dir = case_dir("phone");
 
     let mut session = start_screen_at(&dir, PHONE_COLS, PHONE_ROWS);
     // The waits read the bytes through a handle of their own, so a press can hold the session while
@@ -2262,19 +2186,13 @@ fn vr_16_phone_rail_bytes_reach_every_action() {
 
     let _ = session.reader.join();
     drop(session.keys);
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// A screen whose stdout is a pipe draws in mono, so a frame written to a file or a pager holds
 /// no colour, while the same screen on a terminal does colour its frame.
 #[test]
 fn tx_23_a_screen_whose_stdout_is_a_pipe_writes_no_colour() {
-    let piped_dir =
-        std::env::temp_dir().join(format!("bots-tui-pty-tx23-piped-{}", std::process::id()));
-    if piped_dir.exists() {
-        std::fs::remove_dir_all(&piped_dir).expect("the old temp folder is removed");
-    }
-    std::fs::create_dir_all(&piped_dir).expect("the temp folder is created");
+    let piped_dir = case_dir("tx23-piped");
 
     let piped = piped_screen_bytes(&piped_dir, true);
     assert!(
@@ -2282,19 +2200,13 @@ fn tx_23_a_screen_whose_stdout_is_a_pipe_writes_no_colour() {
         "the piped screen wrote nothing, so an empty run proves nothing"
     );
     assert!(colour_sgr(&piped).is_empty(), "{:?}", colour_sgr(&piped));
-    std::fs::remove_dir_all(&piped_dir).expect("the piped temp folder is removed");
+    drop(piped_dir);
 
-    let tty_dir =
-        std::env::temp_dir().join(format!("bots-tui-pty-tx23-tty-{}", std::process::id()));
-    if tty_dir.exists() {
-        std::fs::remove_dir_all(&tty_dir).expect("the old temp folder is removed");
-    }
-    std::fs::create_dir_all(&tty_dir).expect("the temp folder is created");
+    let tty_dir = case_dir("tx23-tty");
 
     let tty = piped_screen_bytes(&tty_dir, false);
     // The same scan has to see colour on a terminal, or an empty result above would prove nothing.
     assert!(!colour_sgr(&tty).is_empty(), "{:?}", colour_sgr(&tty));
-    std::fs::remove_dir_all(&tty_dir).expect("the tty temp folder is removed");
 }
 
 /// The screen asks for disambiguated keys on entry and gives them back on exit, and the sequences a
@@ -2302,11 +2214,7 @@ fn tx_23_a_screen_whose_stdout_is_a_pipe_writes_no_colour() {
 /// to the draft and send nothing.
 #[test]
 fn tx_11_shift_enter_adds_a_line_feed_and_exit_pops_the_flags() {
-    let dir = std::env::temp_dir().join(format!("bots-tui-pty-shift-enter-{}", std::process::id()));
-    if dir.exists() {
-        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
-    }
-    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let dir = case_dir("shift-enter");
     let log = dir.join("argv.log");
 
     let mut session = start_screen(&dir);
@@ -2388,8 +2296,6 @@ fn tx_11_shift_enter_adds_a_line_feed_and_exit_pops_the_flags() {
         "the flags are popped after they are pushed"
     );
     assert_eq!(count(&bytes, b"\x1b[>1u"), count(&bytes, b"\x1b[<1u"));
-
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// A terminal that reports its colour scheme under mode 2031 gets the mode turned on at start and
@@ -2398,11 +2304,7 @@ fn tx_11_shift_enter_adds_a_line_feed_and_exit_pops_the_flags() {
 /// with no byte of a report typed into it.
 #[test]
 fn scheme_reports_retheme_the_frame_and_lose_no_key() {
-    let dir = std::env::temp_dir().join(format!("bots-tui-pty-scheme-{}", std::process::id()));
-    if dir.exists() {
-        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
-    }
-    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let dir = case_dir("scheme");
 
     let mut session = start_screen_env(&dir, COLS, ROWS, &[], &query_envs(), write_shim);
     wait_screen(&session.output, "need you", Duration::from_secs(15));
@@ -2454,7 +2356,6 @@ fn scheme_reports_retheme_the_frame_and_lose_no_key() {
         on < off,
         "the reports are turned off after they are turned on"
     );
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// The path of the terminal a running process has as its controlling terminal, read with `ps`.
@@ -2494,14 +2395,38 @@ fn open_hello_composer(session: &mut Screen) {
     wait_screen(&session.output, "Message hello", Duration::from_secs(10));
 }
 
-/// A fresh temp folder for one case.
-fn case_dir(name: &str) -> std::path::PathBuf {
-    let dir = std::env::temp_dir().join(format!("bots-tui-pty-{name}-{}", std::process::id()));
+/// A fresh temp folder for one case, removed when the case ends whether it passes or panics. An
+/// empty name gives the bare `bots-tui-pty-<pid>` folder the first smoke case has always used.
+fn case_dir(name: &str) -> CaseDir {
+    let pid = std::process::id();
+    let dir = std::env::temp_dir().join(if name.is_empty() {
+        format!("bots-tui-pty-{pid}")
+    } else {
+        format!("bots-tui-pty-{name}-{pid}")
+    });
     if dir.exists() {
         std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
     }
     std::fs::create_dir_all(&dir).expect("the temp folder is created");
-    dir
+    CaseDir(dir)
+}
+
+/// One case's temp folder. It is declared before the screens the case starts, so they drop
+/// first and the folder goes last, even when an assertion unwinds the case.
+struct CaseDir(std::path::PathBuf);
+
+impl std::ops::Deref for CaseDir {
+    type Target = Path;
+
+    fn deref(&self) -> &Path {
+        &self.0
+    }
+}
+
+impl Drop for CaseDir {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
 }
 
 /// The screen reads its keys through a pseudo-terminal in front of crossterm: its descriptor 0 is a
@@ -2534,7 +2459,6 @@ fn interposer_puts_a_pseudo_terminal_on_stdin() {
         "a screen that does not follow reads the real terminal directly: {stdin:?}"
     );
     drop(quit_and_read(plain));
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// A report whose escape byte arrives alone, a few milliseconds before its rest, is still one
@@ -2568,7 +2492,6 @@ fn interposer_holds_a_report_cut_after_its_escape() {
     press(&mut session.keys, b"\x1b");
     wait_screen(&session.output, "Enter to type", Duration::from_secs(10));
     drop(quit_and_read(session));
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// A report cut after `ESC [ ? 9 9` whose rest comes a tenth of a second later, as a slow link or a
@@ -2600,7 +2523,6 @@ fn interposer_holds_a_report_split_for_a_tenth_of_a_second() {
         "the light report drew no colour the dark frame had not drawn"
     );
     drop(quit_and_read(session));
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// A screen that does not follow the theme never turns the reports on, but a report that reaches it
@@ -2618,7 +2540,6 @@ fn a_report_to_a_screen_that_does_not_follow_loses_no_key() {
         rows.join("\n")
     );
     drop(quit_and_read(session));
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// A bracketed paste whose text holds escape sequences, a report among them, reaches the screen as
@@ -2651,7 +2572,6 @@ fn interposer_passes_a_paste_with_escapes_whole() {
         "a report inside a paste re-themed the frame"
     );
     drop(quit_and_read(session));
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// `Ctrl+G` on a following screen hands the real terminal to the editor as its stdin: the editor
@@ -2732,7 +2652,6 @@ fn interposer_hands_the_real_terminal_to_the_editor() {
     press(&mut session.keys, b"xyz");
     wait_screen(&session.output, "xyz", Duration::from_secs(10));
     drop(quit_and_read(session));
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// A resize of the real terminal reaches a following screen as a resize to the new size: the frame
@@ -2763,18 +2682,13 @@ fn interposer_passes_a_resize_at_the_new_size() {
     );
     press(&mut session.keys, b"\x1b4");
     drop(quit_and_read(session));
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// A terminal without bracketed paste sends a paste as a run of keys in one write. The loop takes
 /// the run as one paste, so its carriage return adds a line to the draft and sends nothing.
 #[test]
 fn tx_10_a_pasted_run_with_a_return_lands_in_the_draft_and_sends_nothing() {
-    let dir = std::env::temp_dir().join(format!("bots-tui-pty-burst-{}", std::process::id()));
-    if dir.exists() {
-        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
-    }
-    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let dir = case_dir("burst");
     let log = dir.join("argv.log");
 
     let mut session = start_screen(&dir);
@@ -2805,7 +2719,6 @@ fn tx_10_a_pasted_run_with_a_return_lands_in_the_draft_and_sends_nothing() {
     );
 
     drop(quit_and_read(session));
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// Leaves the screen with two Ctrl+D presses and returns every byte it wrote.
@@ -2834,11 +2747,7 @@ fn quit_and_read(mut session: Screen) -> Vec<u8> {
 /// turns capture off. Without the flag the screen never turns capture on.
 #[test]
 fn tx_26_mouse_capture_by_default_off_under_no_mouse_and_the_wheel_moves_a_row() {
-    let dir = std::env::temp_dir().join(format!("bots-tui-pty-mouse-{}", std::process::id()));
-    if dir.exists() {
-        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
-    }
-    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let dir = case_dir("mouse");
 
     let session = start_screen_with(&dir, COLS, ROWS, &[]);
     wait_screen(&session.output, "need you", Duration::from_secs(15));
@@ -2906,8 +2815,6 @@ fn tx_26_mouse_capture_by_default_off_under_no_mouse_and_the_wheel_moves_a_row()
         0,
         "the screen captured the mouse under --no-mouse"
     );
-
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// The conversation `print` writes for the transcript fixture: each operator turn after `> `, each
@@ -2948,14 +2855,7 @@ fn after_the_screen(bytes: &[u8]) -> String {
 #[test]
 fn tx_25_print_writes_the_conversation_to_the_scrollback_on_exit() {
     for stdout_on_pipe in [false, true] {
-        let dir = std::env::temp_dir().join(format!(
-            "bots-tui-pty-tx25-{stdout_on_pipe}-{}",
-            std::process::id()
-        ));
-        if dir.exists() {
-            std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
-        }
-        std::fs::create_dir_all(&dir).expect("the temp folder is created");
+        let dir = case_dir(&format!("tx25-{stdout_on_pipe}"));
 
         let bytes = piped_screen_steps(&dir, stdout_on_pipe, PRINT_STEPS);
         let tail = after_the_screen(&bytes);
@@ -2966,7 +2866,6 @@ fn tx_25_print_writes_the_conversation_to_the_scrollback_on_exit() {
             !tail[at..].contains('\x1b'),
             "pipe {stdout_on_pipe}: the printed conversation is not plain text: {tail:?}"
         );
-        std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
     }
 }
 
@@ -3010,11 +2909,7 @@ fn write_holding_shim(path: &Path, log: &Path) {
 /// first send exits.
 #[test]
 fn tx_06_a_line_queued_during_a_held_send_goes_out_after_it() {
-    let dir = std::env::temp_dir().join(format!("bots-tui-pty-queue-{}", std::process::id()));
-    if dir.exists() {
-        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
-    }
-    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let dir = case_dir("queue");
     let log = dir.join("argv.log");
     let starts = dir.join("starts.log");
 
@@ -3035,6 +2930,22 @@ fn tx_06_a_line_queued_during_a_held_send_goes_out_after_it() {
     std::thread::sleep(Duration::from_millis(300));
     press(&mut session.keys, b"\r");
     wait_screen(&session.output, "Enter queue", Duration::from_secs(10));
+    // The screen draws the queue key once it starts the send, before the fake CLI has logged its
+    // own start, so the case waits for that line. Read at one instant, a CLI still starting would
+    // count no send at all.
+    let begun = Instant::now();
+    while std::fs::read_to_string(&starts)
+        .unwrap_or_default()
+        .lines()
+        .count()
+        == 0
+    {
+        assert!(
+            begun.elapsed() < Duration::from_secs(20),
+            "the first send never started"
+        );
+        std::thread::sleep(POLL);
+    }
     press(&mut session.keys, b"second");
     wait_screen(&session.output, "second", Duration::from_secs(10));
     std::thread::sleep(Duration::from_millis(300));
@@ -3078,7 +2989,6 @@ fn tx_06_a_line_queued_during_a_held_send_goes_out_after_it() {
     );
 
     drop(quit_and_read(session));
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// The draft files a screen's temporary folder holds.
@@ -3101,10 +3011,7 @@ fn drafts_in(dir: &Path) -> Vec<String> {
 /// bracketed paste and mouse capture back on, and a start removes the draft a dead screen left.
 #[test]
 fn tx_15_ctrl_g_edits_the_draft_in_editor_and_leaves_no_file() {
-    let dir = std::env::temp_dir().join(format!("bots-tui-pty-editor-{}", std::process::id()));
-    if dir.exists() {
-        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
-    }
+    let dir = case_dir("editor");
     let tmp = dir.join("tmp");
     std::fs::create_dir_all(&tmp).expect("the temp folder is created");
     let mut child = Command::new("true").spawn().expect("true starts");
@@ -3140,6 +3047,12 @@ fn tx_15_ctrl_g_edits_the_draft_in_editor_and_leaves_no_file() {
         ("VISUAL", ""),
     ];
     let mut session = start_screen_env(&dir, COLS, ROWS, &[], &envs, write_shim);
+    // The sweep runs beside the first frame, so the case waits for the file to go rather than
+    // reading it at one instant.
+    let begun = Instant::now();
+    while stale.exists() && begun.elapsed() < Duration::from_secs(10) {
+        std::thread::sleep(POLL);
+    }
     assert!(!stale.exists(), "the start left the dead screen's draft");
 
     wait_screen(&session.output, "need you", Duration::from_secs(15));
@@ -3218,7 +3131,6 @@ fn tx_15_ctrl_g_edits_the_draft_in_editor_and_leaves_no_file() {
     );
 
     drop(quit_and_read(session));
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// A `Ctrl+C` typed while the editor runs reaches the editor, which the terminal's own line rules
@@ -3226,10 +3138,7 @@ fn tx_15_ctrl_g_edits_the_draft_in_editor_and_leaves_no_file() {
 /// says why it is unchanged.
 #[test]
 fn tx_15_a_ctrl_c_in_the_editor_leaves_the_screen_up() {
-    let dir = std::env::temp_dir().join(format!("bots-tui-pty-editor-int-{}", std::process::id()));
-    if dir.exists() {
-        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
-    }
+    let dir = case_dir("editor-int");
     let tmp = dir.join("tmp");
     std::fs::create_dir_all(&tmp).expect("the temp folder is created");
     let editor = dir.join("edit.sh");
@@ -3285,18 +3194,13 @@ fn tx_15_a_ctrl_c_in_the_editor_leaves_the_screen_up() {
     wait_screen(&session.output, "kept draft", Duration::from_secs(5));
 
     drop(quit_and_read(session));
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// The screen asks the terminal for its background colour once, before it draws the first frame, and
 /// a mono look or the switch that turns the query off leaves the query out whole.
 #[test]
 fn dl_02_query_is_sent_once_before_the_first_frame() {
-    let dir = std::env::temp_dir().join(format!("bots-tui-pty-bg-query-{}", std::process::id()));
-    if dir.exists() {
-        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
-    }
-    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let dir = case_dir("bg-query");
 
     let session = start_screen_env(&dir, COLS, ROWS, &[], &query_envs(), write_shim);
     // The Activity heading comes from the inbox read, so waiting for it beside the bar proves the
@@ -3352,19 +3256,13 @@ fn dl_02_query_is_sent_once_before_the_first_frame() {
         "the start asked for its background with the query switched off. Wrote:\n{}",
         String::from_utf8_lossy(&switched_off)
     );
-
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// A terminal that answers the start-up query inside its window is measured, so the first frame
 /// draws the light pairs from the white page it reported.
 #[test]
 fn dl_02_a_pty_that_answers_gets_the_light_pairs() {
-    let dir = std::env::temp_dir().join(format!("bots-tui-pty-bg-answer-{}", std::process::id()));
-    if dir.exists() {
-        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
-    }
-    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let dir = case_dir("bg-answer");
 
     let mut session = spawn_screen_env(&dir, COLS, ROWS, &[], &query_envs(), write_shim);
 
@@ -3407,8 +3305,6 @@ fn dl_02_a_pty_that_answers_gets_the_light_pairs() {
         "the answering terminal also drew the dark tab chip. Wrote:\n{}",
         String::from_utf8_lossy(&bytes)
     );
-
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// A background reply that misses the start-up read window is the terminal's and not the operator's,
@@ -3416,11 +3312,7 @@ fn dl_02_a_pty_that_answers_gets_the_light_pairs() {
 /// screen.
 #[test]
 fn dl_02_a_late_reply_is_not_typed() {
-    let dir = std::env::temp_dir().join(format!("bots-tui-pty-bg-late-{}", std::process::id()));
-    if dir.exists() {
-        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
-    }
-    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let dir = case_dir("bg-late");
 
     // The screen is started without waiting for a frame, because the reply has to be written right
     // after the query, before the slow first reads.
@@ -3504,7 +3396,6 @@ fn dl_02_a_late_reply_is_not_typed() {
     );
 
     drop(quit_and_read(session));
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// Every frame the screen draws on a terminal sits inside the terminal's synchronized-output
@@ -3512,11 +3403,7 @@ fn dl_02_a_late_reply_is_not_typed() {
 /// inside another.
 #[test]
 fn dl_03_each_frame_sits_in_a_sync_bracket() {
-    let dir = std::env::temp_dir().join(format!("bots-tui-pty-dl03-tty-{}", std::process::id()));
-    if dir.exists() {
-        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
-    }
-    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let dir = case_dir("dl03-tty");
 
     let mut session = start_screen_with(&dir, COLS, ROWS, &[]);
     // The Activity heading comes from the inbox read, so waiting for it beside the bar proves the
@@ -3596,19 +3483,13 @@ fn dl_03_each_frame_sits_in_a_sync_bracket() {
         first_open < first_label,
         "the first open came at {first_open}, after the frame's own text at {first_label}"
     );
-
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// A screen whose stdout is a pipe writes no synchronized-output bracket at all, because the pipe
 /// feeds a file or a pager that would keep the escape as text where no terminal reads it.
 #[test]
 fn dl_03_a_piped_stdout_gets_no_bracket() {
-    let dir = std::env::temp_dir().join(format!("bots-tui-pty-dl03-piped-{}", std::process::id()));
-    if dir.exists() {
-        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
-    }
-    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let dir = case_dir("dl03-piped");
 
     let bytes = piped_screen_bytes(&dir, true);
     assert!(
@@ -3621,8 +3502,6 @@ fn dl_03_a_piped_stdout_gets_no_bracket() {
             "the piped screen wrote a bracket the pipe cannot honour: {bracket:?}"
         );
     }
-
-    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
 
 /// A screen left alone for a minute starts no more bots calls than its refresh budget allows: a
@@ -3632,11 +3511,7 @@ fn dl_03_a_piped_stdout_gets_no_bracket() {
 /// does. The count comes from the starts the fake CLI logs.
 #[test]
 fn a_quiet_minute_starts_few_cli_calls() {
-    let dir = std::env::temp_dir().join(format!("bots-tui-pty-quiet-{}", std::process::id()));
-    if dir.exists() {
-        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
-    }
-    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let dir = case_dir("quiet");
 
     let mut session = start_screen(&dir);
     let stop = Arc::new(AtomicBool::new(false));
@@ -3678,7 +3553,7 @@ fn a_quiet_minute_starts_few_cli_calls() {
     let _ = session.reader.join();
     stop.store(true, Ordering::SeqCst);
     let _ = answering.join();
-    let _ = std::fs::remove_dir_all(&dir);
+    drop(dir);
 
     assert!(
         started <= budget,

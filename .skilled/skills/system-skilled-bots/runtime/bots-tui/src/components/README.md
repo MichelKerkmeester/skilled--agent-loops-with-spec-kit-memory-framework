@@ -5,7 +5,7 @@ trigger_phrases:
   - "bots-tui component library"
   - "terminal visual parts"
   - "component gallery"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # bots-tui src/components: the visual parts of the screen
@@ -20,7 +20,7 @@ The parts fall into four kinds. A row part builds one line of a list from one pa
 
 On a terminal whose look draws surfaces, the parts also give the frame its depth. A part that draws on a plane names it through `Look::on`, one of the raised, selection or ask surfaces, so the roles it asks for resolve against that plane's pair, a pair of six colours: the fill and the five inks chosen against it. The sheet still names a chrome surface and the ask draws through its pair, but no part paints the chrome fill. The tab strip and the status bar draw on the page, and the active tab's chip is their only fill. The surfaces draw only at 256 colours and truecolor, so a 16-colour, mono or `--ascii` frame keeps the page and every part draws as it did. No part names a fill value of its own.
 
-`mod.rs` declares the 35 part files and holds `clip_spans`, the styled cut that the row parts share.
+`mod.rs` declares the 36 part files and holds `clip_spans`, the styled cut that the row parts share.
 
 ---
 
@@ -73,6 +73,7 @@ src/components/
 ├── group_heading.rs    # the heading line over a group of activity rows
 ├── header.rs           # the tab strip: the brand, the four tabs and the read age or a flag at its right edge, on the page with the active tab on its grey chip
 ├── highlight.rs        # the role each kind of code draws in, and a one-line block helper the gallery draws with
+├── health_page.rs      # the health page: the rule it docks under, its title and a block per bot that needs a look, paged
 ├── help_panel.rs       # the help panel: the bold rule it docks under and the sections of keys it pages
 ├── inbox_row.rs        # one inbox row: the focus mark, the needs-you gutter and four columns
 ├── loading.rs          # the body a pane draws before its first read lands
@@ -124,6 +125,7 @@ src/components/
 | `markdown.rs` | `md_spans` | The spans of one rendered reply line: the sheet's list mark in place of the typed marker and each block run in its kind's role while highlighting is on. |
 | `highlight.rs` | `token_style`, `code_spans` | `token_style` is the one place a kind of code meets its role, and a rendered reply's block runs reach it through `md_spans`. `code_spans` tokenizes one standalone line by its tag. No screen calls it: the gallery and this file's tests draw with it. |
 | `theme_list.rs` | `theme_lines`, `draw_themes` | The theme list's rows and its draw, a window around the cursor on a short body. |
+| `health_page.rs` | `row_line`, `draw_health` | The health page's rows in their roles and its draw: a bot's heading in the panel's bold, a listener that is down in the failure role, the calm line in the hint role, and a window of rows under the kept title. |
 | `status_mark.rs` | `marker`, `state_color` | The one place a `RunState` becomes a character and the one place it becomes a style, so a state reads the same in every list. |
 | `pane_title.rs` | `stale_title`, `filtered_title`, `chat_title` | The titles a pane carries on its rule, with the tab filter, the age of the last good read and the chat conversation's own state. |
 | `empty_state.rs` | `ACTIVITY_EMPTY_TITLE`, `ACTIVITY_EMPTY_SENTENCE`, `INBOX_EMPTY_TITLE`, `INBOX_EMPTY_SENTENCE`, `ROUTINES_EMPTY_TITLE`, `ROUTINES_EMPTY_SENTENCE`, `ERROR_NOTE`, `NO_ROW_SELECTED` | The fixed words a pane or the detail column draws when it holds nothing, so one state reads the same in every pane. |
@@ -163,7 +165,7 @@ Expected result: the run prints each component name, each state name and the dra
 
 The gallery holds four checks:
 
-- `every_component_has_every_state` compares the `STATES` table with the files on disk, so a file without a row, a row without a file, a wrong count and a state drawn twice all fail. The table names 159 states across the 35 component files.
+- `every_component_has_every_state` compares the `STATES` table with the files on disk, so a file without a row, a row without a file, a wrong count and a state drawn twice all fail. The table names 161 states across the 36 component files.
 - `every_state_draws` draws each entry into a test terminal a margin larger than its area, so a blank state and a draw that lands outside its area both fail.
 - `every_key_reaches_a_cell` moves one line of the style sheet at a time and fails when no drawn state changes, so a key that no part reads is named.
 - `gallery_shows_every_component` prints and writes the frames.

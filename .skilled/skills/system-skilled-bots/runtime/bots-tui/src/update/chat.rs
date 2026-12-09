@@ -300,6 +300,7 @@ pub(super) fn early_draft(state: &State) -> bool {
         && state.chat_view.bot.is_none()
         && state.chat_view.mode == ChatMode::Main
         && state.help.is_none()
+        && state.health.is_none()
         && state.palette.is_none()
 }
 
@@ -419,6 +420,53 @@ pub(super) fn choose_chat_bot(state: &mut State, bot: BotId) -> Vec<Effect> {
     }
     state.chat_view.mode = ChatMode::Main;
     issue_chat_fetch(state).into_iter().collect()
+}
+
+/// Opens the Chat tab on a failed run's bot with an unsent line asking what went wrong, so the
+/// operator reads it, edits it if they like, and sends it with Enter.
+///
+/// A draft already in the composer is never lost. With nothing set aside it goes aside, as
+/// `Ctrl+S` sets a draft aside, and the notice names the key that brings it back. With a draft
+/// already set aside a swap would put that one out of reach, so the composer stays as it is and
+/// the notice says why. A composer already holding the same line keeps it, so a second press sets
+/// nothing aside.
+pub(super) fn draft_failed_run(state: &mut State) -> Vec<Effect> {
+    let Some((bot, line)) = crate::state::failed_draft(state) else {
+        return Vec::new();
+    };
+    close_chat_lines(state);
+    state.drill_origin = None;
+    // The bot is chosen before the tab changes, so the tab opens on it and not on the picker.
+    let effects = choose_chat_bot(state, bot);
+    state.active_tab = Tab::Chat;
+    let view = &mut state.chat_view;
+    // A recalled sent line stands in the composer over the draft it kept aside, and that kept
+    // draft is the operator's own text, so it is the one the rule below protects.
+    if view.history_index.take().is_some() {
+        view.draft = std::mem::take(&mut view.saved_draft);
+    }
+    let notice = if view.draft.is_empty() || view.draft == line {
+        view.draft = line;
+        None
+    } else if view.stash.is_empty() {
+        view.stash = std::mem::replace(&mut view.draft, line);
+        Some("Your draft is set aside; Ctrl+S brings it back")
+    } else {
+        Some("The composer holds a draft and a set-aside one, so the question was not written")
+    };
+    view.caret = view.draft.chars().count();
+    view.saved_draft.clear();
+    if chat_held(state).is_none() {
+        state.chat_view.mode = ChatMode::Typing;
+    }
+    if let Some(text) = notice {
+        state.toast = Some(crate::state::Toast {
+            text: text.to_string(),
+            failed: false,
+            until: state.now.saturating_add(crate::state::TOAST_MS),
+        });
+    }
+    effects
 }
 
 /// The chat pane's own actions: the transcript window, the draft and its history, the send and the bot picker.
@@ -2189,12 +2237,13 @@ mod on_chat_action {
 
     /// The composer's frame and status line cost the transcript their own rows, and the blank row above the
     /// composer is kept only while the body can spare it, so a body too short for the frame gives
-    /// every row it has to the newest lines. The caption stands on the pane's rule and costs none.
+    /// every row it has to the newest lines. The caption stands on the pane's first row and costs
+    /// none.
     #[test]
     fn window_rows_leave_room_for_the_caption_and_the_composer() {
         let mut state = state_on_chat();
         state.chat.last_ok_at = Some(0);
-        // Twenty-four terminal rows leave twenty body rows inside the pane's rule: the composer's
+        // Twenty-four terminal rows leave twenty text rows inside the pane's inset: the composer's
         // four with its status line, the blank row above the composer and fifteen rows of
         // transcript.
         assert_eq!(state.body_rows(), 20);
@@ -2228,7 +2277,7 @@ mod on_chat_action {
             state: ItemState::Open,
             ..InboxItem::default()
         }];
-        // Forty terminal rows leave thirty-six body rows inside the pane's rule: the composer's
+        // Forty terminal rows leave thirty-six text rows inside the pane's inset: the composer's
         // four with its status line, the ask's one and the blank row above the composer leave
         // thirty for the transcript.
         assert_eq!(state.body_rows(), 36);

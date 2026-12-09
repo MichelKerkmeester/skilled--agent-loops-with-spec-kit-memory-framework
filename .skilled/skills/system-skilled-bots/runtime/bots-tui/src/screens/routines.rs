@@ -192,7 +192,10 @@ fn routines_body(
             let selected = selected
                 .filter(|bot| **bot == real.bot_id)
                 .map(|_| &shown.bot_id);
-            let held = state.overlay.is_some() || state.palette.is_some() || state.help.is_some();
+            let held = state.overlay.is_some()
+                || state.palette.is_some()
+                || state.help.is_some()
+                || state.health.is_some();
             let row_look = if held { look.held() } else { *look };
             for line_no in from..to {
                 let mut line = routine_line(

@@ -47,8 +47,8 @@ use crate::text::draft::{byte_at, draft_byte, line_end};
 
 use self::answers::{on_answered, on_verb_sent};
 use self::chat::{
-    chat_first_choice, chat_on_paste, early_draft, file_list_key, history_search_key,
-    list_owed_conversations, on_chat_action, on_chat_progress, on_chat_sent,
+    chat_first_choice, chat_on_paste, draft_failed_run, early_draft, file_list_key,
+    history_search_key, list_owed_conversations, on_chat_action, on_chat_progress, on_chat_sent,
     on_conversations_listed, on_renamed, open_rename, rename_key, rename_paste,
     transcript_search_key, viewer_key,
 };
@@ -297,6 +297,17 @@ fn reduce(state: &mut State, msg: Msg) -> Vec<Effect> {
             }
             Vec::new()
         }
+        // A report changes only what the screen knows of the operator's attention, so it starts no
+        // read and moves no selection. `update` marks the shown run seen after it, which is how a
+        // return of focus catches up on what landed while the terminal was away.
+        Msg::Focus { focused } => {
+            state.focus = if focused {
+                crate::state::Focus::Focused
+            } else {
+                crate::state::Focus::Unfocused
+            };
+            Vec::new()
+        }
         Msg::Tick { now } => on_tick(state, now),
         Msg::Branch { name } => {
             state.branch = name;
@@ -451,7 +462,7 @@ fn on_wheel(state: &mut State, up: bool) -> Vec<Effect> {
         return Vec::new();
     }
     let step = if up { Action::MoveUp } else { Action::MoveDown };
-    if state.help.is_some() {
+    if state.help.is_some() || state.health.is_some() {
         scroll_help(state, up, 1);
         return Vec::new();
     }
@@ -522,6 +533,7 @@ fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
     // while the picker or a draft holds the keys.
     let bare = state.palette.is_none()
         && state.help.is_none()
+        && state.health.is_none()
         && state.themes.is_none()
         && state.overlay.is_none()
         && state.rename.is_none()
@@ -710,7 +722,7 @@ fn on_multi_click(state: &mut State, column: u16, row: u16, count: u8) {
 /// Absent when no such row is under the pointer, so the caller's guards decide the rest. The
 /// menu waits on its confirm line, so while that line is drawn an entry click does nothing.
 fn click_panel(state: &mut State, column: u16, row: u16) -> Option<Vec<Effect>> {
-    if state.help.is_some() {
+    if state.help.is_some() || state.health.is_some() {
         return None;
     }
     if state.themes.is_some() {
@@ -946,6 +958,7 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         | Action::NextTab
         | Action::OpenPalette
         | Action::OpenHelp
+        | Action::OpenHealth
         | Action::HelpUp
         | Action::HelpDown
         | Action::HelpPageUp
@@ -959,7 +972,7 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         | Action::PaletteBack => on_shell_action(state, action),
         Action::Close => {
             // The panel draws over the palette, so the panel is the one a key closes first.
-            if state.help.is_some() || state.palette.is_some() {
+            if state.help.is_some() || state.health.is_some() || state.palette.is_some() {
                 on_shell_action(state, action)
             } else if state.overlay.is_some() {
                 on_overlay_action(state, action)
@@ -1014,6 +1027,7 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
             }
         }
         Action::NextNeedsYou => open_next_waiting(state),
+        Action::AskFailed => draft_failed_run(state),
         Action::NextBot => show_bot_step(state, true),
         Action::PrevBot => show_bot_step(state, false),
         Action::OpenItem

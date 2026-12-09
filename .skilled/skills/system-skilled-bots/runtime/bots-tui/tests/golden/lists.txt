@@ -9,7 +9,7 @@
  │     Which channel?                                                         │
  │                                                                            │
  │ Working 1                                                                  │
- │   ◑ nightly-report                                                     now │
+ │   ◑ nightly-report                                                     24s │
  │                                                                            │
  │ ▸ Scheduled 2                                                              │
  │ ▸ Done 1                                                                   │
@@ -135,7 +135,7 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
       │ │     Which channel?                                  │ │ by ada                                              │
       │ │                                                     │ │                                                     │
       │ │ Working 1                                           │ │ Activity 1                                          │
-      │ │   ◑ nightly-report                              now │ │   ✓ Done · 12m ago                                  │
+      │ │   ◑ nightly-report                              24s │ │   ✓ Done · 12m ago                                  │
       │ │                                                     │ │                                                     │
       │ │ Scheduled 2                                         │ │                                                     │
       │ │   ◌ digest                                    in 3h │ │                                                     │
@@ -491,7 +491,7 @@ style 7:15-19 fg=Reset bg=Reset mod=DIM
  │     Which channel?                                                         │
  │                                                                            │
  │ Working 1                                                                  │
- │   ◑ nightly-report                                                     now │
+ │   ◑ nightly-report                                                     24s │
  │                                                                            │
  │ ▸ Scheduled 2                                                              │
  │ ▸ Done 1                                                                   │
@@ -570,7 +570,7 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
  |     Which channel?                                                         |
  |                                                                            |
  | Working 1                                                                  |
- |   * nightly-report                                                     now |
+ |   * nightly-report                                                     24s |
  |                                                                            |
  | + Scheduled 2                                                              |
  | + Done 1                                                                   |
@@ -696,7 +696,7 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
       │ │     Which channel?                                  │ │ by ada                                              │
       │ │                                                     │ │                                                     │
       │ │ Working 1                                           │ │ Activity 1                                          │
-      │ │   ◑ nightly-report                              now │ │   ✓ Done · 12m ago                                  │
+      │ │   ◑ nightly-report                              24s │ │   ✓ Done · 12m ago                                  │
       │ │                                                     │ │                                                     │
       │ │ Scheduled 2                                         │ │                                                     │
       │ │   ◌ digest                                    in 3h │ │                                                     │
@@ -927,7 +927,7 @@ style 39:72-76 fg=Reset bg=Reset mod=DIM
       | |     Which channel?                                  | | by ada                                              |
       | |                                                     | |                                                     |
       | | Working 1                                           | | Activity 1                                          |
-      | |   * nightly-report                              now | |   + Done - 12m ago                                  |
+      | |   * nightly-report                              24s | |   + Done - 12m ago                                  |
       | |                                                     | |                                                     |
       | | Scheduled 2                                         | |                                                     |
       | |   o digest                                    in 3h | |                                                     |
@@ -4907,7 +4907,7 @@ style 39:57-61 fg=Reset bg=Reset mod=DIM
  │     Which channel?                                                         │
  │                                                                            │
  │ Working 1                                                                  │
- │   ◑ nightly-report                                                     now │
+ │   ◑ nightly-report                                                     24s │
  │                                                                            │
  │ ▸ Scheduled 1                                                              │
  │ ▸ Done 1                                                                   │
@@ -5021,7 +5021,7 @@ style 23:33-33 fg=Red bg=Reset mod=NONE
       │ │     Which channel?                                  │ │ by ada                                              │
       │ │                                                     │ │                                                     │
       │ │ Working 1                                           │ │ Activity 1                                          │
-      │ │   ◑ nightly-report                              now │ │   ✓ Done · 12m ago                                  │
+      │ │   ◑ nightly-report                              24s │ │   ✓ Done · 12m ago                                  │
       │ │                                                     │ │                                                     │
       │ │ Scheduled 1                                         │ │                                                     │
       │ │   ◌ digest                                    in 3h │ │                                                     │
@@ -5363,7 +5363,7 @@ style 7:1-1 fg=Red bg=Reset mod=NONE
  │     Which channel?                                                         │
  │                                                                            │
  │ Working 1                                                                  │
- │   ◑ nightly-report                                                     now │
+ │   ◑ nightly-report                                                     24s │
  │                                                                            │
  │ ▸ Scheduled 1                                                              │
  │ ▸ Done 1                                                                   │
@@ -5428,7 +5428,7 @@ style 23:21-25 fg=Reset bg=Reset mod=DIM
  |     Which channel?                                                         |
  |                                                                            |
  | Working 1                                                                  |
- |   * nightly-report                                                     now |
+ |   * nightly-report                                                     24s |
  |                                                                            |
  | + Scheduled 1                                                              |
  | + Done 1                                                                   |
@@ -5542,7 +5542,7 @@ style 23:33-33 fg=Red bg=Reset mod=NONE
       │ │     Which channel?                                  │ │ by ada                                              │
       │ │                                                     │ │                                                     │
       │ │ Working 1                                           │ │ Activity 1                                          │
-      │ │   ◑ nightly-report                              now │ │   ✓ Done · 12m ago                                  │
+      │ │   ◑ nightly-report                              24s │ │   ✓ Done · 12m ago                                  │
       │ │                                                     │ │                                                     │
       │ │ Scheduled 1                                         │ │                                                     │
       │ │   ◌ digest                                    in 3h │ │                                                     │
@@ -5761,7 +5761,7 @@ style 39:55-59 fg=Reset bg=Reset mod=DIM
       | |     Which channel?                                  | | by ada                                              |
       | |                                                     | |                                                     |
       | | Working 1                                           | | Activity 1                                          |
-      | |   * nightly-report                              now | |   + Done - 12m ago                                  |
+      | |   * nightly-report                              24s | |   + Done - 12m ago                                  |
       | |                                                     | |                                                     |
       | | Scheduled 1                                         | |                                                     |
       | |   o digest                                    in 3h | |                                                     |
@@ -15465,7 +15465,7 @@ style 39:77-81 fg=Reset bg=Reset mod=DIM
    D  │ │   ● digest                                   9m ago │ │                                                     │
    A  │ │                                                     │ │ Activity 1                                          │
       │ │ Working 1                                           │ │   ✓ Done · 12m ago                                  │
-      │ │   ◑ nightly-report                              now │ │                                                     │
+      │ │   ◑ nightly-report                              24s │ │                                                     │
       │ │                                                     │ │                                                     │
       │ │ Scheduled 2                                         │ │                                                     │
       │ │   ◌ digest                                    in 3h │ │                                                     │
@@ -15771,7 +15771,7 @@ style 39:72-76 fg=Reset bg=Reset mod=DIM
       │ │     Which channel?                                  │ │ by ada                                              │
       │ │                                                     │ │                                                     │
       │ │ Working 1                                           │ │ Upcoming 2                                          │
-      │ │   ◑ nightly-report                              now │ │   ◌ Scheduled · in 3h                               │
+      │ │   ◑ nightly-report                              24s │ │   ◌ Scheduled · in 3h                               │
       │ │                                                     │ │   ↻ every 6h                                        │
       │ │ Scheduled 2                                         │ │                                                     │
       │ │   ◌ digest                                    in 3h │ │                                                     │
@@ -17933,7 +17933,7 @@ style 23:57-61 fg=Reset bg=Reset mod=DIM
  │   ● digest                                                          9m ago │
  │                                                                            │
  │ Working 1                                                                  │
- │   ◑ nightly-report                                                     now │
+ │   ◑ nightly-report                                                     24s │
  │                                                                            │
  │ ▸ Scheduled 2                                                              │
  │ ▸ Done 1                                                                   │
@@ -19081,7 +19081,7 @@ style 39:70-74 fg=Reset bg=Reset mod=DIM
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
  +- Activity - 1 needs you - 1 working - 1 failed ----------------------------+
  | Group 0 1                                                                  |
- | > * b0                                                                 now |
+ | > * b0                                                                  0s |
  |                                                                            |
  | Group 1 1                                                                  |
  |   + b1                                                              0s ago |
@@ -19111,7 +19111,7 @@ style 39:70-74 fg=Reset bg=Reset mod=DIM
  |                                                                            |
  |                                                                            |
  | -------------------------------------------------------------------------- |
- | b0  working - now                                                          |
+ | b0  working - 0s                                                           |
  |                                                                            |
  |                                                                            |
  |                                                                            |
@@ -19236,7 +19236,7 @@ style 32:3-76 fg=Reset bg=Reset mod=DIM
 style 32:78-78 fg=LightBlue bg=Reset mod=NONE
 style 33:1-1 fg=LightBlue bg=Reset mod=NONE
 style 33:3-4 fg=Reset bg=Reset mod=BOLD
-style 33:7-19 fg=Reset bg=Reset mod=DIM
+style 33:7-18 fg=Reset bg=Reset mod=DIM
 style 33:78-78 fg=LightBlue bg=Reset mod=NONE
 style 34:1-1 fg=LightBlue bg=Reset mod=NONE
 style 34:78-78 fg=LightBlue bg=Reset mod=NONE
@@ -19608,7 +19608,7 @@ style 23:57-61 fg=Reset bg=Reset mod=DIM
  │                                                                            │
  │                                                                            │
  ╰────────────────────────────────────────────────────────────────────────────╯
- Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
+ Alt+1..4 tabs   a ask   ↑↓ select   / commands   ? help   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -19674,14 +19674,16 @@ style 21:78-78 fg=LightBlue bg=Reset mod=NONE
 style 22:1-78 fg=LightBlue bg=Reset mod=NONE
 style 23:1-8 fg=LightBlue bg=Reset mod=BOLD
 style 23:9-13 fg=Reset bg=Reset mod=DIM
-style 23:17-18 fg=LightBlue bg=Reset mod=BOLD
-style 23:19-25 fg=Reset bg=Reset mod=DIM
-style 23:29-29 fg=LightBlue bg=Reset mod=BOLD
-style 23:30-38 fg=Reset bg=Reset mod=DIM
-style 23:42-42 fg=LightBlue bg=Reset mod=BOLD
-style 23:43-47 fg=Reset bg=Reset mod=DIM
-style 23:51-56 fg=LightBlue bg=Reset mod=BOLD
-style 23:57-61 fg=Reset bg=Reset mod=DIM
+style 23:17-17 fg=LightBlue bg=Reset mod=BOLD
+style 23:18-21 fg=Reset bg=Reset mod=DIM
+style 23:25-26 fg=LightBlue bg=Reset mod=BOLD
+style 23:27-33 fg=Reset bg=Reset mod=DIM
+style 23:37-37 fg=LightBlue bg=Reset mod=BOLD
+style 23:38-46 fg=Reset bg=Reset mod=DIM
+style 23:50-50 fg=LightBlue bg=Reset mod=BOLD
+style 23:51-55 fg=Reset bg=Reset mod=DIM
+style 23:59-64 fg=LightBlue bg=Reset mod=BOLD
+style 23:65-69 fg=Reset bg=Reset mod=DIM
 
 === routines: a routine with no start 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
@@ -20322,7 +20324,7 @@ style 39:70-74 fg=Reset bg=Reset mod=DIM
  │   ● digest                                                         11m ago │
  │                                                                            │
  │ Working 1                                                                  │
- │   ◑ nightly-report                                                     now │
+ │   ◑ nightly-report                                                      2m │
  │                                                                            │
  │ ▸ Scheduled 2                                                              │
  │ ▸ Done 1                                                                   │
@@ -21082,7 +21084,7 @@ style 39:70-74 fg=Reset bg=Reset mod=DIM
  |     Which channel?                                                         |
  |                                                                            |
  | Working 1                                                                  |
- |   * nightly-report                                                     now |
+ |   * nightly-report                                                     24s |
  |                                                                            |
  | + Scheduled 2                                                              |
  | + Done 1                                                                   |
@@ -21727,7 +21729,7 @@ cursor 5,5
 === sweep: the palette over activity 80x24 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
   ----------------------------------------------------------------------------
-  Commands                                                             1 of 17
+  Commands                                                             1 of 20
 
   /
 
@@ -21739,15 +21741,15 @@ cursor 5,5
     disable            bots disable -- hello
     bot                go to hello on the Chat tab
     filter             rows whose bot id contains <text>
+    answer             digest: Which channel?
+    answer             hello: Ship the release?
     ? help             Open this list of keys for the tab you are on
     r refresh          Read the tab's data again now
     Ctrl+L redraw      Clear the terminal and draw the whole screen again
     Alt+T theme        Pick a theme from a list that previews each one
     Ctrl+Z suspend     Suspend the screen to the shell, fg brings it back
     Alt+N next waiting Open the next question waiting on you
-    Enter answer       Open the question the selected row waits on
-    Enter open         Open the selected row
-    d detail           Open the selected row's detail over the list
+    Alt+S health       Open the health page: what each bot needs from you
  ^v select  type to filter  Bksp delete  Enter select  Esc close  Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:7-7 fg=Reset bg=Reset mod=BOLD | REVERSED
@@ -21773,15 +21775,15 @@ style 10:23-42 fg=Reset bg=Reset mod=DIM
 style 11:23-43 fg=Reset bg=Reset mod=DIM
 style 12:23-49 fg=Reset bg=Reset mod=DIM
 style 13:23-55 fg=Reset bg=Reset mod=DIM
-style 14:23-67 fg=Reset bg=Reset mod=DIM
-style 15:23-51 fg=Reset bg=Reset mod=DIM
-style 16:23-72 fg=Reset bg=Reset mod=DIM
-style 17:23-69 fg=Reset bg=Reset mod=DIM
+style 14:23-44 fg=Reset bg=Reset mod=DIM
+style 15:23-46 fg=Reset bg=Reset mod=DIM
+style 16:23-67 fg=Reset bg=Reset mod=DIM
+style 17:23-51 fg=Reset bg=Reset mod=DIM
 style 18:23-72 fg=Reset bg=Reset mod=DIM
-style 19:23-59 fg=Reset bg=Reset mod=DIM
-style 20:23-65 fg=Reset bg=Reset mod=DIM
-style 21:23-43 fg=Reset bg=Reset mod=DIM
-style 22:23-66 fg=Reset bg=Reset mod=DIM
+style 19:23-69 fg=Reset bg=Reset mod=DIM
+style 20:23-72 fg=Reset bg=Reset mod=DIM
+style 21:23-59 fg=Reset bg=Reset mod=DIM
+style 22:23-72 fg=Reset bg=Reset mod=DIM
 style 23:1-2 fg=LightBlue bg=Reset mod=BOLD
 style 23:3-9 fg=Reset bg=Reset mod=DIM
 style 23:12-15 fg=LightBlue bg=Reset mod=BOLD
@@ -21798,7 +21800,7 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
 === sweep: the palette over activity 24x8 ascii
  1 Activity  2 (2)  3  4
   --------------------
-  Commands     1 of 17
+  Commands     1 of 20
 
   /
 
@@ -26084,8 +26086,8 @@ style 23:59-59 fg=Red bg=Reset mod=NONE
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                 read 38s ago
  ╭─ Activity · 2 working ─────────────────────────────────────────────────────╮
  │ Today 3                                                                    │
- │   ◑ hello                                                              now │
- │   ◑ digest                                                             now │
+ │   ◑ hello                                                               3m │
+ │   ◑ digest                                                             42s │
  │   ✓ archive                                                              ? │
  │                                                                            │
  │                                                                            │
@@ -26185,8 +26187,8 @@ style 23:57-61 fg=Reset bg=Reset mod=DIM
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                 read 38s ago
  ╭─ Activity · 2 working ─────────────────────────────────────────────────────╮
  │ Today 3                                                                    │
- │   ◑ hello                                                              now │
- │   ◑ digest                                                             now │
+ │   ◑ hello                                                               3m │
+ │   ◑ digest                                                             42s │
  │   ✓ archive                                                              ? │
  │                                                                            │
  │                                                                            │

@@ -15,7 +15,7 @@ use bots_tui::keys::{self, Action, Cond, Context, FooterLine, Key, KeyMatch, Row
 use bots_tui::layout::frame::TOO_SMALL;
 use bots_tui::model::{
     parse_utc, ActivityGroup, ActivityRow, InboxItem, ItemState, LastRun, ListenerRow, Routine,
-    RunState, StatusPayload, StatusRow,
+    RunState, StatusLastRun, StatusPayload, StatusRow,
 };
 use bots_tui::screens;
 use bots_tui::state::{
@@ -292,6 +292,11 @@ fn every_bound_label_is_drawn() {
                 });
                 (80, 24)
             }
+            Context::Health => {
+                state.active_tab = Tab::Activity;
+                state.health = Some(bots_tui::state::Health::default());
+                (80, 24)
+            }
             Context::Detail => {
                 // The detail is open only over a selected row.
                 state = activity_two_rows(80, 24);
@@ -327,6 +332,23 @@ fn every_bound_label_is_drawn() {
         // The way back after a drill binds only while a drill left a tab to return to.
         if row.when.contains(&When::DrillPending) {
             state.drill_origin = Some(bots_tui::state::DrillOrigin::Routines(None));
+        }
+        // The ask key binds only while a failed run of a chat bot is in reach: the selected
+        // Activity row, or the shown bot's last run on the Inbox tab.
+        if row.when.contains(&When::FailedRun) {
+            let tab = state.active_tab;
+            state = with_failed_audit(activity_two_rows(80, 24));
+            if tab == Tab::Inbox {
+                state.active_tab = Tab::Inbox;
+                state.inbox.rows = vec![InboxItem {
+                    id: ItemId("i1".to_string()),
+                    bot_id: "audit".to_string(),
+                    question: "Ship it?".to_string(),
+                    state: ItemState::Open,
+                    ..InboxItem::default()
+                }];
+                state.inbox_view.selected = Some(ItemId("i1".to_string()));
+            }
         }
         let drawn = draw(&state, cols, rows).join("\n");
         // The status bar draws one key per action and gives way by priority, so a label it leaves
@@ -960,6 +982,7 @@ fn palette_lists_every_binding() {
             "Alt+T theme",
             "Ctrl+Z suspend",
             "Alt+N next waiting",
+            "Alt+S health",
             "Enter open",
             "d detail"
         ]
@@ -1131,7 +1154,7 @@ fn ui_08_the_palette_lists_what_runs_here_and_names_a_miss() {
     assert_eq!(
         listed
             .iter()
-            .map(|entry| entry.command)
+            .map(|entry| entry.command.clone())
             .filter(|command| !matches!(command, Command::Key(_)))
             .collect::<Vec<_>>(),
         vec![Command::Filter],
@@ -1169,13 +1192,14 @@ fn ui_08_the_palette_lists_what_runs_here_and_names_a_miss() {
 #[test]
 fn ui_23_the_palette_fills_the_body_and_counts_the_position() {
     // The routines menu holds the six verbs, the chat command, the filter command, the six keys of
-    // the list, the theme key and the next-waiting key, so a 40-row window must hold sixteen rows.
+    // the list, the theme key, the next-waiting key and the health key, so a 40-row window must
+    // hold seventeen rows.
     let (cols, rows) = (80u16, 40u16);
     let mut state = with_bot_row(routines_state());
     state.size = Size { cols, rows };
     press(&mut state, Key::Ctrl('p'));
     let matches = bots_tui::state::palette_listed(&state).len();
-    assert_eq!(matches, 16, "the Routines menu lists {matches} commands");
+    assert_eq!(matches, 17, "the Routines menu lists {matches} commands");
 
     let details: Vec<String> = bots_tui::state::palette_listed(&state)
         .into_iter()
@@ -1879,6 +1903,7 @@ fn ui_17_word_start_matches_rank_first() {
             "Alt+T theme",
             "Ctrl+Z suspend",
             "Alt+N next waiting",
+            "Alt+S health",
             "d detail"
         ],
         "the matches inside a word do not follow the word-start match in table order"
@@ -2267,6 +2292,27 @@ fn activity_two_rows(cols: u16, rows: u16) -> State {
     state.activity.rows = vec![group];
     state.activity.last_ok_at = Some(state.now);
     state.activity_view.selected = Some(key);
+    state
+}
+
+/// Marks the selected `audit` row of `activity_two_rows` as failed with a reason, and adds the
+/// status row that makes `audit` a chat bot whose last run failed.
+fn with_failed_audit(mut state: State) -> State {
+    let row = &mut state.activity.rows[0].rows[1];
+    row.state = RunState::Failed;
+    row.reason = Some("timeout".to_string());
+    row.detail = Some("budget".to_string());
+    state.status.rows.rows.push(StatusRow {
+        kind: "bot".to_string(),
+        bot_id: "audit".to_string(),
+        last_run: Some(StatusLastRun {
+            run_id: Some("r2".to_string()),
+            dispatched_at: Some("2026-11-25T21:10:00.000Z".to_string()),
+            exit_reason: Some("timeout".to_string()),
+            exit_class: Some("budget".to_string()),
+        }),
+        ..StatusRow::default()
+    });
     state
 }
 
@@ -4932,4 +4978,204 @@ fn run_print(state: &mut State) {
     press(state, Key::Ctrl('p'));
     type_filter(state, "print");
     press(state, Key::Enter);
+}
+
+/// A needle that spells the first letters of a key's words lists that key after every entry that
+/// holds the needle in one run, and a needle that matches neither way lists nothing.
+#[test]
+fn the_menu_ranks_an_initials_hit_after_every_run_of_letters() {
+    let mut state = shell(80, 24);
+    // One bot's shown name opens with the needle and one question holds it inside a word, so each
+    // run tier has a row; the inside one is older, so it would lead on waiting order alone. Only a
+    // bot's name counts as a word start for an answer, so the needle opens no question word here.
+    state.inbox.rows = vec![
+        InboxItem {
+            id: ItemId("old".to_string()),
+            bot_id: "digest".to_string(),
+            question: "Can you unwrap it?".to_string(),
+            state: ItemState::Open,
+            at: "2026-11-25T21:00:00.000Z".to_string(),
+            ..InboxItem::default()
+        },
+        InboxItem {
+            id: ItemId("new".to_string()),
+            bot_id: "nwdesk".to_string(),
+            question: "Is it pinned?".to_string(),
+            state: ItemState::Open,
+            at: "2026-11-25T21:05:00.000Z".to_string(),
+            ..InboxItem::default()
+        },
+    ];
+    press(&mut state, Key::Ctrl('p'));
+    type_filter(&mut state, "nw");
+    let listed: Vec<(String, String)> = bots_tui::state::palette_listed(&state)
+        .iter()
+        .map(|entry| (entry.command.name().to_string(), entry.detail.clone()))
+        .collect();
+    assert_eq!(
+        listed
+            .iter()
+            .map(|(name, detail)| match name.as_str() {
+                "answer" => detail.as_str(),
+                _ => name.as_str(),
+            })
+            .collect::<Vec<_>>(),
+        vec![
+            "nwdesk: Is it pinned?",
+            "digest: Can you unwrap it?",
+            "Alt+N next waiting"
+        ],
+        "{listed:?}"
+    );
+    // A run of letters the name holds is never ranked as an initials hit.
+    assert!(bots_tui::state::initials_at("Alt+N next waiting", "nw").is_some());
+    assert_eq!(
+        bots_tui::state::initials_at("Alt+N next waiting", "nx"),
+        None
+    );
+
+    let mut nothing = shell(80, 24);
+    press(&mut nothing, Key::Ctrl('p'));
+    type_filter(&mut nothing, "qz");
+    assert!(bots_tui::state::palette_listed(&nothing).is_empty());
+}
+
+/// An initials hit alone arms no row, so Enter runs nothing until an arrow arms the row, as for
+/// every match that does not start a word.
+#[test]
+fn an_initials_hit_waits_for_an_arrow_before_enter_runs_it() {
+    let mut state = shell(80, 24);
+    press(&mut state, Key::Ctrl('p'));
+    type_filter(&mut state, "nw");
+    let listed = bots_tui::state::palette_listed(&state);
+    assert_eq!(listed.len(), 1, "{listed:?}");
+    assert!(!bots_tui::state::palette_armed(&state));
+    assert!(press(&mut state, Key::Enter).is_empty());
+    assert!(state.palette.is_some(), "Enter ran an initials hit");
+    press(&mut state, Key::Down);
+    assert!(bots_tui::state::palette_armed(&state));
+}
+
+/// A selected failed row of a chat bot offers `a ask` in the status bar, the help panel and the
+/// command menu, and a done row offers it nowhere.
+#[test]
+fn a_failed_row_offers_the_ask_key_and_a_done_row_does_not() {
+    let failed = with_failed_audit(activity_two_rows(120, 30));
+    let drawn = draw(&failed, 120, 30).join("\n");
+    assert!(drawn.contains("a ask"), "{drawn}");
+    assert!(bots_tui::state::help_groups(&failed)
+        .iter()
+        .any(|(_, labels)| labels.contains(&"a ask")));
+    let mut menu = failed.clone();
+    press(&mut menu, Key::Ctrl('p'));
+    assert!(bots_tui::state::palette_listed(&menu)
+        .iter()
+        .any(|entry| entry.command == Command::Key("a ask")));
+
+    // The first row is done, so with it selected nothing offers the key and the key does nothing.
+    let mut done = failed.clone();
+    let group = done.activity.rows[0].clone();
+    done.activity_view.selected = Some(bots_tui::state::activity_key(&group, &group.rows[0]));
+    let drawn = draw(&done, 120, 30).join("\n");
+    assert!(!drawn.contains("a ask"), "{drawn}");
+    assert!(!bots_tui::state::help_groups(&done)
+        .iter()
+        .any(|(_, labels)| labels.contains(&"a ask")));
+    assert!(press(&mut done, Key::Char('a')).is_empty());
+    assert_eq!(done.active_tab, Tab::Activity);
+    assert!(done.chat_view.draft.is_empty());
+}
+
+/// Alt+S opens the health page on the Activity and the Inbox tab, the page draws its title, its
+/// calm line and its own way out on the footer, and Esc, Alt+S and Ctrl+C each close it. Nothing
+/// on the way returns an effect.
+#[test]
+fn health_alt_s_opens_the_page_and_three_keys_close_it() {
+    for tab in [Tab::Activity, Tab::Inbox] {
+        for close in [Key::Esc, Key::Alt('s'), Key::Ctrl('c')] {
+            let mut state = State {
+                active_tab: tab,
+                ..shell(80, 24)
+            };
+            assert!(press(&mut state, Key::Alt('s')).is_empty());
+            assert!(state.health.is_some(), "{tab:?}: Alt+S opened no page");
+            let drawn = draw(&state, 80, 24).join("\n");
+            assert!(drawn.contains(" Health"), "{drawn}");
+            assert!(drawn.contains("Nothing needs a look."), "{drawn}");
+            assert!(drawn.contains("Esc/Alt+S close"), "{drawn}");
+            assert!(press(&mut state, close).is_empty());
+            assert!(
+                state.health.is_none(),
+                "{tab:?}: {close:?} left the page open"
+            );
+            assert!(
+                state.exit_hint.is_none(),
+                "{tab:?}: {close:?} armed the exit"
+            );
+        }
+    }
+}
+
+/// The command menu lists `Alt+S health` among its keys, and choosing it opens the page and
+/// closes the menu.
+#[test]
+fn health_the_menu_entry_opens_the_page() {
+    let mut state = State {
+        active_tab: Tab::Activity,
+        ..shell(80, 24)
+    };
+    press(&mut state, Key::Ctrl('p'));
+    for c in "health".chars() {
+        press(&mut state, Key::Char(c));
+    }
+    let listed = bots_tui::state::palette_listed(&state);
+    assert_eq!(
+        listed.first().map(|entry| entry.command.clone()),
+        Some(Command::Key("Alt+S health")),
+        "{listed:?}"
+    );
+    assert!(press(&mut state, Key::Enter).is_empty());
+    assert!(state.palette.is_none(), "the menu stayed open");
+    assert!(state.health.is_some(), "the entry opened no page");
+}
+
+/// A page longer than the pane scrolls one row with the arrows and one page with the Page keys,
+/// stops at its first row and at its last page, and the wheel moves it as the arrows do.
+#[test]
+fn health_the_arrows_and_page_keys_scroll_a_long_page() {
+    let mut state = State {
+        active_tab: Tab::Activity,
+        mouse: true,
+        ..shell(80, 24)
+    };
+    state.status.rows.rows = (0..12)
+        .map(|at| StatusRow {
+            kind: "bot".to_string(),
+            bot_id: format!("bot{at:02}"),
+            state: "needs-reinstall".to_string(),
+            fix: Some(format!("bots schedule install bot{at:02}")),
+            ..StatusRow::default()
+        })
+        .collect();
+    press(&mut state, Key::Alt('s'));
+    let scroll = |state: &State| state.health.as_ref().map_or(usize::MAX, |page| page.scroll);
+    let main =
+        bots_tui::layout::palette::panels_main(&state, bots_tui::layout::frame::body_rect(&state));
+    let placed = bots_tui::layout::palette::health(&state, main);
+    let last = placed.rows.len() - placed.room;
+    assert!(last > 2, "the page fits the pane: {placed:?}");
+    press(&mut state, Key::Up);
+    assert_eq!(scroll(&state), 0);
+    press(&mut state, Key::Down);
+    assert_eq!(scroll(&state), 1);
+    update(&mut state, Msg::Wheel { up: false });
+    assert_eq!(scroll(&state), 2);
+    for _ in 0..10 {
+        press(&mut state, Key::PageDown);
+    }
+    assert_eq!(scroll(&state), last);
+    let drawn = draw(&state, 80, 24).join("\n");
+    assert!(drawn.contains("bots schedule install bot11"), "{drawn}");
+    press(&mut state, Key::PageUp);
+    assert!(scroll(&state) < last);
 }

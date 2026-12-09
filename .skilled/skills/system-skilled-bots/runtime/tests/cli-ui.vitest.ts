@@ -529,7 +529,7 @@ const { uiOpenWindow, parseArgs } = createRequire(import.meta.url)(BOTS_CLI) as 
   parseArgs(argv: string[]): { error?: string; options?: Record<string, unknown> };
 };
 
-describe('bots ui opens its own window', () => {
+describe('bots ui opens a window only for a named terminal', () => {
   it('takes --terminal with a known terminal or here, and refuses any other', () => {
     for (const name of ['ghostty', 'wezterm', 'kitty', 'terminal', 'here']) {
       expect(parseArgs(['ui', '--terminal', name]).options?.terminal).toBe(name);
@@ -544,6 +544,13 @@ describe('bots ui opens its own window', () => {
     runUi(args, { BOTS_UI_BIN: bin });
     expect(recordedArgv(bin)).not.toContain('--nerd-font');
     const run = runUi([...args, '--nerd-font'], { BOTS_UI_BIN: bin });
+    expect(run.status).toBe(7);
+    expect(recordedArgv(bin)).toContain('--nerd-font');
+  });
+
+  it('passes --nerd-font through to the in-place screen with no --terminal', () => {
+    const bin = stubBinary();
+    const run = runUi(['--repo', tempDir('bots-repo-'), '--skilled-tree', tempDir('bots-tree-'), '--nerd-font'], { BOTS_UI_BIN: bin });
     expect(run.status).toBe(7);
     expect(recordedArgv(bin)).toContain('--nerd-font');
   });

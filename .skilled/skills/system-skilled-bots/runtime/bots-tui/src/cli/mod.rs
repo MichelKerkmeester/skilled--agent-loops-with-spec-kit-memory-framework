@@ -48,17 +48,50 @@ use parse::{check_version_for, exit_line, no_payload_for};
 // 2. TESTS
 // ───────────────────────────────────────────────────────────────────
 
-/// A fresh temporary directory for one test.
+/// A fresh temporary directory for one test, removed when the test drops it.
+///
+/// Every run of the suite makes a folder per test, so a folder the run left behind would pile up
+/// in the temporary directory run after run. The guard derefs to the path, so a test reads it as
+/// one.
 #[cfg(test)]
 // Not every test module calls this helper.
 #[allow(dead_code)]
-pub(crate) fn test_dir(name: &str) -> PathBuf {
+pub(crate) fn test_dir(name: &str) -> TestDir {
     let path = std::env::temp_dir().join(format!("bots-tui-{}-{}", std::process::id(), name));
     if path.exists() {
         let _ = std::fs::remove_dir_all(&path);
     }
     let _ = std::fs::create_dir_all(&path);
-    path
+    TestDir(path)
+}
+
+/// One test's temporary directory, removed with everything in it when the guard drops.
+#[cfg(test)]
+#[derive(Debug)]
+pub(crate) struct TestDir(PathBuf);
+
+#[cfg(test)]
+impl std::ops::Deref for TestDir {
+    type Target = PathBuf;
+
+    fn deref(&self) -> &PathBuf {
+        &self.0
+    }
+}
+
+#[cfg(test)]
+impl AsRef<Path> for TestDir {
+    fn as_ref(&self) -> &Path {
+        &self.0
+    }
+}
+
+#[cfg(test)]
+impl Drop for TestDir {
+    fn drop(&mut self) {
+        // A folder a test still holds open is left for the next run's fresh start to remove.
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
 }
 
 /// The fixture program one test runs, with its log path and its scenario.
@@ -337,12 +370,15 @@ mod tests {
     }
 
     /// A refresh that times out still reads the inbox alone, so needs-you items still reach it.
+    ///
+    /// The fallback read runs under the same deadline as the refresh, and it is the one read here
+    /// that must answer, so the case keeps the deadline every answering read in this suite gets.
+    /// The fixture holds the refresh until that deadline kills it, so no fixture sleep caps it.
     #[test]
     fn pf_06_refresh_timeout_still_reads_the_inbox() {
         let dir = test_dir("pf-06-refresh-timeout-still-reads-the-inbox");
         let log = dir.join("calls.log");
-        let mut program = test_program(&log, "refresh-slow");
-        program.read_timeout = Duration::from_secs(1);
+        let program = test_program(&log, "refresh-slow");
         let cancel = AtomicBool::new(false);
         let surfaces = [Surface::Inbox, Surface::Activity, Surface::Status];
         let reads = read_refresh(&program, &surfaces, &cancel);
@@ -360,7 +396,13 @@ mod tests {
         for (_, outcome) in &reads[1..] {
             let error = outcome.as_ref().expect_err("the slow part fails");
             assert_eq!(error.kind, FailKind::Timeout);
-            assert_eq!(error.line, "bots-ui: inbox timed out after 1s");
+            assert_eq!(
+                error.line,
+                format!(
+                    "bots-ui: inbox timed out after {}s",
+                    program.read_timeout.as_secs()
+                )
+            );
         }
         let calls = std::fs::read_to_string(&log).expect("the fixture logs its calls");
         let lines: Vec<&str> = calls.lines().collect();
@@ -424,10 +466,11 @@ mod tests {
 
     #[test]
     fn answer_failure_without_stderr_names_the_exit() {
+        let dir = test_dir("answer-failure-without-stderr-names-the-exit");
         let program = Program {
             program: "bash".into(),
             leading: vec!["-c".into(), "exit 3".into()],
-            repo: test_dir("answer-failure-without-stderr-names-the-exit"),
+            repo: dir.to_path_buf(),
             read_timeout: Duration::from_secs(10),
             answer_timeout: Duration::from_secs(30),
         };
@@ -916,6 +959,45 @@ mod tests {
             .expect("the send made a stderr file");
         assert!(own.starts_with(std::env::temp_dir()), "{own:?}");
         assert!(!own.exists(), "{own:?} was left behind");
+    }
+
+    /// The stderr file has no name in the temp folder while its send runs, so a screen that quits
+    /// or dies mid-send, whose send thread never reaches the cleanup, leaves nothing behind. The
+    /// steps still arrive and the CLI's line still becomes the warning, both read from the file.
+    #[test]
+    fn a_send_in_flight_leaves_no_stderr_file_for_a_quit_to_strand() {
+        let dir = test_dir("a-send-in-flight-leaves-no-stderr-file");
+        let program = test_program(&dir.join("calls.log"), "chat-steps");
+        let bot = BotId("hello".to_string());
+        let stop = AtomicBool::new(false);
+        let mut named_mid_send: Vec<PathBuf> = Vec::new();
+        let mut steps = 0;
+        let outcome = chat_send_watched(
+            &program,
+            &bot,
+            None,
+            "hi",
+            &stop,
+            Duration::from_secs(5),
+            &mut |_step: &str| {
+                steps += 1;
+                // A step arrives while the child still runs, which is the moment a quit could
+                // end the process before the send cleans up after itself.
+                let own = LAST_CHAT_STDERR
+                    .with(|last| last.borrow().clone())
+                    .expect("the send made a stderr file");
+                if own.exists() {
+                    named_mid_send.push(own);
+                }
+            },
+        )
+        .expect("the fixture answers");
+        assert_eq!(outcome.code, 0);
+        assert_eq!(steps, 4, "every step is still read from the file");
+        assert!(
+            named_mid_send.is_empty(),
+            "{named_mid_send:?} stood in the temp folder while the send ran"
+        );
     }
 
     /// A list payload that omits the version and carries an unknown key still parses, so a newer

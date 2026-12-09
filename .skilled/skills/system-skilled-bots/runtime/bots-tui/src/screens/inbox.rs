@@ -416,8 +416,10 @@ fn inbox_body(
             Entry::Gap => Line::from(""),
             Entry::Heading(title, rows) => group_heading::line(title, *rows, g.width, look),
             Entry::Question(item) => {
-                let held =
-                    state.overlay.is_some() || state.palette.is_some() || state.help.is_some();
+                let held = state.overlay.is_some()
+                    || state.palette.is_some()
+                    || state.help.is_some()
+                    || state.health.is_some();
                 let row_look = if held { look.held() } else { *look };
                 let mut line = inbox_row_line(state, &row_look, item, g.width);
                 // A panel that is open holds the keys, so only its own list says where they act.

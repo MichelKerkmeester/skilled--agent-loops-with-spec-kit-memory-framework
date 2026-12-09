@@ -2,12 +2,15 @@
 // MODULE: UI Window (where the terminal screen opens and with which argv)
 // ───────────────────────────────────────────────────────────────────
 //
-// A terminal app cannot pick its own font, so `bots ui` opens the screen in a
-// new window of a terminal it starts in JetBrainsMono Nerd Font. The decision is
-// pure: it reads the platform, the env, the TTYs and a file probe, so a test
-// drives every case without opening a window. Each argv is a list of words for
-// a spawn with no shell, and the flags follow each terminal's own docs.
-// Where there is no desktop to open a window on, the screen runs in place.
+// `bots ui` draws the screen in the terminal it was started in, whatever that
+// terminal is, so the operator keeps the app, font and layout they chose. A
+// terminal app cannot pick its own font, so the Nerd Font icons there follow
+// `--nerd-font`. A new window opens only when `--terminal` names a terminal,
+// which the window starts in JetBrainsMono Nerd Font. The decision is pure: it
+// reads the platform, the env, the TTYs and a file probe, so a test drives every
+// case without opening a window. Each argv is a list of words for a spawn with
+// no shell, and the flags follow each terminal's own docs. Where there is no
+// desktop to open a window on, a named terminal runs in place too.
 
 import { join } from 'node:path';
 
@@ -15,7 +18,7 @@ import { join } from 'node:path';
 // 1. TYPES & CONSTANTS
 // ───────────────────────────────────────────────────────────────────
 
-/** The terminals a window can open in, in the order the pick tries them. */
+/** The terminals a window can open in, in the order a not-installed refusal lists the ones found. */
 export const TERMINALS = ['ghostty', 'wezterm', 'kitty', 'terminal'] as const;
 
 /** One terminal a window can open in. */
@@ -102,6 +105,7 @@ function isSet(value: string | undefined): boolean {
 /** Why the screen must run in the current terminal, else null when a window may open. */
 function inPlaceReason(request: WindowRequest): string | null {
   const { env } = request;
+  if (request.terminal === undefined) return 'the current terminal';
   if (request.terminal === 'here') return '--terminal here';
   if (isSet(env[WINDOW_MARKER])) return 'inside a window bots ui opened';
   if (request.platform !== 'darwin') return 'not macOS';
@@ -177,11 +181,12 @@ function windowArgv(terminal: TerminalName, app: string, command: string[], env:
 /**
  * Decide where `bots ui` draws the screen.
  *
- * The screen runs in place with `--terminal here`, inside a window this opened,
- * off macOS, over SSH, inside tmux or screen, or without a TTY on stdin and
- * stdout, because there is no desktop window to open or nobody to look at it.
- * Otherwise a named terminal opens when it is installed, and with no name the
- * first installed of Ghostty, WezTerm, kitty and Terminal.app opens.
+ * With no `--terminal` value, or with `--terminal here`, the screen runs in the
+ * current terminal. A named terminal runs in place too inside a window this
+ * opened, off macOS, over SSH, inside tmux or screen, or without a TTY on stdin
+ * and stdout, because there is no desktop window to open or nobody to look at
+ * it. Otherwise the named terminal opens when it is installed, and a name that is
+ * not one of the terminals runs in place with the reason `unknown terminal`.
  *
  * @param request - The platform, the env, the TTYs, the `--terminal` value, the home folder, a file probe and the inner command.
  * @returns The plan: in place with its reason, a window with its argv, or the named terminal missing with the ones found.
@@ -192,9 +197,10 @@ export function planWindow(request: WindowRequest): WindowPlan {
 
   const command = [...request.inner, '--terminal', 'here', '--nerd-font'];
   const found = TERMINALS.filter((terminal) => appPath(request, terminal) !== null);
-  const named = TERMINALS.find((terminal) => terminal === request.terminal);
-  const chosen = named ?? found[0];
-  if (chosen === undefined) return { kind: 'in-place', reason: 'no terminal found' };
+  const chosen = TERMINALS.find((terminal) => terminal === request.terminal);
+  // The CLI refuses an unknown name before it gets here; a direct caller learns the name was
+  // not one of the terminals, never that it asked for the current one.
+  if (chosen === undefined) return { kind: 'in-place', reason: 'unknown terminal' };
   const app = appPath(request, chosen);
   if (app === null) return { kind: 'not-installed', terminal: chosen, found };
   return {

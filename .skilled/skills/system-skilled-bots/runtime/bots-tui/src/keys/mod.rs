@@ -6,6 +6,8 @@
 
 /// The chat pane's rows.
 mod chat;
+/// The health page's rows.
+mod health;
 /// The panes' rows.
 mod lists;
 /// The prompt's rows.
@@ -16,6 +18,7 @@ mod shell;
 mod theme;
 
 pub use chat::CHAT_ROWS;
+pub use health::HEALTH_ROWS;
 pub use lists::LIST_ROWS;
 pub use overlay::OVERLAY_ROWS;
 pub use shell::SHELL_ROWS;
@@ -139,6 +142,8 @@ pub enum Context {
     Detail,
     /// The theme list, open over the body.
     Themes,
+    /// The health page, open.
+    Health,
 }
 
 /// A key after the event source maps it.
@@ -236,6 +241,9 @@ pub enum When {
     WordStart,
     /// The selected Activity row waits on an answer.
     NeedsYouRow,
+    /// A failed run of a chat bot is in reach: the selected Activity row, or the shown bot's last
+    /// run on another tab.
+    FailedRun,
 }
 
 /// The footer line a label lands on.
@@ -308,6 +316,8 @@ pub enum Action {
     OpenItem,
     /// Open the next item that waits on an answer, on the Inbox tab, from any tab.
     NextNeedsYou,
+    /// Open the Chat tab on the failed run's bot with an unsent line asking what went wrong.
+    AskFailed,
     /// Show the next bot in the bots column's order.
     NextBot,
     /// Show the previous bot in the bots column's order.
@@ -342,13 +352,15 @@ pub enum Action {
     OpenPalette,
     /// Open the help panel.
     OpenHelp,
-    /// Scroll the help panel up one row.
+    /// Open the health page.
+    OpenHealth,
+    /// Scroll the open help panel or health page up one row.
     HelpUp,
-    /// Scroll the help panel down one row.
+    /// Scroll the open help panel or health page down one row.
     HelpDown,
-    /// Scroll the help panel up one page.
+    /// Scroll the open help panel or health page up one page.
     HelpPageUp,
-    /// Scroll the help panel down one page.
+    /// Scroll the open help panel or health page down one page.
     HelpPageDown,
     /// Move the palette selection up one entry.
     PaletteUp,
@@ -481,6 +493,8 @@ pub struct Cond {
     pub word_start: bool,
     /// The selected Activity row waits on an answer.
     pub needs_you_row: bool,
+    /// A failed run of a chat bot is in reach.
+    pub failed_run: bool,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -496,6 +510,7 @@ pub fn rows() -> impl Iterator<Item = &'static Row> {
         .chain(LIST_ROWS)
         .chain(OVERLAY_ROWS)
         .chain(THEME_ROWS)
+        .chain(HEALTH_ROWS)
 }
 
 /// The label of the key bound to the inbox tab, read from the key table so it is never typed twice.
@@ -698,6 +713,7 @@ fn when_holds(when: When, cond: &Cond) -> bool {
         When::NotQueued => !cond.queued,
         When::WordStart => cond.word_start,
         When::NeedsYouRow => cond.needs_you_row,
+        When::FailedRun => cond.failed_run,
     }
 }
 

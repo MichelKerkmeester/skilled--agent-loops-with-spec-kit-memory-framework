@@ -611,7 +611,11 @@ describe('bots chat stop and progress', () => {
   }, 120_000);
 
   it('writes one step line per new event type of its run, built from the type and never the text', () => {
-    const world = botWorld();
+    // The step words come from Claude Code's event types, so this bot runs the claude stub. A run
+    // started through the CLI reads the real process tree, and a suite started from a Claude Code
+    // session has `claude` in it, which the recursion guard refuses. The flag lets a host session
+    // dispatch its own kind, the CLI-side match for the pinned ancestry the in-process tests pass.
+    const world = botWorld({ SPECKIT_ALLOW_HOST_SESSION_EXECUTOR: '1' });
     writeBot(world, 'paced', '---\nid: paced\ntrigger: {kind: manual}\nruntime: {kind: cli-claude-code}\nisolation: shared\nsandbox: read-only\n---\nAnswer the chat.\nSTUB:event-gap=1.5\n');
     commitAll(world.checkoutRoot);
     approveBots(world);

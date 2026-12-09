@@ -235,6 +235,43 @@ fn ui_10_bell_rings_once_when_the_open_count_rises() {
     }
 }
 
+/// While the terminal has focus a new waiting item rings nothing, and a later focus loss posts
+/// nothing late for it; once focus is lost the next new item rings. A terminal that never reported
+/// focus rings as it always did.
+#[test]
+fn focus_the_bell_waits_for_the_terminal_to_lose_focus() {
+    let fx = common::fixture::fixture("focus-bell", "ok");
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+
+    let bytes = Arc::new(Mutex::new(Vec::new()));
+    {
+        let mut app = App::new(&mut terminal, fx.program.clone(), Options::default());
+        app.set_bell(true);
+        app.set_out(Box::new(Sink(Arc::clone(&bytes))));
+        assert_eq!(app.handle(Msg::Focus { focused: true }), None);
+        land_inbox(&mut app, vec![open_item("a")]);
+        land_inbox(&mut app, vec![open_item("a"), open_item("b")]);
+        assert_eq!(bells(&bytes), 0, "a focused terminal rang");
+        assert_eq!(app.handle(Msg::Focus { focused: false }), None);
+        assert_eq!(bells(&bytes), 0, "the item rang late on a focus loss");
+        land_inbox(
+            &mut app,
+            vec![open_item("a"), open_item("b"), open_item("c")],
+        );
+        assert_eq!(bells(&bytes), 1, "an unfocused terminal did not ring");
+    }
+
+    let unknown = Arc::new(Mutex::new(Vec::new()));
+    {
+        let mut app = App::new(&mut terminal, fx.program.clone(), Options::default());
+        app.set_bell(true);
+        app.set_out(Box::new(Sink(Arc::clone(&unknown))));
+        land_inbox(&mut app, vec![open_item("a")]);
+        land_inbox(&mut app, vec![open_item("a"), open_item("b")]);
+        assert_eq!(bells(&unknown), 1, "unknown focus changed the bell");
+    }
+}
+
 /// The notification sequences a sink holds, wrapped for tmux or not.
 fn notices(bytes: &Arc<Mutex<Vec<u8>>>) -> usize {
     written(bytes).matches("]9;").count()

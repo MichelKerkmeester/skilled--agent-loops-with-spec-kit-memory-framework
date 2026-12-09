@@ -50,10 +50,12 @@ pub fn draw(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) -> usiz
         && state.overlay.is_none()
         && state.palette.is_none();
     // The pane that holds the keys draws its rule in the accent, so while a prompt, the command
-    // menu, the help panel or the theme list takes the keys the pane's rule goes quiet.
+    // menu, the help panel, the health page or the theme list takes the keys the pane's rule
+    // goes quiet.
     let focused = state.overlay.is_none()
         && state.palette.is_none()
         && state.help.is_none()
+        && state.health.is_none()
         && state.themes.is_none();
     // The chat reads as one open page of turns, so its pane draws no box, while the list tabs keep
     // the rule that sets their rows apart.

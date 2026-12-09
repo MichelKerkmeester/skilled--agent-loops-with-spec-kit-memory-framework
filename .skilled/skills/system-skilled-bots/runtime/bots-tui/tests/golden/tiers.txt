@@ -9,7 +9,7 @@
  │     Which channel?                                                         │
  │                                                                            │
  │ Working 1                                                                  │
- │   ◑ nightly-report                                                     now │
+ │   ◑ nightly-report                                                     24s │
  │                                                                            │
  │ ▸ Scheduled 2                                                              │
  │ ▸ Done 1                                                                   │
@@ -134,7 +134,7 @@ style 23:72-76 fg=Indexed(145) bg=Reset mod=NONE
       │ │     Which channel?                                  │ │ by ada                                              │
       │ │                                                     │ │                                                     │
       │ │ Working 1                                           │ │ Activity 1                                          │
-      │ │   ◑ nightly-report                              now │ │   ✓ Done · 12m ago                                  │
+      │ │   ◑ nightly-report                              24s │ │   ✓ Done · 12m ago                                  │
       │ │                                                     │ │                                                     │
       │ │ Scheduled 2                                         │ │                                                     │
       │ │   ◌ digest                                    in 3h │ │                                                     │
@@ -452,8 +452,8 @@ style 39:72-76 fg=Indexed(145) bg=Reset mod=NONE
     D  digest ●        9m ago │ │   ● digest                                9m ago │ │ asked 2m ago · 21:12                               │
        ● Which channel?       │ │     Which channel?                               │ │ by ada                                             │
                               │ │                                                  │ │                                                    │
-    N  nightly-report ◑   now │ │ Working 1                                        │ │ Activity 1                                         │
-       ◑ Working              │ │   ◑ nightly-report                           now │ │   ✓ Done · 12m ago                                 │
+    N  nightly-report ◑       │ │ Working 1                                        │ │ Activity 1                                         │
+       ◑ Working 24s          │ │   ◑ nightly-report                           24s │ │   ✓ Done · 12m ago                                 │
                               │ │                                                  │ │                                                    │
     A  archive                │ │ Scheduled 2                                      │ │                                                    │
        Run ended 1h ago       │ │   ◌ digest                                 in 3h │ │                                                    │
@@ -576,7 +576,6 @@ style 7:85-85 fg=Indexed(145) bg=Reset mod=NONE
 style 7:138-138 fg=Indexed(145) bg=Reset mod=NONE
 style 8:3-5 fg=Indexed(145) bg=Reset mod=NONE
 style 8:22-22 fg=Indexed(153) bg=Reset mod=NONE
-style 8:23-28 fg=Indexed(145) bg=Reset mod=NONE
 style 8:30-30 fg=Indexed(145) bg=Reset mod=NONE
 style 8:32-32 fg=Indexed(153) bg=Reset mod=NONE
 style 8:34-40 fg=Reset bg=Reset mod=BOLD
@@ -587,7 +586,7 @@ style 8:87-94 fg=Reset bg=Reset mod=BOLD
 style 8:95-96 fg=Indexed(145) bg=Reset mod=NONE
 style 8:138-138 fg=Indexed(145) bg=Reset mod=NONE
 style 9:7-7 fg=Indexed(153) bg=Reset mod=NONE
-style 9:9-15 fg=Indexed(145) bg=Reset mod=NONE
+style 9:9-19 fg=Indexed(145) bg=Reset mod=NONE
 style 9:30-30 fg=Indexed(145) bg=Reset mod=NONE
 style 9:32-32 fg=Indexed(153) bg=Reset mod=NONE
 style 9:36-36 fg=Indexed(153) bg=Reset mod=NONE
@@ -788,7 +787,7 @@ style 39:72-76 fg=Indexed(145) bg=Reset mod=NONE
  │     Which channel?                       │
  │                                          │
  │ Working 1                                │
- │   ◑ nightly-report                   now │
+ │   ◑ nightly-report                   24s │
  │                                          │
  │ Scheduled 2                              │
  │   ◌ digest                         in 3h │
@@ -959,7 +958,7 @@ style 35:40-44 fg=Indexed(145) bg=Reset mod=NONE
  │     Which channel?                                                                     │
  │                                                                                        │
  │ Working 1                                                                              │
- │   ◑ nightly-report                                                                 now │
+ │   ◑ nightly-report                                                                 24s │
  ╰────────────────────────────────────────────────────────────────────────────────────────╯
  Enter answer   Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
@@ -1078,7 +1077,7 @@ style 7:15-19 fg=Indexed(145) bg=Reset mod=NONE
  │     Which channel?                                                         │
  │                                                                            │
  │ Working 1                                                                  │
- │   ◑ nightly-report                                                     now │
+ │   ◑ nightly-report                                                     24s │
  │                                                                            │
  │ ▸ Scheduled 2                                                              │
  │ ▸ Done 1                                                                   │
@@ -1203,7 +1202,7 @@ style 23:72-76 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
       │ │     Which channel?                                  │ │ by ada                                              │
       │ │                                                     │ │                                                     │
       │ │ Working 1                                           │ │ Activity 1                                          │
-      │ │   ◑ nightly-report                              now │ │   ✓ Done · 12m ago                                  │
+      │ │   ◑ nightly-report                              24s │ │   ✓ Done · 12m ago                                  │
       │ │                                                     │ │                                                     │
       │ │ Scheduled 2                                         │ │                                                     │
       │ │   ◌ digest                                    in 3h │ │                                                     │
@@ -1521,8 +1520,8 @@ style 39:72-76 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
     D  digest ●        9m ago │ │   ● digest                                9m ago │ │ asked 2m ago · 21:12                               │
        ● Which channel?       │ │     Which channel?                               │ │ by ada                                             │
                               │ │                                                  │ │                                                    │
-    N  nightly-report ◑   now │ │ Working 1                                        │ │ Activity 1                                         │
-       ◑ Working              │ │   ◑ nightly-report                           now │ │   ✓ Done · 12m ago                                 │
+    N  nightly-report ◑       │ │ Working 1                                        │ │ Activity 1                                         │
+       ◑ Working 24s          │ │   ◑ nightly-report                           24s │ │   ✓ Done · 12m ago                                 │
                               │ │                                                  │ │                                                    │
     A  archive                │ │ Scheduled 2                                      │ │                                                    │
        Run ended 1h ago       │ │   ◌ digest                                 in 3h │ │                                                    │
@@ -1645,7 +1644,6 @@ style 7:85-85 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
 style 7:138-138 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
 style 8:3-5 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
 style 8:22-22 fg=Rgb(175, 215, 255) bg=Reset mod=NONE
-style 8:23-28 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
 style 8:30-30 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
 style 8:32-32 fg=Rgb(175, 215, 255) bg=Reset mod=NONE
 style 8:34-40 fg=Reset bg=Reset mod=BOLD
@@ -1656,7 +1654,7 @@ style 8:87-94 fg=Reset bg=Reset mod=BOLD
 style 8:95-96 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
 style 8:138-138 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
 style 9:7-7 fg=Rgb(175, 215, 255) bg=Reset mod=NONE
-style 9:9-15 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
+style 9:9-19 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
 style 9:30-30 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
 style 9:32-32 fg=Rgb(175, 215, 255) bg=Reset mod=NONE
 style 9:36-36 fg=Rgb(175, 215, 255) bg=Reset mod=NONE
@@ -1857,7 +1855,7 @@ style 39:72-76 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
  │     Which channel?                       │
  │                                          │
  │ Working 1                                │
- │   ◑ nightly-report                   now │
+ │   ◑ nightly-report                   24s │
  │                                          │
  │ Scheduled 2                              │
  │   ◌ digest                         in 3h │
@@ -2028,7 +2026,7 @@ style 35:40-44 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
  │     Which channel?                                                                     │
  │                                                                                        │
  │ Working 1                                                                              │
- │   ◑ nightly-report                                                                 now │
+ │   ◑ nightly-report                                                                 24s │
  ╰────────────────────────────────────────────────────────────────────────────────────────╯
  Enter answer   Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
@@ -8587,12 +8585,12 @@ style 39:77-81 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
   Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
   Alt+N next waiting      Open the next question waiting on you
   Alt+J/K bots            Show the next or the previous bot in the column
+  Alt+S health            Open the health page: what each bot needs from you
   PgUp/PgDn page          Move up or down one page
   Enter open              Open the selected row
   d detail                Open the selected row's detail over the list
 
   Command menu
-  ↑↓ select               Select the row above or below in the list
  ↑↓ scroll   Esc/? close   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:7-18 fg=Indexed(231) bg=Indexed(59) mod=BOLD
@@ -8634,17 +8632,17 @@ style 15:2-62 fg=Indexed(252) bg=Indexed(235) mod=NONE
 style 15:63-77 fg=Reset bg=Indexed(235) mod=NONE
 style 16:2-72 fg=Indexed(252) bg=Indexed(235) mod=NONE
 style 16:73-77 fg=Reset bg=Indexed(235) mod=NONE
-style 17:2-49 fg=Indexed(252) bg=Indexed(235) mod=NONE
-style 17:50-77 fg=Reset bg=Indexed(235) mod=NONE
-style 18:2-46 fg=Indexed(252) bg=Indexed(235) mod=NONE
-style 18:47-77 fg=Reset bg=Indexed(235) mod=NONE
-style 19:2-69 fg=Indexed(252) bg=Indexed(235) mod=NONE
-style 19:70-77 fg=Reset bg=Indexed(235) mod=NONE
-style 20:2-77 fg=Reset bg=Indexed(235) mod=NONE
-style 21:2-13 fg=Indexed(252) bg=Indexed(235) mod=BOLD
-style 21:14-77 fg=Reset bg=Indexed(235) mod=NONE
-style 22:2-66 fg=Indexed(252) bg=Indexed(235) mod=NONE
-style 22:67-77 fg=Reset bg=Indexed(235) mod=NONE
+style 17:2-75 fg=Indexed(252) bg=Indexed(235) mod=NONE
+style 17:76-77 fg=Reset bg=Indexed(235) mod=NONE
+style 18:2-49 fg=Indexed(252) bg=Indexed(235) mod=NONE
+style 18:50-77 fg=Reset bg=Indexed(235) mod=NONE
+style 19:2-46 fg=Indexed(252) bg=Indexed(235) mod=NONE
+style 19:47-77 fg=Reset bg=Indexed(235) mod=NONE
+style 20:2-69 fg=Indexed(252) bg=Indexed(235) mod=NONE
+style 20:70-77 fg=Reset bg=Indexed(235) mod=NONE
+style 21:2-77 fg=Reset bg=Indexed(235) mod=NONE
+style 22:2-13 fg=Indexed(252) bg=Indexed(235) mod=BOLD
+style 22:14-77 fg=Reset bg=Indexed(235) mod=NONE
 style 23:1-2 fg=Indexed(153) bg=Reset mod=BOLD
 style 23:3-9 fg=Indexed(145) bg=Reset mod=NONE
 style 23:13-17 fg=Indexed(153) bg=Reset mod=BOLD
@@ -8659,7 +8657,6 @@ style 23:33-37 fg=Indexed(145) bg=Reset mod=NONE
      ○│ │                                                                                                             │
      ○│ │                                                                                                             │
      ○│ │                                                                                                             │
-      │ │                                                                                                             │
       │ │                                                                                                             │
       │ │                                                                                                             │
       │ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -8678,6 +8675,7 @@ style 23:33-37 fg=Indexed(145) bg=Reset mod=NONE
       │  Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
       │  Alt+N next waiting      Open the next question waiting on you
       │  Alt+J/K bots            Show the next or the previous bot in the column
+      │  Alt+S health            Open the health page: what each bot needs from you
       │  PgUp/PgDn page          Move up or down one page
       │  Enter open              Open the selected row
       │
@@ -8725,54 +8723,54 @@ style 7:6-6 fg=Indexed(145) bg=Reset mod=NONE
 style 7:8-8 fg=Indexed(145) bg=Reset mod=NONE
 style 7:118-118 fg=Indexed(145) bg=Reset mod=NONE
 style 8:6-6 fg=Indexed(145) bg=Reset mod=NONE
-style 8:8-8 fg=Indexed(145) bg=Reset mod=NONE
-style 8:118-118 fg=Indexed(145) bg=Reset mod=NONE
+style 8:8-118 fg=Indexed(145) bg=Reset mod=NONE
 style 9:6-6 fg=Indexed(145) bg=Reset mod=NONE
-style 9:8-118 fg=Indexed(145) bg=Reset mod=NONE
+style 9:9-117 fg=Indexed(153) bg=Reset mod=BOLD
 style 10:6-6 fg=Indexed(145) bg=Reset mod=NONE
-style 10:9-117 fg=Indexed(153) bg=Reset mod=BOLD
+style 10:9-80 fg=Indexed(252) bg=Indexed(235) mod=NONE
+style 10:81-117 fg=Reset bg=Indexed(235) mod=NONE
 style 11:6-6 fg=Indexed(145) bg=Reset mod=NONE
-style 11:9-80 fg=Indexed(252) bg=Indexed(235) mod=NONE
-style 11:81-117 fg=Reset bg=Indexed(235) mod=NONE
+style 11:9-73 fg=Indexed(252) bg=Indexed(235) mod=NONE
+style 11:74-117 fg=Reset bg=Indexed(235) mod=NONE
 style 12:6-6 fg=Indexed(145) bg=Reset mod=NONE
-style 12:9-73 fg=Indexed(252) bg=Indexed(235) mod=NONE
-style 12:74-117 fg=Reset bg=Indexed(235) mod=NONE
+style 12:9-76 fg=Indexed(252) bg=Indexed(235) mod=NONE
+style 12:77-117 fg=Reset bg=Indexed(235) mod=NONE
 style 13:6-6 fg=Indexed(145) bg=Reset mod=NONE
-style 13:9-76 fg=Indexed(252) bg=Indexed(235) mod=NONE
-style 13:77-117 fg=Reset bg=Indexed(235) mod=NONE
+style 13:9-77 fg=Indexed(252) bg=Indexed(235) mod=NONE
+style 13:78-117 fg=Reset bg=Indexed(235) mod=NONE
 style 14:6-6 fg=Indexed(145) bg=Reset mod=NONE
-style 14:9-77 fg=Indexed(252) bg=Indexed(235) mod=NONE
-style 14:78-117 fg=Reset bg=Indexed(235) mod=NONE
+style 14:9-87 fg=Indexed(252) bg=Indexed(235) mod=NONE
+style 14:88-117 fg=Reset bg=Indexed(235) mod=NONE
 style 15:6-6 fg=Indexed(145) bg=Reset mod=NONE
-style 15:9-87 fg=Indexed(252) bg=Indexed(235) mod=NONE
-style 15:88-117 fg=Reset bg=Indexed(235) mod=NONE
+style 15:9-66 fg=Indexed(252) bg=Indexed(235) mod=NONE
+style 15:67-117 fg=Reset bg=Indexed(235) mod=NONE
 style 16:6-6 fg=Indexed(145) bg=Reset mod=NONE
-style 16:9-66 fg=Indexed(252) bg=Indexed(235) mod=NONE
-style 16:67-117 fg=Reset bg=Indexed(235) mod=NONE
+style 16:9-76 fg=Indexed(252) bg=Indexed(235) mod=NONE
+style 16:77-117 fg=Reset bg=Indexed(235) mod=NONE
 style 17:6-6 fg=Indexed(145) bg=Reset mod=NONE
-style 17:9-76 fg=Indexed(252) bg=Indexed(235) mod=NONE
-style 17:77-117 fg=Reset bg=Indexed(235) mod=NONE
+style 17:9-61 fg=Indexed(252) bg=Indexed(235) mod=NONE
+style 17:62-117 fg=Reset bg=Indexed(235) mod=NONE
 style 18:6-6 fg=Indexed(145) bg=Reset mod=NONE
-style 18:9-61 fg=Indexed(252) bg=Indexed(235) mod=NONE
-style 18:62-117 fg=Reset bg=Indexed(235) mod=NONE
+style 18:9-63 fg=Indexed(252) bg=Indexed(235) mod=NONE
+style 18:64-117 fg=Reset bg=Indexed(235) mod=NONE
 style 19:6-6 fg=Indexed(145) bg=Reset mod=NONE
-style 19:9-63 fg=Indexed(252) bg=Indexed(235) mod=NONE
-style 19:64-117 fg=Reset bg=Indexed(235) mod=NONE
+style 19:9-82 fg=Indexed(252) bg=Indexed(235) mod=NONE
+style 19:83-117 fg=Reset bg=Indexed(235) mod=NONE
 style 20:6-6 fg=Indexed(145) bg=Reset mod=NONE
-style 20:9-82 fg=Indexed(252) bg=Indexed(235) mod=NONE
-style 20:83-117 fg=Reset bg=Indexed(235) mod=NONE
+style 20:9-79 fg=Indexed(252) bg=Indexed(235) mod=NONE
+style 20:80-117 fg=Reset bg=Indexed(235) mod=NONE
 style 21:6-6 fg=Indexed(145) bg=Reset mod=NONE
-style 21:9-79 fg=Indexed(252) bg=Indexed(235) mod=NONE
-style 21:80-117 fg=Reset bg=Indexed(235) mod=NONE
+style 21:9-82 fg=Indexed(252) bg=Indexed(235) mod=NONE
+style 21:83-117 fg=Reset bg=Indexed(235) mod=NONE
 style 22:6-6 fg=Indexed(145) bg=Reset mod=NONE
-style 22:9-82 fg=Indexed(252) bg=Indexed(235) mod=NONE
-style 22:83-117 fg=Reset bg=Indexed(235) mod=NONE
+style 22:9-69 fg=Indexed(252) bg=Indexed(235) mod=NONE
+style 22:70-117 fg=Reset bg=Indexed(235) mod=NONE
 style 23:6-6 fg=Indexed(145) bg=Reset mod=NONE
-style 23:9-69 fg=Indexed(252) bg=Indexed(235) mod=NONE
-style 23:70-117 fg=Reset bg=Indexed(235) mod=NONE
+style 23:9-79 fg=Indexed(252) bg=Indexed(235) mod=NONE
+style 23:80-117 fg=Reset bg=Indexed(235) mod=NONE
 style 24:6-6 fg=Indexed(145) bg=Reset mod=NONE
-style 24:9-79 fg=Indexed(252) bg=Indexed(235) mod=NONE
-style 24:80-117 fg=Reset bg=Indexed(235) mod=NONE
+style 24:9-82 fg=Indexed(252) bg=Indexed(235) mod=NONE
+style 24:83-117 fg=Reset bg=Indexed(235) mod=NONE
 style 25:6-6 fg=Indexed(145) bg=Reset mod=NONE
 style 25:9-56 fg=Indexed(252) bg=Indexed(235) mod=NONE
 style 25:57-117 fg=Reset bg=Indexed(235) mod=NONE
@@ -8838,12 +8836,12 @@ style 39:33-37 fg=Indexed(145) bg=Reset mod=NONE
   Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
   Alt+N next waiting      Open the next question waiting on you
   Alt+J/K bots            Show the next or the previous bot in the column
+  Alt+S health            Open the health page: what each bot needs from you
   PgUp/PgDn page          Move up or down one page
   Enter open              Open the selected row
   d detail                Open the selected row's detail over the list
 
   Command menu
-  ↑↓ select               Select the row above or below in the list
  ↑↓ scroll   Esc/? close   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:7-18 fg=Rgb(255, 255, 255) bg=Rgb(95, 95, 95) mod=BOLD
@@ -8885,17 +8883,17 @@ style 15:2-62 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
 style 15:63-77 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
 style 16:2-72 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
 style 16:73-77 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
-style 17:2-49 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
-style 17:50-77 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
-style 18:2-46 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
-style 18:47-77 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
-style 19:2-69 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
-style 19:70-77 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
-style 20:2-77 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
-style 21:2-13 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=BOLD
-style 21:14-77 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
-style 22:2-66 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
-style 22:67-77 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
+style 17:2-75 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
+style 17:76-77 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
+style 18:2-49 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
+style 18:50-77 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
+style 19:2-46 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
+style 19:47-77 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
+style 20:2-69 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
+style 20:70-77 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
+style 21:2-77 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
+style 22:2-13 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=BOLD
+style 22:14-77 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
 style 23:1-2 fg=Rgb(175, 215, 255) bg=Reset mod=BOLD
 style 23:3-9 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
 style 23:13-17 fg=Rgb(175, 215, 255) bg=Reset mod=BOLD
@@ -8910,7 +8908,6 @@ style 23:33-37 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
      ○│ │                                                                                                             │
      ○│ │                                                                                                             │
      ○│ │                                                                                                             │
-      │ │                                                                                                             │
       │ │                                                                                                             │
       │ │                                                                                                             │
       │ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -8929,6 +8926,7 @@ style 23:33-37 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
       │  Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
       │  Alt+N next waiting      Open the next question waiting on you
       │  Alt+J/K bots            Show the next or the previous bot in the column
+      │  Alt+S health            Open the health page: what each bot needs from you
       │  PgUp/PgDn page          Move up or down one page
       │  Enter open              Open the selected row
       │
@@ -8976,54 +8974,54 @@ style 7:6-6 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
 style 7:8-8 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
 style 7:118-118 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
 style 8:6-6 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
-style 8:8-8 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
-style 8:118-118 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
+style 8:8-118 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
 style 9:6-6 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
-style 9:8-118 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
+style 9:9-117 fg=Rgb(175, 215, 255) bg=Reset mod=BOLD
 style 10:6-6 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
-style 10:9-117 fg=Rgb(175, 215, 255) bg=Reset mod=BOLD
+style 10:9-80 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
+style 10:81-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
 style 11:6-6 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
-style 11:9-80 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
-style 11:81-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
+style 11:9-73 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
+style 11:74-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
 style 12:6-6 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
-style 12:9-73 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
-style 12:74-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
+style 12:9-76 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
+style 12:77-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
 style 13:6-6 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
-style 13:9-76 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
-style 13:77-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
+style 13:9-77 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
+style 13:78-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
 style 14:6-6 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
-style 14:9-77 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
-style 14:78-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
+style 14:9-87 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
+style 14:88-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
 style 15:6-6 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
-style 15:9-87 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
-style 15:88-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
+style 15:9-66 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
+style 15:67-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
 style 16:6-6 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
-style 16:9-66 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
-style 16:67-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
+style 16:9-76 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
+style 16:77-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
 style 17:6-6 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
-style 17:9-76 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
-style 17:77-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
+style 17:9-61 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
+style 17:62-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
 style 18:6-6 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
-style 18:9-61 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
-style 18:62-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
+style 18:9-63 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
+style 18:64-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
 style 19:6-6 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
-style 19:9-63 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
-style 19:64-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
+style 19:9-82 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
+style 19:83-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
 style 20:6-6 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
-style 20:9-82 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
-style 20:83-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
+style 20:9-79 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
+style 20:80-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
 style 21:6-6 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
-style 21:9-79 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
-style 21:80-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
+style 21:9-82 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
+style 21:83-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
 style 22:6-6 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
-style 22:9-82 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
-style 22:83-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
+style 22:9-69 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
+style 22:70-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
 style 23:6-6 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
-style 23:9-69 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
-style 23:70-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
+style 23:9-79 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
+style 23:80-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
 style 24:6-6 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
-style 24:9-79 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
-style 24:80-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
+style 24:9-82 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
+style 24:83-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
 style 25:6-6 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
 style 25:9-56 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
 style 25:57-117 fg=Reset bg=Rgb(38, 38, 38) mod=NONE

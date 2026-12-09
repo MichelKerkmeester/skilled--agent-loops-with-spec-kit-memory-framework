@@ -15,11 +15,12 @@ use crate::layout::palette::{help_visible, palette_visible};
 use super::answers::send_verb;
 use super::apply;
 use super::chat::{chat_first_choice, choose_chat_bot, close_chat_lines};
-use super::lists::{clamp_scroll, reconcile_selection};
+use super::lists::{clamp_scroll, open_waiting, reconcile_selection};
 use super::reads::refresh;
 use crate::state::status::{Toast, TOAST_MS};
 use crate::state::{
-    menu_bot, palette_armed, palette_keys, palette_listed, Command, Effect, Help, Palette, State,
+    menu_bot, palette_armed, palette_keys, palette_listed, Command, Effect, Health, Help, Palette,
+    State,
 };
 
 // ───────────────────────────────────────────────────────────────────
@@ -38,13 +39,26 @@ pub(super) fn arm_first_row(state: &mut State) {
     }
 }
 
-/// Moves the help panel's first row by one row or one page, kept between the first row and the last page.
+/// Moves the first row of the open help panel or health page by one row or one page, kept between
+/// the first row and the last page.
 pub(super) fn scroll_help(state: &mut State, up: bool, by: usize) {
     // The rows are the ones the panel draws, read before the panel is borrowed, so the last page
     // starts where a whole page of them still fits.
     let body = crate::layout::frame::body_rect(state);
-    let placed =
-        crate::layout::palette::help(state, crate::layout::palette::panels_main(state, body));
+    let main = crate::layout::palette::panels_main(state, body);
+    if state.health.is_some() {
+        let placed = crate::layout::palette::health(state, main);
+        let last = placed.rows.len().saturating_sub(placed.room);
+        if let Some(health) = state.health.as_mut() {
+            health.scroll = if up {
+                health.scroll.saturating_sub(by)
+            } else {
+                health.scroll.saturating_add(by).min(last)
+            };
+        }
+        return;
+    }
+    let placed = crate::layout::palette::help(state, main);
     let last = placed.rows.len().saturating_sub(placed.room);
     if let Some(help) = state.help.as_mut() {
         help.scroll = if up {
@@ -86,6 +100,11 @@ pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
         }
         Action::OpenHelp => {
             state.help = Some(Help::default());
+            Vec::new()
+        }
+        // The page reads the status the screen already holds, so opening it starts no read.
+        Action::OpenHealth => {
+            state.health = Some(Health::default());
             Vec::new()
         }
         Action::HelpUp => {
@@ -168,7 +187,7 @@ pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
             let Some(entry) = entries.get(selected) else {
                 return Vec::new();
             };
-            match entry.command {
+            match entry.command.clone() {
                 // A verb waits on the confirm line, so one stray Enter never acts on a bot.
                 Command::Verb(verb) => {
                     let confirm = menu_bot(state).map(|bot| (verb, bot));
@@ -231,6 +250,11 @@ pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
                     });
                     Vec::new()
                 }
+                Command::Answer(id) => {
+                    // The prompt opens and waits for the operator, so choosing the entry sends nothing.
+                    state.palette = None;
+                    open_waiting(state, id)
+                }
             }
         }
         Action::PaletteConfirm => {
@@ -257,6 +281,7 @@ pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
         Action::Close => {
             state.palette = None;
             state.help = None;
+            state.health = None;
             Vec::new()
         }
         Action::Quit => vec![Effect::Quit { code: 0 }],

@@ -8333,15 +8333,13 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
 === chat: typing under the palette 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
    hello · 4 messages
-
-
    ╭─ hello ────────────────────────────────────────────────────────────────╮
    │ ❯ hi                                                                   │
    ╰────────────────────────────────────────────────────────────────────────╯
      4 messages                                            ● 2 waiting on you
 
   ────────────────────────────────────────────────────────────────────────────
-  Commands                                                              1 of 8
+  Commands                                                             1 of 10
 
   /
 
@@ -8353,6 +8351,8 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
     disable  bots disable -- hello
     print    write this conversation to the shell on exit
     bot      go to hello on the Chat tab
+    answer   digest: Which channel?
+    answer   hello: Ship the release?
 
  ↑↓ select  type to filter  Bksp delete  Enter select  Esc close  Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
@@ -8367,27 +8367,29 @@ style 0:47-47 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:48-48 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:49-54 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:68-78 fg=Reset bg=Reset mod=DIM
-style 4:3-4 fg=LightBlue bg=Reset mod=NONE
-style 4:5-11 fg=LightBlue bg=Reset mod=BOLD
-style 4:12-76 fg=LightBlue bg=Reset mod=NONE
-style 5:3-4 fg=LightBlue bg=Reset mod=NONE
-style 5:5-5 fg=LightBlue bg=Reset mod=BOLD
-style 5:75-76 fg=LightBlue bg=Reset mod=NONE
-style 6:3-76 fg=LightBlue bg=Reset mod=NONE
-style 7:3-14 fg=Reset bg=Reset mod=DIM
-style 7:59-76 fg=Yellow bg=Reset mod=BOLD
-style 9:2-77 fg=LightBlue bg=Reset mod=BOLD
-style 10:2-9 fg=Reset bg=Reset mod=BOLD
-style 10:72-77 fg=Reset bg=Reset mod=DIM
-style 14:2-3 fg=Reset bg=Reset mod=BOLD
-style 14:13-29 fg=Reset bg=Reset mod=DIM
-style 15:13-30 fg=Reset bg=Reset mod=DIM
-style 16:13-31 fg=Reset bg=Reset mod=DIM
-style 17:13-32 fg=Reset bg=Reset mod=DIM
-style 18:13-32 fg=Reset bg=Reset mod=DIM
-style 19:13-33 fg=Reset bg=Reset mod=DIM
-style 20:13-56 fg=Reset bg=Reset mod=DIM
-style 21:13-39 fg=Reset bg=Reset mod=DIM
+style 2:3-4 fg=LightBlue bg=Reset mod=NONE
+style 2:5-11 fg=LightBlue bg=Reset mod=BOLD
+style 2:12-76 fg=LightBlue bg=Reset mod=NONE
+style 3:3-4 fg=LightBlue bg=Reset mod=NONE
+style 3:5-5 fg=LightBlue bg=Reset mod=BOLD
+style 3:75-76 fg=LightBlue bg=Reset mod=NONE
+style 4:3-76 fg=LightBlue bg=Reset mod=NONE
+style 5:3-14 fg=Reset bg=Reset mod=DIM
+style 5:59-76 fg=Yellow bg=Reset mod=BOLD
+style 7:2-77 fg=LightBlue bg=Reset mod=BOLD
+style 8:2-9 fg=Reset bg=Reset mod=BOLD
+style 8:71-77 fg=Reset bg=Reset mod=DIM
+style 12:2-3 fg=Reset bg=Reset mod=BOLD
+style 12:13-29 fg=Reset bg=Reset mod=DIM
+style 13:13-30 fg=Reset bg=Reset mod=DIM
+style 14:13-31 fg=Reset bg=Reset mod=DIM
+style 15:13-32 fg=Reset bg=Reset mod=DIM
+style 16:13-32 fg=Reset bg=Reset mod=DIM
+style 17:13-33 fg=Reset bg=Reset mod=DIM
+style 18:13-56 fg=Reset bg=Reset mod=DIM
+style 19:13-39 fg=Reset bg=Reset mod=DIM
+style 20:13-34 fg=Reset bg=Reset mod=DIM
+style 21:13-36 fg=Reset bg=Reset mod=DIM
 style 23:1-2 fg=LightBlue bg=Reset mod=BOLD
 style 23:3-9 fg=Reset bg=Reset mod=DIM
 style 23:12-15 fg=LightBlue bg=Reset mod=BOLD

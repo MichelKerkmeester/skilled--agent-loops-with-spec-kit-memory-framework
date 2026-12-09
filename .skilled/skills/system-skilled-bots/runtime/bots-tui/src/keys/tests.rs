@@ -344,7 +344,7 @@ fn every_row_has_a_label() {
             "shell row {key:?} sits in {context:?}"
         );
     }
-    assert_eq!(SHELL_ROWS.len(), 63);
+    assert_eq!(SHELL_ROWS.len(), 67);
 }
 
 /// Alt plus a digit selects the tab that digit numbers, on the main and the inbox stacks.
@@ -519,10 +519,10 @@ fn palette_up_and_down_move_the_selection() {
     }];
     state.routines_view.selected = Some(crate::ids::BotId("digest".to_string()));
     crate::update::update(&mut state, crate::state::Msg::Key(Key::Ctrl('p')));
-    // The six verbs, the filter command, the six keys of the Routines list, the theme key and the
-    // next-waiting key.
+    // The six verbs, the filter command, the six keys of the Routines list, the theme key, the
+    // next-waiting key and the health key.
     let count = crate::state::palette_listed(&state).len();
-    assert_eq!(count, 15);
+    assert_eq!(count, 16);
 
     crate::update::update(&mut state, crate::state::Msg::Key(Key::Down));
     let palette = state.palette.as_ref().expect("the palette is open");

@@ -90,7 +90,7 @@ impl Body {
 /// The chat composer's rows and, in a tall body, the frame around them and the status line under
 /// it.
 pub struct Composer {
-    /// The frame's top edge, titled with the bot id, drawn only in a tall body.
+    /// The frame's top edge, titled with the bot's shown name, drawn only in a tall body.
     pub top: Option<Line<'static>>,
     /// The composer's own rows.
     pub lines: Vec<Line<'static>>,

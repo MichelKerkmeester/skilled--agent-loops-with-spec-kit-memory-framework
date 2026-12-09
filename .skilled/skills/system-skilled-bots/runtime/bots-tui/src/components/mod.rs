@@ -25,6 +25,8 @@ pub mod footer_keys;
 pub mod group_heading;
 /// The header row.
 pub mod header;
+/// The health page: what each bot and listener needs, from the status read.
+pub mod health_page;
 /// The help panel, its rows, the tab its border names and the count of rows it hides.
 pub mod help_panel;
 /// One highlighted line of a fenced block.
