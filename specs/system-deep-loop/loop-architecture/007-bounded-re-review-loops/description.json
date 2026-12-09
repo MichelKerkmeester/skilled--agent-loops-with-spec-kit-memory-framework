@@ -1,4 +1,5 @@
 {
+  "level": "2",
   "specFolder": "system-deep-loop/loop-architecture/007-bounded-re-review-loops",
   "description": "Bound review-until-clean loops: build the five fixes and four gaps the research found",
   "keywords": [
@@ -11,14 +12,15 @@
     "research",
     "found"
   ],
-  "lastUpdated": "2026-12-09T13:34:14.452Z",
+  "lastUpdated": "2026-12-09T17:41:11.802Z",
   "specId": "007",
   "folderSlug": "bounded-re-review-loops-parent",
   "parentChain": [
     "system-deep-loop",
     "loop-architecture"
   ],
-  "memorySequence": 0,
-  "memoryNameHistory": [],
-  "level": "2"
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "09-12-26_18-41__pushed-worktrees-666-bounded-re-review-build-and.md"
+  ]
 }

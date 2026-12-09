@@ -21,7 +21,8 @@
   },
   "derived": {
     "trigger_phrases": [
-      "bounded re review loops parent phase parent spec"
+      "bounded re review loops parent phase parent spec",
+      "007-bounded-re-review-loops operator decisions"
     ],
     "key_topics": [
       "bounded",
@@ -30,17 +31,18 @@
       "parent",
       "phase",
       "spec",
+      "007-bounded-re-review-loops",
+      "operator",
+      "decisions",
       "deep",
       "remediation",
-      "loop",
-      "chat",
-      "packet",
-      "ran"
+      "loop"
     ],
-    "importance_tier": "important",
+    "importance_tier": "normal",
     "status": "complete",
     "key_files": [
       "spec.md",
+      "decision-record.md",
       "001-research-five-fixes/research/research.md",
       ".skilled/skills/sk-doc/sk-create-goal/scripts/lint-goal-criteria.cjs",
       ".skilled/skills/system-deep-loop/runtime/scripts/fanout-merge.cjs",
@@ -55,6 +57,12 @@
         "name": "spec.md",
         "kind": "doc",
         "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
         "source": "derived"
       },
       {
@@ -128,21 +136,60 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Decision Record",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "Operator Decisions",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "Verbatim Operator Answers Each",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "text",
+        "kind": "technology",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "Appendix: Verbatim Operator Answers",
+        "kind": "heading",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "Q001",
+        "kind": "heading",
+        "path": "decision-record.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "A `/deep:review` remediation loop on the chat UX packet ran 25 rounds without reaching 0 active P0 and 0 active P1",
     "created_at": "2026-12-09T13:34:14Z",
-    "last_save_at": "2026-12-09T14:57:06.094Z",
-    "save_lineage": "graph_only",
+    "last_save_at": "2026-12-09T17:41:11.870Z",
+    "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
-      "spec.md"
+      "spec.md",
+      "decision-record.md"
     ],
-    "source_fingerprint": "sha256:d40b71a5bcd337f8a3cf5de9cde14d133e3dc2b9a46ceb726002c29d077cb462",
+    "source_fingerprint": "sha256:a32954a95696fdea2934923ddb4d1f108c74680f16ddd9bdc59b1caad5ff020a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "23334a0ff5621ad876da570db94944e2442d593e326ab935b04d033bdd67da4f"
+      "spec.md": "23334a0ff5621ad876da570db94944e2442d593e326ab935b04d033bdd67da4f",
+      "decision-record.md": "c20f7b1e57457271301e1f68be50ff07695389e45ffd9477393a375d5a14c637"
     },
-    "last_active_at": null
+    "last_active_at": "2026-12-09T17:41:11.870Z",
+    "last_active_child_id": "system-deep-loop/loop-architecture/007-bounded-re-review-loops/009-review-archive-retention"
   }
 }

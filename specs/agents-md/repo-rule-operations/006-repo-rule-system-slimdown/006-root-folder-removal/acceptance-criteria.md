@@ -8,9 +8,9 @@ contextType: "implementation"
 _memory:
   continuity:
     packet_pointer: "agents-md/repo-rule-operations/006-repo-rule-system-slimdown/006-root-folder-removal"
-    last_updated_at: "2026-12-09T14:50:04Z"
+    last_updated_at: "2026-12-09T18:20:00Z"
     last_updated_by: "claude-opus"
-    recent_action: "Marked every criterion with observed evidence"
+    recent_action: "Added AC-004 for the retired link"
     next_safe_action: "Commit and push the phase"
     blockers: []
     key_files: []
@@ -52,8 +52,9 @@ One row per criterion. `AC-ID` is stable once written: supersede a criterion, ne
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 |-------|-----|---------------------|--------------|--------|--------|
 | AC-001 | REQ-001 | Given the change, When `ls repo-rules` runs at the root, Then it fails, and `check-repo-rules.cjs` still passes | `ls: repo-rules: No such file or directory`; `check-repo-rules.cjs` printed `RESULT: PASSED (7/7 checks)` | Met | - |
-| AC-002 | REQ-002 | Given the doctor, When the symlink suites run and `--include repo-rules` is tried, Then both suites pass and the extra is refused | `symlink-engine.test.cjs` 25 pass, `doctor-symlink-contract.test.cjs` 34 pass, 0 fail; `symlink-engine.cjs check --include repo-rules` exited 2 with `ERROR: unknown extra: repo-rules`; `.skilled/commands/doctor/symlink.md:58` lists `github`, `utcp`, `env` | Met | - |
+| AC-002 | REQ-002 | Given the doctor, When the symlink suites run and `--include repo-rules` is tried, Then both suites pass and the extra is refused | `symlink-engine.test.cjs` 25 pass (28 after AC-004), `doctor-symlink-contract.test.cjs` 34 pass, 0 fail; `symlink-engine.cjs check --include repo-rules` exited 2 with `ERROR: unknown extra: repo-rules`; `.skilled/commands/doctor/symlink.md:58` lists `github`, `utcp`, `env` | Met | - |
 | AC-003 | REQ-003 | Given the corpus workflow, When `check-gate-inputs.test.sh` runs, Then it passes with no root filter | `check-gate-inputs: 61 passed, 0 failed`; `.github/workflows/repo-rules-corpus.yml:6` now names `.skilled/repo-rules/**` | Met | - |
+| AC-004 | REQ-004 | Given a project whose `repo-rules` link dangles into the checkout, When `check`, `link` and an older run's `unlink` run, Then check exits 1, link removes it, and unlink accepts the retired entry; a real folder or outside link stays | `symlink-manifest.json:22` adds `retired`; `symlink-engine.cjs:787` `retiredLinks()`, `:1047` plans `remove-broken`, `:1531` `isManifestTarget` includes retired, `:1870` check exit 1; tests `symlink-engine.test.cjs:637`, `:655`, `:676`; suite 28 pass, 0 fail, contract 34 pass; removing the `:1531` line fails `:676`; live temp project: plan listed `remove-broken repo-rules`, apply removed it, check exited 0; `symlink.md:91` documents the list | Met | - |
 
 ### Status values
 
