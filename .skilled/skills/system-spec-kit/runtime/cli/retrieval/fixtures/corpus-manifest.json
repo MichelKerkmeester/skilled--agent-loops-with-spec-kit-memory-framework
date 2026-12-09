@@ -1,5 +1,5 @@
 {
-  "corpusHash": "af9290ac75fc26415264fa4da9d1c8a8139e0f754b5efe3e712ed1024cc58b6d",
+  "corpusHash": "8701ce6ac0c39621d2fa7610f15bc4b1dd329a36dcabd5b77bce683651ec2a3b",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -94,7 +94,7 @@
     ".skilled/changelog/skilled/v4.0.2.0.md",
     ".skilled/changelog/skilled/v4.1.0.0.md",
     ".skilled/changelog/skilled/v4.2.0.0.md",
-    ".skilled/changelog/skilled/v4.3.0.0.md",
+    ".skilled/changelog/skilled/v4.2.1.0.md",
     ".skilled/hooks/README.md",
     ".skilled/hooks/ask-surface-guard/README.md",
     ".skilled/hooks/classifier-injection-screen/README.md",
@@ -31179,7 +31179,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "11ca9167c92c35bd2cf2b90df911a383c2e50ab26c00f256400f85f132e81001",
+  "manifestHash": "d39e9a8751bd12182cf7cfc5bc3c69d269bce39cdcee331e3005789eb89732ab",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [

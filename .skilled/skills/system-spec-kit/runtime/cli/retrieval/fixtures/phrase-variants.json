@@ -1,5 +1,5 @@
 {
-  "manifestHash": "11ca9167c92c35bd2cf2b90df911a383c2e50ab26c00f256400f85f132e81001",
+  "manifestHash": "d39e9a8751bd12182cf7cfc5bc3c69d269bce39cdcee331e3005789eb89732ab",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -126885,8 +126885,8 @@
     "skilled v4 2 0 0": [
       "skilled v4.2.0.0"
     ],
-    "skilled v4 3 0 0": [
-      "skilled v4.3.0.0"
+    "skilled v4 2 1 0": [
+      "skilled v4.2.1.0"
     ],
     "skilled verification phase goal": [
       "skilled verification phase goal"
@@ -141941,8 +141941,8 @@
     "v4 2 0 0 release notes": [
       "v4.2.0.0 release notes"
     ],
-    "v4 3 0 0 release notes": [
-      "v4.3.0.0 release notes"
+    "v4 2 1 0 release notes": [
+      "v4.2.1.0 release notes"
     ],
     "v4 changelog": [
       "v4 changelog"

@@ -8,9 +8,9 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "agents-md/repo-rule-operations/006-repo-rule-system-slimdown/006-root-folder-removal"
-    last_updated_at: "2026-12-09T17:36:19Z"
+    last_updated_at: "2026-12-09T18:20:00Z"
     last_updated_by: "template-author"
-    recent_action: "Removed the root repo-rules folder"
+    recent_action: "Retired the repo-rules symlink entry"
     next_safe_action: "Commit and push the phase"
     blockers: []
     key_files: []
@@ -51,6 +51,8 @@ The reply rules now have one home, `.skilled/repo-rules/`. The root `repo-rules/
 
 You search and edit the rules in one place. The root folder only pointed back into `.skilled/repo-rules/`, and `grep -r` skipped its links, so it hid the files more than it exposed them. A linked project reaches the rules through its `.skilled` link, so the `repo-rules` extra added nothing. Asking for it now fails with `unknown extra: repo-rules`.
 
+A project linked before this change carried a `repo-rules` link into the checkout that now dangles. The symlink manifest lists that path under `retired`, so `/doctor:symlink check` exits 1 on it and `link` removes it. A real folder, or a link pointing anywhere else, is the project's own and stays. A run record written while the entry was still linked still unlinks it.
+
 ### Files Changed
 
 | File | Action | Purpose |
@@ -59,6 +61,8 @@ You search and edit the rules in one place. The root folder only pointed back in
 | `.skilled/commands/doctor/assets/symlink-manifest.json` | Modified | Drop the `repo-rules` extra |
 | `.skilled/commands/doctor/assets/doctor-symlink-check.yaml`, `doctor-symlink-link.yaml`, `.skilled/commands/doctor/symlink.md` | Modified | Drop it from the include lists |
 | `.github/workflows/repo-rules-corpus.yml` | Modified | Drop the root path filter |
+| `.skilled/commands/doctor/scripts/symlink-engine.cjs` | Modified | Report, remove and unlink a retired link |
+| `.skilled/commands/doctor/scripts/tests/symlink-engine.test.cjs` | Modified | Three tests for the retired entry |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -87,11 +91,12 @@ A `git grep` listed every consumer of the root path. After the edits, both symli
 
 | Check | Result |
 |-------|--------|
-| `symlink-engine.test.cjs` | PASS, 25 of 25 |
+| `symlink-engine.test.cjs` | PASS, 28 of 28 |
 | `doctor-symlink-contract.test.cjs` | PASS, 34 of 34 |
 | `check-gate-inputs.test.sh` | PASS, 61 passed, 0 failed |
 | `check-repo-rules.cjs` | PASS, 7/7 |
 | `symlink-engine.cjs check --include repo-rules` | Refused, exit 2 |
+| Dangling `repo-rules` link on a temp project | check exit 1, apply removed it, check exit 0 |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -99,5 +104,5 @@ A `git grep` listed every consumer of the root path. After the edits, both symli
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **A project linked earlier with `--include repo-rules` keeps its link.** It dangles once the source folder is gone. Remove it by hand or with `/doctor:symlink unlink`.
+1. **A retired link that still resolves only warns.** `check` names it but does not fail, and `link` leaves it until the source checkout drops the path.
 <!-- /ANCHOR:limitations -->

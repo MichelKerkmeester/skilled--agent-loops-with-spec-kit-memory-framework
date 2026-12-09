@@ -19,6 +19,9 @@
       { "name": ".env.example", "kind": "file", "project_owned": true }
     ]
   },
+  "retired": [
+    { "name": "repo-rules", "kind": "dir" }
+  ],
   "instructions": [
     { "name": "AGENTS.md", "kind": "file", "source": "AGENTS.md" },
     { "name": "CLAUDE.md", "kind": "file", "source": "AGENTS.md" }

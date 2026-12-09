@@ -248,6 +248,12 @@ function loadManifest(manifestPath = MANIFEST_PATH) {
     ...Object.values(manifest.runtimes),
     ...Object.values(manifest.extras),
   ];
+  if (manifest.retired !== undefined) {
+    if (!Array.isArray(manifest.retired)) {
+      throw new PreconditionError('manifest has an unsupported shape: ' + manifestPath);
+    }
+    groups.push(manifest.retired);
+  }
   for (const group of groups) {
     if (!Array.isArray(group) || group.some((entry) => !entry || typeof entry.name !== 'string'
       || !['dir', 'file', 'relative-link'].includes(entry.kind))) {
@@ -769,6 +775,29 @@ function buildContext(options) {
 }
 
 /**
+ * Find the links an older manifest created and this one retired. A retired entry left
+ * in a project is a link into the source checkout, and it dangles once the source drops
+ * the path, so only a link whose text points into the source counts; anything else at
+ * that path belongs to the project.
+ * @param {object} manifest
+ * @param {string} root
+ * @param {string} source
+ * @returns {Array<{name: string, link_text: string, broken: boolean}>}
+ */
+function retiredLinks(manifest, root, source) {
+  const found = [];
+  for (const entry of manifest.retired || []) {
+    const rootPath = rootPathFor(entry, root);
+    const stat = lstatOrNull(rootPath);
+    if (!stat || !stat.isSymbolicLink()) continue;
+    const linkText = fs.readlinkSync(rootPath);
+    if (!pointsIntoSource(linkText, source)) continue;
+    found.push({ name: entry.name, link_text: linkText, broken: !linkTargetExists(rootPath) });
+  }
+  return found;
+}
+
+/**
  * Return the check report for the selected entries and repository.
  * @param {object} options - Parsed options, as parseArgs returns them.
  * @returns {object} The check report: per-entry state, detected runtimes, tracked absolute links and warnings.
@@ -782,11 +811,19 @@ function inspect(options = {}) {
   for (const entry of context.selected) {
     if (entry.entry.warning) warnings.push('warning: ' + entry.entry.name + ': ' + entry.entry.warning);
   }
+  const retired = retiredLinks(context.manifest, context.root, context.source);
+  for (const link of retired) {
+    if (!link.broken) {
+      warnings.push('warning: ' + link.name + ' is a retired link that still resolves; '
+        + 'link removes it once the source checkout drops the path');
+    }
+  }
   return {
     command: 'check',
     root: context.root,
     source: context.source,
     entries,
+    retired_links: retired,
     detected_runtimes: context.detectedRuntimes,
     tracked_absolute_links: context.gitWorkTree ? trackedAbsoluteLinks(context.root) : [],
     git: context.gitWorkTree,
@@ -1004,6 +1041,12 @@ function buildPlan(options = {}) {
       : 'a real file or directory exists where a link is required');
   }
 
+  // A retired link that dangles into the source is a leftover of an older link run, so
+  // it goes the same way as any other source-pointing broken link.
+  for (const link of report.retired_links) {
+    if (link.broken) actions.push({ op: 'remove-broken', path: link.name, from: link.link_text });
+  }
+
   const warnings = [...report.warnings];
   if (options.ignore === 'none') {
     warnings.push('warning: ignore lines skipped because --ignore none was selected');
@@ -1081,6 +1124,10 @@ function renderReport(report) {
   }
   for (const link of report.tracked_absolute_links) {
     lines.push('tracked absolute link: ' + link.path + ' -> ' + link.link_text);
+  }
+  for (const link of report.retired_links || []) {
+    lines.push('retired link: ' + link.name + ' -> ' + link.link_text
+      + (link.broken ? ' (dangling; link removes it)' : ''));
   }
   for (const warning of report.warnings || []) lines.push(warning);
   return lines;
@@ -1480,6 +1527,8 @@ function isManifestTarget(manifest, source, rootRelative, target) {
     ...Object.values(manifest.runtimes).flat(),
     ...Object.values(manifest.extras).flat(),
     ...manifest.instructions,
+    // A run recorded before an entry retired still undoes the link it made.
+    ...(manifest.retired || []),
   ];
   for (const entry of topEntries) {
     if (rootRelative === entry.name) {
@@ -1817,7 +1866,8 @@ function main(argv) {
       const driftStatuses = new Set(['broken', 'foreign-link', 'source-missing']);
       const hasDrift = report.entries.some((entry) => driftStatuses.has(entry.status)
         || (entry.status === 'partial-merge' && entry.broken_links.length > 0))
-        || report.tracked_absolute_links.length > 0;
+        || report.tracked_absolute_links.length > 0
+        || report.retired_links.some((link) => link.broken);
       return hasDrift ? 1 : 0;
     }
     const plan = buildPlan({

@@ -627,6 +627,73 @@ test('setup keeps a host-relative specs alias out of the ignore list', () => {
 // 3. MISTRAL VIBE AND DSH RUNTIMES
 // ─────────────────────────────────────────────────────────────────────────────
 
+// ─────────────────────────────────────────────────────────────────────────────
+// 3. RETIRED ENTRIES
+// ─────────────────────────────────────────────────────────────────────────────
+
+// The shipped manifest retires repo-rules: an older manifest linked it at the
+// project root, and the source checkout no longer carries that folder.
+
+test('a dangling retired link is reported by check and removed by apply', () => {
+  const { source, root } = buildFixture();
+  const retired = path.join(root, 'repo-rules');
+  fs.symlinkSync(path.join(source, 'repo-rules'), retired);
+
+  const report = runRoot(source, root, 'check', ['--json']);
+  assertStatus(report, 1, 'check should exit 1 while a retired link dangles');
+  const links = JSON.parse(report.stdout).retired_links;
+  assert.deepEqual(links.map((link) => [link.name, link.broken]), [['repo-rules', true]]);
+
+  const plan = planFor(source, root);
+  assertPlanAction(plan, 'remove-broken', 'repo-rules');
+  const applied = runRoot(source, root, 'apply', ['--plan-digest', plan.digest]);
+  assertStatus(applied, 0, 'apply should remove the dangling retired link');
+  assert.equal(fs.lstatSync(retired, { throwIfNoEntry: false }), undefined);
+  assertStatus(runRoot(source, root, 'check'), 0, 'check should pass once the link is gone');
+});
+
+test('a real folder or an outside link at a retired path is left alone', () => {
+  const { source, root } = buildFixture();
+  const outside = makeTempRoot('symlink-engine-outside-');
+  const retired = path.join(root, 'repo-rules');
+
+  writeFile(path.join(retired, 'local.md'), 'project owned\n');
+  let plan = planFor(source, root);
+  assertNoPlanAction(plan, ['remove-broken'], 'repo-rules');
+  assert.deepEqual(checkReport(source, root).retired_links, []);
+  runRoot(source, root, 'apply', ['--plan-digest', plan.digest]);
+  assert.equal(fs.readFileSync(path.join(retired, 'local.md'), 'utf8'), 'project owned\n');
+
+  fs.rmSync(retired, { recursive: true });
+  const outsideTarget = path.join(outside, 'missing-rules');
+  fs.symlinkSync(outsideTarget, retired);
+  plan = planFor(source, root);
+  assertNoPlanAction(plan, ['remove-broken'], 'repo-rules');
+  runRoot(source, root, 'apply', ['--plan-digest', plan.digest]);
+  assert.equal(fs.readlinkSync(retired), outsideTarget);
+});
+
+test('a run that linked a since-retired entry still unlinks it', () => {
+  const { source, root } = buildFixture({ git: true });
+  const plan = planFor(source, root);
+  const applied = runRoot(source, root, 'apply', ['--plan-digest', plan.digest]);
+  assertStatus(applied, 0, 'apply should create a run record');
+  const runDirectory = runDirectoryFrom(applied.output);
+
+  // Stand in for a run recorded while the manifest still linked repo-rules.
+  const recordPath = path.join(runDirectory, 'manifest.json');
+  const record = JSON.parse(fs.readFileSync(recordPath, 'utf8'));
+  const target = path.join(record.source, 'repo-rules');
+  fs.mkdirSync(target, { recursive: true });
+  fs.symlinkSync(target, path.join(root, 'repo-rules'));
+  record.applied.push({ op: 'link', path: 'repo-rules', target });
+  fs.writeFileSync(recordPath, JSON.stringify(record, null, 2) + '\n');
+
+  const undone = runUnlink(source, runDirectory, '--yes');
+  assertStatus(undone, 0, 'unlink --yes should accept the retired entry');
+  assert.equal(fs.lstatSync(path.join(root, 'repo-rules'), { throwIfNoEntry: false }), undefined);
+});
+
 // Both folders are linked whole like every other runtime folder. A link that
 // names no runtime keeps only the ones the project already has, so a project
 // without the folder must not be handed one.
