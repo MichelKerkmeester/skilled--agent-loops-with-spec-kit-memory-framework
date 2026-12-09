@@ -1,0 +1,19 @@
+{
+  "specFolder": "system-deep-loop/loop-architecture/007-bounded-re-review-loops/005-review-scope-rules",
+  "description": "Phase 5: review-scope-rules",
+  "keywords": [
+    "phase",
+    "review-scope-rules"
+  ],
+  "lastUpdated": "2026-12-09T13:35:03.327Z",
+  "specId": "005",
+  "folderSlug": "review-scope-rules",
+  "parentChain": [
+    "system-deep-loop",
+    "loop-architecture",
+    "007-bounded-re-review-loops"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

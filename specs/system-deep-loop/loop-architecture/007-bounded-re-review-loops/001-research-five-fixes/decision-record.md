@@ -7,7 +7,7 @@ importance_tier: "normal"
 contextType: "implementation"
 _memory:
   continuity:
-    packet_pointer: "system-deep-loop/loop-architecture/007-bounded-re-review-loops"
+    packet_pointer: "system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes"
     last_updated_at: "2026-12-09T07:54:19.898Z"
     last_updated_by: "decision-record-writer"
     recent_action: "Recorded operator decisions"
@@ -38,6 +38,9 @@ _memory:
 | Q002 | New loop-architecture/007 (Recommended) | The fixes change how deep-loop rounds are owned, capped and reaped, which is the loop-architecture sub-track's subject, and the packet lives in this checkout because the chat-redesign worktree is removed after its merge. | None | spec.md, the packet's location |
 | Q003 | Commit locally (Recommended) | The research is finished and validated, so one local commit on `system-skilled-bots` keeps it safe, with no push. | None | implementation-summary.md |
 | Q004 | Plan after the merge | Building the five fixes is planned with `/speckit:plan` on this packet once the chat-redesign work is merged into `main`. | None | plan.md |
+| Q005 | Phases under 007 | The build stays next to the research it implements, so 007 became a phase parent with the research as child 001 and one child per fix or gap. | Q004's timing: the operator's redirect of 2026-12-09 asked for the build now | The 007 parent spec.md and its children 002 to 009 |
+| Q006 | New git worktree (Recommended) | The deep-loop changes stay apart from the unrelated system-skilled-bots branch. | None | `../spec.md` Branch row |
+| Q007 | Let it finish | Round 27 of the chat UX review keeps running in worktree 661, and nothing is done with its result until that work resumes. | None | `../spec.md` Out of Scope |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -122,6 +125,64 @@ Plan after the merge
 Answer:
 ```text
 Plan after the merge
+```
+
+### Q005
+<!-- source: claude:dd9b80e7-0193-4eba-bf8c-c3c2a07cc195:toolu_01EjD3C57K6ByVRJLmNAi4Ph:0 -->
+
+Question:
+```text
+Where should the documentation for building packet 007's fixes live? The build covers the five fixes plus the four gaps the research found (finding identity, the workflow bypass, archive retention and the dispatch preamble), so it's large enough for phases.
+```
+
+Options:
+```text
+New 008, phased (Recommended)
+Phases under 007
+Skip documentation
+```
+
+Answer:
+```text
+Phases under 007
+```
+
+### Q006
+<!-- source: claude:dd9b80e7-0193-4eba-bf8c-c3c2a07cc195:toolu_01EjD3C57K6ByVRJLmNAi4Ph:1 -->
+
+Question:
+```text
+Which git workspace should the deep-loop code go into? This checkout is on branch system-skilled-bots, which is unrelated to this work.
+```
+
+Options:
+```text
+New git worktree (Recommended)
+Current branch
+```
+
+Answer:
+```text
+New git worktree (Recommended)
+```
+
+### Q007
+<!-- source: claude:dd9b80e7-0193-4eba-bf8c-c3c2a07cc195:toolu_01EjD3C57K6ByVRJLmNAi4Ph:2 -->
+
+Question:
+```text
+Round 27 of the chat-UX review is still running in worktree 661, with one lineage reviewing and three idle. It uses the same DeepSeek capacity the build swarm will need. Stop it?
+```
+
+Options:
+```text
+Stop it now (Recommended)
+Let it finish
+```
+
+Answer:
+```text
+Let it finish
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->

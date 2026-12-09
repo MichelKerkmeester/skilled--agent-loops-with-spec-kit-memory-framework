@@ -1,0 +1,19 @@
+{
+  "specFolder": "system-deep-loop/loop-architecture/007-bounded-re-review-loops/002-blocking-goal-loop-lint",
+  "description": "Phase 2: blocking-goal-loop-lint",
+  "keywords": [
+    "phase",
+    "blocking-goal-loop-lint"
+  ],
+  "lastUpdated": "2026-12-09T13:34:59.813Z",
+  "specId": "002",
+  "folderSlug": "blocking-goal-loop-lint",
+  "parentChain": [
+    "system-deep-loop",
+    "loop-architecture",
+    "007-bounded-re-review-loops"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

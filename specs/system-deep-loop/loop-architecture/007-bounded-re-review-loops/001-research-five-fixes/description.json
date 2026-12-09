@@ -1,0 +1,29 @@
+{
+  "level": "1",
+  "specFolder": "system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes",
+  "description": "Research five proposed fixes for deep-review loops that run many rounds without converging",
+  "keywords": [
+    "research",
+    "five",
+    "proposed",
+    "deep-review",
+    "loops",
+    "run",
+    "many",
+    "rounds",
+    "without",
+    "converging"
+  ],
+  "lastUpdated": "2026-12-09T08:44:52.068Z",
+  "specId": "001",
+  "folderSlug": "research-five-fixes",
+  "parentChain": [
+    "system-deep-loop",
+    "loop-architecture",
+    "007-bounded-re-review-loops"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "09-12-26_09-44__deep-research-completed-after-5-cli-codex.md"
+  ]
+}

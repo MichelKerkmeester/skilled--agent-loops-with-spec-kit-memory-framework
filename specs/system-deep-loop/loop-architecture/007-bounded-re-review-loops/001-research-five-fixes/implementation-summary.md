@@ -7,7 +7,7 @@ importance_tier: "normal"
 contextType: "research"
 _memory:
   continuity:
-    packet_pointer: "system-deep-loop/loop-architecture/007-bounded-re-review-loops"
+    packet_pointer: "system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes"
     last_updated_at: "2026-12-09T08:44:52Z"
     last_updated_by: "generate-context"
     recent_action: "Deep research finished after 5 iterations, stop reason maxIterationsReached"
@@ -40,7 +40,7 @@ _memory:
 
 | Field | Value |
 |-------|-------|
-| **Spec Folder** | 007-bounded-re-review-loops |
+| **Spec Folder** | 001-research-five-fixes |
 | **Completed** | 2026-12-09 |
 | **Level** | 1 |
 <!-- /ANCHOR:metadata -->

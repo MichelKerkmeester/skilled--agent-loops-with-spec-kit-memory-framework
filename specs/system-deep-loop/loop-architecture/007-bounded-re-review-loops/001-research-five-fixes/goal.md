@@ -7,7 +7,7 @@ importance_tier: "important"
 contextType: "planning"
 _memory:
   continuity:
-    packet_pointer: "system-deep-loop/loop-architecture/007-bounded-re-review-loops"
+    packet_pointer: "system-deep-loop/loop-architecture/007-bounded-re-review-loops/001-research-five-fixes"
     last_updated_at: "2026-12-09T07:30:00Z"
     last_updated_by: "orchestrator"
     recent_action: "Authored the durable directive"
