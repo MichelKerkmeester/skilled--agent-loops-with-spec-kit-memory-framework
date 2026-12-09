@@ -27,7 +27,6 @@ def make_repo(root: Path) -> Path:
     rules.mkdir(parents=True)
     for name, heading in RULE_HEADINGS.items():
         (rules / name).write_text(f"---\ntitle: x\n---\n{heading}\n\nBody.\n")
-    (root / "REPO RULES.md").write_text("# REPO RULES\n\nTrigger table.\n")
     return root
 
 
@@ -102,22 +101,21 @@ def test_output_carries_no_transcript_text(tmp_path: Path) -> None:
         assert "sessions=1" in combined or '"total": 1' in combined
 
 
-def test_gate5_counts_a_write_before_and_after_the_index_read(tmp_path: Path) -> None:
+def test_a_non_exempt_write_marks_a_write_session(tmp_path: Path) -> None:
     repo = make_repo(tmp_path / "repo")
     cwd = str(repo)
     write_jsonl(tmp_path / "claude" / "s1.jsonl", [
         tool(0, "Write", {"file_path": str(repo / "specs/x/spec.md")}, cwd),
         tool(1, "Edit", {"file_path": str(repo / "src/a.py")}, cwd),
-        tool(2, "Read", {"file_path": str(repo / "REPO RULES.md")}, cwd),
-        tool(3, "Write", {"file_path": str(repo / "src/b.py")}, cwd),
+    ])
+    write_jsonl(tmp_path / "claude" / "s2.jsonl", [
+        tool(0, "Write", {"file_path": str(repo / "specs/x/plan.md")}, cwd),
     ])
 
     claude = analyze(repo, tmp_path / "claude")["claude"]
 
-    assert claude["gate5_per_write_miss"]["n"] == 2
-    assert claude["gate5_per_write_miss"]["k"] == 1
-    assert (claude["gate5_first_write_miss"]["n"], claude["gate5_first_write_miss"]["k"]) == (1, 1)
-    assert claude["sessions"]["write"] == 1
+    assert claude["sessions"] == {"write": 1, "read_only": 1, "total": 2}
+    assert not any(key.startswith("gate5") for key in claude)
 
 
 def test_channels_and_windows_are_counted_separately(tmp_path: Path) -> None:
@@ -185,6 +183,28 @@ def test_injection_counts_only_when_it_carries_the_rule_text(tmp_path: Path) -> 
         assert analyze(repo, tmp_path / f"claude{index}")["claude"]["receipts"]["inject"] == expected
 
 
+# The session-prime hook renders each card under "### <title>" inside a "## Reply
+# Rules" section, a form neither the rule heading nor the card heading matches.
+def test_the_brief_reply_rules_section_counts_as_delivery(tmp_path: Path) -> None:
+    card = "### Communication\n\n#### The rule\n\nAnswer first.\n"
+    cases = {
+        "brief section": (f"## Session Context\nx\n\n## Reply Rules\nApply these.\n\n{card}", 1),
+        "heading outside the section": (f"## Session Context\n\n{card}", 0),
+        "section without the rule line": ("## Reply Rules\n\n### Communication\n", 0),
+    }
+    for index, (text, expected) in enumerate(cases.values()):
+        repo = make_repo(tmp_path / f"repo{index}")
+        rule = repo / ".skilled" / "repo-rules" / "communication.md"
+        rule.write_text("---\ntitle: x\n---\n# Rule: Communication\n\n## The rule\n\nAnswer first.\n")
+        write_jsonl(tmp_path / f"claude{index}" / "s1.jsonl", [injection(0, text), reply(1, LONG)])
+
+        claude = analyze(repo, tmp_path / f"claude{index}")["claude"]
+
+        assert claude["receipts"]["inject"] == expected, text
+        first = claude["reply_rules_first_reply_miss"]["read_only"]
+        assert (first["n"], first["k"]) == (1, 1 - expected), text
+
+
 def test_replies_split_by_the_rule_version_live_at_their_time(tmp_path: Path) -> None:
     repo = make_repo(tmp_path / "repo")
     git_env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.com",
@@ -237,7 +257,6 @@ def test_codex_session_produces_a_codex_row(tmp_path: Path) -> None:
     assert codex["sessions"] == {"write": 1, "read_only": 0, "total": 1}
     assert codex["receipts"]["shell"] == 1
     assert codex["compaction_windows"]["total"] == 2
-    assert (codex["gate5_first_write_miss"]["n"], codex["gate5_first_write_miss"]["k"]) == (1, 1)
     table = codex["prohibitions"]["table"]["by_delivery"]
     assert (table["after"]["n"], table["before"]["n"]) == (0, 1)
 

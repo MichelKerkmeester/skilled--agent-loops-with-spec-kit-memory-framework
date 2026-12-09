@@ -160,7 +160,6 @@
     {
       "leaves": [
         "assets/repo-rule-template.md",
-        "assets/repo-rules-router-template.md",
         "references/README.md",
         "references/agents-md-integration.md",
         "references/creation-standards.md",
@@ -211,7 +210,8 @@
         "references/parent-skill/compiled-routing-architecture.md",
         "references/parent-skill/compiled-routing-lockstep-surfaces.json",
         "references/parent-skill/parent-hub-router-schema.md",
-        "references/parent-skill/parent-skills-nested-packets.md"
+        "references/parent-skill/parent-skills-nested-packets.md",
+        "references/parent-skill/skill-hub-routing.md"
       ],
       "packet": "sk-create-skill",
       "workflowMode": "sk-create-skill-parent"

@@ -12,10 +12,10 @@
 // from one that would drop a line somebody wrote. So this engine reports, per row and
 // without writing a byte, what the repository holds against the manifest.
 //
-// Four of the twelve rows are answers this engine must not invent. The delivery budget
+// Three of the twelve rows are answers this engine must not invent. The delivery budget
 // and its anchors belong to the rule-copy canary, the Cursor pointer block belongs to
-// the gate 1 sync, the router belongs to the repo-rules checker and the source
-// template's purity belongs to the manifest generator's check. Each already has
+// the gate 1 sync and the source template's purity belongs to the manifest generator's
+// check. Each already has
 // tests and an owner, so each is run as a child process and its own lines are carried
 // into the report; re-deriving any of them here would be a second opinion that drifts
 // from the first. The rest are pure classifiers over one read of the target tree.
@@ -58,15 +58,10 @@ const TAG = '[agents-md-check]';
 const REPO_ROOT = path.resolve(__dirname, '../../../..');
 const MANIFEST_PATH = path.resolve(__dirname, '../assets/agents-md-manifest.json');
 const GENERATOR = path.resolve(__dirname, 'agents-md-manifest.cjs');
-// The router checker ships beside the skill that authors rules, and the manifest links
-// it only through the router's own row, so its path is named here once.
-const REPO_RULES_CHECKER = path.resolve(
-  REPO_ROOT,
-  '.skilled/skills/sk-doc/sk-create-repo-rule/scripts/check-repo-rules.cjs',
-);
-// The checker's own tag prefix. Matching on it is what keeps this row a carrier of that
-// tool's verdict instead of a second implementation of its checks.
-const REPO_RULES_TAG = '[repo-rules-check]';
+// The router a repository carried before the rules moved into their owning skills and the
+// reply rules arrived as hook-injected cards. Nothing loads it any more, so a copy that
+// survives tells the model about a gate that no longer exists.
+const RETIRED_ROUTER = 'REPO RULES.md';
 const USAGE = 'Usage: node .skilled/commands/doctor/scripts/agents-md-check.cjs [--root <dir>] [--manifest <path>] [--source] [--json]';
 const TOOL_TIMEOUT_MS = 120000;
 
@@ -754,108 +749,21 @@ function isSymlink(target) {
   }
 }
 
-// A11. The router: present, carrying the rows the template ships, and passing its own
-// checker. The checker's summary line is carried through, never rebuilt.
-function rowRouter(context, manifest, tools) {
-  const routerPath = path.join(context.root, manifest.router_file);
+// A11. The retired router. A repository that still carries it is told to delete it, because
+// its trigger table points at rule files that have moved and at a gate AGENTS.md dropped.
+function rowRetiredRouter(context) {
+  const routerPath = path.join(context.root, RETIRED_ROUTER);
   if (!fs.existsSync(routerPath)) {
-    return row('A11', 'REPO RULES.md', FINDING, 'absent',
-      { lines: [`no ${manifest.router_file}: no repository rule can load`], entries: [{ path: manifest.router_file, present: false }] });
+    return row('A11', 'retired router', PASS, `no ${RETIRED_ROUTER}, as shipped`,
+      { entries: [{ path: RETIRED_ROUTER, present: false }] });
   }
-
-  const text = fs.readFileSync(routerPath, 'utf8');
-  const shipped = (manifest.derived && manifest.derived.repo_rules) || { trigger_rows: [], index_rows: [] };
-  const tables = [
-    { kind: 'trigger', rows: parseTableRows(text, 'TRIGGER TABLE'), shipped: shipped.trigger_rows },
-    { kind: 'index', rows: parseTableRows(text, 'INDEX'), shipped: shipped.index_rows },
-  ];
-  const lines = [];
-  const missing = tables.flatMap((table) => missingRows(table.shipped, table.rows, table.kind));
-  for (const entry of missing) lines.push(`missing ${entry.kind} row for ${entry.rule}`);
-  for (const table of tables) {
-    for (const entry of table.rows) {
-      if (!entry.malformed) continue;
-      lines.push(`malformed ${table.kind} row at line ${entry.line}: ${entry.cells.length} cells where the header has ${entry.width}`);
-    }
-  }
-
-  if (typeof tools.repoRules !== 'string' || !fs.existsSync(tools.repoRules)) {
-    return row('A11', 'REPO RULES.md', UNKNOWN, 'present; the repo-rules checker is not installed',
-      { lines: [...lines, `the checker is not installed at ${tools.repoRules || '(no path)'}`] });
-  }
-
-  const run = spawnSync(process.execPath, [tools.repoRules, '--root', context.root], {
-    encoding: 'utf8',
-    timeout: TOOL_TIMEOUT_MS,
+  return row('A11', 'retired router', FINDING, `${RETIRED_ROUTER} is still present`, {
+    lines: [
+      `${RETIRED_ROUTER} routes to a gate AGENTS.md no longer has: delete it`,
+      'action rules now load from the skill that owns the action, and the reply rules arrive as session-brief cards',
+    ],
+    entries: [{ path: RETIRED_ROUTER, present: true }],
   });
-  const output = `${run.stdout || ''}\n${run.stderr || ''}`.split('\n').map((line) => line.trim()).filter((line) => line !== '');
-  const summary = output.find((line) => line.includes(REPO_RULES_TAG) && line.includes('RESULT:'));
-
-  if (run.status === 2 || !summary) {
-    return row('A11', 'REPO RULES.md', UNKNOWN, 'the repo-rules checker could not run',
-      { lines: [...lines, ...output.filter((line) => line.includes(REPO_RULES_TAG))] });
-  }
-  // A malformed row makes this a finding with nothing missing, so the detail has to
-  // carry that count or it reads as a finding with no cause.
-  const malformedCount = lines.length - missing.length;
-  const counts = malformedCount === 0
-    ? `${missing.length} shipped row(s) missing`
-    : `${missing.length} shipped row(s) missing, ${malformedCount} malformed row(s)`;
-  if (run.status !== 0) {
-    return row('A11', 'REPO RULES.md', FINDING, `${counts}; the checker fails`,
-      { lines: [...lines, summary] });
-  }
-  return row('A11', 'REPO RULES.md', lines.length === 0 ? PASS : FINDING,
-    `${counts}; ${summary}`, { lines: [...lines, summary] });
-}
-
-// The router's own table, read the same way the manifest's rows were derived. Comparing
-// shipped rows to the file is the only way to say which of them a consumer dropped, and a
-// row of another width is kept so the report can name the defect instead of the rule it
-// would otherwise read as missing.
-function parseTableRows(text, anchor) {
-  const lines = text.split('\n');
-  const start = lines.findIndex((line) => line.startsWith('#') && line.includes(anchor));
-  if (start === -1) return [];
-
-  const rows = [];
-  let width = 0;
-  for (let index = start + 1; index < lines.length; index += 1) {
-    const line = lines[index].trim();
-    if (line.startsWith('#')) break;
-    if (!line.startsWith('|')) {
-      if (rows.length > 0 && line === '') break;
-      continue;
-    }
-    const cells = line.replace(/^\|/u, '').replace(/\|$/u, '').split('|').map((cell) => cell.trim());
-    if (cells.every((cell) => /^:?-+:?$/u.test(cell) || cell === '')) continue;
-    if (width === 0) {
-      width = cells.length;
-      continue;
-    }
-    rows.push({ cells, line: index + 1, width, malformed: cells.length !== width });
-  }
-  return rows;
-}
-
-function rulePathOf(cells) {
-  for (const cell of cells) {
-    const linked = /\(([^)]+\.md)\)/u.exec(cell);
-    if (linked) return linked[1];
-    const bare = /`([^`]+\.md)`/u.exec(cell);
-    if (bare) return bare[1];
-  }
-  return null;
-}
-
-function missingRows(shipped, present, kind) {
-  const found = new Set(present.map((entry) => rulePathOf(entry.cells) || entry.cells.join(' | ')));
-  const missing = [];
-  for (const cells of shipped) {
-    const rule = rulePathOf(cells) || cells.join(' | ');
-    if (!found.has(rule)) missing.push({ kind, rule });
-  }
-  return missing;
 }
 
 // A12. The source repository's own two promises: its block stays empty, and its derived
@@ -904,7 +812,6 @@ function defaultTools(manifest) {
   return {
     canary: canaryPin ? path.join(REPO_ROOT, canaryPin.consumer) : null,
     pointerSync: pointerPin ? path.join(REPO_ROOT, pointerPin.consumer) : null,
-    repoRules: REPO_RULES_CHECKER,
     generator: GENERATOR,
   };
 }
@@ -944,7 +851,7 @@ function buildReport(input = {}) {
     rowUnmarked(context, manifest),
     rowUnmarkedEdits(context, manifest),
     rowRuntimeCopies(context, manifest, tools),
-    rowRouter(context, manifest, tools),
+    rowRetiredRouter(context),
     rowTemplatePurity(context, manifest, tools, { source: Boolean(input.source), manifest: manifestPath }),
   ];
 

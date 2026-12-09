@@ -22,9 +22,14 @@ const path = require('node:path');
 // ─────────────────────────────────────────────────────────────────────────────
 
 const TAG = '[rule-cards]';
-const ROUTER_FILE = 'REPO RULES.md';
-// The same probe order the corpus checker uses, so both tools agree on which
-// rules directory a checkout has.
+// The file whose reply-rule gate applies these rules. It marks the repository root
+// on an implicit walk, because `.skilled/` itself holds a `repo-rules/` folder and a
+// probe for the rules directory alone would stop one level short of the root.
+const ROOT_MARKER = 'AGENTS.md';
+// A repository that keeps its toolchain under a source root keeps the rules inside
+// it, and one that does not keeps them at the repository root. The first candidate
+// that exists as a directory is the one a run reads, and the corpus checker reuses
+// this probe, so both tools agree on which rules directory a checkout has.
 const RULES_DIR_CANDIDATES = ['.skilled/repo-rules', 'repo-rules'];
 // Cards live one level below the rules, so a card is never itself discovered as
 // a rule: rule discovery reads only the `*.md` entries of the rules directory.
@@ -67,18 +72,43 @@ function resolveRulesDir(root) {
   return null;
 }
 
-// Walk up from the start directory to the first one holding both the router and
-// a rules directory, so the command works from anywhere in the tree.
+// Walk up from the start directory to the first one holding both AGENTS.md and a
+// rules directory, so the command works from anywhere in the tree.
 function findRepoRoot(startDir) {
   let current = path.resolve(startDir);
   for (;;) {
-    const hasRouter = fs.existsSync(path.join(current, ROUTER_FILE));
+    const hasMarker = fs.existsSync(path.join(current, ROOT_MARKER));
     const rulesDir = resolveRulesDir(current);
-    if (hasRouter && rulesDir !== null) return { root: current, rulesDir };
+    if (hasMarker && rulesDir !== null) return { root: current, rulesDir };
     const parent = path.dirname(current);
     if (parent === current) return null;
     current = parent;
   }
+}
+
+/**
+ * Locate the root and its rules directory. An explicit root must itself hold a
+ * rules directory and needs no AGENTS.md, so a test fixture or an experiment arm
+ * is read as it stands. Without one, the walk starts at the start directory.
+ *
+ * @param {string|null} rootArg - The `--root` value, already resolved, or null.
+ * @param {string} startDir - Where an implicit walk begins.
+ * @returns {{root: string, rulesDir: string}|null} The located tree, or null.
+ */
+function locateRules(rootArg, startDir) {
+  if (rootArg !== null) {
+    const rulesDir = resolveRulesDir(rootArg);
+    return rulesDir === null ? null : { root: rootArg, rulesDir };
+  }
+  return findRepoRoot(startDir);
+}
+
+// The one error line both tools print when no rules directory is found.
+function notFoundMessage(rootArg, startDir) {
+  const dirs = RULES_DIR_CANDIDATES.join(' or ');
+  return rootArg !== null
+    ? `no ${dirs} directory found at ${rootArg}`
+    : `no ${ROOT_MARKER} with a ${dirs} directory found at or above ${startDir}`;
 }
 
 function frontmatterEnd(lines) {
@@ -137,7 +167,7 @@ function listCards(cardsDirAbs) {
  * Render the card for one rule. Pure: the same name and content always give the
  * same string, which is what lets the checker compare by regeneration.
  *
- * @param {string} ruleFile - The rule's file name, such as `blast-radius.md`.
+ * @param {string} ruleFile - The rule's file name, such as `communication.md`.
  * @param {string} content - The rule file's full text.
  * @returns {string} The card text, ending in exactly one newline.
  */
@@ -240,9 +270,9 @@ function main() {
     return 2;
   }
   const rootArg = parseRootArg(argv);
-  const located = findRepoRoot(rootArg || __dirname);
-  if (located === null || (rootArg !== null && located.root !== rootArg)) {
-    console.error(`${TAG} ERROR: no ${ROUTER_FILE} with a ${RULES_DIR_CANDIDATES.join(' or ')} directory found at ${rootArg || `or above ${__dirname}`}`);
+  const located = locateRules(rootArg, __dirname);
+  if (located === null) {
+    console.error(`${TAG} ERROR: ${notFoundMessage(rootArg, __dirname)}`);
     return 2;
   }
   const rulesDirAbs = path.join(located.root, located.rulesDir);
@@ -263,7 +293,7 @@ function main() {
 // 5. EXPORTS
 // ─────────────────────────────────────────────────────────────────────────────
 
-module.exports = { renderCard, expectedCards, cardDrift, CARDS_DIR };
+module.exports = { renderCard, expectedCards, cardDrift, locateRules, notFoundMessage, CARDS_DIR };
 
 if (require.main === module) {
   try {

@@ -29,7 +29,7 @@ version: 1.5.0.0
 
 # Rule: Communication
 
-> Routed from [`REPO RULES.md`](../../REPO%20RULES.md). Load before writing any substantive reply.
+> Applied by Gate 6 in [`AGENTS.md`](../../AGENTS.md) through its card in the session brief. Fires before writing any substantive reply.
 > Expands `AGENTS.md`, never overrides it. Where they appear to disagree, `AGENTS.md` wins and this file is wrong. Say so.
 
 ## Fires when
@@ -219,7 +219,7 @@ The failure this prevents: the same explanation repeats, or the plain rewrite ch
 
 ## 10. WHAT THIS RULE IS NOT
 
-- **Not a constraint on rigor.** Nothing here softens a claim, a caveat, or a verification standard owned by [`evidence-and-proof.md`](evidence-and-proof.md) or [`uncertainty-and-honesty.md`](uncertainty-and-honesty.md).
+- **Not a constraint on rigor.** Nothing here softens a claim, a caveat, or a verification standard owned by [`evidence-and-proof.md`](../skills/sk-code/shared/references/universal/evidence-and-proof.md) or [`uncertainty-and-honesty.md`](uncertainty-and-honesty.md).
 - **Not a voice to perform.** When honoring a rule here would weaken the answer, keep the answer.
 - **Not a license to omit.** "Match length to the question" is about the reader's need,
   never about leaving out what they have to know.

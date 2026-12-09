@@ -146,7 +146,7 @@ Reviewers look for code that follows the patterns around it and changes that com
 
 ### Working With An AI Runtime
 
-[AGENTS.md](AGENTS.md) binds every AI session in this repository. A session that changes files records the work in a spec folder, and it loads the [repository rules](REPO%20RULES.md) before its first write.
+[AGENTS.md](AGENTS.md) binds every AI session in this repository. A session that changes files records the work in a spec folder. Each skill carries the rules for the actions it owns, and the session brief carries the reply rules from [`.skilled/repo-rules/`](.skilled/repo-rules/).
 
 &nbsp;
 

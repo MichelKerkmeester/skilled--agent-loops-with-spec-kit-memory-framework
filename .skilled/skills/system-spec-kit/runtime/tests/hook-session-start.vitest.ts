@@ -379,6 +379,75 @@ describe('session-prime hook', () => {
     });
   });
 
+  describe('reply-rule cards', () => {
+    let root: string;
+
+    beforeEach(() => {
+      root = mkdtempSync(join(tmpdir(), 'reply-cards-'));
+    });
+
+    afterEach(() => {
+      rmSync(root, { recursive: true, force: true });
+    });
+
+    function writeCard(name: string, title: string): void {
+      const dir = join(root, '.skilled', 'repo-rules', 'cards');
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(join(dir, name), [
+        `# Card: ${title}`,
+        '',
+        `> Full rule: [\`${name}\`](../${name}). Open it when this card does not settle the question.`,
+        '',
+        '## The rule',
+        '',
+        `**${title} rule text.**`,
+        '',
+      ].join('\n'));
+    }
+
+    it('appends every card to the startup brief with root-relative links', async () => {
+      writeCard('communication.md', 'Communication');
+      writeCard('communication-handoff.md', 'Communication handoff');
+      let output = '';
+      await runSessionStartHook({ source: 'startup', session_id: testSessionId }, async (text) => { output = text; }, root);
+
+      expect(output.startsWith('## Session Context\n')).toBe(true);
+      const section = output.slice(output.indexOf('## Reply Rules\n'));
+      expect(section).toContain('### Communication handoff\n');
+      expect(section).toContain('#### The rule');
+      expect(section).toContain('](.skilled/repo-rules/communication.md)');
+      expect(section.indexOf('### Communication handoff')).toBeLessThan(section.indexOf('### Communication\n'));
+    });
+
+    it('adds nothing when the project ships no cards', async () => {
+      let output = '';
+      await runSessionStartHook({ source: 'startup', session_id: testSessionId }, async (text) => { output = text; }, root);
+
+      expect(output).toContain('## Session Context');
+      expect(output).not.toContain('## Reply Rules');
+    });
+
+    it('keeps the cards whole when the compact brief is truncated', async () => {
+      writeCard('communication.md', 'Communication');
+      const now = new Date().toISOString();
+      const payload = `## Active Files\n${'- /long/path.ts\n'.repeat(2000)}`;
+      saveState(testSessionId, {
+        claudeSessionId: testSessionId,
+        speckitSessionId: null,
+        lastSpecFolder: null,
+        sessionSummary: null,
+        pendingCompactPrime: { payload, cachedAt: now, payloadContract: testPayloadContract(payload) },
+        producerMetadata: null,
+        metrics: { estimatedPromptTokens: 0, estimatedCompletionTokens: 0, lastTranscriptOffset: 0 },
+      } as HookState);
+      let output = '';
+      await runSessionStartHook({ source: 'compact', session_id: testSessionId }, async (text) => { output = text; }, root);
+
+      expect(output).toContain('[...truncated to fit token budget]');
+      expect(output.endsWith('**Communication rule text.**')).toBe(true);
+    });
+  });
+
   describe('output formatting', () => {
     it('formats startup sections within budget', () => {
       const output = formatHookOutput([

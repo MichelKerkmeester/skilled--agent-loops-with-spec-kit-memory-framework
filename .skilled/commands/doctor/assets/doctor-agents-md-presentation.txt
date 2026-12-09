@@ -9,7 +9,7 @@ Every argument failure happens before any workflow YAML loads, prints the wordin
 | Situation | Wording |
 |-----------|---------|
 | The first token is not a target | `Unknown target: [target]` then `/doctor:agents-md runs check. Try: /doctor:agents-md menu` then `STATUS=FAIL ERROR="unknown_target"` |
-| A flag none of the three targets accepts | `Unknown argument: [argument]` then `check accepts --json and --root <dir>; embed accepts --dry-run, --root <dir>, --plan-digest <digest>, --keep-claude-md, --remove-claude-md and --create-router; restore accepts --run <dir>, --yes and --dry-run.` then `STATUS=FAIL ERROR="unknown_argument"` |
+| A flag none of the three targets accepts | `Unknown argument: [argument]` then `check accepts --json and --root <dir>; embed accepts --dry-run, --root <dir>, --plan-digest <digest>, --keep-claude-md and --remove-claude-md; restore accepts --run <dir>, --yes and --dry-run.` then `STATUS=FAIL ERROR="unknown_argument"` |
 | A flag another target owns | `Argument '[argument]' is not valid for target '[target]'. Did you mean /doctor:agents-md [suggested-target] [argument]?` then `STATUS=FAIL ERROR="cross_target_flag"` |
 | A value flag given without its value, such as `--plan-digest` or `--root` at the end of the line | `Missing value: [argument] needs [a directory for --root, the digest the plan printed for --plan-digest, the backup directory one apply printed for --run]` then `Try: [the accepted invocation for the bound target]` then `STATUS=FAIL ERROR="missing_argument"` |
 | A target bound with a second positional (`check foo`, `embed foo`, `restore foo`) | `Only one target may be bound.` then `Try: /doctor:agents-md check [--json] [--root <dir>] for check, /doctor:agents-md embed [--dry-run] for embed, /doctor:agents-md restore --run=<dir> for restore` then `STATUS=FAIL ERROR="too_many_arguments"` |
@@ -68,7 +68,7 @@ A12 [PASS|FINDING|UNKNOWN|INFO]  template purity: [detail]
 STATUS=[OK|FINDINGS|UNKNOWN]
 ```
 
-The twelve rows are A1 install state, A2 sections present, A3 order and numbering, A4 section currency, A5 pins, A6 delivery budget, A7 repo-local block, A8 unmarked repo-unique content, A9 unmarked local edits, A10 runtime copies, A11 REPO RULES.md and A12 template purity. Read A1 first: it says which state the repository is in, and every other row is a detail of that state. A8 and A9 are the two rows that name a line somebody wrote, so quote them in full.
+The twelve rows are A1 install state, A2 sections present, A3 order and numbering, A4 section currency, A5 pins, A6 delivery budget, A7 repo-local block, A8 unmarked repo-unique content, A9 unmarked local edits, A10 runtime copies, A11 retired router and A12 template purity. Read A1 first: it says which state the repository is in, and every other row is a detail of that state. A8 and A9 are the two rows that name a line somebody wrote, so quote them in full.
 
 With `--json` print the engine's JSON and nothing else: no table, no summary, no next-step line. The JSON carries the state, the twelve rows with their own status and detail, and the finding and unknown counts.
 
@@ -115,7 +115,7 @@ Next: run the plan, which writes nothing
 
 ### The Plan The Operator Approves
 
-The plan section quotes the engine's own lines: its `[agents-md-embed] plan for <root> (state: <state>)` line, one `target <path>: <create|replace|remove|unchanged|absent>` line per path, its `note:` lines, a `diff` per path it would write, the new block between its `block:` and `block-end:` markers, the `budget:` line, each `finding:` line, the `preservation:` line, the `backup:` folder, its `backup-fallback:` line when one prints, the `undo:` command and the `plan-digest:` line. `absent` means the path is not there, so nothing is written to it and the note beside it says why it stays absent.
+The plan section quotes the engine's own lines: its `[agents-md-embed] plan for <root> (state: <state>)` line, one `target <path>: <create|replace|remove|unchanged>` line per path, its `note:` lines, a `diff` per path it would write, the new block between its `block:` and `block-end:` markers, the `budget:` line, each `finding:` line, the `preservation:` line, the `backup:` folder, its `backup-fallback:` line when one prints, the `undo:` command and the `plan-digest:` line.
 
 ```text
 AGENTS INSTRUCTION EMBED PLAN
@@ -145,7 +145,7 @@ With `--dry-run`, follow the plan and the digest with `Dry run: nothing was writ
 
 ### The Embed Question
 
-`Embed these files now? [yes/no]` covers the whole write: every path the plan names, the router rows it would add, the backup folder and the digest. Any answer other than yes counts as no: print the cancelled result and write nothing.
+`Embed these files now? [yes/no]` covers the whole write: every path the plan names, the backup folder and the digest. Any answer other than yes counts as no: print the cancelled result and write nothing.
 
 ## 5. Restore Plan and Approval
 
@@ -181,7 +181,6 @@ Target: embed
 Root: [the repository]
 Files changed: [each path the apply printed as wrote or removed]
 Pointer sync: [the engine's pointer-sync line]
-Router: [the engine's repo-rules line, or none when no router was written]
 Backup: [the engine's backup line]
 Re-read: [the check engine's result line and any row that still reports FINDING]
 Preservation: [the engine's preservation line]
@@ -265,8 +264,7 @@ A check that exits 2 prints its message and ends `STATUS=ERROR ERROR="[message]"
 | `A1` reports `stale`, `forked` or `foreign` | `/doctor:agents-md embed` shows what the run would compose and what it would carry before anything is written |
 | `A8` or `A9` reports content | The lines are the repository's own. An embed carries them into the block. A line that must stay routed belongs in a rule file authored through the create-repo-rule route |
 | `A6` reports a budget finding | The composed document is past the byte ceiling a truncating runtime stops at. Every carried line is still kept, and the finding is the operator's to resolve |
-| `A11` reports missing router rows | `/doctor:agents-md embed` adds the shipped rows that are missing and touches no other row |
-| `A11` reports a malformed router row | `/doctor:agents-md embed` adds missing rows only and never rewrites one, so fix the row in `REPO RULES.md` by hand until its cell count matches the header, then run the check again |
+| `A11` reports that `REPO RULES.md` is still present | Delete it by hand. Nothing loads it any more: action rules travel with the skill that owns the action and the reply rules arrive as session-brief cards. `/doctor:agents-md embed` never writes or removes it |
 | `A10` reports a runtime copy out of sync, or the apply's `pointer-sync:` line reported a nonzero exit | The generator rewrites an existing `.cursor/rules/skill-routing.md` and never creates a missing one, so a missing file stays missing however often the embed reruns. `/doctor:runtime-mirrors` lists the generated runtime mirrors that drift, each with the write form of the checker that owns it; the pointer block is not one of the files that route checks, so a `missing` line on it means the file has to exist first. Create `.cursor/rules/skill-routing.md`, run `node .skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/sync-gate1-pointers.cjs --root <root>`, then rerun `/doctor:agents-md check` and read `A10` again |
 | The embed question was answered no | Nothing was written. Rerun `/doctor:agents-md embed` when the plan is acceptable |
 | The apply reports a digest that does not match | The tree changed after the plan. Rerun `/doctor:agents-md embed` so the plan and the digest describe the tree in front of you |
@@ -282,9 +280,8 @@ A check that exits 2 prints its message and ends `STATUS=ERROR ERROR="[message]"
 |-----------|-------------------|--------|
 | A check row still reports `FINDING` after an embed | `/doctor:agents-md check` | The write is complete, and the remaining row is a different requirement |
 | The composed document is past the byte ceiling | `/doctor:agents-md check` | A6 names the ceiling and what the run kept anyway |
-| The repository has no `REPO RULES.md` | `/doctor:agents-md embed --create-router` | The router is created from the shipped rows and the checker runs after it |
 | The apply's `pointer-sync:` line reported a nonzero exit | `/doctor:runtime-mirrors` | It lists each generated runtime mirror that drifts with the write form of its checker, and `A10` names the copy that is still unverified |
-| A rule belongs in a routed file rather than the always-on block | `/create:repo-rule` | Action-triggered rules belong in a rule file that `REPO RULES.md` routes, not in a document every agent loads |
+| A rule governs one action rather than every turn | `/create:sk-skill` | An action rule belongs in the references of the skill that owns the action, not in a document every agent loads |
 | A release unit or a `.skilled/**` path needs changing | `/doctor:update` | This command owns the root instruction files, and the release tree belongs to the updater |
 
 End interactive presentations with: `What would you like to do next?`

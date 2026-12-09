@@ -380,17 +380,17 @@
   {
     "command": "/create:repo-rule",
     "ownerMode": "sk-create-repo-rule",
-    "description": "Create, revise or retire a repo rule under repo-rules/, wired into REPO RULES.md. :auto/:confirm.",
+    "description": "Create, revise or retire a reply rule under repo-rules/ and rebuild its card. :auto/:confirm.",
     "argumentHint": "<what the rule should bind> [create|revise|retire] [--rule <name>] [:auto|:confirm]",
     "mutating": "mutates",
-    "gate3_location": "a rule file under repo-rules/, wired into that repository's REPO RULES.md",
+    "gate3_location": "a reply rule file under repo-rules/ and its generated card under repo-rules/cards/",
     "userIntent": {
-      "job": "I want a repo-local rule that binds before an action, or I want to change or remove one.",
+      "job": "I want a repo-local reply rule every session carries, or I want to change or remove one.",
       "ownedSignals": [
         "create a repo rule",
         "add a project rule",
         "retire a repo rule",
-        "wire a rule into REPO RULES.md"
+        "rebuild the rule cards"
       ]
     },
     "choreography": [

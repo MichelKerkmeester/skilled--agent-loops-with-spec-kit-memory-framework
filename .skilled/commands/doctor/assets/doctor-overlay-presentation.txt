@@ -289,7 +289,7 @@ Three keys in `overlay-manifest.json` belong to the vendoring project. All three
 |-----|-------|--------------|
 | `strictWrites` | `true` or `false`, off when absent | When on, the engine's `--guard` also refuses a write under a vendored root that no overlay owns, so the `overlay-guard` hook stops it before it is written. A new file is refused with the overlay path to create, and an edit to an upstream file with its `--adopt` command. `overlay-engine.cjs pre-commit` then refuses a staged change of the same kind, for a project to call from its own commit hook |
 | `generated` | A list of globs, where `*` stays inside one path segment and `**` crosses segments | Paths a project's generators write, such as runtime mirrors and hook settings. The guard, `--adopt` and `pre-commit` leave them alone |
-| `repin.rootFiles` | A list of root files the project carries from upstream, such as `REPO RULES.md` | A re-pin never copies a root file. Each listed file that upstream changed gets its own `root-file` line in the re-pin report, and `--adopt` and the strict guard treat it as a vendored path |
+| `repin.rootFiles` | A list of root files the project carries from upstream, such as `CONTRIBUTING.md` | A re-pin never copies a root file. Each listed file that upstream changed gets its own `root-file` line in the re-pin report, and `--adopt` and the strict guard treat it as a vendored path |
 
 `pre-commit` skips its check while the staged manifest moves the pin, because that commit is a re-pin and the re-pin ran its own drift scan. A staged file that equals upstream's bytes at the pin passes. Skilled's own repository vendors nothing and has no manifest, so none of this runs there.
 

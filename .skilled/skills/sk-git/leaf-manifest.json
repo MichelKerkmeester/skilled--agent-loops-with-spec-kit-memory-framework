@@ -58,6 +58,7 @@
         "manual-testing-playbook/worktree-setup/current-branch-no-worktree.md",
         "manual-testing-playbook/worktree-setup/fresh-feature-isolated-worktree.md",
         "manual-testing-playbook/worktree-setup/stay-on-main-no-feature-branches.md",
+        "references/blast-radius.md",
         "references/commit-workflows.md",
         "references/continuous-integration.md",
         "references/finish-workflows.md",

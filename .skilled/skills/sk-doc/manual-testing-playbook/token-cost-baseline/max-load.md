@@ -115,7 +115,6 @@ expected_resources:
   - sk-create-frontmatter/references/README.md
   - sk-create-frontmatter/references/frontmatter-versioning.md
   - sk-create-repo-rule/assets/repo-rule-template.md
-  - sk-create-repo-rule/assets/repo-rules-router-template.md
   - sk-create-repo-rule/references/README.md
   - sk-create-repo-rule/references/agents-md-integration.md
   - sk-create-repo-rule/references/creation-standards.md
@@ -298,8 +297,6 @@ expected_leaf_resources:
     leaf_resource_id: references/readme/writing-patterns.md
   - workflow_mode: sk-create-repo-rule
     leaf_resource_id: assets/repo-rule-template.md
-  - workflow_mode: sk-create-repo-rule
-    leaf_resource_id: assets/repo-rules-router-template.md
   - workflow_mode: sk-create-repo-rule
     leaf_resource_id: references/README.md
   - workflow_mode: sk-create-repo-rule

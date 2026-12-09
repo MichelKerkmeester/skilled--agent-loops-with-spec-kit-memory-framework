@@ -12,7 +12,7 @@ Indicators:
 - Invoked with @markdown prefix
 - Template-first workflow capabilities are available
 - Repo-rule decision-test behavior is available
-- REPO RULES.md router wiring behavior is available
+- Rule card rebuild behavior is available
 
 If all indicators are present:
 - create_agent_verified = true
@@ -28,9 +28,9 @@ Hard-block message:
 ```text
 BLOCKED: /create:repo-rule requires the @markdown agent.
 
-This command authors a rule file, edits REPO RULES.md, and adds a pointer to the
-always-loaded document. Run it as @markdown so the template-first workflow and
-the decision tests are in force.
+This command authors a reply rule file, rebuilds its card, and names the rule in
+Gate 6 of the always-loaded document. Run it as @markdown so the template-first
+workflow and the decision tests are in force.
 
 Re-invoke as: @markdown /create:repo-rule <what the rule should bind>
 ```
@@ -69,12 +69,12 @@ Default resolution table:
 | `execution_mode` | Yes | `:auto`, `:confirm`, or marker | `AUTONOMOUS` under `:auto` | No |
 
 Retire never runs unattended on an inferred operation. It deletes a rule file and
-strips two router rows, so it runs autonomously only when the operator wrote the
-`retire` operation and `:auto` together.
+its card and edits AGENTS.md, so it runs autonomously only when the operator wrote
+the `retire` operation and `:auto` together.
 
 ## 4. DECISION-TEST REPORT
 
-  Ran 4 tests: always-loaded · scope boundary · four-part refusal · restraint
+  Ran 4 tests: reply scope · scope boundary · four-part refusal · restraint
 
   PASSED  -> proceeding to author
   REFUSED -> failed: {test}
@@ -101,16 +101,16 @@ strips two router rows, so it runs autonomously only when the operator wrote the
 ## 7. SUCCESS OUTPUT
 
   Rule written : {rules_dir}{name}.md   ({lines} lines, {band})
-  Wired        : trigger row · index row · pointer in AGENTS.md {section}
-  Verified     : frontmatter parses · dividers={n} sections={n} · links {n}/{n}
+  Carded       : cards/{name}.md rebuilt · named in AGENTS.md Gate 6 · pointers {sections}
+  Verified     : check-repo-rules.cjs RESULT: PASSED ({n}/{n} checks) · card sync
                  no trigger-phrase collisions
 
   STATUS=OK PATH={rules_dir}{name}.md
 
 ## 8. RETIRE OUTPUT
 
-  Removed      : pointer -> index row -> trigger row -> file
-  Router now   : {files} files · {trigger} trigger rows · {index} index rows
+  Removed      : Gate 6 name and pointers -> file -> card (rebuild deleted it)
+  Rules now    : {files} files · {cards} cards
   Reason recorded: {reason}
 
   STATUS=OK ACTION=retired
@@ -134,5 +134,5 @@ strips two router rows, so it runs autonomously only when the operator wrote the
 
 ## 11. NEXT STEPS
 
-  Review the rule, then commit. The rule loads on its trigger from the next
-  session; nothing reloads it in this one.
+  Review the rule and its card, then commit them together. The card reaches
+  sessions from the next session brief; nothing reloads it in this one.

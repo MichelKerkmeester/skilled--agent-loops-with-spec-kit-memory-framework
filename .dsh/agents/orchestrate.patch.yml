@@ -583,4 +583,4 @@
       - `.skilled/agents/deep-review.md` — the LEAF for `/deep:review` iterative code-audit passes.
       - `.skilled/skills/cli-external-orchestration/SKILL.md`: the hub that routes the eight external CLI executor modes and owns their invariants (§5 Rule 7).
       - `.skilled/skills/cli-classifier/SKILL.md` — the hub whose `cli-jev` mode carries the `cli-jev` transport, the judgment-only mode that runs nothing (§5 Rule 7).
-      - `.skilled/repo-rules/delegation-and-orchestration.md` — the orchestrating posture: what a brief must carry, and why a delegate's return is unverified.
+      - `.skilled/skills/cli-external-orchestration/shared/references/delegation-and-orchestration.md` — the orchestrating posture: what a brief must carry, and why a delegate's return is unverified.

@@ -12,7 +12,7 @@ trigger_phrases:
   - "coverage and exclusion policy"
 importance_tier: important
 contextType: implementation
-version: 1.0.10.0
+version: 1.0.11.0
 ---
 
 # Ripgrep Retrieval Conventions
@@ -306,7 +306,7 @@ The lookup applies its own two limits to the prompt, not to declared phrases: a 
 | `.skilled/changelog/skilled` | Yes | Yes (subset of `.skilled`) | The framework release notes live here, one entry per Skilled release, and each carries `trigger_phrases` that name its version. They answered Gate 1 from under `.skilled/skills` until they moved, so without this root a lookup such as "v4.0.0.0 release notes" lost its target. Only this folder joins: the rest of `.skilled/changelog` is symlinks onto skill folders, which the walker does not follow |
 | Rest of `.skilled` (`commands`, `agents`, `bin`, `rules`, …) | No | Yes | Deliberate divergence. Every trigger-index root becomes part of a committed, size-tracked, fail-closed-on-malformed generated artifact that every Gate 1 lookup parses cold; the ripgrep lane carries no such artifact, so widening its reach costs nothing. The trigger index stays scoped to the `trigger_phrases`-governed corpus |
 | Repository-root `README.md` | No | No | Decided against for both lanes. It is public-facing project marketing content with no `trigger_phrases` convention, not spec or skill documentation |
-| `.skilled/repo-rules` | No | No as a root; reached under `.skilled` | Decided against. The rule documents carry the same frontmatter as spec docs, but they are loaded at Gate 5 through the trigger table in `REPO RULES.md`, not retrieved at Gate 1; indexing them would surface a rule as a context candidate. Their `trigger_phrases` are still the ripgrep find surface, since the recipes search `.skilled` and a phrase often holds wording the rule body lacks, and they feed `sk-create-repo-rule`'s collision check |
+| `.skilled/repo-rules` | No | No as a root; reached under `.skilled` | Decided against. The rule documents carry the same frontmatter as spec docs, but they are applied at Gate 6 through the cards the session brief carries, not retrieved at Gate 1; indexing them would surface a rule as a context candidate. Their `trigger_phrases` are still the ripgrep find surface, since the recipes search `.skilled` and a phrase often holds wording the rule body lacks, and they feed `sk-create-repo-rule`'s collision check |
 | The five runtime mirrors (`.claude`, `.codex`, `.cursor`, `.devin`, `.pi`) | No | No | Decided against for both lanes. Most of their content is symlinks onto documents already indexed under `.skilled`; the handful of unique files (`SYNC.md`, `AGENTS.md`, `PLUGINS.md`) document CLI-specific sync mechanics rather than retrieval content, and walking the mirrors would mostly add duplicate-skip noise |
 
 ### Exclusion coverage

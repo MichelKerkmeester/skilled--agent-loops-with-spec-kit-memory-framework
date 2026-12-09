@@ -64,12 +64,9 @@ const TAG = '[agents-md-embed]';
 const REPO_ROOT = path.resolve(__dirname, '../../../..');
 const MANIFEST_PATH = path.resolve(__dirname, '../assets/agents-md-manifest.json');
 
-// The two tools this engine calls instead of reimplementing: the pointer block belongs to
-// its generator, and the router verdict belongs to the checker that ships with the skill
-// authoring rules.
+// The tool this engine calls instead of reimplementing: the pointer block belongs to its
+// generator.
 const POINTER_SYNC = path.join(REPO_ROOT, '.skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/sync-gate1-pointers.cjs');
-const REPO_RULES_CHECKER = path.join(REPO_ROOT, '.skilled/skills/sk-doc/sk-create-repo-rule/scripts/check-repo-rules.cjs');
-const REPO_RULES_TAG = '[repo-rules-check]';
 const TOOL_TIMEOUT_MS = 120000;
 
 const BACKUP_DIR = path.join('.skilled', 'output', 'doctor-agents-md');
@@ -95,6 +92,8 @@ const ALLOWLIST = [
   '.codex/AGENTS.md',
   '.cursor/rules/repo-local.md',
   '.cursor/rules/skill-routing.md',
+  // No composition writes the retired router any more. It stays on the list so a restore
+  // can still put back a run recorded while embed managed that file.
   'REPO RULES.md',
 ];
 
@@ -112,7 +111,6 @@ const USAGE = [
   '  --root <dir>               compose for this repository instead of the one this script ships in',
   '  --keep-claude-md           fold a divergent CLAUDE.md into the block but keep the file',
   '  --remove-claude-md         fold it and leave an @AGENTS.md pointer in its place (the default)',
-  '  --create-router            create REPO RULES.md from the shipped rows when it is missing',
   '  --dry-run                  print the plan and write nothing',
   '  --yes                      take the restore confirmation as given',
   'Exit codes: 0 nothing to do or done, 1 the proof failed or the run was cancelled,',
@@ -148,7 +146,6 @@ function parseArgs(argv) {
     digest: null,
     run: null,
     keepClaudeMd: false,
-    createRouter: false,
     dryRun: false,
     yes: false,
     help: false,
@@ -172,7 +169,6 @@ function parseArgs(argv) {
       index = read.next;
     } else if (argument === '--keep-claude-md') options.keepClaudeMd = true;
     else if (argument === '--remove-claude-md') options.keepClaudeMd = false;
-    else if (argument === '--create-router') options.createRouter = true;
     else if (argument === '--dry-run') options.dryRun = true;
     else if (argument === '--yes') options.yes = true;
     else if (argument === '--help' || argument === '-h') options.help = true;
@@ -308,155 +304,7 @@ function duplicateBlockMessage(rootFile, block) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 7. THE ROUTER
-// ─────────────────────────────────────────────────────────────────────────────
-
-function cellsOf(line) {
-  return line.trim().replace(/^\|/u, '').replace(/\|$/u, '').split('|').map((cell) => cell.trim());
-}
-
-// The rule a row points at, which is the identity the checker also compares. Matching on
-// the resolved path rather than the whole row is what lets a repository reword a summary
-// without the row reading as missing.
-function rulePathOf(cells) {
-  for (const cell of cells) {
-    const linked = /\(([^)]+\.md)\)/u.exec(cell);
-    if (linked) return linked[1];
-    const bare = /`([^`]+\.md)`/u.exec(cell);
-    if (bare) return bare[1];
-  }
-  return null;
-}
-
-function rowKey(cells) {
-  return rulePathOf(cells) || cells.join(' | ');
-}
-
-/**
- * The rows of one router table, with the line each sits on.
- *
- * @param {string} text - The router document.
- * @param {string} anchor - Text that identifies the table's heading.
- * @returns {null|{lines: string[], rows: Array<{line: number, cells: string[]}>, insertAfter: number}}
- *   Null when the document carries no such table.
- */
-function routerTable(text, anchor) {
-  const lines = text.split('\n');
-  const start = lines.findIndex((line) => line.startsWith('#') && line.includes(anchor));
-  if (start === -1) return null;
-
-  const rows = [];
-  let separator = -1;
-  let lastRow = -1;
-  for (let index = start + 1; index < lines.length; index += 1) {
-    const line = lines[index].trim();
-    if (line.startsWith('#')) break;
-    if (line === '') {
-      if (rows.length > 0) break;
-      continue;
-    }
-    if (!line.startsWith('|')) continue;
-    if (/^\|[\s:|-]+\|$/u.test(line)) {
-      separator = index;
-      continue;
-    }
-    rows.push({ line: index, cells: cellsOf(line) });
-    lastRow = index;
-  }
-
-  const anchorLine = rows.length > 0 ? lastRow : separator;
-  if (anchorLine === -1) return null;
-  return { lines, rows, insertAfter: anchorLine };
-}
-
-/**
- * The router with the shipped rows it is missing, added at the end of each table.
- *
- * @param {string} text
- * @param {Object} manifest
- * @returns {{text: string, added: {trigger: number, index: number}, notes: string[]}}
- */
-function addRouterRows(text, manifest) {
-  const shipped = (manifest.derived && manifest.derived.repo_rules) || { trigger_rows: [], index_rows: [] };
-  const tables = [
-    { anchor: 'TRIGGER TABLE', rows: shipped.trigger_rows || [], kind: 'trigger' },
-    { anchor: 'INDEX', rows: shipped.index_rows || [], kind: 'index' },
-  ];
-
-  let next = text;
-  const added = { trigger: 0, index: 0 };
-  const notes = [];
-
-  for (const table of tables) {
-    const found = routerTable(next, table.anchor);
-    if (found === null) {
-      // A router without the table is a different document shape; appending one would
-      // number a second section and break the checker's own reading of the file.
-      notes.push(`router: no ${table.anchor} table in ${manifest.router_file}, so its shipped ${table.kind} rows were not added`);
-      continue;
-    }
-    const present = new Set(found.rows.map((row) => rowKey(row.cells)));
-    const missing = table.rows.filter((cells) => !present.has(rowKey(cells)));
-    if (missing.length === 0) continue;
-    const lines = found.lines.slice();
-    lines.splice(found.insertAfter + 1, 0, ...missing.map((cells) => `| ${cells.join(' | ')} |`));
-    next = lines.join('\n');
-    added[table.kind] = missing.length;
-  }
-
-  return { text: next, added, notes };
-}
-
-// A repository with no router loads no rule at all, so the missing file is created from
-// the rows the template ships. Its prose stays short on purpose: a router holds no rules.
-function renderRouter(manifest) {
-  const shipped = (manifest.derived && manifest.derived.repo_rules) || { trigger_rows: [], index_rows: [] };
-  return [
-    '# REPO RULES',
-    '',
-    'Repo-local operating rules. `AGENTS.md` **Gate 5 (§2)** makes reading this mandatory',
-    'before your first write of the session. This document then routes you to every rule',
-    'file that governs what you are about to do. **It is a router, not a rulebook:** it',
-    'holds no rules of its own.',
-    '',
-    '---',
-    '',
-    '## 1. HOW TO USE THIS',
-    '',
-    '1. **Match on the action you are about to take**, not the topic of the request.',
-    '2. **Load before the action.** A rule read afterwards is a post-mortem.',
-    '3. **A file already in context is not re-read.**',
-    '4. **Nothing fires → `AGENTS.md` alone governs.** Do not hunt for a rule to apply.',
-    '',
-    'The rows below are the ones Skilled ships. Rows for this repository\'s own rules go in',
-    'the same tables, authored one rule at a time.',
-    '',
-    '---',
-    '',
-    '## 2. TRIGGER TABLE',
-    '',
-    '| You are about to… | Load | It settles |',
-    '|-------------------|------|-----------|',
-    ...(shipped.trigger_rows || []).map((cells) => `| ${cells.join(' | ')} |`),
-    '',
-    '---',
-    '',
-    '## 3. INDEX',
-    '',
-    '| Rule | Summary |',
-    '|------|---------|',
-    ...(shipped.index_rows || []).map((cells) => `| ${cells.join(' | ')} |`),
-    '',
-    '---',
-    '',
-    'Each file the rows name is part of the installation and is replaced by a release.',
-    'Where a rule file appears to permit something `AGENTS.md` restricts, `AGENTS.md` wins.',
-    '',
-  ].join('\n');
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// 8. THE PLAN DIGEST
+// 7. THE PLAN DIGEST
 // ─────────────────────────────────────────────────────────────────────────────
 
 // Every byte the run would put on disk, in a canonical order, keyed by the root it was
@@ -495,7 +343,7 @@ function placementOf(before) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 9. THE PRESERVATION PROOF
+// 8. THE PRESERVATION PROOF
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
@@ -601,7 +449,7 @@ function preservationCheck(oldText, newText, manifest, options = {}) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 10. COMPOSITION
+// 9. COMPOSITION
 // ─────────────────────────────────────────────────────────────────────────────
 
 function rowOf(report, id) {
@@ -638,10 +486,10 @@ function prefixEndOf(text, manifest) {
  *
  * Nothing here writes; the caller decides what to do with the answer.
  *
- * @param {{root: string, manifest: Object, keepClaudeMd?: boolean, createRouter?: boolean}} input
+ * @param {{root: string, manifest: Object, keepClaudeMd?: boolean}} input
  * @returns {Object} the composition
  */
-function compose({ root, manifest, keepClaudeMd = false, createRouter = false }) {
+function compose({ root, manifest, keepClaudeMd = false }) {
   const report = buildReport({ root, manifestPath: MANIFEST_PATH });
   if (report === null) throw new PreconditionError(`cannot classify ${root}: the manifest at ${MANIFEST_PATH} produced no report`);
 
@@ -650,8 +498,8 @@ function compose({ root, manifest, keepClaudeMd = false, createRouter = false })
   const claudePointer = `@${manifest.root_file}\n`;
   const rootPath = path.join(root, rootFile);
   // Writing through a link would change a file this repository does not own, and the backup
-  // could not put the link back. The root document, the router and the Cursor mirror are the
-  // three paths a run may write, and each is refused when it is a link.
+  // could not put the link back. The root document and the Cursor mirror are the two paths a
+  // run composes, and each is refused when it is a link.
   if (isSymlink(rootPath)) {
     throw new PreconditionError(`${rootFile} is a symlink to ${fs.readlinkSync(rootPath)}; writing through it would change a file outside this repository`);
   }
@@ -779,30 +627,6 @@ function compose({ root, manifest, keepClaudeMd = false, createRouter = false })
     });
   }
 
-  // The router gains the shipped rows it is missing, or is created from them when asked.
-  const routerPath = path.join(root, manifest.router_file);
-  let routerAction = 'unchanged';
-  let routerText = null;
-  if (fs.existsSync(routerPath)) {
-    const current = fs.readFileSync(routerPath, 'utf8');
-    const result = addRouterRows(current, manifest);
-    notes.push(...result.notes);
-    if (result.text !== current) {
-      routerText = result.text;
-      routerAction = 'replace';
-      if (result.added.trigger > 0 || result.added.index > 0) {
-        notes.push(`router: ${result.added.trigger} trigger row(s) and ${result.added.index} index row(s) added; no other row was touched`);
-      }
-    }
-  } else if (createRouter) {
-    routerText = renderRouter(manifest);
-    routerAction = 'create';
-  } else {
-    routerAction = 'absent';
-    notes.push(`router: no ${manifest.router_file}, so no repository rule can load; pass --create-router to create one from the shipped rows`);
-  }
-  files.push({ path: manifest.router_file, action: routerAction, content: routerText, before: fs.existsSync(routerPath) ? fs.readFileSync(routerPath, 'utf8') : null });
-
   // The Cursor mirror exists exactly when the block carries something, because an empty
   // block has nothing a runtime that cannot read past the prefix would miss.
   const mirrorPath = path.join(root, MIRROR_FILE);
@@ -816,10 +640,9 @@ function compose({ root, manifest, keepClaudeMd = false, createRouter = false })
   } else if (mirrorExists) {
     mirrorAction = 'remove';
   }
-  // The router and the mirror are both decided by now, so the same refusal covers the two
-  // paths the root-document check above could not see yet.
+  // The mirror is decided by now, so the same refusal covers the path the root-document
+  // check above could not see yet.
   for (const target of [
-    { path: manifest.router_file, action: routerAction },
     { path: MIRROR_FILE, action: mirrorAction },
   ]) {
     if (!['create', 'replace', 'remove'].includes(target.action)) continue;
@@ -886,7 +709,7 @@ function compose({ root, manifest, keepClaudeMd = false, createRouter = false })
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 11. THE WRITE ALLOWLIST
+// 10. THE WRITE ALLOWLIST
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
@@ -932,7 +755,7 @@ function resolveThroughLinks(absolute) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 12. BACKUPS
+// 11. BACKUPS
 // ─────────────────────────────────────────────────────────────────────────────
 
 function utcStamp(date = new Date()) {
@@ -1106,7 +929,7 @@ function writeBackup({ root, manifest, composition, plan }) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 13. THE DIFF
+// 12. THE DIFF
 // ─────────────────────────────────────────────────────────────────────────────
 
 function diffLines(text) {
@@ -1200,7 +1023,7 @@ function unifiedDiff(beforeText, afterText, relative) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 14. THE PLAN
+// 13. THE PLAN
 // ─────────────────────────────────────────────────────────────────────────────
 
 function renderTargets(composition) {
@@ -1255,7 +1078,7 @@ function renderForeign(foreign) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 15. PLAN
+// 14. PLAN
 // ─────────────────────────────────────────────────────────────────────────────
 
 function preflight(composition, manifest) {
@@ -1264,7 +1087,7 @@ function preflight(composition, manifest) {
 
 function commandPlan(options, output, hooks) {
   const manifest = loadManifest();
-  const composition = compose({ root: options.root, manifest, keepClaudeMd: options.keepClaudeMd, createRouter: options.createRouter });
+  const composition = compose({ root: options.root, manifest, keepClaudeMd: options.keepClaudeMd });
 
   const checked = preflight(composition, manifest);
   composition.ledger.dropped = checked.dropped.length;
@@ -1295,7 +1118,7 @@ function commandPlan(options, output, hooks) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 16. APPLY
+// 15. APPLY
 // ─────────────────────────────────────────────────────────────────────────────
 
 function runTool(script, args) {
@@ -1347,7 +1170,7 @@ function commandApply(options, output, hooks) {
   }
 
   const manifest = loadManifest();
-  const composition = compose({ root: options.root, manifest, keepClaudeMd: options.keepClaudeMd, createRouter: options.createRouter });
+  const composition = compose({ root: options.root, manifest, keepClaudeMd: options.keepClaudeMd });
 
   // A tree already in its target state has nothing a digest could authorise.
   if (composition.writes.length === 0) {
@@ -1439,17 +1262,12 @@ function commandApply(options, output, hooks) {
     return 3;
   }
 
-  // The pointer block belongs to its generator, and the router verdict to its checker.
+  // The pointer block belongs to its generator.
   const rootTouched = composition.writes.some((file) => file.path === manifest.root_file);
   if (rootTouched) {
     const wrote = runTool(POINTER_SYNC, ['--root', options.root]);
     const checkedPointer = runTool(POINTER_SYNC, ['--check', '--root', options.root]);
     output.log(`pointer-sync: ${checkedPointer.code === 0 ? 'in sync' : `exit ${checkedPointer.code}`}${wrote.output.length > 0 ? ` (${wrote.output.join('; ')})` : ''}`);
-  }
-  if (composition.writes.some((file) => file.path === manifest.router_file)) {
-    const router = runTool(REPO_RULES_CHECKER, ['--root', options.root]);
-    const summary = router.output.find((line) => line.includes(REPO_RULES_TAG) && line.includes('RESULT:')) || router.output[router.output.length - 1] || '';
-    output.log(`repo-rules: ${summary}`);
   }
 
   // The proof runs against the bytes on disk, never against the bytes still in memory.
@@ -1496,7 +1314,7 @@ function commandApply(options, output, hooks) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 17. RESTORE
+// 16. RESTORE
 // ─────────────────────────────────────────────────────────────────────────────
 
 function readConfirmation() {
@@ -1605,7 +1423,7 @@ function commandRestore(options, output, hooks) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 18. MAIN
+// 17. MAIN
 // ─────────────────────────────────────────────────────────────────────────────
 
 function outputOf(hooks) {
@@ -1668,7 +1486,6 @@ if (require.main === module) {
 module.exports = {
   ALLOWLIST,
   MANIFEST_PATH,
-  addRouterRows,
   assertWritable,
   backupBase,
   compose,
@@ -1678,5 +1495,4 @@ module.exports = {
   preservationCheck,
   renderBlock,
   renderMirror,
-  renderRouter,
 };

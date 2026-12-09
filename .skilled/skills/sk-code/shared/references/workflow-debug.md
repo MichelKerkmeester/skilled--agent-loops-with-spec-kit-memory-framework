@@ -8,7 +8,7 @@ trigger_phrases:
   - "scoped repair workflow"
 importance_tier: important
 contextType: general
-version: 1.1.4.0
+version: 1.1.5.0
 ---
 
 # Workflow Reference - Debugging
@@ -59,7 +59,7 @@ Fix the producer, not the place the symptom surfaced. A patch at the failure sit
 8. When the fix changes code, return through quality before final verification.
 9. Hand the fixed state to verification with the reproduction command, the before and after results and the residual risk.
 
-The reproduce, trace-to-source and one-cause-at-a-time floors in this loop belong to `.skilled/repo-rules/root-cause-and-debugging.md` section 1 (THE LOOP). The rule that the reproduction uses the same check that will prove the fix belongs to `.skilled/repo-rules/evidence-and-proof.md` section 4 (THE NEGATIVE CONTROL). This loop is how sk-code applies both, so a change to a floor goes there first.
+The reproduce, trace-to-source and one-cause-at-a-time floors in this loop belong to `.skilled/skills/sk-code/shared/references/universal/root-cause-and-debugging.md` section 2 (THE LOOP). The rule that the reproduction uses the same check that will prove the fix belongs to `.skilled/skills/sk-code/shared/references/universal/evidence-and-proof.md` section 5 (THE NEGATIVE CONTROL). This loop is how sk-code applies both, so a change to a floor goes there first.
 
 ### Four-Phase Checklist Substance
 
@@ -72,7 +72,7 @@ Walk the four phases in order once a session outlives two trivial fixes:
 | Hypothesis Testing | State one hypothesis, predict the evidence that confirms or refutes it, test one variable and record the observed result. |
 | Fix | Fix at the source, add or keep regression coverage where it fits and rerun the original reproduction step. |
 
-When an attempt repeats without producing new evidence, stop patching at the failure site. Restate the problem one level up, at the interface, data flow or module boundary, as `.skilled/repo-rules/root-cause-and-debugging.md` section 3 requires.
+When an attempt repeats without producing new evidence, stop patching at the failure site. Restate the problem one level up, at the interface, data flow or module boundary, as `.skilled/skills/sk-code/shared/references/universal/root-cause-and-debugging.md` section 4 requires.
 
 ### Command Failure Recovery
 
@@ -137,7 +137,7 @@ Parallel investigation is for bounded diagnosis, never for unsupervised rewritin
 - A failure involves credentials, tokens or secrets, or would modify production or deployed state. Escalate at once, without retrying.
 - A failure cascades across unrelated components or fits no reasonable model of the system.
 
-Escalate in the five-part format of `.skilled/repo-rules/root-cause-and-debugging.md` section 7: the symptom verbatim, each attempt with the evidence it produced, what that rules out, two or three options with their trade-offs and one recommendation with its reason.
+Escalate in the five-part format of `.skilled/skills/sk-code/shared/references/universal/root-cause-and-debugging.md` section 8: the symptom verbatim, each attempt with the evidence it produced, what that rules out, two or three options with their trade-offs and one recommendation with its reason.
 
 ---
 

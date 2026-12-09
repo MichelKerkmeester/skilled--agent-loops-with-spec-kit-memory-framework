@@ -12,7 +12,7 @@
 //
 // Every case runs on a tree composed for it from the manifest into a throwaway
 // directory, never on a committed document and never on this repository's own files. A
-// case that needs a real write path, a real router or a real copied rule corpus builds
+// case that needs a real write path or a real link builds
 // it inside that directory, so the engine meets the same shapes it meets in a consumer
 // checkout without any of those shapes being committed here.
 //
@@ -43,7 +43,6 @@ const {
 } = require('./fixtures/agents-md/compose-fixture.cjs');
 
 const ENGINE = path.join(SCRIPTS_DIR, 'agents-md-embed.cjs');
-const REPO_RULES_CHECKER = path.join(REPO_ROOT, '.skilled/skills/sk-doc/sk-create-repo-rule/scripts/check-repo-rules.cjs');
 const SOURCE = fs.readFileSync(ENGINE, 'utf8');
 
 const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
@@ -228,108 +227,7 @@ function spyOnWrites(record) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 5. A REPOSITORY THAT CARRIES THE SHIPPED RULE CORPUS
-// ─────────────────────────────────────────────────────────────────────────────
-
-// The shipped rows point into `.skilled/repo-rules`, which arrives with the install. A
-// synthetic repository therefore needs that corpus for its router to be checkable at all,
-// so the case copies the installed rule files in rather than inventing rows for them. Only
-// the files the shipped rows name are copied: a host may keep rules of its own in the same
-// folder, and a router built from the shipped rows does not route those. The references
-// the copied rules link to travel with the install too, so each one is resolved and copied
-// to the same relative path.
-function seedRuleCorpus(dir) {
-  const { trigger_rows: trigger, index_rows: index } = shippedRows();
-  const named = new Set();
-  for (const cell of [...trigger, ...index].flat()) {
-    for (const match of cell.matchAll(/\]\(([^)\s]+\.md)\)/gu)) named.add(path.posix.normalize(match[1]));
-  }
-  for (const rule of named) {
-    fs.mkdirSync(path.dirname(path.join(dir, rule)), { recursive: true });
-    fs.copyFileSync(path.join(REPO_ROOT, rule), path.join(dir, rule));
-  }
-  for (const rule of named) {
-    const text = fs.readFileSync(path.join(dir, rule), 'utf8');
-    for (const match of text.matchAll(/\]\(([^)\s]+)\)/gu)) {
-      const target = match[1].split('#')[0];
-      if (target === '' || /^[a-z][a-z0-9+.-]*:/iu.test(target)) continue;
-      const relative = path.posix.normalize(path.posix.join(path.posix.dirname(rule), target));
-      if (fs.existsSync(path.join(dir, relative))) continue;
-      const source = path.join(REPO_ROOT, relative);
-      if (!fs.existsSync(source)) continue;
-      fs.mkdirSync(path.dirname(path.join(dir, relative)), { recursive: true });
-      fs.copyFileSync(source, path.join(dir, relative));
-    }
-  }
-}
-
-function shippedRows() {
-  return manifest.derived.repo_rules;
-}
-
-function renderRows(rows) {
-  return rows.map((cells) => `| ${cells.join(' | ')} |`).join('\n');
-}
-
-// A router that carries only the first few shipped rows, which is the shape a repository
-// is left in when an install replaced the rules but not the router.
-function partialRouter(count) {
-  const { trigger_rows: trigger, index_rows: index } = shippedRows();
-  return [
-    '# REPO RULES',
-    '',
-    'Repo-local operating rules. This document routes you to the rule files.',
-    '',
-    '---',
-    '',
-    '## 2. TRIGGER TABLE',
-    '',
-    '| You are about to… | Load | It settles |',
-    '|-------------------|------|-----------|',
-    renderRows(trigger.slice(0, count)),
-    '',
-    '---',
-    '',
-    '## 3. INDEX',
-    '',
-    '| Rule | Summary |',
-    '|------|---------|',
-    renderRows(index.slice(0, count)),
-    '',
-    '---',
-    '',
-  ].join('\n');
-}
-
-function tableRows(text, anchor) {
-  const lines = text.split('\n');
-  const start = lines.findIndex((line) => line.startsWith('#') && line.includes(anchor));
-  assert.ok(start !== -1, `the router carries a ${anchor} table`);
-  const rows = [];
-  for (let index = start + 1; index < lines.length; index += 1) {
-    const line = lines[index].trim();
-    if (line.startsWith('#')) break;
-    if (line === '') {
-      if (rows.length > 0) break;
-      continue;
-    }
-    if (!line.startsWith('|')) continue;
-    if (/^\|[\s:|-]+\|$/u.test(line)) continue;
-    rows.push(line);
-  }
-  return rows.slice(1);
-}
-
-function runRepoRulesChecker(dir) {
-  const result = spawnSync(process.execPath, [REPO_RULES_CHECKER, '--root', dir], { encoding: 'utf8' });
-  return {
-    code: result.status,
-    out: `${result.stdout || ''}\n${result.stderr || ''}`,
-  };
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// 6. THE PLAN WRITES NOTHING
+// 5. THE PLAN WRITES NOTHING
 // ─────────────────────────────────────────────────────────────────────────────
 
 test('a plan run records zero writes', (t) => {
@@ -361,7 +259,7 @@ test('a plan run records zero writes', (t) => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 7. APPLY IS GATED BY THE DIGEST
+// 6. APPLY IS GATED BY THE DIGEST
 // ─────────────────────────────────────────────────────────────────────────────
 
 test('apply without a plan digest exits 2 and writes nothing', (t) => {
@@ -390,7 +288,7 @@ test('apply refuses a digest that the tree no longer produces', (t) => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 8. THE PRESERVATION INVARIANT
+// 7. THE PRESERVATION INVARIANT
 // ─────────────────────────────────────────────────────────────────────────────
 
 test('preservationCheck reports each part of the invariant', () => {
@@ -431,7 +329,7 @@ test('preservationCheck reports each part of the invariant', () => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 9. THE FOREIGN AND FORKED SHAPES
+// 8. THE FOREIGN AND FORKED SHAPES
 // ─────────────────────────────────────────────────────────────────────────────
 
 test('the foreign shape keeps its whole original document inside the block', (t) => {
@@ -441,7 +339,7 @@ test('the foreign shape keeps its whole original document inside the block', (t)
   const { planned, applied } = planAndApply(dir);
   trackBackup(t, applied.out);
   assert.equal(applied.code, 0, `${applied.err}${applied.out}`);
-  assert.match(applied.out, /preservation: kept \d+, carried \d+, shipped-replaced 44, dropped 0/u);
+  assert.match(applied.out, new RegExp(`preservation: kept \\d+, carried \\d+, shipped-replaced ${manifest.sections.length}, dropped 0`, 'u'));
   assert.match(applied.out, /STATUS=OK/u);
 
   const composed = readInside(dir, manifest.root_file);
@@ -467,7 +365,7 @@ test('the forked shape carries its unmarked section before its edited section', 
   const applied = planAndApply(dir).applied;
   trackBackup(t, applied.out);
   assert.equal(applied.code, 0, `${applied.err}${applied.out}`);
-  assert.match(applied.out, /preservation: kept \d+, carried 0, shipped-replaced 44, dropped 0/u);
+  assert.match(applied.out, new RegExp(`preservation: kept \\d+, carried 0, shipped-replaced ${manifest.sections.length}, dropped 0`, 'u'));
 
   const composed = readInside(dir, manifest.root_file);
   const block = blockIn(composed);
@@ -509,7 +407,7 @@ test('a block placed between shipped sections is carried into the block at the e
   trackBackup(t, applied.out);
   assert.equal(applied.code, 0, `${applied.err}${applied.out}`);
   assert.match(applied.out, /\(state: adopted\)/u, 'the sections below the block are recognised as the template\'s');
-  assert.match(applied.out, /preservation: kept \d+, carried \d+, shipped-replaced 44, dropped 0/u);
+  assert.match(applied.out, new RegExp(`preservation: kept \\d+, carried \\d+, shipped-replaced ${manifest.sections.length}, dropped 0`, 'u'));
 
   const composed = readInside(dir, manifest.root_file);
   assert.equal(occurrences(composed, manifest.markers.start), 1, 'exactly one block survives');
@@ -576,7 +474,7 @@ test('text before the first heading is carried into the block', (t) => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 10. THE PROOF, AND WHAT HAPPENS WHEN IT FAILS
+// 9. THE PROOF, AND WHAT HAPPENS WHEN IT FAILS
 // ─────────────────────────────────────────────────────────────────────────────
 
 // The seam stands in for a writer that loses a line: the composition is intact, the
@@ -729,12 +627,12 @@ test('a write that throws mid-apply restores the backup and exits 3', (t) => {
     },
   };
 
-  assert.equal(embed.main(['plan', '--root', dir, '--create-router'], hooks), 0);
+  assert.equal(embed.main(['plan', '--root', dir], hooks), 0);
   const digest = field(out.join('\n'), 'plan-digest');
   assert.match(digest || '', /^[0-9a-f]{64}$/u);
   out.length = 0;
 
-  const code = embed.main(['apply', '--root', dir, '--plan-digest', digest, '--create-router'], hooks);
+  const code = embed.main(['apply', '--root', dir, '--plan-digest', digest], hooks);
   const text = out.join('\n');
   trackBackup(t, text);
 
@@ -771,7 +669,7 @@ test('a restore that throws is reported with the backup and undo lines and exits
     },
   };
 
-  assert.equal(embed.main(['plan', '--root', dir, '--create-router'], hooks), 0);
+  assert.equal(embed.main(['plan', '--root', dir], hooks), 0);
   const planned = out.join('\n');
   backup = field(planned, 'backup');
   assert.ok(backup, 'the plan prints the backup location');
@@ -780,7 +678,7 @@ test('a restore that throws is reported with the backup and undo lines and exits
   assert.match(digest || '', /^[0-9a-f]{64}$/u);
   out.length = 0;
 
-  const code = embed.main(['apply', '--root', dir, '--plan-digest', digest, '--create-router'], hooks);
+  const code = embed.main(['apply', '--root', dir, '--plan-digest', digest], hooks);
   const text = out.join('\n');
 
   assert.equal(calls, 2, 'the second write is the one that throws');
@@ -879,7 +777,7 @@ test('restore cancels without a yes', (t) => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 11. IDEMPOTENCE
+// 10. IDEMPOTENCE
 // ─────────────────────────────────────────────────────────────────────────────
 
 test('a second run prints NOTHING TO DO', (t) => {
@@ -909,15 +807,11 @@ test('a plan on the source repository prints NOTHING TO DO', () => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 12. THE WRITE ALLOWLIST
+// 11. THE WRITE ALLOWLIST
 // ─────────────────────────────────────────────────────────────────────────────
 
 test('every written path is inside the allowlist and a path outside it is refused', (t) => {
   const dir = composeTree(t, 'adopted');
-  // A second copy of the shipped rules, so the router's rows resolve and the run has a
-  // mirror and a removal to perform as well as the root document.
-  seedRuleCorpus(dir);
-  fs.writeFileSync(path.join(dir, manifest.router_file), partialRouter(3), 'utf8');
 
   const { planned, applied } = planAndApply(dir);
   trackBackup(t, applied.out);
@@ -968,34 +862,6 @@ test('a symlinked Cursor mirror is refused and its target is untouched', (t) => 
   assert.equal(fs.readFileSync(ci, 'utf8'), ciText, 'the linked CI file is untouched');
 });
 
-test('a symlinked router that would gain rows is refused', (t) => {
-  const dir = composeTree(t, 'foreign');
-  seedRuleCorpus(dir);
-  fs.mkdirSync(path.join(dir, 'docs'), { recursive: true });
-  fs.writeFileSync(path.join(dir, 'docs/router.md'), partialRouter(2), 'utf8');
-  fs.symlinkSync('docs/router.md', path.join(dir, manifest.router_file));
-
-  const refused = plan(dir);
-  assert.equal(refused.code, 2, `${refused.out}${refused.err}`);
-  assert.match(refused.err, /REPO RULES\.md is a symlink/u, 'the refusal names the link');
-  assert.match(refused.err, /docs\/router\.md/u, 'and the file it points at');
-});
-
-// A link the run would leave alone is not a write, so the same tree plans as it would with a
-// real file there: only a link the run would write through is refused.
-test('a symlinked router the run would leave alone is not refused', (t) => {
-  const dir = composeTree(t, 'foreign');
-  seedRuleCorpus(dir);
-  const count = Math.max(shippedRows().trigger_rows.length, shippedRows().index_rows.length);
-  fs.mkdirSync(path.join(dir, 'docs'), { recursive: true });
-  fs.writeFileSync(path.join(dir, 'docs/router.md'), partialRouter(count), 'utf8');
-  fs.symlinkSync('docs/router.md', path.join(dir, manifest.router_file));
-
-  const planned = plan(dir);
-  assert.equal(planned.code, 0, `${planned.out}${planned.err}`);
-  assert.match(planned.out, /^target REPO RULES\.md: unchanged$/mu);
-});
-
 test('.codex/AGENTS.md is folded into the block and then removed', (t) => {
   const dir = composeTree(t, 'adopted');
   fs.mkdirSync(path.join(dir, '.codex'), { recursive: true });
@@ -1011,7 +877,7 @@ test('.codex/AGENTS.md is folded into the block and then removed', (t) => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 13. THE BACKUP LOCATION
+// 12. THE BACKUP LOCATION
 // ─────────────────────────────────────────────────────────────────────────────
 
 test('an ignored output path holds the backup and a non-ignored one falls back', (t) => {
@@ -1067,7 +933,7 @@ test('the backup survives the run and records what it holds', (t) => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 14. THE CLAUDE COPY
+// 13. THE CLAUDE COPY
 // ─────────────────────────────────────────────────────────────────────────────
 
 test('claude-only creates the root document and removes the copy', (t) => {
@@ -1116,52 +982,25 @@ test('an adopted tree with no CLAUDE.md gains the pointer', (t) => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 15. THE ROUTER
+// 14. THE RETIRED ROUTER
 // ─────────────────────────────────────────────────────────────────────────────
 
-test('a router missing shipped rows gains exactly those rows', (t) => {
-  const dir = composeTree(t, 'pure');
-  seedRuleCorpus(dir);
-  const partial = partialRouter(3);
-  fs.writeFileSync(path.join(dir, manifest.router_file), partial, 'utf8');
+// A router a repository kept from before the retirement is that repository's file to delete.
+// The run neither rewrites it nor names it as a target, so a plan never offers to touch it.
+test('a surviving router is left alone and is not a target', (t) => {
+  const dir = composeTree(t, 'foreign');
+  const router = '# REPO RULES\n\nKept from an older install.\n';
+  fs.writeFileSync(path.join(dir, 'REPO RULES.md'), router, 'utf8');
 
-  const applied = planAndApply(dir).applied;
+  const { planned, applied } = planAndApply(dir);
   trackBackup(t, applied.out);
   assert.equal(applied.code, 0, `${applied.err}${applied.out}`);
-
-  const router = readInside(dir, manifest.router_file);
-  for (const line of partial.split('\n').filter((entry) => entry.trim() !== '')) {
-    assert.ok(router.includes(line), `${line} was not touched`);
-  }
-  assert.equal(tableRows(router, 'TRIGGER TABLE').length, shippedRows().trigger_rows.length);
-  assert.equal(tableRows(router, 'INDEX').length, shippedRows().index_rows.length);
-
-  const checked = runRepoRulesChecker(dir);
-  assert.equal(checked.code, 0, checked.out);
-  assert.match(checked.out, /RESULT: PASSED \(11\/11 checks\)/u);
-});
-
-test('a missing router is created only when asked for', (t) => {
-  const dir = composeTree(t, 'pure');
-  seedRuleCorpus(dir);
-
-  const quiet = plan(dir);
-  assert.equal(quiet.code, 0, quiet.err);
-  assert.match(quiet.out, /NOTHING TO DO/u);
-  assert.equal(existsInside(dir, manifest.router_file), false);
-
-  const applied = planAndApply(dir, ['--create-router']).applied;
-  trackBackup(t, applied.out);
-  assert.equal(applied.code, 0, `${applied.err}${applied.out}`);
-  assert.equal(existsInside(dir, manifest.router_file), true);
-
-  const checked = runRepoRulesChecker(dir);
-  assert.equal(checked.code, 0, checked.out);
-  assert.match(checked.out, /RESULT: PASSED \(11\/11 checks\)/u);
+  assert.ok(!targetsOf(planned.out).some((entry) => entry.path === 'REPO RULES.md'), 'the plan names no router target');
+  assert.equal(readInside(dir, 'REPO RULES.md'), router, 'the router is byte for byte what it was');
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 16. THE CURSOR MIRROR
+// 15. THE CURSOR MIRROR
 // ─────────────────────────────────────────────────────────────────────────────
 
 test('.cursor/rules/repo-local.md exists exactly when the block carries content', (t) => {
@@ -1171,7 +1010,7 @@ test('.cursor/rules/repo-local.md exists exactly when the block carries content'
   assert.equal(emptyApplied.code, 0, `${emptyApplied.err}${emptyApplied.out}`);
   assert.equal(existsInside(empty, manifest.root_file), true, 'the template arrives');
   assert.equal(existsInside(empty, '.cursor/rules/repo-local.md'), false, 'an empty block has nothing to mirror');
-  assert.equal(existsInside(empty, manifest.router_file), false, 'a router nobody asked for is not created');
+  assert.equal(existsInside(empty, 'REPO RULES.md'), false, 'the retired router is never created');
 
   const carried = composeTree(t, 'foreign');
   const carriedApplied = planAndApply(carried).applied;
@@ -1185,7 +1024,7 @@ test('.cursor/rules/repo-local.md exists exactly when the block carries content'
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 17. THE MARKER LINE, AND THE PROOF THAT READS THE DOCUMENT'S OWN LINES
+// 16. THE MARKER LINE, AND THE PROOF THAT READS THE DOCUMENT'S OWN LINES
 // ─────────────────────────────────────────────────────────────────────────────
 
 // A sentence that quotes both markers is how a repository documents the block. Reading
@@ -1281,7 +1120,7 @@ test('a document carrying two blocks is refused by name, not as dropped lines', 
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 18. A CARRIED LINE IS CARRIED VERBATIM
+// 17. A CARRIED LINE IS CARRIED VERBATIM
 // ─────────────────────────────────────────────────────────────────────────────
 
 // The proof compares lines trimmed because a composition may re-place them; the write is
@@ -1307,7 +1146,7 @@ test('a carried line keeps its leading whitespace', (t) => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 19. THE DRY RUN AND THE BACKUP DIRECTORY
+// 18. THE DRY RUN AND THE BACKUP DIRECTORY
 // ─────────────────────────────────────────────────────────────────────────────
 
 // An operator passing --dry-run to stay safe gets an answer, not a write.

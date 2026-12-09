@@ -10,7 +10,7 @@ trigger_phrases:
   - "reviewing a draft rule"
 importance_tier: important
 contextType: reference
-version: 1.1.4.0
+version: 1.1.5.0
 ---
 
 # Creation Standards: Is This Rule Worth Loading?
@@ -48,11 +48,11 @@ This is the test the corpus meets least obviously and most consistently. The cor
 between rules that state it outright with a `The failure this prevents:` line and rules that
 carry it in the section's substance instead:
 
-- `evidence-and-proof.md` §3 is titled **THE FOUR WAYS A GREEN RUN LIES** and then
+- `evidence-and-proof.md` §4 is titled **THE FOUR WAYS A GREEN RUN LIES** and then
   enumerates them. The section *is* the failure.
 - `uncertainty-and-honesty.md` §3 says "agreeing for conversational flow is a failure
   mode, not politeness" and "praise that is not earned makes the earned kind worthless".
-- `blast-radius.md` §2 prices every tier by **cost when wrong**.
+- `blast-radius.md` §3 prices every tier by **cost when wrong**.
 
 **So the standard is the identifiability, not the sentence.** An explicit
 `The failure this prevents:` line is a good habit and not a requirement; a section whose

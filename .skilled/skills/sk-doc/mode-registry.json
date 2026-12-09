@@ -506,13 +506,12 @@
         "create repo rule",
         "repo rule",
         "project rule",
-        "repo rules.md",
+        "reply rule",
         "repo-rules",
         "add a rule",
         "retire a rule",
         "revise a rule",
-        "trigger table",
-        "rule router"
+        "rule card"
       ],
       "advisorRouting": {
         "routingClass": "metadata"

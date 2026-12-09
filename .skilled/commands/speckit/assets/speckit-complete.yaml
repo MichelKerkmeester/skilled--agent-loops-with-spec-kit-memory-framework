@@ -602,7 +602,7 @@ workflow:
     - Fill User Scenarios & Testing section
     - Generate Functional Requirements (testable)
     - Define Success Criteria (measurable, technology-agnostic)
-    - "Run the restraint pass on Scope and Files to Change: for each new file, module, option, layer or dependency name what fails today without it (.skilled/repo-rules/prevent-overengineering.md section 2)"
+    - "Run the restraint pass on Scope and Files to Change: for each new file, module, option, layer or dependency name what fails today without it (.skilled/skills/sk-code/shared/references/universal/prevent-overengineering.md section 3)"
     - Identify Key Entities if data involved
     - For Level 2+, include acceptance-criteria.md with one row per requirement
     - For Level 3, include decision-record.md with Traceability, Risk Matrix, Rollback Plan

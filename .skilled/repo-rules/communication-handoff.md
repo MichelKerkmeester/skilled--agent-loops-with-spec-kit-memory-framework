@@ -38,7 +38,7 @@ version: 1.6.0.8
 
 # Rule: Communication handoff
 
-> Routed from [`REPO RULES.md`](../../REPO%20RULES.md). Load before ending a turn that leaves the operator anything to do.
+> Applied by Gate 6 in [`AGENTS.md`](../../AGENTS.md) through its card in the session brief. Fires before ending a turn that leaves the operator anything to do.
 > Expands `AGENTS.md`, never overrides it. Where they appear to disagree, `AGENTS.md` wins and this file is wrong. Say so.
 
 ## Fires when
@@ -65,13 +65,13 @@ Every substantive turn ends with an honest status, a read-only turn included. `A
 requires it and this section lists what it holds. Say each part briefly:
 
 1. **What ran or was read, and what it returned**, with the receipts from
-   [`evidence-and-proof.md`](evidence-and-proof.md) §1.
+   [`evidence-and-proof.md`](../skills/sk-code/shared/references/universal/evidence-and-proof.md) §2.
 2. **What is inferred** rather than observed.
 3. **What only the operator can verify.**
 4. **The state of the work:** edited / committed / pushed / dirty, and which branch.
 5. **Known residual risk.** Any risk the operator must weigh before relying on the work, such as an untested path or a state that could not be checked. Write "none known" when there is none.
 
-What was not done belongs in the status as well, and [`evidence-and-proof.md`](evidence-and-proof.md) §10
+What was not done belongs in the status as well, and [`evidence-and-proof.md`](../skills/sk-code/shared/references/universal/evidence-and-proof.md) §11
 says how to report it. The status reports what happened. The handback reports what happens next,
 and it is a different document.
 

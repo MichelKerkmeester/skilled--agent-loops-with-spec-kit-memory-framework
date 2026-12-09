@@ -1,5 +1,5 @@
 {
-  "corpusHash": "a8c06ae1ddde64a481bd37625b36aba01db3b5b5b004093eddf0bf18eeb6ee06",
+  "corpusHash": "081d96b3355410628fa4d90996b1281bdd6fde4796ee92163918810921141fc2",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 31036,
+  "includedPathCount": 31057,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -2002,6 +2002,7 @@
     ".skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/env-secret-guard-protect-from-edit.md",
     ".skilled/skills/cli-external-orchestration/manual-testing-playbook/plugins-and-hooks/goal-manage-cli.md",
     ".skilled/skills/cli-external-orchestration/shared/references/child-dispatch-preamble.md",
+    ".skilled/skills/cli-external-orchestration/shared/references/delegation-and-orchestration.md",
     ".skilled/skills/mcp-browser-use/README.md",
     ".skilled/skills/mcp-browser-use/ROUTER.md",
     ".skilled/skills/mcp-browser-use/SKILL.md",
@@ -3240,7 +3241,11 @@
     ".skilled/skills/sk-code/shared/references/phase-detection.md",
     ".skilled/skills/sk-code/shared/references/stack-detection.md",
     ".skilled/skills/sk-code/shared/references/universal/code-quality-standards.md",
+    ".skilled/skills/sk-code/shared/references/universal/evidence-and-proof.md",
+    ".skilled/skills/sk-code/shared/references/universal/prevent-overengineering.md",
+    ".skilled/skills/sk-code/shared/references/universal/root-cause-and-debugging.md",
     ".skilled/skills/sk-code/shared/references/universal/rule-overrides.md",
+    ".skilled/skills/sk-code/shared/references/universal/scope-discipline.md",
     ".skilled/skills/sk-code/shared/references/workflow-debug.md",
     ".skilled/skills/sk-code/shared/references/workflow-implement.md",
     ".skilled/skills/sk-code/shared/references/workflow-verify.md",
@@ -7229,7 +7234,6 @@
     ".skilled/skills/sk-doc/sk-create-repo-rule/ROUTER.md",
     ".skilled/skills/sk-doc/sk-create-repo-rule/SKILL.md",
     ".skilled/skills/sk-doc/sk-create-repo-rule/assets/repo-rule-template.md",
-    ".skilled/skills/sk-doc/sk-create-repo-rule/assets/repo-rules-router-template.md",
     ".skilled/skills/sk-doc/sk-create-repo-rule/changelog/v1.0.0.0.md",
     ".skilled/skills/sk-doc/sk-create-repo-rule/changelog/v1.1.0.0.md",
     ".skilled/skills/sk-doc/sk-create-repo-rule/changelog/v1.1.1.0.md",
@@ -7240,7 +7244,6 @@
     ".skilled/skills/sk-doc/sk-create-repo-rule/changelog/v1.1.6.0.md",
     ".skilled/skills/sk-doc/sk-create-repo-rule/changelog/v1.1.7.0.md",
     ".skilled/skills/sk-doc/sk-create-repo-rule/changelog/v1.1.8.0.md",
-    ".skilled/skills/sk-doc/sk-create-repo-rule/manual-testing-playbook/lifecycle-and-wiring/router-bootstrap.md",
     ".skilled/skills/sk-doc/sk-create-repo-rule/manual-testing-playbook/lifecycle-and-wiring/rule-retirement.md",
     ".skilled/skills/sk-doc/sk-create-repo-rule/manual-testing-playbook/lifecycle-and-wiring/scope-boundary-halt.md",
     ".skilled/skills/sk-doc/sk-create-repo-rule/manual-testing-playbook/manual-testing-playbook.md",
@@ -7344,6 +7347,7 @@
     ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/compiled-routing-architecture.md",
     ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/parent-hub-router-schema.md",
     ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/parent-skills-nested-packets.md",
+    ".skilled/skills/sk-doc/sk-create-skill/references/parent-skill/skill-hub-routing.md",
     ".skilled/skills/sk-doc/sk-create-skill/references/shared/advisor-index-handoff.md",
     ".skilled/skills/sk-doc/sk-create-skill/references/shared/common-pitfalls.md",
     ".skilled/skills/sk-doc/sk-create-skill/references/shared/overview.md",
@@ -7516,6 +7520,7 @@
     ".skilled/skills/sk-git/manual-testing-playbook/worktree-setup/current-branch-no-worktree.md",
     ".skilled/skills/sk-git/manual-testing-playbook/worktree-setup/fresh-feature-isolated-worktree.md",
     ".skilled/skills/sk-git/manual-testing-playbook/worktree-setup/stay-on-main-no-feature-branches.md",
+    ".skilled/skills/sk-git/references/blast-radius.md",
     ".skilled/skills/sk-git/references/commit-workflows.md",
     ".skilled/skills/sk-git/references/continuous-integration.md",
     ".skilled/skills/sk-git/references/finish-workflows.md",
@@ -9912,6 +9917,22 @@
     "specs/agents-md/repo-rule-operations/005-reply-rule-pruning/plan.md",
     "specs/agents-md/repo-rule-operations/005-reply-rule-pruning/spec.md",
     "specs/agents-md/repo-rule-operations/005-reply-rule-pruning/tasks.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/001-action-rules-to-skills/acceptance-criteria.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/001-action-rules-to-skills/implementation-summary.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/001-action-rules-to-skills/plan.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/001-action-rules-to-skills/spec.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/001-action-rules-to-skills/tasks.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/002-reply-card-delivery/acceptance-criteria.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/002-reply-card-delivery/implementation-summary.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/002-reply-card-delivery/plan.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/002-reply-card-delivery/spec.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/002-reply-card-delivery/tasks.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/003-router-retirement/acceptance-criteria.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/003-router-retirement/implementation-summary.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/003-router-retirement/plan.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/003-router-retirement/spec.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/003-router-retirement/tasks.md",
+    "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/spec.md",
     "specs/agents/001-orchestrator-inline-authority/acceptance-criteria.md",
     "specs/agents/001-orchestrator-inline-authority/implementation-summary.md",
     "specs/agents/001-orchestrator-inline-authority/plan.md",
@@ -31068,7 +31089,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "1730033e275d6a0633b831bc10cd6cb47cceaa1e923390fdcc687b8f55c0f950",
+  "manifestHash": "5c935d174209bc7a123fbafc76883323da71892d03294eada4c6e88b98af1c85",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -32124,6 +32145,18 @@
     },
     {
       "path": "specs/agents-md/repo-rule-operations/005-reply-rule-pruning/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/001-action-rules-to-skills/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/002-reply-card-delivery/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/003-router-retirement/scratch",
       "reason": "excluded directory"
     },
     {

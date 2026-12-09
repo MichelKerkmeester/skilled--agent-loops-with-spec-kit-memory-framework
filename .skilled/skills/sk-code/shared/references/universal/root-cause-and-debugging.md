@@ -1,5 +1,5 @@
 ---
-title: "Rule: Root cause and debugging"
+title: "Root cause and debugging"
 description: "Fix the producer, not the symptom; every fix names the mechanism that caused the failure."
 trigger_phrases:
   - "fix the producer not the symptom"
@@ -21,23 +21,19 @@ trigger_phrases:
   - "stuck escalation format"
   - "flaky test"
 importance_tier: important
-contextType: reference
-version: 1.0.1.2
+contextType: implementation
+version: 1.1.0.0
 ---
 
-# Rule: Root cause and debugging
+# Root cause and debugging
 
-> Routed from [`REPO RULES.md`](../../REPO%20RULES.md). Load when something is red.
-> Expands `AGENTS.md`, never overrides it. Where they appear to disagree, `AGENTS.md` wins and this file is wrong. Say so.
+Open this when something is red.
 
-## Fires when
+---
 
-- Anything fails: a test, a build, a check, a runtime error, a wrong output.
-- You are on the second attempt at the same fix.
-- About to add a special case, a retry, a sleep, a broadened `catch`, or a loosened assertion.
-- You are tempted to call a failure a flake, an infra problem, or pre-existing.
+## 1. OVERVIEW
 
-## The rule
+### Purpose
 
 **Fix the producer, not the symptom. Every fix names the mechanism that caused the
 failure.**
@@ -45,9 +41,18 @@ failure.**
 If you cannot say *why* it broke in one sentence, you have not found the cause, you
 have found a place where the symptom stops appearing.
 
+It expands `AGENTS.md` and never overrides it. Where the two appear to disagree, `AGENTS.md` wins and this file is wrong. Say so.
+
+### When to Use
+
+- Anything fails: a test, a build, a check, a runtime error, a wrong output.
+- You are on the second attempt at the same fix.
+- About to add a special case, a retry, a sleep, a broadened `catch`, or a loosened assertion.
+- You are tempted to call a failure a flake, an infra problem, or pre-existing.
+
 ---
 
-## 1. THE LOOP
+## 2. THE LOOP
 
 1. **Reproduce the exact symptom** safely. Not a similar one, the same failure, the
    same message.
@@ -66,7 +71,7 @@ you should say so instead of claiming a fix (see the negative control in
 
 ---
 
-## 2. SYMPTOM-FIX SMELLS
+## 3. SYMPTOM-FIX SMELLS
 
 Each is evidence you are patching in the wrong place:
 
@@ -82,7 +87,7 @@ Each is evidence you are patching in the wrong place:
 
 ---
 
-## 3. WHEN AN ATTEMPT REPEATS
+## 4. WHEN AN ATTEMPT REPEATS
 
 **If an attempt repeats without producing new evidence, stop patching at the failure
 site.** The local retry count is set outside this file. This stop fires on repetition
@@ -106,7 +111,7 @@ wrong. Say so: **name the seam and the files a seam fix would touch**, then ask.
 
 ---
 
-## 4. NEVER MAKE A CHECK PASS BY WEAKENING IT
+## 5. NEVER MAKE A CHECK PASS BY WEAKENING IT
 
 Not a fix, in any circumstance: skipping, disabling, quarantining or deleting a failing
 test; loosening an assertion until it passes; excluding the failing file from the linter,
@@ -118,7 +123,7 @@ edit on your way past.
 
 ---
 
-## 5. "FLAKE" IS A CONCLUSION, NOT A STARTING HYPOTHESIS
+## 6. "FLAKE" IS A CONCLUSION, NOT A STARTING HYPOTHESIS
 
 Only two things support it: the same check passed on this exact input before, or the run
 died before any test body executed (checkout, install, runner loss). Absent one of those,
@@ -126,7 +131,7 @@ treat the failure as real. One re-run to confirm, at most; a second failure is a
 
 ---
 
-## 6. OWNERSHIP
+## 7. OWNERSHIP
 
 "Pre-existing." "Not caused by my changes." "Environment issue." These may be true and
 are never a stopping point. Diagnose far enough to know which it is, say what you found,
@@ -134,7 +139,7 @@ then decide with the operator. A failure you walked past is a failure you shippe
 
 ---
 
-## 7. WHEN YOU ARE STUCK, ESCALATION FORMAT
+## 8. WHEN YOU ARE STUCK, ESCALATION FORMAT
 
 Once repetition has replaced evidence and the retry budget is spent, escalate once:
 
@@ -148,7 +153,7 @@ A stuck report without evidence per attempt asks someone else to start from zero
 
 ---
 
-## 8. SELF-CHECK
+## 9. SELF-CHECK
 
 - [ ] Reproduced the exact symptom before changing anything.
 - [ ] I can state the mechanism in one sentence.

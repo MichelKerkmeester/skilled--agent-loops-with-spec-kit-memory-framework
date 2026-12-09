@@ -22,7 +22,6 @@
   },
   "instructions": [
     { "name": "AGENTS.md", "kind": "file", "source": "AGENTS.md" },
-    { "name": "CLAUDE.md", "kind": "file", "source": "AGENTS.md" },
-    { "name": "REPO RULES.md", "kind": "file", "source": "REPO RULES.md" }
+    { "name": "CLAUDE.md", "kind": "file", "source": "AGENTS.md" }
   ]
 }

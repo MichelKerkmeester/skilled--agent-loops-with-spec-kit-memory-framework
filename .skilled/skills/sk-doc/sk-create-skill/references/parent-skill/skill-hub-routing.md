@@ -1,5 +1,5 @@
 ---
-title: "Rule: Skill hub routing"
+title: "Skill hub routing"
 description: "A hub routes in two stages, so a mode registered on one surface is not reachable, and a gate run without its hub argument reports on a hub you did not touch."
 trigger_phrases:
   - "hub routing"
@@ -22,16 +22,27 @@ trigger_phrases:
   - "mode not routed"
   - "hub registry"
 importance_tier: normal
-contextType: reference
-version: 1.0.0.3
+contextType: implementation
+version: 1.1.0.0
 ---
 
-# Rule: Skill hub routing
+# Skill hub routing
 
-> Routed from [`REPO RULES.md`](../../REPO%20RULES.md). Load it before wiring, rewiring or removing a mode in a parent-hub skill, or before reporting that one routes. It sits in the routing carve-out of section 4: verifying wiring you changed is In, selecting a route is not.
-> Expands `AGENTS.md`, never overrides it. Where they appear to disagree, `AGENTS.md` wins and this file is wrong. Say so.
+Open this before wiring, rewiring or removing a mode in a parent-hub skill, or before reporting that one routes.
 
-## Fires when
+---
+
+## 1. OVERVIEW
+
+### Purpose
+
+**Report a mode as routed only after checking both stages against the hub you actually changed.**
+
+The failure is quiet: the entry exists, every validator is green, and nothing reaches the mode.
+
+It expands `AGENTS.md` and never overrides it. Where the two appear to disagree, `AGENTS.md` wins and this file is wrong. Say so.
+
+### When to Use
 
 - Adding, renaming or removing a mode in a hub that carries `mode-registry.json` and `hub-router.json`.
 - Creating a new skill that will live under a hub, or refactoring one that already does.
@@ -39,15 +50,9 @@ version: 1.0.0.3
 - Reporting that a mode is registered, routed, reachable or integrated.
 - Running a per-hub gate and quoting its result.
 
-## The rule
-
-**Report a mode as routed only after checking both stages against the hub you actually changed.**
-
-The failure is quiet: the entry exists, every validator is green, and nothing reaches the mode.
-
 ---
 
-## 1. THE TWO STAGES
+## 2. THE TWO STAGES
 
 The advisor scores the **hub**. Most nested modes are `routingClass: "metadata"`, resolved by hub membership, with no advisor entry of their own, and a second skill-shaped `graph-metadata.json` below the root is rejected. A minority are not: `lexical` and `alias-fold` modes carry their own advisor entries and projection maps, and `command-bridge` modes route by command surface. **Read the class before assuming which path applies.**
 
@@ -66,7 +71,7 @@ A `metadata` mode's vocabulary reaches the advisor **only** through the hub's `g
 
 ---
 
-## 2. REGISTERED IS NOT ROUTED
+## 3. REGISTERED IS NOT ROUTED
 
 Before saying a mode is integrated, confirm every surface carries it. The authoritative list, with what each one breaks, is section 7 of `parent-skills-nested-packets.md`, which `sk-doc` routes to.
 
@@ -81,18 +86,18 @@ The two most often missed:
 
 ---
 
-## 3. CHECK THE HUB YOU CHANGED
+## 4. CHECK THE HUB YOU CHANGED
 
 A per-hub gate run without its hub argument reports on whichever hub it defaults to. The output is green, detailed and about something else.
 
 Pass the hub path explicitly to the repository's parent-skill checker, and read the
 subject line before the verdict. Then replay both stages with a real request for the mode. The commands are in the reference above.
 
-**The failure this prevents:** a green run that certifies a hub you never touched. This is the green-run-lies case from [`evidence-and-proof.md`](evidence-and-proof.md) with a specific, repeatable shape.
+**The failure this prevents:** a green run that certifies a hub you never touched. This is the green-run-lies case from [`evidence-and-proof.md`](../../../../sk-code/shared/references/universal/evidence-and-proof.md) with a specific, repeatable shape.
 
 ---
 
-## 4. KEEP THE ALIAS NARROW
+## 5. KEEP THE ALIAS NARROW
 
 An alias earns its place by catching a request for **this** mode. A term that also matches unrelated work (`rule file`, `config`, `template`) captures traffic the hub cannot serve.
 
@@ -100,7 +105,7 @@ Replay each new alias against a plausible out-of-domain phrase before shipping i
 
 ---
 
-## 5. WHERE THE DETAIL LIVES
+## 6. WHERE THE DETAIL LIVES
 
 This rule carries the discipline. The mechanics belong to the skills that own them.
 
@@ -114,7 +119,7 @@ This rule carries the discipline. The mechanics belong to the skills that own th
 
 ---
 
-## 6. SELF-CHECK
+## 7. SELF-CHECK
 
 - [ ] I know which stage I changed, and I checked the other one.
 - [ ] Every surface in the reference list carries the mode, not just the registry.

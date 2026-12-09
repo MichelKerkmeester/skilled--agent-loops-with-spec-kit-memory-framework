@@ -1,5 +1,5 @@
 ---
-title: "Rule: Delegation and orchestration"
+title: "Delegation and orchestration"
 description: "Delegating makes you the orchestrator; brief with evidence, and no single model's verdict closes a question."
 trigger_phrases:
   - "orchestrate posture"
@@ -25,16 +25,27 @@ trigger_phrases:
   - "sub-agent result"
   - "delegate to another model"
 importance_tier: important
-contextType: reference
-version: 1.0.1.2
+contextType: implementation
+version: 1.1.0.0
 ---
 
-# Rule: Delegation and orchestration
+# Delegation and orchestration
 
-> Routed from [`REPO RULES.md`](../../REPO%20RULES.md). Load before work leaves your hands.
-> Expands `AGENTS.md`, never overrides it. Where they appear to disagree, `AGENTS.md` wins and this file is wrong. Say so.
+Open this before work leaves your hands.
 
-## Fires when
+---
+
+## 1. OVERVIEW
+
+### Purpose
+
+**When you hand work to another runtime you become its orchestrator, not its author:
+brief it with evidence and a frozen scope, and judge what comes back against the
+repository, no single model's verdict, the delegate's or your own, closes a question.**
+
+It expands `AGENTS.md` and never overrides it. Where the two appear to disagree, `AGENTS.md` wins and this file is wrong. Say so.
+
+### When to Use
 
 - About to **decide whether** to hand work to another runtime at all.
 - About to hand work to another runtime: a CLI executor, a sub-agent, a fan-out lineage, a deep loop.
@@ -42,19 +53,13 @@ version: 1.0.1.2
 - About to accept, quote, or act on what a delegate returned.
 - About to answer a judgment question, "is this the right design", "is this rule needed", "which approach is better", from your own reading alone.
 
-## The rule
-
-**When you hand work to another runtime you become its orchestrator, not its author:
-brief it with evidence and a frozen scope, and judge what comes back against the
-repository, no single model's verdict, the delegate's or your own, closes a question.**
-
 ---
 
-## 1. THE POSTURE SWITCH
+## 2. THE POSTURE SWITCH
 
 One check comes first: **is delegating cheaper than doing it?** A dispatch costs
 a brief, a wait, and a verification pass. Work you could finish in the time it takes to
-write the brief is work you should finish, see [`prevent-overengineering.md`](prevent-overengineering.md).
+write the brief is work you should finish, see [`prevent-overengineering.md`](../../../sk-code/shared/references/universal/prevent-overengineering.md).
 
 The failure this prevents: dispatching as though the delegate were you with more time.
 It has no memory of this session, and no access to what you already ruled out.
@@ -66,7 +71,7 @@ It has no memory of this session, and no access to what you already ruled out.
 
 ---
 
-## 2. BEFORE YOU DISPATCH
+## 3. BEFORE YOU DISPATCH
 
 Five things, in order. None is optional.
 
@@ -77,7 +82,7 @@ Five things, in order. None is optional.
    changes nothing in the repository outside that lineage's directory until the run
    settles, because the runner's write containment reverts every out-of-lineage change
    and fails the run.
-3. **Freeze the scope in the brief itself.** See [`scope-discipline.md`](scope-discipline.md).
+3. **Freeze the scope in the brief itself.** See [`scope-discipline.md`](../../../sk-code/shared/references/universal/scope-discipline.md).
 4. **State the shape of an acceptable answer.** Not the answer, the shape. A file list,
    a table with named columns, a verdict plus citations.
 5. **Pre-resolve every gate the delegate cannot ask you about.** A dispatched worker obeys
@@ -88,7 +93,7 @@ Five things, in order. None is optional.
 
 ---
 
-## 3. A BRIEF CARRIES EVIDENCE, NOT PREFERENCE
+## 4. A BRIEF CARRIES EVIDENCE, NOT PREFERENCE
 
 A brief that says *do what you think is best* gets back a sample from a distribution, not
 a finding about this repository.
@@ -104,7 +109,7 @@ restatement of the brief's own assumptions, and reads as corroboration.
 
 ---
 
-## 4. ONE MODEL IS ONE OPINION
+## 5. ONE MODEL IS ONE OPINION
 
 For a **factual** question (does this symbol exist, does this test pass, what does this
 file say), one delegate is enough, because the repository can settle it and you will
@@ -123,10 +128,10 @@ Agreement between two runs of the same model is not corroboration.
 
 ---
 
-## 5. WHAT COMES BACK IS UNVERIFIED
+## 6. WHAT COMES BACK IS UNVERIFIED
 
 A delegate reporting `COMPLETE` has reported a claim about itself, see
-[`evidence-and-proof.md`](evidence-and-proof.md) §7. Four checks before you quote a return:
+[`evidence-and-proof.md`](../../../sk-code/shared/references/universal/evidence-and-proof.md) §8. Four checks before you quote a return:
 
 - **Does the citation resolve?** Open one of them. A fabricated `file:line` is the
   cheapest thing to detect and the most expensive thing to propagate.
@@ -154,7 +159,7 @@ underspecified or the evidence is thin. Find which, and say which. A tally is no
 
 ---
 
-## 6. YOUR OWN OPINION IS ALSO ONE OPINION
+## 7. YOUR OWN OPINION IS ALSO ONE OPINION
 
 Skipping delegation because you already know the answer is the same single-lens
 failure, minus the paper trail. When you are about to answer a
@@ -166,7 +171,7 @@ supports, in a session where checking would have cost one dispatch.
 
 ---
 
-## 7. SCOPE TRAVELS WITH THE WORK
+## 8. SCOPE TRAVELS WITH THE WORK
 
 The delegate inherits your frozen scope and cannot widen it. If it comes back having
 fixed something adjacent, that is not a bonus, it is an unreviewed change, and it goes
@@ -175,7 +180,7 @@ delegating did not transfer that.
 
 You also stay accountable for what the delegate did. "The sub-agent wrote it" is not a
 defect report. It is the same sentence as "not my code", which
-[`evidence-and-proof.md`](evidence-and-proof.md) already refuses.
+[`evidence-and-proof.md`](../../../sk-code/shared/references/universal/evidence-and-proof.md) already refuses.
 
 **Do not commit what you did not read, and staging by name is not enough.** A live
 delegate's edits sit in your working tree. `git add -A` is the obvious trap. The quieter
@@ -193,10 +198,10 @@ reverse. When a delegate's work does belong in your commit, read it first and sa
 
 ---
 
-## 8. WHAT THIS RULE IS NOT
+## 9. WHAT THIS RULE IS NOT
 
 - **Not a mandate to delegate.** A dispatch that costs more than doing the work is a
-  restraint failure, see [`prevent-overengineering.md`](prevent-overengineering.md). Most tasks are
+  restraint failure, see [`prevent-overengineering.md`](../../../sk-code/shared/references/universal/prevent-overengineering.md). Most tasks are
   cheaper done directly.
 - **Not permission to defer the verdict.** The orchestrator decides. A delegate that
   returns three options has returned three options, not a decision.
@@ -204,7 +209,7 @@ reverse. When a delegate's work does belong in your commit, read it first and sa
 
 ---
 
-## 9. SELF-CHECK
+## 10. SELF-CHECK
 
 - [ ] I read the executor's own contract before composing the prompt.
 - [ ] The brief names the files to read, the frozen scope, and the shape of the answer.
@@ -212,7 +217,7 @@ reverse. When a delegate's work does belong in your commit, read it first and sa
 - [ ] Write authority was bound before the delegate started, not corrected after.
 - [ ] For every judgment claim I am about to repeat, I diverged the lens, grounded it, or escalated it.
 - [ ] I opened every citation I am about to repeat, not a sample, one resolved citation
-      proves nothing about the others, and §5 says why that matters.
+      proves nothing about the others, and §6 says why that matters.
 - [ ] The paths the delegate touched match the paths I authorized.
 - [ ] Where I answered from my own reading alone, I said so and said what would change it.
 - [ ] Delegating was cheaper than doing it, and I can say why.

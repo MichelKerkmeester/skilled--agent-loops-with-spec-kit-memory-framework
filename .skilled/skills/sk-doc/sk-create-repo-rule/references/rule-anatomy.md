@@ -9,30 +9,26 @@ trigger_phrases:
   - "divergence classification"
 importance_tier: important
 contextType: reference
-version: 1.1.3.0
+version: 1.1.4.0
 ---
 
 # Rule Anatomy Contract
 
-Derived from the corpus under `.skilled/repo-rules/` plus the router, parsed structurally rather
+Derived from the corpus under `.skilled/repo-rules/` and its generated cards, parsed structurally rather
 than recalled. Nothing below is aspirational: every MUST element is carried by every
 shipped rule.
 
 Corpus figures are deliberately not restated here. To see the current ones, run
 `node .skilled/skills/sk-doc/sk-create-repo-rule/scripts/check-repo-rules.cjs` (the
-corpus checker) from the repository root. For the corpus as it stands, its eleven checks
+corpus checker) from the repository root. For the corpus as it stands, its seven checks
 report:
 
-- count parity
-- link wiring
 - trigger-phrase uniqueness
 - the line ceiling
 - frontmatter keys
 - divider parity
 - rule-body links
 - fires-when sections
-- index summaries against each rule's description
-- fires-when coverage (every Fires-when bullet named in its router row)
 - card sync (every committed card under `cards/` equal to the card
   `build-rule-cards.cjs` renders from its rule)
 
@@ -81,17 +77,17 @@ Every one of these is carried by every shipped rule. A generated rule that omits
 |---------|-------|----------|
 | Frontmatter | Six keys, one order: `title`, `description`, `trigger_phrases`, `importance_tier`, `contextType`, `version` | Every rule, in exactly one distinct key order across the corpus |
 | Title line | `# Rule: <Subject>` | Every rule |
-| Routed-from line | `> Routed from [REPO RULES.md](../../REPO%20RULES.md). <when to load>.` under `.skilled/repo-rules/`, or `../REPO%20RULES.md` under a root `repo-rules/` | Every rule |
+| Applied-by line | `> Applied by Gate 6 in [AGENTS.md](../../AGENTS.md) through its card in the session brief. <when it fires>.` under `.skilled/repo-rules/`, or `../AGENTS.md` under a root `repo-rules/` | Every rule |
 | Subordination line | `> Expands AGENTS.md, never overrides it. Where they appear to disagree, AGENTS.md wins and this file is wrong. Say so.` | Every rule, verbatim |
 | `## Fires when` | Unnumbered; a bullet list of actions, not topics | Every rule |
 | `## The rule` | Unnumbered; exactly one bold binding sentence, then at most a short gloss | Every rule |
 | Numbered body | `## N. ALL CAPS TITLE`, sequential from 1 | Every rule, all uppercase outside backticks |
-| Divider discipline | One `---` per numbered section | Every rule and the router — dividers equal numbered sections, with no exception |
+| Divider discipline | One `---` per numbered section | Every rule: dividers equal numbered sections, with no exception |
 | Closing self-check | Final numbered section, titled `SELF-CHECK`, a `- [ ]` checklist | Every rule |
-| Back-link | A link to the router that resolves from the rule's own folder: `../../REPO%20RULES.md` from `.skilled/repo-rules/`, `../REPO%20RULES.md` from a root `repo-rules/` | Every rule |
+| Back-link | A link to `AGENTS.md` that resolves from the rule's own folder: `../../AGENTS.md` from `.skilled/repo-rules/`, `../AGENTS.md` from a root `repo-rules/` | Every rule |
 
 **The strongest invariant is the divider rule.** Dividers equal numbered sections in
-every file including the router, with zero variance. It is the one structural property a
+every rule file, with zero variance. It is the one structural property a
 generator can assert without qualification.
 
 ---
@@ -137,7 +133,7 @@ explanation should be looked at.
 
 ## 5. INTER-RULE CROSS-REFERENCES
 
-Every rule links back to the router, and sideways links between rules stay few next to
+Every rule links back to `AGENTS.md`, and sideways links between rules stay few next to
 the doctrine each rule holds. `check-repo-rules.cjs` reports the live link count, so this
 page states no number that can go stale.
 

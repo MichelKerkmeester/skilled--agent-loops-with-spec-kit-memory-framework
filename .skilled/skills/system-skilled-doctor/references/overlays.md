@@ -12,7 +12,7 @@ trigger_phrases:
   - "roll back a re-pin"
 importance_tier: normal
 contextType: general
-version: 1.0.64.0
+version: 1.0.65.0
 ---
 
 # Vendored Skilled Overlays
@@ -341,7 +341,7 @@ By default the guard refuses only what an overlay already owns. Every other writ
 {
   "strictWrites": true,
   "generated": [".claude/agents/**", ".skilled/**/graph-metadata.json"],
-  "repin": { "rootFiles": ["REPO RULES.md"] }
+  "repin": { "rootFiles": ["CONTRIBUTING.md"] }
 }
 ```
 
@@ -417,7 +417,7 @@ A re-pin replaces the vendored copy with a newer upstream commit and puts the ov
 - **The runtime folders:** each one whole, so an upstream runtime file that drifted comes back. A project's own files in those folders stay, because upstream never ships them. With no `repin.runtimeFolders` in the manifest they are `.claude`, `.codex`, `.cursor`, `.devin`, `.dsh`, `.opencode`, `.pi` and `.vibe`.
 - **Deleted paths:** whatever upstream removed between the two commits is removed here too.
 
-A path in the manifest's `repin.exclude` list is never copied over, which keeps a project's real folder where upstream ships a link. Root files such as `AGENTS.md` and `REPO RULES.md` are never copied, so a re-pin never overwrites the project's own copy.
+A path in the manifest's `repin.exclude` list is never copied over, which keeps a project's real folder where upstream ships a link. Root files such as `AGENTS.md` and `CONTRIBUTING.md` are never copied, so a re-pin never overwrites the project's own copy.
 
 Name the root files the copy carries from upstream in `repin.rootFiles`. The re-pin report then prints one `root-file` line for each of them that upstream changed, however long the `not-copied` list is. A line that says no overlay owns the file means its upstream change is carried over by hand, or the file is adopted. A line that says to rebase the overlay means an overlay owns it and its source needs the upstream change.
 

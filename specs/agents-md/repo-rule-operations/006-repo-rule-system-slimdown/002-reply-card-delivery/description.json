@@ -1,0 +1,19 @@
+{
+  "specFolder": "agents-md/repo-rule-operations/006-repo-rule-system-slimdown/002-reply-card-delivery",
+  "description": "Phase 2: reply-card-delivery",
+  "keywords": [
+    "phase",
+    "reply-card-delivery"
+  ],
+  "lastUpdated": "2026-12-09T08:18:04.963Z",
+  "specId": "001",
+  "folderSlug": "reply-card-delivery",
+  "parentChain": [
+    "agents-md",
+    "repo-rule-operations",
+    "006-repo-rule-system-slimdown"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

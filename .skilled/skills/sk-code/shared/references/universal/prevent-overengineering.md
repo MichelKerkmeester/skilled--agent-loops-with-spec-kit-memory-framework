@@ -1,5 +1,5 @@
 ---
-title: "Rule: Prevent overengineering"
+title: "Prevent overengineering"
 description: "Build the smallest thing that solves the stated problem; take a costlier move only by naming what fails at the cheaper one."
 trigger_phrases:
   - "restraint ladder"
@@ -24,24 +24,19 @@ trigger_phrases:
   - "fallback for a constraint that does not exist"
   - "over-engineering"
 importance_tier: important
-contextType: reference
-version: 1.0.1.4
+contextType: implementation
+version: 1.1.0.0
 ---
 
-# Rule: Prevent overengineering
+# Prevent overengineering
 
-> Routed from [`REPO RULES.md`](../../REPO%20RULES.md). Load before the first write of anything new.
-> Expands `AGENTS.md`, never overrides it. Where they appear to disagree, `AGENTS.md` wins and this file is wrong. Say so.
+Open this before the first write of anything new.
 
-## Fires when
+---
 
-- Adding a file, module, class, interface, abstraction, config option, feature flag, layer, or dependency.
-- Writing a spec or plan whose scope adds a file, module, option, layer, or dependency, before that scope is frozen.
-- Generalizing something that already works for its one caller.
-- Writing or thinking: *flexible*, *future-proof*, *scalable*, *extensible*, *might need*, *best practice*, *while we're here*.
-- Adding a test beyond the coverage floor, or wrapping something already callable.
+## 1. OVERVIEW
 
-## The rule
+### Purpose
 
 **Build the smallest thing that solves the stated problem. Build the bigger thing only
 after naming what fails at the smaller one.**
@@ -49,9 +44,19 @@ after naming what fails at the smaller one.**
 "It's cleaner" is not a failure. "A future caller might" is not a failure. A failure
 is something that breaks today, for a requirement that exists today.
 
+It expands `AGENTS.md` and never overrides it. Where the two appear to disagree, `AGENTS.md` wins and this file is wrong. Say so.
+
+### When to Use
+
+- Adding a file, module, class, interface, abstraction, config option, feature flag, layer, or dependency.
+- Writing a spec or plan whose scope adds a file, module, option, layer, or dependency, before that scope is frozen.
+- Generalizing something that already works for its one caller.
+- Writing or thinking: *flexible*, *future-proof*, *scalable*, *extensible*, *might need*, *best practice*, *while we're here*.
+- Adding a test beyond the coverage floor, or wrapping something already callable.
+
 ---
 
-## 1. THE REVERSAL-COST ORDER
+## 2. THE REVERSAL-COST ORDER
 
 Start at the cheapest move every time. **Take a costlier one only by writing the sentence
 that says what fails at the cheaper one** in the response, not just in your head.
@@ -88,11 +93,11 @@ past the move you can justify.
 
 ---
 
-## 2. THE PRE-WRITE PASS
+## 3. THE PRE-WRITE PASS
 
 After reading the existing code, before the first edit, and before a spec or plan freezes its scope:
 
-1. **Does this need to exist?** Walk §1 in order. Answer by naming the move and writing
+1. **Does this need to exist?** Walk §2 in order. Answer by naming the move and writing
    its climbing sentence.
 2. **What does it touch?** If the change can break a caller or a shared contract, name
    the owning module, one real caller (`file:line`) and the contract that must not
@@ -102,18 +107,18 @@ After reading the existing code, before the first edit, and before a spec or pla
 
 ---
 
-## 3. TWO SIGNALS `AGENTS.md` DOES NOT CARRY
+## 4. TWO SIGNALS `AGENTS.md` DOES NOT CARRY
 
 Its Restraint Signals table binds and is not repeated here.
 
 | Signal | What it means | Do this |
 |--------|---------------|---------|
-| A config option "so we can change it later" | a decision deferred into a permanent branch | Hardcode it (§4) |
+| A config option "so we can change it later" | a decision deferred into a permanent branch | Hardcode it (§5) |
 | A wrapper that only forwards arguments | indirection with no behavior | Call the thing directly |
 
 ---
 
-## 4. SPECIFIC RESTRAINTS
+## 5. SPECIFIC RESTRAINTS
 
 **Options.** Every option is a permanent branch in the code, a row in the docs, and an
 axis in the test matrix. Default to hardcoding. An option earns existence when **two
@@ -147,7 +152,7 @@ case" is not an environment.
 
 ---
 
-## 5. WHAT THIS RULE IS NOT
+## 6. WHAT THIS RULE IS NOT
 
 Restraint constrains *how much you build*, never *how much you deliver*.
 
@@ -160,7 +165,7 @@ Restraint constrains *how much you build*, never *how much you deliver*.
 
 ---
 
-## 6. SELF-CHECK
+## 7. SELF-CHECK
 
 - [ ] Named the move and wrote the climbing sentence for every move past "build nothing".
 - [ ] When two moves cost the same, I took the one that handles the edge cases correctly. A shorter diff that the next reader must decode did not count as cheaper.

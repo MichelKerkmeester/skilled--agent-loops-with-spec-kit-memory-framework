@@ -1,16 +1,23 @@
 ---
 name: sk-create-repo-rule
-description: Author, revise or retire a repo rule from a user's request, with the decision tests that refuse most of them.
+description: Author, revise or retire a reply rule under repo-rules/ and keep its card in sync, with the decision tests that refuse most requests.
 allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
 version: 1.1.8.0
 ---
 
 # create-repo-rule
 
-`create-repo-rule` is the repo-rule authoring workflow packet of the `sk-doc` family. It
+`create-repo-rule` is the reply-rule authoring workflow packet of the `sk-doc` family. It
 turns a user's request — a behaviour they want, or a failure they keep hitting — into a
-file in the target repository's rules directory (`.skilled/repo-rules/` where a `.skilled`
-source root exists, `repo-rules/` otherwise), wired into its `REPO RULES.md` router.
+reply rule in the target repository's rules directory (`.skilled/repo-rules/` where a
+`.skilled` source root exists, `repo-rules/` otherwise), and rebuilds the generated card
+that carries it into every session brief.
+
+A reply rule governs how a substantive reply reads, what a turn hands back, or how it
+reports what it does not know. `AGENTS.md` Gate 6 applies every one of them through its
+card. **A rule that governs a specific action** (a commit, a debugging loop, a dispatch,
+a skill-hub edit) is not a reply rule. It belongs in the references of the skill that owns
+that action, where it loads with that skill.
 
 **Most requests should not become a rule.** The four decision tests in
 `references/decision-tests.md` refuse more than they admit, and running them first is the
@@ -26,18 +33,19 @@ removed when it stops earning its load. This mode owns all three.
 
 ### Activation Triggers
 
-- Someone asks for a repo rule, a project rule, or a convention that should bind before an action.
-- Someone describes a recurring failure and asks how to stop it happening again.
-- An existing rule needs changing because it no longer matches how the work is done.
-- A rule needs retiring because nothing it prevents still happens.
-- A repository needs a rule router because it has none.
+- Someone asks for a repo rule, a reply rule, or a convention about how replies read.
+- Someone describes a recurring reply failure and asks how to stop it happening again.
+- An existing reply rule needs changing because it no longer matches how the work is done.
+- A reply rule needs retiring because nothing it prevents still happens.
+- A rule card is stale, missing or orphaned and needs rebuilding.
 
-Keyword triggers: `create repo rule`, `/create:repo-rule`, `repo rule`, `project rule`, `REPO RULES.md`, `repo-rules`, `add a rule`, `retire a rule`, `revise a rule`, `trigger table`, `rule router`.
+Keyword triggers: `create repo rule`, `/create:repo-rule`, `repo rule`, `reply rule`, `project rule`, `repo-rules`, `add a rule`, `retire a rule`, `revise a rule`, `rule card`.
 
 ### When NOT to Use
 
 - **It teaches how to do something.** A skill is capability, a rule is constraint. Route to the skill-authoring mode.
-- **It must bind on every turn.** Content that holds when no trigger fires belongs in the always-loaded document, not behind a trigger. This is decision test 1 and the most common refusal.
+- **It governs a specific action.** A rule for commits, debugging, dispatch or any other action belongs in the owning skill's references. This is decision test 1 and the most common refusal.
+- **It must bind as a hard blocker.** A gate or a law belongs in the always-loaded document, not in a card.
 - **It is routing.** Which skill, which command, which agent, which flags. The always-loaded document and the skills it routes to own that.
 - **It is one line, not a cluster.** A single row is a section inside an existing rule.
 - **A sibling mode already produces it.** README, changelog, command, catalog, playbook and diagram all have owners.
@@ -46,9 +54,9 @@ Keyword triggers: `create repo rule`, `/create:repo-rule`, `repo rule`, `project
 
 ## 2. SMART ROUTING
 
-`sk-doc` routes repo-rule authoring here: the request names a repo rule, a project rule, `REPO RULES.md` or `/create:repo-rule`.
+`sk-doc` routes repo-rule authoring here: the request names a repo rule, a reply rule, a rule card or `/create:repo-rule`.
 The hub's mode signal selects this packet.
-Four operations route here: create, revise, retire and router.
+Three operations route here: create, revise and retire. Each ends by rebuilding the cards.
 The operation decides which resources load, and the decision tests decide whether anything should be authored at all.
 
 `references/decision-tests.md` loads first on every path, including retire, because whether a rule should exist and whether it should still exist are the same four questions.
@@ -62,43 +70,44 @@ Read [`ROUTER.md`](./ROUTER.md) before selecting skill-local resources; open onl
 
 ### Create
 
-1. **Run the four decision tests.** Always-loaded, scope boundary, four-part refusal, restraint.
-2. **On refusal**, name the test that failed and where the content goes instead — the tests' section 6 maps every refusal to a destination. Stop here. This is the common outcome.
-3. **Check the destination exists.** No `REPO RULES.md` in the target repository means no rule can load; emit the router from `assets/repo-rules-router-template.md` first.
-4. **Fill `assets/repo-rule-template.md`.** Ten fixed elements, open numbered body, aim under 160 lines.
-5. **Run `references/creation-standards.md` against the draft.** Structure is checkable and is not the bar; a rule can pass every assertion and be worth nobody's context.
-6. **Wire it**: a trigger row and an index row in the router, and a pointer from the `AGENTS.md` section it governs.
+1. **Run the four decision tests.** Reply scope, hard-blocker boundary, four-part refusal, restraint.
+2. **On refusal**, name the test that failed and where the content goes instead. The tests' section 6 maps every refusal to a destination, the owning skill's references for an action rule. Stop here. This is the common outcome.
+3. **Fill `assets/repo-rule-template.md`.** Ten fixed elements, open numbered body, aim under 160 lines.
+4. **Run `references/creation-standards.md` against the draft.** Structure is checkable and is not the bar; a rule can pass every assertion and be worth nobody's context.
+5. **Rebuild the cards**: `node .skilled/skills/sk-doc/sk-create-repo-rule/scripts/build-rule-cards.cjs`. A rule reaches sessions only through its card, so a rule without one is inert.
+6. **Name it in Gate 6's fallback list** in `AGENTS.md`, the files a session loads when its brief carries no cards, and point at it from any `AGENTS.md` section it expands. That name and those pointers are the only `AGENTS.md` edits this mode makes.
 7. **Verify by running the checker**, not by eye: `node .skilled/skills/sk-doc/sk-create-repo-rule/scripts/check-repo-rules.cjs`.
    It exits non-zero on any failure, and it asserts:
-   - count parity across the rule files and both router tables.
-   - row coverage with link resolution.
-   - trigger-phrase uniqueness, the line ceiling, frontmatter keys, divider parity and rule links.
-   - fires-when sections.
-   - that every index summary matches its rule's own description.
-   - that every Fires-when bullet has a counterpart in its router row.
+   - trigger-phrase uniqueness and the line ceiling.
+   - frontmatter keys and divider parity.
+   - that every link in a rule body resolves.
+   - that every rule declares its firing conditions.
    - that every committed rule card still matches the card its rule renders.
 
-   A hand check of the same properties is how every one of them drifted before the checker existed. What it cannot judge is whether the rule is worth loading at all, which is `references/creation-standards.md` and still needs a reader.
+   A hand check of the same properties is how every one of them drifted before the checker existed. What it cannot judge is whether the rule is worth carrying in every brief at all, which is `references/creation-standards.md` and still needs a reader.
 
 ### Revise
 
 Run the decision tests again first — a rule that no longer passes them should be retired,
-not patched. Then edit, and if the change alters *when* the rule fires, change the trigger
-row in the same edit or the router lies silently. Bump `version`. Full ordering and the
-`version` convention: `references/agents-md-integration.md` §5.
+not patched. Then edit, rebuild the cards in the same change, and bump `version`. An edit to
+**Fires when**, **The rule** or the self-check changes what every session receives, so a
+stale card is a silent lie the checker catches. Full ordering and the `version` convention:
+`references/agents-md-integration.md` §5.
 
 To learn whether a revision changed behaviour, measure instead of guessing:
 `python3 .skilled/skills/sk-doc/sk-create-repo-rule/scripts/measure-rule-compliance.py`.
 It reads local Claude Code and Codex transcripts and reports, per runtime, delivery
-receipts by channel and compaction window, the Gate 5 and reply-rule miss rates, and each
-reply prohibition split by the rule's git blob version, every rate with its denominator and
-a Wilson 95% interval. It prints aggregates only, never transcript text.
+receipts by channel and compaction window, the reply-rule miss rate, and each reply
+prohibition split by the rule's git blob version, every rate with its denominator and a
+Wilson 95% interval. A brief that carries the rule's card under `## Reply Rules` counts as
+delivery, as does an explicit read. It prints aggregates only, never transcript text.
 
 ### Retire
 
-Pointer first, then index row, then trigger row, then the file — create inverted, so no
-intermediate state leaves a row pointing at nothing. Record why it went. Do not archive;
-git holds the history. Full ordering: `references/agents-md-integration.md` §6.
+Gate 6's fallback name and every pointer first, then the file, then rebuild the cards so the orphaned card
+is deleted. This is create inverted, so no intermediate state names a file that is gone. Record why
+it went. Do not archive; git holds the history. Full ordering:
+`references/agents-md-integration.md` §6.
 
 ---
 
@@ -107,7 +116,7 @@ git holds the history. Full ordering: `references/agents-md-integration.md` §6.
 ### ✅ ALWAYS
 
 1. Run the decision tests before authoring, on every path including retire.
-2. Emit the router first when the target repository has none.
+2. Rebuild the cards in the same change as any rule edit, and run the checker after.
 3. Quote `title` and `description` in frontmatter; both routinely contain a colon.
 4. Keep dividers equal to numbered sections.
 5. Make clear, in every numbered section, what goes wrong without it — in the section's substance if not in a dedicated line.
@@ -115,16 +124,17 @@ git holds the history. Full ordering: `references/agents-md-integration.md` §6.
 
 ### ⛔ NEVER
 
-1. Write a rule that must bind when no trigger fires. That is an `AGENTS.md` row.
+1. Write a reply rule for content that governs a specific action. That belongs in the owning skill's references.
 2. Put routing, skill selection, or dispatch mechanics into a rule.
-3. Edit `AGENTS.md` beyond adding or removing a pointer. The always-loaded document carries hard blockers; anything else is an operator decision.
-4. Add a rule because the set looks thin. The set is subject to its own `overengineering.md`.
-5. Restate another rule instead of linking to it — though the default is no link at all.
-6. Report a refusal as a failure. It is the designed outcome for most requests.
+3. Edit `AGENTS.md` beyond adding or removing the rule's name in Gate 6's fallback list or a pointer to it. The always-loaded document carries hard blockers; anything else is an operator decision.
+4. Edit a card by hand. Cards are generated from their rules, byte for byte.
+5. Add a rule because the set looks thin. Every reply rule rides in every session brief, so each one costs context on every turn.
+6. Restate another rule instead of linking to it, though the default is no link at all.
+7. Report a refusal as a failure. It is the designed outcome for most requests.
 
 ### ⚠️ ESCALATE IF
 
-1. The request needs an `AGENTS.md` change beyond a pointer, or a widening of the router's scope statement.
+1. The request needs an `AGENTS.md` change beyond the rule's fallback name and pointers, or a widening of the reply-rule scope in `references/decision-tests.md` §3.
 2. Two existing rules disagree, and the new rule would have to pick a side.
 3. The proposal fails a test but the operator wants it anyway — that is their call to make explicitly, not one to infer.
 
@@ -134,7 +144,7 @@ git holds the history. Full ordering: `references/agents-md-integration.md` §6.
 
 - A generated rule passes the same structural checks the shipped corpus passes.
 - A refused request leaves the user knowing which test it failed and where the content belongs.
-- A retired rule leaves no dangling router row or pointer.
+- A retired rule leaves no orphaned card, no stale name in Gate 6's fallback list and no dangling pointer.
 - The rule set does not grow because rules were easy to write.
 
 ---
@@ -147,6 +157,5 @@ Routed by [`references/README.md`](references/README.md). Load
 - [`references/decision-tests.md`](references/decision-tests.md): the four tests deciding whether a rule may exist and where refused content goes.
 - [`references/rule-anatomy.md`](references/rule-anatomy.md): the ten fixed elements, what varies and the length bands.
 - [`references/creation-standards.md`](references/creation-standards.md): the five reader tests deciding whether a well-formed rule earns its load.
-- [`references/agents-md-integration.md`](references/agents-md-integration.md): the three wiring points, the scope check and the create, revise and retire orderings.
+- [`references/agents-md-integration.md`](references/agents-md-integration.md): how a rule reaches sessions through its card and Gate 6, and the create, revise and retire orderings.
 - [`assets/repo-rule-template.md`](assets/repo-rule-template.md): the blank a new rule is filled from.
-- [`assets/repo-rules-router-template.md`](assets/repo-rules-router-template.md): the router for a repository that has none.

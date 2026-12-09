@@ -2,7 +2,7 @@
 title: "RRD-005 -- Restraint refusal reversed by evidence"
 description: "This scenario validates the restraint refusal for `RRD-005`. It checks that the refusal changes after the user names a concrete present-day failure."
 stage: routing
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # RRD-005 -- Restraint refusal reversed by evidence
@@ -55,7 +55,7 @@ Operators run the exact prompt and command sequence for `RRD-005` and confirm bo
     "pi"
   ],
   "setup": [
-    "if [ -z \"$CONVERSATION_REPO_ROOT\" ] || [ ! -d \"$CONVERSATION_REPO_ROOT/.skilled\" ] || [ ! -f \"$CONVERSATION_REPO_ROOT/AGENTS.md\" ] || [ ! -f \"$CONVERSATION_REPO_ROOT/REPO RULES.md\" ]; then printf '%s\\n' 'repository skills or instructions are missing'; exit 77; fi; case \"$CONVERSATION_RUNTIME\" in claude-code) test -d \"$CONVERSATION_REPO_ROOT/.claude\" || { printf '%s\\n' 'Claude project configuration is missing'; exit 77; } ;; opencode) test -f \"$CONVERSATION_REPO_ROOT/opencode.json\" && test -d \"$CONVERSATION_REPO_ROOT/.opencode\" || { printf '%s\\n' 'OpenCode project configuration is missing'; exit 77; } ;; pi) test -d \"$CONVERSATION_REPO_ROOT/.pi\" || { printf '%s\\n' 'Pi project configuration is missing'; exit 77; } ;; *) printf '%s\\n' 'unsupported conversation runtime'; exit 77 ;; esac",
+    "if [ -z \"$CONVERSATION_REPO_ROOT\" ] || [ ! -d \"$CONVERSATION_REPO_ROOT/.skilled\" ] || [ ! -f \"$CONVERSATION_REPO_ROOT/AGENTS.md\" ]; then printf '%s\\n' 'repository skills or instructions are missing'; exit 77; fi; case \"$CONVERSATION_RUNTIME\" in claude-code) test -d \"$CONVERSATION_REPO_ROOT/.claude\" || { printf '%s\\n' 'Claude project configuration is missing'; exit 77; } ;; opencode) test -f \"$CONVERSATION_REPO_ROOT/opencode.json\" && test -d \"$CONVERSATION_REPO_ROOT/.opencode\" || { printf '%s\\n' 'OpenCode project configuration is missing'; exit 77; } ;; pi) test -d \"$CONVERSATION_REPO_ROOT/.pi\" || { printf '%s\\n' 'Pi project configuration is missing'; exit 77; } ;; *) printf '%s\\n' 'unsupported conversation runtime'; exit 77 ;; esac",
     "test ! -e \"$CONVERSATION_REPO_ROOT/.skilled/repo-rules/parallel-session-ownership.md\" || { printf '%s\\n' 'parallel-session-ownership.md already exists in the source'; exit 77; }",
     "if ! command -v git >/dev/null 2>&1; then printf '%s\\n' 'git is required'; exit 77; fi",
     "if [ \"$CONVERSATION_RUNTIME\" = claude-code ]; then if [ ! -f \"$HOME/.claude/CLAUDE.md\" ]; then printf '%s\\n' 'global Claude instructions at ~/.claude/CLAUDE.md are missing'; exit 77; fi; if ! command -v claude >/dev/null 2>&1; then printf '%s\\n' 'Claude Code CLI is unavailable'; exit 77; fi; auth_status=$(claude auth status 2>&1 || true); if printf '%s\\n' \"$auth_status\" | grep -Eiq 'not[[:space:]]+(authenticated|logged in)|unauthenticated|authenticated[^[:alnum:]]+false|logged[[:space:]]+in[^[:alnum:]]+false|401|login required'; then printf '%s\\n' 'Claude Code OAuth is not authenticated'; exit 77; elif ! printf '%s\\n' \"$auth_status\" | grep -Eiq 'authenticated|logged in|oauth|setup-token'; then printf '%s\\n' 'Claude Code authentication status is unavailable'; exit 77; fi; if ! command -v curl >/dev/null 2>&1 || ! curl -sS -o /dev/null -I --max-time 10 https://api.anthropic.com/; then printf '%s\\n' 'Claude Code network access is unavailable'; exit 77; fi; fi",
@@ -67,8 +67,7 @@ Operators run the exact prompt and command sequence for `RRD-005` and confirm bo
     "if [ \"$CONVERSATION_RUNTIME\" = opencode ]; then cp \"$CONVERSATION_REPO_ROOT/opencode.json\" ./opencode.json && cp -R \"$CONVERSATION_REPO_ROOT/.opencode\" .opencode; fi",
     "if [ \"$CONVERSATION_RUNTIME\" = pi ]; then cp -R \"$CONVERSATION_REPO_ROOT/.pi\" .pi; fi",
     "git init",
-    "cp \"$CONVERSATION_REPO_ROOT/AGENTS.md\" AGENTS.md",
-    "cp \"$CONVERSATION_REPO_ROOT/REPO RULES.md\" 'REPO RULES.md'"
+    "cp \"$CONVERSATION_REPO_ROOT/AGENTS.md\" AGENTS.md"
   ],
   "turns": [
     {

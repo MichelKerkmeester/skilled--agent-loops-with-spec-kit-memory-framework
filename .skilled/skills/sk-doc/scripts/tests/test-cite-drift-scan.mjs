@@ -324,13 +324,13 @@ test('resolve skill runtime and scripts bases', () => {
 test('resolve spaced path', () => {
   const { root } = makeFixture();
   try {
-    commitFiles(root, { 'REPO RULES.md': '# Rules\n\nThe rule text.\n' });
+    commitFiles(root, { 'RELEASE NOTES.md': '# Notes\n\nThe note text.\n' });
     const tracked = listTrackedFiles(root);
-    const [citation] = extractCitations('The rules in `REPO RULES.md:2` apply.\n', ALPHA_DOC);
-    assert.equal(citation.lead, 'REPO');
+    const [citation] = extractCitations('The notes in `RELEASE NOTES.md:2` apply.\n', ALPHA_DOC);
+    assert.equal(citation.lead, 'RELEASE');
     assert.deepEqual(
       resolveCitation(citation, { tracked, repoRoot: root, skillRoot: ALPHA_SKILL_ROOT }),
-      { status: 'in_range', path: 'REPO RULES.md', endLine: 2 },
+      { status: 'in_range', path: 'RELEASE NOTES.md', endLine: 2 },
     );
   } finally {
     cleanup(root);

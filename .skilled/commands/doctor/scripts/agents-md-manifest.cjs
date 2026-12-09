@@ -7,7 +7,7 @@
 // The manifest's authored keys are decisions: which headings the template ships, which
 // strings tooling greps out of it, what each runtime is expected to load and where the
 // delivery budget sits. The `derived` key is not a decision. It is a copy of the shipped
-// bodies, their hashes and the router rows, taken from the root documents, so a consumer
+// bodies and their hashes, taken from the root document, so a consumer
 // has a machine-readable copy of what it was shipped and the check engine can tell a
 // released body from a locally edited one.
 //
@@ -167,40 +167,6 @@ function sourceStatus({ root, manifest, readOrigin = null }) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
- * Split a router document into the rows of the two tables the manifest carries.
- *
- * @param {string} text - The router document.
- * @param {string} anchor - Text that identifies the table's heading.
- * @returns {Array<Array<string>>} One array of trimmed cells per data row.
- */
-function parseTableRows(text, anchor) {
-  const lines = text.split('\n');
-  const start = lines.findIndex((line) => line.startsWith('#') && line.includes(anchor));
-  if (start === -1) return [];
-
-  const rows = [];
-  let headerWidth = 0;
-  for (let index = start + 1; index < lines.length; index += 1) {
-    const line = lines[index].trim();
-    if (line.startsWith('#')) break;
-    if (!line.startsWith('|')) {
-      // A blank line ends the table; prose after it belongs to the next block.
-      if (rows.length > 0 && line === '') break;
-      continue;
-    }
-    const cells = line.replace(/^\|/u, '').replace(/\|$/u, '').split('|').map((cell) => cell.trim());
-    if (cells.every((cell) => /^:?-+:?$/u.test(cell) || cell === '')) continue;
-    if (headerWidth === 0) {
-      headerWidth = cells.length;
-      continue;
-    }
-    if (cells.length !== headerWidth) continue;
-    rows.push(cells);
-  }
-  return rows;
-}
-
-/**
  * The release-tag history of shipped bodies: every body the current document does not
  * already hold, deduped by hash, in release order.
  *
@@ -278,12 +244,6 @@ function composeDerived({ root, manifest, history = null }) {
   const rootFile = readFile(manifest.root_file);
   if (rootFile.error) return { ok: false, derived: null, errors: [rootFile.error] };
 
-  // A repository may route no rules at all: the router is the optional half of the pair,
-  // and reporting it absent is an answer, not a failure. The shipped template is not.
-  const routerText = fs.existsSync(path.join(root, manifest.router_file))
-    ? fs.readFileSync(path.join(root, manifest.router_file), 'utf8')
-    : null;
-
   const { sections, block, prelude } = segment(rootFile.text, manifest.markers);
   if (block !== null && block.complete === false) {
     return {
@@ -333,13 +293,6 @@ function composeDerived({ root, manifest, history = null }) {
       budget: { total_bytes: Buffer.byteLength(rootFile.text, 'utf8'), prefix_end_bytes: prefixEnd },
       sections: bodies,
       history: history === null ? [] : dedupeBodies(history, currentHashes),
-      repo_rules: {
-        path: manifest.router_file,
-        present: routerText !== null,
-        sha256: routerText === null ? null : sha256(routerText),
-        trigger_rows: routerText === null ? [] : parseTableRows(routerText, 'TRIGGER TABLE'),
-        index_rows: routerText === null ? [] : parseTableRows(routerText, 'INDEX'),
-      },
     },
   };
 }
@@ -380,9 +333,6 @@ function drift(stored, fresh, { compareHistory }) {
     for (const hash of storedHashes) if (!freshHashes.has(hash)) diffs.push(`history: the recorded body ${hash.slice(0, 12)} is no longer released`);
   }
 
-  if (JSON.stringify(stored.repo_rules) !== JSON.stringify(fresh.repo_rules)) {
-    diffs.push(`router rows differ from ${fresh.repo_rules.path}`);
-  }
   return diffs;
 }
 

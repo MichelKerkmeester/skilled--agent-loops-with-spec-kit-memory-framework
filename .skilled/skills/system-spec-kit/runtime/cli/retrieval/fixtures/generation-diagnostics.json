@@ -1,11 +1,11 @@
 {
   "counts": {
     "duplicate-phrase": 49,
-    "missing-frontmatter": 7729,
-    "ok": 21677,
+    "missing-frontmatter": 7728,
+    "ok": 21699,
     "valid-empty-list": 1581
   },
-  "documentsScanned": 31036,
+  "documentsScanned": 31057,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -27,7 +27,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "1730033e275d6a0633b831bc10cd6cb47cceaa1e923390fdcc687b8f55c0f950",
+  "manifestHash": "5c935d174209bc7a123fbafc76883323da71892d03294eada4c6e88b98af1c85",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -36,7 +36,7 @@
       "generic-workflow-word": 71,
       "numeric-only": 38,
       "prose-sentence": 14,
-      "single-token": 349,
+      "single-token": 352,
       "stop-word-only": 9,
       "template-default": 22
     },
@@ -45,9 +45,9 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 48350,
+      "ok": 48502,
       "prose-sentence": 23,
-      "single-token": 154,
+      "single-token": 158,
       "stop-word-only": 1,
       "template-default": 19
     }
@@ -30333,12 +30333,6 @@
     {
       "category": "missing-frontmatter",
       "line": 2,
-      "path": ".skilled/skills/sk-doc/sk-create-repo-rule/manual-testing-playbook/lifecycle-and-wiring/router-bootstrap.md",
-      "reason": "no trigger_phrases key in frontmatter"
-    },
-    {
-      "category": "missing-frontmatter",
-      "line": 2,
       "path": ".skilled/skills/sk-doc/sk-create-repo-rule/manual-testing-playbook/lifecycle-and-wiring/rule-retirement.md",
       "reason": "no trigger_phrases key in frontmatter"
     },
@@ -58885,6 +58879,18 @@
     },
     {
       "path": "specs/agents-md/repo-rule-operations/005-reply-rule-pruning/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/001-action-rules-to-skills/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/002-reply-card-delivery/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/agents-md/repo-rule-operations/006-repo-rule-system-slimdown/003-router-retirement/scratch",
       "reason": "excluded directory"
     },
     {

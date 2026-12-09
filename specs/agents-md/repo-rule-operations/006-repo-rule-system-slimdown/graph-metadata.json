@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "packet_id": "agents-md/repo-rule-operations/006-repo-rule-system-slimdown",
+  "spec_folder": "agents-md/repo-rule-operations/006-repo-rule-system-slimdown",
+  "parent_id": "agents-md/repo-rule-operations",
+  "children_ids": [
+    "agents-md/repo-rule-operations/006-repo-rule-system-slimdown/001-action-rules-to-skills",
+    "agents-md/repo-rule-operations/006-repo-rule-system-slimdown/002-reply-card-delivery",
+    "agents-md/repo-rule-operations/006-repo-rule-system-slimdown/003-router-retirement"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "repo rule system slimdown",
+      "retire the repo rules router",
+      "reply rule card delivery",
+      "action rules moved into skills"
+    ],
+    "key_topics": [
+      "repo",
+      "rule",
+      "system",
+      "slimdown",
+      "retire",
+      "rules",
+      "router",
+      "reply",
+      "card",
+      "delivery",
+      "action",
+      "moved"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      ".skilled/skills/system-spec-kit/runtime/hooks/claude/session-prime.ts"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "session-prime.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-spec-kit/runtime/hooks/claude/session-prime.ts",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Claude Code",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The repo rules reach a session only when the model chooses to read them",
+    "created_at": "2026-12-09T08:18:04Z",
+    "last_save_at": "2026-12-09T09:10:43.176Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md"
+    ],
+    "source_fingerprint": "sha256:8c0c118be5f17167be7837f0e5347556e3a1e434d9ddb62f23414a6ad4f30d1b",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "0e134d2aada3425b834eebc536bcc51c4861f4938c2eb4400532ad9d0d4ced9a"
+    },
+    "last_active_at": null
+  }
+}

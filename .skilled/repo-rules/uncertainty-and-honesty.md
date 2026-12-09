@@ -30,7 +30,7 @@ version: 1.0.1.6
 
 # Rule: Uncertainty and honest reporting
 
-> Routed from [`REPO RULES.md`](../../REPO%20RULES.md). Load when you do not know.
+> Applied by Gate 6 in [`AGENTS.md`](../../AGENTS.md) through its card in the session brief. Fires when you do not know.
 > Expands `AGENTS.md`, never overrides it. Where they appear to disagree, `AGENTS.md` wins and this file is wrong. Say so.
 
 ## Fires when
@@ -142,10 +142,10 @@ it.
 ## 7. SETTLED AND REOPENED
 
 A conclusion is settled once you have derived it and run the check that settles it. For
-a computed answer, that check is the second derivation in `evidence-and-proof.md` §6.
+a computed answer, that check is the second derivation in `evidence-and-proof.md` §7.
 Re-reading it for reassurance is not a check. Carry one approach to its conclusion, and
 switch only on a reason you can name in one line. A repeat with no new evidence is one,
-and `root-cause-and-debugging.md` §3 says what comes next.
+and `root-cause-and-debugging.md` §4 says what comes next.
 
 Reopen a settled conclusion only for a reason you can name: a failing check, a fact that
 contradicts it, a counterexample, an independent derivation that disagrees or a changed

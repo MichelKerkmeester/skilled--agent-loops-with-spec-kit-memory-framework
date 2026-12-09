@@ -10,10 +10,9 @@ on:
       # Every install step in this workflow runs through the retry wrapper.
       - '.github/scripts/npm-ci-retry.sh'
       - '.github/scripts/tests/npm-ci-retry.test.sh'
-      # The root instruction files are the shipped template the manifest copies, so an
-      # edit to either one has to run the suite that keeps that copy fresh.
+      # The root instruction file is the shipped template the manifest copies, so an
+      # edit to it has to run the suite that keeps that copy fresh.
       - 'AGENTS.md'
-      - 'REPO RULES.md'
       # The rebuild workflow's own suite pins the commit message it writes, so a
       # change to that workflow has to run the suite that guards it.
       - '.github/workflows/trigger-index-rebuild.yml'
@@ -58,10 +57,9 @@ on:
       # Every install step in this workflow runs through the retry wrapper.
       - '.github/scripts/npm-ci-retry.sh'
       - '.github/scripts/tests/npm-ci-retry.test.sh'
-      # The root instruction files are the shipped template the manifest copies, so an
-      # edit to either one has to run the suite that keeps that copy fresh.
+      # The root instruction file is the shipped template the manifest copies, so an
+      # edit to it has to run the suite that keeps that copy fresh.
       - 'AGENTS.md'
-      - 'REPO RULES.md'
       # The rebuild workflow's own suite pins the commit message it writes, so a
       # change to that workflow has to run the suite that guards it.
       - '.github/workflows/trigger-index-rebuild.yml'

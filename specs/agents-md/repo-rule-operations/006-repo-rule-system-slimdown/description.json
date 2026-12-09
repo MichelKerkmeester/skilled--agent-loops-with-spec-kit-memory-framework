@@ -1,0 +1,33 @@
+{
+  "level": "2",
+  "specFolder": "agents-md/repo-rule-operations/006-repo-rule-system-slimdown",
+  "description": "Slim the repo rule system: hook-delivered reply card, action rules moved into owning skills, router and Gate 5 retired",
+  "keywords": [
+    "slim",
+    "repo",
+    "rule",
+    "system",
+    "hook-delivered",
+    "reply",
+    "card",
+    "action",
+    "rules",
+    "moved",
+    "owning",
+    "skills",
+    "router",
+    "gate",
+    "retired"
+  ],
+  "lastUpdated": "2026-12-09T08:36:49.988Z",
+  "specId": "006",
+  "folderSlug": "repo-rule-system-slimdown",
+  "parentChain": [
+    "agents-md",
+    "repo-rule-operations"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "09-12-26_09-36__phases-001-seven-action-rules-moved-into-owning.md"
+  ]
+}

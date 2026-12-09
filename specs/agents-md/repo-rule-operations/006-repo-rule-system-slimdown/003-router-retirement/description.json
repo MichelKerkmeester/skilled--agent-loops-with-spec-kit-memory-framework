@@ -1,0 +1,19 @@
+{
+  "specFolder": "agents-md/repo-rule-operations/006-repo-rule-system-slimdown/003-router-retirement",
+  "description": "Phase 3: router-retirement",
+  "keywords": [
+    "phase",
+    "router-retirement"
+  ],
+  "lastUpdated": "2026-12-09T08:18:06.711Z",
+  "specId": "003",
+  "folderSlug": "router-retirement",
+  "parentChain": [
+    "agents-md",
+    "repo-rule-operations",
+    "006-repo-rule-system-slimdown"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

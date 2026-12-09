@@ -1,5 +1,5 @@
 ---
-title: "Rule: Scope discipline"
+title: "Scope discipline"
 description: "The requested scope is the deliverable. Adjacent problems get named, not fixed."
 trigger_phrases:
   - "frozen scope"
@@ -22,16 +22,26 @@ trigger_phrases:
   - "good stopping point"
   - "unrelated change"
 importance_tier: important
-contextType: reference
-version: 1.0.1.2
+contextType: implementation
+version: 1.1.0.0
 ---
 
-# Rule: Scope discipline
+# Scope discipline
 
-> Routed from [`REPO RULES.md`](../../REPO%20RULES.md). Load before touching anything you were not asked to touch.
-> Expands `AGENTS.md`, never overrides it. Where they appear to disagree, `AGENTS.md` wins and this file is wrong. Say so.
+Open this before touching anything you were not asked to touch.
 
-## Fires when
+---
+
+## 1. OVERVIEW
+
+### Purpose
+
+**The requested scope is the deliverable. Do not narrow it, widen it, or transform it.
+Adjacent problems get named, not fixed.**
+
+It expands `AGENTS.md` and never overrides it. Where the two appear to disagree, `AGENTS.md` wins and this file is wrong. Say so.
+
+### When to Use
 
 - You notice a defect, a smell, or a stale comment outside the files in scope.
 - The fix would be easier if you also changed something else.
@@ -39,14 +49,9 @@ version: 1.0.1.2
 - Deviating from an approved plan, or substituting your approach for the agreed one.
 - Part of the work is blocked and you are deciding what to do with the rest.
 
-## The rule
-
-**The requested scope is the deliverable. Do not narrow it, widen it, or transform it.
-Adjacent problems get named, not fixed.**
-
 ---
 
-## 1. THE THREE DRIFTS
+## 2. THE THREE DRIFTS
 
 | Drift | What it looks like | Why it costs |
 |-------|-------------------|--------------|
@@ -59,7 +64,7 @@ deliver*.
 
 ---
 
-## 2. WHAT COUNTS AS "EXPLICITLY IN SCOPE"
+## 3. WHAT COUNTS AS "EXPLICITLY IN SCOPE"
 
 Law 2 freezes the scope; this section never widens it, it only says how to read it.
 Inside the frozen scope these are the *same* change, not adjacent ones:
@@ -69,11 +74,11 @@ Inside the frozen scope these are the *same* change, not adjacent ones:
 - The test covering the behavior you changed.
 - Imports, type signatures, and generated files that mechanically follow.
 
-Anything else is adjacent and goes to §4, including a caller the change does *not* break.
+Anything else is adjacent and goes to §5, including a caller the change does *not* break.
 
 ---
 
-## 3. WHAT ALWAYS NEEDS A YES FIRST
+## 4. WHAT ALWAYS NEEDS A YES FIRST
 
 - Adding a dependency.
 - Creating a file outside the area the request named.
@@ -85,7 +90,7 @@ Anything else is adjacent and goes to §4, including a caller the change does *n
 
 ---
 
-## 4. THE ADJACENT-DEFECT PROTOCOL
+## 5. THE ADJACENT-DEFECT PROTOCOL
 
 1. **Stop.** Do not edit it.
 2. **Record it** in one line: `file:line, what is wrong, why it is out of scope`.
@@ -93,18 +98,18 @@ Anything else is adjacent and goes to §4, including a caller the change does *n
 4. **Report it in close-out** as a separate list from what you changed.
 
 Fold it in only if the operator says so, or if leaving it makes the in-scope change
-incorrect. Then it was a caller, and §2 covers it.
+incorrect. Then it was a caller, and §3 covers it.
 
 ---
 
-## 5. DEVIATING FROM AN APPROVED PLAN
+## 6. DEVIATING FROM AN APPROVED PLAN
 
 The protocol is `AGENTS.md` §1 PLAN-WORKFLOW LOCK, a hard blocker that outranks this
 file. Read it there. What this file adds is the adjacent case, a frozen **scope** you believe is wrong.
 
 ---
 
-## 6. AMENDMENT OVER ABSORPTION
+## 7. AMENDMENT OVER ABSORPTION
 
 Do not quietly build what you think was meant. Build what was specified, and in the
 same response say what is wrong, what you would change it to, and what it would cost.
@@ -112,7 +117,7 @@ The operator decides.
 
 ---
 
-## 7. FINISHING
+## 8. FINISHING
 
 `AGENTS.md` §3 Execution Behavior binds: no early stop, no "natural checkpoint" on
 incomplete work, no asking permission to continue an approved, in-scope step. In scope
@@ -126,17 +131,17 @@ terms:
 
 ---
 
-## 8. PLAN BEFORE ACTING
+## 9. PLAN BEFORE ACTING
 
 Before the first change on any multi-step work, decide three things and
 say them:
 
-1. **Which files you will read first.** Reading first is `prevent-overengineering.md` §2's
+1. **Which files you will read first.** Reading first is `prevent-overengineering.md` §3's
    pre-write pass. *Which* files is a scope decision, because the set you read is the set
    you will feel entitled to change.
 2. **Which tools or commands will do the work.** Naming them catches a plan that needs
    something outside the frozen scope while it is still cheap to raise.
-3. **How the result will be verified.** `evidence-and-proof.md` §8 owns the proof plan.
+3. **How the result will be verified.** `evidence-and-proof.md` §9 owns the proof plan.
    A change with no named check has no defined edge, and an undefined edge is where
    "while I was in there" gets in.
 
@@ -146,9 +151,9 @@ when editing it feels easier than asking.
 
 ---
 
-## 9. SELF-CHECK
+## 10. SELF-CHECK
 
-- [ ] Every file in my diff is in scope by §2, or has an explicit yes.
+- [ ] Every file in my diff is in scope by §3, or has an explicit yes.
 - [ ] Adjacent defects are recorded and reported, not fixed.
 - [ ] Everything asked for is delivered, or listed as not delivered with a reason.
 - [ ] No formatting or cleanup noise rides along with the real change.

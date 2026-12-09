@@ -52,7 +52,7 @@ inputs:
   runtimes: "Optional comma-separated runtime names: claude,opencode,codex,cursor,devin,pi,vibe,dsh. When omitted, the engine selects runtimes whose primary entry already exists in the target root. The core entry is always included."
   mode: "Optional layout mode: auto, whole or merge. The default is auto."
   include: "Optional comma-separated extras: repo-rules,github,utcp,env."
-  link_instructions: "When true, pass --link-instructions to include AGENTS.md, CLAUDE.md and REPO RULES.md."
+  link_instructions: "When true, pass --link-instructions to include AGENTS.md and CLAUDE.md."
   ignore: "Optional ignore destination: exclude, gitignore or none. The default is exclude."
   dry_run: "--dry-run prints the engine's plan and digest, then STATUS=OK without asking (default false). The engine's plan writes nothing either way; the workflow stops before approval and apply."
   plan_digest: "The lowercase SHA-256 digest printed by plan. Apply requires it."

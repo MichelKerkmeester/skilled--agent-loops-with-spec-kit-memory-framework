@@ -126,7 +126,7 @@ Scaffold Skilled components using the `sk-doc` skill. Each command supports `:au
 | Folder README | `/create:readme <target>` | Folder README workflow |
 | Goal (Packet) | `/create:goal <packet path> [top-level\|phase-parent\|child\|retrofit\|phase-add\|amend]` | Author or revise a spec packet's `goal.md` from its own sources |
 | Parent Skill | `/create:skill-parent <skill-name> [create\|update] [--modes <m1,m2,...>]` | Scaffold a parent skill with nested mode packets (one hub identity, registry source of truth) |
-| Repo Rule | `/create:repo-rule <what the rule should bind> [create\|revise\|retire]` | Create, revise or retire a repo rule under `repo-rules/`, wired into `REPO RULES.md` |
+| Repo Rule | `/create:repo-rule <what the rule should bind> [create\|revise\|retire]` | Create, revise or retire a repo rule under `repo-rules/` |
 | Skill | `/create:sk-skill <name> <operation> [type]` | Unified skill create/update/reference/asset workflow |
 | Testing Playbook | `/create:manual-testing-playbook <skill> [create\|update]` | Create or update a rooted `manual-testing-playbook/` package |
 | With Human Voice | `/create:with-human-voice <file or passage> [apply\|score]` | Apply or score prose against the Human Voice Rules |

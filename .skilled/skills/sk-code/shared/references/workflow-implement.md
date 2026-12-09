@@ -8,7 +8,7 @@ trigger_phrases:
   - "surface implementation standards"
 importance_tier: important
 contextType: general
-version: 2.1.6.0
+version: 2.1.7.0
 ---
 
 # Workflow Reference - Implementation
@@ -67,7 +67,7 @@ Before the first edit of non-trivial work, record two facts:
 | Baseline | The starting state, in the shape of the Baseline row in the verification [Baseline And Delta](./workflow-verify.md#baseline-and-delta) table. Write `UNKNOWN` when no safe baseline exists, because verification then has to settle for a narrower claim. |
 | Blast Radius | One phrase, such as `low-blast, reversible`, `medium-blast: multi-file behavior` or `high-blast: touches auth/data/filesystem/config`. |
 
-Then walk the [Design Restraint Ladder](../../shared/references/universal/code-quality-standards.md#design-restraint-ladder-pre-write) and stop at the first rung that holds. The ladder never cuts a P0 item or anything the user asked for. When requested scope looks unnecessary or risky, implement the requirement and raise a scope-amendment recommendation in the same response. Never cut scope silently. The restraint floor belongs to `.skilled/repo-rules/prevent-overengineering.md` sections 1 and 2 and the Restraint Signals table in `AGENTS.md` section 3.
+Then walk the [Design Restraint Ladder](../../shared/references/universal/code-quality-standards.md#design-restraint-ladder-pre-write) and stop at the first rung that holds. The ladder never cuts a P0 item or anything the user asked for. When requested scope looks unnecessary or risky, implement the requirement and raise a scope-amendment recommendation in the same response. Never cut scope silently. The restraint floor belongs to `.skilled/skills/sk-code/shared/references/universal/prevent-overengineering.md` sections 2 and 3 and the Restraint Signals table in `AGENTS.md` section 3.
 
 ### Write
 

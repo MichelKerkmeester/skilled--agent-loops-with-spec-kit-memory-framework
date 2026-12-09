@@ -535,12 +535,12 @@
       "command": "/create:repo-rule",
       "skillId": "sk-doc",
       "ownerMode": "sk-create-repo-rule",
-      "description": "Create, revise or retire a repo rule under repo-rules/, wired into REPO RULES.md. :auto/:confirm.",
+      "description": "Create, revise or retire a reply rule under repo-rules/ and rebuild its card. :auto/:confirm.",
       "ownedSignals": [
         "create a repo rule",
         "add a project rule",
         "retire a repo rule",
-        "wire a rule into REPO RULES.md"
+        "rebuild the rule cards"
       ],
       "standalone": false,
       "mutating": "mutates",

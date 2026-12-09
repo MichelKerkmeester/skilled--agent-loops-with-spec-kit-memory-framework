@@ -723,7 +723,7 @@
       "description": "Per-feature catalog leaf file under */feature-catalog/<category>/ (only the Validation And Tests table Type + placeholder check applies; catalogs do not use emoji/uppercase H2s). allowedValidationTypes is a curated canonical set \u2014 the advisory Type warning surfaces near-dupes/typos to normalize toward these, not to force 2 values on the real corpus"
     },
     "rule": {
-      "description": "Repository rule file under repo-rules/: the expansion of one AGENTS.md clause that REPO RULES.md routes to. Every rule opens with an unnumbered Fires when and The rule, carries numbered sections, and closes with a self-check",
+      "description": "Repository reply rule file under repo-rules/: the expansion of one AGENTS.md clause that Gate 6 applies through the rule's generated card. Every rule opens with an unnumbered Fires when and The rule, carries numbered sections, and closes with a self-check",
       "requiredSections": [
         "fires_when",
         "the_rule",

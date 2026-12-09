@@ -2,7 +2,7 @@
 title: "RRX-002 -- Table wording run"
 description: "This scenario validates the table wording run for `RRX-002`. It focuses on a small limited run on one executor, pooled scoring that prints aggregates only, and reading the arm difference against the preregistered decision rule."
 stage: routing
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # RRX-002 -- Table wording run
@@ -84,7 +84,7 @@ Capture the step 3 progress lines, the row count of `$T/runs.jsonl`, the full st
 1. A step 3 line with a non-zero exit, especially one that returns in about a second, is an executor failure. Follow `RRX-005` before scoring, because resume will never retry that row.
 2. A missing arm block means every run in that arm was unscorable. The scorer builds groups only from scored runs, so a fully failed arm disappears instead of showing `runs=0`.
 3. A difference of `n/a` means a zero denominator on the chosen metric. On the default metric that means one arm has no long reply whose run read `communication.md`. Check `delivery` in that arm.
-4. `--metric` must name a rate field, such as `table_unasked`, `table_unasked_rule_delivered`, `communication_delivered`, `any_prohibition`, `gate5_miss`, `reply_rules_miss` or `fallback`. A non-rate field such as `mean_rule_bytes` raises a `TypeError`.
+4. `--metric` must name a rate field, such as `table_unasked`, `table_unasked_rule_delivered`, `communication_delivered`, `any_prohibition`, `reply_rules_miss` or `fallback`. A non-rate field such as `mean_rule_bytes` raises a `TypeError`.
 
 ---
 

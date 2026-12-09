@@ -7,7 +7,7 @@ trigger_phrases:
   - "run doctor subsystem diagnostic"
   - "skill advisor rebuild doctor"
   - "how do I diagnose and repair a spec-kit subsystem"
-version: 1.7.12.0
+version: 1.7.13.0
 ---
 
 # Doctor commands
@@ -26,7 +26,7 @@ The shipped surface splits by subsystem. `/doctor:speckit` takes no target and d
 
 The route manifest declares every target's location and mutation class so Gate 3 can be answered per-route before execution. Routes marked `read-only` may inspect and report without a spec-folder write path. `add-only` routes may create scoped logs, snapshots, or evidence after Gate 3 is satisfied. `mutates` routes follow the same spec-folder discipline as any other file or database mutation. A CI assertion verifies the manifest against the router source.
 
-`/doctor:agents-md <check|embed|restore>` answers the same question for the root instruction file. `check` is the default and read-only: it reports twelve rows from the shipped manifest, covering the install state, the sections lost or reordered, how current each shipped body is, every pin, the delivery budget, the shape of the repository block, the lines only the repository carries, each runtime copy, the `REPO RULES.md` router and the template's own purity, and it reads `UNKNOWN` rather than `PASS` for a row it cannot prove. `embed` composes every target in memory, prints the targets, the diffs, the new block, the budget, the preservation ledger and a plan digest, and writes only when that digest comes back: it backs up every path it will touch, writes inside its own allowlist and proves against the bytes on disk that no repository line was dropped, restoring from the backup itself when one was. `restore` puts back exactly the paths one recorded run's `manifest.json` names. A repository already in its target state gets `NOTHING TO DO`, and no route stages or commits anything.
+`/doctor:agents-md <check|embed|restore>` answers the same question for the root instruction file. `check` is the default and read-only: it reports twelve rows from the shipped manifest, covering the install state, the sections lost or reordered, how current each shipped body is, every pin, the delivery budget, the shape of the repository block, the lines only the repository carries, each runtime copy and the template's own purity, and it reads `UNKNOWN` rather than `PASS` for a row it cannot prove. `embed` composes every target in memory, prints the targets, the diffs, the new block, the budget, the preservation ledger and a plan digest, and writes only when that digest comes back: it backs up every path it will touch, writes inside its own allowlist and proves against the bytes on disk that no repository line was dropped, restoring from the backup itself when one was. `restore` puts back exactly the paths one recorded run's `manifest.json` names. A repository already in its target state gets `NOTHING TO DO`, and no route stages or commits anything.
 
 The playbook peer at `.skilled/skills/system-skilled-doctor/manual-testing-playbook/doctor-commands/` holds the `DOC` scenarios for every doctor command, including the two live-session rows for `/doctor:agents-md` (DOC-396 and DOC-397), which record what a Devin session and a Cursor window actually see rather than what the engines write. `/doctor:overlay` is covered by that playbook's `overlays/` category instead. The `/doctor:ci` script tests are `ci-report.test.cjs` and `doctor-ci-contract.test.cjs` in `.skilled/commands/doctor/scripts/tests/`.
 

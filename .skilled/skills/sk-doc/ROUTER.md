@@ -8,7 +8,7 @@ trigger_phrases:
   - "surface router pattern"
 importance_tier: important
 contextType: implementation
-version: 2.4.16.0
+version: 2.4.17.0
 router_state: active
 skill_pointer: SKILL.md
 ---
@@ -156,10 +156,10 @@ emits leaf paths, and this router never re-decides the mode.
   produce a before/after document diff loads. Fired by "document diff / before
   and after diff / visual document diff" requests.
 - **repo-rule leaves** — the four decision tests, the rule anatomy contract, the
-  creation standards, the wiring contract, the rule and router templates, and the
+  creation standards, the card and Gate 6 contract, the rule template, and the
   packet reference map a
-  request to add, change, or remove a repo-local rule loads. Fired by "repo rule /
-  project rule / REPO RULES.md / trigger table / retire a repo rule" requests. Most such
+  request to add, change, or remove a repo-local reply rule loads. Fired by "repo rule /
+  reply rule / project rule / rule card / retire a repo rule" requests. Most such
   requests end in a refusal, so `decision-tests.md` is the always-loaded leaf.
 - **frontmatter leaves** — the field reference and the versioning standard a
   request about a frontmatter block itself loads. Fired by "yaml frontmatter /
@@ -220,7 +220,7 @@ INTENT_SIGNALS = {
     "CHANGELOG": {"weight": 4, "keywords": ["changelog", "release notes", "version notes", "release summary", "what shipped", "since the last version", "changelog entry", "nested changelog", "packet changelog", "packet-local changelog", "create changelog", "global changelog", "vx.y.z.b", "/create:changelog"]},
     "BENCHMARK": {"weight": 4, "keywords": ["create a benchmark", "author a benchmark", "benchmark suite", "benchmark authoring", "behavior benchmark", "benchmark-report.md", "source.md", "mcp-server/benchmarks", "behavior-benchmark.md", "scenario contract", "claude-baseline", "benchmark/readme.md", "run-label folder", "benchmark package", "benchmark fixture", "benchmark profile", "reviewer-prompt fixture", "agent quality dimensions", "new benchmark", "promote benchmark folder", "create benchmark", "behavior_benchmark"]},
     "DIFF": {"weight": 4, "keywords": ["document diff", "doc diff", "diff document", "before and after diff", "before/after diff", "visual document diff", "create diff report", "document before after review", "before after document diff", "document change report", "before and after document", "document before/after review", "before/after document diff", "review document edits", "docx diff", "pdf diff", "before and after my rewrite"]},
-    "REPO_RULE": {"weight": 4, "keywords": ["repo rule", "repo-rules", "repo rules", "project rule", "repo rule file", "REPO RULES.md", "trigger table", "rule router", "retire a rule", "retire a repo rule", "revise a rule", "revise a repo rule", "add a repo rule", "always-loaded rule", "rule that binds", "create repo rule", "new repo rule", "repo-local rule", "we should always", "stop doing", "add a rule", "/create:repo-rule"]},
+    "REPO_RULE": {"weight": 4, "keywords": ["repo rule", "repo-rules", "repo rules", "project rule", "repo rule file", "reply rule", "rule card", "retire a rule", "retire a repo rule", "revise a rule", "revise a repo rule", "add a repo rule", "always-loaded rule", "rule that binds", "create repo rule", "new repo rule", "repo-local rule", "we should always", "stop doing", "add a rule", "/create:repo-rule"]},
     "FRONTMATTER": {"weight": 4, "keywords": ["yaml frontmatter", "frontmatter block", "frontmatter template", "frontmatter field", "frontmatter fields", "trigger_phrases", "trigger phrases", "importance_tier", "contextType", "description budget", "4-part version", "X.Y.Z.W", "frontmatter versioning", "frontmatter version", "version field", "frontmatter validation", "missing frontmatter", "frontmatter contract", "yaml header", "goes at the top of the file", "version number at the top", "importance tier", "versioning pass", "stopped showing up in suggestions", "validator says my file is missing", "description too long", "edit count", "field the validator wants"]},
     "GOAL_AUTHORING": {"weight": 4, "keywords": ["create packet goal", "packet goal", "goal.md", "author goal.md", "revise packet goal", "phase parent goal", "nested phase child goal", "nested goal", "add a goal file", "write a goal file", "draft a goal file", "goal file", "goal document", "goal criteria", "completion checks", "measurable criteria", "durable objective", "phase objective", "parent objective", "objective for a packet", "phase-child goal", "child-phase goal", "binding table", "goal chat slice", "/create:goal", "intent file"]},
     "FULL_INVENTORY": {"weight": 4, "keywords": ["full sk-doc toolkit", "all templates", "entire toolkit", "everything sk-doc offers"]},
@@ -329,7 +329,6 @@ RESOURCE_MAP = {
         "sk-create-repo-rule/references/creation-standards.md",
         "sk-create-repo-rule/references/agents-md-integration.md",
         "sk-create-repo-rule/assets/repo-rule-template.md",
-        "sk-create-repo-rule/assets/repo-rules-router-template.md",
         "sk-create-repo-rule/references/README.md"
     ],
     "FRONTMATTER": [
@@ -437,7 +436,6 @@ RESOURCE_MAP = {
         "sk-create-readme/references/readme/types-and-voice.md",
         "sk-create-readme/references/readme/writing-patterns.md",
         "sk-create-repo-rule/assets/repo-rule-template.md",
-        "sk-create-repo-rule/assets/repo-rules-router-template.md",
         "sk-create-repo-rule/references/README.md",
         "sk-create-repo-rule/references/agents-md-integration.md",
         "sk-create-repo-rule/references/creation-standards.md",

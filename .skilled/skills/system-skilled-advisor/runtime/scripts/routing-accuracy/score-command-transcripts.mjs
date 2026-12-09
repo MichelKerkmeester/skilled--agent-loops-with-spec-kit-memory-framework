@@ -2170,7 +2170,7 @@ async function scoreRun(line, labels, owners) {
 // The framework makes every session run its gate lookups and read its own rules
 // before it answers, so those steps show a session starting, not work on the task.
 const GATE_SHELL = /\b(?:lookup-trigger-index\.mjs|skill-advisor\.cjs)\b/;
-const GATE_DOCUMENT = /(?:^|\/)(?:AGENTS\.md|CLAUDE\.md|REPO RULES\.md|\.skilled\/repo-rules\/[^/]+\.md)$/;
+const GATE_DOCUMENT = /(?:^|\/)(?:AGENTS\.md|CLAUDE\.md|\.skilled\/repo-rules\/[^/]+\.md)$/;
 
 function workedTheTask(events) {
   return (events ?? []).some((event) => {

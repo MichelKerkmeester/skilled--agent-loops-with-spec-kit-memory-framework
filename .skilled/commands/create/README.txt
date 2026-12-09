@@ -53,7 +53,7 @@ This document is a routing and reference surface only. Run the command entrypoin
 | **goal** | `/create:goal <packet path> [top-level\|phase-parent\|child\|retrofit\|phase-add\|amend] [:auto\|:confirm]` | Author or revise a packet `goal.md` for top-level, phase-parent, child, retrofit, phase-add and amend |
 | **manual-testing-playbook** | `/create:manual-testing-playbook <skill-name> [create\|update] [--path <dir>] [:auto\|:confirm]` | Create or update a rooted `manual-testing-playbook/` package using the shipped `sk-doc` contract |
 | **readme** | `/create:readme <target> [--type <project\|component\|feature\|skill>] [--output <path>] [:auto\|:confirm]` | Folder README creation with `sk-doc` quality standards |
-| **repo-rule** | `/create:repo-rule <what the rule should bind> [create\|revise\|retire] [--rule <name>] [:auto\|:confirm]` | Create, revise or retire a repo rule under `repo-rules/`, wired into `REPO RULES.md` |
+| **repo-rule** | `/create:repo-rule <what the rule should bind> [create\|revise\|retire] [--rule <name>] [:auto\|:confirm]` | Create, revise or retire a reply rule under `repo-rules/` and rebuild its card |
 | **skill** | `/create:sk-skill <skill-name> [operation] [type] [--path <dir>] [--chained] [:auto\|:confirm]` | Unified skill workflow (full-create, full-update, reference-only, asset-only) |
 | **skill-parent** | `/create:skill-parent <skill-name> [create\|update] [--modes <m1,m2,...>] [--surfaces <s1,s2,...>] [--path <dir>] [:auto\|:confirm]` | Scaffold a parent skill with nested mode packets (one hub identity, `mode-registry.json` source of truth, and a root `ROUTER.md` stage-two control document) |
 | **with-human-voice** | `/create:with-human-voice <file or passage> [apply\|score] [--include-code] [:auto\|:confirm]` | Apply or score prose against the Human Voice Rules with a scope gate and a re-scan |
@@ -157,8 +157,8 @@ The documentation-package commands preserve the live `sk-doc` contracts:
 # Review what changed in a locally edited document
 /create:diff proposal.md --report proposal-diff.html :auto
 
-# Add a repo rule and wire it into REPO RULES.md
-/create:repo-rule "how migrations get reviewed" create :confirm
+# Add a reply rule and rebuild its card
+/create:repo-rule "how a status reply reports a blocker" create :confirm
 
 # Author a spec packet's goal.md and print its chat slice
 /create:goal specs/my-track/001-feature top-level :confirm

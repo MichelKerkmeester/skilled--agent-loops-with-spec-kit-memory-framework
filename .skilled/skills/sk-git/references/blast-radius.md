@@ -1,5 +1,5 @@
 ---
-title: "Rule: Blast radius and reversibility"
+title: "Blast radius and reversibility"
 description: "Size effort to what the change can break; no irreversible step without a named rollback and a yes."
 trigger_phrases:
   - "reversibility ladder"
@@ -21,16 +21,26 @@ trigger_phrases:
   - "irreversible change"
   - "rollback plan"
 importance_tier: important
-contextType: reference
-version: 1.0.1.4
+contextType: implementation
+version: 1.1.0.0
 ---
 
-# Rule: Blast radius and reversibility
+# Blast radius and reversibility
 
-> Routed from [`REPO RULES.md`](../../REPO%20RULES.md). Load before the action, not after it.
-> Expands `AGENTS.md`, never overrides it. Where they appear to disagree, `AGENTS.md` wins and this file is wrong. Say so.
+Open this before an action that could break something, not after it.
 
-## Fires when
+---
+
+## 1. OVERVIEW
+
+### Purpose
+
+**Size the effort to what the change can break. Never take an irreversible step without
+a written rollback and an explicit yes.**
+
+It expands `AGENTS.md` and never overrides it. Where the two appear to disagree, `AGENTS.md` wins and this file is wrong. Say so.
+
+### When to Use
 
 - Delete, overwrite, truncate, migrate, deploy, publish, send, or install.
 - Force-push, rewrite history, touch branches, tags, or reflogs.
@@ -38,14 +48,9 @@ version: 1.0.1.4
 - Touch authentication, authorization, secrets, billing, or persisted user data.
 - Any call that leaves this machine.
 
-## The rule
-
-**Size the effort to what the change can break. Never take an irreversible step without
-a written rollback and an explicit yes.**
-
 ---
 
-## 1. OPEN WITH A STAKES READ
+## 2. OPEN WITH A STAKES READ
 
 One line, before the work: *"Low blast, reversible: one file, no callers outside the
 module."* / *"High blast: touches auth middleware and persisted session rows.
@@ -56,7 +61,7 @@ what they are approving.
 
 ---
 
-## 2. THE REVERSIBILITY LADDER
+## 3. THE REVERSIBILITY LADDER
 
 | Tier | Examples | What it needs |
 |------|----------|---------------|
@@ -82,7 +87,7 @@ a rollback, but a cheap step stalled at a fork this table has already priced as 
 
 ---
 
-## 3. THE ROLLBACK SENTENCE
+## 4. THE ROLLBACK SENTENCE
 
 Before any tier-2 or tier-3 action, write it out: **"To undo this: ___"**; the command,
 the backup path, the revert commit, the down migration. If you cannot complete that
@@ -101,7 +106,7 @@ non-allowlisted remote branch needs its own in-the-moment yes.
 
 ---
 
-## 4. WHO STILL SPEAKS THE OLD CONTRACT
+## 5. WHO STILL SPEAKS THE OLD CONTRACT
 
 Before changing anything shared, enumerate what was built against the old shape:
 
@@ -117,7 +122,7 @@ Name the ones that exist here. "No other callers" is a claim under
 
 ---
 
-## 5. PERSISTENCE BOUNDARIES
+## 6. PERSISTENCE BOUNDARIES
 
 **Removing a file from the working tree is not eradicating its content.** These are
 different jobs and the operator means one of them:
@@ -138,7 +143,7 @@ remedy and it is the operator's to run.
 
 ---
 
-## 6. INSTALLING IS A MUTATION
+## 7. INSTALLING IS A MUTATION
 
 A dependency install changes the environment, the lockfile, and the trust surface, and
 it is the one mutation that feels like a read. Same gates as any other change: in scope,
@@ -146,7 +151,7 @@ is there an existing tool, what is the rollback. Prefer what the project already
 
 ---
 
-## 7. SELF-CHECK
+## 8. SELF-CHECK
 
 - [ ] Placed the action on the reversibility ladder and said so.
 - [ ] Looked at the target before deleting or overwriting it.

@@ -1,5 +1,5 @@
 ---
-title: "Rule: Evidence and proof"
+title: "Evidence and proof"
 description: "A claim is only as strong as the observation behind it, and a receipt confirms only what could have contradicted it. Distinguish observed from derived from inferred."
 trigger_phrases:
   - "observed derived inferred"
@@ -25,16 +25,26 @@ trigger_phrases:
   - "tests pass"
   - "verify before claiming done"
 importance_tier: important
-contextType: reference
-version: 1.1.1.6
+contextType: implementation
+version: 1.2.0.0
 ---
 
-# Rule: Evidence and proof
+# Evidence and proof
 
-> Routed from [`REPO RULES.md`](../../REPO%20RULES.md). Load before making any claim someone will act on.
-> Expands `AGENTS.md`, never overrides it. Where they appear to disagree, `AGENTS.md` wins and this file is wrong. Say so.
+Open this before making any claim someone will act on.
 
-## Fires when
+---
+
+## 1. OVERVIEW
+
+### Purpose
+
+**A claim is only as strong as the observation behind it. Every load-bearing claim
+carries its receipt, or is explicitly labeled as inferred.**
+
+It expands `AGENTS.md` and never overrides it. Where the two appear to disagree, `AGENTS.md` wins and this file is wrong. Say so.
+
+### When to Use
 
 - About to say "done", "complete", "works", "fixed", "passing", or "no regressions".
 - About to report a result, a number, a file path, or command output.
@@ -42,14 +52,9 @@ version: 1.1.1.6
 - About to write a completion summary, or tick anything off as done.
 - You are closing out a turn.
 
-## The rule
-
-**A claim is only as strong as the observation behind it. Every load-bearing claim
-carries its receipt, or is explicitly labeled as inferred.**
-
 ---
 
-## 1. THREE TIERS
+## 2. THREE TIERS
 
 | Tier | Meaning | How it must appear |
 |------|---------|--------------------|
@@ -59,7 +64,7 @@ carries its receipt, or is explicitly labeled as inferred.**
 
 Prose that mixes the three without marking them reads as if all of it were observed.
 What to do when a claim cannot be resolved is
-[`uncertainty-and-honesty.md`](uncertainty-and-honesty.md).
+[`uncertainty-and-honesty.md`](../../../../../repo-rules/uncertainty-and-honesty.md).
 
 **A receipt confirms only what could have contradicted it.** If the claim being false would
 have left the receipt unchanged, the receipt is not an observation of that claim. It
@@ -81,7 +86,7 @@ reader treats as settled and stops testing.
 
 ---
 
-## 2. COMMAND EVIDENCE
+## 3. COMMAND EVIDENCE
 
 **A command counts as evidence only after its output and exit status have been read.**
 
@@ -96,7 +101,7 @@ reader treats as settled and stops testing.
 
 ---
 
-## 3. THE FOUR WAYS A GREEN RUN LIES
+## 4. THE FOUR WAYS A GREEN RUN LIES
 
 1. **It did not run.** Stale build, refused start, missing binary, guard clause, crashed
    before the first test body.
@@ -112,7 +117,7 @@ reader treats as settled and stops testing.
 
 ---
 
-## 4. THE NEGATIVE CONTROL
+## 5. THE NEGATIVE CONTROL
 
 **Before the fix, reproduce the exact failing symptom with the exact check you will use
 to prove the fix.** A check that passed before your change and passes after it proves
@@ -121,7 +126,7 @@ instead.
 
 ---
 
-## 5. BASELINES
+## 6. BASELINES
 
 "No regressions" is a comparison, and a comparison needs a before.
 
@@ -135,7 +140,7 @@ delta. An unmeasured performance claim is not a caveat, it is a fabrication.
 
 ---
 
-## 6. SHAPE-SPECIFIC PROOF
+## 7. SHAPE-SPECIFIC PROOF
 
 - **Filter or transform:** enumerate every in-scope variant *first*, process each, then
   rescan the whole surface for residue. The variants you never enumerated are the ones
@@ -147,18 +152,18 @@ delta. An unmeasured performance claim is not a caveat, it is a fabrication.
 
 ---
 
-## 7. A FINDING IS A HYPOTHESIS
+## 8. A FINDING IS A HYPOTHESIS
 
 A sub-agent's "COMPLETE", a reviewer's "P0", a linter's error, a bot's suggestion: each
 is a **claim to confirm against the real symptom**, not a fact to act on. Acting on an
 unconfirmed finding produces a fix for a bug that was never there, plus a diff nobody
 can explain. Confirming the symptom is
 [`root-cause-and-debugging.md`](root-cause-and-debugging.md), and a delegate's return is
-[`delegation-and-orchestration.md`](delegation-and-orchestration.md).
+[`delegation-and-orchestration.md`](../../../../cli-external-orchestration/shared/references/delegation-and-orchestration.md).
 
 ---
 
-## 8. PROOF PLAN BEFORE IMPLEMENTATION
+## 9. PROOF PLAN BEFORE IMPLEMENTATION
 
 For anything with a machine-checkable outcome, **before changing files**, convert the
 acceptance criteria into 1–5 observable pass/fail checks. Each names the exact command
@@ -169,12 +174,12 @@ the standard.
 
 ---
 
-## 9. FINAL-STATE PROOF
+## 10. FINAL-STATE PROOF
 
 Before any completion claim:
 
 - [ ] Every required artifact exists **at its exact path** in the required format, verified by inspection, not by the fact that you wrote it.
-- [ ] The §8 proof plan and the authoritative gate both pass **from the final state**, output and exit status read.
+- [ ] The §9 proof plan and the authoritative gate both pass **from the final state**, output and exit status read.
 - [ ] Every outcome the request and its amendments ask for maps to a criterion that passed, or the close-out names it as not done. Reread the request to find them, because the criteria list can miss one.
 - [ ] The scoped diff contains no task-created residue, no scratch files, no debug
       output, no unrelated file.
@@ -183,21 +188,21 @@ Before any completion claim:
 
 ---
 
-## 10. CLOSE-OUT
+## 11. CLOSE-OUT
 
 Every substantive turn ends with an honest status. What it holds is listed once, in
-[`communication-handoff.md`](communication-handoff.md) §1.
+[`communication-handoff.md`](../../../../../repo-rules/communication-handoff.md) §1.
 
 And plainly: **what is not done.** If tests fail, say so and show the output. If a step
 was skipped, say it was skipped. If scope was left out, name it and why. Work that is
 done and verified is stated plainly, without hedging. **The first report is the honest
 one:** a claim that becomes accurate only under interrogation failed when it was
 written, not when it was corrected. What is now the operator's to do is a separate
-report, see [`communication-handoff.md`](communication-handoff.md) §1.
+report, see [`communication-handoff.md`](../../../../../repo-rules/communication-handoff.md) §1.
 
 ---
 
-## 11. REASON FROM DATA, NOT FROM MEMORY
+## 12. REASON FROM DATA, NOT FROM MEMORY
 
 Two habits produce most of the claims that then need retracting:
 
@@ -218,11 +223,11 @@ after you, and is any of it outside the frozen scope.
 
 ---
 
-## 12. SELF-CHECK
+## 13. SELF-CHECK
 
 - [ ] Every load-bearing sentence is marked OBSERVED, DERIVED, or INFERRED.
 - [ ] I read the output and exit status of every command I am citing.
-- [ ] Checked the green run against the four failure modes in §3.
+- [ ] Checked the green run against the four failure modes in §4.
 - [ ] A before-number exists for every "no regressions" and performance claim.
 - [ ] The close-out says what failed and what is inferred, not only what worked.
 - [ ] The close-out names any known residual risk the operator must weigh. It says "none known" when there is none.

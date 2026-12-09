@@ -3,7 +3,6 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - 'REPO RULES.md'
       - 'repo-rules/**'
       - '.skilled/repo-rules/**'
       # .opencode/repo-rules is a tracked symlink to .skilled/repo-rules, so git reports
@@ -15,7 +14,6 @@ on:
   push:
     branches: [main, 'skilled/**']
     paths:
-      - 'REPO RULES.md'
       - 'repo-rules/**'
       - '.skilled/repo-rules/**'
       # .opencode/repo-rules is a tracked symlink to .skilled/repo-rules, so git reports
@@ -56,6 +54,6 @@ jobs:
           if node "$GUARD"; then
             echo "All clear — repo-rules corpus is consistent."
           else
-            echo "::error::Repo-rules corpus drifted — restore the rule files, router rows and trigger phrases so every rule remains loadable."
+            echo "::error::Repo-rules corpus drifted. Restore the rule files, rule cards and trigger phrases so every rule remains loadable."
             exit 1
           fi

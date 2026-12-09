@@ -5,8 +5,9 @@
 // Runs on Claude Code SessionStart event. Injects context via stdout
 // based on the session source (compact, startup, resume, clear).
 
+import { readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { resolve } from 'node:path';
+import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   parseHookStdin, hookLog, formatHookOutput, truncateToTokenBudget,
@@ -195,6 +196,45 @@ export function handleStartup(): OutputSection[] {
   ];
 }
 
+const REPLY_RULE_CARDS_DIR = join('.skilled', 'repo-rules', 'cards');
+
+/**
+ * The project's reply-rule cards as one section, or null when it ships none.
+ * Sessions skipped the voluntary read of these rules on most first replies,
+ * so the brief carries the cards instead of pointing at the files. A card that
+ * cannot be read drops the section, never the brief it rides on.
+ */
+export function buildReplyRulesSection(projectRoot: string): OutputSection | null {
+  const dir = join(projectRoot, REPLY_RULE_CARDS_DIR);
+  let cards: string[];
+  try {
+    cards = readdirSync(dir)
+      .filter((name) => name.endsWith('.md'))
+      .sort()
+      .map((name) => readFileSync(join(dir, name), 'utf8')
+        .replace(/^## /gm, '#### ')
+        .replace(/^# Card: /m, '### ')
+        // Card links are relative to the cards folder; the brief is read from the project root.
+        .replace(/\]\(\.\.\//g, '](.skilled/repo-rules/')
+        .trim());
+  } catch (err: unknown) {
+    const code = (err as NodeJS.ErrnoException)?.code;
+    if (code !== 'ENOENT' && code !== 'ENOTDIR') {
+      hookLog('warn', 'session-prime', `Reply-rule cards skipped: ${err instanceof Error ? err.message : String(err)}`);
+    }
+    return null;
+  }
+  if (cards.length === 0) return null;
+  return {
+    title: 'Reply Rules',
+    content: [
+      'Apply these to every substantive reply. The full rules are in `.skilled/repo-rules/`.',
+      '',
+      cards.join('\n\n'),
+    ].join('\n'),
+  };
+}
+
 /** Handle source=resume: load resume context for continued session */
 function handleResume(sessionId: string): OutputSection[] {
   const stateResult = loadState(sessionId);
@@ -328,7 +368,11 @@ export async function runSessionStartHook(
     hookLog('info', 'session-prime', `Token pressure: budget ${budget} → ${adjustedBudget} (window ${input.context_window_tokens}/${input.context_window_max})`);
   }
 
-  const output = truncateToTokenBudget(formatHookOutput(sections), adjustedBudget);
+  // The reply rules sit outside the budget: a long recovered brief must not
+  // truncate them away, and they must not crowd that brief out either.
+  const brief = truncateToTokenBudget(formatHookOutput(sections), adjustedBudget);
+  const replyRules = buildReplyRulesSection(projectRoot);
+  const output = replyRules ? `${brief}\n\n${formatHookOutput([replyRules])}` : brief;
 
   // Write to stdout for Claude Code to inject into conversation.
   // Clear compact payload only after the write callback confirms the
