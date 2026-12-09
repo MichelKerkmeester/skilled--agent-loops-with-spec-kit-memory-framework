@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/002-menu-and-failure-draft",
+  "spec_folder": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/002-menu-and-failure-draft",
+  "parent_id": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "menu and failure draft",
+      "phase 2 menu and failure draft",
+      "waiting items in the command menu",
+      "command menu initials matching",
+      "failed run chat draft",
+      "menu and failure draft plan",
+      "menu and failure draft tasks",
+      "menu and failure draft acceptance criteria",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding"
+    ],
+    "key_topics": [
+      "menu",
+      "failure",
+      "draft",
+      "phase",
+      "waiting",
+      "items",
+      "command",
+      "initials",
+      "matching",
+      "failed",
+      "run",
+      "chat"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/palette.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/palette_panel.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/shell.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/mod.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/attention.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/attention_tests.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/README.md",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/design/mockups.md",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/lib.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/mod.rs",
+      ".skilled/skills/system-skilled-bots/USER-GUIDE.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "palette.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/palette.rs",
+        "source": "derived"
+      },
+      {
+        "name": "palette_panel.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/palette_panel.rs",
+        "source": "derived"
+      },
+      {
+        "name": "shell.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/shell.rs",
+        "source": "derived"
+      },
+      {
+        "name": "mod.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/mod.rs",
+        "source": "derived"
+      },
+      {
+        "name": "attention.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/attention.rs",
+        "source": "derived"
+      },
+      {
+        "name": "chat.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs",
+        "source": "derived"
+      },
+      {
+        "name": "attention_tests.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/attention_tests.rs",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "mockups.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/design/mockups.md",
+        "source": "derived"
+      },
+      {
+        "name": "lib.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/lib.rs",
+        "source": "derived"
+      },
+      {
+        "name": "pty_smoke.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs",
+        "source": "derived"
+      },
+      {
+        "name": "USER-GUIDE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "A question waiting on the operator is reached only by cycling `Alt+N` from the oldest, because the command menu lists verbs, bots, filters, print and keys but no inbox item",
+    "created_at": "2026-12-08T06:26:21Z",
+    "last_save_at": "2026-12-08T09:22:39.842Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:0a00c5a563a0f1851e7c36124a8981f4e595840b2bb9b30fcb3931cf6ee41d71",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "54aaacf9a4544327fcaca355da877bd3b30c663fac3c6b473293cdcffff93cbe",
+      "plan.md": "df1683f4be5e4edce3184783d58d1d83d70d333aaf2ddb6d67faf1002a180d1e",
+      "tasks.md": "433952b283e794e3bc530dbf6e138fa99f90401a3f27b0f13ee6eeccd17e5dee",
+      "implementation-summary.md": "e1b3044053da2720979a3f390119cd80b352538677c3e3861fd9a10b6705b2d2"
+    },
+    "last_active_at": null
+  }
+}

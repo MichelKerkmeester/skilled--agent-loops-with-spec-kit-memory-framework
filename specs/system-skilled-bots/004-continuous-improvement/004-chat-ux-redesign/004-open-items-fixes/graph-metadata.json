@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes",
+  "spec_folder": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes",
+  "parent_id": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "open items fixes",
+      "phase 4 open items fixes",
+      "open items fixes plan",
+      "open items fixes tasks",
+      "open items fixes acceptance criteria",
+      "open items fixes goal",
+      "open items fixes implementation summary"
+    ],
+    "key_topics": [
+      "open",
+      "items",
+      "phase",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal",
+      "implementation",
+      "summary",
+      "comment",
+      "chatdraftdrawnrows"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      "scratch/capture/render_wide.py",
+      "review/fanout-review-scope.txt",
+      "review/fanout-config.json",
+      "review/deep-review-config.json",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/design/chat-mockups.md",
+      "scratch/capture/emoji_shape.swift",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/README.md",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/gallery.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/composer.rs",
+      ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/lineage-timestamp-window.ts",
+      ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
+      ".skilled/skills/system-deep-loop/runtime/scripts/lib/cli-guards.cjs",
+      ".skilled/skills/system-deep-loop/runtime/tests/unit/lineage-timestamp-window.vitest.ts"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "render_wide.py",
+        "kind": "file",
+        "path": "scratch/capture/render_wide.py",
+        "source": "derived"
+      },
+      {
+        "name": "fanout-review-scope.txt",
+        "kind": "file",
+        "path": "review/fanout-review-scope.txt",
+        "source": "derived"
+      },
+      {
+        "name": "fanout-config.json",
+        "kind": "config",
+        "path": "review/fanout-config.json",
+        "source": "derived"
+      },
+      {
+        "name": "deep-review-config.json",
+        "kind": "config",
+        "path": "review/deep-review-config.json",
+        "source": "derived"
+      },
+      {
+        "name": "chat-mockups.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/design/chat-mockups.md",
+        "source": "derived"
+      },
+      {
+        "name": "emoji_shape.swift",
+        "kind": "file",
+        "path": "scratch/capture/emoji_shape.swift",
+        "source": "derived"
+      },
+      {
+        "name": "chat.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "gallery.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/gallery.rs",
+        "source": "derived"
+      },
+      {
+        "name": "composer.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/composer.rs",
+        "source": "derived"
+      },
+      {
+        "name": "lineage-timestamp-window.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/lineage-timestamp-window.ts",
+        "source": "derived"
+      },
+      {
+        "name": "fanout-run.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "cli-guards.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-deep-loop/runtime/scripts/lib/cli-guards.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "lineage-timestamp-window.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-deep-loop/runtime/tests/unit/lineage-timestamp-window.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Progress",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The comment on `chatdraftdrawnrows` says the composer draws at most five rows, while the code allows six",
+    "created_at": "2026-12-09T04:33:12.469Z",
+    "last_save_at": "2026-12-09T12:20:50.567Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:5d89c043ab692c9a0c2234650abd883e001cb7e22d0cc651a618b7592d246813",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "b49af883def795524d8b921e0ae72d9441395bcab41c1f6fa73caf8213aa5441",
+      "plan.md": "5e1d18f327eefbf818e4bcd13a5fddaac0cd8cf6886b03f333841a62e619ed88",
+      "tasks.md": "680b1b6b964a6e16d72eb6927cd3e1a9f08f2e7a7a27db099848b38f0ef8a11b",
+      "implementation-summary.md": "c9b09fc151f6c11f6da9f6f26c3f852cc089172f8e59b7dc931605431ec3e1db"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

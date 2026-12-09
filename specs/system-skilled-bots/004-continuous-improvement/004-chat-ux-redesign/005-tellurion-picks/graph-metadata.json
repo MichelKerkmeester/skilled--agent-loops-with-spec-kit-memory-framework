@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks",
+  "spec_folder": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks",
+  "parent_id": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign",
+  "children_ids": [
+    "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/001-working-run-state",
+    "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/002-menu-and-failure-draft",
+    "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/003-focus-and-health-page",
+    "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/004-terminal-agnostic-launch"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "tellurion picks phase parent spec",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding"
+    ],
+    "key_topics": [
+      "tellurion",
+      "picks",
+      "phase",
+      "parent",
+      "spec",
+      "packet",
+      "goal",
+      "durable",
+      "directive",
+      "completion",
+      "criteria",
+      "binding"
+    ],
+    "importance_tier": "important",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "goal.md",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/activity_row.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/palette.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/app.rs",
+      ".skilled/skills/system-skilled-bots/runtime/lib/ui-window.ts",
+      "001-working-run-state/goal.md",
+      "002-menu-and-failure-draft/goal.md",
+      "003-focus-and-health-page/goal.md",
+      "004-terminal-agnostic-launch/goal.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "activity_row.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/activity_row.rs",
+        "source": "derived"
+      },
+      {
+        "name": "palette.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/palette.rs",
+        "source": "derived"
+      },
+      {
+        "name": "app.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/app.rs",
+        "source": "derived"
+      },
+      {
+        "name": "ui-window.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/ui-window.ts",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement Four",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose An",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decisions Frozen",
+        "kind": "proper_noun",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "The Phase Documentation Map",
+        "kind": "proper_noun",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "only",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "1. DURABLE DIRECTIVE",
+        "kind": "heading",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decisions",
+        "kind": "heading",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "2. BINDING",
+        "kind": "heading",
+        "path": "goal.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Four reviews of Tellurion, a terminal that watches many coding agents, compared it with the bots terminal screen and found six small gaps that the operator meets daily",
+    "created_at": "2026-12-08T06:26:20Z",
+    "last_save_at": "2026-12-08T10:34:52.535Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "goal.md"
+    ],
+    "source_fingerprint": "sha256:330424e76f47c7197624c8aff1fd617670b715db2704b3af9bfa5803c85dd774",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "f0d21f7b026905251ba0bd9dba82cd3e050ca16f029c8e8000c4f9f1a4629924"
+    },
+    "last_active_at": null
+  }
+}

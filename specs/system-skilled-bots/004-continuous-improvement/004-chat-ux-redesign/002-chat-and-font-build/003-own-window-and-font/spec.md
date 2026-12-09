@@ -1,6 +1,6 @@
 ---
 title: "Feature Specification: The bots screen in its own window in JetBrainsMono Nerd Font"
-description: "`bots ui` runs in whatever terminal and font started it, and no setup check names the font. This phase opens the screen in its own window in Ghostty, WezTerm, kitty or Terminal.app in JetBrainsMono Nerd Font, and adds a font row to the setup check that offers the install."
+description: "`bots ui` runs in whatever terminal and font started it, and no setup check names the font. This phase opens the screen in its own window in Ghostty, WezTerm, kitty or Terminal.app in JetBrainsMono Nerd Font, and adds a font row to the setup check that offers the install. Superseded on 2026-12-08 by the operator's choice: plain `bots ui` now runs in place, and the window opens with `--terminal <name>`, built in `005-tellurion-picks/004-terminal-agnostic-launch`."
 trigger_phrases:
   - "own window and font"
   - "bots ui own window"
@@ -47,6 +47,7 @@ This is **Phase 3** of the chat and font build.
 
 **Deliverables**:
 - A `bots ui` that opens its own window in the font, a flag to pick the terminal, and a font row that offers the install
+  - Superseded on 2026-12-08 by the operator's choice: plain `bots ui` now runs in place, and the window opens with `--terminal <name>`, built in `005-tellurion-picks/004-terminal-agnostic-launch`.
 <!-- /ANCHOR:phase-context -->
 
 ---
@@ -59,6 +60,8 @@ A terminal app cannot pick its font, so `bots ui` draws in whatever font its ter
 
 ### Purpose
 `bots ui` opens the screen in its own window in JetBrainsMono Nerd Font with the icons on, and the setup check names the font and offers its install, as Q184 and Q186 ruled.
+
+Superseded on 2026-12-08 by the operator's choice: plain `bots ui` now runs in place, and the window opens with `--terminal <name>`, built in `005-tellurion-picks/004-terminal-agnostic-launch`.
 <!-- /ANCHOR:problem -->
 
 <!-- ANCHOR:measured-behavior -->
@@ -84,7 +87,7 @@ The setup check has no font row, and `bots ui` runs the binary in the terminal t
 ## 3. SCOPE
 
 ### In Scope
-- Open the screen in a new window of the first installed terminal, in the order Ghostty, WezTerm, kitty, Terminal.app, started in "JetBrainsMono NF" and given `--nerd-font`.
+- Open the screen in a new window of the first installed terminal, in the order Ghostty, WezTerm, kitty, Terminal.app, started in "JetBrainsMono NF" and given `--nerd-font`. Superseded on 2026-12-08 by the operator's choice: plain `bots ui` now runs in place, and the window opens with `--terminal <name>`, built in `005-tellurion-picks/004-terminal-agnostic-launch`.
 - Add `--terminal <ghostty|wezterm|kitty|terminal|here>` to name one, where `here` runs the screen in the current terminal as today.
 - Run in place, as today, when there is no desktop to open a window on: off macOS, over SSH, inside tmux or screen, with no TTY, or inside a window `bots ui` itself opened.
 - Add a `font` row to `bots setup --check` that finds the font, and an install step that runs `brew install --cask font-jetbrains-mono-nerd-font` only after a yes.
@@ -117,9 +120,9 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 | ID | Requirement |
 |----|-------------|
-| REQ-001 | With Ghostty installed and a desktop TTY, `bots ui` starts Ghostty with the font family `JetBrainsMono NF` running `bots ui --terminal here --nerd-font` plus the flags it was given, and exits 0. A test asserts the argv. |
-| REQ-002 | The pick follows Ghostty, WezTerm, kitty, Terminal.app, and each terminal's argv sets the font in the way its own docs give. A test covers each of the four, and each argv is checked against that terminal's docs, cited in the plan. |
-| REQ-003 | `bots ui` runs in place, as today, off macOS, with `SSH_CONNECTION` or `SSH_TTY` set, with `TMUX` or `STY` set, without a TTY on stdin and stdout, with `--terminal here`, and inside a window it opened. A test covers each case. |
+| REQ-001 | With Ghostty installed and a desktop TTY, `bots ui` starts Ghostty with the font family `JetBrainsMono NF` running `bots ui --terminal here --nerd-font` plus the flags it was given, and exits 0. A test asserts the argv. Superseded on 2026-12-08 by the operator's choice: plain `bots ui` now runs in place, and the window opens with `--terminal <name>`, built in `005-tellurion-picks/004-terminal-agnostic-launch`. |
+| REQ-002 | The pick follows Ghostty, WezTerm, kitty, Terminal.app, and each terminal's argv sets the font in the way its own docs give. A test covers each of the four, and each argv is checked against that terminal's docs, cited in the plan. Superseded on 2026-12-08 by the operator's choice: plain `bots ui` now runs in place, and the window opens with `--terminal <name>`, built in `005-tellurion-picks/004-terminal-agnostic-launch`. |
+| REQ-003 | `bots ui` runs in place, as today, off macOS, with `SSH_CONNECTION` or `SSH_TTY` set, with `TMUX` or `STY` set, without a TTY on stdin and stdout, with `--terminal here`, and inside a window it opened. A test covers each case. Superseded on 2026-12-08 by the operator's choice: plain `bots ui` now runs in place, and the window opens with `--terminal <name>`, built in `005-tellurion-picks/004-terminal-agnostic-launch`. |
 | REQ-004 | `bots setup --check --json` has a `font` row that passes when a JetBrainsMono Nerd Font file is in `~/Library/Fonts` or `/Library/Fonts`, and warns otherwise with the brew command as its next step. |
 | REQ-005 | `npm test` and `npm run typecheck` exit 0. |
 
@@ -141,7 +144,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 <!-- ANCHOR:success-criteria -->
 ## 5. SUCCESS CRITERIA
 
-- **SC-001**: On this Mac, `bots ui` from Terminal.app opens a Ghostty window showing the screen in JetBrainsMono NF with the icons drawn, and the operator confirms it on screen.
+- **SC-001**: On this Mac, `bots ui` from Terminal.app opens a Ghostty window showing the screen in JetBrainsMono NF with the icons drawn, and the operator confirms it on screen. Superseded on 2026-12-08 by the operator's choice: plain `bots ui` now runs in place, and the window opens with `--terminal <name>`, built in `005-tellurion-picks/004-terminal-agnostic-launch`.
 - **SC-002**: `bots setup --check --json | jq '.steps[] | select(.id=="font")'` prints a passing row on this Mac.
 <!-- /ANCHOR:success-criteria -->
 

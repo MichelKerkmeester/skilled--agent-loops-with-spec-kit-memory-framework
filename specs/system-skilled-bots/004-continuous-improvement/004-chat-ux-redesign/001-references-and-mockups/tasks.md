@@ -103,9 +103,9 @@ contextType: "general"
 ## Pre-Implementation
 <!-- FILL: Write one check per setup fact, each with a command. GOOD: CHK-001 [P0] The start commit is in `goal.md` section 4. WEAK: Setup is ready. -->
 
-- [ ] CHK-001 [P0] Requirements documented in spec.md
-- [ ] CHK-002 [P0] Technical approach defined in plan.md
-- [ ] CHK-003 [P1] Dependencies identified and available
+- [x] CHK-001 [P0] `spec.md` holds the phase's requirements: `rg -c '^\| REQ-' spec.md` prints 3.
+- [x] CHK-002 [P0] `plan.md` holds the approach: capture the references, draw the directions, then ask the operator.
+- [x] CHK-003 [P1] The tools the phase needs were at hand: tmux for the Claude Code capture (T001), the release binary for today's frames (T003) and JetBrainsMono Nerd Font for the renderer (T004).
 <!-- /ANCHOR:pre-impl -->
 
 ---
@@ -114,10 +114,10 @@ contextType: "general"
 ## Code Quality
 <!-- FILL: Write one check per file rule. A command must answer it. GOOD: CHK-010 [P0] `bash -n scripts/rotate-logs.sh` exits 0. WEAK: Code is clean. -->
 
-- [ ] CHK-010 [P0] Code passes lint/format checks
-- [ ] CHK-011 [P0] No console errors or warnings
-- [ ] CHK-012 [P1] Error handling implemented
-- [ ] CHK-013 [P1] Code follows project patterns
+- [x] CHK-010 [P0] N/A: the phase changes no crate or runtime file, as the parent's decision D1 requires before the operator's pick. Its only script is the renderer copy under `scratch/mockups/`, which `T004` checks by rendering.
+- [x] CHK-011 [P0] N/A: no app code changed, for the reason in CHK-010.
+- [x] CHK-012 [P1] N/A: no app code changed, for the reason in CHK-010.
+- [x] CHK-013 [P1] N/A: no app code changed, for the reason in CHK-010.
 <!-- /ANCHOR:code-quality -->
 
 ---
@@ -126,26 +126,11 @@ contextType: "general"
 ## Testing Checklist
 <!-- FILL: Write one check per acceptance criterion. GOOD: CHK-020 [P0] `--keep 3` leaves 3 archives. WEAK: Tests pass. -->
 
-- [ ] CHK-020 [P0] All acceptance criteria met
-- [ ] CHK-021 [P0] Manual testing complete
-- [ ] CHK-022 [P1] Edge cases tested
-- [ ] CHK-023 [P1] Error scenarios validated
+- [x] CHK-020 [P0] All acceptance criteria met: AC-001 to AC-003 read `Met` in `acceptance-criteria.md`.
+- [x] CHK-021 [P0] The manual check is the operator's own look: the operator saw the directions and picked C (Q186 in the parent's `decision-record.md`).
+- [x] CHK-022 [P1] The edge cases are drawn: each direction has its empty chat, ten-line draft, reply taller than the window and ASCII frames (T006).
+- [x] CHK-023 [P1] The error case is drawn: each direction has its failed-send frame (T006).
 <!-- /ANCHOR:testing -->
-
----
-
-<!-- ANCHOR:fix-completeness -->
-## FIX ADDENDUM: FIX COMPLETENESS
-<!-- FILL: Write this section when the packet fixes a reported finding. Delete it otherwise. GOOD: CHK-FIX-001 [P0] Every finding names one class. WEAK: All findings handled. -->
-
-- [ ] CHK-FIX-001 [P0] Each actionable finding has a finding class: `instance-only`, `class-of-bug`, `cross-consumer`, `algorithmic`, `matrix/evidence`, or `test-isolation`.
-- [ ] CHK-FIX-002 [P0] Same-class producer inventory completed, or instance-only status proven by grep.
-- [ ] CHK-FIX-003 [P0] Consumer inventory completed for changed helpers, policies, schema fields, response fields, docs, and tests.
-- [ ] CHK-FIX-004 [P0] Security/path/parser/redaction fixes include adversarial table tests for delimiter, joined-input, outside-root, no-op, and fallback cases.
-- [ ] CHK-FIX-005 [P1] Matrix axes and row count are listed before completion is claimed.
-- [ ] CHK-FIX-006 [P1] Hostile env/global-state variant executed when tests or code read process-wide state.
-- [ ] CHK-FIX-007 [P1] Evidence is pinned to a fix SHA or explicit diff range, not a moving branch-relative range.
-<!-- /ANCHOR:fix-completeness -->
 
 ---
 
@@ -162,9 +147,9 @@ contextType: "general"
 ## Documentation
 <!-- FILL: Write one check per document that must agree. GOOD: CHK-040 [P1] `spec.md` and `tasks.md` both name `--keep <n>`. WEAK: Docs are updated. -->
 
-- [ ] CHK-040 [P1] Spec/plan/tasks synchronized
-- [ ] CHK-041 [P1] Code comments adequate
-- [ ] CHK-042 [P2] README updated (if applicable)
+- [x] CHK-040 [P1] Spec, plan and tasks agree: `validate.sh --strict` on this folder prints `RESULT: PASSED`.
+- [x] CHK-041 [P1] N/A: no app code changed, for the reason in CHK-010.
+- [x] CHK-042 [P2] N/A: the phase adds no README; its two indexes are `scratch/references/index.md` and `scratch/mockups/index.md`.
 <!-- /ANCHOR:docs -->
 
 ---
@@ -173,8 +158,8 @@ contextType: "general"
 ## File Organization
 <!-- FILL: Write one check per file location rule. GOOD: CHK-050 [P1] Test copies live under `scratch/test/`. WEAK: Files are organized. -->
 
-- [ ] CHK-050 [P1] Temp files in scratch/ only
-- [ ] CHK-051 [P1] scratch/ cleaned before completion
+- [x] CHK-050 [P1] Every capture and picture is under `scratch/`, and the folder root holds only the packet docs.
+- [x] CHK-051 [P1] N/A: `scratch/` keeps the references and mockups on purpose, because AC-001 and AC-002 count them and the operator's pick cites them.
 <!-- /ANCHOR:file-org -->
 
 ---
@@ -185,9 +170,9 @@ contextType: "general"
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| P0 Items | 1 | 1/1 |
-| P1 Items | [Y] | [ ]/[Y] |
-| P2 Items | [Z] | [ ]/[Z] |
+| P0 Items | 7 | 7/7 |
+| P1 Items | 9 | 9/9 |
+| P2 Items | 1 | 1/1 |
 
 **Verification Date**: 2026-12-07
 <!-- /ANCHOR:summary -->

@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/003-focus-and-health-page",
+  "spec_folder": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/003-focus-and-health-page",
+  "parent_id": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "focus and health page",
+      "phase 3 focus and health page",
+      "terminal focus seen marks",
+      "bots screen health page",
+      "bots-tui temp folder cleanup",
+      "focus and health page plan",
+      "focus and health page tasks",
+      "focus and health page acceptance criteria",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding"
+    ],
+    "key_topics": [
+      "focus",
+      "health",
+      "page",
+      "phase",
+      "terminal",
+      "seen",
+      "marks",
+      "bots",
+      "screen",
+      "bots-tui",
+      "temp",
+      "folder"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/terminal.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/event.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/mod.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/attention.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/model.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/health.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/health_page.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/health.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/palette.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/mod.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/attention_tests.rs",
+      ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/write.rs"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "terminal.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/terminal.rs",
+        "source": "derived"
+      },
+      {
+        "name": "event.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/event.rs",
+        "source": "derived"
+      },
+      {
+        "name": "mod.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/mod.rs",
+        "source": "derived"
+      },
+      {
+        "name": "attention.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/attention.rs",
+        "source": "derived"
+      },
+      {
+        "name": "model.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/model.rs",
+        "source": "derived"
+      },
+      {
+        "name": "health.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/health.rs",
+        "source": "derived"
+      },
+      {
+        "name": "health_page.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/health_page.rs",
+        "source": "derived"
+      },
+      {
+        "name": "palette.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/palette.rs",
+        "source": "derived"
+      },
+      {
+        "name": "attention_tests.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/attention_tests.rs",
+        "source": "derived"
+      },
+      {
+        "name": "USER-GUIDE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+        "source": "derived"
+      },
+      {
+        "name": "pty_smoke.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs",
+        "source": "derived"
+      },
+      {
+        "name": "write.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/write.rs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The screen never turns terminal focus reports on, so it marks the shown bot's last run seen and rings the bell or posts a desktop notice whether or not the operator is looking: a run that lands while the operator is in another window reads as seen, and a notice fires while they watch the screen",
+    "created_at": "2026-12-08T06:26:22Z",
+    "last_save_at": "2026-12-08T13:47:08.307Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:5542cd996cc15c8b3e32e09f37bf75e06922a731bb7b93bd9bd159d41894f386",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "274d7eede7da85019b36c90102e7ab63cc5f9aab84e73bf8226ec4f2f46bd92b",
+      "plan.md": "3542f49da99a34472db32300b3bf611c298fcfe06853d7d805b0d5243590e949",
+      "tasks.md": "f9766699d09527c7fb12d66dadffb3348dd0246ce51f05d123d3631e3d275c17",
+      "implementation-summary.md": "9ce2088190be67880ed073b4dea0e326fe2c73bcee2afc32177f8430ecd26b11"
+    },
+    "last_active_at": null
+  }
+}

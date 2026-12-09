@@ -7,7 +7,9 @@
     "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/001-validation-phase-PROVIDE-DESCRIPTIVE-SLUG",
     "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/001-references-and-mockups",
     "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build",
-    "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/003-docs-pictures-and-merge"
+    "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/003-docs-pictures-and-merge",
+    "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes",
+    "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks"
   ],
   "manual": {
     "depends_on": [],
@@ -48,10 +50,16 @@
       "001-references-and-mockups/goal.md",
       "002-chat-and-font-build/goal.md",
       "003-docs-pictures-and-merge/goal.md",
+      "004-open-items-fixes/goal.md",
+      "005-tellurion-picks/goal.md",
+      "002-chat-and-font-build/003-own-window-and-font/goal.md",
       "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/decision-record.md",
       "002-chat-and-font-build/spec.md",
       "001-references-and-mockups/spec.md",
-      "001-references-and-mockups/scratch/mockups/C-claude-code-colours.png"
+      "001-references-and-mockups/scratch/mockups/C-claude-code-colours.png",
+      "004-open-items-fixes/tasks.md",
+      "004-open-items-fixes/acceptance-criteria.md",
+      "004-open-items-fixes/spec.md"
     ],
     "entities": [
       {
@@ -165,7 +173,7 @@
     ],
     "causal_summary": "The bots chat still reads like a log, not like the agent apps the operator uses every day",
     "created_at": "2026-12-07T10:56:57Z",
-    "last_save_at": "2026-12-07T20:01:14.709Z",
+    "last_save_at": "2026-12-09T12:20:55.905Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -173,11 +181,11 @@
       "goal.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:0baec16639f607ec378141873951401d81a9bf7d4cce9852f7aa88b224ae9d90",
+    "source_fingerprint": "sha256:0d3bed848f5a2ac33d6cf2d7a0eb2e254f3c134e4ff61b74011672e54c6c3ff3",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "08baa726e8c7c3f0e8da81da885b3db70db40a81d604ecab1c7ca9e7bbd2217c",
-      "decision-record.md": "285832fce17f741b6eea8e0c17040583af94e4515d470685c80f3cf6ea610d54"
+      "spec.md": "0f36e598a4b713a3cafd027d44dc28fcdbac4fcf03d70d09e17383106868eb7a",
+      "decision-record.md": "b470124d3d8ba68fc8c5f9a50842e2f9133845c147b092d336698b1a4f577079"
     },
     "last_active_child_id": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build",
     "last_active_at": "2026-12-07T17:23:35.467Z"

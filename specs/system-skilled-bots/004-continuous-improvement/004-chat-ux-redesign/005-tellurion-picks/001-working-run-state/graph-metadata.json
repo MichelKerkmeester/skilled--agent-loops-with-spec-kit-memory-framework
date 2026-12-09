@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/001-working-run-state",
+  "spec_folder": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/001-working-run-state",
+  "parent_id": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "working run state",
+      "phase 1 working run state",
+      "working run age",
+      "leftover child reason on the screen",
+      "quiet working run",
+      "working run state plan",
+      "working run state tasks",
+      "working run state acceptance criteria",
+      "packet goal",
+      "durable directive",
+      "completion criteria",
+      "goal binding"
+    ],
+    "key_topics": [
+      "working",
+      "run",
+      "state",
+      "phase",
+      "age",
+      "leftover",
+      "child",
+      "reason",
+      "screen",
+      "quiet",
+      "plan",
+      "tasks"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/attention.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/mod.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/README.md",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/activity_row.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/sidebar.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/detail_block.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/panes/activity.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/golden.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/golden/lists.txt",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/design/mockups.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "attention.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/attention.rs",
+        "source": "derived"
+      },
+      {
+        "name": "mod.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/mod.rs",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "activity_row.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/activity_row.rs",
+        "source": "derived"
+      },
+      {
+        "name": "sidebar.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/sidebar.rs",
+        "source": "derived"
+      },
+      {
+        "name": "detail_block.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/detail_block.rs",
+        "source": "derived"
+      },
+      {
+        "name": "activity.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/panes/activity.rs",
+        "source": "derived"
+      },
+      {
+        "name": "golden.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/golden.rs",
+        "source": "derived"
+      },
+      {
+        "name": "lists.txt",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/golden/lists.txt",
+        "source": "derived"
+      },
+      {
+        "name": "mockups.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/design/mockups.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "A working run's time column on the Activity tab reads the literal `now`, so a run that has ground for 43 minutes looks like one that just began, and the bots column says `Working` with no age at all",
+    "created_at": "2026-12-08T06:26:20Z",
+    "last_save_at": "2026-12-08T09:20:24.509Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:7a48a4318cb9b6707c3862ad16370c2e625873e11f63f23fc7c49e0f48a8e53d",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "15479e24725824f99e6cd8fb56c15f011a3f2bb1a7c36ec1653dd95b1a488b1c",
+      "plan.md": "519b54f9799dc8869f5948a028ecbf7f398af9790e09d57826cfbbed79c86c9b",
+      "tasks.md": "ddca82d2ba065bf8a9c9984c8fac135c26bc784472a27103bfab85143e27a64f",
+      "implementation-summary.md": "8dad511660649fff9c0ce7dd948ee77a4bfd76b4698893c71583178fd9dd0406"
+    },
+    "last_active_at": null
+  }
+}

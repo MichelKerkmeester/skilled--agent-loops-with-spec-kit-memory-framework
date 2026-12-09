@@ -3,7 +3,6 @@
   "packet_id": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/003-docs-pictures-and-merge",
   "spec_folder": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/003-docs-pictures-and-merge",
   "parent_id": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign",
-  "status_review_required": true,
   "children_ids": [],
   "manual": {
     "depends_on": [],
@@ -198,7 +197,7 @@
     ],
     "causal_summary": "The build changed the screen but left its docs behind",
     "created_at": "2026-12-07T10:57:02Z",
-    "last_save_at": "2026-12-07T20:00:48.296Z",
+    "last_save_at": "2026-12-09T07:00:28.795Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -209,12 +208,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:50c15b8030b930b98de14fb579a17f9ce5cdd776716c755dd4400589f2a05102",
+    "source_fingerprint": "sha256:95484be55226ba004c4a253b98902a2826ef3a8587e7003023495b6838986bad",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "13c346ae193505a5313dff8924bac5f8e0c1827dc5112025374db268550d3f45",
       "plan.md": "7ecc33d596b6d728397946da5bf76ea6ea573f82f4e92bcbfc5f5d5c2420e8f5",
-      "tasks.md": "257cc150a768f58c3699ed451952d711859cc400e20422992d5ac308c050c0a9",
+      "tasks.md": "24a4affd929a035b217c1a8ff88fbc412273567f749f06aeca2b047b94321dfa",
       "implementation-summary.md": "f79559776d02cbefb5487363900c9e2f94666f0c70ded279fe808c56d2a317cd"
     },
     "last_active_at": null

@@ -11,17 +11,17 @@ contextType: "planning"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/002-chat-and-font-build"
-    last_updated_at: "2026-12-07T15:40:00Z"
-    last_updated_by: "scaffold"
-    recent_action: "Authored the durable directive"
-    next_safe_action: "Execute against the completion criteria"
+    last_updated_at: "2026-12-09T07:00:02Z"
+    last_updated_by: "coordinator"
+    recent_action: "Closed the phase: its three children are Complete with every acceptance criterion Met"
+    next_safe_action: "None: the phase is complete"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "b634c3f4-e652-4bd7-a4d8-75ad8e6917f3"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -36,7 +36,7 @@ _memory:
 <!-- ANCHOR:directive -->
 ## 1. DURABLE DIRECTIVE
 
-**Objective:** Build direction C in Claude Code's colours, Esc to stop a chat send with a progress text in its working line, and `bots ui` in its own window in JetBrainsMono Nerd Font, each tested and run on an external executor.
+**Objective:** Build direction C in Claude Code's colours, Esc to stop a chat send with a progress text in its working line, and `bots ui` running in the terminal it was started in, with the JetBrainsMono Nerd Font window opening when `--terminal <name>` asks for one, each tested and run on an external executor.
 
 ### Decisions
 
@@ -111,4 +111,5 @@ and findings belong here.
 | The font row lives in `first-run-setup.ts` | Phase 003's plan named `setup-steps.ts`, which holds only the step engine. The child spec's file table is amended, so D2 holds against the amended table |
 | Review remediation crossed into phase 002's files | The review's P1 on an Esc while the CLI loads was fixed in the chat send of `.skilled/bin/bots.cjs` and in `bots-tui/src/update/chat.rs`, both phase 002 files, after phase 002 had closed. The fix is a review finding on the build, so it lands under the build's review rather than reopening phase 002; D2 is stretched here and named rather than hidden |
 | Split into three phases | The level helper scored the build Level 3 with a phase score of 30 of 50, threshold 25, so it became a phase parent. Its template-only plan, tasks, criteria and summary were removed. |
+| Amendment: `bots ui` window follows D3 | The operator answered "Run in place (Recommended)" and then "Amend D3 to in-place (Recommended)" on 2026-12-08. The objective named the own window as the default for `bots ui`. It now says plain `bots ui` runs in the terminal it was started in, and the JetBrainsMono Nerd Font window opens when `--terminal <name>` asks for one, as the parent's amended D3 says. No completion criterion names the window, so none changed, and the binding table is unchanged. This phase's `spec.md` still describes the own window as the default, and this amendment does not edit it. |
 <!-- /ANCHOR:log -->

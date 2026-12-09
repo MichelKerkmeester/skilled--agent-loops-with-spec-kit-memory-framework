@@ -1,0 +1,20 @@
+{
+  "specFolder": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/005-tellurion-picks/002-menu-and-failure-draft",
+  "description": "Phase 2: menu-and-failure-draft",
+  "keywords": [
+    "phase",
+    "menu-and-failure-draft"
+  ],
+  "lastUpdated": "2026-12-08T06:26:22.708Z",
+  "specId": "002",
+  "folderSlug": "menu-and-failure-draft",
+  "parentChain": [
+    "system-skilled-bots",
+    "004-continuous-improvement",
+    "004-chat-ux-redesign",
+    "005-tellurion-picks"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

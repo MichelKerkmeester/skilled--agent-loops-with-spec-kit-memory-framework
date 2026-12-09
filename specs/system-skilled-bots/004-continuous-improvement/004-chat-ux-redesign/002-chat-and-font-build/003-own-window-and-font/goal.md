@@ -36,7 +36,7 @@ _memory:
 <!-- ANCHOR:directive -->
 ## 1. DURABLE DIRECTIVE
 
-**Objective:** Open `bots ui` in its own window in JetBrainsMono Nerd Font with the icons on, and make the setup check name the font and offer its install.
+**Objective:** Run plain `bots ui` in the terminal it was started in, open the screen in its own JetBrainsMono Nerd Font window with the icons on when `--terminal <name>` asks for one, and make the setup check name the font and offer its install.
 
 ### Decisions
 
@@ -46,7 +46,7 @@ Frozen choices. Changing one is an amendment.
 |----|----------|
 | D1 | The terminal pick and its argv live in `runtime/lib/ui-window.ts`, apart from the verb, so tests drive them with a fake filesystem and env. |
 | D2 | Every launch is an argv with no shell, and every launch flag is checked against its terminal's own docs before it is written. |
-| D3 | `bots ui` runs in place off macOS, over SSH, inside tmux or screen, with no TTY, with `--terminal here` and inside a window it opened. |
+| D3 | Plain `bots ui` runs in the terminal it was started in, on any platform. It also runs in place over SSH, inside tmux or screen, with no TTY, with `--terminal here` and inside a window it opened. The JetBrainsMono Nerd Font window opens only when `--terminal <name>` asks for one. |
 
 <!-- /ANCHOR:directive -->
 
@@ -92,4 +92,5 @@ and findings belong here.
 | Launch Services gives a window launchd's PATH | Found on the live run's design check: the screen runs `node` and the executor CLIs by name, so PATH travels beside the marker for Ghostty and Terminal.app |
 | Ghostty kept one idle instance per closed window | Found on the live run: `--quit-after-last-window-closed=true` added, per Ghostty's bundled reference |
 | The suite fails one chat test inside an AI session | `cli-chat` "one step line per new event type" exits 1 with `recursion-guard-ancestry` when run under Claude Code; the clean-env tmux run passes it. Environmental, not a code fault |
+| Amendment: window follows D3 | The operator answered "Run in place (Recommended)" and then "Amend D3 to in-place (Recommended)" on 2026-12-08. The objective and D3 named an own window as the default, and D3 limited in-place runs to cases off macOS. Plain `bots ui` now runs in the terminal it was started in on any platform, and the JetBrainsMono Nerd Font window opens only when `--terminal <name>` asks for one, as the parent's amended D3 says. `005-tellurion-picks/004-terminal-agnostic-launch` built the in-place default. No completion criterion names the window, so none changed. This phase's `spec.md` and `acceptance-criteria.md` still describe the own window as the default, and this amendment does not edit them. |
 <!-- /ANCHOR:log -->

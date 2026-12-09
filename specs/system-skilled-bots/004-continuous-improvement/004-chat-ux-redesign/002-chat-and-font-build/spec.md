@@ -1,6 +1,6 @@
 ---
 title: "Feature Specification: Chat and font build"
-description: "Builds direction C in Claude Code's colours, a stop and a progress text for a chat send, and the bots screen's own window in JetBrainsMono Nerd Font, as three phases on separate parts of the code."
+description: "Builds direction C in Claude Code's colours, a stop and a progress text for a chat send, and the bots screen's own window in JetBrainsMono Nerd Font, as three phases on separate parts of the code. Superseded on 2026-12-08 by the operator's choice: plain `bots ui` now runs in place, and the window opens with `--terminal <name>`, built in `005-tellurion-picks/004-terminal-agnostic-launch`."
 trigger_phrases:
   - "chat and font build"
   - "chat and font build phase parent"
@@ -20,7 +20,7 @@ contextType: "implementation"
 |-------|-------|
 | **Level** | 2 |
 | **Priority** | P1 |
-| **Status** | In Progress |
+| **Status** | Complete |
 | **Created** | 2026-12-07 |
 | **Branch** | `worktrees/661-openbot-chat-ux-redesign` |
 | **Parent Spec** | `../spec.md` |
@@ -53,6 +53,7 @@ Build what Q184 and Q186 to Q188 decided, test first, in three phases that each 
 - The look of direction C in Claude Code's colours across all four tabs, the bot list behind one thin rule, the framed input, the status line with the branch, and Nerd Font icons with today's marks as the fallback
 - Esc stops a pending chat send, and the working line shows a short progress text the bots CLI reports
 - `bots ui` opens its own window in Ghostty, WezTerm, kitty or Terminal.app in JetBrainsMono Nerd Font, and the setup check names the font and offers its install
+  - Superseded on 2026-12-08 by the operator's choice: plain `bots ui` now runs in place, and the window opens with `--terminal <name>`, built in `005-tellurion-picks/004-terminal-agnostic-launch`.
 
 ### Out of Scope
 - Docs, published pictures and the merge: phase 003 of the parent packet owns them
@@ -79,9 +80,9 @@ Summary across phases. Each child's plan.md holds the detail.
 
 | Phase | Folder | Focus | Status |
 |-------|--------|-------|--------|
-| 1 | 001-claude-code-look/ | Direction C in Claude Code's colours: palette, transcript marks, framed input, status line with the branch, bot list rule, icon tier | Pending |
-| 2 | 002-stop-and-progress/ | Esc stops a pending chat send, and the working line shows the progress text the bots CLI reports | Pending |
-| 3 | 003-own-window-and-font/ | `bots ui` in its own window in JetBrainsMono Nerd Font in one of four terminals, and the font row in the setup check | Pending |
+| 1 | 001-claude-code-look/ | Direction C in Claude Code's colours: palette, transcript marks, framed input, status line with the branch, bot list rule, icon tier | Complete |
+| 2 | 002-stop-and-progress/ | Esc stops a pending chat send, and the working line shows the progress text the bots CLI reports | Complete |
+| 3 | 003-own-window-and-font/ | `bots ui` in its own window in JetBrainsMono Nerd Font in one of four terminals, and the font row in the setup check. Superseded on 2026-12-08 by the operator's choice: plain `bots ui` now runs in place, and the window opens with `--terminal <name>`, built in `005-tellurion-picks/004-terminal-agnostic-launch`. | Complete |
 
 ### Phase Transition Rules
 

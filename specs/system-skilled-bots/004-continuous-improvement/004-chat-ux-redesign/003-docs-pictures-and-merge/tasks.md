@@ -55,7 +55,7 @@ contextType: "general"
 
 - [x] T006 Read every changed sentence against the code line that backs it. Verify: `git diff` over the five docs, each claim matched to a `file:line`. Done for the row cap, the chrome fill, the sheet counts and DARK. The edits were made by an Opus 5.5 medium agent that cited the code line of each claim.
 - [x] T007 Run the playbook validator. Verify: it prints `PASS` and `violations=0`. Done: `PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=165 categories=19 operator=159 routing_gold_excluded=6 violations=0 warnings=0`.
-- [ ] T008 Validate this phase. Verify: `validate.sh <this folder> --strict` prints `RESULT: PASSED`.
+- [x] T008 Validate this phase. Verify: `validate.sh <this folder> --strict` prints `RESULT: PASSED`. Evidence: on 2026-12-09 it printed `Summary: Errors: 0  Warnings: 0` and `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Feature Specification: Chat UX redesign closer to Claude Code and Warp, with JetBrains Mono Nerd Font by default"
-description: "The bots chat, its input and its working line move closer to Claude Code and Warp in look and behaviour, and the terminal app opens in JetBrains Mono Nerd Font by default."
+description: "The bots chat, its input and its working line move closer to Claude Code and Warp in look and behaviour. `bots ui` runs in the terminal that started it, and opens its own window in JetBrains Mono Nerd Font when `--terminal <name>` asks for one."
 trigger_phrases:
   - "chat ux redesign phase parent spec"
 importance_tier: "important"
@@ -66,6 +66,8 @@ The bots chat still reads like a log, not like the agent apps the operator uses 
 ### Purpose
 Make the bots chat look and behave like Claude Code and Warp, and open the terminal app in JetBrains Mono Nerd Font by default, as the operator ruled (Q182, Q184).
 
+Superseded on 2026-12-08 by the operator's choice: plain `bots ui` now runs in place, and the window opens with `--terminal <name>`, built in `005-tellurion-picks/004-terminal-agnostic-launch`.
+
 > **Phase-parent note:** This spec.md is the ONLY authored document at the parent level. All detailed planning, task breakdowns, checklists, and decisions live in the child phase folders listed in the Phase Documentation Map below. This keeps the parent from drifting stale as phases execute and pivot.
 <!-- /ANCHOR:problem -->
 
@@ -79,6 +81,7 @@ Make the bots chat look and behave like Claude Code and Warp, and open the termi
 - Mockups of the input box, the transcript, the working indicator and the typing behaviour on real cell frames, for the operator to pick from
 - The chosen look and logic built in the `bots-tui` crate and the runtime where the chat needs it
 - JetBrains Mono Nerd Font by default: `bots ui` in its own terminal window with that font, Nerd Font icons on with today's marks as the fallback, a setup check that offers the install, and pictures re-rendered in that font (Q184)
+  - Superseded on 2026-12-08 by the operator's choice: plain `bots ui` now runs in place, and the window opens with `--terminal <name>`, built in `005-tellurion-picks/004-terminal-agnostic-launch`.
 - Playbook scenarios and test conversations for every changed behaviour, run on external executors
 - Docs, pictures and the merge into `main`
 
@@ -110,6 +113,8 @@ Summary across phases; each child's plan.md holds the detail.
 | 1 | 001-references-and-mockups/ | Capture Claude Code and study Warp; mock up the chat, input, working line and typing in JetBrains Mono NF; the operator picks | Complete |
 | 2 | 002-chat-and-font-build/ | Build the chosen look and logic, the font default, the own window and the setup check, tests red first, as three phases: the look, stop and progress, the window and font | Complete |
 | 3 | 003-docs-pictures-and-merge/ | Scenario runs, docs, pictures in the new font, gate and the merge into `main` | Complete |
+| 4 | 004-open-items-fixes/ | The open items phase 3 left: a stale comment and README, old scenario cells, gallery icons and the shot 108 emoji | In Progress |
+| 5 | 005-tellurion-picks/ | Six terminal UI and UX picks from the Tellurion review, in three children | Complete |
 
 ### Phase Transition Rules
 
@@ -124,6 +129,7 @@ Summary across phases; each child's plan.md holds the detail.
 |------|-----|----------|--------------|
 | 001-references-and-mockups | 002-chat-and-font-build | The operator has picked a direction | The ruling is recorded in this folder's `decision-record.md` |
 | 002-chat-and-font-build | 003-docs-pictures-and-merge | The build passes its suites and review leaves no P0 or P1 | `npm test`, `cargo test`, the review report |
+| 003-docs-pictures-and-merge | 004-open-items-fixes | Phase 003 pushed with its open items recorded | `cd94e5bc204` on `origin/main`, the items in its implementation summary |
 <!-- /ANCHOR:phase-map -->
 
 ---
@@ -131,7 +137,7 @@ Summary across phases; each child's plan.md holds the detail.
 <!-- ANCHOR:questions -->
 ## 4. OPEN QUESTIONS
 
-- None open. The terminal question was settled by Q186: the first installed of Ghostty, WezTerm, kitty and Terminal.app.
+- None open. The terminal question was settled by Q186: the first installed of Ghostty, WezTerm, kitty and Terminal.app. Superseded on 2026-12-08 by the operator's choice: plain `bots ui` now runs in place, and the window opens with `--terminal <name>`, built in `005-tellurion-picks/004-terminal-agnostic-launch`.
 <!-- /ANCHOR:questions -->
 
 ---
