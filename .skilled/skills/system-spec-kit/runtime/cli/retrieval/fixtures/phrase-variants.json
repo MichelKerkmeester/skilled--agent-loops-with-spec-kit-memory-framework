@@ -1,5 +1,5 @@
 {
-  "manifestHash": "4f136ae0dd2a935bfbcd7ed95dbd25b55a31cb1bb48c8178f03f125d6a2484dd",
+  "manifestHash": "befafac0522430b5de2b9aeb5f7a3ebd789e6ab405e4765063aae7b961f15b65",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -1848,6 +1848,9 @@
     ],
     "006 remove release size limit operator decisions": [
       "006-remove-release-size-limit operator decisions"
+    ],
+    "006 repo rule system slimdown operator decisions": [
+      "006-repo-rule-system-slimdown operator decisions"
     ],
     "006 research changelog index": [
       "006-research changelog index"
@@ -25770,6 +25773,9 @@
     "cli external orchestration 2 1 2 0": [
       "cli-external-orchestration 2.1.2.0"
     ],
+    "cli external orchestration 2 1 3 0": [
+      "cli-external-orchestration 2.1.3.0"
+    ],
     "cli external orchestration benchmark": [
       "cli-external-orchestration benchmark"
     ],
@@ -25937,6 +25943,9 @@
     ],
     "cli external orchestration v2 1 2 0": [
       "cli-external-orchestration v2.1.2.0"
+    ],
+    "cli external orchestration v2 1 3 0": [
+      "cli-external-orchestration v2.1.3.0"
     ],
     "cli fallback envelope normalization": [
       "cli fallback envelope normalization"
@@ -43270,6 +43279,9 @@
     "delegation eligibility gate": [
       "delegation eligibility gate"
     ],
+    "delegation rule before any dispatch": [
+      "delegation rule before any dispatch"
+    ],
     "delegation rule moves into the skill": [
       "delegation rule moves into the skill"
     ],
@@ -57447,6 +57459,9 @@
     ],
     "four decision tests": [
       "four decision tests"
+    ],
+    "four discipline rules": [
+      "four discipline rules"
     ],
     "four indexing gates": [
       "four indexing gates"
@@ -80884,6 +80899,9 @@
     "named refusals and remembered tree": [
       "named refusals and remembered tree"
     ],
+    "named rollback before it runs": [
+      "named rollback before it runs"
+    ],
     "named sub track research": [
       "named sub-track research"
     ],
@@ -85479,6 +85497,9 @@
     "orphan temp process sweep": [
       "orphan temp process sweep"
     ],
+    "orphan universal references": [
+      "orphan universal references"
+    ],
     "orphan worker reaping": [
       "orphan worker reaping"
     ],
@@ -86999,6 +87020,9 @@
     ],
     "parent hub readme": [
       "parent hub readme"
+    ],
+    "parent hub request": [
+      "parent hub request"
     ],
     "parent hub router decision": [
       "parent hub router decision"
@@ -91148,6 +91172,9 @@
     ],
     "phase 4 reference evidence research": [
       "phase 4 reference evidence research"
+    ],
+    "phase 4 reference routing wiring": [
+      "phase 4 reference routing wiring"
     ],
     "phase 4 router version parity": [
       "phase 4 router version parity"
@@ -101125,6 +101152,21 @@
     ],
     "reference rewrite verification checklist": [
       "reference rewrite verification checklist"
+    ],
+    "reference routing wiring": [
+      "reference routing wiring"
+    ],
+    "reference routing wiring acceptance criteria": [
+      "reference routing wiring acceptance criteria"
+    ],
+    "reference routing wiring implementation summary": [
+      "reference routing wiring implementation summary"
+    ],
+    "reference routing wiring plan": [
+      "reference routing wiring plan"
+    ],
+    "reference routing wiring tasks": [
+      "reference routing wiring tasks"
     ],
     "reference sweep historical mentions": [
       "reference sweep historical mentions"
@@ -117015,6 +117057,9 @@
     "sk code 3 12 1 0": [
       "sk-code 3.12.1.0"
     ],
+    "sk code 3 12 10 0": [
+      "sk-code 3.12.10.0"
+    ],
     "sk code 3 12 2 0": [
       "sk-code 3.12.2.0"
     ],
@@ -119325,6 +119370,9 @@
     "sk code v3 12 1 0": [
       "sk-code v3.12.1.0"
     ],
+    "sk code v3 12 10 0": [
+      "sk-code v3.12.10.0"
+    ],
     "sk code v3 12 2 0": [
       "sk-code v3.12.2.0"
     ],
@@ -121046,6 +121094,9 @@
     "sk create skill 1 16 3 0": [
       "sk-create-skill 1.16.3.0"
     ],
+    "sk create skill 1 16 4 0": [
+      "sk-create-skill 1.16.4.0"
+    ],
     "sk create skill 1 2 0 0": [
       "sk-create-skill 1.2.0.0"
     ],
@@ -121201,6 +121252,9 @@
     ],
     "sk create skill v1 16 3 0": [
       "sk-create-skill v1.16.3.0"
+    ],
+    "sk create skill v1 16 4 0": [
+      "sk-create-skill v1.16.4.0"
     ],
     "sk create skill v1 2 0 0": [
       "sk-create-skill v1.2.0.0"
@@ -122989,6 +123043,9 @@
     "sk git 1 11 16 0": [
       "sk-git 1.11.16.0"
     ],
+    "sk git 1 11 17 0": [
+      "sk-git 1.11.17.0"
+    ],
     "sk git 1 11 2 0": [
       "sk-git 1.11.2.0"
     ],
@@ -123327,6 +123384,9 @@
     ],
     "sk git v1 11 16 0": [
       "sk-git v1.11.16.0"
+    ],
+    "sk git v1 11 17 0": [
+      "sk-git v1.11.17.0"
     ],
     "sk git v1 11 2 0": [
       "sk-git v1.11.2.0"
@@ -145275,6 +145335,9 @@
     ],
     "wire executor builders tasks": [
       "wire executor builders tasks"
+    ],
+    "wire moved references into routing": [
+      "wire moved references into routing"
     ],
     "wire the audited dispatch": [
       "wire the audited dispatch"
