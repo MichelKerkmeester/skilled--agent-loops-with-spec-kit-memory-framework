@@ -84,6 +84,14 @@ describe('quota exhaustion', () => {
     expect(detectQuotaExhaustion(stderr, '')?.cause).toContain('API budget exhausted');
   });
 
+  // The stderr a cli-pi lineage printed on every attempt once its DevPass plan ran dry.
+  it('finds a plan credit-limit refusal', () => {
+    const stderr = 'Warning: No models match pattern "opencode/hy4-flash-free"\n'
+      + '402: {"message":"Dev Plan credit limit reached. Upgrade your plan or wait for renewal on 12/10/2026.","type":"invalid_request_error","param":null,"code":"billing_error"}\n';
+
+    expect(detectQuotaExhaustion(stderr, '')?.cause).toContain('Dev Plan credit limit reached');
+  });
+
   it('ignores a transcript that only discusses quotas', () => {
     const stdout = 'The reviewer checks how the pool reports quota and rate limit handling.';
 

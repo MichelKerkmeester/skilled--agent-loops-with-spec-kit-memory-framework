@@ -345,18 +345,6 @@ describe('checkLineageCompletion', () => {
     expect(verdict.complete === false && verdict.detail).not.toContain('claim');
   });
 
-  it('fails on a claimed stamp beyond the process end even when the gateway timed the row inside it', () => {
-    const rows = [...resumedFakeCompletionRows].map((row) => (row.iteration === 12
-      ? { ...row, timestamp: '2026-11-19T19:25:00.000Z', claimedTimestamp: '2026-11-19T19:28:00.000Z' }
-      : row));
-    rows.splice(rows.length - 1, 0, { type: 'event', event: 'terminal_gates', timestamp: '2026-11-19T19:25:10.000Z' });
-    const verdict = checkLineageCompletion(rows, { terminalEvents: REVIEW_TERMINAL_EVENTS, ...RESUMED_ATTEMPT_WINDOW });
-    expect(verdict).toMatchObject({ complete: false, failure: 'stamped_after_completion' });
-    // The message names the claim that was judged, with the gateway time beside it.
-    expect(verdict.complete === false && verdict.detail)
-      .toContain('claims 2026-11-19T19:28:00.000Z, committed 2026-11-19T19:25:00.000Z');
-  });
-
   it('passes a resumed lineage whose earlier attempt left rows before the window', () => {
     const rows = resumedFakeCompletionRows
       .filter((row) => row.type !== 'event' && row.iteration !== 12)
@@ -376,6 +364,121 @@ describe('checkLineageCompletion', () => {
       terminalEvents: REVIEW_TERMINAL_EVENTS,
       ...RESUMED_ATTEMPT_WINDOW,
     })).toMatchObject({ complete: false, failure: 'no_iteration_records' });
+  });
+});
+
+// State rows copied from four real review lineages, on cli-pi and cli-mistral-vibe with
+// DeepSeek Flash, that finished their loop but were failed as stamped after completion.
+// Each model wrote round guesses ahead of the clock as its iteration stamps; the gateway
+// committed every row inside the attempt. The window is the attempt's start and the
+// process end the runner reported.
+const STAMPED_AHEAD_LINEAGES: ReadonlyArray<{
+  readonly label: string;
+  readonly windowStart: string;
+  readonly windowEnd: string;
+  readonly rows: ReadonlyArray<Record<string, unknown>>;
+}> = [
+  {
+    label: 'pi-1, eleventh round',
+    windowStart: '2026-12-08T11:35:34.313Z',
+    windowEnd: '2026-12-08T11:53:01.344Z',
+    rows: [
+      { type: 'config', timestamp: '2026-12-08T11:39:29.005Z' },
+      { type: 'iteration', iteration: 1, timestamp: '2026-12-08T11:43:10.376Z', claimedTimestamp: '2026-12-08T11:52:00Z' },
+      { type: 'iteration', iteration: 2, timestamp: '2026-12-08T11:45:04.489Z', claimedTimestamp: '2026-12-08T11:58:00Z' },
+      { type: 'iteration', iteration: 3, timestamp: '2026-12-08T11:46:11.184Z', claimedTimestamp: '2026-12-08T12:03:00Z' },
+      { type: 'iteration', iteration: 4, timestamp: '2026-12-08T11:46:40.974Z', claimedTimestamp: '2026-12-08T12:07:00Z' },
+      { type: 'event', event: 'blocked_stop', iteration: 'iteration-5', stopReason: 'dimension-coverage-gate', timestamp: '2026-12-08T11:46:51.796Z' },
+      { type: 'iteration', iteration: 5, timestamp: '2026-12-08T11:47:42.351Z', claimedTimestamp: '2026-12-08T12:12:00Z' },
+      { type: 'iteration', iteration: 6, timestamp: '2026-12-08T11:48:12.914Z', claimedTimestamp: '2026-12-08T12:17:00Z' },
+      { type: 'event', event: 'terminal_gates', iteration: 'iteration-7', stopReason: 'maxIterationsReached', timestamp: '2026-12-08T11:48:27.425Z' },
+      { type: 'event', event: 'synthesis_complete', stopReason: 'maxIterationsReached', timestamp: '2026-12-08T11:49:12.717Z' },
+    ],
+  },
+  {
+    label: 'pi-2, eleventh round',
+    windowStart: '2026-12-08T11:47:17.030Z',
+    windowEnd: '2026-12-08T12:02:40.469Z',
+    rows: [
+      { type: 'config', timestamp: '2026-12-08T11:49:58.838Z' },
+      { type: 'iteration', iteration: 1, timestamp: '2026-12-08T11:54:22.863Z', claimedTimestamp: '2026-12-08T12:04:00.000Z' },
+      { type: 'iteration', iteration: 2, timestamp: '2026-12-08T11:56:21.826Z', claimedTimestamp: '2026-12-08T12:14:00.000Z' },
+      { type: 'iteration', iteration: 3, timestamp: '2026-12-08T11:57:11.492Z', claimedTimestamp: '2026-12-08T12:24:00.000Z' },
+      { type: 'iteration', iteration: 4, timestamp: '2026-12-08T11:59:01.119Z', claimedTimestamp: '2026-12-08T12:34:00.000Z' },
+      { type: 'iteration', iteration: 5, timestamp: '2026-12-08T11:59:54.327Z', claimedTimestamp: '2026-12-08T12:44:00.000Z' },
+      { type: 'event', event: 'terminal_gates', iteration: 'iteration-005', stopReason: 'converged', timestamp: '2026-12-08T12:00:10.995Z' },
+      { type: 'event', event: 'synthesis_complete', stopReason: 'converged', timestamp: '2026-12-08T12:00:59.498Z' },
+    ],
+  },
+  {
+    label: 'vibe-2, twelfth round',
+    windowStart: '2026-12-08T12:03:25.234Z',
+    windowEnd: '2026-12-08T12:23:48.710Z',
+    rows: [
+      { type: 'config', timestamp: '2026-12-08T12:06:54.690Z' },
+      { type: 'iteration', iteration: 1, timestamp: '2026-12-08T12:10:58.288Z', claimedTimestamp: '2026-12-08T12:10:13.000Z' },
+      { type: 'iteration', iteration: 2, timestamp: '2026-12-08T12:12:25.813Z', claimedTimestamp: '2026-12-08T12:16:40.000Z' },
+      { type: 'iteration', iteration: 3, timestamp: '2026-12-08T12:13:47.206Z', claimedTimestamp: '2026-12-08T12:24:30.000Z' },
+      { type: 'iteration', iteration: 4, timestamp: '2026-12-08T12:14:59.823Z', claimedTimestamp: '2026-12-08T12:14:45.000Z' },
+      { type: 'iteration', iteration: 5, timestamp: '2026-12-08T12:17:40.222Z', claimedTimestamp: '2026-12-08T12:26:10.000Z' },
+      { type: 'event', event: 'terminal_gates', iteration: 'iteration-5', stopReason: 'converged', timestamp: '2026-12-08T12:18:13.051Z' },
+      { type: 'event', event: 'synthesis_complete', stopReason: 'converged', timestamp: '2026-12-08T12:19:29.675Z' },
+    ],
+  },
+  {
+    label: 'pi-2, twelfth round',
+    windowStart: '2026-12-08T12:19:11.101Z',
+    windowEnd: '2026-12-08T12:34:27.453Z',
+    rows: [
+      { type: 'config', timestamp: '2026-12-08T12:23:12.093Z' },
+      { type: 'iteration', iteration: 1, timestamp: '2026-12-08T12:26:23.292Z', claimedTimestamp: '2026-12-08T12:31:00Z' },
+      { type: 'iteration', iteration: 2, timestamp: '2026-12-08T12:27:23.435Z', claimedTimestamp: '2026-12-08T12:37:00Z' },
+      { type: 'iteration', iteration: 3, timestamp: '2026-12-08T12:28:27.014Z', claimedTimestamp: '2026-12-08T12:28:26Z' },
+      { type: 'iteration', iteration: 4, timestamp: '2026-12-08T12:29:46.180Z', claimedTimestamp: '2026-12-08T12:29:45Z' },
+      { type: 'event', event: 'blocked_stop', iteration: 'iteration-5', stopReason: 'dimension-coverage-gate', timestamp: '2026-12-08T12:29:53.287Z' },
+      { type: 'iteration', iteration: 5, timestamp: '2026-12-08T12:30:31.140Z', claimedTimestamp: '2026-12-08T12:30:30Z' },
+      { type: 'event', event: 'stuckRecovery', stopReason: 'stuckRecovery', timestamp: '2026-12-08T12:31:09.015Z' },
+      { type: 'iteration', iteration: 6, timestamp: '2026-12-08T12:31:25.817Z', claimedTimestamp: '2026-12-08T12:31:25Z' },
+      { type: 'event', event: 'terminal_gates', iteration: 'iteration-6', stopReason: 'maxIterationsReached', timestamp: '2026-12-08T12:31:37.414Z' },
+      { type: 'event', event: 'synthesis_complete', stopReason: 'maxIterationsReached', timestamp: '2026-12-08T12:32:11.954Z' },
+    ],
+  },
+];
+
+describe('checkLineageCompletion: a model stamp ahead of the clock', () => {
+  it.each(STAMPED_AHEAD_LINEAGES)('passes $label, whose every row the gateway committed inside the attempt', (lineage) => {
+    expect(checkLineageCompletion(lineage.rows, {
+      terminalEvents: REVIEW_TERMINAL_EVENTS,
+      windowStart: lineage.windowStart,
+      windowEnd: lineage.windowEnd,
+    })).toEqual({ complete: true });
+  });
+
+  it('still reports those stamps as a timestamp anomaly', () => {
+    const lineage = STAMPED_AHEAD_LINEAGES[0];
+    const result = checkLineageTimestampWindow(lineage.rows, {
+      windowStart: lineage.windowStart,
+      windowEnd: lineage.windowEnd,
+      toleranceMs: DEFAULT_LINEAGE_TIMESTAMP_TOLERANCE_MS,
+    });
+    expect(result.anomalous).toBe(5);
+    expect(result.sample[0]).toEqual(expect.objectContaining({ index: 2, reason: 'after_window', timestamp: '2026-12-08T11:58:00Z' }));
+  });
+
+  it('fails a row the gateway committed after the process ended, whatever the claim beside it', () => {
+    const lineage = STAMPED_AHEAD_LINEAGES[0];
+    const rows = lineage.rows.map((row) => (row.iteration === 6
+      ? { ...row, timestamp: '2026-12-08T11:56:00.000Z', claimedTimestamp: '2026-12-08T11:48:00Z' }
+      : row));
+    const verdict = checkLineageCompletion(rows, {
+      terminalEvents: REVIEW_TERMINAL_EVENTS,
+      windowStart: lineage.windowStart,
+      windowEnd: lineage.windowEnd,
+    });
+    expect(verdict).toMatchObject({ complete: false, failure: 'stamped_after_completion' });
+    // The message names the commit time that was judged, with the claim beside it.
+    expect(verdict.complete === false && verdict.detail)
+      .toContain('iteration 6 (line 8, claims 2026-12-08T11:48:00Z, committed 2026-12-08T11:56:00.000Z)');
   });
 });
 

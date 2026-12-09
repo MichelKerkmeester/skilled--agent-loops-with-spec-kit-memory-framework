@@ -121,6 +121,37 @@ describe('fanout-run.cjs — lineage log masking', () => {
     expect(parsed.error.requestId).toBe('<redacted>');
   });
 
+  it('masks the API key shapes an auth refusal echoes, and keeps a hyphenated skill name', () => {
+    const keys = [
+      'sk-proj-AbCdEf123456GhIjKlMn',
+      'sk-ant-api03-abcDEF123456xyzFAKE',
+      'sk-1234567890abcdefFAKE',
+      'sk_live_abcdef123456',
+      'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJmYWtlIn0.c2lnbmF0dXJlRkFLRQ',
+      'sk-ABCDEFGHIJKLMNOPQRSTUVWX',
+      'abc123def456',
+    ];
+    const text = `401 Incorrect API key provided: ${keys[0]}\nx-api-key ${keys[1]} or ${keys[2]}\n`
+      + `stripe ${keys[3]}\nAuthorization: Bearer ${keys[4]}\nloaded sk-create-manual-testing-playbook\n`
+      + `x-api-key ${keys[5]}\nAuthorization: Bearer ${keys[6]}\n`;
+    const masked = runner.redactProviderText(text);
+    for (const key of keys) expect(masked).not.toContain(key);
+    expect(masked).toContain('401 Incorrect API key provided:');
+    expect(masked).toContain('Authorization: Bearer ');
+    expect(masked).toContain('loaded sk-create-manual-testing-playbook');
+    expect(runner.redactProviderText(masked)).toBe(masked);
+  });
+
+  it('masks a bearer token whatever the case of the scheme, since HTTP auth schemes are case-insensitive', () => {
+    const tokens = ['lowerCaseTokenFAKE01', 'UPPERCASETOKENFAKE02', 'mixedCaseTokenFAKE03'];
+    const text = `authorization: bearer ${tokens[0]}\nAUTHORIZATION: BEARER ${tokens[1]}\nAuthorization: BeArEr ${tokens[2]}\n`;
+    const masked = runner.redactProviderText(text);
+    for (const token of tokens) expect(masked).not.toContain(token);
+    expect(masked).toContain('authorization: bearer <token>');
+    expect(masked).toContain('AUTHORIZATION: BEARER <token>');
+    expect(runner.redactProviderText(masked)).toBe(masked);
+  });
+
   it('leaves text with no secrets unchanged and is stable when applied twice', () => {
     const plain = '{"type":"step_finish","part":{"cost":0.2,"tool":"read","state":{"input":{"filePath":"a.ts"}}}}\n';
     expect(runner.redactProviderText(plain)).toBe(plain);

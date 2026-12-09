@@ -2738,6 +2738,60 @@ describe('fanout-run.cjs — cli-pi adapter', () => {
     ], { env: { PATH: `${missBin}:${process.env.PATH ?? ''}` } });
     expect(missResult.exitCode).not.toBe(0);
   });
+
+  // The stderr two review lineages printed on all six of their attempts once the plan ran dry.
+  it('fails a pi lineage the provider refused for credit as quota, and does not retry it', async () => {
+    const refusal = 'Warning: No models match pattern "opencode/hy4-flash-free"\n'
+      + '402: {"message":"Dev Plan credit limit reached. Upgrade your plan or wait for renewal on 12/10/2026. '
+      + 'Or enable pay-as-you-go overflow in your DevPass dashboard to keep going past your allowance.",'
+      + '"type":"invalid_request_error","param":null,"code":"billing_error"}';
+    const binDir = makeTempDir('fanout-run-pi-credit-refusal-');
+    writeFileSync(join(binDir, 'pi'), [
+      '#!/bin/sh',
+      `printf '%s\\n' ${shellQuote(refusal)} >&2`,
+      'exit 1',
+      '',
+    ].join('\n'), { mode: 0o755 });
+    const baseDir = makeTempDir('fanout-run-pi-credit-refusal-base-');
+    const { result } = await spawnFanout('pi-credit-refusal', [
+      '--spec-folder', 'specs/test-fanout-pi-credit-refusal',
+      '--loop-type', 'review',
+      '--fanout-config-json', JSON.stringify({
+        executors: [{ label: 'pi-1', kind: 'cli-pi', model: 'deepseek-v4.1-flash-1017', reasoningEffort: 'max' }],
+        concurrency: 1,
+        maxRetries: 2,
+      }),
+      '--base-artifact-dir', baseDir,
+    ], { env: { PATH: `${binDir}:${process.env.PATH ?? ''}` } });
+
+    expect(result.exitCode).not.toBe(0);
+    expect(result.stderr).toMatch(/lineage pi-1 failed \(quota\): .*provider quota exhausted \(402: .*Dev Plan credit limit reached/);
+    expect(result.stdout).toContain('"failure_class":"quota"');
+    expect(result.stdout).not.toContain('"failure_class":"salvage_miss"');
+    expect(readFileSync(join(baseDir, 'orchestration-status.log'), 'utf8')).not.toContain('"event":"retry_scheduled"');
+  });
+
+  // pi's exit status is not trusted, so a pi lineage that exits 1 with no refusal reaches
+  // the missing-artifact failure, which must report the exit it saw rather than a clean one.
+  it('names the exit a pi lineage really had when it leaves no artifact', async () => {
+    const binDir = makeTempDir('fanout-run-pi-exit-one-');
+    writeFileSync(join(binDir, 'pi'), ['#!/bin/sh', 'exit 1', ''].join('\n'), { mode: 0o755 });
+    const baseDir = makeTempDir('fanout-run-pi-exit-one-base-');
+    const { result } = await spawnFanout('pi-exit-one', [
+      '--spec-folder', 'specs/test-fanout-pi-exit-one',
+      '--loop-type', 'review',
+      '--fanout-config-json', JSON.stringify({
+        executors: [{ label: 'pi-1', kind: 'cli-pi', model: 'deepseek-v4.1-flash-1017', reasoningEffort: 'max' }],
+        concurrency: 1,
+        maxRetries: 0,
+      }),
+      '--base-artifact-dir', baseDir,
+    ], { env: { PATH: `${binDir}:${process.env.PATH ?? ''}` } });
+
+    expect(result.exitCode).not.toBe(0);
+    expect(result.stderr).toMatch(/lineage pi-1 exited 1 but did not produce expected artifact/);
+    expect(result.stderr).not.toMatch(/lineage pi-1 exited 0/);
+  });
 });
 
 describe('fanout-run.cjs — live-tools preflight and Cartesian manifest dispatch', () => {

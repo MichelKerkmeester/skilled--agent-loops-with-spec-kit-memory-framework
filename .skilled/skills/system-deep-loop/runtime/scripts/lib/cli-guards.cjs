@@ -252,7 +252,7 @@ function detectPendingQuestion(rawText) {
 // does not match.
 const QUOTA_EXHAUSTION_PATTERNS = Object.freeze([
   /resource_exhausted/i,
-  /(?:usage|rate)[\s_-]*limit[^\n]{0,60}(?:reached|exceeded|hit)/i,
+  /(?:usage|rate|credit)[\s_-]*limit[^\n]{0,60}(?:reached|exceeded|hit)/i,
   /quota[^\n]{0,60}(?:exhausted|exceeded|reached)/i,
   /(?:exceeded|exhausted|reached)[^\n]{0,60}quota/i,
   /insufficient[\s_-]+(?:credits?|quota|balance)/i,

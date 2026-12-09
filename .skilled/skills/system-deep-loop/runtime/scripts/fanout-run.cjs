@@ -1632,6 +1632,12 @@ function redactTerminalLineageLogs(lineageDir) {
 // reader of a settled log keys on either, so they are masked like the session id.
 const PROVIDER_ID_FIELD_PATTERN = /("(?:workspace|workspace_?id|session_?id|org|org_?id|organization_?id|account_?id|user_?id|email|uuid|request_?id)"\s*:\s*)"[^"]*"/gi;
 const PROVIDER_ID_TOKEN_PATTERN = /\b(?:wrk|ws|org|acct|ses|usr|user|proj|key|sk)_[A-Za-z0-9]{6,}\b/g;
+// An auth refusal can echo the key it refused. A hyphenated key needs sixteen characters and a
+// digit or a capital, so an all-lowercase skill name such as sk-create-manual-testing-playbook
+// stays readable.
+const PROVIDER_KEY_PATTERN = /\b(?:sk|rk|pk)-(?=[A-Za-z0-9_-]*[0-9A-Z])[A-Za-z0-9_-]{16,}|\b(?:sk|rk|pk)_(?:live|test)_[A-Za-z0-9]{6,}/g;
+// HTTP auth schemes are case-insensitive, so a provider may echo `bearer` or `BEARER` too.
+const PROVIDER_BEARER_PATTERN = /\b(Bearer\s+)[A-Za-z0-9._~+\/=-]{8,}/gi;
 const PROVIDER_URL_PATTERN = /\bhttps?:\/\/[^\s"'\\<>)]+/gi;
 const PROVIDER_EMAIL_PATTERN = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/y;
 const EMAIL_LOCAL_RUN_PATTERN = /[A-Za-z0-9._%+-]+/g;
@@ -1660,12 +1666,14 @@ function maskEmailAddresses(text) {
   return masked + text.slice(copied);
 }
 
-/** Masks provider id fields, URLs, email addresses and id tokens in a string, and returns a non-string unchanged. */
+/** Masks provider id fields, URLs, email addresses, API keys, bearer tokens and id tokens in a string, and returns a non-string unchanged. */
 function redactProviderText(text) {
   if (typeof text !== 'string') return text;
   const unmailed = text
     .replace(PROVIDER_ID_FIELD_PATTERN, '$1"<redacted>"')
-    .replace(PROVIDER_URL_PATTERN, '<url>');
+    .replace(PROVIDER_URL_PATTERN, '<url>')
+    .replace(PROVIDER_BEARER_PATTERN, '$1<token>')
+    .replace(PROVIDER_KEY_PATTERN, '<key>');
   return maskEmailAddresses(unmailed).replace(PROVIDER_ID_TOKEN_PATTERN, '<id>');
 }
 
@@ -6153,16 +6161,27 @@ async function main() {
 
       if (missingArtifacts.length > 0) {
         const hint = claudePermissionHint(lineage, effectivePermission);
+        // A lineage whose exit status is not trusted, as pi's is not, reaches this branch
+        // even when its provider refused the run. Read stderr for that refusal here too:
+        // read as a missing artifact it would be retried into the same refusal. Stdout is
+        // left out because on a clean exit it is the model's own text.
+        const quotaExhaustion = detectQuotaExhaustion(savedStderr);
         const failure = new Error(
-          `lineage ${lineage.label} exited 0 but did not produce expected artifact: ${missingArtifacts.join(', ')}`
-            + (hint ? `; ${hint}` : ''),
+          quotaExhaustion
+            ? `lineage ${lineage.label} exited ${exitCode} without its expected artifact (${missingArtifacts.join(', ')}): `
+              + `provider quota exhausted (${redactProviderText(quotaExhaustion.cause)})`
+            : `lineage ${lineage.label} exited ${exitCode} but did not produce expected artifact: ${missingArtifacts.join(', ')}`
+              + (hint ? `; ${hint}` : ''),
         );
         failure.label = lineage.label;
         failure.exitCode = exitCode;
         failure.timedOut = false;
         failure.salvage = { salvaged: salvage.salvaged, failed: Math.max(1, salvage.failed) };
         failure.missingArtifacts = missingArtifacts;
-        if (pendingQuestion) {
+        if (quotaExhaustion) {
+          failure.quotaExhausted = true;
+          failure.reason = 'quota';
+        } else if (pendingQuestion) {
           failure.needsInput = true;
           failure.reason = 'needs_input';
           appendFanoutStatusLedger(ledgerPath, {
@@ -6237,7 +6256,11 @@ async function main() {
       }
 
       // An exit-0 lineage with its report on disk is still not done until its state log
-      // proves it reached a legal stop in this attempt, in order, before its process ended.
+      // proves it reached a legal stop in this attempt, in order, before its slot settled.
+      // The window ends when the check runs, not when the tracked process exited, because
+      // the pool keeps a slot open while a child the CLI handed off to is still writing.
+      // A row the gateway committed is therefore never late, and only a row stamped more than
+      // the two-minute tolerance past the check can fail as stamped after completion.
       const completion = stateRead.missing || stateRead.parseError
         ? {
           complete: false,

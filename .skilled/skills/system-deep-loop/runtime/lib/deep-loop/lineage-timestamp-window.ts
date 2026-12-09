@@ -65,10 +65,21 @@ function hasZoneDesignator(value: unknown): boolean {
 }
 
 // The gateway times iteration rows itself and keeps the model's stamp beside the row as
-// claimedTimestamp, always a string. That claim is what every stamp check judges; a row
-// with no string claim is judged on its own timestamp.
+// claimedTimestamp, always a string. That claim is what the window check judges;
+// a row with no string claim is judged on its own timestamp.
 function judgedStampField(record: Record<string, unknown>): 'claimedTimestamp' | 'timestamp' {
   return typeof record.claimedTimestamp === 'string' ? 'claimedTimestamp' : 'timestamp';
+}
+
+// When a row was written, for the check that nothing landed after the process ended. A row
+// the gateway timed carries its commit time, which the model cannot set, so that is judged;
+// the claim beside it can name any moment, including one still ahead of the commit, and
+// proves nothing about lateness. A row with no parseable commit time is judged as before.
+function writtenStamp(record: Record<string, unknown>): unknown {
+  if (typeof record.claimedTimestamp === 'string' && parseRecordTimestamp(record.timestamp) !== null) {
+    return record.timestamp;
+  }
+  return record[judgedStampField(record)];
 }
 
 function addSample(
@@ -285,9 +296,11 @@ function describeRecord(
  * written by the model, so order is judged by file position, never by comparing them
  * with the terminal row's stamp. Two stamp checks remain: the terminal row's own stamp,
  * which the host writes, must not predate this attempt's start, so a resume that recorded
- * nothing new fails; and no stamp carrying an explicit zone may land after the process
- * ended by more than the default tolerance. A stamp without a zone designator cannot be
- * placed on the host clock and is not judged. Rows from an earlier attempt sit before
+ * nothing new fails; and no row may have been written after the process ended by more
+ * than the default tolerance. A row the gateway timed is judged on its commit time, never
+ * on the claim the model wrote beside it, which the timestamp-window check reports
+ * instead. A stamp without a zone designator cannot be placed on the host clock and is
+ * not judged. Rows from an earlier attempt sit before
  * the window and stay legal, so a resumed lineage passes once this attempt records its
  * own terminal row. When the caller names the stop reasons its loop writes, the terminal
  * row must carry one of them, and a maxIterationsReached stop must have recorded as many
@@ -321,12 +334,12 @@ export function checkLineageCompletion(
   const latestAllowedMs = windowEnd.ms + DEFAULT_LINEAGE_TIMESTAMP_TOLERANCE_MS;
   for (let index = 0; index < rows.length; index += 1) {
     const record = rows[index];
-    const stamp = record[judgedStampField(record)];
+    const stamp = writtenStamp(record);
     const timestampMs = hasZoneDesignator(stamp) ? parseRecordTimestamp(stamp) : null;
     if (timestampMs !== null && timestampMs > latestAllowedMs) {
-      // Name the stamp that was judged; a claim the gateway moved also shows the commit time.
-      const judged = stamp !== record.timestamp
-        ? `claims ${String(stamp)}, committed ${String(record.timestamp)}`
+      // Name the stamp that was judged, with the model's claim beside a gateway commit time.
+      const judged = typeof record.claimedTimestamp === 'string' && record.claimedTimestamp !== record.timestamp
+        ? `claims ${record.claimedTimestamp}, committed ${String(record.timestamp)}`
         : String(stamp);
       return {
         complete: false,
