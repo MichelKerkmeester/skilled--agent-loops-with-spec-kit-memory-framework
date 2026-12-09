@@ -83,6 +83,7 @@ and findings belong here.
 | Round twenty-seven fixes | Done | 11 P1 come to six defects; REQ-006 and the fix paragraph now carry the two-minute tolerance; D5 and the review criterion now also require no failed required gate, the ground Q191 refused round twenty-five's 0/0 on (its scope gate failed); the other four were fixed while the round ran |
 | Review round twenty-eight | In progress | /deep:review --restart, generation 28, seven DeepSeek lineages; operator answers saved to decision-record.md |
 | Review round twenty-eight | Done, not clean | FAIL: 0 P0, 8 P1 (two defects: AC-006 and plan.md lacked the failed-gate condition), coverage and evidence gates failed; on the operator's answer both were fixed and the phase merges with AC-006 Unmet and the BOT-190 to BOT-194 root cells uncovered |
+| AC-006 waiver | Done | ADR-001 waives AC-006 on the operator's answer after round 28; no Unmet acceptance row remains |
 
 ### Deviations and findings
 

@@ -29,6 +29,102 @@ _memory:
 
 ---
 
+<!-- ANCHOR:adr-001 -->
+## ADR-001: Waive AC-006 after the last scoped review round
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-09 |
+| **Deciders** | Operator |
+
+---
+
+<!-- ANCHOR:adr-001-context -->
+### Context
+
+AC-006 asks for a review round that reports 0 active P0 and 0 active P1 with no required gate failed. Twenty-eight expansive rounds ran and none was clean. Round twenty-seven's P1 findings aimed almost all at the packet's own round records, and round twenty-eight, the last round under Q192 in the parent's decision record, found only two wording defects in the closure rule itself, both fixed. The root BOT-190 to BOT-194 playbook cells were never covered by a trusted lineage: in rounds twenty-seven and twenty-eight the lineages holding them closed as `exhausted` with the reason `stuck`.
+
+### Constraints
+
+- Q192 made round twenty-eight the last round, and the operator chose to merge after it (Q004).
+- The parent goal's completion criteria accept no `Unmet` acceptance row.
+<!-- /ANCHOR:adr-001-context -->
+
+---
+
+<!-- ANCHOR:adr-001-decision -->
+### Decision
+
+**We chose**: to waive AC-006 rather than run more review rounds, on the operator's answer of 2026-12-09.
+
+**How it works**: AC-006 is marked `Waived` and names this record. The phase stays merged with round twenty-eight's two defects fixed, and the uncovered root BOT-190 to BOT-194 cells stay a recorded follow-up for a later `/deep:review --rereview`.
+<!-- /ANCHOR:adr-001-decision -->
+
+---
+
+<!-- ANCHOR:adr-001-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Waive with this record** | Ends a loop that found only wording defects; the reason is recorded | No round was clean | 8/10 |
+| Run `--rereview` generation 2 | Could reach a clean round | Overrides Q192; the playbook-cell lineages stuck twice, so a clean round is unlikely | 4/10 |
+| Leave AC-006 `Unmet` | Honest about the bar | The parent goal cannot close | 3/10 |
+
+**Why this one**: Twenty-eight rounds left no code or playbook defect open, and the remaining gap is coverage the lineages could not reach, which a waiver records without hiding.
+<!-- /ANCHOR:adr-001-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-001-consequences -->
+### Consequences
+
+**What improves**:
+- The phase and its parent can close against their criteria.
+
+**What it costs**:
+- No review round certified the phase clean. Mitigation: round twenty-eight's findings are fixed and listed in `implementation-summary.md`.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A root BOT-190 to BOT-194 cell differs from its leaf | L | The playbook validator passes with `violations=0`; a later re-review can cover the cells |
+<!-- /ANCHOR:adr-001-consequences -->
+
+---
+
+<!-- ANCHOR:adr-001-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | The parent goal cannot close with AC-006 `Unmet` |
+| 2 | **Beyond Local Maxima?** | PASS | A further round and leaving it open were weighed |
+| 3 | **Sufficient?** | PASS | One status change backed by this record |
+| 4 | **Fits Goal?** | PASS | The parent goal's second criterion |
+| 5 | **Open Horizons?** | PASS | The follow-up stays recorded for a later re-review |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-001-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-001-impl -->
+### Implementation
+
+**What changes**:
+- `acceptance-criteria.md`: AC-006 `Waived`, Waiver cell `ADR-001`.
+
+**How to roll back**: set AC-006 back to `Unmet` with `-` in the Waiver cell and run `/deep:review --rereview`.
+<!-- /ANCHOR:adr-001-impl -->
+<!-- /ANCHOR:adr-001 -->
+
+---
+
 <!-- ANCHOR:operator-decisions -->
 ## Operator Decisions
 
