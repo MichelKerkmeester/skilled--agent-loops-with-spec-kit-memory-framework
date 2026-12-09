@@ -205,7 +205,7 @@
     ],
     "causal_summary": "The comment on `chatdraftdrawnrows` says the composer draws at most five rows, while the code allows six",
     "created_at": "2026-12-09T04:33:12.469Z",
-    "last_save_at": "2026-12-09T12:20:50.567Z",
+    "last_save_at": "2026-12-09T18:25:59.264Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,13 +216,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:5d89c043ab692c9a0c2234650abd883e001cb7e22d0cc651a618b7592d246813",
+    "source_fingerprint": "sha256:65a0cc11a67aa4ddd20216fc826723e3f8d4d7c96d76ddc16761e88abb2d5132",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "b49af883def795524d8b921e0ae72d9441395bcab41c1f6fa73caf8213aa5441",
+      "spec.md": "656917c64ede0dd652ac9ae8a13e7634108e72f521c7b473cdf3f00ef195c873",
       "plan.md": "5e1d18f327eefbf818e4bcd13a5fddaac0cd8cf6886b03f333841a62e619ed88",
-      "tasks.md": "680b1b6b964a6e16d72eb6927cd3e1a9f08f2e7a7a27db099848b38f0ef8a11b",
-      "implementation-summary.md": "c9b09fc151f6c11f6da9f6f26c3f852cc089172f8e59b7dc931605431ec3e1db"
+      "tasks.md": "ee9283896310fa2932d7e3fbb8d186d1afe91da8bf71436f1c8f217fc3ee5933",
+      "implementation-summary.md": "6febaa45af0d1ddc81e0dec1eafb71d35cff134036ea2ba7ec4cff2f307551e4"
     },
     "last_active_child_id": null,
     "last_active_at": null

@@ -45,7 +45,7 @@ Frozen choices. Changing one is an amendment.
 | D2 | The gallery's icons option is off by default, so the app and the frame documents draw as before. |
 | D3 | Shot 108 keeps its fixture: the renderer gains an emoji font, and the test text does not change. |
 | D4 | The push to `main` waits for the operator's yes in the moment. |
-| D5 | After the fixes, `/deep:review` runs over this phase's change with `--depth-mode=expansive`, as a DeepSeek Flash max swarm on cli-mistral-vibe, cli-pi or cli-opencode (provider opencode-go), whichever routes answer. Its findings are fixed, then the review runs again after each fix, until a round reports 0 active P0 and 0 active P1. Round twenty-eight is the last (Q192): it reviews round twenty-seven's fixes with the round-history records out of scope and descriptive drift in them rated P2, and if it is not clean the review stops and its remaining findings go to the operator before any merge. |
+| D5 | After the fixes, `/deep:review` runs over this phase's change with `--depth-mode=expansive`, as a DeepSeek Flash max swarm on cli-mistral-vibe, cli-pi or cli-opencode (provider opencode-go), whichever routes answer. Its findings are fixed, then the review runs again after each fix, until a round reports 0 active P0 and 0 active P1 with no required gate failed (Q191). Round twenty-eight is the last (Q192): it reviews round twenty-seven's fixes with the round-history records out of scope and descriptive drift in them rated P2, and if it is not clean the review stops and its remaining findings go to the operator before any merge. |
 
 <!-- /ANCHOR:directive -->
 
@@ -60,7 +60,7 @@ Frozen choices. Changing one is an amendment.
 - [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` and `violations=0`.
 - [ ] `cargo test --release` in the crate passes, and `bash .skilled/skills/system-skilled-bots/runtime/bots-tui/design/write-frames.sh` exits 0 with no `still failing:` line.
 - [ ] Two component pictures and shot 108, read as images, show their icons and the rocket emoji drawn.
-- [ ] Every P0 and P1 finding of each expansive deep review round is fixed or recorded as refuted in `implementation-summary.md`, and the newest round, run after the last fix on DeepSeek Flash max lineages, leaves `activeP0` and `activeP1` both at 0 in the merged registry, `review/deep-review-findings-registry.json` in this packet.
+- [ ] Every P0 and P1 finding of each expansive deep review round is fixed or recorded as refuted in `implementation-summary.md`, and the newest round, run after the last fix on DeepSeek Flash max lineages, leaves `activeP0` and `activeP1` both at 0 and `failedRequiredGateIds` empty in the merged registry, `review/deep-review-findings-registry.json` in this packet.
 - [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:completion -->
 
@@ -80,6 +80,7 @@ and findings belong here.
 | Phase scaffolded | Done | `create.sh --phase --parent` wrote `004-open-items-fixes/` |
 | Docs, comment and scenario cells | Done | `implementation-summary.md` records each item fixed and every review round's findings fixed or refuted |
 | Gallery icons and shot 108 | Done | `components/index.md` and `terminal-screen/index.md` record the redrawn pictures, and shot 108 draws its emoji and CJK text with no empty box |
+| Round twenty-seven fixes | Done | 11 P1 come to six defects; REQ-006 and the fix paragraph now carry the two-minute tolerance; D5 and the review criterion now also require no failed required gate, the ground Q191 refused round twenty-five's 0/0 on (its scope gate failed); the other four were fixed while the round ran |
 
 ### Deviations and findings
 
