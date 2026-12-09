@@ -1,5 +1,5 @@
 {
-  "corpusHash": "91ba13827d88881445dd11662e34ea9b58322233acb794803deca46fa5ddbb5c",
+  "corpusHash": "d8ee1b5f159adfa793fdb79e424170facd432cbd41b83912582f4f43d0e35dc6",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 31094,
+  "includedPathCount": 31093,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -17812,7 +17812,6 @@
     "specs/sk-git/live-sync-and-publishing/006-remote-push-approval/spec.md",
     "specs/sk-git/live-sync-and-publishing/006-remote-push-approval/tasks.md",
     "specs/sk-git/live-sync-and-publishing/007-operator-decision-waits/acceptance-criteria.md",
-    "specs/sk-git/live-sync-and-publishing/007-operator-decision-waits/decision-record.md",
     "specs/sk-git/live-sync-and-publishing/007-operator-decision-waits/implementation-summary.md",
     "specs/sk-git/live-sync-and-publishing/007-operator-decision-waits/plan.md",
     "specs/sk-git/live-sync-and-publishing/007-operator-decision-waits/spec.md",
@@ -31126,7 +31125,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "630a294626a8c80948e390d49ffaae8eb49b7835a08e07044410698a50588b27",
+  "manifestHash": "ef11869026eb0981254a6cdb47bc678c5aa7608f29927514b727a28541c01b83",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
