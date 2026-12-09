@@ -195,7 +195,7 @@
     ],
     "causal_summary": "The operator pays for an OpenScale Unlimited plan that gives two agents unlimited DeepSeek V4.1 Flash tokens at a flat price",
     "created_at": "2026-12-09T08:47:49Z",
-    "last_save_at": "2026-12-09T13:37:42.746Z",
+    "last_save_at": "2026-12-09T15:03:14.854Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,14 +206,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:590a5375e177862ffc72b9fd27f4958fa3c42a288e33f7677082f13d42025cc9",
+    "source_fingerprint": "sha256:bcabb179b7447eb7d7b4c87cd167cce737815ea183adbbae2a3dcd3d84d20204",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "06453454072cd1c5576e4261863d97310516cb24f51e59272b7335f5c233521b",
       "plan.md": "49a8cbf4f66ba35b8e110228d659555629c740e3f0a3d5dd5caa00be3dc590c7",
       "tasks.md": "c0d4c7f05a8316da420a61d0e1452dfe9d24edb32a57e89d7f98f7485c3f1fde",
       "decision-record.md": "3f8362706dce6f12b04a1c0f53fa1d5bda8c966aaa43c3d3bddb7de452802734",
-      "implementation-summary.md": "6ceb3cf21345975e75c1d27e3d8657903af007febaa7fa4fa1ef137d24440fcf"
+      "implementation-summary.md": "2485861fdee8dcc0b37d851b72289eb326c0cf0fe3c267246fd4310178ceb8fa"
     },
     "last_active_at": null
   }

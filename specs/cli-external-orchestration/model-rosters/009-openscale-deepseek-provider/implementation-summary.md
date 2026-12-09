@@ -111,6 +111,7 @@ The deep-loop suite ran whole after the change and passed. The cli-opencode defa
 | Placeholder-key call, Pi and OpenCode | PASS. Both drew OpenScale's `401 invalid_api_key` |
 | Live round-trip with the plan key | PASS. Pi: `pi -p --offline --model openscale/deepseek/deepseek-v4.1-flash --thinking max --mode text` printed `ok`, exit 0. OpenCode: `opencode run --standalone -m openscale/deepseek/deepseek-v4.1-flash#max` with no `OPENSCALE_API_KEY` emitted `"type":"text","text":"ok"`, exit 0 |
 | Alignment pass after build (`/local-skilled-alignment`, `/local-doc-alignment`, lanes on OpenScale) | The system-deep-loop version files, both compiled route manifests and both deep-command contracts were stale. Docs made false by the new default were corrected, and cross-repo dispatch now names the catalog route. The battery then ran 112 pass and 2 fail. Both failures, `S2-skill-root-metadata` and `S9-command-references`, also fail on `main` |
+| Advisor routing of an OpenScale key request | A key-rotation prompt that names OpenCode had routed to sk-code, whose bare `opencode` signal outscored the hub. The hub now declares `openscale` and `openscale api key`, and the local fallback scorer carries the same phrase. Regression suite 86 of 86 with a new case, labeled corpus unchanged at 119 of 196 |
 <!-- /ANCHOR:verification -->
 
 ---
