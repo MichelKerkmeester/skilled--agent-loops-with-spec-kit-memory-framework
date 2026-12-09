@@ -1,5 +1,5 @@
 {
-  "manifestHash": "5c935d174209bc7a123fbafc76883323da71892d03294eada4c6e88b98af1c85",
+  "manifestHash": "4f136ae0dd2a935bfbcd7ed95dbd25b55a31cb1bb48c8178f03f125d6a2484dd",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -8434,6 +8434,9 @@
     ],
     "action kind table": [
       "action kind table"
+    ],
+    "action rules go to skills": [
+      "action rules go to skills"
     ],
     "action rules moved into skills": [
       "action rules moved into skills"
@@ -16938,6 +16941,9 @@
     ],
     "blast radius risk levels": [
       "blast radius risk levels"
+    ],
+    "blast radius rule moves into the skill": [
+      "blast radius rule moves into the skill"
     ],
     "blast radius sweep": [
       "blast-radius sweep"
@@ -25761,6 +25767,9 @@
     "cli external orchestration 2 1 1 0": [
       "cli-external-orchestration 2.1.1.0"
     ],
+    "cli external orchestration 2 1 2 0": [
+      "cli-external-orchestration 2.1.2.0"
+    ],
     "cli external orchestration benchmark": [
       "cli-external-orchestration benchmark"
     ],
@@ -25925,6 +25934,9 @@
     ],
     "cli external orchestration v2 1 1 0": [
       "cli-external-orchestration v2.1.1.0"
+    ],
+    "cli external orchestration v2 1 2 0": [
+      "cli-external-orchestration v2.1.2.0"
     ],
     "cli fallback envelope normalization": [
       "cli fallback envelope normalization"
@@ -35680,6 +35692,9 @@
     "create review packet": [
       "create review packet"
     ],
+    "create router flag removed": [
+      "create router flag removed"
+    ],
     "create router reference check": [
       "create router reference check"
     ],
@@ -43254,6 +43269,9 @@
     ],
     "delegation eligibility gate": [
       "delegation eligibility gate"
+    ],
+    "delegation rule moves into the skill": [
+      "delegation rule moves into the skill"
     ],
     "delete a block": [
       "Delete a block"
@@ -65346,6 +65364,9 @@
     ],
     "hub routing reachability timeline": [
       "hub routing reachability timeline"
+    ],
+    "hub routing rule": [
+      "hub routing rule"
     ],
     "hub routing surface removed": [
       "hub routing surface removed"
@@ -104417,6 +104438,12 @@
     "reply rule card delivery": [
       "reply rule card delivery"
     ],
+    "reply rule cards": [
+      "reply rule cards"
+    ],
+    "reply rule cards in the session brief": [
+      "reply rule cards in the session brief"
+    ],
     "reply rule gate decision": [
       "reply rule gate decision"
     ],
@@ -104444,11 +104471,17 @@
     "reply rule pruning tasks": [
       "reply rule pruning tasks"
     ],
+    "reply rule requests": [
+      "reply rule requests"
+    ],
     "reply rule scope boundary": [
       "reply rule scope boundary"
     ],
     "reply rules in the session brief": [
       "reply rules in the session brief"
+    ],
+    "reply rules session brief": [
+      "reply rules session brief"
     ],
     "reply to comment": [
       "reply to comment"
@@ -104573,6 +104606,9 @@
     "repo rule routed from link": [
       "repo rule routed from link"
     ],
+    "repo rule routing": [
+      "repo rule routing"
+    ],
     "repo rule routing section moved": [
       "repo rule routing section moved"
     ],
@@ -104626,6 +104662,9 @@
     ],
     "repo rules relocation reconciliation": [
       "repo-rules relocation reconciliation"
+    ],
+    "repo rules router retired": [
+      "repo rules router retired"
     ],
     "repo rules source migration": [
       "repo rules source migration"
@@ -106865,6 +106904,9 @@
     ],
     "retired prefix criterion restated": [
       "retired prefix criterion restated"
+    ],
+    "retired router check": [
+      "retired router check"
     ],
     "retired skill benchmark removal": [
       "retired skill-benchmark removal"
@@ -116994,6 +117036,9 @@
     "sk code 3 12 8 0": [
       "sk-code 3.12.8.0"
     ],
+    "sk code 3 12 9 0": [
+      "sk-code 3.12.9.0"
+    ],
     "sk code 3 2 0 0": [
       "sk-code 3.2.0.0"
     ],
@@ -119301,6 +119346,9 @@
     "sk code v3 12 8 0": [
       "sk-code v3.12.8.0"
     ],
+    "sk code v3 12 9 0": [
+      "sk-code v3.12.9.0"
+    ],
     "sk code v3 2 0 0": [
       "sk-code v3.2.0.0"
     ],
@@ -120884,6 +120932,9 @@
     "sk create repo rule 1 1 8 0": [
       "sk-create-repo-rule 1.1.8.0"
     ],
+    "sk create repo rule 2 0 0 0": [
+      "sk-create-repo-rule 2.0.0.0"
+    ],
     "sk create repo rule conversation plan": [
       "sk create repo rule conversation plan"
     ],
@@ -120941,6 +120992,9 @@
     "sk create repo rule v1 1 8 0": [
       "sk-create-repo-rule v1.1.8.0"
     ],
+    "sk create repo rule v2 0 0 0": [
+      "sk-create-repo-rule v2.0.0.0"
+    ],
     "sk create skill": [
       "sk create skill"
     ],
@@ -120988,6 +121042,9 @@
     ],
     "sk create skill 1 16 2 0": [
       "sk-create-skill 1.16.2.0"
+    ],
+    "sk create skill 1 16 3 0": [
+      "sk-create-skill 1.16.3.0"
     ],
     "sk create skill 1 2 0 0": [
       "sk-create-skill 1.2.0.0"
@@ -121141,6 +121198,9 @@
     ],
     "sk create skill v1 16 2 0": [
       "sk-create-skill v1.16.2.0"
+    ],
+    "sk create skill v1 16 3 0": [
+      "sk-create-skill v1.16.3.0"
     ],
     "sk create skill v1 2 0 0": [
       "sk-create-skill v1.2.0.0"
@@ -122286,6 +122346,9 @@
     "sk doc 2 9 9 0": [
       "sk-doc 2.9.9.0"
     ],
+    "sk doc 3 0 0 0": [
+      "sk-doc 3.0.0.0"
+    ],
     "sk doc aligned code readmes": [
       "sk-doc aligned code readmes"
     ],
@@ -122826,6 +122889,9 @@
     "sk doc v2 9 9 0": [
       "sk-doc v2.9.9.0"
     ],
+    "sk doc v3 0 0 0": [
+      "sk-doc v3.0.0.0"
+    ],
     "sk doc validation off switch": [
       "sk-doc validation off switch"
     ],
@@ -122919,6 +122985,9 @@
     ],
     "sk git 1 11 15 0": [
       "sk-git 1.11.15.0"
+    ],
+    "sk git 1 11 16 0": [
+      "sk-git 1.11.16.0"
     ],
     "sk git 1 11 2 0": [
       "sk-git 1.11.2.0"
@@ -123255,6 +123324,9 @@
     ],
     "sk git v1 11 15 0": [
       "sk-git v1.11.15.0"
+    ],
+    "sk git v1 11 16 0": [
+      "sk-git v1.11.16.0"
     ],
     "sk git v1 11 2 0": [
       "sk-git v1.11.2.0"
@@ -134502,6 +134574,9 @@
     "system skilled doctor 1 3 2 0": [
       "system-skilled-doctor 1.3.2.0"
     ],
+    "system skilled doctor 2 0 0 0": [
+      "system-skilled-doctor 2.0.0.0"
+    ],
     "system skilled doctor benchmark": [
       "system-skilled-doctor benchmark"
     ],
@@ -134585,6 +134660,9 @@
     ],
     "system skilled doctor v1 3 2 0": [
       "system-skilled-doctor v1.3.2.0"
+    ],
+    "system skilled doctor v2 0 0 0": [
+      "system-skilled-doctor v2.0.0.0"
     ],
     "system spec gate": [
       "system-spec-gate"
@@ -135020,6 +135098,9 @@
     ],
     "system spec kit 2 17 1 0": [
       "system-spec-kit 2.17.1.0"
+    ],
+    "system spec kit 2 18 0 0": [
+      "system-spec-kit 2.18.0.0"
     ],
     "system spec kit 2 6 1 0": [
       "system-spec-kit 2.6.1.0"
@@ -135701,6 +135782,9 @@
     ],
     "system spec kit v2 17 1 0": [
       "system-spec-kit v2.17.1.0"
+    ],
+    "system spec kit v2 18 0 0": [
+      "system-spec-kit v2.18.0.0"
     ],
     "system spec kit v2 2 0 0": [
       "system-spec-kit v2.2.0.0"
@@ -139699,6 +139783,9 @@
     "two root gate resolution": [
       "two root gate resolution"
     ],
+    "two routing stages": [
+      "two routing stages"
+    ],
     "two stage replay evidence": [
       "two stage replay evidence"
     ],
@@ -140314,6 +140401,9 @@
     ],
     "universal formatting principles": [
       "universal formatting principles"
+    ],
+    "universal rules move into sk code": [
+      "universal rules move into sk-code"
     ],
     "unknown access role veto": [
       "unknown access role veto"
