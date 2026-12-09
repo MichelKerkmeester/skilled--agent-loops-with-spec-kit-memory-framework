@@ -2172,9 +2172,8 @@ MULTI_SKILL_BOOSTERS = {
     "test": [("sk-code", 0.3), ("mcp-tooling", 0.2)],
     "update": [("mcp-code-mode", 0.3), ("sk-git", 0.2), ("sk-code", 0.2)],
     "review": [("sk-code", 0.8)],
-    "delegate": [("cli-claude-code", 0.5)],
-    "opinion": [("cli-claude-code", 0.3), ("sk-code", 0.2)],
-    "validate": [("cli-claude-code", 0.2), ("sk-code", 0.3)],
+    "opinion": [("sk-code", 0.2)],
+    "validate": [("sk-code", 0.3)],
     "improve": [("sk-prompt", 0.6), ("sk-code", 0.2)],
     "enhance": [("sk-prompt", 0.8)],
     "refine": [("sk-prompt", 0.6), ("sk-code", 0.2)],
@@ -2283,22 +2282,8 @@ PHRASE_INTENT_BOOSTERS = {
     "implementation testing verification flow": [("sk-code", 1.8)],
     "detect project stack automatically": [("sk-code", 1.6)],
     "opencode review": [("sk-code", 0.4)],
-    # --- Claude Code CLI cross-AI orchestration ---
-    "use claude code": [("cli-claude-code", 2.5)],
-    "claude code cli": [("cli-claude-code", 2.5)],
-    "delegate to claude code": [("cli-claude-code", 2.5)],
-    "extended thinking": [("cli-claude-code", 2.0)],
-    "deep reasoning": [("cli-claude-code", 1.5)],
-    "claude code review": [("cli-claude-code", 2.0), ("sk-code", 0.4)],
-    "cross-ai claude": [("cli-claude-code", 2.0)],
-    "delegate to opencode": [("cli-opencode", 4.0)],
-    "opencode cli": [("cli-opencode", 3.2)],
-    "use opencode cli": [("cli-opencode", 3.4)],
-    "use cli-opencode": [("cli-opencode", 3.4)],
+    "claude code review": [("sk-code", 0.4)],
     "openscale api key": [("cli-external-orchestration", 2.5)],
-    "cli-claude-code": [("cli-claude-code", 2.8)],
-    "/cli-claude-code": [("cli-claude-code", 2.8)],
-    ".skilled/skills/cli-external-orchestration/cli-claude-code": [("cli-claude-code", 3.0)],
     # --- Copilot CLI cross-AI orchestration ---
     # --- Prompt Improver: prompt engineering and enhancement ---
     "improve my prompt": [("sk-prompt", 2.5)],
@@ -2321,9 +2306,6 @@ PHRASE_INTENT_BOOSTERS = {
     # FOLLOW-UP: Hyphenated-token migrations from INTENT_BOOSTERS
     # (tokenizer splits on hyphen via \b\w+\b — same bug as whitespace keys)
     # ─────────────────────────────────────────────────────────────────
-    "claude-code": [("cli-claude-code", 2.0)],
-    "claude-cli": [("cli-claude-code", 1.5)],
-    "extended-thinking": [("cli-claude-code", 1.0)],
     "tidd-ec": [("sk-prompt", 2.0)],
 
     # ─────────────────────────────────────────────────────────────────
