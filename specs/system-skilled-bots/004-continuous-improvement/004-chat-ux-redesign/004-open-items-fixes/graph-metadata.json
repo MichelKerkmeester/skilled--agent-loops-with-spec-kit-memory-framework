@@ -17,6 +17,7 @@
       "open items fixes tasks",
       "open items fixes acceptance criteria",
       "open items fixes goal",
+      "004-open-items-fixes operator decisions",
       "open items fixes implementation summary"
     ],
     "key_topics": [
@@ -28,10 +29,10 @@
       "acceptance",
       "criteria",
       "goal",
-      "implementation",
-      "summary",
-      "comment",
-      "chatdraftdrawnrows"
+      "004-open-items-fixes",
+      "operator",
+      "decisions",
+      "implementation"
     ],
     "importance_tier": "normal",
     "status": "in_progress",
@@ -41,6 +42,7 @@
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md",
       "scratch/capture/render_wide.py",
       "review/fanout-review-scope.txt",
@@ -54,8 +56,7 @@
       ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/composer.rs",
       ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/lineage-timestamp-window.ts",
       ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
-      ".skilled/skills/system-deep-loop/runtime/scripts/lib/cli-guards.cjs",
-      ".skilled/skills/system-deep-loop/runtime/tests/unit/lineage-timestamp-window.vitest.ts"
+      ".skilled/skills/system-deep-loop/runtime/scripts/lib/cli-guards.cjs"
     ],
     "entities": [
       {
@@ -86,6 +87,12 @@
         "name": "goal.md",
         "kind": "doc",
         "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
         "source": "derived"
       },
       {
@@ -173,12 +180,6 @@
         "source": "derived"
       },
       {
-        "name": "lineage-timestamp-window.vitest.ts",
-        "kind": "test",
-        "path": ".skilled/skills/system-deep-loop/runtime/tests/unit/lineage-timestamp-window.vitest.ts",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -205,8 +206,8 @@
     ],
     "causal_summary": "The comment on `chatdraftdrawnrows` says the composer draws at most five rows, while the code allows six",
     "created_at": "2026-12-09T04:33:12.469Z",
-    "last_save_at": "2026-12-09T18:25:59.264Z",
-    "save_lineage": "graph_only",
+    "last_save_at": "2026-12-09T19:00:54.346Z",
+    "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
@@ -214,15 +215,17 @@
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:65a0cc11a67aa4ddd20216fc826723e3f8d4d7c96d76ddc16761e88abb2d5132",
+    "source_fingerprint": "sha256:29abda66af716c10c449522ec8383154d39117f40c60d2468994f500a5386635",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "656917c64ede0dd652ac9ae8a13e7634108e72f521c7b473cdf3f00ef195c873",
       "plan.md": "5e1d18f327eefbf818e4bcd13a5fddaac0cd8cf6886b03f333841a62e619ed88",
       "tasks.md": "ee9283896310fa2932d7e3fbb8d186d1afe91da8bf71436f1c8f217fc3ee5933",
-      "implementation-summary.md": "6febaa45af0d1ddc81e0dec1eafb71d35cff134036ea2ba7ec4cff2f307551e4"
+      "decision-record.md": "dacca246cfdf0493a46bbc8a2828b3c0a15814009cdaef8c410d5407c0799ba2",
+      "implementation-summary.md": "b8081b544cd55872ad43c9c90464f1c19160054963573fbbfe55e812570888de"
     },
     "last_active_child_id": null,
     "last_active_at": null

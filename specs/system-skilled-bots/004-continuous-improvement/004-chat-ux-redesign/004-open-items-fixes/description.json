@@ -1,11 +1,12 @@
 {
+  "level": "2",
   "specFolder": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes",
   "description": "Phase 4: open-items-fixes",
   "keywords": [
     "phase",
     "open-items-fixes"
   ],
-  "lastUpdated": "2026-12-07T22:38:52.131Z",
+  "lastUpdated": "2026-12-09T18:59:39.181Z",
   "specId": "004",
   "folderSlug": "open-items-fixes",
   "parentChain": [
@@ -13,7 +14,8 @@
     "004-continuous-improvement",
     "004-chat-ux-redesign"
   ],
-  "memorySequence": 0,
-  "memoryNameHistory": [],
-  "level": "2"
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "09-12-26_19-59__open-items-fixes-phase-round-27-s-11-p1-findings.md"
+  ]
 }
