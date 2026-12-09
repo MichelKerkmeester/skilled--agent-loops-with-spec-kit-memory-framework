@@ -1,5 +1,5 @@
 {
-  "manifestHash": "d31542891deca18ae7e12333e5696c196322278521e1925838f0ebe691c56c49",
+  "manifestHash": "23109912a8c01b872466f256709da88020fc4b0151eb1bebc4b289d21d8ae6f4",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -17694,9 +17694,6 @@
     ],
     "bots screen health page": [
       "bots screen health page"
-    ],
-    "bots screen run age and health page": [
-      "bots screen run age and health page"
     ],
     "bots secret": [
       "bots secret"
