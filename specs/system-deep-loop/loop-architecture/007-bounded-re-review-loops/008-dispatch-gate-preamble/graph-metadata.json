@@ -12,7 +12,8 @@
   "derived": {
     "trigger_phrases": [
       "dispatch gate preamble",
-      "phase 8 dispatch gate preamble",
+      "gate 3 pre-resolved iteration",
+      "single-executor child preamble",
       "dispatch gate preamble plan",
       "dispatch gate preamble tasks",
       "dispatch gate preamble acceptance criteria",
@@ -22,24 +23,27 @@
       "dispatch",
       "gate",
       "preamble",
-      "phase",
+      "pre-resolved",
+      "iteration",
+      "single-executor",
+      "child",
       "plan",
       "tasks",
       "acceptance",
       "criteria",
-      "implementation",
-      "summary",
-      "yourvaluehere",
-      "broken"
+      "implementation"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
       "acceptance-criteria.md",
-      "implementation-summary.md"
+      "implementation-summary.md",
+      ".skilled/skills/system-deep-loop/runtime/scripts/dispatch-iteration.cjs",
+      ".skilled/skills/system-deep-loop/runtime/tests/unit/dispatch-iteration-preamble.vitest.ts",
+      ".skilled/skills/system-deep-loop/runtime/tests/unit/README.md"
     ],
     "entities": [
       {
@@ -73,13 +77,25 @@
         "source": "derived"
       },
       {
-        "name": "Feature Specification",
-        "kind": "proper_noun",
-        "path": "spec.md",
+        "name": "dispatch-iteration.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-deep-loop/runtime/scripts/dispatch-iteration.cjs",
         "source": "derived"
       },
       {
-        "name": "Status Draft",
+        "name": "dispatch-iteration-preamble.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-deep-loop/runtime/tests/unit/dispatch-iteration-preamble.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-deep-loop/runtime/tests/unit/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -109,6 +125,12 @@
         "source": "derived"
       },
       {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
         "name": "Implementation Plan",
         "kind": "proper_noun",
         "path": "plan.md",
@@ -121,7 +143,13 @@
         "source": "derived"
       },
       {
-        "name": "Clean Architecture",
+        "name": "Overview Every",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Prompt",
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
@@ -133,13 +161,7 @@
         "source": "derived"
       },
       {
-        "name": "Data Flow",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Current Role",
+        "name": "Data Flow An",
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
@@ -167,29 +189,11 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
-      },
-      {
-        "name": "Verification Protocol",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Completion Impact",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Acceptance Criteria",
-        "kind": "proper_noun",
-        "path": "acceptance-criteria.md",
-        "source": "derived"
       }
     ],
-    "causal_summary": "[YOURVALUEHERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]",
+    "causal_summary": "The fan-out runner opens every lineage prompt by telling the child that Gate 3 is pre-resolved and nobody is at a prompt",
     "created_at": "2026-12-09T13:35:06Z",
-    "last_save_at": "2026-12-09T13:35:10.532Z",
+    "last_save_at": "2026-12-09T14:54:59.013Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -199,13 +203,13 @@
       "acceptance-criteria.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:5c1c72ab3a18cedd8ce7e7916b4d6e22291e525f69fcaaa05d61b3c150c1cb90",
+    "source_fingerprint": "sha256:91a0bb4eeb87a246b153fe027f0e50446046c1d20cbacca1025835d6a1f5588a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "346247f0dd7bc3a6fe38b899390ca53cba08dd8b58e6d2028b362b42730af514",
-      "plan.md": "0fbb9cdb374b583f8426f73e17cc46b942db914d36f023046ff3280e5f8e38a3",
-      "tasks.md": "2992fbf54002b13b9150b542ea6b561955a9d1bff77bf7646cbb86e8ac1aac7d",
-      "implementation-summary.md": "b31220d00989f366fb00d70c1d1559608d629cdec6c9bea7c5baa534cb1a3fa5"
+      "spec.md": "1a91e3d195ea7e65ddb974b3e161ac6f082591650c2aeb36aa456ee6162a36db",
+      "plan.md": "336a74a34f68435f0520514437ac3ae165d3080ed7a106209a479b22d297bb78",
+      "tasks.md": "f96def533f1050f2686318b2674f50c1c094444e394e3820182ea0c803b1ce7b",
+      "implementation-summary.md": "5305eb914634efb0cff157a707e5d7300ef8ded5521235fba668540e1a09fa0c"
     },
     "last_active_at": null
   }

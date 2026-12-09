@@ -1,34 +1,34 @@
 ---
-title: "Feature Specification: Phase 8: dispatch-gate-preamble"
-description: "[YOUR_VALUE_HERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]"
+title: "Feature Specification: Give a single-executor iteration the child-dispatch preamble"
+description: "Every prompt the single-executor dispatcher sends now opens with the same three lines a fan-out lineage gets: Gate 3 is pre-resolved, the child is non-interactive, and its write authority is bound to the artifact folder."
 trigger_phrases:
   - "dispatch gate preamble"
-  - "phase 8 dispatch gate preamble"
+  - "gate 3 pre-resolved iteration"
+  - "single-executor child preamble"
 importance_tier: "normal"
-contextType: "general"
+contextType: "implementation"
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: spec-core | v2.4 -->
-# Feature Specification: Phase 8: dispatch-gate-preamble
+# Feature Specification: Give a single-executor iteration the child-dispatch preamble
 
 <!-- SPECKIT_LEVEL: 2 -->
 ---
 
 <!-- ANCHOR:metadata -->
 ## 1. METADATA
-<!-- FILL: Fill every row: level, priority, status, date and branch. Use the real branch name. GOOD: Priority P1. Status Draft. Branch `feat/rotate-logs-keep`. WEAK: Priority TBD. Status maybe. -->
 
 | Field | Value |
 |-------|-------|
 | **Level** | 2 |
-| **Priority** | [YOUR_VALUE_HERE: P0/P1/P2] |
-| **Status** | Draft |
+| **Priority** | P1 |
+| **Status** | Complete |
 | **Created** | 2026-12-09 |
-| **Branch** | `scaffold/008-dispatch-gate-preamble` |
+| **Branch** | `worktrees/666-bounded-re-review-build` |
 | **Parent Spec** | ../spec.md |
 | **Phase** | 8 of 9 |
 | **Predecessor** | 007-doc-drift-severity-rule |
 | **Successor** | 009-review-archive-retention |
-| **Handoff Criteria** | [To be defined during planning] |
+| **Handoff Criteria** | Every executor kind's iteration prompt opens with the pre-resolved Gate 3 lines in the fan-out wording |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -36,35 +36,39 @@ contextType: "general"
 <!-- ANCHOR:phase-context -->
 ## Phase Context
 
-This is **Phase 8** of the Build the bounded re-review fixes specification.
+This is **Phase 8** of the bounded re-review build.
 
-**Scope Boundary**: [To be defined during planning]
+**Scope Boundary**: The prompt reader in `dispatch-iteration.cjs`. The executors, their command builders and the fan-out runner do not change.
 
 **Dependencies**:
-- [To be defined during planning]
+- Research section 12A item 5: the gap and the fan-out wording to match
 
 **Deliverables**:
-- [To be defined during planning]
+- `childDispatchPreamble` in `dispatch-iteration.cjs`
+- `readPrompt` prefixes it and is exported for the test
 <!-- /ANCHOR:phase-context -->
 
 ---
 
 <!-- ANCHOR:problem -->
 ## 2. PROBLEM & PURPOSE
-<!-- FILL: State the problem in two sentences: what breaks, and for whom. GOOD: The rotate-logs script never deletes old archives, so a host that copies `logs/archive` fills its disk. WEAK: The script has issues with output. -->
 
 ### Problem Statement
-[YOUR_VALUE_HERE: What is broken, missing, or inefficient? 2-3 sentences describing the specific pain point.]
+The fan-out runner opens every lineage prompt by telling the child that Gate 3 is pre-resolved and nobody is at a prompt. The single-executor dispatcher sent the iteration prompt with no such opening, so during this packet's own research the first cli-codex iteration stopped at the documentation-scope question, wrote nothing and exited 0.
 
 ### Purpose
-[YOUR_VALUE_HERE: One-sentence outcome statement. What does success look like?]
+A single-executor iteration child knows it is a non-interactive worker and does its iteration instead of asking.
 <!-- /ANCHOR:problem -->
 
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
-<!-- FILL: Run the command this change affects and paste the command and its verbatim output. Quote every number the spec states about current behavior from this block. Write `N/A:` and a reason when no command applies. GOOD: `bash scripts/rotate-logs.sh` with 10 archives, then `ls logs/archive | wc -l` prints 10. WEAK: The script deletes old logs. -->
 ```text
-[YOUR_VALUE_HERE: command and its verbatim output]
+git show HEAD:.skilled/skills/system-deep-loop/runtime/scripts/dispatch-iteration.cjs | grep -c 'PRE-RESOLVED'
+0
+grep -n 'GATE 3 IS PRE-RESOLVED' .skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs
+3028:    `GATE 3 IS PRE-RESOLVED. DO NOT ASK THE DOCUMENTATION-SCOPE QUESTION.`,
+From the research run (read, not re-run here): iteration 1's first cli-codex dispatch
+stopped at Gate 3, wrote nothing, exit 0.
 ```
 <!-- /ANCHOR:measured-behavior -->
 
@@ -72,42 +76,44 @@ This is **Phase 8** of the Build the bounded re-review fixes specification.
 
 <!-- ANCHOR:scope -->
 ## 3. SCOPE
-<!-- FILL: List three to five things this change does, each starting with a verb. Before you list a new file, module, option, layer or dependency, name what fails today without it, or drop it. GOOD: Add a `--keep <n>` option that deletes all but the newest n archives in `logs/archive/`. WEAK: Update the script and docs. -->
 
 ### In Scope
-- [YOUR_VALUE_HERE: Deliverable 1]
-- [YOUR_VALUE_HERE: Deliverable 2]
-- [YOUR_VALUE_HERE: Deliverable 3]
+- Add `childDispatchPreamble(artifactDir)` with the fan-out runner's three opening lines
+- Prefix it in `readPrompt`, which every executor kind calls
+- Export `readPrompt` and test the prefix and the wording match
 
 ### Out of Scope
-- [YOUR_VALUE_HERE: Excluded item 1] - [YOUR_VALUE_HERE: why]
-- [YOUR_VALUE_HERE: Excluded item 2] - [YOUR_VALUE_HERE: why]
+- Sharing one constant between the two scripts: the wording test keeps them in step and the runner's prompt builder is not touched
+- The fan-out runner's retry and completion lines: they describe a detached lineage, not one iteration
+- Changing `AI_SESSION_CHILD` handling: the executors already set it
 
 ### Files to Change
 
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
-| [YOUR_VALUE_HERE: path/to/file.js] | [YOUR_VALUE_HERE: Modify/Create/Delete] | [YOUR_VALUE_HERE: Brief description] |
+| `.skilled/skills/system-deep-loop/runtime/scripts/dispatch-iteration.cjs` | Modify | Preamble, prefix and export |
+| `.skilled/skills/system-deep-loop/runtime/tests/unit/dispatch-iteration-preamble.vitest.ts` | Create | Prefix and wording cases |
+| `.skilled/skills/system-deep-loop/runtime/tests/unit/README.md` | Modify | Test row |
 <!-- /ANCHOR:scope -->
 
 ---
 
 <!-- ANCHOR:requirements -->
 ## 4. REQUIREMENTS
-<!-- FILL: Write one testable requirement per row. Name the exact command or output. GOOD: With 10 archives, `bash scripts/rotate-logs.sh --keep 3` exits 0 and `ls logs/archive | wc -l` prints 3. WEAK: The option should work well. -->
 REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes the highest REQ id plus one. validate.sh does not link ids between files.
 
 ### P0 - Blockers (MUST complete)
 
 | ID | Requirement |
 |----|-------------|
-| REQ-001 | [YOUR_VALUE_HERE: Requirement description] |
+| REQ-001 | For research and review, the prompt `readPrompt` returns starts with `GATE 3 IS PRE-RESOLVED. DO NOT ASK THE DOCUMENTATION-SCOPE QUESTION.`, names `AI_SESSION_CHILD=1`, binds write authority to the artifact folder, and is followed by the iteration prompt itself. |
 
 ### P1 - Required (complete OR user-approved deferral)
 
 | ID | Requirement |
 |----|-------------|
-| REQ-002 | [YOUR_VALUE_HERE: Requirement description] |
+| REQ-002 | The Gate 3 line and the non-interactive line match the fan-out lineage prompt word for word. |
+| REQ-003 | Every existing dispatch test still passes. |
 
 > Acceptance criteria for these requirements live in `acceptance-criteria.md`,
 > which is the document that decides whether this packet may close.
@@ -117,81 +123,67 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 <!-- ANCHOR:success-criteria -->
 ## 5. SUCCESS CRITERIA
-<!-- FILL: Write one measurable outcome per line. A command can prove it. GOOD: With 10 archives in `logs/archive`, `bash scripts/rotate-logs.sh --keep 3` leaves 3. WEAK: The feature is successful. -->
 
-- **SC-001**: [YOUR_VALUE_HERE: Primary measurable outcome]
-- **SC-002**: [YOUR_VALUE_HERE: Secondary measurable outcome]
+- **SC-001**: `npx vitest run tests/unit/dispatch-iteration-preamble.vitest.ts` prints 2 passed.
+- **SC-002**: The existing dispatch tests pass, 96 of 96.
 <!-- /ANCHOR:success-criteria -->
 
 ---
 
 <!-- ANCHOR:risks -->
 ## 6. RISKS & DEPENDENCIES
-<!-- FILL: Name one dependency and one risk. Give each a concrete mitigation. GOOD: A script that reads `--keep` with no value could delete every archive. Mitigation: reject a missing value with exit 2 and test it. WEAK: There may be some risk. -->
 
 | Type | Item | Impact | Mitigation |
 |------|------|--------|------------|
-| Dependency | [YOUR_VALUE_HERE: System/API] | [YOUR_VALUE_HERE: What if blocked] | [YOUR_VALUE_HERE: Fallback plan] |
-| Risk | [YOUR_VALUE_HERE: Risk description] | [YOUR_VALUE_HERE: High/Med/Low] | [YOUR_VALUE_HERE: Mitigation strategy] |
+| Dependency | The fan-out runner's opening wording | Low | The wording test fails if either side changes alone |
+| Risk | An executor kind that builds its prompt elsewhere misses the preamble | Low | All six call sites read the prompt through `readPrompt` |
+| Risk | The DeepSeek harness prefix puts the root line first | Low | The preamble still opens the iteration prompt; the root line is a path instruction |
 <!-- /ANCHOR:risks -->
-
----
-
 
 ---
 
 <!-- ANCHOR:nfr -->
 ## L2: NON-FUNCTIONAL REQUIREMENTS
-<!-- FILL: Name one measurable limit per line. Write `N/A` and one reason when the packet runs no service, or delete the whole section. GOOD: The option adds under 5 ms to a run. WEAK: Performance is good. -->
 <!-- /ANCHOR:nfr -->
 
 ### Performance
-- **NFR-P01**: [YOUR_VALUE_HERE: Response time target - e.g., <200ms p95]
-- **NFR-P02**: [YOUR_VALUE_HERE: Throughput target - e.g., 100 req/sec]
+- **NFR-P01**: Three lines of text per iteration prompt.
 
 ### Security
-- **NFR-S01**: [YOUR_VALUE_HERE: Auth requirement - e.g., JWT tokens required]
-- **NFR-S02**: [YOUR_VALUE_HERE: Data protection - e.g., TLS + encrypted at rest]
+- **NFR-S01**: The preamble names the artifact folder as the write boundary and grants no write outside it.
 
 ### Reliability
-- **NFR-R01**: [YOUR_VALUE_HERE: Uptime target - e.g., 99.9%]
-- **NFR-R02**: [YOUR_VALUE_HERE: Error rate - e.g., <1%]
+- **NFR-R01**: Deterministic: the same artifact folder gives the same preamble.
 
 ---
 
 <!-- ANCHOR:edge-cases -->
 ## L2: EDGE CASES
-<!-- FILL: Name the empty input, the maximum input and the failure path. One line each. Write `N/A` with one reason, or delete the whole section. GOOD: Empty input: an empty `logs/archive/` deletes nothing and exits 0. Maximum: `--keep 3` over 10,000 archives keeps the newest 3. Failure path: a missing `--keep` value exits 2 with usage. WEAK: Handle edge cases. -->
 
-- Empty input: [YOUR_VALUE_HERE: How system handles]
-- Maximum input: [YOUR_VALUE_HERE: Limit and behavior]
-- Failure path: [YOUR_VALUE_HERE: Exit code and message]
+- Research and review loops both get the preamble.
+- The DeepSeek harness adds its repository-root line before the preamble.
+- An agent persona is wrapped around the prompt body, after the preamble.
 <!-- /ANCHOR:edge-cases -->
 
 ---
 
 <!-- ANCHOR:complexity -->
 ## L2: COMPLEXITY ASSESSMENT
-<!-- FILL: Score each row with the number the change earns. The total must match the level. Write `N/A` with one reason, or delete the whole section. GOOD: Scope 6/25: one option in `scripts/rotate-logs.sh`. Total 18/100. WEAK: Complexity is medium. -->
 
 | Dimension | Score | Notes |
 |-----------|-------|-------|
-| Scope | [YOUR_VALUE_HERE: /25] | [YOUR_VALUE_HERE: Files, LOC, systems] |
-| Risk | [YOUR_VALUE_HERE: /25] | [YOUR_VALUE_HERE: Auth, API, breaking changes] |
-| Research | [YOUR_VALUE_HERE: /20] | [YOUR_VALUE_HERE: Investigation needs] |
-| **Total** | **[YOUR_VALUE_HERE: /70]** | **Level 2** |
+| Scope | 3/25 | One function, one export, one test |
+| Risk | 5/25 | Changes every iteration prompt |
+| Research | 4/20 | A gap found while running the research |
+| **Total** | **12/70** | **Level 2** |
 <!-- /ANCHOR:complexity -->
 
 ---
 
 <!-- ANCHOR:questions -->
 ## 10. OPEN QUESTIONS
-<!-- FILL: Write each open question as one line. Write `None` when nothing blocks. GOOD: Does a missing `--keep` value delete every archive? Decision: no, a missing value exits 2. WEAK: Edge cases are unclear. -->
 
-- [YOUR_VALUE_HERE: Question 1 requiring clarification]
-- [YOUR_VALUE_HERE: Question 2 requiring clarification]
+- None open.
 <!-- /ANCHOR:questions -->
 
 ---
-
-

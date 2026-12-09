@@ -1,29 +1,29 @@
 ---
-title: "Implementation Summary"
-description: "Open with a hook: what changed and why it matters. One paragraph, impact first."
+title: "Implementation Summary: Give a single-executor iteration the child-dispatch preamble"
+description: "A single-executor iteration now opens with the Gate 3 pre-resolved preamble."
 trigger_phrases:
   - "dispatch gate preamble implementation summary"
 importance_tier: "normal"
-contextType: "general"
+contextType: "implementation"
 _memory:
   continuity:
-    packet_pointer: "scaffold/008-dispatch-gate-preamble"
-    last_updated_at: "2026-12-09T13:35:07Z"
-    last_updated_by: "template-author"
-    recent_action: "Initialized Level 2 template"
-    next_safe_action: "Replace continuity placeholders"
+    packet_pointer: "system-deep-loop/loop-architecture/007-bounded-re-review-loops/008-dispatch-gate-preamble"
+    last_updated_at: "2026-12-09T15:00:00Z"
+    last_updated_by: "claude-opus"
+    recent_action: "Added the child-dispatch preamble to every single-executor iteration prompt"
+    next_safe_action: "Build phase 009-review-archive-retention"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
-      session_id: "scaffold-008-dispatch-gate-preamble"
+      session_id: "008-dispatch-gate-preamble-build"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: impl-summary-core | v2.4 -->
-# Implementation Summary
+# Implementation Summary: Give a single-executor iteration the child-dispatch preamble
 
 <!-- SPECKIT_LEVEL: 2 -->
 <!-- HVR_REFERENCE: .skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md -->
@@ -32,11 +32,11 @@ _memory:
 
 <!-- ANCHOR:metadata -->
 ## Metadata
-<!-- FILL: Fill the folder name, the completion date and the level. Use the real date. GOOD: `004-rotate-logs-keep`. Completed 2026-10-24. Level 1. WEAK: Folder: TBD. -->
 
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 008-dispatch-gate-preamble |
+| **Status** | Complete |
 | **Completed** | 2026-12-09 |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
@@ -45,62 +45,61 @@ _memory:
 
 <!-- ANCHOR:what-built -->
 ## What Was Built
-<!-- FILL: Open with the user-visible change in two sentences, then list each changed file. GOOD: `--keep 3` leaves three archives in `logs/archive`. A plain run leaves all ten. WEAK: Implemented the feature. -->
 
-[YOUR_VALUE_HERE: Opening hook: 2-3 sentences on what changed and why it matters. Lead with impact.]
+A cli-codex iteration in this packet's research stopped at the documentation question, wrote nothing and exited 0, because only fan-out lineages were told Gate 3 is pre-resolved. Every iteration the single-executor dispatcher sends now gets the same opening.
 
-### Phase 8: dispatch-gate-preamble
+### Give a single-executor iteration the child-dispatch preamble
 
-[What this feature does and why it exists. 1-2 paragraphs. Use direct address.
-Explain what the user gains, not what files you touched.]
+`readPrompt` in `dispatch-iteration.cjs` prefixes three lines before the iteration prompt: Gate 3 is pre-resolved, the child is a non-interactive worker with `AI_SESSION_CHILD=1`, and its write authority is bound to the artifact folder, with every other stop-and-ask rule answered as record and continue. The first two lines match the fan-out lineage prompt word for word, and a test reads both scripts to keep it so.
 
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
-| [YOUR_VALUE_HERE: path] | [YOUR_VALUE_HERE: Created/Modified/Deleted] | [YOUR_VALUE_HERE: What this change accomplishes] |
+| `.skilled/skills/system-deep-loop/runtime/scripts/dispatch-iteration.cjs` | Modified | Preamble, prefix and export |
+| `.skilled/skills/system-deep-loop/runtime/tests/unit/dispatch-iteration-preamble.vitest.ts` | Created | Two cases |
+| Unit test README | Modified | Test row |
 <!-- /ANCHOR:what-built -->
 
 ---
 
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
-<!-- FILL: Name the commands that proved it and the order they ran. GOOD: Ran `--keep 3` and a plain run, then the suite. All three passed. WEAK: Tested and shipped. -->
 
-[YOUR_VALUE_HERE: How was this tested, verified and shipped? What was the rollout approach?]
+The two cases came first and failed. The prefix went into the one reader every executor kind calls, so no kind needed its own change.
 <!-- /ANCHOR:how-delivered -->
 
 ---
 
 <!-- ANCHOR:decisions -->
 ## Key Decisions
-<!-- FILL: Write one decision per row. Give the reason, not the label. GOOD: Option over environment variable: one run can pick a different count without editing config. WEAK: Used the best approach. -->
 
 | Decision | Why |
 |----------|-----|
-| [YOUR_VALUE_HERE: What was decided] | [YOUR_VALUE_HERE: Active-voice rationale with specific reasoning] |
+| Prefix in `readPrompt`, not per executor | Six call sites, one reader; a new kind gets the preamble without a change |
+| Copy the wording and test it rather than share a constant | Sharing would touch the runner's prompt builder; the wording test catches drift |
+| Leave out the runner's retry and completion lines | They describe a detached lineage's completion, not a single iteration's |
 <!-- /ANCHOR:decisions -->
 
 ---
 
 <!-- ANCHOR:verification -->
 ## Verification
-<!-- FILL: Write one check per row with the exact output. GOOD: `ls logs/archive | wc -l` after `--keep 3`: 3. After a plain run: 10. Suite: PASSED. WEAK: All tests pass. -->
 
 | Check | Result |
 |-------|--------|
-| [YOUR_VALUE_HERE: Validation, lint, tests, manual check] | [YOUR_VALUE_HERE: PASS/FAIL with specifics] |
+| Preamble cases | PASS: 2 tests |
+| Existing dispatch tests | PASS: 96 tests |
+| Full runtime suite | PASS: 240 files, 4,151 passed, 11 skipped with phases 007 to 009 applied (baseline 237 and 4,140) |
+| Runtime typecheck | PASS: exit 0 |
 <!-- /ANCHOR:verification -->
 
 ---
 
 <!-- ANCHOR:limitations -->
 ## Known Limitations
-<!-- FILL: Name one real limit and the workaround. GOOD: `--keep` deletes the older archives for good. Copy `logs/archive/` aside first when a run may cut too deep. WEAK: No limitations. -->
 
-1. **[YOUR_VALUE_HERE: Limitation]** [YOUR_VALUE_HERE: Specific detail with workaround if one exists.]
+1. **No live executor run was repeated.** The fix is checked on the prompt text, not by re-running a cli-codex iteration.
 <!-- /ANCHOR:limitations -->
 
 ---
-
-

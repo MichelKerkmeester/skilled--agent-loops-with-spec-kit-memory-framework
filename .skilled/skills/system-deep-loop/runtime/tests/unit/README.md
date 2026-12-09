@@ -90,6 +90,7 @@ The FILES table lists every direct file in this folder. Test names are the publi
 | `dependency-seams.vitest.ts` | Executable checks for the dependency seams runtime contract. |
 | `dispatch-failure.vitest.ts` | Executable checks for the dispatch failure runtime contract. |
 | `dispatch-iteration.vitest.ts` | Checks the dispatch-iteration CLI refusals, its `--claude-config-dir` option and Claude dispatch. |
+| `dispatch-iteration-preamble.vitest.ts` | Checks that every single-executor iteration prompt opens with the pre-resolved Gate 3 lines in the same wording as the fan-out lineage prompt. |
 | `dispatch-receipts.vitest.ts` | Executable checks for the dispatch receipts runtime contract. |
 | `divergent-pivot-cli.vitest.ts` | Checks the divergent-pivot CLI usage failures and its retry contract. |
 | `divergent-pivot-seat-scope.vitest.ts` | Executable checks that a divergent pivot counts only its own seat outputs against the per-attempt cap. |

@@ -123,7 +123,7 @@ Files each phase changes, for the audit trail. Per-phase detail lives in each ch
 | 5 | 005-review-scope-rules/ | Round-record exclusion and round-1 describing-doc sweep | Complete |
 | 6 | 006-finished-lineage-reap/ | Reap a legally finished lineage that does not exit | Complete |
 | 7 | 007-doc-drift-severity-rule/ | Descriptive doc drift is P2, stated once | Complete |
-| 8 | 008-dispatch-gate-preamble/ | Child-dispatch preamble on the single-executor path | Pending |
+| 8 | 008-dispatch-gate-preamble/ | Child-dispatch preamble on the single-executor path | Complete |
 | 9 | 009-review-archive-retention/ | Review archive retention | Pending |
 
 ### Phase Transition Rules
