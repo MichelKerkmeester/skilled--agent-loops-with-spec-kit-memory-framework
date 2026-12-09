@@ -134,6 +134,7 @@ AC-006 asks for a review round that reports 0 active P0 and 0 active P1 with no 
 | Q002 | Keep this phase's review/ and review-archive/ state on disk and untracked rather than committing it. | It is 11,635 files and 198 MB under main's ignore rules, and the findings are already summarized in the committed packet docs. | None | implementation-summary.md |
 | Q003 | Save this session's chat UX answers to the packet now rather than after round 28. | Not stated. | None | implementation-summary.md |
 | Q004 | Fix round twenty-eight's two wording defects and merge the phase without another round, leaving AC-006 Unmet and the root BOT-190 to BOT-194 cells as open follow-ups. | Not stated. | None | AC-006, plan.md |
+| Q005 | Waive AC-006 with an ADR instead of running more review rounds or leaving it Unmet. | Not stated. | None | ADR-001, AC-006 |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -222,6 +223,26 @@ Hold
 Answer:
 ```text
 Fix, then merge (Recommended)
+```
+
+### Q005
+<!-- source: claude:ad01e5b5-c3a4-499d-9ac1-753116c08cdb:toolu_01KSTsXgteAGJsXWbYdAM5Jc:0 -->
+
+Question:
+```text
+Criterion 2 fails only on AC-006 (Unmet: no review round was clean, and the root BOT-190 to BOT-194 playbook cells were never covered by a trusted lineage). How should AC-006 be resolved?
+```
+
+Options:
+```text
+Waive with an ADR (Recommended)
+Run --rereview gen 2
+Leave it Unmet
+```
+
+Answer:
+```text
+Waive with an ADR (Recommended)
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->

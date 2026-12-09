@@ -1,4 +1,5 @@
 {
+  "level": "2",
   "specFolder": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign",
   "description": "Chat UX redesign closer to Claude Code and Warp, with JetBrains Mono Nerd Font by default",
   "keywords": [
@@ -14,14 +15,15 @@
     "font",
     "default"
   ],
-  "lastUpdated": "2026-12-07T10:56:58.009Z",
+  "lastUpdated": "2026-12-09T21:26:30.069Z",
   "specId": "004",
   "folderSlug": "chat-ux-redesign",
   "parentChain": [
     "system-skilled-bots",
     "004-continuous-improvement"
   ],
-  "memorySequence": 0,
-  "memoryNameHistory": [],
-  "level": "2"
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "09-12-26_22-26__chat-ux-redesign-parent-goal-marked-complete-all.md"
+  ]
 }

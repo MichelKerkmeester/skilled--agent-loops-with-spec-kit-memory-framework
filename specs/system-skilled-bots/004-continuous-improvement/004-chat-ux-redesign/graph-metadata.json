@@ -173,21 +173,21 @@
     ],
     "causal_summary": "The bots chat still reads like a log, not like the agent apps the operator uses every day",
     "created_at": "2026-12-07T10:56:57Z",
-    "last_save_at": "2026-12-09T20:37:02.473Z",
-    "save_lineage": "graph_only",
+    "last_save_at": "2026-12-09T21:26:30.126Z",
+    "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:0d3bed848f5a2ac33d6cf2d7a0eb2e254f3c134e4ff61b74011672e54c6c3ff3",
+    "source_fingerprint": "sha256:e56f61eb11fd3365786706b2507821d39150090ce3a6e81a276f8d7f83d49293",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "0f36e598a4b713a3cafd027d44dc28fcdbac4fcf03d70d09e17383106868eb7a",
-      "decision-record.md": "b470124d3d8ba68fc8c5f9a50842e2f9133845c147b092d336698b1a4f577079"
+      "decision-record.md": "aa9eac99f390cec9e8b171faf47966cf42a7f4cfa5e77615051a74132ccffdad"
     },
     "last_active_child_id": "system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes",
-    "last_active_at": "2026-12-09T20:37:02.473Z"
+    "last_active_at": "2026-12-09T21:26:30.126Z"
   }
 }

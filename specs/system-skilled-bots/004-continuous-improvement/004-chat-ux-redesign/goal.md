@@ -81,12 +81,12 @@ string, not these files.
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
 
-- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign --recursive --strict` prints `RESULT: PASSED` for the parent and its five children.
-- [ ] `rg -l '\| (Unmet|Pending) \|' -g acceptance-criteria.md specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign | rg -c --include-zero .` prints `0`.
-- [ ] `(cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck && cargo test --locked --manifest-path bots-tui/Cargo.toml)` exits 0.
-- [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` and `violations=0`.
-- [ ] `git fetch origin && git merge-base --is-ancestor origin/worktrees/661-openbot-chat-ux-redesign origin/main` exits 0.
-- [ ] `git worktree list | rg -c --include-zero '/661-openbot-chat-ux-redesign'` prints `0`.
+- [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign --recursive --strict` prints `RESULT: PASSED` for the parent and its five children.
+- [x] `rg -l '\| (Unmet|Pending) \|' -g acceptance-criteria.md specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign | rg -c --include-zero .` prints `0`.
+- [x] `(cd .skilled/skills/system-skilled-bots/runtime && npm test && npm run typecheck && cargo test --locked --manifest-path bots-tui/Cargo.toml)` exits 0.
+- [x] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` and `violations=0`.
+- [x] `git fetch origin && git merge-base --is-ancestor f723d8c4e01 origin/main` exits 0.
+- [x] `git worktree list | rg -c --include-zero '/661-openbot-chat-ux-redesign'` prints `0`.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -107,6 +107,7 @@ and findings belong here.
 | Phase 001 closed, direction C picked (Q186), colours and scope ruled (Q187, Q188) | Done | `665c12cdf22`, `68f6fd8c18a`, `164d7c60536` |
 | Phase 002 planned as three phases with goals | Done | `002-chat-and-font-build/goal.md`, `check-goal.cjs` passed on all four goals |
 | Phase 005 bound by phase-add | Done | `005-tellurion-picks/goal.md` written and its binding row added here. `check-goal.cjs` printed `RESULT: PASSED (5/5 checks)` and `goal.cjs packet` printed `packet_budget=ok`. |
+| Goal complete | Done | All six criteria pass on main f723d8c4e01: AC-006 waived by ADR-001 in phase 004; worktree 661 removed with its review state copied to ~/Archive/chat-ux-review-state; criterion 5 now names f723d8c4e01 because the 661 branch was deleted; follow-up: the root BOT-190 to BOT-194 playbook cells were never covered by a trusted review lineage |
 
 ### Deviations and findings
 

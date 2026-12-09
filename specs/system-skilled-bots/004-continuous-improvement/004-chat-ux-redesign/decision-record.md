@@ -49,6 +49,8 @@ This record holds the operator's rulings for the redesign as a whole. Each child
 | Q191 | Round twenty-five does not count as the clean round Q190 waits on. A narrow round twenty-six reviews only the three questions round twenty-five left uncovered, split into seven seeds across the same seven DeepSeek lineages, and the push and merge follow once it reports 0 P0 and 0 P1 with those questions answered. | Round twenty-five merged at 0 P0 and 0 P1, but its scope gate failed: the root playbook page question stayed open, with five of the nine passes of its lineage unexamined, BOT-190 to BOT-194 closed as stuck and the runner fix closed on budget. Round twelve was refused on the same ground, and AC-006's closure line asks for every frontier question covered. | Q190's clean-round condition, made concrete | `004-open-items-fixes/acceptance-criteria.md` |
 | Q192 | Round twenty-eight is the last review round of phase 004. It reviews round twenty-seven's fixes with the packet's round-history records out of scope (the summary's round sections, AC-006's round list, T009, CHK-023, the decision record and the goal log) and rates descriptive drift in those records P2, while contract wording a reader acts on stays P1. Clean means 0 P0, 0 P1, no required gate failed and every frontier question answered. If round twenty-eight is not clean, the review stops and its remaining findings go to the operator as follow-ups before any merge. | Round twenty-seven's P1 rows aimed almost all at the packet's own record of rounds twenty-five and twenty-six, and no lineage found a code or playbook defect after round twenty-six. Research packet `system-deep-loop/loop-architecture/007-bounded-re-review-loops` found that nothing bounds review rounds, that the audited run spent 46 of 102 P1 rows on its own records, and that the existing severity policy already rates descriptive drift P2. | D5 of `004-open-items-fixes/goal.md`, which ran rounds until clean with no cap | `004-open-items-fixes/acceptance-criteria.md` |
 | Q193 | REQ-006 keeps its corrected wording: a row committed more than the two-minute tolerance past the window end the completion check is given fails the lineage, and the runner gives the instant of the check. The runner is not changed to end the window at the tracked process's exit. | The runner has passed the instant of the check since before this phase, and ending the window at the process exit would fail a lineage whose CLI hands off to a child that keeps writing, a case the pool keeps open on purpose. Round twenty-seven reviewed the rewording and asked only for the tolerance, which was added. | REQ-006's original late-row clause | `004-open-items-fixes/spec.md` |
+| Q194 | Amend the chat UX parent goal to record completion: criteria ticked, criterion 5 pinned to f723d8c4e01, completion logged. | Not stated. | None | goal.md |
+| Q195 | Same answer given again when the question was re-asked: mark the chat UX goal complete. | Not stated. | None | goal.md |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -75,5 +77,45 @@ This record holds the operator's rulings for the redesign as a whole. Each child
 **Q192.** Asked 2026-12-09 at about 13:20 local time, after the operator asked about the review-loop research run in parallel. Question: whether to apply packet 007's lessons to the chat UX review loop now. Options: "Final round 28, scoped (Recommended)", "Keep the current bar", "Merge after round 27". Answer: "Final round 28, scoped (Recommended)".
 
 **Q193.** Asked in the same prompt. Question: whether to keep the REQ-006 rewording, which states what the runner guarantees, instead of changing the runner. Options: "Keep the rewording (Recommended)", "Change the runner". Answer: "Keep the rewording (Recommended)".
+
+### Q194
+<!-- source: claude:ad01e5b5-c3a4-499d-9ac1-753116c08cdb:toolu_01B6gs4f5rtWEHgZoqti41FD:0 -->
+
+Question:
+```text
+What should 'Amend' change? All six criteria of the chat UX goal now pass on main (AC-006 waived by ADR-001, worktree 661 removed), so the goal.md I offered to amend earlier no longer conflicts with where things stand.
+```
+
+Options:
+```text
+Mark goal complete (Recommended)
+Add the follow-up
+Something else
+```
+
+Answer:
+```text
+Mark goal complete (Recommended)
+```
+
+### Q195
+<!-- source: claude:ad01e5b5-c3a4-499d-9ac1-753116c08cdb:toolu_018zxBvDXMBwiwMGyyhRosmP:0 -->
+
+Question:
+```text
+What should 'Amend' change? All six criteria of the chat UX goal now pass on main: AC-006 is waived by ADR-001, worktree 661 is removed and its review state is archived. The goal.md I offered to amend earlier no longer conflicts with where things stand.
+```
+
+Options:
+```text
+Mark goal complete (Recommended)
+Add the follow-up
+Amend a commit
+```
+
+Answer:
+```text
+Mark goal complete (Recommended)
+```
 
 <!-- /ANCHOR:operator-answers-verbatim -->

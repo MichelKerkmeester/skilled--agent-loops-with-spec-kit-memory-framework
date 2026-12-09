@@ -45,9 +45,6 @@
       "decision-record.md",
       "implementation-summary.md",
       "scratch/capture/render_wide.py",
-      "review/fanout-review-scope.txt",
-      "review/fanout-config.json",
-      "review/deep-review-config.json",
       ".skilled/skills/system-skilled-bots/runtime/bots-tui/design/chat-mockups.md",
       "scratch/capture/emoji_shape.swift",
       ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs",
@@ -56,7 +53,9 @@
       ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/composer.rs",
       ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/lineage-timestamp-window.ts",
       ".skilled/skills/system-deep-loop/runtime/scripts/fanout-run.cjs",
-      ".skilled/skills/system-deep-loop/runtime/scripts/lib/cli-guards.cjs"
+      ".skilled/skills/system-deep-loop/runtime/scripts/lib/cli-guards.cjs",
+      ".skilled/skills/system-deep-loop/runtime/tests/unit/lineage-timestamp-window.vitest.ts",
+      ".skilled/skills/system-skilled-bots/USER-GUIDE.md"
     ],
     "entities": [
       {
@@ -105,24 +104,6 @@
         "name": "render_wide.py",
         "kind": "file",
         "path": "scratch/capture/render_wide.py",
-        "source": "derived"
-      },
-      {
-        "name": "fanout-review-scope.txt",
-        "kind": "file",
-        "path": "review/fanout-review-scope.txt",
-        "source": "derived"
-      },
-      {
-        "name": "fanout-config.json",
-        "kind": "config",
-        "path": "review/fanout-config.json",
-        "source": "derived"
-      },
-      {
-        "name": "deep-review-config.json",
-        "kind": "config",
-        "path": "review/deep-review-config.json",
         "source": "derived"
       },
       {
@@ -180,6 +161,18 @@
         "source": "derived"
       },
       {
+        "name": "lineage-timestamp-window.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-deep-loop/runtime/tests/unit/lineage-timestamp-window.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "USER-GUIDE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -202,11 +195,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The comment on `chatdraftdrawnrows` says the composer draws at most five rows, while the code allows six",
     "created_at": "2026-12-09T04:33:12.469Z",
-    "last_save_at": "2026-12-09T21:16:17.757Z",
+    "last_save_at": "2026-12-09T21:26:30.069Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -218,14 +217,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:806da81eb1741c8cb98773530b0e6e78dcf7af7015d263fc55483aab66977e97",
+    "source_fingerprint": "sha256:ecc752f7cb024c620e9eb30d6a445d6a9f846aec753053f875b07dc2824451db",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "656917c64ede0dd652ac9ae8a13e7634108e72f521c7b473cdf3f00ef195c873",
       "plan.md": "11a98be84028cac1ad1ab911dbcfffe2cbba1baec7dde1898a68de70aa713f0b",
       "tasks.md": "ec4a388a51c99f46d395c4066aeeb71923a1f5d83c45dd44d3038da3b6a99510",
-      "decision-record.md": "393f6799931034fdcdc69f8a78a731e82a5912b051d1540f35b3107ba665820c",
-      "implementation-summary.md": "0658b81dc83b097120b78c481f5b26e0a7ce0993fcf815d37207ce3e2e58a70d"
+      "decision-record.md": "5ac4f083fbb89130ca673a2eaf95e4a7e77e92153a34ca241686edda75b0993e",
+      "implementation-summary.md": "30947c4182f2cd6f9824ae4fd0ec0a82f3afda115ab268b44a248affdfd663c1"
     },
     "last_active_child_id": null,
     "last_active_at": null
