@@ -1,5 +1,5 @@
 {
-  "manifestHash": "12883fc32ed4202167566991cd1d3090d394765ea13a13c50b4f295d21479bf9",
+  "manifestHash": "d39e9a8751bd12182cf7cfc5bc3c69d269bce39cdcee331e3005789eb89732ab",
   "normalization": {
     "case": "lower",
     "maxPhraseLength": 120,
@@ -74,7 +74,7 @@
     ".skilled/changelog/skilled/v4.0.2.0.md",
     ".skilled/changelog/skilled/v4.1.0.0.md",
     ".skilled/changelog/skilled/v4.2.0.0.md",
-    ".skilled/changelog/skilled/v4.3.0.0.md",
+    ".skilled/changelog/skilled/v4.2.1.0.md",
     ".skilled/hooks/README.md",
     ".skilled/hooks/ask-surface-guard/README.md",
     ".skilled/hooks/classifier-injection-screen/README.md",
@@ -157020,7 +157020,7 @@
     "skilled v4 2 0 0": [
       63
     ],
-    "skilled v4 3 0 0": [
+    "skilled v4 2 1 0": [
       64
     ],
     "skilled verification phase goal": [
@@ -173077,7 +173077,7 @@
     "v4 2 0 0 release notes": [
       63
     ],
-    "v4 3 0 0 release notes": [
+    "v4 2 1 0 release notes": [
       64
     ],
     "v4 changelog": [
