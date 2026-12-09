@@ -12,7 +12,7 @@
     },
     {
       "path": ".skilled/commands/deep/assets/deep-review-presentation.txt",
-      "sha256": "96799a2e7f47105e43b3f11491c11ea3e9658804b5b4251f7410561d30153698",
+      "sha256": "7ab4fab9b0fafc24e35ef617f87b2983d015f523829d636e847ba6f72adb27d3",
       "section": "full"
     },
     {
@@ -27,12 +27,12 @@
     },
     {
       "path": ".skilled/skills/system-deep-loop/mode-registry.json",
-      "sha256": "9ba55b347026d38b8f5a5ad099618adcedf5ab55c730b93ef9cdaaf083a2eefa",
+      "sha256": "5019655fd17032fdab13949648f44cfe85d832d9b7720411f878c0b10ee91f85",
       "section": "full"
     },
     {
       "path": ".skilled/skills/system-deep-loop/SKILL.md",
-      "sha256": "0a2371ff97e2bd0630bb74dc2e3e688aeafbacd1f84dac48d8a72b3c9d6ae81d",
+      "sha256": "8750dd12a413d01160074d8997ee7ccca6aea377f1d04f86f314f4f489fd1e78",
       "section": "full"
     },
     {
@@ -81,7 +81,7 @@
       "section": "full"
     }
   ],
-  "compiledBodyDigest": "04449347ff3feb69658eb89bec44b7dc2c3df7fb5f747ea4b437896f5bf6c818"
+  "compiledBodyDigest": "7e8024b1fdc3c7ebe0b3d06c8458eea3716c3d5e85f9c254cd8a74d2f438c8f0"
 }
 GENERATED_COMMAND_CONTRACT_HEADER_END -->
 # Compiled Command Contract: /deep:review
@@ -185,7 +185,7 @@ PRE-BOUND SETUP ANSWERS:
   frontier_scope: none  # internal, written by fan-out for an expansive lineage: comma-separated frontier node ids, or none
   stop_policy: convergence  # one of: convergence | max-iterations
   executor: native  # one of: native | cli-codex | cli-claude-code | cli-opencode | cli-cursor | cli-devin | cli-pi | cli-deepseek-harness | cli-mistral-vibe, the last one fan-out only (`EXECUTOR_KINDS` in `.skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-config.ts`)
-  executor_model: ""  # optional, executor-specific (cli-opencode e.g. llmgateway/glm-5.3-flash, minimax-coding-plan/MiniMax-M2.7-highspeed)
+  executor_model: ""  # optional, executor-specific (cli-opencode e.g. llmgateway/glm-5.3-flash, minimax-coding-plan/MiniMax-M2.7-highspeed, and on cli-pi or cli-opencode openscale/deepseek/deepseek-v4.1-flash for the flat-price OpenScale plan)
   executor_config_dir: ""  # optional, cli-claude-code only; maps to CLAUDE_CONFIG_DIR
   executor_reasoning: ""  # optional
   executor_service_tier: ""  # optional

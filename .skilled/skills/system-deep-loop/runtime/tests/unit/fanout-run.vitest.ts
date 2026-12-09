@@ -2488,6 +2488,7 @@ describe('fanout-run.cjs — cli-pi adapter', () => {
       // carries an exact selector rather than composing one.
       'deepseek-v4.1-flash-1017': 'llmgateway',
       'opencode-go/deepseek-v4.1-flash': 'opencode-go',
+      'openscale/deepseek/deepseek-v4.1-flash': 'openscale',
       'minimax-m3': 'minimax',
       'gpt-6-luna': 'openai',
       'gpt-6-sol': 'openai',
@@ -2506,6 +2507,7 @@ describe('fanout-run.cjs — cli-pi adapter', () => {
     // exact id Pi lists for that provider instead of `${provider}/${model}`.
     const selectorByModel: Record<string, string> = {
       'opencode-go/deepseek-v4.1-flash': 'opencode-go/deepseek-v4.1-flash',
+      'openscale/deepseek/deepseek-v4.1-flash': 'openscale/deepseek/deepseek-v4.1-flash',
     };
     for (const [model, provider] of Object.entries(providerByModel)) {
       const command = buildLineageCommand(
@@ -2534,9 +2536,10 @@ describe('fanout-run.cjs — cli-pi adapter', () => {
     const binDir = makeTempDir('fanout-run-pi-qualified-selector-');
     writeStubBinary(binDir, 'pi');
     const opts = { env: { ...process.env, PATH: `${binDir}:${process.env.PATH ?? ''}` } };
-    // opencode-go lists the model bare and carries a max tier.
+    // opencode-go lists the model bare and OpenScale under its vendor path. Both carry a max tier.
     const selectorByModel: Record<string, { selector: string; thinking: string }> = {
       'opencode-go/deepseek-v4.1-flash': { selector: 'opencode-go/deepseek-v4.1-flash', thinking: 'max' },
+      'openscale/deepseek/deepseek-v4.1-flash': { selector: 'openscale/deepseek/deepseek-v4.1-flash', thinking: 'max' },
     };
     for (const [model, { selector, thinking }] of Object.entries(selectorByModel)) {
       const command = buildLineageCommand(
