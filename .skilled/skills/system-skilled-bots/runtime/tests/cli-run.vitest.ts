@@ -44,6 +44,24 @@ afterEach(cleanupTemp);
 
 const RUN_REFERENCE = resolve(import.meta.dirname, '..', '..', 'skilled-bot-execution', 'references', 'run-queue-and-answer.md');
 
+describe('bots run refusal output', () => {
+  const { describeOutcome } = createRequire(import.meta.url)(BOTS_CLI) as {
+    describeOutcome: (id: string, outcome: { kind: 'refused'; cause: string; detail: string | null }) => string;
+  };
+
+  it('uses the actionable refusal prose for identity and linked-worktree refusals', () => {
+    expect(describeOutcome('nosuchbot', { kind: 'refused', cause: 'identity-unknown', detail: 'identity-unknown' })).toBe(
+      'bots: identity-unknown: this repository has no identity; set "identity": "owner/name" in bots/config.json, or add an origin remote',
+    );
+    expect(describeOutcome('badbot', { kind: 'refused', cause: 'run-folder-refused', detail: 'skilled-tree-is-worktree' })).toBe(
+      'bots: run-folder-refused: the Skilled tree is a linked worktree; pass --skilled-tree <primary checkout> or set "skilledTree" in bots/config.json',
+    );
+    expect(describeOutcome('badbot', { kind: 'refused', cause: 'definition-missing', detail: '/repo/bots/badbot/BOT.md' })).toBe(
+      'bots: badbot refused before dispatch (definition-missing): /repo/bots/badbot/BOT.md',
+    );
+  });
+});
+
 describe('bots run --schedule-index', () => {
   it('refuses a hand-typed schedule index as a usage error and leaves slot accounting untouched', () => {
     const world = botWorld();
@@ -657,6 +675,13 @@ describe('IO-18 schedule preview', () => {
     const drain = runCli(world, ['schedule', 'preview', 'drain']);
     expect(drain.status).toBe(4);
     expect(firstLine(drain.stderr)).toBe('bots: schedule-not-cron: drain has no bot schedule');
+  }, 60_000);
+
+  it('names a missing BOT.md as definition-missing', () => {
+    const world = botWorld();
+    const refused = runCli(world, ['schedule', 'preview', 'nosuchbot']);
+    expect(refused.status).toBe(4);
+    expect(firstLine(refused.stderr)).toBe('bots: read failed: nosuchbot BOT.md: definition-missing');
   }, 60_000);
 });
 

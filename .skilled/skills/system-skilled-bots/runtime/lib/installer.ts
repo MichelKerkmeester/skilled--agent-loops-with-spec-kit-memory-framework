@@ -574,7 +574,7 @@ export function detectSkilledTree(checkoutRoot: string): Result<SkilledTreeInfo>
     repoRunnerRealPath = realpathSync(repoRunnerPath);
     repoReal = realpathSync(checkoutRoot);
   } catch {
-    return { ok: false, reason: 'runner-unresolved', detail: `${repoRunnerPath} not found; run bots from a checkout that holds .skilled/bin/bots.cjs or pass --repo <checkout>` };
+    return { ok: false, reason: 'runner-unresolved', detail: `${repoRunnerPath} is missing; install Skilled in that checkout or link its .skilled folder, then run this again` };
   }
   const treeRoot = dirname(dirname(dirname(repoRunnerRealPath)));
   if (!isWithin(repoReal, repoRunnerRealPath)) {

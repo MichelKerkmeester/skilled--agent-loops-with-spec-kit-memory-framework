@@ -140,6 +140,26 @@ interface CheckDocument {
 }
 
 describe('FS-01 no tty prints every pending command and changes nothing', () => {
+  it('says nothing changed when the first-run config confirmation is declined', async () => {
+    const world = setupWorld();
+    world.env.GITHUB_REPOSITORY = 'acme/widget';
+    const before = snapshot(world.checkout);
+    const stdout = sink();
+    const stderr = sink();
+
+    const exit = await cli.runSetupVerb(['setup', '--repo', world.checkout, '--skilled-tree', world.tree], {
+      env: world.env,
+      stdout,
+      stderr,
+      tty: true,
+      readLine: () => 'y',
+    });
+
+    expect(exit).toBe(5);
+    expect(stderr.text).toBe('Type yes to run them: bots: nothing changed\nbots: setup-waiting: config: setup-waiting\n');
+    expect(snapshot(world.checkout)).toEqual(before);
+  }, 120_000);
+
   it('setup without a tty prints the plan and exits 4', async () => {
     const world = setupWorld();
     const before = snapshot(world.checkout);

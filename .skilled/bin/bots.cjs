@@ -878,6 +878,9 @@ function describeRefusal(result) {
   if (result.reason === 'identity-unknown') {
     return `bots: identity-unknown: this repository has no identity; set "identity": "owner/name" in bots/config.json, or add an origin remote`;
   }
+  if (result.reason === 'run-folder-refused' && result.detail === 'skilled-tree-is-worktree') {
+    return 'bots: run-folder-refused: the Skilled tree is a linked worktree; pass --skilled-tree <primary checkout> or set "skilledTree" in bots/config.json';
+  }
   return `bots: ${result.reason}${detail}`;
 }
 
@@ -2483,6 +2486,7 @@ async function setupVerb(parsed, context, io) {
   } else if (outcome.kind === 'failed') {
     io.stderr.write(`bots: setup-step-failed: ${outcome.step}${detail}\n`);
   } else {
+    if (!removing) io.stderr.write('bots: nothing changed\n');
     io.stderr.write(`bots: setup-waiting: ${outcome.step}${detail}\n`);
   }
   return steps.outcomeExit(outcome);
@@ -2680,6 +2684,7 @@ async function runSetupVerb(argv, io = {}) {
     } else if (outcome.kind === 'failed') {
       stderr.write(`bots: setup-step-failed: ${outcome.step}${detail}\n`);
     } else {
+      if (mode === 'setup') stderr.write('bots: nothing changed\n');
       stderr.write(`bots: setup-waiting: ${outcome.step}${detail}\n`);
     }
     return steps.outcomeExit(outcome);
@@ -3863,6 +3868,9 @@ function describeOutcome(id, outcome) {
     case 'awaiting-decision':
       return `bots: ${id} run ${outcome.runId} is waiting on a decision: item ${outcome.itemId}. See bots inbox.`;
     case 'refused': {
+      if (outcome.cause === 'identity-unknown' || (outcome.cause === 'run-folder-refused' && outcome.detail === 'skilled-tree-is-worktree')) {
+        return describeRefusal({ reason: outcome.cause, detail: outcome.detail });
+      }
       const detail = outcome.detail ? `: ${outcome.detail}` : '';
       return `bots: ${id} refused before dispatch (${outcome.cause})${detail}`;
     }
@@ -4147,4 +4155,4 @@ if (require.main === module) {
 // 14. EXPORTS
 // ─────────────────────────────────────────────────────────────────────────────
 
-module.exports = { parseArgs, VERB_SPECS, USAGE, chatOpeningLine, runChannelVerb, runSetupVerb, uiBuildOffer, uiDownloadOffer, uiOpenWindow, CHANNEL_TRANSPORTS, setupBarRefusal, confirmChange, runIntakeVerb, intakeBarRefusal, grantsBarRefusal, DEFAULT_INTAKE_PORT, INTAKE_PROVIDERS, secretPromptBytes };
+module.exports = { parseArgs, VERB_SPECS, USAGE, chatOpeningLine, runChannelVerb, runSetupVerb, uiBuildOffer, uiDownloadOffer, uiOpenWindow, CHANNEL_TRANSPORTS, setupBarRefusal, confirmChange, runIntakeVerb, intakeBarRefusal, grantsBarRefusal, DEFAULT_INTAKE_PORT, INTAKE_PROVIDERS, secretPromptBytes, describeOutcome };

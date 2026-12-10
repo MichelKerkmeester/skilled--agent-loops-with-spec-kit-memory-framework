@@ -161,7 +161,7 @@ export function rosterAdd(
         return { ok: true, value: { written: true } };
       }
 
-      if (roster === null) return { ok: false, reason: 'channel-roster-missing', detail: 'add an owner first' };
+      if (roster === null) return { ok: false, reason: 'channel-roster-missing', detail: 'add an owner first: run bots channel roster add <name> --role owner' };
       if (roster.owner === name || roster.members.includes(name)) return { ok: true, value: { written: false } };
 
       const next: Roster = {
@@ -398,7 +398,7 @@ export interface StartLinkInput {
 export function startLink(input: StartLinkInput): ChannelResult<{ code: string; expiresAt: string; actor: string }> {
   const check = isApprover(input.stateRoot, input.identity, input.actor);
   if (check === 'roster-missing') {
-    return { ok: false, reason: 'channel-roster-missing', detail: 'add an owner first' };
+    return { ok: false, reason: 'channel-roster-missing', detail: 'add an owner first: run bots channel roster add <name> --role owner' };
   }
   if (check === 'not-approver') {
     return { ok: false, reason: 'answer-not-approver', detail: input.actor ?? 'unknown' };

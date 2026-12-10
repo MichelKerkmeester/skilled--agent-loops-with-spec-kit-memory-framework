@@ -1749,8 +1749,9 @@ describe('IO-05 skilled tree resolution', () => {
     const world = installWorld({ checkoutRoot });
     const result = installSchedule(world.input('digest'));
     expect(result).toMatchObject({ ok: false, reason: 'runner-unresolved' });
-    expect(!result.ok && result.detail).toContain(join(checkoutRoot, '.skilled', 'bin', 'bots.cjs'));
-    expect(!result.ok && result.detail).toContain('--repo <checkout>');
+    expect(!result.ok && result.detail).toBe(
+      `${join(checkoutRoot, '.skilled', 'bin', 'bots.cjs')} is missing; install Skilled in that checkout or link its .skilled folder, then run this again`,
+    );
   });
 });
 

@@ -1,7 +1,7 @@
 ---
 title: "Skilled Bots Install Guide"
 description: "Install the skilled bots runtime, prove it with a first bot, then add the terminal screen, schedules and messaging clients, with a check after every step."
-version: 1.1.15.0
+version: 1.1.16.0
 ---
 
 # Skilled Bots Install Guide
@@ -294,7 +294,7 @@ The first line is the executor's own notice that the child's output was logged a
 
 A run by hand skips the approval check and records an approval for the definition as it stands, stamped `manual-run`, so an unattended run may use that definition afterwards. An unattended run with no approval recorded is refused `definition-unapproved`. Its line names the three ways to record one.
 
-You need `bots/config.json` in two cases. The first is an identity that neither `GITHUB_REPOSITORY` nor the origin remote can give. The run prints `bots: digest refused before dispatch (identity-unknown): identity-unknown` and exits 4, and the checker's `FAIL: identity-missing` line names the field to set. The second is a `BOT.md` with no `isolation` and no `defaultIsolation` in the config, which a run refuses as `posture-refused` with `isolation-undeclared` in its line. Section 5 covers the file.
+You need `bots/config.json` in two cases. The first is an identity that neither `GITHUB_REPOSITORY` nor the origin remote can give. The run prints `bots: identity-unknown: this repository has no identity; set "identity": "owner/name" in bots/config.json, or add an origin remote` and exits 4, and the checker's `FAIL: identity-missing` line names the field to set. The second is a `BOT.md` with no `isolation` and no `defaultIsolation` in the config, which a run refuses as `posture-refused` with `isolation-undeclared` in its line. Section 5 covers the file.
 
 **Check:** the line ends `completed` and the command exits 0. A line reading `failed: <reason> (class <class>)` exits 1, or 3 when the recursion guard stopped the run. A line reading `refused before dispatch` names the cause and exits 4. Section 8 lists each refusal with its fix.
 
@@ -712,6 +712,7 @@ Each row names the line you see, what produced it and the one thing that clears 
 | `FAIL: <id>: <message>` | The definition checker prints one `PASS`, `FAIL`, `WARN` or `INFO` line per finding and exits 0 when every hard invariant passes, 1 on any failure and 2 when the audit cannot finish. The hard ids include `definition.missing-id`, `duplicate-id`, `definition.empty-body`, `runtime-kind-unknown`, `budget.timeoutSeconds-out-of-bounds`, `cron-reboot`, `identity-missing`, `config.identity-invalid`, `isolation-undeclared`, `worktree-shared-paths-unresolved`, `delivery-channel-unknown`, `reserved-id`, `executor-kind-native`, `posture-unhonorable`, `apps-unknown-server`, `routine-floor-15-minutes`, `skills-unknown`, `skills-too-large`, `skills-over-budget` and the `workflow.*` family | Fix what the id names. Exit 2 means the audit could not finish, so read the message for the path it could not read |
 | `bots: interpreter-unresolved` | The node binary the install would pin is not an executable file, so a scheduled fire could not start. The interpreter is the node running the CLI, and no flag names another one | Run the CLI with a node binary that is an executable file |
 | `bots: skilled-tree-refused` | The `--skilled-tree` path holds no Skilled tree, or it is a linked worktree | Pass `--skilled-tree <path>` naming the primary checkout, or set `"skilledTree"` in `bots/config.json` so every call resolves it |
+| `bots: runner-unresolved: <path> is missing; install Skilled in that checkout or link its .skilled folder, then run this again` | The checkout named by `--repo` has no `.skilled/bin/bots.cjs`, so no job can run there | Install Skilled in that checkout or link its `.skilled` folder, then run the command again |
 
 ---
 

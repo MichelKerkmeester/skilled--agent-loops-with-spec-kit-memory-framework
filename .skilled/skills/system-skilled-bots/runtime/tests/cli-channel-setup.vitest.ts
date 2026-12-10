@@ -461,7 +461,7 @@ describe('CS-01 consent accepts only a typed yes', () => {
 
     // The tool step comes first for signal, so a no there stops the run before any other step.
     expect(run.code).toBe(5);
-    expect(run.stderr).toContain('bots: setup-waiting: tool:signal-cli: setup-waiting');
+    expect(run.stderr).toContain('Type yes to run them: bots: nothing changed\nbots: setup-waiting: tool:signal-cli: setup-waiting');
     expect(lines(run.stdout)).toContain('  brew install signal-cli');
     expect(run.stderr).toContain('Type yes to run them: ');
     expect(existsSync(marker)).toBe(false);
