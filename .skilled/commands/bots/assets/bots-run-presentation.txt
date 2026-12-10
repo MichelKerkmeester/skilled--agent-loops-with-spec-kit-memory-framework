@@ -100,6 +100,17 @@ STATUS=OK
 STATUS=FAIL ERROR="[named cause]"
 ```
 
+### Cancelled
+
+```text
+/bots:run cancelled
+- Verb: {verb}
+- Bot, item or run: {bot_id}{item_id}{run_id}
+- Written: nothing, because the verb never ran
+
+STATUS=CANCELLED
+```
+
 ## 4. NEXT-STEP SUGGESTIONS
 
 | Condition | Suggested Command | Reason |

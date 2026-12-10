@@ -31,7 +31,7 @@ Reply with the missing value, or "go" to proceed.
 
 ```text
 /bots:status needs a valid input: [field].
-Usage: /bots:status [status|inbox] [--json] [--all] | [activity|routines] [--json] [--repo <path>] [:auto|:confirm]
+Usage: /bots:status [status|inbox] [--json] [--all] | [activity|routines] [--json] [--explain <bot>] [--repo <path>] [:auto|:confirm]
 
 STATUS=FAIL ERROR="Invalid input: [field]"
 ```
@@ -69,6 +69,17 @@ STATUS=OK
 - Output: [the CLI output, quoted]
 
 STATUS=FAIL ERROR="[named cause]"
+```
+
+### Cancelled
+
+```text
+/bots:status cancelled
+- View: {view}
+- Flags: [as resolved]
+- Read: nothing, because the read never ran
+
+STATUS=CANCELLED
 ```
 
 ## 4. NEXT-STEP SUGGESTIONS
