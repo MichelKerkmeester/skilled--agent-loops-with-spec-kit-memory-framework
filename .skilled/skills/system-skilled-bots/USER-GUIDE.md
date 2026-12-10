@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.72.0
+version: 1.2.73.0
 ---
 
 # Skilled Bots User Guide
@@ -1476,7 +1476,7 @@ You get a screen that reads on a terminal without colour, without Unicode glyphs
 bots ui --ascii
 ```
 
-`*` is `working`, `+` is `done`, `x` is `failed`, `!` is `needs_you`, `-` is `stopped`, `o` is `scheduled`, `r` is `recurring`, `?` is `unknown`, `>` is the focus mark and `-` is the rule. A last pass over the frame replaces whatever is left, so a `·` separator draws ` - ` and the pane rules, the command menu and the overlay borders draw `+`, `-` and `|`. A symbol with no fallback of its own draws `?`. No path that draws can leave a byte at or above 0x80 on the screen.
+`*` is `working`, `+` is `done`, `x` is `failed`, `!` is `needs_you`, `-` is `stopped`, `o` is `scheduled`, `r` is `recurring`, `?` is `unknown`, `>` is the focus mark and `-` is the rule. A last pass over the frame replaces whatever is left, so a `·` separator draws ` - ` and the pane rules, the command menu and the overlay borders draw `+`, `-` and `|`. A symbol with no fallback of its own draws `?`. No path that draws can leave a byte at or above 0x80 on the screen. That pass reads your own non-ASCII text as well, so a draft or a reply holding an accent or an emoji draws `?` in its place, while `--mono` keeps every glyph and drops only the colour, which is the switch to reach for when the words you type leave ASCII.
 
 `--mono` draws the screen without colour, and the binary also draws mono when `NO_COLOR` is set to a value that is not empty or when `TERM` is `dumb`. `bots ui` passes `--mono` only when `NO_COLOR` is a value that is not empty, and the binary reads both variables itself, so a direct run draws mono too. In Mono all thirteen colours reset. The frame keeps the same glyphs and the same labels, so a Mono frame reads the same as a System one.
 
@@ -2176,7 +2176,7 @@ A request that arrives while the bot is held by an open question is quarantined 
 
 `bots drain` exits 1 when requests remain for the next pass, and prints `bots: <n> request(s) remain in the watched folder for the next pass`. Install the drain job from section 5.5 so a request from CI runs without you.
 
-For a commit instead of an event id, set `"gitHookTrigger": true` in `bots/config.json` and change the trigger line to `trigger: {kind: git-hook}`. The post-commit hook runs the same enqueue on every commit once `bash .skilled/scripts/install-git-hooks.sh` installs it from the repository root. The hook prints nothing, so the `bots: triage enqueued <request-id>` line below comes from the command you type. The bots leg stays off until the config key is true.
+For a commit instead of an event id, set `"gitHookTrigger": true` in `bots/config.json` and change the trigger line to `trigger: {kind: git-hook}`. The post-commit hook runs the same enqueue on every commit once `bash .skilled/scripts/install-git-hooks.sh` installs it from the repository root. The hook prints one `bots:` line on stderr when the CLI refuses the enqueue, and the commit still succeeds. The `bots: triage enqueued <request-id>` line below comes from the command you type, not from the hook. Set `SYSTEM_BOTS_ENQUEUE_DISABLED=1` in the environment to switch the leg off. The bots leg stays off until the config key is true.
 
 ```bash
 bots run triage
@@ -2782,6 +2782,8 @@ Every row below is a line the CLI prints or an exit code it returns. Find your l
 | `<request-id> quarantined: <reason>` | the drain set one request aside instead of running it. The reason is `held-needs-you`, `target-mismatch`, `claim-orphaned`, `malformed-request`, `retry-bound`, `wait-bound`, `result-event-unrecorded`, `decision-marker-empty`, `postcheck-failed`, `stopped-by-operator` or the cause a run was refused for, apart from `lease-held` and `awaiting-resume-hold`, which make the request wait instead. A `wait-bound` request waited 6 hours for a bot that stayed busy | read the reason, then fix the request or the bot |
 | `bots: read failed: <what>` | a read behind a listing failed, so the list is not the whole truth. The shapes are `bots: read failed: <id> BOT.md: <reason>`, `bots: read failed: routine state <id>`, `bots: read failed: the needs-you folder (<code>); open items may be hidden` and `bots: read failed: item <id>` | check the file or folder the line names |
 | `bots: EAGAIN: resource temporarily unavailable, read` | the secret prompt read a terminal that had nothing to give at that instant, and the read failed instead of waiting, so nothing was stored | pipe the value instead: `printf '%s\n' "$VALUE" \| bots secret set <name>` |
+
+A quarantined request leaves one line, `<request-id> quarantined: <reason>`. The request moves to `requests/quarantine/` under the identity's state folder, and a `.reason.json` file beside it records the reason and any detail. Read the reason, then fix the cause it names, which is the request or the bot. Then answer the item again with `bots answer <item-id> <text>`. Because the earlier resume sits in quarantine, the answer queues a fresh resume, which `bots drain` runs. To find the seen marker for one request, run `grep -l <request id>` over the `requests/seen/` folder of the identity, because each marker records its request id.
 
 ---
 

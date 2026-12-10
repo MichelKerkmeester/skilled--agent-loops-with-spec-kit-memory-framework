@@ -30,14 +30,18 @@ upstream_assets:
 
 inputs:
   execution_mode: "INTERACTIVE"
-  verb: "Required. run (the default when the first token is a bot id), enqueue, drain, answer, chat, channel, remember or skill propose."
-  bot_id: "Required for run, enqueue and chat."
+  verb: "Required. run (the default when the first token is a bot id), enqueue, drain, answer, chat, channel, remember, skill propose, grants list, grants revoke, workflow approve or stop."
+  bot_id: "Required for run, enqueue, chat and stop."
   item_id: "Required for answer, read from bots inbox."
   answer_text: "Required for answer."
+  scope: "Optional for answer, passed as --scope <once|deny|always>. Records the answer's scope on the item's grant in the same write as the answer. The CLI validates the value, so this route passes it through as given."
+  expires: "Optional for answer, passed as --expires <hours>. Sets how long a standing grant lasts, 1 to 24 whole hours, and takes --scope always only. Pass it only when the operator gives it."
+  grant_id: "Required for grants revoke, the live grant id in the form <bot>.<kind>, read from bots grants list."
+  workflow_id: "Required for workflow approve, the workflow id that bots workflow check prints."
   source: "Required for enqueue. The event source name, passed as --source <name>."
   key: "Required for enqueue. The dedupe key, passed as --key <key>. This route always passes --key; to dedupe on a source event id, give the key as <source>:<event-id>, which is the key --event-id would derive."
   message: "Required for chat, passed as --message <text>. A value of - reads the text from stdin."
-  channel_args: "Required for channel. The subverb and its operands, passed after channel: setup, link, unlink, roster, list, send, drain or listen. channel setup asks a typed yes before each install, so without a terminal run it with --check, which only reports."
+  channel_args: "Required for channel. The subverb and its operands, passed after channel: setup, link, unlink, roster, list, send or drain. channel setup asks a typed yes before each install, so without a terminal run it with --check, which only reports."
   fact: "Required for remember. The fact to add, passed as the first argument."
   run_id: "Required for skill propose. The finished run id, passed after propose."
   as: "Optional for run, passed as --as <name>. Records who started the run as the run record's actor. Without it the run records the OS user."
@@ -47,6 +51,8 @@ execution:
   steps:
     - "Check that .skilled/bin/bots.cjs exists. If it is missing, report its path and stop with STATUS=FAIL."
     - "Load .skilled/skills/system-skilled-bots/skilled-bot-execution/SKILL.md and follow its workflow."
+    - "When the request names a chat or remember form this route does not model, stop with STATUS=FAIL before the checkpoint and name the CLI form to run: node .skilled/bin/bots.cjs chat <bot-id> --list, node .skilled/bin/bots.cjs chat <bot-id> --search <text>, node .skilled/bin/bots.cjs chat <bot-id> --transcript, node .skilled/bin/bots.cjs chat <bot-id> --reset, node .skilled/bin/bots.cjs chat <bot-id> --delete, node .skilled/bin/bots.cjs chat <bot-id> --prune --older-than <days>, node .skilled/bin/bots.cjs chat <bot-id> --rename <title>, node .skilled/bin/bots.cjs remember --list or node .skilled/bin/bots.cjs remember --forget <entry-id>. This route sends one message and adds one fact, so a list, a search, a transcript, a reset, a delete, a prune, a rename and a forget are the operator's own calls."
+    - "When the verb is channel and its subverb is listen, stop with STATUS=FAIL before the checkpoint and name /bots:schedule install listen:<channel>, because that job runs the listener and this route only manages the link, the roster and the send."
     - checkpoint:
         id: verb_resolved
         when: "After the verb and its arguments are resolved and before the verb runs"
@@ -61,13 +67,17 @@ execution:
     - "When the verb is run, run node .skilled/bin/bots.cjs run {bot_id} --repo \"{repo}\", and add --as {as} when as is given."
     - "When the verb is enqueue, run node .skilled/bin/bots.cjs enqueue {bot_id} --source {source} --key {key} --repo \"{repo}\"."
     - "When the verb is drain, run node .skilled/bin/bots.cjs drain --repo \"{repo}\"."
-    - "When the verb is answer, run node .skilled/bin/bots.cjs answer {item_id} '{answer_text}' --repo \"{repo}\"."
+    - "When the verb is answer, run node .skilled/bin/bots.cjs answer {item_id} '{answer_text}' --repo \"{repo}\" [--scope {scope}] [--expires {expires}], adding both when given, since the CLI validates the values."
     - "When the verb is chat, run node .skilled/bin/bots.cjs chat {bot_id} --message '{message}' --repo \"{repo}\"."
     - "When the verb is channel, run node .skilled/bin/bots.cjs channel {channel_args} --repo \"{repo}\"."
     - "When the verb is remember, run node .skilled/bin/bots.cjs remember '{fact}' --repo \"{repo}\"."
     - "When the verb is skill propose, run node .skilled/bin/bots.cjs skill propose {run_id} --repo \"{repo}\"."
+    - "When the verb is grants list, run node .skilled/bin/bots.cjs grants list --repo \"{repo}\"."
+    - "When the verb is grants revoke, run node .skilled/bin/bots.cjs grants revoke {grant_id} --repo \"{repo}\"."
+    - "When the verb is workflow approve, run node .skilled/bin/bots.cjs workflow approve {workflow_id} --repo \"{repo}\"."
+    - "When the verb is stop, run node .skilled/bin/bots.cjs stop {bot_id} --repo \"{repo}\"."
     - "Read the exit code against .skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md: 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision, 6 a chat message saved and waiting for a free bot."
-    - "Exit 0 ends with STATUS=OK. Exit 5 ends with STATUS=OK and names the parked needs-you item, because the run waits on the operator. Exit 6 ends with STATUS=OK and says the message waits for the bot, because the line was saved and queued. Exit 1, 2, 3 or 4 ends with STATUS=FAIL quoting the CLI output."
+    - "Exit 0 ends with STATUS=OK. Exit 5 ends with STATUS=OK and names the parked needs-you item, because the run waits on the operator. Exit 6 ends with STATUS=OK and says the message waits for the bot, because the line was saved and queued. Exit 1, 2, 3 or 4 ends with STATUS=FAIL quoting the CLI output. The exception is a drain that exits 1 because requests remain for the next pass: that run ends with STATUS=OK and quotes the remain line from the CLI output, stdout and stderr together, because the queue is healthy and the next pass has work."
 
 output: |
   STATUS=OK when the workflow ends as its steps say. Render the success template from the presentation contract.

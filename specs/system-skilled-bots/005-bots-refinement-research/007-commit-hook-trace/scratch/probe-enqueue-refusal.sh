@@ -26,7 +26,9 @@ git -C "$W/repo" -c core.hooksPath=/dev/null -c user.email=probe@example.invalid
 git -C "$W/repo" config --local skilled.trustRepoHooks true
 
 export HOME="$W/home" XDG_STATE_HOME="$W/state" GIT_CONFIG_NOSYSTEM=1
-unset SKILLED_BOT_RUN_ID SYSTEM_BOTS_ENQUEUE_DISABLED
+# A dispatched session's child marker makes the CLI refuse the write before it reads the
+# identity, which would hide the refusal this probe measures, so it is cleared here.
+unset AI_SESSION_CHILD SKILLED_BOT_RUN_ID SYSTEM_BOTS_ENQUEUE_DISABLED
 
 # 1. The CLI on its own: its exit status and the one line it prints on stderr.
 node "$W/repo/.skilled/bin/bots.cjs" enqueue --git-commit "$(git -C "$W/repo" rev-parse HEAD)" \

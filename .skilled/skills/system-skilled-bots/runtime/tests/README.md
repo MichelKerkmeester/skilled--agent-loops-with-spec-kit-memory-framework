@@ -197,6 +197,12 @@ tests/
 | `chain.vitest.ts` | WF-10. The step after one completes queued exactly once, even before the finished step leaves the claimed folder, a step waiting for every step it needs, two workflows one run starts kept apart, and nothing queued once the workflow file drifted or no workflow is approved. The approval owner-only and hashed from the bytes it parsed, the chain lock waited on then taken over, and a ninth step, a second queueing of one step, a chain start from chat or a resume, a continuation after a failed step and a progress file that is torn or names another chain all refused. `bots enqueue` and `bots drain` are refused with exit 2 inside a bot run. The workflow and step recorded on the run the chain queued. |
 | `cli-ui.vitest.ts` | `bots ui` handing the screen binary the resolved repo and the Skilled tree, passing its exit code through, `--mono` under `NO_COLOR`, `--ascii`, the `ui-unavailable`, `ui-not-built` and `ui-contract-mismatch` refusals and the unknown-option exit. |
 
+### Command Assets
+
+| File | Responsibility |
+|---|---|
+| `command-assets.vitest.ts` | Every CLI call a `/bots:*` workflow asset names, parsed by the exported `parseArgs` so an unknown verb, option or extra argument fails. The reverse direction holds every option of an owned verb to a step that names it or a waiver with its reason, a stale waiver fails, and every CLI verb is either owned by a route or recorded as CLI or screen only. |
+
 ### Suite Shape
 
 | File | Responsibility |

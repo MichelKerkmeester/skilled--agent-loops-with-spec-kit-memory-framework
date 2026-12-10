@@ -312,7 +312,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 **80x24**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ Loading activity…  bots activity --json                                    │
  │                                                                            │
@@ -341,7 +341,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 **120x40**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
       │ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
    H ●│ │ Loading activity…  bots activity --json                                                                     │
    D ●│ │                                                                                                             │
@@ -464,7 +464,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 **80x24**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 2m ago
  ╭─ Activity · stale 2m ──────────────────────────────────────────────────────╮
  │ Needs you 2                                                                │
  │ ❯ ● hello                                                           2m ago │
@@ -493,7 +493,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 **120x40**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 2m ago
       │ ╭─ Activity · stale 2m ───────────────────────────────╮ ╭─ hello · 1 needs you ───────────────────────────────╮
   [H]●│ │ Needs you 2                                         │ │ Ship the release?                                   │
    D ●│ │ ❯ ● hello                                    2m ago │ │ Wants your approval · Alt+2 → inbox                 │
@@ -540,7 +540,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 **80x24**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ No rows yet. The last read failed.                                         │
  │ bots: activity --json exited 1: index locked                               │
@@ -569,7 +569,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 **120x40**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
       │ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
    H ●│ │ No rows yet. The last read failed.                                                                          │
    D ●│ │ bots: activity --json exited 1: index locked                                                                │
@@ -616,7 +616,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 **80x24**
 
 ```text
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ Loading inbox…  bots inbox --json                                          │
  │                                                                            │
@@ -645,7 +645,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 **120x40**
 
 ```text
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                          read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
       │ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
    H  │ │ Loading inbox…  bots inbox --json                                                                           │
    N ✗│ │                                                                                                             │
@@ -768,7 +768,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 **80x24**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 2m ago
  ╭─ Inbox · stale 2m ─────────────────────────────────────────────────────────╮
  │ Permission needed 1                                                        │
  │ ❯ ● Ship the release?                                               2m ago │
@@ -797,7 +797,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 **120x40**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 2m ago
       │ ╭─ Inbox · stale 2m ──────────────────────────────────╮ ╭─ hello · Wants your approval ───────────────────────╮
   [H]●│ │ Permission needed 1                                 │ │ Ship the release?                                   │
    D ●│ │ ❯ ● Ship the release?                        2m ago │ │                                                     │
@@ -844,7 +844,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 **80x24**
 
 ```text
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ No rows yet. The last read failed.                                         │
  │ bots: inbox --json exited 1: index locked                                  │
@@ -873,7 +873,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 **120x40**
 
 ```text
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                          read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
       │ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
    H  │ │ No rows yet. The last read failed.                                                                          │
    N ✗│ │ bots: inbox --json exited 1: index locked                                                                   │
@@ -920,7 +920,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 **80x24**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ Loading routines…  bots routines --json                                    │
  │                                                                            │
@@ -949,7 +949,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 **120x40**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
       │ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
    H ●│ │ Loading routines…  bots routines --json                                                                     │
    D ●│ │                                                                                                             │
@@ -1072,7 +1072,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 **80x24**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 2m ago
  ╭─ Routines · stale 2m ──────────────────────────────────────────────────────╮
  │ ❯ ✓ digest                                                        every 6h │
  │     tell · until the digest is sent                                        │
@@ -1101,7 +1101,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 **120x40**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 2m ago
       │ ╭─ Routines · stale 2m ───────────────────────────────╮ ╭─ digest · every 6h ─────────────────────────────────╮
    H ●│ │ ❯ ✓ digest                                 every 6h │ │ the morning digest                                  │
   [D]●│ │     tell · until the digest is sent                 │ │                                                     │
@@ -1148,7 +1148,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 **80x24**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ No rows yet. The last read failed.                                         │
  │ bots: routines --json exited 1: index locked                               │
@@ -1177,7 +1177,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 **120x40**
 
 ```text
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
       │ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
    H ●│ │ No rows yet. The last read failed.                                                                          │
    D ●│ │ bots: routines --json exited 1: index locked                                                                │

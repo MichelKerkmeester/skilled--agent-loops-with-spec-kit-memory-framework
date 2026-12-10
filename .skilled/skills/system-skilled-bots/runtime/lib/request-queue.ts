@@ -377,6 +377,39 @@ export function pruneSeenMarkers(
   return { ok: true, value: { removed, kept } };
 }
 
+/**
+ * The finished requests a done folder holds past its newest `keep`, so a
+ * retention pass can remove them. The order is each request's `enqueuedAt`,
+ * oldest first, with the file name as the tie break, because a request id is
+ * a hash and file names carry no order of their own. A file that cannot be
+ * read or parsed is never listed, since deleting data that did not read is
+ * unsafe, and a `keep` that is not a positive whole number lists nothing
+ * instead of every file. Nothing is deleted here.
+ *
+ * @param folders - One identity's queue folders.
+ * @param keep - How many of the newest done files to keep.
+ * @returns The file names to remove, oldest first.
+ */
+export function doneRequestsPastBound(folders: QueueFolders, keep: number): string[] {
+  if (!Number.isInteger(keep) || keep <= 0) return [];
+  const stamped: Array<{ name: string; at: string }> = [];
+  for (const name of listFolder(folders.done)) {
+    let at: string;
+    try {
+      const parsed: unknown = JSON.parse(readFileSync(join(folders.done, name), 'utf8'));
+      if (typeof parsed !== 'object' || parsed === null) continue;
+      const raw = parsed as { enqueuedAt?: unknown };
+      if (typeof raw.enqueuedAt !== 'string' || Number.isNaN(Date.parse(raw.enqueuedAt))) continue;
+      at = new Date(raw.enqueuedAt).toISOString();
+    } catch {
+      continue;
+    }
+    stamped.push({ name, at });
+  }
+  stamped.sort((left, right) => (left.at === right.at ? (left.name < right.name ? -1 : left.name > right.name ? 1 : 0) : left.at < right.at ? -1 : 1));
+  return stamped.slice(0, Math.max(0, stamped.length - keep)).map((entry) => entry.name);
+}
+
 // ───────────────────────────────────────────────────────────────────
 // 5. CLAIM, FINISH, RETRY & QUARANTINE
 // ───────────────────────────────────────────────────────────────────
@@ -700,6 +733,38 @@ export function quarantineRequest(
 /** Whether one more failure of a request has reached the retry bound. */
 export function atRetryBound(request: Pick<QueuedRequest, 'attempts'>): boolean {
   return request.attempts + 1 >= RETRY_BOUND;
+}
+
+/**
+ * Whether a request sits in `quarantine/`, so a producer can tell a request
+ * that never ran from one still waiting its turn. Only the request file
+ * counts, never a reason file beside it.
+ */
+export function requestQuarantined(folders: QueueFolders, requestId: string): boolean {
+  return listFolder(folders.quarantine).includes(`${requestId}.json`);
+}
+
+/**
+ * Whether a quarantined request is one a producer should queue again: it sits
+ * in `quarantine/` and no copy of it waits, is claimed or has finished. A
+ * quarantined file is never removed, so the folder alone cannot say whether a
+ * replacement was already sent. A request whose id is in one of the live
+ * folders has been sent again or has run, so a second send would run it twice.
+ */
+export function requestAwaitingRequeue(folders: QueueFolders, requestId: string): boolean {
+  if (!requestQuarantined(folders, requestId)) return false;
+  const name = `${requestId}.json`;
+  const live = listFolder(folders.inbox).includes(name) || listFolder(folders.claimed).includes(name) || listFolder(folders.done).includes(name);
+  return !live;
+}
+
+/**
+ * Remove the seen marker one request's workflow and idempotency key wrote, so
+ * a request queued a second time under the same key is not refused as a
+ * duplicate. A marker that is already gone is not an error.
+ */
+export function forgetSeenMarker(folders: QueueFolders, workflowId: string, idempotencyKey: string): void {
+  rmSync(join(folders.seen, eventDigest(workflowId, idempotencyKey)), { force: true });
 }
 
 /** Read every reason file in quarantine, for a status reader or a test. */

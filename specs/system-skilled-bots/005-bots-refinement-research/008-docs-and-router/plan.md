@@ -116,6 +116,10 @@ The old anchors now sit on other code. `bots.cjs:2397` is a doc comment above `s
 | `runSetupVerb` calls it before its own parse | `bots.cjs:2460` | `bots.cjs:2565` | The call sits before the parse at 2567 |
 
 After the change, line 82 carries 17 distinct anchors: 2197, 2497, 2502, 2511, 2565, 3873, 3879, 3885, 3891, 3896, 3909, 3911, 3913, 3914, 3915, 3922 and 3976. The current `bots.cjs` lines for each one appear in the Measured Behavior block of `spec.md`.
+
+#### Anchor shift recorded at build time
+
+The table above was read on the planning tree. When build phase 008 ran, `bots.cjs` had moved by two lines: an uncommitted screen change added two lines inside `sendMessage` above line 2197, so every anchor below that point shifted by two and every anchor above it stayed put. Each edit was re-found by its content, as T001 asks. The numbers in the "New anchors" column are therefore the planning snapshot, and the shipped numbers are the snapshot plus 2: 2199, 2499, 2504, 2513, 2567, 3875, 3881, 3887, 3893, 3898, 3911, 3913, 3915, 3916, 3917, 3924 and 3978. Each shipped number was read back on the build tree and holds the code its sentence names.
 <!-- /ANCHOR:architecture -->
 
 ---

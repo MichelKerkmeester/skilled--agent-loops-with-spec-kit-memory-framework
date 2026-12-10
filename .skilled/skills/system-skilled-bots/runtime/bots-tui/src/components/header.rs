@@ -16,6 +16,7 @@ use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
 use crate::components::tab_bar;
+use crate::ids::Tab;
 use crate::model::parse_utc;
 use crate::state::{bot_count, State};
 use crate::style::look::{Look, Tier};
@@ -184,15 +185,18 @@ pub fn waiting_elsewhere(state: &State) -> u64 {
     })
 }
 
-/// How old the newest read is, which the tab strip carries at its right end so the status bar
-/// keeps its room for news. A screen that has read nothing yet says nothing there.
+/// How old the shown tab's own last good read is, which the tab strip carries at its right end so
+/// the status bar keeps its room for news. A tab that has never read says nothing there, because
+/// another surface's read says nothing about this one.
 fn read_label(state: &State) -> String {
-    let newest = [state.activity.last_ok_at, state.status.last_ok_at]
-        .into_iter()
-        .flatten()
-        .max();
-    match newest {
-        Some(at) => format!("read {}", crate::text::age::age_label(state.now, at)),
+    let read = match state.active_tab {
+        Tab::Activity => state.activity.last_ok_at,
+        Tab::Inbox => state.inbox.last_ok_at,
+        Tab::Routines => state.routines.last_ok_at,
+        Tab::Chat => state.chat.last_ok_at,
+    };
+    match read {
+        Some(at) => format!("read {}", age_label(state.now, at)),
         None => String::new(),
     }
 }
@@ -274,8 +278,8 @@ mod tests {
     use crate::model::{InboxItem, ItemState, ListenerRow, StatusPayload, StatusRow};
     use crate::state::Remote;
 
-    /// A state on one tab with four bots behind a landed status read and two open inbox items,
-    /// which is the frame the mockups count.
+    /// A state on one tab with four bots behind a landed status read, one read per surface and two
+    /// open inbox items, which is the frame the mockups count.
     fn mockup(active: Tab) -> State {
         State {
             active_tab: active,
@@ -293,6 +297,18 @@ mod tests {
                 last_ok_at: parse_utc("2026-11-25T21:13:52.000Z"),
                 ..Remote::default()
             },
+            activity: Remote {
+                last_ok_at: parse_utc("2026-11-25T21:13:52.000Z"),
+                ..Remote::default()
+            },
+            routines: Remote {
+                last_ok_at: parse_utc("2026-11-25T21:13:52.000Z"),
+                ..Remote::default()
+            },
+            chat: Remote {
+                last_ok_at: parse_utc("2026-11-25T21:13:52.000Z"),
+                ..Remote::default()
+            },
             inbox: Remote {
                 rows: (0..2)
                     .map(|index| InboxItem {
@@ -301,6 +317,7 @@ mod tests {
                         ..InboxItem::default()
                     })
                     .collect(),
+                last_ok_at: parse_utc("2026-11-25T21:13:52.000Z"),
                 ..Remote::default()
             },
             now: parse_utc("2026-11-25T21:14:04.000Z").unwrap(),
@@ -461,7 +478,7 @@ mod tests {
         );
 
         let mut unread = mockup(Tab::Activity);
-        unread.status.last_ok_at = None;
+        unread.activity.last_ok_at = None;
         assert_eq!(right_text(&unread).0, "");
 
         let mut stale = mockup(Tab::Activity);
@@ -498,5 +515,23 @@ mod tests {
 
         state.status.rows.rows.clear();
         assert_eq!(bot_label(&state), "0 bots");
+    }
+
+    /// The label names the shown tab's own last good read, so a read of another surface that
+    /// landed a moment ago never passes for this one, and a tab that never read says nothing.
+    #[test]
+    fn the_label_reads_the_shown_tabs_own_read() {
+        let now = parse_utc("2026-11-25T21:14:04.000Z").expect("the instant parses");
+        let mut state = State {
+            now,
+            active_tab: Tab::Activity,
+            ..State::default()
+        };
+        state.activity.last_ok_at = Some(now - 12_000);
+        state.status.last_ok_at = Some(now);
+        assert_eq!(read_label(&state), "read 12s ago");
+
+        state.active_tab = Tab::Chat;
+        assert_eq!(read_label(&state), "");
     }
 }

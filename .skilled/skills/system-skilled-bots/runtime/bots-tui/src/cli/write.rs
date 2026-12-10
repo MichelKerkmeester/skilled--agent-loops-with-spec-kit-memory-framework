@@ -377,6 +377,10 @@ pub fn chat_send_in(
     )
 }
 
+/// The notice a parked send draws. The line waits on another run until the operator answers it,
+/// so the sentence names the key that reaches the waiting item rather than the CLI's own command.
+const WAITING_SENTENCE: &str = "This run waits on you: Alt+N opens the next waiting item.";
+
 /// Runs one chat send as `chat_send_in` does, watching it while it runs.
 ///
 /// The wait polls, so each new step the send's progress lines name reaches `on_step` while the
@@ -453,7 +457,13 @@ pub fn chat_send_watched(
         }),
         // A send that exits 6 saved its line and queued it behind a bot busy with another run, so
         // the CLI's own sentence is the notice the row draws and the exit line is never composed.
-        0 | 5 | 6 => Ok(ChatOk { code, warning: cli }),
+        // A send that exits 5 is parked behind a run that waits on the operator, so the screen
+        // names the key that reaches that run rather than relaying a shell command.
+        0 | 6 => Ok(ChatOk { code, warning: cli }),
+        5 => Ok(ChatOk {
+            code,
+            warning: Some(WAITING_SENTENCE.to_string()),
+        }),
         // Any other code composes its exit line from the same line, so the executor chatter that
         // stands before the CLI's own never becomes the failure.
         _ => Ok(ChatOk {

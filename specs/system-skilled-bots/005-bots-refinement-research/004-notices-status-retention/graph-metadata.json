@@ -32,7 +32,7 @@
       "stays"
     ],
     "importance_tier": "normal",
-    "status": "planned",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -52,6 +52,7 @@
       ".skilled/skills/system-skilled-bots/runtime/tests/request-queue.vitest.ts",
       ".skilled/skills/system-skilled-bots/runtime/tests/status-index.vitest.ts",
       ".skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts",
+      "specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/payloads/status.json",
       ".skilled/bin/bots.cjs"
     ],
     "entities": [
@@ -164,6 +165,12 @@
         "source": "derived"
       },
       {
+        "name": "status.json",
+        "kind": "config",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/payloads/status.json",
+        "source": "derived"
+      },
+      {
         "name": "bots.cjs",
         "kind": "file",
         "path": ".skilled/bin/bots.cjs",
@@ -171,6 +178,12 @@
       },
       {
         "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Progress",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -186,23 +199,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Phase Context This",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Scope Boundary",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "A bot with an `onFailure` channel stays silent on that channel after its first failure, and the stop that switches the bot off is silent too",
     "created_at": "2026-12-10T10:53:58Z",
-    "last_save_at": "2026-12-10T12:11:34.531Z",
+    "last_save_at": "2026-12-10T14:25:46.181Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -211,13 +212,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:0ccb391d62a7f97b52f04269e43037162bf7f3bc9008f5290b36377b8630db1d",
+    "source_fingerprint": "sha256:0e16431bae9b0056d62a059702eae84cbab3aa520f1ed8489e7dbcaef588233a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "02ac322c6c56e54e42b43ed6f08ca46f23c08c452b0837fbdf5fea62d0650ab7",
+      "spec.md": "bebb25ee822f82ff012ceb5422e253f8b29e8638927580807a3bc00edf8b51e1",
       "plan.md": "54bde817cddba443826d06f855745d9007d9681347d8a918c0b2da7cef9fe5d1",
-      "tasks.md": "d801a303cf9d5f869cf4f1e074a8f98d575a570a20000d1b717e8dda05fea48d",
-      "implementation-summary.md": "443f5ba5d2c33c67452f312302f06be22dd2447c67bed385aef17a8bc2ced047"
+      "tasks.md": "f973cfde76fc8936c562b54bb3ca011b8e959e0185e70ac12e510734042e2275",
+      "implementation-summary.md": "83378f6ca3943b42fdece93dbfd8f5138b99e5cb299ea8e39d45b305fdf36e31"
     },
     "last_active_at": null
   }

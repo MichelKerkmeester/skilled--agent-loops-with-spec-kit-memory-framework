@@ -2334,6 +2334,27 @@ fn tx_17_alt_t_previews_each_theme_and_esc_restores() {
     );
 }
 
+/// `Alt+T` opens the theme list on the Inbox tab as it does on the other tabs, and the Inbox
+/// command menu lists the key so the list is reachable from the menu too.
+#[test]
+fn alt_t_opens_the_theme_list_on_inbox() {
+    let mut state = themed_state(Tab::Inbox);
+    let listed: Vec<&str> = bots_tui::state::palette_listed(&state)
+        .iter()
+        .map(|entry| entry.command.name())
+        .collect();
+    assert!(
+        listed.contains(&"Alt+T theme"),
+        "the Inbox menu does not list the theme key: {listed:?}"
+    );
+    assert_eq!(state.themes, None);
+    press(&mut state, ThemeKey::Alt('t'));
+    assert!(
+        state.themes.is_some(),
+        "Alt+T opened no theme list on Inbox"
+    );
+}
+
 /// A theme picked while a reply is on its way keeps the working line and the composer, and the
 /// list under `--ascii` marks its cursor with the ASCII stand-in.
 #[test]

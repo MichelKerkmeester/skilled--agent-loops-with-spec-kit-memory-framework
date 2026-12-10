@@ -20,7 +20,7 @@ contextType: "general"
 |-------|-------|
 | **Level** | 1 |
 | **Priority** | P1 |
-| **Status** | Planned |
+| **Status** | In Progress: five of six changes landed and their checks pass, T014 and T021 wait on a payload sample outside Files to Change |
 | **Created** | 2026-12-10 |
 | **Branch** | `worktrees/671-bots-refinement-research` |
 | **Parent Spec** | ../spec.md |

@@ -33,7 +33,7 @@
       "repository"
     ],
     "importance_tier": "normal",
-    "status": "planned",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -42,10 +42,11 @@
       ".skilled/skills/system-skilled-bots/runtime/tests/post-commit-leg.test.sh",
       ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
       ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
-      "specs/system-skilled-bots/005-bots-refinement-research/007-commit-hook-trace/scratch/probe-enqueue-refusal.sh",
-      ".skilled/bin/bots.cjs",
       ".skilled/skills/system-skilled-bots/feature-catalog/requests/commit-triggered-requests.md",
       ".skilled/scripts/git-hooks/README.md",
+      "specs/system-skilled-bots/005-bots-refinement-research/007-commit-hook-trace/scratch/probe-enqueue-refusal.sh",
+      "specs/system-skilled-bots/005-bots-refinement-research/007-commit-hook-trace/graph-metadata.json",
+      ".skilled/bin/bots.cjs",
       "scratch/probe-enqueue-refusal.sh",
       ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
       "specs/system-skilled-bots/005-bots-refinement-research/007-commit-hook-trace/implementation-summary.md"
@@ -94,18 +95,6 @@
         "source": "derived"
       },
       {
-        "name": "probe-enqueue-refusal.sh",
-        "kind": "script",
-        "path": "specs/system-skilled-bots/005-bots-refinement-research/007-commit-hook-trace/scratch/probe-enqueue-refusal.sh",
-        "source": "derived"
-      },
-      {
-        "name": "bots.cjs",
-        "kind": "file",
-        "path": ".skilled/bin/bots.cjs",
-        "source": "derived"
-      },
-      {
         "name": "commit-triggered-requests.md",
         "kind": "doc",
         "path": ".skilled/skills/system-skilled-bots/feature-catalog/requests/commit-triggered-requests.md",
@@ -115,6 +104,24 @@
         "name": "README.md",
         "kind": "doc",
         "path": ".skilled/scripts/git-hooks/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "probe-enqueue-refusal.sh",
+        "kind": "script",
+        "path": "specs/system-skilled-bots/005-bots-refinement-research/007-commit-hook-trace/scratch/probe-enqueue-refusal.sh",
+        "source": "derived"
+      },
+      {
+        "name": "graph-metadata.json",
+        "kind": "config",
+        "path": "specs/system-skilled-bots/005-bots-refinement-research/007-commit-hook-trace/graph-metadata.json",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
         "source": "derived"
       },
       {
@@ -188,17 +195,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Data Flow",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "In a repository that opts in to the bots git-hook trigger, `bots enqueue --git-commit` can refuse a commit, for example when the repository has no identity",
     "created_at": "2026-12-10T10:54:00Z",
-    "last_save_at": "2026-12-10T12:09:45.449Z",
+    "last_save_at": "2026-12-10T13:05:22.124Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,13 +208,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:e76e6657844cf48924ea9eebbf5b6bca4df4ee504b0c41beb4b16c03bb4709a8",
+    "source_fingerprint": "sha256:e156529ae014b57fe9e0e8219c206aecd2914ad8524969fe9fd7f5f4b7fe86a4",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "78182af3fe84f52aa6362fb9b976ccb36c35fccdba5ddf2a88b202fe0072a17f",
-      "plan.md": "8943f9764f7ce0e035f78612281f352deee4914d7ef202f45a04d3e4e601d046",
-      "tasks.md": "bc887517da8eb64d8c868bd580d218bf71b68988046f2cfae148e6d35f569d8f",
-      "implementation-summary.md": "278a9610f538b0750eecebbfa17b10078f0a483c8387643ff771885f94678d98"
+      "spec.md": "408a14429ae3d42ea1776506b881e6bc1c2c1a528039f86aef9604665e2d9df7",
+      "plan.md": "8619510804234dcefb89622ba1507ee5222bac02b234116ae0cf55f797c8b712",
+      "tasks.md": "2873051132342d088ebd764ee7b57fc43305bb2fa9e321baa7b3de7befb83b4c",
+      "implementation-summary.md": "b23ff49f42f0abd068850c825b487070a468a908bf15bcc0e8adb0ca1eed8f0b"
     },
     "last_active_at": null
   }

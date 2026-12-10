@@ -654,7 +654,10 @@ mod tests {
         let program = test_program(&dir.join("calls.log"), "chat-park");
         let outcome = chat_send(&program, &bot, "ship it").expect("exit 5 appended a reply");
         assert_eq!(outcome.code, 5);
-        assert_eq!(outcome.warning, None);
+        assert_eq!(
+            outcome.warning,
+            Some("This run waits on you: Alt+N opens the next waiting item.".to_string())
+        );
 
         let dir = test_dir("chat-send-routes-each-code-fail");
         let program = test_program(&dir.join("calls.log"), "chat-fail");

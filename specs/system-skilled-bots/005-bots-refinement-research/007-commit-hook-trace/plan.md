@@ -41,10 +41,10 @@ The post-commit hook runs `bots enqueue --git-commit` and discards its output. T
 - [x] Open questions in `spec.md` Section 7 answered by the operator
 
 ### Definition of Done
-- [ ] All acceptance criteria met (REQ-001 to REQ-007 in `spec.md`)
-- [ ] `bash .skilled/skills/system-skilled-bots/runtime/tests/post-commit-leg.test.sh` prints `post-commit-leg: 34 passed, 0 failed` and exits 0
-- [ ] `bash -n .skilled/scripts/git-hooks/post-commit` exits 0
-- [ ] Docs updated (spec, plan and tasks), and `validate.sh --strict` prints `RESULT: PASSED` for this packet
+- [x] All acceptance criteria met (REQ-001 to REQ-007 in `spec.md`)
+- [x] `bash .skilled/skills/system-skilled-bots/runtime/tests/post-commit-leg.test.sh` prints `post-commit-leg: 34 passed, 0 failed` and exits 0
+- [x] `bash -n .skilled/scripts/git-hooks/post-commit` exits 0
+- [x] Docs updated (spec, plan and tasks), and `validate.sh --strict` prints `RESULT: PASSED` for this packet
 <!-- /ANCHOR:quality-gates -->
 
 ---

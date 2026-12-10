@@ -20,7 +20,7 @@ contextType: "general"
 |-------|-------|
 | **Level** | 1 |
 | **Priority** | P1 |
-| **Status** | Planned |
+| **Status** | Complete |
 | **Created** | 2026-12-10 |
 | **Branch** | `worktrees/671-bots-refinement-research` |
 | **Parent Spec** | ../spec.md |
@@ -64,7 +64,15 @@ A saved line reports exit 6, the code the screen already draws as a waiting noti
 
 <!-- ANCHOR:measured-behavior -->
 ### Measured Behavior
-N/A: planning only, and nothing was run for this packet. The current exit codes come from reading `.skilled/bin/bots.cjs` lines 1567-1573, where both branches return exit 1. The baseline run of the cli-chat file is task T002 in `tasks.md`.
+Run in `.skilled/skills/system-skilled-bots/runtime`, before and after the edit:
+
+```
+$ npx vitest run --no-coverage tests/cli-chat.vitest.ts
+      Tests  23 passed (23)     # before
+      Tests  25 passed (25)     # after
+```
+
+Both runs had 0 failed and exit 0. The held-line case alone printed `Tests 1 passed | 24 skipped` and the quarantine cause case printed the same. The new exit code is measured, not read: the held-line case starts the CLI as its own process and asserts status 6.
 <!-- /ANCHOR:measured-behavior -->
 
 ---

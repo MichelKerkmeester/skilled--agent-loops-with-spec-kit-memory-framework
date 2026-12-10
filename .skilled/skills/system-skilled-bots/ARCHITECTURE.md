@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.100.0
+version: 1.0.101.0
 ---
 
 # Architecture: system-skilled-bots
@@ -79,7 +79,7 @@ One part lives outside the skill folder: the CLI at `.skilled/bin/bots.cjs`. The
 
 ### The CLI and its verbs
 
-The CLI has 25 verbs (`.skilled/bin/bots.cjs`, `VERB_SPECS`). `main` runs four bars, parses the arguments, hands the verbs that leave early to their own function, runs the child refusals, loads the runtime and dispatches (`.skilled/bin/bots.cjs:3690`). `bots ui`, `bots setup`, `bots workflow check`, `bots channel` and `bots intake` leave `main` before the refusals (`.skilled/bin/bots.cjs:3728`, `.skilled/bin/bots.cjs:3730`, `.skilled/bin/bots.cjs:3733`). The screen reads no bot state, and the channel group carries its own refusal (`.skilled/bin/bots.cjs:2397`, `.skilled/bin/bots.cjs:2406`). The setup, intake, workflow and grants bars are the four checks that run before the arguments are parsed (`.skilled/bin/bots.cjs:3692`, `.skilled/bin/bots.cjs:3698`, `.skilled/bin/bots.cjs:3704`, `.skilled/bin/bots.cjs:3710`). `setupBarRefusal` scans the words ahead of the parser and refuses every form of `bots setup` and `bots channel setup` inside a bot run, the check form and a malformed form included. `main` calls it first, and `runChannelVerb` and `runSetupVerb` call it again before their own parse (`.skilled/bin/bots.cjs:2092`, `.skilled/bin/bots.cjs:3692`, `.skilled/bin/bots.cjs:2397`, `.skilled/bin/bots.cjs:2460`).
+The CLI has 25 verbs (`.skilled/bin/bots.cjs`, `VERB_SPECS`). `main` runs four bars, parses the arguments, hands the verbs that leave early to their own function, runs the child refusals, loads the runtime and dispatches (`.skilled/bin/bots.cjs:3978`). `bots ui`, `bots setup`, `bots workflow check`, `bots channel` and `bots intake` leave `main` after the four bars and before the other child refusals (`.skilled/bin/bots.cjs:3911`, `.skilled/bin/bots.cjs:3913`, `.skilled/bin/bots.cjs:3915`, `.skilled/bin/bots.cjs:3916`, `.skilled/bin/bots.cjs:3917`), and the first of those refusals sits at `.skilled/bin/bots.cjs:3924`. The screen reads no bot state, and the channel group carries its own refusal (`.skilled/bin/bots.cjs:3911`, `.skilled/bin/bots.cjs:2499`, `.skilled/bin/bots.cjs:2513`). The setup, intake, workflow and grants bars are the four checks that run before the arguments are parsed (`.skilled/bin/bots.cjs:3875`, `.skilled/bin/bots.cjs:3881`, `.skilled/bin/bots.cjs:3887`, `.skilled/bin/bots.cjs:3893`, `.skilled/bin/bots.cjs:3898`). `setupBarRefusal` scans the words ahead of the parser and refuses every form of `bots setup` and `bots channel setup` inside a bot run, the check form and a malformed form included. `main` calls it first, and `runChannelVerb` and `runSetupVerb` call it again before their own parse (`.skilled/bin/bots.cjs:2199`, `.skilled/bin/bots.cjs:3875`, `.skilled/bin/bots.cjs:2504`, `.skilled/bin/bots.cjs:2567`).
 
 | Verb | What it does | Inside a bot run | Handler |
 |---|---|---|---|
@@ -102,6 +102,8 @@ The CLI has 25 verbs (`.skilled/bin/bots.cjs`, `VERB_SPECS`). `main` runs four b
 | `bots runs` | Lists every run record newest first with its bot, exit, duration and cost. `bots runs show <run-id> [--json] [--all]` prints one run's exit, delivery, kept worktree with its diff stat and its answer, read back from the redacted log and checked again for stored secrets. It looks in the checkout's identity unless `--all` | Open for `runs`; `runs show` refused `child-read-refused` | `.skilled/bin/bots.cjs:3181`, `runShowVerb` |
 | `bots stop` | Asks the bot's live run to end: writes `<lease>.stop.json`, which the run's control timer reads, and waits up to 20 seconds for the run to close. The line it prints reads the run's record, so a run that ended on another reason says `ended <reason> before the stop`. First it ends the group of any leftover child, a dead run's executor child that still works (`stopLeftoverChildren`), and prints `leftover child pid <pid> of run <run id> ended`, or `did not end` with exit 1 when the group survives SIGKILL. Exits 4 with `no-live-run` when nothing runs and no leftover child works | Refused | `stopVerb` |
 | `bots ui` | Starts the terminal app | Open. The screen's own writes return through the CLI and are refused there | `.skilled/bin/bots.cjs:3593` |
+
+The `secret`, `runs`, `setup`, `ui` and `intake` verbs are CLI or screen only: no `/bots:*` route runs them, so a request for one is answered with the CLI command rather than routed.
 
 Three facts hold for every verb:
 
@@ -774,7 +776,7 @@ Nothing calls into the runtime library except the CLI and the definition checker
 
 | Caller | Enters through | What it may do | On failure | Evidence |
 |---|---|---|---|---|
-| The git post-commit hook | `bots enqueue --git-commit <sha>` | Queue one request per bot with a git-hook trigger, only when `bots/config.json` opts in. It never runs a bot, so a commit never waits on an agent | Every failure is swallowed. The hook never blocks a commit | `.skilled/scripts/git-hooks/post-commit:120`, `.skilled/scripts/git-hooks/post-commit:153` |
+| The git post-commit hook | `bots enqueue --git-commit <sha>` | Queue one request per bot with a git-hook trigger, only when `bots/config.json` opts in. It never runs a bot, so a commit never waits on an agent | A refused enqueue prints one `bots:` line on stderr. The hook never blocks a commit | `.skilled/scripts/git-hooks/post-commit:120`, `.skilled/scripts/git-hooks/post-commit:157` |
 | An AI session, through `/bots:create`, `/bots:run`, `/bots:schedule` or `/bots:status` | The CLI, within the mode's tool limits | What the mode's row in `mode-registry.json` allows | The command reports the CLI's refusal and its exit code | `mode-registry.json:50` |
 | The skill advisor | `graph-metadata.json`, `description.json` and the compiled route | Pick this hub and one of its modes for a prompt. It runs nothing | An unknown intent falls back to a checklist that asks which mode is meant | `ROUTER.md:108` |
 | `/doctor:bots` | `scripts/bot-check.cjs` | Read a repository's `bots/` folder and name each failed invariant. Exit 0 passes, 1 names a failed invariant, 2 is a usage or setup fault | Read-only, so a failure changes nothing | `.skilled/commands/doctor/bots.md:33`, `scripts/bot-check.cjs:159` |

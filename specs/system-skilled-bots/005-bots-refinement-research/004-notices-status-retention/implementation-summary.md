@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Planning record for Phase 4 of the bots refinement build: a failing fatigue stop tells its targets, bots status notes a failing intake job, the needs-you row shows delivery state, and requests/done/ gets a bound. No code has changed yet."
+description: "Build record for Phase 4 of the bots refinement build: a failing fatigue stop tells its targets, bots status notes a failing intake job, the needs-you row shows delivery state, requests/done/ gets a bound, and a quarantined resume answer can be sent again. Two tasks wait on a payload sample that the packet does not list."
 trigger_phrases:
   - "notices status retention implementation summary"
 importance_tier: "normal"
@@ -8,20 +8,21 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/005-bots-refinement-research/004-notices-status-retention"
-    last_updated_at: "2026-12-10T12:30:00Z"
+    last_updated_at: "2026-12-10T13:15:08Z"
     last_updated_by: "markdown-agent"
-    recent_action: "C13 planned, open questions decided"
-    next_safe_action: "Run T001 to record the baseline, then start T004 (C2)"
-    blockers: []
+    recent_action: "Build ran. Five of six changes landed, T014 and T021 blocked on the payload sample"
+    next_safe_action: "Add delivery: [] to both status.json copies, then re-run T014"
+    blockers:
+      - "T014 and T021 need specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/payloads/status.json and .skilled/crates/bots-tui/tests/fixtures/payloads/status.json, neither of which is in Files to Change"
     key_files:
       - "spec.md"
       - "plan.md"
       - "tasks.md"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
-      session_id: "planning-004-notices-status-retention"
+      session_id: "build-004-notices-status-retention"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 87
     open_questions: []
     answered_questions:
       - "Open question 1 in spec.md: keep the bot-row predicate, host check before any change"
@@ -42,13 +43,12 @@ _memory:
 
 <!-- ANCHOR:metadata -->
 ## Metadata
-<!-- FILL: Fill the folder name, the completion date and the level. Use the real date. GOOD: `004-rotate-logs-keep`. Completed 2026-10-24. Level 1. WEAK: Folder: TBD. -->
 
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 004-notices-status-retention |
-| **Status** | Planned. Implementation has not started, and no code under `.skilled/skills/system-skilled-bots/runtime/` has changed |
-| **Planned** | 2026-12-10 |
+| **Status** | In Progress: five of the six changes landed and their checks pass. T014 and T021 need two payload samples that are not in Files to Change |
+| **Built** | 2026-12-10 |
 | **Level** | 1 |
 <!-- /ANCHOR:metadata -->
 
@@ -56,40 +56,39 @@ _memory:
 
 <!-- ANCHOR:what-built -->
 ## What Was Built
-<!-- FILL: Open with the user-visible change in two sentences, then list each changed file. GOOD: `--keep 3` leaves three archives in `logs/archive`. A plain run leaves all ten. WEAK: Implemented the feature. -->
 
-Nothing is built yet. This folder holds the plan for the build, and the build has not started. Once it lands, a bot whose failure reaches the fatigue threshold tells its `onFailure` channel, `bots status` names a loaded intake job that last exited with an error, the needs-you row says whether its notice went out, `requests/done/` stops growing without a bound, and an answer whose resume was quarantined can be sent again. Each of those is a change in the bot runtime, and each is described below as planned.
+A bot that fails its way to the fatigue threshold now tells its `onFailure` channel about the failure that switches it off, `bots status` names a loaded intake job that last exited with an error, the needs-you row ends with the delivery state of its run, and `requests/done/` is bounded. An answer whose resume was quarantined can also be sent again, and it queues a fresh resume under the same request id.
 
 ### Phase 4: notices-status-retention
 
-This phase is change set B of the combined bots refinement synthesis. It covers four synthesis items, C2, C7, C11 and C19, which the synthesis numbers as trace ids, and C13, which operator decision 1 adds. The trace ids stay in these spec documents and never enter a code comment. Item C19 may trail the other three.
+This phase is change set B of the combined bots refinement synthesis. The synthesis numbers C2, C7, C11, C13 and C19 appear in these spec documents only and never in a code comment. T022 confirmed that no added line of `runtime/lib` carries one.
 
-- **C2, the stopping failure.** A bot with an `onFailure` channel went silent on that channel after its first failure, and the failure that switched the bot off was silent too. The runner will treat the count that reaches `fatigueThreshold` as untold, so that failure sends its ordinary notice to the declared targets.
-- **C7, the intake job.** An intake job that cannot bind its port is invisible to `bots status`, because the status rows skip intake ids. The status report will read launchd for each installed intake job, and it will add one `note:` line for each job that is loaded with a non-zero last exit.
-- **C11, the delivery state.** The needs-you row will end with `delivery <channel>:<state>` when its run has deliveries, so an operator sees a notice that failed to send.
-- **C19, the done bound.** `retention.doneRequestsPerIdentity` will default to 200, and an index rebuild will delete the `requests/done/` files past the newest N for each identity.
-- **C13, the resend (operator decision 1).** An answer whose resume was quarantined was lost, because the item kept its resume id and every later `bots answer` returned `duplicate`. The planned change is in the answer path only. A resend is refused only while the resume is in `inbox/` or `claimed/`, and a resend after quarantine removes the seen marker and queues the same request id again. The drain is not changed.
+- **C2, the stopping failure.** The `told` line in `runner.ts` now requires the count to sit below `fatigueThreshold`, so the failure that reaches the threshold is untold. Its seed streak becomes 1, the quiet rule does not fire, and `resolveDeliveryEntries` sends the ordinary failure notice to the declared `onFailure` targets. IO-21 asserts two messages with `desktop:oncall` as the second one.
+- **C7, the intake job.** The status report reads `printLabel` for each installed `intake:<provider>` check and pushes one note per label that is loaded with a numeric non-zero last exit. The note reads `intake:clickup is loaded and its last run exited with code 4`.
+- **C11, the delivery state.** `ItemStatusRow` carries `delivery`, filled from `snapshot.deliveries` for the item's run, and `formatStatus` appends `delivery <channel>:<state>` after `see bots inbox` when the array is not empty. `STATUS_ITEM_KEYS` in the CLI contract test lists the key as an array.
+- **C19, the done bound.** `retention.doneRequestsPerIdentity` defaults to 200. `doneRequestsPastBound` lists the done files past the newest N by each file's `enqueuedAt`, and `planRetention` carries them in `doneFiles` for `executeRetention` to remove after the new index is in place. The helper deletes nothing, never lists a file it could not parse, and returns an empty list for a bound that is not a positive integer.
+- **C13, the resend.** The duplicate guard now returns `duplicate` only while the item's resume request is not in `quarantine/`. A resend after quarantine removes the seen marker and queues the same request id again. `requestQuarantined` and `forgetSeenMarker` back it. The drain is not edited, so `resumeRequestId` stays set and `itemAwaitingResume` keeps its current behaviour.
 
 ### Files Changed
 
-Planned only. No file has been changed by this planning pass.
-
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Planned: Modified | The `told` computation at lines 2129 to 2130 treats the threshold failure as untold (C2) |
-| `.skilled/skills/system-skilled-bots/runtime/lib/delivery.ts` | Planned: Modified | Comment at lines 156 to 158 rewritten. The quiet rule at line 179 keeps its test (C2) |
-| `.skilled/skills/system-skilled-bots/runtime/lib/status.ts` | Planned: Modified | Intake note loop after line 616 (C7). `ItemStatusRow` and `itemRows` gain `delivery`, and the needs-you line at line 971 prints it (C11) |
-| `.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts` | Planned: Modified | `doneRequestsPerIdentity` in `RetentionConfig` and `DEFAULT_RETENTION`, default 200 (C19) |
-| `.skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts` | Planned: Modified | New helper `doneRequestsPastBound` beside `pruneSeenMarkers`, which deletes nothing (C19). New helpers `requestQuarantined` and `forgetSeenMarker` beside `quarantineRequest` (C13) |
-| `.skilled/skills/system-skilled-bots/runtime/lib/answer.ts` | Planned: Modified | The duplicate guard at lines 528 to 531 returns only for a request that is not quarantined. The seen marker is removed before the enqueue at line 547. The item id is written at lines 551 to 553 when it changes (C13) |
-| `.skilled/skills/system-skilled-bots/runtime/lib/status-index.ts` | Planned: Modified | `RetentionPlan` gains `doneFiles`, filled by `planRetention` and removed by `executeRetention` (C19) |
-| `.skilled/skills/system-skilled-bots/runtime/tests/delivery.vitest.ts` | Planned: Modified | IO-21 asserts the second failure's send to `desktop:oncall` (C2) |
-| `.skilled/skills/system-skilled-bots/runtime/tests/status.vitest.ts` | Planned: Modified | `itemOf` gains `delivery: []`. New intake note and delivery cases (C7, C11) |
-| `.skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts` | Planned: Modified | `STATUS_ITEM_KEYS` lists `delivery` as an array (C11) |
-| `.skilled/skills/system-skilled-bots/runtime/tests/repo-config.vitest.ts` | Planned: Modified | Default, full-file and refusal cases for `doneRequestsPerIdentity` (C19) |
-| `.skilled/skills/system-skilled-bots/runtime/tests/request-queue.vitest.ts` | Planned: Modified | Cases for the done-file helper (C19) |
-| `.skilled/skills/system-skilled-bots/runtime/tests/status-index.vitest.ts` | Planned: Modified, scope addition | The literal at line 261 gains the new key, and one rebuild case covers the bound (C19). See open question 7 in `spec.md` |
-| `.skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts` | Planned: Modified, scope addition | Two C13 cases beside the re-send cases at lines 166 and 214, through the real enqueue. The existing assertions keep their wording |
+| `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Modified | The `told` line treats the threshold failure as untold, so that failure tells its targets (C2) |
+| `.skilled/skills/system-skilled-bots/runtime/lib/delivery.ts` | Modified | The `resolveDeliveryEntries` comment states the real rule. The quiet test at line 180 is unchanged (C2) |
+| `.skilled/skills/system-skilled-bots/runtime/lib/status.ts` | Modified | Intake note loop after the bot-row loop (C7). `ItemStatusRow` and `itemRows` carry `delivery`, and the needs-you line prints it (C11) |
+| `.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts` | Modified | `doneRequestsPerIdentity` in `RetentionConfig` and `DEFAULT_RETENTION`, default 200 (C19) |
+| `.skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts` | Modified | `doneRequestsPastBound` beside `pruneSeenMarkers` (C19). `requestQuarantined` and `forgetSeenMarker` beside `atRetryBound` (C13) |
+| `.skilled/skills/system-skilled-bots/runtime/lib/answer.ts` | Modified | `folders` hoisted above the duplicate guard, which now checks `requestQuarantined`, the seen marker removed before the enqueue, and the item written when the request id changes (C13) |
+| `.skilled/skills/system-skilled-bots/runtime/lib/status-index.ts` | Modified | `RetentionPlan.doneFiles` and `RetentionReport.doneRequestsDeleted`, `identityOfKey` beside the plan, the plan filled through `queuePaths`, and a done-folder boundary check at deletion (C19) |
+| `.skilled/skills/system-skilled-bots/runtime/tests/delivery.vitest.ts` | Modified | IO-21 asserts two messages and the second target (C2) |
+| `.skilled/skills/system-skilled-bots/runtime/tests/status.vitest.ts` | Modified | `writeIntakeRecord` helper, two intake note cases, the `itemOf` fixture gains `delivery: []`, and two needs-you delivery cases (C7, C11) |
+| `.skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts` | Modified | `STATUS_ITEM_KEYS` lists `delivery` as an array (C11) |
+| `.skilled/skills/system-skilled-bots/runtime/tests/repo-config.vitest.ts` | Modified | Default expectation, full-file case and two refusal assertions for the new key (C19) |
+| `.skilled/skills/system-skilled-bots/runtime/tests/request-queue.vitest.ts` | Modified | A `finished` helper and two done-bound cases (C19) |
+| `.skilled/skills/system-skilled-bots/runtime/tests/status-index.vitest.ts` | Modified | The retention literal gains the new key and one rebuild case covers the bound (C19) |
+| `.skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts` | Modified | Two C13 cases through the real `enqueueRequest`. No existing line was removed |
+
+One change went beyond the packet's own file list and is worth naming. The `WF-09` case in `tests/status.vitest.ts` built its intake install record inline, so the two new intake cases shared a helper `writeIntakeRecord` that the `WF-09` case now calls too. The literal exists once, and the `WF-09` assertion is unedited.
 
 <!-- /ANCHOR:what-built -->
 
@@ -98,9 +97,22 @@ Planned only. No file has been changed by this planning pass.
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-Not delivered yet. The planned order is T001 for the baseline, then C2 (T004 to T007), C7 (T008 to T009), C11 (T010 to T014), C19 (T015 to T020, which may trail), and C13 (T024 to T027). The verification tasks are T021 for the seven-file Vitest run with IO-21 and the C13 cases passing, T022 for comment hygiene, and T023 for the type check and `validate.sh --strict`.
+The tasks ran in the order `tasks.md` gives: the baseline, then C2, C7, C11, C19 and C13, then the phase checks. Every `npx vitest` command ran from `.skilled/skills/system-skilled-bots/runtime`.
 
-The baseline has not been run. The suite has not been started for this packet, so no baseline number exists yet.
+The one command substitution: the TypeScript check. `npx tsc --noEmit -p tsconfig.json` resolves to an unrelated package published as `tsc` on the registry, because the runtime has no local TypeScript. The package's own script holds the real compiler path, so `npm run typecheck` ran instead. It runs the same flags and it exited 0 before any edit and again at the end.
+
+The baseline was `Test Files  7 passed (7)` with `Tests  238 passed (238)`. The final run of the same seven files is `Test Files  1 failed | 6 passed (7)` with `Tests  1 failed | 246 passed (247)`. The single failure is `payload types` in `tests/cli-run.vitest.ts`, which is T014's check. Every test this phase added or edited passes.
+
+### The two open tasks
+
+T014 and T021 both fail on one fixture that `spec.md` does not list under Files to Change:
+
+- `specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/payloads/status.json`
+- `.skilled/crates/bots-tui/tests/fixtures/payloads/status.json`
+
+`tests/cli-run.vitest.ts` reads the design copy and checks its needs-you rows against `STATUS_ITEM_KEYS`. Those three rows carry `kind`, `identity`, `itemId`, `botId`, `runId`, `state`, `createdAt` and `expiresAt`, so the new `delivery` key reads as missing. The fix is `"delivery": []` on each of the three needs-you rows, in both copies, because packet `018-improvements-build/007-channel-health` established that the two copies stay byte-identical and its own check is a `diff` that prints nothing.
+
+The file was left untouched for two reasons. It belongs to another packet's frozen design record, and the two-copy parity rule makes the edit wider than it looks, since the second copy is a Rust test fixture. `tasks.md` and `spec.md` name the gap so the operator can widen Files to Change in one edit and re-run T014 and T021.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -110,13 +122,14 @@ The baseline has not been run. The suite has not been started for this packet, s
 
 | Decision | Why |
 |----------|-----|
-| The threshold failure is untold, and the runner decides it through the existing `told` line | Changing one comparison in `runner.ts` keeps the quiet rule intact below the threshold, so IO-03 and its neighbours stay unedited. |
-| The intake note reads launchd's last exit code through `printLabel` | An install check reports only install drift, so a loaded job that refuses every restart still reads `ok`. Reading the last exit code catches that case, and it uses the same predicate the bot rows already use. |
-| The needs-you delivery join is per run, not per item | The `deliveries` table stores no item id, and adding one is a schema change that this phase does not make. Open question 3 in `spec.md` accepts the trade-off for now. |
-| The done helper orders by `enqueuedAt` read from each file | Request ids are hashes of the workflow and idempotency key, so file names do not show age. An unreadable file is never returned, because deleting unread data is unsafe. |
-| The bound is checked before slicing | An absent or non-integer bound would make `slice(undefined)` return every file, which would empty `requests/done/`. The helper returns an empty list for any bound that is not a positive integer. |
-| C19 is the item allowed to trail | Deleting done files is permanent, and the default of 200 still needs the operator's confirmation (open question 2). The other three items do not depend on it. |
-| C13 keeps `resumeRequestId` and removes the seen marker on the answer path, not in the drain | A plain clear in the drain would not land the second request, because `enqueueRequest` refuses a seen key that already exists, so the marker removal is needed anyway. A null id would also make `itemAwaitingResume` hold the bot until someone answers again. Checking `quarantine/` at answer time avoids both, and the answer holds the item lock, so no live resume can be doubled. Plan D1 in `plan.md` section 4 records the full reasoning. |
+| The threshold failure is untold, decided on the existing `told` line | One added comparison keeps the quiet rule intact below the threshold, so the IO-03 cases and the "first notice failed to send" case stay unedited. |
+| The intake note reads launchd's last exit code through `printLabel` | An install check reports only install drift, so a loaded job that refuses every restart still reads `ok`. The note uses the predicate the bot rows already use. |
+| The needs-you delivery join is per run, not per item | The `deliveries` table stores no item id, and adding one is a schema change this phase does not make (open question 3). |
+| `doneRequestsPastBound` orders by `enqueuedAt` read from each file | Request ids are hashes, so file names carry no age. An unreadable file is never listed, because deleting unread data is unsafe. |
+| The bound is checked before slicing | An absent or non-integer bound would make `slice` return every file and empty `requests/done/`. The helper returns an empty list instead. |
+| `planRetention` takes the identity from the index, with the decoded key as the fallback | The key is the encoded folder name, and the done folder is rebuilt from an identity that maps back to the same key, so a row of another identity can never name this queue. |
+| `executeRetention` re-checks the done folder at deletion | A planned path is only removed when it sits directly in a `requests/done` folder, the way a run folder is re-checked against the identity's runs folder. |
+| C13 keeps `resumeRequestId` and removes the seen marker on the answer path, not in the drain | A clear in the drain would not land the second request, because `enqueueRequest` refuses a seen key that already exists. A null id would also make `itemAwaitingResume` hold the bot until someone answers again. The answer holds the item lock, so no live resume can be doubled. Plan D1 records the reasoning. |
 
 <!-- /ANCHOR:decisions -->
 
@@ -125,14 +138,34 @@ The baseline has not been run. The suite has not been started for this packet, s
 <!-- ANCHOR:verification -->
 ## Verification
 
-Planning checks only. No code check has run for this phase.
+Every command ran from the repository root unless it names the runtime folder.
 
-| Check | Result |
-|-------|--------|
-| Spec, plan and tasks cite the current code lines | PASS for the citations re-read on 2026-12-10: runner 2129 to 2130, delivery 156 to 158 and 179, status 368, 381 to 384, 411 to 424, 616, 971 and 994, and the repo-config, request-queue and status-index retention lines. One drift: `status.ts` line 977 is the bot-row delivery print, not a needs-you line. The C13 lines were re-read the same day: answer 371, 508, 528 to 531, 547 and 551 to 553, request-queue 199 to 218 and 681 to 697, needs-you 525 to 548, runner 1375, and request-drain 618, 661, 702, 709, 761 and 796 |
-| Every template placeholder is filled | Checked by a grep for the template placeholder marker across the four documents, which printed no match |
-| The seven-file Vitest run exits 0 with IO-21 and the C13 cases passing | NOT RUN. This is task T021 and it runs after the edits |
-| `validate.sh --strict` prints `RESULT: PASSED` | Pending the final run in this pass. The result line is recorded in the report to the operator |
+| Check | Command | Result |
+|-------|---------|--------|
+| Baseline, seven files | `cd RT && npx vitest run --no-coverage tests/delivery.vitest.ts tests/status.vitest.ts tests/status-index.vitest.ts tests/cli-run.vitest.ts tests/repo-config.vitest.ts tests/request-queue.vitest.ts tests/answer.vitest.ts` | PASS. `Test Files  7 passed (7)`, `Tests  238 passed (238)` |
+| Baseline type check | `cd RT && npm run typecheck` | PASS, exit 0 with no output |
+| Retention literals | `rg -n "closedNeedsYouPerIdentity|rowsDeleted: 0" RT/lib RT/tests` | Printed 11 key lines and the two `rowsDeleted: 0` lines at 558 and 715 |
+| IO-21 | `cd RT && npx vitest run --no-coverage tests/delivery.vitest.ts -t "IO-21"` | PASS. `Tests  1 passed | 24 skipped` |
+| Delivery file, whole | `cd RT && npx vitest run --no-coverage tests/delivery.vitest.ts` | PASS. `Tests  25 passed (25)` |
+| Intake note cases | `cd RT && npx vitest run --no-coverage tests/status.vitest.ts -t "intake"` | PASS. `Tests  3 passed | 44 skipped` |
+| Needs-you delivery cases | `cd RT && npx vitest run --no-coverage tests/status.vitest.ts -t "delivery"` | PASS. `Tests  2 passed | 47 skipped` |
+| Status file, whole | `cd RT && npx vitest run --no-coverage tests/status.vitest.ts` | PASS. `Tests  49 passed (49)`, golden rows unedited |
+| CLI contract | `cd RT && npx vitest run --no-coverage tests/cli-run.vitest.ts` | FAIL. `Tests  1 failed | 57 passed`, the `payload types` sample check named above |
+| Config cases | `cd RT && npx vitest run --no-coverage tests/repo-config.vitest.ts` | PASS. `Tests  17 passed (17)` |
+| Done helper cases | `cd RT && npx vitest run --no-coverage tests/request-queue.vitest.ts -t "a bound on the done folder"` | PASS. `Tests  2 passed | 16 skipped` |
+| Index rebuild case | `cd RT && npx vitest run --no-coverage tests/status-index.vitest.ts` | PASS. `Tests  23 passed (23)` |
+| C13 cases | `cd RT && npx vitest run --no-coverage tests/answer.vitest.ts -t "quarantined"` | PASS. `Tests  2 passed | 55 skipped` |
+| Resend requeue guard | `cd RT && npx vitest run tests/answer.vitest.ts tests/request-queue.vitest.ts` | PASS. `Test Files  2 passed (2)`, `Tests  77 passed (77)`, including the two cases where a third answer is a duplicate once the fresh resume waits in the inbox or has finished |
+| Answer regression set | `cd RT && npx vitest run --no-coverage tests/answer.vitest.ts tests/needs-you.vitest.ts tests/approval-ladder.vitest.ts` | PASS. `Test Files  3 passed (3)`, `Tests  98 passed (98)` |
+| No removed assertion | `git diff -U0 -- RT/tests/answer.vitest.ts \| grep -c "^-[^-]"` | Printed `0` |
+| Drain untouched | `git diff --stat -- RT/lib/request-drain.ts` | Printed nothing |
+| T021, the phase check | the same seven-file command as the baseline | FAIL. `Test Files  1 failed | 6 passed (7)`, `Tests  1 failed | 246 passed (247)`, the same `payload types` case |
+| Comment hygiene | `git diff -U0 -- RT/lib \| rg -n "^\+.*(C2\|C7\|C11\|C13\|C19)"` | PASS. Printed nothing, exit 1 |
+| Type check | `cd RT && npm run typecheck` | PASS, exit 0 with no output |
+| Spec gate | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/005-bots-refinement-research/004-notices-status-retention --strict` | PASS. `Summary: Errors: 0  Warnings: 0`, `RESULT: PASSED` |
+| Whole runtime suite, after the edits | `cd RT && npx vitest run --no-coverage` | `Test Files  1 failed | 101 passed (102)`, `Tests  1 failed | 1945 passed (1946)`. The one failure is the same `payload types` sample check, so no other suite moved |
+
+The spec gate needed one repair first. The validator reported `SOURCE_FINGERPRINT_MISMATCH` and a description drift in the generated metadata, both recomputable, and its own `repair-derived.cjs --apply` rewrote `graph-metadata.json` inside this folder. The gate passed on the run after it.
 
 <!-- /ANCHOR:verification -->
 
@@ -141,14 +174,15 @@ Planning checks only. No code check has run for this phase.
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **The intake note may keep a recovered job's note.** launchd keeps the last exit code until the job exits again, so a job that crashed once and then recovered can show a stale note. Open question 1 in `spec.md` asks for a host check before any wording change. The note names the job and the code, so an operator can judge it.
-2. **The C11 join is per run.** A chat-started run that parks an item also shows the state of its chat reply. Accept this, or add an item id column in a later schema change (open question 3).
-3. **The done bound runs only on an index rebuild.** That happens through `bots status --rebuild` or a missing index, as the other retention bounds do. The intake tick does not prune `requests/done/` (open question 4).
-4. **Deleted done files cannot be restored.** Lowering the bound or reverting the code does not bring back a file the rebuild already deleted. Raise `retention.doneRequestsPerIdentity` before the first rebuild on a host where the history matters.
-5. **A resend after an orphan quarantine can repeat side effects.** When the orphan path quarantined a resume that had dispatch evidence, the first attempt may already have acted. A resend runs the parked run again, and only an explicit `bots answer` starts it. The quarantine reason file names the cause, so the operator reads it first (spec.md section 6).
-6. **The item row still reads answered after a quarantine.** Nothing in `bots status` or the needs-you list says that the resume was quarantined. The operator finds the reason in `quarantine/` and resends with `bots answer`. Showing the quarantine in the needs-you row is outside this phase.
-7. **The second quarantine replaces the first one's files.** A resend reuses the request id, so a second quarantine writes the same names in `quarantine/`. Run records are keyed by run id and keep each attempt's outcome.
+1. **T014 and T021 are open.** The two payload samples named above need `"delivery": []` on their three needs-you rows. Until then, `tests/cli-run.vitest.ts` fails its sample check, and no other test does. Both copies must change together, because a `diff` of the pair is expected to print nothing.
+2. **The intake note may keep a recovered job's note.** launchd keeps the last exit code until the job exits again, so a job that crashed once and then recovered can show a stale note. Open question 1 asks for a host check before any wording change.
+3. **The C11 join is per run.** A chat-started run that parks an item also shows the state of its chat reply (open question 3).
+4. **The done bound runs only on an index rebuild.** That happens through `bots status --rebuild` or a missing index, and the intake tick never prunes.
+5. **A done file that cannot be parsed is never deleted.** It stays in `requests/done/` for ever, which is deliberate, since deleting unread data is unsafe. An operator has to look at it.
+6. **Deleted done files cannot be restored.** Lowering the bound or reverting the code does not bring back a file an earlier rebuild deleted. Raise `retention.doneRequestsPerIdentity` before the first rebuild on a host where the history matters.
+7. **A resend after an orphan quarantine can repeat side effects.** When the orphan path quarantined a resume that had dispatch evidence, the first attempt may already have acted. Only an explicit `bots answer` starts it again, and the reason file names the cause.
+8. **The needs-you row says nothing about a quarantine.** The operator finds the reason in `quarantine/` and resends. Showing the quarantine in the row is outside this phase.
+9. **The second quarantine replaces the first one's files.** A resend reuses the request id, so a second quarantine writes the same names. Run records are keyed by run id and keep each attempt's outcome.
 <!-- /ANCHOR:limitations -->
 
 ---
-

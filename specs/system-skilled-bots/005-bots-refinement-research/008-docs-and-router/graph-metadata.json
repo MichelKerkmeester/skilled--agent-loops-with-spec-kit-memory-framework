@@ -34,23 +34,27 @@
       "tasks"
     ],
     "importance_tier": "normal",
-    "status": "planned",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
       "implementation-summary.md",
-      ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
       ".skilled/skills/system-skilled-bots/ROUTER.md",
       ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+      ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
       ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md",
+      "specs/system-skilled-bots/005-bots-refinement-research/008-docs-and-router/plan.md",
+      "specs/system-skilled-bots/005-bots-refinement-research/008-docs-and-router/tasks.md",
+      "specs/system-skilled-bots/005-bots-refinement-research/008-docs-and-router/spec.md",
+      "specs/system-skilled-bots/005-bots-refinement-research/008-docs-and-router/implementation-summary.md",
+      "specs/system-skilled-bots/005-bots-refinement-research/008-docs-and-router/graph-metadata.json",
+      "specs/system-skilled-bots/005-bots-refinement-research/008-docs-and-router/description.json",
+      ".skilled/bin/bots.cjs",
       ".skilled/commands/bots/assets/bots-schedule-auto.yaml",
       ".skilled/commands/doctor/skill-advisor.md",
-      "specs/system-skilled-bots/005-bots-refinement-research/008-docs-and-router/spec.md",
       ".skilled/skills/system-skilled-bots/hub-router.json",
-      ".skilled/bin/bots.cjs",
       ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
-      "specs/system-skilled-bots/005-bots-refinement-research/008-docs-and-router/implementation-summary.md",
       "specs/system-skilled-bots/005-bots-refinement-research/research/combined-synthesis.md"
     ],
     "entities": [
@@ -63,25 +67,19 @@
       {
         "name": "plan.md",
         "kind": "doc",
-        "path": "plan.md",
+        "path": "specs/system-skilled-bots/005-bots-refinement-research/008-docs-and-router/plan.md",
         "source": "derived"
       },
       {
         "name": "tasks.md",
         "kind": "doc",
-        "path": "tasks.md",
+        "path": "specs/system-skilled-bots/005-bots-refinement-research/008-docs-and-router/tasks.md",
         "source": "derived"
       },
       {
         "name": "implementation-summary.md",
         "kind": "doc",
         "path": "specs/system-skilled-bots/005-bots-refinement-research/008-docs-and-router/implementation-summary.md",
-        "source": "derived"
-      },
-      {
-        "name": "USER-GUIDE.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
         "source": "derived"
       },
       {
@@ -97,9 +95,33 @@
         "source": "derived"
       },
       {
+        "name": "USER-GUIDE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+        "source": "derived"
+      },
+      {
         "name": "SKILL.md",
         "kind": "doc",
         "path": ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "graph-metadata.json",
+        "kind": "config",
+        "path": "specs/system-skilled-bots/005-bots-refinement-research/008-docs-and-router/graph-metadata.json",
+        "source": "derived"
+      },
+      {
+        "name": "description.json",
+        "kind": "config",
+        "path": "specs/system-skilled-bots/005-bots-refinement-research/008-docs-and-router/description.json",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
         "source": "derived"
       },
       {
@@ -118,12 +140,6 @@
         "name": "hub-router.json",
         "kind": "config",
         "path": ".skilled/skills/system-skilled-bots/hub-router.json",
-        "source": "derived"
-      },
-      {
-        "name": "bots.cjs",
-        "kind": "file",
-        "path": ".skilled/bin/bots.cjs",
         "source": "derived"
       },
       {
@@ -185,23 +201,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Overview The",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Pattern Three",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The bots docs leave two gaps",
     "created_at": "2026-12-10T10:54:00Z",
-    "last_save_at": "2026-12-10T12:12:41.258Z",
+    "last_save_at": "2026-12-10T13:30:17.051Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -210,13 +214,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:93bdc6072ab2ce7f9a04dad575ce929048e593e85b1118d0ca56c1fa33bc1a1b",
+    "source_fingerprint": "sha256:ff8f5e5c2eaf7605c528f571f12471a78e6e7ffec87fdc4543c57b737056f48d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "67b051c388e2c6ef3df694e168cc15e66c26e618a8fc38a9a7eaa08b94abf13f",
-      "plan.md": "6e87b6328b9617958de8ce372f82e8b2aed8a42e5cdb675ffe24e112f07d87b4",
-      "tasks.md": "137d99202162534ae7bb14eae333042542c95023839b6792a1f65cc3be919191",
-      "implementation-summary.md": "9aab828f5819608818ae1fd3b2e28726ffa16be41c8cf7f82d8496ab5a9529dd"
+      "spec.md": "679d4c246e21e96c05c06ca60b454c27bb6c4120dba39e10a4b7b305aabc99df",
+      "plan.md": "0465119a925b1f02419f77e11100acfe84ea7de40f9c13e8a6d9f857feeac118",
+      "tasks.md": "09ae1166ed909a73d97b94a1c36f40c1835e40c33bbcc5a644e1079dbc49ee8c",
+      "implementation-summary.md": "c8f168cd5da3c019ccf8128bbacb947633829dde553750fba8179c7d1560c885"
     },
     "last_active_at": null
   }

@@ -63,6 +63,7 @@ pub use chat::{
     TranscriptSearch,
 };
 
+pub(crate) use attention::waiting;
 pub(crate) use chat::history_preview;
 
 pub use context::{

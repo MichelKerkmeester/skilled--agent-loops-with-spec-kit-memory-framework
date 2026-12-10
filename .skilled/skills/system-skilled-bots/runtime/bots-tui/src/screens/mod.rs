@@ -444,7 +444,6 @@ fn skip_covered_columns(frame: &mut Frame, area: Rect) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::layout::frame::TOO_SMALL;
     use crate::state::Palette;
     use ratatui::backend::TestBackend;
     use ratatui::Terminal;
@@ -478,9 +477,13 @@ mod tests {
         }
     }
 
-    /// The first row the too-small screen draws at this width.
-    fn too_small_row(width: u16) -> String {
-        let mut row: String = TOO_SMALL.chars().take(usize::from(width)).collect();
+    /// The first row the too-small screen draws at this size.
+    fn too_small_row(width: u16, height: u16) -> String {
+        let theme = Theme::new(&Options::default());
+        let mut row: String = too_small::line(width, height, &theme.look())
+            .chars()
+            .take(usize::from(width))
+            .collect();
         while row.chars().count() < usize::from(width) {
             row.push(' ');
         }
@@ -492,7 +495,11 @@ mod tests {
     fn too_small_draws_the_resize_line() {
         for (width, height) in [(23, 8), (24, 7), (30, 7), (5, 3), (1, 1)] {
             let drawn = rows(&sized(width, height), width, height);
-            assert_eq!(drawn[0], too_small_row(width), "at {width}x{height}");
+            assert_eq!(
+                drawn[0],
+                too_small_row(width, height),
+                "at {width}x{height}"
+            );
             for row in &drawn[1..] {
                 assert_eq!(row.trim_end(), "", "at {width}x{height}");
             }

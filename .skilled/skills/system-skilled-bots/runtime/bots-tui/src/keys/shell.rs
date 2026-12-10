@@ -144,6 +144,15 @@ pub const SHELL_ROWS: &[Row] = &[
         line: FooterLine::Help,
     },
     Row {
+        context: Context::Inbox,
+        key: KeyMatch::Exact(Key::Alt('t')),
+        when: &[],
+        action: Action::OpenThemes,
+        label: "Alt+T theme",
+        description: "Pick a theme from a list that previews each one",
+        line: FooterLine::Help,
+    },
+    Row {
         context: Context::Main,
         key: KeyMatch::Exact(Key::Alt('h')),
         when: &[When::ChatTab],

@@ -140,7 +140,8 @@ fn exit_0_reads_the_transcript_again() {
     assert_eq!(state.last_error, None);
 }
 
-/// A send that exited 5 parked its reply, so the transcript is read again and nothing is reported.
+/// A send that exited 5 parked its reply, so the transcript is read again and the notice names the
+/// key that reaches the run it waits behind.
 #[test]
 fn exit_5_reads_the_parked_reply() {
     let (state, effects) = sent("chat-exit-5", "chat-park");
@@ -152,7 +153,13 @@ fn exit_5_reads_the_parked_reply() {
             generation: state.chat.generation,
         }]
     );
-    assert_eq!(state.last_error, None);
+    assert_eq!(
+        state.last_error,
+        Some(StatusLine {
+            source: Source::ChatWaiting,
+            text: "This run waits on you: Alt+N opens the next waiting item.".to_string(),
+        })
+    );
 }
 
 /// A send that exited 1 appended a failed reply, so the transcript is read again and the line is named.

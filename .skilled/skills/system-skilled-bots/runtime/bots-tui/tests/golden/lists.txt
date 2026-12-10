@@ -3401,7 +3401,7 @@ style 39:51-56 fg=LightBlue bg=Reset mod=BOLD
 style 39:57-61 fg=Reset bg=Reset mod=DIM
 
 === Activity, loading 80x24 color
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ Loading activity…  bots activity --json                                    │
  │                                                                            │
@@ -3436,7 +3436,6 @@ style 0:35-35 fg=Reset bg=Reset mod=DIM
 style 0:37-44 fg=Reset bg=Reset mod=DIM
 style 0:48-48 fg=Reset bg=Reset mod=DIM
 style 0:50-53 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:1-78 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -3493,7 +3492,7 @@ style 23:51-56 fg=LightBlue bg=Reset mod=BOLD
 style 23:57-61 fg=Reset bg=Reset mod=DIM
 
 === Activity, loading 120x40 color
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
       │ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
    H ●│ │ Loading activity…  bots activity --json                                                                     │
    D ●│ │                                                                                                             │
@@ -3544,7 +3543,6 @@ style 0:35-35 fg=Reset bg=Reset mod=DIM
 style 0:37-44 fg=Reset bg=Reset mod=DIM
 style 0:48-48 fg=Reset bg=Reset mod=DIM
 style 0:50-53 fg=Reset bg=Reset mod=DIM
-style 0:108-118 fg=Reset bg=Reset mod=DIM
 style 1:6-6 fg=Reset bg=Reset mod=DIM
 style 1:8-118 fg=LightBlue bg=Reset mod=NONE
 style 2:5-5 fg=Yellow bg=Reset mod=BOLD
@@ -3707,7 +3705,7 @@ style 7:9-14 fg=LightBlue bg=Reset mod=BOLD
 style 7:15-19 fg=Reset bg=Reset mod=DIM
 
 === Activity, loading 80x24 mono
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ Loading activity…  bots activity --json                                    │
  │                                                                            │
@@ -3742,7 +3740,6 @@ style 0:35-35 fg=Reset bg=Reset mod=DIM
 style 0:37-44 fg=Reset bg=Reset mod=DIM
 style 0:48-48 fg=Reset bg=Reset mod=DIM
 style 0:50-53 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
 style 2:20-41 fg=Reset bg=Reset mod=DIM
 style 23:1-8 fg=Reset bg=Reset mod=BOLD
@@ -3757,7 +3754,7 @@ style 23:51-56 fg=Reset bg=Reset mod=BOLD
 style 23:57-61 fg=Reset bg=Reset mod=DIM
 
 === Activity, loading 80x24 ascii
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
  +----------------------------------------------------------------------------+
  | Loading activity...  bots activity --json                                  |
  |                                                                            |
@@ -3792,7 +3789,6 @@ style 0:35-35 fg=Reset bg=Reset mod=DIM
 style 0:37-44 fg=Reset bg=Reset mod=DIM
 style 0:48-48 fg=Reset bg=Reset mod=DIM
 style 0:50-53 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:1-78 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-21 fg=Reset bg=Reset mod=BOLD
@@ -3849,7 +3845,7 @@ style 23:51-56 fg=LightBlue bg=Reset mod=BOLD
 style 23:57-61 fg=Reset bg=Reset mod=DIM
 
 === Activity, loading 120x40 mono
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
       │ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
    H ●│ │ Loading activity…  bots activity --json                                                                     │
    D ●│ │                                                                                                             │
@@ -3900,7 +3896,6 @@ style 0:35-35 fg=Reset bg=Reset mod=DIM
 style 0:37-44 fg=Reset bg=Reset mod=DIM
 style 0:48-48 fg=Reset bg=Reset mod=DIM
 style 0:50-53 fg=Reset bg=Reset mod=DIM
-style 0:108-118 fg=Reset bg=Reset mod=DIM
 style 1:6-6 fg=Reset bg=Reset mod=DIM
 style 2:5-5 fg=Reset bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
@@ -3955,7 +3950,7 @@ style 39:51-56 fg=Reset bg=Reset mod=BOLD
 style 39:57-61 fg=Reset bg=Reset mod=DIM
 
 === Activity, loading 120x40 ascii
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
       | +-------------------------------------------------------------------------------------------------------------+
    H !| | Loading activity...  bots activity --json                                                                   |
    D !| |                                                                                                             |
@@ -4006,7 +4001,6 @@ style 0:35-35 fg=Reset bg=Reset mod=DIM
 style 0:37-44 fg=Reset bg=Reset mod=DIM
 style 0:48-48 fg=Reset bg=Reset mod=DIM
 style 0:50-53 fg=Reset bg=Reset mod=DIM
-style 0:108-118 fg=Reset bg=Reset mod=DIM
 style 1:6-6 fg=Reset bg=Reset mod=DIM
 style 1:8-118 fg=LightBlue bg=Reset mod=NONE
 style 2:5-5 fg=Yellow bg=Reset mod=BOLD
@@ -4898,7 +4892,7 @@ style 39:51-56 fg=LightBlue bg=Reset mod=BOLD
 style 39:57-61 fg=Reset bg=Reset mod=DIM
 
 === Activity, stale with the rows kept 80x24 color
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 2m ago
  ╭─ Activity · stale 2m ──────────────────────────────────────────────────────╮
  │ Needs you 2                                                                │
  │ ❯ ● hello                                                           2m ago │
@@ -5012,7 +5006,7 @@ style 23:21-25 fg=Reset bg=Reset mod=DIM
 style 23:33-33 fg=Red bg=Reset mod=NONE
 
 === Activity, stale with the rows kept 120x40 color
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 2m ago
       │ ╭─ Activity · stale 2m ───────────────────────────────╮ ╭─ hello · 1 needs you ───────────────────────────────╮
   [H]●│ │ Needs you 2                                         │ │ Ship the release?                                   │
    D ●│ │ ❯ ● hello                                    2m ago │ │ Wants your approval · Alt+2 → inbox                 │
@@ -5354,7 +5348,7 @@ style 6:1-22 fg=LightBlue bg=Reset mod=NONE
 style 7:1-1 fg=Red bg=Reset mod=NONE
 
 === Activity, stale with the rows kept 80x24 mono
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 2m ago
  ╭─ Activity · stale 2m ──────────────────────────────────────────────────────╮
  │ Needs you 2                                                                │
  │ ❯ ● hello                                                           2m ago │
@@ -5419,7 +5413,7 @@ style 23:15-20 fg=Reset bg=Reset mod=BOLD
 style 23:21-25 fg=Reset bg=Reset mod=DIM
 
 === Activity, stale with the rows kept 80x24 ascii
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 2m ago
  +- Activity - stale 2m ------------------------------------------------------+
  | Needs you 2                                                                |
  | > ! hello                                                           2m ago |
@@ -5533,7 +5527,7 @@ style 23:21-25 fg=Reset bg=Reset mod=DIM
 style 23:33-33 fg=Red bg=Reset mod=NONE
 
 === Activity, stale with the rows kept 120x40 mono
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 2m ago
       │ ╭─ Activity · stale 2m ───────────────────────────────╮ ╭─ hello · 1 needs you ───────────────────────────────╮
   [H]●│ │ Needs you 2                                         │ │ Ship the release?                                   │
    D ●│ │ ❯ ● hello                                    2m ago │ │ Wants your approval · Alt+2 → inbox                 │
@@ -5752,7 +5746,7 @@ style 39:49-54 fg=Reset bg=Reset mod=BOLD
 style 39:55-59 fg=Reset bg=Reset mod=DIM
 
 === Activity, stale with the rows kept 120x40 ascii
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 2m ago
       | +- Activity - stale 2m -------------------------------+ +- hello - 1 needs you -------------------------------+
   [H]!| | Needs you 2                                         | | Ship the release?                                   |
    D !| | > ! hello                                    2m ago | | Wants your approval - Alt+2 > inbox                 |
@@ -6054,7 +6048,7 @@ style 39:55-59 fg=Reset bg=Reset mod=DIM
 style 39:73-73 fg=Red bg=Reset mod=NONE
 
 === Activity, error with no rows 80x24 color
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ No rows yet. The last read failed.                                         │
  │ bots: activity --json exited 1: index locked                               │
@@ -6089,7 +6083,6 @@ style 0:35-35 fg=Reset bg=Reset mod=DIM
 style 0:37-44 fg=Reset bg=Reset mod=DIM
 style 0:48-48 fg=Reset bg=Reset mod=DIM
 style 0:50-53 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:1-78 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-36 fg=Reset bg=Reset mod=BOLD
@@ -6141,7 +6134,7 @@ style 23:15-19 fg=Reset bg=Reset mod=DIM
 style 23:33-33 fg=Red bg=Reset mod=NONE
 
 === Activity, error with no rows 120x40 color
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
       │ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
    H ●│ │ No rows yet. The last read failed.                                                                          │
    D ●│ │ bots: activity --json exited 1: index locked                                                                │
@@ -6192,7 +6185,6 @@ style 0:35-35 fg=Reset bg=Reset mod=DIM
 style 0:37-44 fg=Reset bg=Reset mod=DIM
 style 0:48-48 fg=Reset bg=Reset mod=DIM
 style 0:50-53 fg=Reset bg=Reset mod=DIM
-style 0:108-118 fg=Reset bg=Reset mod=DIM
 style 1:6-6 fg=Reset bg=Reset mod=DIM
 style 1:8-118 fg=LightBlue bg=Reset mod=NONE
 style 2:5-5 fg=Yellow bg=Reset mod=BOLD
@@ -6355,7 +6347,7 @@ style 6:1-22 fg=LightBlue bg=Reset mod=NONE
 style 7:1-1 fg=Red bg=Reset mod=NONE
 
 === Activity, error with no rows 80x24 mono
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ No rows yet. The last read failed.                                         │
  │ bots: activity --json exited 1: index locked                               │
@@ -6390,7 +6382,6 @@ style 0:35-35 fg=Reset bg=Reset mod=DIM
 style 0:37-44 fg=Reset bg=Reset mod=DIM
 style 0:48-48 fg=Reset bg=Reset mod=DIM
 style 0:50-53 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 2:3-36 fg=Reset bg=Reset mod=BOLD
 style 3:3-46 fg=Reset bg=Reset mod=DIM
 style 23:1-1 fg=Reset bg=Reset mod=BOLD
@@ -6399,7 +6390,7 @@ style 23:9-14 fg=Reset bg=Reset mod=BOLD
 style 23:15-19 fg=Reset bg=Reset mod=DIM
 
 === Activity, error with no rows 80x24 ascii
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
  +----------------------------------------------------------------------------+
  | No rows yet. The last read failed.                                         |
  | bots: activity --json exited 1: index locked                               |
@@ -6434,7 +6425,6 @@ style 0:35-35 fg=Reset bg=Reset mod=DIM
 style 0:37-44 fg=Reset bg=Reset mod=DIM
 style 0:48-48 fg=Reset bg=Reset mod=DIM
 style 0:50-53 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:1-78 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-36 fg=Reset bg=Reset mod=BOLD
@@ -6486,7 +6476,7 @@ style 23:15-19 fg=Reset bg=Reset mod=DIM
 style 23:33-33 fg=Red bg=Reset mod=NONE
 
 === Activity, error with no rows 120x40 mono
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
       │ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
    H ●│ │ No rows yet. The last read failed.                                                                          │
    D ●│ │ bots: activity --json exited 1: index locked                                                                │
@@ -6537,7 +6527,6 @@ style 0:35-35 fg=Reset bg=Reset mod=DIM
 style 0:37-44 fg=Reset bg=Reset mod=DIM
 style 0:48-48 fg=Reset bg=Reset mod=DIM
 style 0:50-53 fg=Reset bg=Reset mod=DIM
-style 0:108-118 fg=Reset bg=Reset mod=DIM
 style 1:6-6 fg=Reset bg=Reset mod=DIM
 style 2:5-5 fg=Reset bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
@@ -6592,7 +6581,7 @@ style 39:51-56 fg=Reset bg=Reset mod=BOLD
 style 39:57-61 fg=Reset bg=Reset mod=DIM
 
 === Activity, error with no rows 120x40 ascii
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
       | +-------------------------------------------------------------------------------------------------------------+
    H !| | No rows yet. The last read failed.                                                                          |
    D !| | bots: activity --json exited 1: index locked                                                                |
@@ -6643,7 +6632,6 @@ style 0:35-35 fg=Reset bg=Reset mod=DIM
 style 0:37-44 fg=Reset bg=Reset mod=DIM
 style 0:48-48 fg=Reset bg=Reset mod=DIM
 style 0:50-53 fg=Reset bg=Reset mod=DIM
-style 0:108-118 fg=Reset bg=Reset mod=DIM
 style 1:6-6 fg=Reset bg=Reset mod=DIM
 style 1:8-118 fg=LightBlue bg=Reset mod=NONE
 style 2:5-5 fg=Yellow bg=Reset mod=BOLD
@@ -6774,7 +6762,7 @@ style 39:57-61 fg=Reset bg=Reset mod=DIM
 style 39:73-73 fg=Red bg=Reset mod=NONE
 
 === Inbox, loading 80x24 color
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ Loading inbox…  bots inbox --json                                          │
  │                                                                            │
@@ -6808,7 +6796,6 @@ style 0:31-31 fg=Reset bg=Reset mod=DIM
 style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:1-78 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-16 fg=Reset bg=Reset mod=BOLD
@@ -6867,7 +6854,7 @@ style 23:64-69 fg=LightBlue bg=Reset mod=BOLD
 style 23:70-74 fg=Reset bg=Reset mod=DIM
 
 === Inbox, loading 120x40 color
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                          read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
       │ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
    H  │ │ Loading inbox…  bots inbox --json                                                                           │
    N ✗│ │                                                                                                             │
@@ -6917,7 +6904,6 @@ style 0:31-31 fg=Reset bg=Reset mod=DIM
 style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
-style 0:108-118 fg=Reset bg=Reset mod=DIM
 style 1:6-6 fg=Reset bg=Reset mod=DIM
 style 1:8-118 fg=LightBlue bg=Reset mod=NONE
 style 2:6-6 fg=Reset bg=Reset mod=DIM
@@ -7079,7 +7065,7 @@ style 7:9-14 fg=LightBlue bg=Reset mod=BOLD
 style 7:15-19 fg=Reset bg=Reset mod=DIM
 
 === Inbox, loading 80x24 mono
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ Loading inbox…  bots inbox --json                                          │
  │                                                                            │
@@ -7113,7 +7099,6 @@ style 0:31-31 fg=Reset bg=Reset mod=DIM
 style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 2:3-16 fg=Reset bg=Reset mod=BOLD
 style 2:17-35 fg=Reset bg=Reset mod=DIM
 style 23:1-5 fg=Reset bg=Reset mod=BOLD
@@ -7130,7 +7115,7 @@ style 23:64-69 fg=Reset bg=Reset mod=BOLD
 style 23:70-74 fg=Reset bg=Reset mod=DIM
 
 === Inbox, loading 80x24 ascii
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
  +----------------------------------------------------------------------------+
  | Loading inbox...  bots inbox --json                                        |
  |                                                                            |
@@ -7164,7 +7149,6 @@ style 0:31-31 fg=Reset bg=Reset mod=DIM
 style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:1-78 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-18 fg=Reset bg=Reset mod=BOLD
@@ -7223,7 +7207,7 @@ style 23:64-69 fg=LightBlue bg=Reset mod=BOLD
 style 23:70-74 fg=Reset bg=Reset mod=DIM
 
 === Inbox, loading 120x40 mono
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                          read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
       │ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
    H  │ │ Loading inbox…  bots inbox --json                                                                           │
    N ✗│ │                                                                                                             │
@@ -7273,7 +7257,6 @@ style 0:31-31 fg=Reset bg=Reset mod=DIM
 style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
-style 0:108-118 fg=Reset bg=Reset mod=DIM
 style 1:6-6 fg=Reset bg=Reset mod=DIM
 style 2:6-6 fg=Reset bg=Reset mod=DIM
 style 2:10-23 fg=Reset bg=Reset mod=BOLD
@@ -7328,7 +7311,7 @@ style 39:64-69 fg=Reset bg=Reset mod=BOLD
 style 39:70-74 fg=Reset bg=Reset mod=DIM
 
 === Inbox, loading 120x40 ascii
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                          read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
       | +-------------------------------------------------------------------------------------------------------------+
    H  | | Loading inbox...  bots inbox --json                                                                         |
    N x| |                                                                                                             |
@@ -7378,7 +7361,6 @@ style 0:31-31 fg=Reset bg=Reset mod=DIM
 style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
-style 0:108-118 fg=Reset bg=Reset mod=DIM
 style 1:6-6 fg=Reset bg=Reset mod=DIM
 style 1:8-118 fg=LightBlue bg=Reset mod=NONE
 style 2:6-6 fg=Reset bg=Reset mod=DIM
@@ -8244,7 +8226,7 @@ style 39:64-69 fg=LightBlue bg=Reset mod=BOLD
 style 39:70-74 fg=Reset bg=Reset mod=DIM
 
 === Inbox, stale with the rows kept 80x24 color
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 2m ago
  ╭─ Inbox · stale 2m ─────────────────────────────────────────────────────────╮
  │ Permission needed 1                                                        │
  │ ❯ ● Ship the release?                                               2m ago │
@@ -8350,7 +8332,7 @@ style 23:27-31 fg=Reset bg=Reset mod=DIM
 style 23:36-36 fg=Red bg=Reset mod=NONE
 
 === Inbox, stale with the rows kept 120x40 color
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 2m ago
       │ ╭─ Inbox · stale 2m ──────────────────────────────────╮ ╭─ hello · Wants your approval ───────────────────────╮
   [H]●│ │ Permission needed 1                                 │ │ Ship the release?                                   │
    D ●│ │ ❯ ● Ship the release?                        2m ago │ │                                                     │
@@ -8669,7 +8651,7 @@ style 6:1-22 fg=LightBlue bg=Reset mod=NONE
 style 7:1-1 fg=Red bg=Reset mod=NONE
 
 === Inbox, stale with the rows kept 80x24 mono
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 2m ago
  ╭─ Inbox · stale 2m ─────────────────────────────────────────────────────────╮
  │ Permission needed 1                                                        │
  │ ❯ ● Ship the release?                                               2m ago │
@@ -8728,7 +8710,7 @@ style 23:21-26 fg=Reset bg=Reset mod=BOLD
 style 23:27-31 fg=Reset bg=Reset mod=DIM
 
 === Inbox, stale with the rows kept 80x24 ascii
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 2m ago
  +- Inbox - stale 2m ---------------------------------------------------------+
  | Permission needed 1                                                        |
  | > ! Ship the release?                                               2m ago |
@@ -8834,7 +8816,7 @@ style 23:27-31 fg=Reset bg=Reset mod=DIM
 style 23:36-36 fg=Red bg=Reset mod=NONE
 
 === Inbox, stale with the rows kept 120x40 mono
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 2m ago
       │ ╭─ Inbox · stale 2m ──────────────────────────────────╮ ╭─ hello · Wants your approval ───────────────────────╮
   [H]●│ │ Permission needed 1                                 │ │ Ship the release?                                   │
    D ●│ │ ❯ ● Ship the release?                        2m ago │ │                                                     │
@@ -9035,7 +9017,7 @@ style 39:59-64 fg=Reset bg=Reset mod=BOLD
 style 39:65-69 fg=Reset bg=Reset mod=DIM
 
 === Inbox, stale with the rows kept 120x40 ascii
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 2m ago
       | +- Inbox - stale 2m ----------------------------------+ +- hello - Wants your approval -----------------------+
   [H]!| | Permission needed 1                                 | | Ship the release?                                   |
    D !| | > ! Ship the release?                        2m ago | |                                                     |
@@ -9317,7 +9299,7 @@ style 39:65-69 fg=Reset bg=Reset mod=DIM
 style 39:76-76 fg=Red bg=Reset mod=NONE
 
 === Inbox, error with no rows 80x24 color
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ No rows yet. The last read failed.                                         │
  │ bots: inbox --json exited 1: index locked                                  │
@@ -9351,7 +9333,6 @@ style 0:31-31 fg=Reset bg=Reset mod=DIM
 style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:1-78 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-36 fg=Reset bg=Reset mod=BOLD
@@ -9405,7 +9386,7 @@ style 23:27-31 fg=Reset bg=Reset mod=DIM
 style 23:36-36 fg=Red bg=Reset mod=NONE
 
 === Inbox, error with no rows 120x40 color
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                          read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
       │ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
    H  │ │ No rows yet. The last read failed.                                                                          │
    N ✗│ │ bots: inbox --json exited 1: index locked                                                                   │
@@ -9455,7 +9436,6 @@ style 0:31-31 fg=Reset bg=Reset mod=DIM
 style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
-style 0:108-118 fg=Reset bg=Reset mod=DIM
 style 1:6-6 fg=Reset bg=Reset mod=DIM
 style 1:8-118 fg=LightBlue bg=Reset mod=NONE
 style 2:6-6 fg=Reset bg=Reset mod=DIM
@@ -9617,7 +9597,7 @@ style 6:1-22 fg=LightBlue bg=Reset mod=NONE
 style 7:1-1 fg=Red bg=Reset mod=NONE
 
 === Inbox, error with no rows 80x24 mono
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ No rows yet. The last read failed.                                         │
  │ bots: inbox --json exited 1: index locked                                  │
@@ -9651,7 +9631,6 @@ style 0:31-31 fg=Reset bg=Reset mod=DIM
 style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 2:3-36 fg=Reset bg=Reset mod=BOLD
 style 3:3-43 fg=Reset bg=Reset mod=DIM
 style 23:1-5 fg=Reset bg=Reset mod=BOLD
@@ -9662,7 +9641,7 @@ style 23:21-26 fg=Reset bg=Reset mod=BOLD
 style 23:27-31 fg=Reset bg=Reset mod=DIM
 
 === Inbox, error with no rows 80x24 ascii
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
  +----------------------------------------------------------------------------+
  | No rows yet. The last read failed.                                         |
  | bots: inbox --json exited 1: index locked                                  |
@@ -9696,7 +9675,6 @@ style 0:31-31 fg=Reset bg=Reset mod=DIM
 style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:1-78 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-36 fg=Reset bg=Reset mod=BOLD
@@ -9750,7 +9728,7 @@ style 23:27-31 fg=Reset bg=Reset mod=DIM
 style 23:36-36 fg=Red bg=Reset mod=NONE
 
 === Inbox, error with no rows 120x40 mono
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                          read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
       │ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
    H  │ │ No rows yet. The last read failed.                                                                          │
    N ✗│ │ bots: inbox --json exited 1: index locked                                                                   │
@@ -9800,7 +9778,6 @@ style 0:31-31 fg=Reset bg=Reset mod=DIM
 style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
-style 0:108-118 fg=Reset bg=Reset mod=DIM
 style 1:6-6 fg=Reset bg=Reset mod=DIM
 style 2:6-6 fg=Reset bg=Reset mod=DIM
 style 2:10-43 fg=Reset bg=Reset mod=BOLD
@@ -9855,7 +9832,7 @@ style 39:59-64 fg=Reset bg=Reset mod=BOLD
 style 39:65-69 fg=Reset bg=Reset mod=DIM
 
 === Inbox, error with no rows 120x40 ascii
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                          read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
       | +-------------------------------------------------------------------------------------------------------------+
    H  | | No rows yet. The last read failed.                                                                          |
    N x| | bots: inbox --json exited 1: index locked                                                                   |
@@ -9905,7 +9882,6 @@ style 0:31-31 fg=Reset bg=Reset mod=DIM
 style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
-style 0:108-118 fg=Reset bg=Reset mod=DIM
 style 1:6-6 fg=Reset bg=Reset mod=DIM
 style 1:8-118 fg=LightBlue bg=Reset mod=NONE
 style 2:6-6 fg=Reset bg=Reset mod=DIM
@@ -10036,7 +10012,7 @@ style 39:65-69 fg=Reset bg=Reset mod=DIM
 style 39:76-76 fg=Red bg=Reset mod=NONE
 
 === Routines, loading 80x24 color
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ Loading routines…  bots routines --json                                    │
  │                                                                            │
@@ -10071,7 +10047,6 @@ style 0:35-35 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:36-45 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:48-48 fg=Reset bg=Reset mod=DIM
 style 0:50-53 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:1-78 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -10128,7 +10103,7 @@ style 23:51-56 fg=LightBlue bg=Reset mod=BOLD
 style 23:57-61 fg=Reset bg=Reset mod=DIM
 
 === Routines, loading 120x40 color
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
       │ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
    H ●│ │ Loading routines…  bots routines --json                                                                     │
    D ●│ │                                                                                                             │
@@ -10179,7 +10154,6 @@ style 0:35-35 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:36-45 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:48-48 fg=Reset bg=Reset mod=DIM
 style 0:50-53 fg=Reset bg=Reset mod=DIM
-style 0:108-118 fg=Reset bg=Reset mod=DIM
 style 1:6-6 fg=Reset bg=Reset mod=DIM
 style 1:8-118 fg=LightBlue bg=Reset mod=NONE
 style 2:5-5 fg=Yellow bg=Reset mod=BOLD
@@ -10342,7 +10316,7 @@ style 7:9-14 fg=LightBlue bg=Reset mod=BOLD
 style 7:15-19 fg=Reset bg=Reset mod=DIM
 
 === Routines, loading 80x24 mono
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ Loading routines…  bots routines --json                                    │
  │                                                                            │
@@ -10377,7 +10351,6 @@ style 0:35-35 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:36-45 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:48-48 fg=Reset bg=Reset mod=DIM
 style 0:50-53 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
 style 2:20-41 fg=Reset bg=Reset mod=DIM
 style 23:1-8 fg=Reset bg=Reset mod=BOLD
@@ -10392,7 +10365,7 @@ style 23:51-56 fg=Reset bg=Reset mod=BOLD
 style 23:57-61 fg=Reset bg=Reset mod=DIM
 
 === Routines, loading 80x24 ascii
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
  +----------------------------------------------------------------------------+
  | Loading routines...  bots routines --json                                  |
  |                                                                            |
@@ -10427,7 +10400,6 @@ style 0:35-35 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:36-45 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:48-48 fg=Reset bg=Reset mod=DIM
 style 0:50-53 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:1-78 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-21 fg=Reset bg=Reset mod=BOLD
@@ -10484,7 +10456,7 @@ style 23:51-56 fg=LightBlue bg=Reset mod=BOLD
 style 23:57-61 fg=Reset bg=Reset mod=DIM
 
 === Routines, loading 120x40 mono
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
       │ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
    H ●│ │ Loading routines…  bots routines --json                                                                     │
    D ●│ │                                                                                                             │
@@ -10535,7 +10507,6 @@ style 0:35-35 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:36-45 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:48-48 fg=Reset bg=Reset mod=DIM
 style 0:50-53 fg=Reset bg=Reset mod=DIM
-style 0:108-118 fg=Reset bg=Reset mod=DIM
 style 1:6-6 fg=Reset bg=Reset mod=DIM
 style 2:5-5 fg=Reset bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
@@ -10590,7 +10561,7 @@ style 39:51-56 fg=Reset bg=Reset mod=BOLD
 style 39:57-61 fg=Reset bg=Reset mod=DIM
 
 === Routines, loading 120x40 ascii
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
       | +-------------------------------------------------------------------------------------------------------------+
    H !| | Loading routines...  bots routines --json                                                                   |
    D !| |                                                                                                             |
@@ -10641,7 +10612,6 @@ style 0:35-35 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:36-45 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:48-48 fg=Reset bg=Reset mod=DIM
 style 0:50-53 fg=Reset bg=Reset mod=DIM
-style 0:108-118 fg=Reset bg=Reset mod=DIM
 style 1:6-6 fg=Reset bg=Reset mod=DIM
 style 1:8-118 fg=LightBlue bg=Reset mod=NONE
 style 2:5-5 fg=Yellow bg=Reset mod=BOLD
@@ -11520,7 +11490,7 @@ style 39:51-56 fg=LightBlue bg=Reset mod=BOLD
 style 39:57-61 fg=Reset bg=Reset mod=DIM
 
 === Routines, stale with the rows kept 80x24 color
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 2m ago
  ╭─ Routines · stale 2m ──────────────────────────────────────────────────────╮
  │ ❯ ✓ digest                                                        every 6h │
  │     tell · until the digest is sent                                        │
@@ -11620,7 +11590,7 @@ style 23:15-19 fg=Reset bg=Reset mod=DIM
 style 23:33-33 fg=Red bg=Reset mod=NONE
 
 === Routines, stale with the rows kept 120x40 color
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 2m ago
       │ ╭─ Routines · stale 2m ───────────────────────────────╮ ╭─ digest · every 6h ─────────────────────────────────╮
    H ●│ │ ❯ ✓ digest                                 every 6h │ │ the morning digest                                  │
   [D]●│ │     tell · until the digest is sent                 │ │                                                     │
@@ -11932,7 +11902,7 @@ style 6:1-22 fg=LightBlue bg=Reset mod=NONE
 style 7:1-1 fg=Red bg=Reset mod=NONE
 
 === Routines, stale with the rows kept 80x24 mono
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 2m ago
  ╭─ Routines · stale 2m ──────────────────────────────────────────────────────╮
  │ ❯ ✓ digest                                                        every 6h │
  │     tell · until the digest is sent                                        │
@@ -11986,7 +11956,7 @@ style 23:9-14 fg=Reset bg=Reset mod=BOLD
 style 23:15-19 fg=Reset bg=Reset mod=DIM
 
 === Routines, stale with the rows kept 80x24 ascii
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 2m ago
  +- Routines - stale 2m ------------------------------------------------------+
  | > + digest                                                        every 6h |
  |     tell - until the digest is sent                                        |
@@ -12086,7 +12056,7 @@ style 23:15-19 fg=Reset bg=Reset mod=DIM
 style 23:33-33 fg=Red bg=Reset mod=NONE
 
 === Routines, stale with the rows kept 120x40 mono
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 2m ago
       │ ╭─ Routines · stale 2m ───────────────────────────────╮ ╭─ digest · every 6h ─────────────────────────────────╮
    H ●│ │ ❯ ✓ digest                                 every 6h │ │ the morning digest                                  │
   [D]●│ │     tell · until the digest is sent                 │ │                                                     │
@@ -12280,7 +12250,7 @@ style 39:51-56 fg=Reset bg=Reset mod=BOLD
 style 39:57-61 fg=Reset bg=Reset mod=DIM
 
 === Routines, stale with the rows kept 120x40 ascii
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 2m ago
       | +- Routines - stale 2m -------------------------------+ +- digest - every 6h ---------------------------------+
    H !| | > + digest                                 every 6h | | the morning digest                                  |
   [D]!| |     tell - until the digest is sent                 | |                                                     |
@@ -12554,7 +12524,7 @@ style 39:57-61 fg=Reset bg=Reset mod=DIM
 style 39:73-73 fg=Red bg=Reset mod=NONE
 
 === Routines, error with no rows 80x24 color
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ No rows yet. The last read failed.                                         │
  │ bots: routines --json exited 1: index locked                               │
@@ -12589,7 +12559,6 @@ style 0:35-35 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:36-45 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:48-48 fg=Reset bg=Reset mod=DIM
 style 0:50-53 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:1-78 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-36 fg=Reset bg=Reset mod=BOLD
@@ -12641,7 +12610,7 @@ style 23:15-19 fg=Reset bg=Reset mod=DIM
 style 23:33-33 fg=Red bg=Reset mod=NONE
 
 === Routines, error with no rows 120x40 color
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
       │ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
    H ●│ │ No rows yet. The last read failed.                                                                          │
    D ●│ │ bots: routines --json exited 1: index locked                                                                │
@@ -12692,7 +12661,6 @@ style 0:35-35 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:36-45 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:48-48 fg=Reset bg=Reset mod=DIM
 style 0:50-53 fg=Reset bg=Reset mod=DIM
-style 0:108-118 fg=Reset bg=Reset mod=DIM
 style 1:6-6 fg=Reset bg=Reset mod=DIM
 style 1:8-118 fg=LightBlue bg=Reset mod=NONE
 style 2:5-5 fg=Yellow bg=Reset mod=BOLD
@@ -12855,7 +12823,7 @@ style 6:1-22 fg=LightBlue bg=Reset mod=NONE
 style 7:1-1 fg=Red bg=Reset mod=NONE
 
 === Routines, error with no rows 80x24 mono
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ No rows yet. The last read failed.                                         │
  │ bots: routines --json exited 1: index locked                               │
@@ -12890,7 +12858,6 @@ style 0:35-35 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:36-45 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:48-48 fg=Reset bg=Reset mod=DIM
 style 0:50-53 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 2:3-36 fg=Reset bg=Reset mod=BOLD
 style 3:3-46 fg=Reset bg=Reset mod=DIM
 style 23:1-1 fg=Reset bg=Reset mod=BOLD
@@ -12899,7 +12866,7 @@ style 23:9-14 fg=Reset bg=Reset mod=BOLD
 style 23:15-19 fg=Reset bg=Reset mod=DIM
 
 === Routines, error with no rows 80x24 ascii
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
  +----------------------------------------------------------------------------+
  | No rows yet. The last read failed.                                         |
  | bots: routines --json exited 1: index locked                               |
@@ -12934,7 +12901,6 @@ style 0:35-35 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:36-45 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:48-48 fg=Reset bg=Reset mod=DIM
 style 0:50-53 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:1-78 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-36 fg=Reset bg=Reset mod=BOLD
@@ -12986,7 +12952,7 @@ style 23:15-19 fg=Reset bg=Reset mod=DIM
 style 23:33-33 fg=Red bg=Reset mod=NONE
 
 === Routines, error with no rows 120x40 mono
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
       │ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
    H ●│ │ No rows yet. The last read failed.                                                                          │
    D ●│ │ bots: routines --json exited 1: index locked                                                                │
@@ -13037,7 +13003,6 @@ style 0:35-35 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:36-45 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:48-48 fg=Reset bg=Reset mod=DIM
 style 0:50-53 fg=Reset bg=Reset mod=DIM
-style 0:108-118 fg=Reset bg=Reset mod=DIM
 style 1:6-6 fg=Reset bg=Reset mod=DIM
 style 2:5-5 fg=Reset bg=Reset mod=BOLD
 style 2:6-6 fg=Reset bg=Reset mod=DIM
@@ -13092,7 +13057,7 @@ style 39:51-56 fg=Reset bg=Reset mod=BOLD
 style 39:57-61 fg=Reset bg=Reset mod=DIM
 
 === Routines, error with no rows 120x40 ascii
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                      read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
       | +-------------------------------------------------------------------------------------------------------------+
    H !| | No rows yet. The last read failed.                                                                          |
    D !| | bots: routines --json exited 1: index locked                                                                |
@@ -13143,7 +13108,6 @@ style 0:35-35 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:36-45 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:48-48 fg=Reset bg=Reset mod=DIM
 style 0:50-53 fg=Reset bg=Reset mod=DIM
-style 0:108-118 fg=Reset bg=Reset mod=DIM
 style 1:6-6 fg=Reset bg=Reset mod=DIM
 style 1:8-118 fg=LightBlue bg=Reset mod=NONE
 style 2:5-5 fg=Yellow bg=Reset mod=BOLD
@@ -17520,7 +17484,7 @@ style 23:51-56 fg=LightBlue bg=Reset mod=BOLD
 style 23:57-61 fg=Reset bg=Reset mod=DIM
 
 === first run: activity 80x24 color
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ Your AI teammate                                                           │
  │ No bot in this repository yet.                                             │
@@ -17554,7 +17518,6 @@ style 0:31-31 fg=Reset bg=Reset mod=DIM
 style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:1-78 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-18 fg=Reset bg=Reset mod=BOLD
@@ -17621,7 +17584,7 @@ style 23:51-56 fg=LightBlue bg=Reset mod=BOLD
 style 23:57-61 fg=Reset bg=Reset mod=DIM
 
 === first run: activity 80x24 ascii
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
  +----------------------------------------------------------------------------+
  | Your AI teammate                                                           |
  | No bot in this repository yet.                                             |
@@ -17655,7 +17618,6 @@ style 0:31-31 fg=Reset bg=Reset mod=DIM
 style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:1-78 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-18 fg=Reset bg=Reset mod=BOLD
@@ -17722,7 +17684,7 @@ style 23:51-56 fg=LightBlue bg=Reset mod=BOLD
 style 23:57-61 fg=Reset bg=Reset mod=DIM
 
 === first run: inbox 80x24 color
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ Your AI teammate                                                           │
  │ No bot in this repository yet.                                             │
@@ -17756,7 +17718,6 @@ style 0:31-31 fg=Reset bg=Reset mod=DIM
 style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:1-78 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-18 fg=Reset bg=Reset mod=BOLD
@@ -17825,7 +17786,7 @@ style 23:64-69 fg=LightBlue bg=Reset mod=BOLD
 style 23:70-74 fg=Reset bg=Reset mod=DIM
 
 === first run: routines 80x24 color
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ Your AI teammate                                                           │
  │ No bot in this repository yet.                                             │
@@ -17859,7 +17820,6 @@ style 0:31-31 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:32-41 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:1-78 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-18 fg=Reset bg=Reset mod=BOLD
@@ -18049,7 +18009,7 @@ style 23:66-71 fg=LightBlue bg=Reset mod=BOLD
 style 23:72-76 fg=Reset bg=Reset mod=DIM
 
 === first run: the index line says built 80x24 color
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ Your AI teammate                                                           │
  │ No bot in this repository yet.                                             │
@@ -18083,7 +18043,6 @@ style 0:31-31 fg=Reset bg=Reset mod=DIM
 style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:1-78 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-18 fg=Reset bg=Reset mod=BOLD
@@ -21949,7 +21908,7 @@ style 7:12-17 fg=LightBlue bg=Reset mod=BOLD
 style 7:18-22 fg=Reset bg=Reset mod=DIM
 
 === sweep: a frame one column under the floor 23x8 ascii
-Too small - Ctrl+D exit
+Too small 23x8 - needs
 
 
 
@@ -22029,7 +21988,7 @@ style 9:9-14 fg=LightBlue bg=Reset mod=BOLD
 style 9:15-19 fg=Reset bg=Reset mod=DIM
 
 === sizes: the activity tab 40x12 color
- 1 Activity  2  3  4        read 0s ago
+ 1 Activity  2  3  4
  ╭────────────────────────────────────╮
  │ Loading activity…  bots activity … │
  │                                    │
@@ -22047,7 +22006,6 @@ style 0:2-11 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:13-13 fg=Reset bg=Reset mod=DIM
 style 0:16-16 fg=Reset bg=Reset mod=DIM
 style 0:19-19 fg=Reset bg=Reset mod=DIM
-style 0:28-38 fg=Reset bg=Reset mod=DIM
 style 1:1-38 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -22142,7 +22100,7 @@ style 15:47-52 fg=LightBlue bg=Reset mod=BOLD
 style 15:53-57 fg=Reset bg=Reset mod=DIM
 
 === sizes: the activity tab 80x24 color
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ Loading activity…  bots activity --json                                    │
  │                                                                            │
@@ -22176,7 +22134,6 @@ style 0:31-31 fg=Reset bg=Reset mod=DIM
 style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:1-78 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -22303,7 +22260,7 @@ style 9:13-18 fg=LightBlue bg=Reset mod=BOLD
 style 9:19-23 fg=Reset bg=Reset mod=DIM
 
 === sizes: the inbox tab 40x12 color
- 1  2 Inbox  3  4           read 0s ago
+ 1  2 Inbox  3  4
  ╭────────────────────────────────────╮
  │ Loading inbox…  bots inbox --json  │
  │                                    │
@@ -22321,7 +22278,6 @@ style 0:4-4 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:5-11 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:13-13 fg=Reset bg=Reset mod=DIM
 style 0:16-16 fg=Reset bg=Reset mod=DIM
-style 0:28-38 fg=Reset bg=Reset mod=DIM
 style 1:1-38 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-16 fg=Reset bg=Reset mod=BOLD
@@ -22416,7 +22372,7 @@ style 15:47-52 fg=LightBlue bg=Reset mod=BOLD
 style 15:53-57 fg=Reset bg=Reset mod=DIM
 
 === sizes: the inbox tab 80x24 color
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ Loading inbox…  bots inbox --json                                          │
  │                                                                            │
@@ -22450,7 +22406,6 @@ style 0:31-31 fg=Reset bg=Reset mod=DIM
 style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:1-78 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-16 fg=Reset bg=Reset mod=BOLD
@@ -22579,7 +22534,7 @@ style 9:9-14 fg=LightBlue bg=Reset mod=BOLD
 style 9:15-19 fg=Reset bg=Reset mod=DIM
 
 === sizes: the routines tab 40x12 color
- 1  2  3 Routines  4        read 0s ago
+ 1  2  3 Routines  4
  ╭────────────────────────────────────╮
  │ Loading routines…  bots routines … │
  │                                    │
@@ -22597,7 +22552,6 @@ style 0:6-6 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:7-7 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:8-17 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:19-19 fg=Reset bg=Reset mod=DIM
-style 0:28-38 fg=Reset bg=Reset mod=DIM
 style 1:1-38 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -22692,7 +22646,7 @@ style 15:47-52 fg=LightBlue bg=Reset mod=BOLD
 style 15:53-57 fg=Reset bg=Reset mod=DIM
 
 === sizes: the routines tab 80x24 color
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ Loading routines…  bots routines --json                                    │
  │                                                                            │
@@ -22726,7 +22680,6 @@ style 0:31-31 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:32-41 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:1-78 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -22803,7 +22756,7 @@ style 7:9-14 fg=LightBlue bg=Reset mod=BOLD
 style 7:15-19 fg=Reset bg=Reset mod=DIM
 
 === sizes: the chat tab 30x10 color
- 1  2  3  4 Chat  read 0s ago
+ 1  2  3  4 Chat
 
 
 
@@ -22819,7 +22772,6 @@ style 0:7-7 fg=Reset bg=Reset mod=DIM
 style 0:9-9 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:10-10 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:11-16 fg=Reset bg=Reset mod=BOLD | REVERSED
-style 0:18-28 fg=Reset bg=Reset mod=DIM
 style 9:1-1 fg=LightBlue bg=Reset mod=BOLD
 style 9:2-6 fg=Reset bg=Reset mod=DIM
 style 9:9-9 fg=LightBlue bg=Reset mod=BOLD
@@ -22828,7 +22780,7 @@ style 9:16-21 fg=LightBlue bg=Reset mod=BOLD
 style 9:22-26 fg=Reset bg=Reset mod=DIM
 
 === sizes: the chat tab 40x12 color
- 1  2  3  4 Chat            read 0s ago
+ 1  2  3  4 Chat
 
 
 
@@ -22846,7 +22798,6 @@ style 0:7-7 fg=Reset bg=Reset mod=DIM
 style 0:9-9 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:10-10 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:11-16 fg=Reset bg=Reset mod=BOLD | REVERSED
-style 0:28-38 fg=Reset bg=Reset mod=DIM
 style 11:1-8 fg=LightBlue bg=Reset mod=BOLD
 style 11:9-13 fg=Reset bg=Reset mod=DIM
 style 11:16-16 fg=LightBlue bg=Reset mod=BOLD
@@ -22898,7 +22849,7 @@ style 15:47-52 fg=LightBlue bg=Reset mod=BOLD
 style 15:53-57 fg=Reset bg=Reset mod=DIM
 
 === sizes: the chat tab 80x24 color
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
 
 
 
@@ -22932,7 +22883,6 @@ style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:43-43 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:44-44 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:45-50 fg=Reset bg=Reset mod=BOLD | REVERSED
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 9:33-46 fg=Reset bg=Reset mod=BOLD
 style 10:29-50 fg=Reset bg=Reset mod=DIM
 style 12:36-58 fg=Reset bg=Reset mod=DIM
@@ -23778,7 +23728,7 @@ style 7:9-14 fg=LightBlue bg=Reset mod=BOLD
 style 7:15-19 fg=Reset bg=Reset mod=DIM
 
 === one row body: a stale chat keeps its age 80x8 color
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 0s ago
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 2m ago
    hello · 4 messages · stale 2m
 
      Messages from the last successful read stay on screen.
@@ -24545,7 +24495,7 @@ style 39:51-56 fg=LightBlue bg=Reset mod=BOLD
 style 39:57-61 fg=Reset bg=Reset mod=DIM
 
 === keys: the shell on activity 80x24 color
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ Loading activity…  bots activity --json                                    │
  │                                                                            │
@@ -24579,7 +24529,6 @@ style 0:31-31 fg=Reset bg=Reset mod=DIM
 style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:1-78 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -24729,7 +24678,7 @@ style 23:64-69 fg=LightBlue bg=Reset mod=BOLD
 style 23:70-74 fg=Reset bg=Reset mod=DIM
 
 === keys: the shell on chat 80x24 color
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
 
 
 
@@ -24763,7 +24712,6 @@ style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:43-43 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:44-44 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:45-50 fg=Reset bg=Reset mod=BOLD | REVERSED
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 9:24-54 fg=Reset bg=Reset mod=BOLD
 style 10:25-53 fg=Reset bg=Reset mod=DIM
 style 12:36-58 fg=Reset bg=Reset mod=DIM
@@ -24785,7 +24733,7 @@ style 23:66-71 fg=LightBlue bg=Reset mod=BOLD
 style 23:72-76 fg=Reset bg=Reset mod=DIM
 
 === keys: the shell on chat 120x40 color
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                          read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
       │
      ○│
      ○│
@@ -24835,7 +24783,6 @@ style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:43-43 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:44-44 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:45-50 fg=Reset bg=Reset mod=BOLD | REVERSED
-style 0:108-118 fg=Reset bg=Reset mod=DIM
 style 1:6-6 fg=Reset bg=Reset mod=DIM
 style 2:5-6 fg=Reset bg=Reset mod=DIM
 style 3:5-6 fg=Reset bg=Reset mod=DIM
@@ -24897,7 +24844,7 @@ style 39:82-87 fg=LightBlue bg=Reset mod=BOLD
 style 39:88-92 fg=Reset bg=Reset mod=DIM
 
 === keys: the chat tab with a bot 80x24 color
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
    hello
 
 
@@ -24931,7 +24878,6 @@ style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:43-43 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:44-44 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:45-50 fg=Reset bg=Reset mod=BOLD | REVERSED
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:3-7 fg=LightBlue bg=Reset mod=BOLD
 style 6:30-34 fg=Reset bg=Reset mod=BOLD
 style 6:35-49 fg=Reset bg=Reset mod=DIM
@@ -24964,7 +24910,7 @@ style 23:66-71 fg=LightBlue bg=Reset mod=BOLD
 style 23:72-76 fg=Reset bg=Reset mod=DIM
 
 === keys: the chat footer in typing 80x24 color
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
    hello
 
 
@@ -24998,7 +24944,6 @@ style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:43-43 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:44-44 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:45-50 fg=Reset bg=Reset mod=BOLD | REVERSED
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:3-7 fg=LightBlue bg=Reset mod=BOLD
 style 6:30-34 fg=Reset bg=Reset mod=BOLD
 style 6:35-49 fg=Reset bg=Reset mod=DIM
@@ -25029,7 +24974,7 @@ style 23:64-68 fg=Reset bg=Reset mod=DIM
 cursor 7,19
 
 === keys: the chat footer in picking 80x24 color
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
    choose a bot
      No bots installed.
 
@@ -25063,7 +25008,6 @@ style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:43-43 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:44-44 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:45-50 fg=Reset bg=Reset mod=BOLD | REVERSED
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:3-14 fg=LightBlue bg=Reset mod=BOLD
 style 23:1-2 fg=LightBlue bg=Reset mod=BOLD
 style 23:3-9 fg=Reset bg=Reset mod=DIM
@@ -25075,7 +25019,7 @@ style 23:40-45 fg=LightBlue bg=Reset mod=BOLD
 style 23:46-50 fg=Reset bg=Reset mod=DIM
 
 === keys: the chat footer with a send in flight 80x24 color
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
    hello
 
 
@@ -25109,7 +25053,6 @@ style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:43-43 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:44-44 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:45-50 fg=Reset bg=Reset mod=BOLD | REVERSED
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:3-7 fg=LightBlue bg=Reset mod=BOLD
 style 6:30-34 fg=Reset bg=Reset mod=BOLD
 style 6:35-49 fg=Reset bg=Reset mod=DIM
@@ -25453,7 +25396,7 @@ style 23:74-78 fg=Reset bg=Reset mod=DIM
 cursor 4,21
 
 === keys: header bot count 80x24 color
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ Loading activity…  bots activity --json                                    │
  │                                                                            │
@@ -25487,7 +25430,6 @@ style 0:31-31 fg=Reset bg=Reset mod=DIM
 style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:1-78 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -25903,7 +25845,7 @@ style 23:41-45 fg=Reset bg=Reset mod=DIM
 style 23:59-59 fg=Red bg=Reset mod=NONE
 
 === keys: status row first line 80x24 color
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ Loading activity…  bots activity --json                                    │
  │                                                                            │
@@ -25937,7 +25879,6 @@ style 0:31-31 fg=Reset bg=Reset mod=DIM
 style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:1-78 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -25993,7 +25934,7 @@ style 23:41-45 fg=Reset bg=Reset mod=DIM
 style 23:59-59 fg=Red bg=Reset mod=NONE
 
 === keys: status row control characters 80x24 color
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
  ╭────────────────────────────────────────────────────────────────────────────╮
  │ Loading activity…  bots activity --json                                    │
  │                                                                            │
@@ -26027,7 +25968,6 @@ style 0:31-31 fg=Reset bg=Reset mod=DIM
 style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:1-78 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -27034,32 +26974,32 @@ Too small
 
 
 === keys: every size from 1x1 to 40x10 11x1 color
-Too small ·
+Too small 1
 
 === keys: every size from 1x1 to 40x10 11x2 color
-Too small ·
+Too small 1
 
 
 === keys: every size from 1x1 to 40x10 11x3 color
-Too small ·
+Too small 1
 
 
 
 === keys: every size from 1x1 to 40x10 11x4 color
-Too small ·
+Too small 1
 
 
 
 
 === keys: every size from 1x1 to 40x10 11x5 color
-Too small ·
+Too small 1
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 11x6 color
-Too small ·
+Too small 1
 
 
 
@@ -27067,7 +27007,7 @@ Too small ·
 
 
 === keys: every size from 1x1 to 40x10 11x7 color
-Too small ·
+Too small 1
 
 
 
@@ -27076,7 +27016,7 @@ Too small ·
 
 
 === keys: every size from 1x1 to 40x10 11x8 color
-Too small ·
+Too small 1
 
 
 
@@ -27086,7 +27026,7 @@ Too small ·
 
 
 === keys: every size from 1x1 to 40x10 11x9 color
-Too small ·
+Too small 1
 
 
 
@@ -27097,7 +27037,7 @@ Too small ·
 
 
 === keys: every size from 1x1 to 40x10 11x10 color
-Too small ·
+Too small 1
 
 
 
@@ -27109,32 +27049,32 @@ Too small ·
 
 
 === keys: every size from 1x1 to 40x10 12x1 color
-Too small ·
+Too small 12
 
 === keys: every size from 1x1 to 40x10 12x2 color
-Too small ·
+Too small 12
 
 
 === keys: every size from 1x1 to 40x10 12x3 color
-Too small ·
+Too small 12
 
 
 
 === keys: every size from 1x1 to 40x10 12x4 color
-Too small ·
+Too small 12
 
 
 
 
 === keys: every size from 1x1 to 40x10 12x5 color
-Too small ·
+Too small 12
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 12x6 color
-Too small ·
+Too small 12
 
 
 
@@ -27142,7 +27082,7 @@ Too small ·
 
 
 === keys: every size from 1x1 to 40x10 12x7 color
-Too small ·
+Too small 12
 
 
 
@@ -27151,7 +27091,7 @@ Too small ·
 
 
 === keys: every size from 1x1 to 40x10 12x8 color
-Too small ·
+Too small 12
 
 
 
@@ -27161,7 +27101,7 @@ Too small ·
 
 
 === keys: every size from 1x1 to 40x10 12x9 color
-Too small ·
+Too small 12
 
 
 
@@ -27172,7 +27112,7 @@ Too small ·
 
 
 === keys: every size from 1x1 to 40x10 12x10 color
-Too small ·
+Too small 12
 
 
 
@@ -27184,32 +27124,32 @@ Too small ·
 
 
 === keys: every size from 1x1 to 40x10 13x1 color
-Too small · C
+Too small 13x
 
 === keys: every size from 1x1 to 40x10 13x2 color
-Too small · C
+Too small 13x
 
 
 === keys: every size from 1x1 to 40x10 13x3 color
-Too small · C
+Too small 13x
 
 
 
 === keys: every size from 1x1 to 40x10 13x4 color
-Too small · C
+Too small 13x
 
 
 
 
 === keys: every size from 1x1 to 40x10 13x5 color
-Too small · C
+Too small 13x
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 13x6 color
-Too small · C
+Too small 13x
 
 
 
@@ -27217,7 +27157,7 @@ Too small · C
 
 
 === keys: every size from 1x1 to 40x10 13x7 color
-Too small · C
+Too small 13x
 
 
 
@@ -27226,7 +27166,7 @@ Too small · C
 
 
 === keys: every size from 1x1 to 40x10 13x8 color
-Too small · C
+Too small 13x
 
 
 
@@ -27236,7 +27176,7 @@ Too small · C
 
 
 === keys: every size from 1x1 to 40x10 13x9 color
-Too small · C
+Too small 13x
 
 
 
@@ -27247,7 +27187,7 @@ Too small · C
 
 
 === keys: every size from 1x1 to 40x10 13x10 color
-Too small · C
+Too small 13x
 
 
 
@@ -27259,32 +27199,32 @@ Too small · C
 
 
 === keys: every size from 1x1 to 40x10 14x1 color
-Too small · Ct
+Too small 14x1
 
 === keys: every size from 1x1 to 40x10 14x2 color
-Too small · Ct
+Too small 14x2
 
 
 === keys: every size from 1x1 to 40x10 14x3 color
-Too small · Ct
+Too small 14x3
 
 
 
 === keys: every size from 1x1 to 40x10 14x4 color
-Too small · Ct
+Too small 14x4
 
 
 
 
 === keys: every size from 1x1 to 40x10 14x5 color
-Too small · Ct
+Too small 14x5
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 14x6 color
-Too small · Ct
+Too small 14x6
 
 
 
@@ -27292,7 +27232,7 @@ Too small · Ct
 
 
 === keys: every size from 1x1 to 40x10 14x7 color
-Too small · Ct
+Too small 14x7
 
 
 
@@ -27301,7 +27241,7 @@ Too small · Ct
 
 
 === keys: every size from 1x1 to 40x10 14x8 color
-Too small · Ct
+Too small 14x8
 
 
 
@@ -27311,7 +27251,7 @@ Too small · Ct
 
 
 === keys: every size from 1x1 to 40x10 14x9 color
-Too small · Ct
+Too small 14x9
 
 
 
@@ -27322,7 +27262,7 @@ Too small · Ct
 
 
 === keys: every size from 1x1 to 40x10 14x10 color
-Too small · Ct
+Too small 14x1
 
 
 
@@ -27334,32 +27274,32 @@ Too small · Ct
 
 
 === keys: every size from 1x1 to 40x10 15x1 color
-Too small · Ctr
+Too small 15x1
 
 === keys: every size from 1x1 to 40x10 15x2 color
-Too small · Ctr
+Too small 15x2
 
 
 === keys: every size from 1x1 to 40x10 15x3 color
-Too small · Ctr
+Too small 15x3
 
 
 
 === keys: every size from 1x1 to 40x10 15x4 color
-Too small · Ctr
+Too small 15x4
 
 
 
 
 === keys: every size from 1x1 to 40x10 15x5 color
-Too small · Ctr
+Too small 15x5
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 15x6 color
-Too small · Ctr
+Too small 15x6
 
 
 
@@ -27367,7 +27307,7 @@ Too small · Ctr
 
 
 === keys: every size from 1x1 to 40x10 15x7 color
-Too small · Ctr
+Too small 15x7
 
 
 
@@ -27376,7 +27316,7 @@ Too small · Ctr
 
 
 === keys: every size from 1x1 to 40x10 15x8 color
-Too small · Ctr
+Too small 15x8
 
 
 
@@ -27386,7 +27326,7 @@ Too small · Ctr
 
 
 === keys: every size from 1x1 to 40x10 15x9 color
-Too small · Ctr
+Too small 15x9
 
 
 
@@ -27397,7 +27337,7 @@ Too small · Ctr
 
 
 === keys: every size from 1x1 to 40x10 15x10 color
-Too small · Ctr
+Too small 15x10
 
 
 
@@ -27409,32 +27349,32 @@ Too small · Ctr
 
 
 === keys: every size from 1x1 to 40x10 16x1 color
-Too small · Ctrl
+Too small 16x1 ·
 
 === keys: every size from 1x1 to 40x10 16x2 color
-Too small · Ctrl
+Too small 16x2 ·
 
 
 === keys: every size from 1x1 to 40x10 16x3 color
-Too small · Ctrl
+Too small 16x3 ·
 
 
 
 === keys: every size from 1x1 to 40x10 16x4 color
-Too small · Ctrl
+Too small 16x4 ·
 
 
 
 
 === keys: every size from 1x1 to 40x10 16x5 color
-Too small · Ctrl
+Too small 16x5 ·
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 16x6 color
-Too small · Ctrl
+Too small 16x6 ·
 
 
 
@@ -27442,7 +27382,7 @@ Too small · Ctrl
 
 
 === keys: every size from 1x1 to 40x10 16x7 color
-Too small · Ctrl
+Too small 16x7 ·
 
 
 
@@ -27451,7 +27391,7 @@ Too small · Ctrl
 
 
 === keys: every size from 1x1 to 40x10 16x8 color
-Too small · Ctrl
+Too small 16x8 ·
 
 
 
@@ -27461,7 +27401,7 @@ Too small · Ctrl
 
 
 === keys: every size from 1x1 to 40x10 16x9 color
-Too small · Ctrl
+Too small 16x9 ·
 
 
 
@@ -27472,7 +27412,7 @@ Too small · Ctrl
 
 
 === keys: every size from 1x1 to 40x10 16x10 color
-Too small · Ctrl
+Too small 16x10
 
 
 
@@ -27484,32 +27424,32 @@ Too small · Ctrl
 
 
 === keys: every size from 1x1 to 40x10 17x1 color
-Too small · Ctrl+
+Too small 17x1 ·
 
 === keys: every size from 1x1 to 40x10 17x2 color
-Too small · Ctrl+
+Too small 17x2 ·
 
 
 === keys: every size from 1x1 to 40x10 17x3 color
-Too small · Ctrl+
+Too small 17x3 ·
 
 
 
 === keys: every size from 1x1 to 40x10 17x4 color
-Too small · Ctrl+
+Too small 17x4 ·
 
 
 
 
 === keys: every size from 1x1 to 40x10 17x5 color
-Too small · Ctrl+
+Too small 17x5 ·
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 17x6 color
-Too small · Ctrl+
+Too small 17x6 ·
 
 
 
@@ -27517,7 +27457,7 @@ Too small · Ctrl+
 
 
 === keys: every size from 1x1 to 40x10 17x7 color
-Too small · Ctrl+
+Too small 17x7 ·
 
 
 
@@ -27526,7 +27466,7 @@ Too small · Ctrl+
 
 
 === keys: every size from 1x1 to 40x10 17x8 color
-Too small · Ctrl+
+Too small 17x8 ·
 
 
 
@@ -27536,7 +27476,7 @@ Too small · Ctrl+
 
 
 === keys: every size from 1x1 to 40x10 17x9 color
-Too small · Ctrl+
+Too small 17x9 ·
 
 
 
@@ -27547,7 +27487,7 @@ Too small · Ctrl+
 
 
 === keys: every size from 1x1 to 40x10 17x10 color
-Too small · Ctrl+
+Too small 17x10 ·
 
 
 
@@ -27559,32 +27499,32 @@ Too small · Ctrl+
 
 
 === keys: every size from 1x1 to 40x10 18x1 color
-Too small · Ctrl+D
+Too small 18x1 · n
 
 === keys: every size from 1x1 to 40x10 18x2 color
-Too small · Ctrl+D
+Too small 18x2 · n
 
 
 === keys: every size from 1x1 to 40x10 18x3 color
-Too small · Ctrl+D
+Too small 18x3 · n
 
 
 
 === keys: every size from 1x1 to 40x10 18x4 color
-Too small · Ctrl+D
+Too small 18x4 · n
 
 
 
 
 === keys: every size from 1x1 to 40x10 18x5 color
-Too small · Ctrl+D
+Too small 18x5 · n
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 18x6 color
-Too small · Ctrl+D
+Too small 18x6 · n
 
 
 
@@ -27592,7 +27532,7 @@ Too small · Ctrl+D
 
 
 === keys: every size from 1x1 to 40x10 18x7 color
-Too small · Ctrl+D
+Too small 18x7 · n
 
 
 
@@ -27601,7 +27541,7 @@ Too small · Ctrl+D
 
 
 === keys: every size from 1x1 to 40x10 18x8 color
-Too small · Ctrl+D
+Too small 18x8 · n
 
 
 
@@ -27611,7 +27551,7 @@ Too small · Ctrl+D
 
 
 === keys: every size from 1x1 to 40x10 18x9 color
-Too small · Ctrl+D
+Too small 18x9 · n
 
 
 
@@ -27622,7 +27562,7 @@ Too small · Ctrl+D
 
 
 === keys: every size from 1x1 to 40x10 18x10 color
-Too small · Ctrl+D
+Too small 18x10 ·
 
 
 
@@ -27634,32 +27574,32 @@ Too small · Ctrl+D
 
 
 === keys: every size from 1x1 to 40x10 19x1 color
-Too small · Ctrl+D
+Too small 19x1 · ne
 
 === keys: every size from 1x1 to 40x10 19x2 color
-Too small · Ctrl+D
+Too small 19x2 · ne
 
 
 === keys: every size from 1x1 to 40x10 19x3 color
-Too small · Ctrl+D
+Too small 19x3 · ne
 
 
 
 === keys: every size from 1x1 to 40x10 19x4 color
-Too small · Ctrl+D
+Too small 19x4 · ne
 
 
 
 
 === keys: every size from 1x1 to 40x10 19x5 color
-Too small · Ctrl+D
+Too small 19x5 · ne
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 19x6 color
-Too small · Ctrl+D
+Too small 19x6 · ne
 
 
 
@@ -27667,7 +27607,7 @@ Too small · Ctrl+D
 
 
 === keys: every size from 1x1 to 40x10 19x7 color
-Too small · Ctrl+D
+Too small 19x7 · ne
 
 
 
@@ -27676,7 +27616,7 @@ Too small · Ctrl+D
 
 
 === keys: every size from 1x1 to 40x10 19x8 color
-Too small · Ctrl+D
+Too small 19x8 · ne
 
 
 
@@ -27686,7 +27626,7 @@ Too small · Ctrl+D
 
 
 === keys: every size from 1x1 to 40x10 19x9 color
-Too small · Ctrl+D
+Too small 19x9 · ne
 
 
 
@@ -27697,7 +27637,7 @@ Too small · Ctrl+D
 
 
 === keys: every size from 1x1 to 40x10 19x10 color
-Too small · Ctrl+D
+Too small 19x10 · n
 
 
 
@@ -27709,32 +27649,32 @@ Too small · Ctrl+D
 
 
 === keys: every size from 1x1 to 40x10 20x1 color
-Too small · Ctrl+D e
+Too small 20x1 · nee
 
 === keys: every size from 1x1 to 40x10 20x2 color
-Too small · Ctrl+D e
+Too small 20x2 · nee
 
 
 === keys: every size from 1x1 to 40x10 20x3 color
-Too small · Ctrl+D e
+Too small 20x3 · nee
 
 
 
 === keys: every size from 1x1 to 40x10 20x4 color
-Too small · Ctrl+D e
+Too small 20x4 · nee
 
 
 
 
 === keys: every size from 1x1 to 40x10 20x5 color
-Too small · Ctrl+D e
+Too small 20x5 · nee
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 20x6 color
-Too small · Ctrl+D e
+Too small 20x6 · nee
 
 
 
@@ -27742,7 +27682,7 @@ Too small · Ctrl+D e
 
 
 === keys: every size from 1x1 to 40x10 20x7 color
-Too small · Ctrl+D e
+Too small 20x7 · nee
 
 
 
@@ -27751,7 +27691,7 @@ Too small · Ctrl+D e
 
 
 === keys: every size from 1x1 to 40x10 20x8 color
-Too small · Ctrl+D e
+Too small 20x8 · nee
 
 
 
@@ -27761,7 +27701,7 @@ Too small · Ctrl+D e
 
 
 === keys: every size from 1x1 to 40x10 20x9 color
-Too small · Ctrl+D e
+Too small 20x9 · nee
 
 
 
@@ -27772,7 +27712,7 @@ Too small · Ctrl+D e
 
 
 === keys: every size from 1x1 to 40x10 20x10 color
-Too small · Ctrl+D e
+Too small 20x10 · ne
 
 
 
@@ -27784,32 +27724,32 @@ Too small · Ctrl+D e
 
 
 === keys: every size from 1x1 to 40x10 21x1 color
-Too small · Ctrl+D ex
+Too small 21x1 · need
 
 === keys: every size from 1x1 to 40x10 21x2 color
-Too small · Ctrl+D ex
+Too small 21x2 · need
 
 
 === keys: every size from 1x1 to 40x10 21x3 color
-Too small · Ctrl+D ex
+Too small 21x3 · need
 
 
 
 === keys: every size from 1x1 to 40x10 21x4 color
-Too small · Ctrl+D ex
+Too small 21x4 · need
 
 
 
 
 === keys: every size from 1x1 to 40x10 21x5 color
-Too small · Ctrl+D ex
+Too small 21x5 · need
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 21x6 color
-Too small · Ctrl+D ex
+Too small 21x6 · need
 
 
 
@@ -27817,7 +27757,7 @@ Too small · Ctrl+D ex
 
 
 === keys: every size from 1x1 to 40x10 21x7 color
-Too small · Ctrl+D ex
+Too small 21x7 · need
 
 
 
@@ -27826,7 +27766,7 @@ Too small · Ctrl+D ex
 
 
 === keys: every size from 1x1 to 40x10 21x8 color
-Too small · Ctrl+D ex
+Too small 21x8 · need
 
 
 
@@ -27836,7 +27776,7 @@ Too small · Ctrl+D ex
 
 
 === keys: every size from 1x1 to 40x10 21x9 color
-Too small · Ctrl+D ex
+Too small 21x9 · need
 
 
 
@@ -27847,7 +27787,7 @@ Too small · Ctrl+D ex
 
 
 === keys: every size from 1x1 to 40x10 21x10 color
-Too small · Ctrl+D ex
+Too small 21x10 · nee
 
 
 
@@ -27859,32 +27799,32 @@ Too small · Ctrl+D ex
 
 
 === keys: every size from 1x1 to 40x10 22x1 color
-Too small · Ctrl+D exi
+Too small 22x1 · needs
 
 === keys: every size from 1x1 to 40x10 22x2 color
-Too small · Ctrl+D exi
+Too small 22x2 · needs
 
 
 === keys: every size from 1x1 to 40x10 22x3 color
-Too small · Ctrl+D exi
+Too small 22x3 · needs
 
 
 
 === keys: every size from 1x1 to 40x10 22x4 color
-Too small · Ctrl+D exi
+Too small 22x4 · needs
 
 
 
 
 === keys: every size from 1x1 to 40x10 22x5 color
-Too small · Ctrl+D exi
+Too small 22x5 · needs
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 22x6 color
-Too small · Ctrl+D exi
+Too small 22x6 · needs
 
 
 
@@ -27892,7 +27832,7 @@ Too small · Ctrl+D exi
 
 
 === keys: every size from 1x1 to 40x10 22x7 color
-Too small · Ctrl+D exi
+Too small 22x7 · needs
 
 
 
@@ -27901,7 +27841,7 @@ Too small · Ctrl+D exi
 
 
 === keys: every size from 1x1 to 40x10 22x8 color
-Too small · Ctrl+D exi
+Too small 22x8 · needs
 
 
 
@@ -27911,7 +27851,7 @@ Too small · Ctrl+D exi
 
 
 === keys: every size from 1x1 to 40x10 22x9 color
-Too small · Ctrl+D exi
+Too small 22x9 · needs
 
 
 
@@ -27922,7 +27862,7 @@ Too small · Ctrl+D exi
 
 
 === keys: every size from 1x1 to 40x10 22x10 color
-Too small · Ctrl+D exi
+Too small 22x10 · need
 
 
 
@@ -27934,32 +27874,32 @@ Too small · Ctrl+D exi
 
 
 === keys: every size from 1x1 to 40x10 23x1 color
-Too small · Ctrl+D exit
+Too small 23x1 · needs
 
 === keys: every size from 1x1 to 40x10 23x2 color
-Too small · Ctrl+D exit
+Too small 23x2 · needs
 
 
 === keys: every size from 1x1 to 40x10 23x3 color
-Too small · Ctrl+D exit
+Too small 23x3 · needs
 
 
 
 === keys: every size from 1x1 to 40x10 23x4 color
-Too small · Ctrl+D exit
+Too small 23x4 · needs
 
 
 
 
 === keys: every size from 1x1 to 40x10 23x5 color
-Too small · Ctrl+D exit
+Too small 23x5 · needs
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 23x6 color
-Too small · Ctrl+D exit
+Too small 23x6 · needs
 
 
 
@@ -27967,7 +27907,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 23x7 color
-Too small · Ctrl+D exit
+Too small 23x7 · needs
 
 
 
@@ -27976,7 +27916,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 23x8 color
-Too small · Ctrl+D exit
+Too small 23x8 · needs
 
 
 
@@ -27986,7 +27926,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 23x9 color
-Too small · Ctrl+D exit
+Too small 23x9 · needs
 
 
 
@@ -27997,7 +27937,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 23x10 color
-Too small · Ctrl+D exit
+Too small 23x10 · needs
 
 
 
@@ -28009,32 +27949,32 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 24x1 color
-Too small · Ctrl+D exit
+Too small 24x1 · needs 2
 
 === keys: every size from 1x1 to 40x10 24x2 color
-Too small · Ctrl+D exit
+Too small 24x2 · needs 2
 
 
 === keys: every size from 1x1 to 40x10 24x3 color
-Too small · Ctrl+D exit
+Too small 24x3 · needs 2
 
 
 
 === keys: every size from 1x1 to 40x10 24x4 color
-Too small · Ctrl+D exit
+Too small 24x4 · needs 2
 
 
 
 
 === keys: every size from 1x1 to 40x10 24x5 color
-Too small · Ctrl+D exit
+Too small 24x5 · needs 2
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 24x6 color
-Too small · Ctrl+D exit
+Too small 24x6 · needs 2
 
 
 
@@ -28042,7 +27982,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 24x7 color
-Too small · Ctrl+D exit
+Too small 24x7 · needs 2
 
 
 
@@ -28156,32 +28096,32 @@ style 9:9-14 fg=LightBlue bg=Reset mod=BOLD
 style 9:15-19 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 25x1 color
-Too small · Ctrl+D exit
+Too small 25x1 · needs 24
 
 === keys: every size from 1x1 to 40x10 25x2 color
-Too small · Ctrl+D exit
+Too small 25x2 · needs 24
 
 
 === keys: every size from 1x1 to 40x10 25x3 color
-Too small · Ctrl+D exit
+Too small 25x3 · needs 24
 
 
 
 === keys: every size from 1x1 to 40x10 25x4 color
-Too small · Ctrl+D exit
+Too small 25x4 · needs 24
 
 
 
 
 === keys: every size from 1x1 to 40x10 25x5 color
-Too small · Ctrl+D exit
+Too small 25x5 · needs 24
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 25x6 color
-Too small · Ctrl+D exit
+Too small 25x6 · needs 24
 
 
 
@@ -28189,7 +28129,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 25x7 color
-Too small · Ctrl+D exit
+Too small 25x7 · needs 24
 
 
 
@@ -28303,32 +28243,32 @@ style 9:9-14 fg=LightBlue bg=Reset mod=BOLD
 style 9:15-19 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 26x1 color
-Too small · Ctrl+D exit
+Too small 26x1 · needs 24x
 
 === keys: every size from 1x1 to 40x10 26x2 color
-Too small · Ctrl+D exit
+Too small 26x2 · needs 24x
 
 
 === keys: every size from 1x1 to 40x10 26x3 color
-Too small · Ctrl+D exit
+Too small 26x3 · needs 24x
 
 
 
 === keys: every size from 1x1 to 40x10 26x4 color
-Too small · Ctrl+D exit
+Too small 26x4 · needs 24x
 
 
 
 
 === keys: every size from 1x1 to 40x10 26x5 color
-Too small · Ctrl+D exit
+Too small 26x5 · needs 24x
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 26x6 color
-Too small · Ctrl+D exit
+Too small 26x6 · needs 24x
 
 
 
@@ -28336,7 +28276,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 26x7 color
-Too small · Ctrl+D exit
+Too small 26x7 · needs 24x
 
 
 
@@ -28450,32 +28390,32 @@ style 9:9-14 fg=LightBlue bg=Reset mod=BOLD
 style 9:15-19 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 27x1 color
-Too small · Ctrl+D exit
+Too small 27x1 · needs 24x8
 
 === keys: every size from 1x1 to 40x10 27x2 color
-Too small · Ctrl+D exit
+Too small 27x2 · needs 24x8
 
 
 === keys: every size from 1x1 to 40x10 27x3 color
-Too small · Ctrl+D exit
+Too small 27x3 · needs 24x8
 
 
 
 === keys: every size from 1x1 to 40x10 27x4 color
-Too small · Ctrl+D exit
+Too small 27x4 · needs 24x8
 
 
 
 
 === keys: every size from 1x1 to 40x10 27x5 color
-Too small · Ctrl+D exit
+Too small 27x5 · needs 24x8
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 27x6 color
-Too small · Ctrl+D exit
+Too small 27x6 · needs 24x8
 
 
 
@@ -28483,7 +28423,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 27x7 color
-Too small · Ctrl+D exit
+Too small 27x7 · needs 24x8
 
 
 
@@ -28597,32 +28537,32 @@ style 9:9-14 fg=LightBlue bg=Reset mod=BOLD
 style 9:15-19 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 28x1 color
-Too small · Ctrl+D exit
+Too small 28x1 · needs 24x8
 
 === keys: every size from 1x1 to 40x10 28x2 color
-Too small · Ctrl+D exit
+Too small 28x2 · needs 24x8
 
 
 === keys: every size from 1x1 to 40x10 28x3 color
-Too small · Ctrl+D exit
+Too small 28x3 · needs 24x8
 
 
 
 === keys: every size from 1x1 to 40x10 28x4 color
-Too small · Ctrl+D exit
+Too small 28x4 · needs 24x8
 
 
 
 
 === keys: every size from 1x1 to 40x10 28x5 color
-Too small · Ctrl+D exit
+Too small 28x5 · needs 24x8
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 28x6 color
-Too small · Ctrl+D exit
+Too small 28x6 · needs 24x8
 
 
 
@@ -28630,7 +28570,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 28x7 color
-Too small · Ctrl+D exit
+Too small 28x7 · needs 24x8
 
 
 
@@ -28744,32 +28684,32 @@ style 9:9-14 fg=LightBlue bg=Reset mod=BOLD
 style 9:15-19 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 29x1 color
-Too small · Ctrl+D exit
+Too small 29x1 · needs 24x8 ·
 
 === keys: every size from 1x1 to 40x10 29x2 color
-Too small · Ctrl+D exit
+Too small 29x2 · needs 24x8 ·
 
 
 === keys: every size from 1x1 to 40x10 29x3 color
-Too small · Ctrl+D exit
+Too small 29x3 · needs 24x8 ·
 
 
 
 === keys: every size from 1x1 to 40x10 29x4 color
-Too small · Ctrl+D exit
+Too small 29x4 · needs 24x8 ·
 
 
 
 
 === keys: every size from 1x1 to 40x10 29x5 color
-Too small · Ctrl+D exit
+Too small 29x5 · needs 24x8 ·
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 29x6 color
-Too small · Ctrl+D exit
+Too small 29x6 · needs 24x8 ·
 
 
 
@@ -28777,7 +28717,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 29x7 color
-Too small · Ctrl+D exit
+Too small 29x7 · needs 24x8 ·
 
 
 
@@ -28891,32 +28831,32 @@ style 9:9-14 fg=LightBlue bg=Reset mod=BOLD
 style 9:15-19 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 30x1 color
-Too small · Ctrl+D exit
+Too small 30x1 · needs 24x8 ·
 
 === keys: every size from 1x1 to 40x10 30x2 color
-Too small · Ctrl+D exit
+Too small 30x2 · needs 24x8 ·
 
 
 === keys: every size from 1x1 to 40x10 30x3 color
-Too small · Ctrl+D exit
+Too small 30x3 · needs 24x8 ·
 
 
 
 === keys: every size from 1x1 to 40x10 30x4 color
-Too small · Ctrl+D exit
+Too small 30x4 · needs 24x8 ·
 
 
 
 
 === keys: every size from 1x1 to 40x10 30x5 color
-Too small · Ctrl+D exit
+Too small 30x5 · needs 24x8 ·
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 30x6 color
-Too small · Ctrl+D exit
+Too small 30x6 · needs 24x8 ·
 
 
 
@@ -28924,7 +28864,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 30x7 color
-Too small · Ctrl+D exit
+Too small 30x7 · needs 24x8 ·
 
 
 
@@ -29038,32 +28978,32 @@ style 9:9-14 fg=LightBlue bg=Reset mod=BOLD
 style 9:15-19 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 31x1 color
-Too small · Ctrl+D exit
+Too small 31x1 · needs 24x8 · C
 
 === keys: every size from 1x1 to 40x10 31x2 color
-Too small · Ctrl+D exit
+Too small 31x2 · needs 24x8 · C
 
 
 === keys: every size from 1x1 to 40x10 31x3 color
-Too small · Ctrl+D exit
+Too small 31x3 · needs 24x8 · C
 
 
 
 === keys: every size from 1x1 to 40x10 31x4 color
-Too small · Ctrl+D exit
+Too small 31x4 · needs 24x8 · C
 
 
 
 
 === keys: every size from 1x1 to 40x10 31x5 color
-Too small · Ctrl+D exit
+Too small 31x5 · needs 24x8 · C
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 31x6 color
-Too small · Ctrl+D exit
+Too small 31x6 · needs 24x8 · C
 
 
 
@@ -29071,7 +29011,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 31x7 color
-Too small · Ctrl+D exit
+Too small 31x7 · needs 24x8 · C
 
 
 
@@ -29185,32 +29125,32 @@ style 9:9-14 fg=LightBlue bg=Reset mod=BOLD
 style 9:15-19 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 32x1 color
-Too small · Ctrl+D exit
+Too small 32x1 · needs 24x8 · Ct
 
 === keys: every size from 1x1 to 40x10 32x2 color
-Too small · Ctrl+D exit
+Too small 32x2 · needs 24x8 · Ct
 
 
 === keys: every size from 1x1 to 40x10 32x3 color
-Too small · Ctrl+D exit
+Too small 32x3 · needs 24x8 · Ct
 
 
 
 === keys: every size from 1x1 to 40x10 32x4 color
-Too small · Ctrl+D exit
+Too small 32x4 · needs 24x8 · Ct
 
 
 
 
 === keys: every size from 1x1 to 40x10 32x5 color
-Too small · Ctrl+D exit
+Too small 32x5 · needs 24x8 · Ct
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 32x6 color
-Too small · Ctrl+D exit
+Too small 32x6 · needs 24x8 · Ct
 
 
 
@@ -29218,7 +29158,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 32x7 color
-Too small · Ctrl+D exit
+Too small 32x7 · needs 24x8 · Ct
 
 
 
@@ -29338,32 +29278,32 @@ style 9:20-25 fg=LightBlue bg=Reset mod=BOLD
 style 9:26-30 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 33x1 color
-Too small · Ctrl+D exit
+Too small 33x1 · needs 24x8 · Ctr
 
 === keys: every size from 1x1 to 40x10 33x2 color
-Too small · Ctrl+D exit
+Too small 33x2 · needs 24x8 · Ctr
 
 
 === keys: every size from 1x1 to 40x10 33x3 color
-Too small · Ctrl+D exit
+Too small 33x3 · needs 24x8 · Ctr
 
 
 
 === keys: every size from 1x1 to 40x10 33x4 color
-Too small · Ctrl+D exit
+Too small 33x4 · needs 24x8 · Ctr
 
 
 
 
 === keys: every size from 1x1 to 40x10 33x5 color
-Too small · Ctrl+D exit
+Too small 33x5 · needs 24x8 · Ctr
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 33x6 color
-Too small · Ctrl+D exit
+Too small 33x6 · needs 24x8 · Ctr
 
 
 
@@ -29371,7 +29311,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 33x7 color
-Too small · Ctrl+D exit
+Too small 33x7 · needs 24x8 · Ctr
 
 
 
@@ -29491,32 +29431,32 @@ style 9:20-25 fg=LightBlue bg=Reset mod=BOLD
 style 9:26-30 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 34x1 color
-Too small · Ctrl+D exit
+Too small 34x1 · needs 24x8 · Ctrl
 
 === keys: every size from 1x1 to 40x10 34x2 color
-Too small · Ctrl+D exit
+Too small 34x2 · needs 24x8 · Ctrl
 
 
 === keys: every size from 1x1 to 40x10 34x3 color
-Too small · Ctrl+D exit
+Too small 34x3 · needs 24x8 · Ctrl
 
 
 
 === keys: every size from 1x1 to 40x10 34x4 color
-Too small · Ctrl+D exit
+Too small 34x4 · needs 24x8 · Ctrl
 
 
 
 
 === keys: every size from 1x1 to 40x10 34x5 color
-Too small · Ctrl+D exit
+Too small 34x5 · needs 24x8 · Ctrl
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 34x6 color
-Too small · Ctrl+D exit
+Too small 34x6 · needs 24x8 · Ctrl
 
 
 
@@ -29524,7 +29464,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 34x7 color
-Too small · Ctrl+D exit
+Too small 34x7 · needs 24x8 · Ctrl
 
 
 
@@ -29533,7 +29473,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 34x8 color
- 1 Activity  2  3  4  read 0s ago
+ 1 Activity  2  3  4
  ╭──────────────────────────────╮
  │ Loading activity…  bots act… │
  │                              │
@@ -29547,7 +29487,6 @@ style 0:2-11 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:13-13 fg=Reset bg=Reset mod=DIM
 style 0:16-16 fg=Reset bg=Reset mod=DIM
 style 0:19-19 fg=Reset bg=Reset mod=DIM
-style 0:22-32 fg=Reset bg=Reset mod=DIM
 style 1:1-32 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -29568,7 +29507,7 @@ style 7:20-25 fg=LightBlue bg=Reset mod=BOLD
 style 7:26-30 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 34x9 color
- 1 Activity  2  3  4  read 0s ago
+ 1 Activity  2  3  4
  ╭──────────────────────────────╮
  │ Loading activity…  bots act… │
  │                              │
@@ -29583,7 +29522,6 @@ style 0:2-11 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:13-13 fg=Reset bg=Reset mod=DIM
 style 0:16-16 fg=Reset bg=Reset mod=DIM
 style 0:19-19 fg=Reset bg=Reset mod=DIM
-style 0:22-32 fg=Reset bg=Reset mod=DIM
 style 1:1-32 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -29606,7 +29544,7 @@ style 8:20-25 fg=LightBlue bg=Reset mod=BOLD
 style 8:26-30 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 34x10 color
- 1 Activity  2  3  4  read 0s ago
+ 1 Activity  2  3  4
  ╭──────────────────────────────╮
  │ Loading activity…  bots act… │
  │                              │
@@ -29622,7 +29560,6 @@ style 0:2-11 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:13-13 fg=Reset bg=Reset mod=DIM
 style 0:16-16 fg=Reset bg=Reset mod=DIM
 style 0:19-19 fg=Reset bg=Reset mod=DIM
-style 0:22-32 fg=Reset bg=Reset mod=DIM
 style 1:1-32 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -29647,32 +29584,32 @@ style 9:20-25 fg=LightBlue bg=Reset mod=BOLD
 style 9:26-30 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 35x1 color
-Too small · Ctrl+D exit
+Too small 35x1 · needs 24x8 · Ctrl+
 
 === keys: every size from 1x1 to 40x10 35x2 color
-Too small · Ctrl+D exit
+Too small 35x2 · needs 24x8 · Ctrl+
 
 
 === keys: every size from 1x1 to 40x10 35x3 color
-Too small · Ctrl+D exit
+Too small 35x3 · needs 24x8 · Ctrl+
 
 
 
 === keys: every size from 1x1 to 40x10 35x4 color
-Too small · Ctrl+D exit
+Too small 35x4 · needs 24x8 · Ctrl+
 
 
 
 
 === keys: every size from 1x1 to 40x10 35x5 color
-Too small · Ctrl+D exit
+Too small 35x5 · needs 24x8 · Ctrl+
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 35x6 color
-Too small · Ctrl+D exit
+Too small 35x6 · needs 24x8 · Ctrl+
 
 
 
@@ -29680,7 +29617,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 35x7 color
-Too small · Ctrl+D exit
+Too small 35x7 · needs 24x8 · Ctrl+
 
 
 
@@ -29689,7 +29626,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 35x8 color
- 1 Activity  2  3  4   read 0s ago
+ 1 Activity  2  3  4
  ╭───────────────────────────────╮
  │ Loading activity…  bots acti… │
  │                               │
@@ -29703,7 +29640,6 @@ style 0:2-11 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:13-13 fg=Reset bg=Reset mod=DIM
 style 0:16-16 fg=Reset bg=Reset mod=DIM
 style 0:19-19 fg=Reset bg=Reset mod=DIM
-style 0:23-33 fg=Reset bg=Reset mod=DIM
 style 1:1-33 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -29724,7 +29660,7 @@ style 7:20-25 fg=LightBlue bg=Reset mod=BOLD
 style 7:26-30 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 35x9 color
- 1 Activity  2  3  4   read 0s ago
+ 1 Activity  2  3  4
  ╭───────────────────────────────╮
  │ Loading activity…  bots acti… │
  │                               │
@@ -29739,7 +29675,6 @@ style 0:2-11 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:13-13 fg=Reset bg=Reset mod=DIM
 style 0:16-16 fg=Reset bg=Reset mod=DIM
 style 0:19-19 fg=Reset bg=Reset mod=DIM
-style 0:23-33 fg=Reset bg=Reset mod=DIM
 style 1:1-33 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -29762,7 +29697,7 @@ style 8:20-25 fg=LightBlue bg=Reset mod=BOLD
 style 8:26-30 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 35x10 color
- 1 Activity  2  3  4   read 0s ago
+ 1 Activity  2  3  4
  ╭───────────────────────────────╮
  │ Loading activity…  bots acti… │
  │                               │
@@ -29778,7 +29713,6 @@ style 0:2-11 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:13-13 fg=Reset bg=Reset mod=DIM
 style 0:16-16 fg=Reset bg=Reset mod=DIM
 style 0:19-19 fg=Reset bg=Reset mod=DIM
-style 0:23-33 fg=Reset bg=Reset mod=DIM
 style 1:1-33 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -29803,32 +29737,32 @@ style 9:20-25 fg=LightBlue bg=Reset mod=BOLD
 style 9:26-30 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 36x1 color
-Too small · Ctrl+D exit
+Too small 36x1 · needs 24x8 · Ctrl+D
 
 === keys: every size from 1x1 to 40x10 36x2 color
-Too small · Ctrl+D exit
+Too small 36x2 · needs 24x8 · Ctrl+D
 
 
 === keys: every size from 1x1 to 40x10 36x3 color
-Too small · Ctrl+D exit
+Too small 36x3 · needs 24x8 · Ctrl+D
 
 
 
 === keys: every size from 1x1 to 40x10 36x4 color
-Too small · Ctrl+D exit
+Too small 36x4 · needs 24x8 · Ctrl+D
 
 
 
 
 === keys: every size from 1x1 to 40x10 36x5 color
-Too small · Ctrl+D exit
+Too small 36x5 · needs 24x8 · Ctrl+D
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 36x6 color
-Too small · Ctrl+D exit
+Too small 36x6 · needs 24x8 · Ctrl+D
 
 
 
@@ -29836,7 +29770,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 36x7 color
-Too small · Ctrl+D exit
+Too small 36x7 · needs 24x8 · Ctrl+D
 
 
 
@@ -29845,7 +29779,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 36x8 color
- 1 Activity  2  3  4    read 0s ago
+ 1 Activity  2  3  4
  ╭────────────────────────────────╮
  │ Loading activity…  bots activ… │
  │                                │
@@ -29859,7 +29793,6 @@ style 0:2-11 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:13-13 fg=Reset bg=Reset mod=DIM
 style 0:16-16 fg=Reset bg=Reset mod=DIM
 style 0:19-19 fg=Reset bg=Reset mod=DIM
-style 0:24-34 fg=Reset bg=Reset mod=DIM
 style 1:1-34 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -29880,7 +29813,7 @@ style 7:24-29 fg=LightBlue bg=Reset mod=BOLD
 style 7:30-34 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 36x9 color
- 1 Activity  2  3  4    read 0s ago
+ 1 Activity  2  3  4
  ╭────────────────────────────────╮
  │ Loading activity…  bots activ… │
  │                                │
@@ -29895,7 +29828,6 @@ style 0:2-11 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:13-13 fg=Reset bg=Reset mod=DIM
 style 0:16-16 fg=Reset bg=Reset mod=DIM
 style 0:19-19 fg=Reset bg=Reset mod=DIM
-style 0:24-34 fg=Reset bg=Reset mod=DIM
 style 1:1-34 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -29918,7 +29850,7 @@ style 8:24-29 fg=LightBlue bg=Reset mod=BOLD
 style 8:30-34 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 36x10 color
- 1 Activity  2  3  4    read 0s ago
+ 1 Activity  2  3  4
  ╭────────────────────────────────╮
  │ Loading activity…  bots activ… │
  │                                │
@@ -29934,7 +29866,6 @@ style 0:2-11 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:13-13 fg=Reset bg=Reset mod=DIM
 style 0:16-16 fg=Reset bg=Reset mod=DIM
 style 0:19-19 fg=Reset bg=Reset mod=DIM
-style 0:24-34 fg=Reset bg=Reset mod=DIM
 style 1:1-34 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -29959,32 +29890,32 @@ style 9:24-29 fg=LightBlue bg=Reset mod=BOLD
 style 9:30-34 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 37x1 color
-Too small · Ctrl+D exit
+Too small 37x1 · needs 24x8 · Ctrl+D
 
 === keys: every size from 1x1 to 40x10 37x2 color
-Too small · Ctrl+D exit
+Too small 37x2 · needs 24x8 · Ctrl+D
 
 
 === keys: every size from 1x1 to 40x10 37x3 color
-Too small · Ctrl+D exit
+Too small 37x3 · needs 24x8 · Ctrl+D
 
 
 
 === keys: every size from 1x1 to 40x10 37x4 color
-Too small · Ctrl+D exit
+Too small 37x4 · needs 24x8 · Ctrl+D
 
 
 
 
 === keys: every size from 1x1 to 40x10 37x5 color
-Too small · Ctrl+D exit
+Too small 37x5 · needs 24x8 · Ctrl+D
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 37x6 color
-Too small · Ctrl+D exit
+Too small 37x6 · needs 24x8 · Ctrl+D
 
 
 
@@ -29992,7 +29923,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 37x7 color
-Too small · Ctrl+D exit
+Too small 37x7 · needs 24x8 · Ctrl+D
 
 
 
@@ -30001,7 +29932,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 37x8 color
- 1 Activity  2  3  4     read 0s ago
+ 1 Activity  2  3  4
  ╭─────────────────────────────────╮
  │ Loading activity…  bots activi… │
  │                                 │
@@ -30015,7 +29946,6 @@ style 0:2-11 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:13-13 fg=Reset bg=Reset mod=DIM
 style 0:16-16 fg=Reset bg=Reset mod=DIM
 style 0:19-19 fg=Reset bg=Reset mod=DIM
-style 0:25-35 fg=Reset bg=Reset mod=DIM
 style 1:1-35 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -30036,7 +29966,7 @@ style 7:24-29 fg=LightBlue bg=Reset mod=BOLD
 style 7:30-34 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 37x9 color
- 1 Activity  2  3  4     read 0s ago
+ 1 Activity  2  3  4
  ╭─────────────────────────────────╮
  │ Loading activity…  bots activi… │
  │                                 │
@@ -30051,7 +29981,6 @@ style 0:2-11 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:13-13 fg=Reset bg=Reset mod=DIM
 style 0:16-16 fg=Reset bg=Reset mod=DIM
 style 0:19-19 fg=Reset bg=Reset mod=DIM
-style 0:25-35 fg=Reset bg=Reset mod=DIM
 style 1:1-35 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -30074,7 +30003,7 @@ style 8:24-29 fg=LightBlue bg=Reset mod=BOLD
 style 8:30-34 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 37x10 color
- 1 Activity  2  3  4     read 0s ago
+ 1 Activity  2  3  4
  ╭─────────────────────────────────╮
  │ Loading activity…  bots activi… │
  │                                 │
@@ -30090,7 +30019,6 @@ style 0:2-11 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:13-13 fg=Reset bg=Reset mod=DIM
 style 0:16-16 fg=Reset bg=Reset mod=DIM
 style 0:19-19 fg=Reset bg=Reset mod=DIM
-style 0:25-35 fg=Reset bg=Reset mod=DIM
 style 1:1-35 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -30115,32 +30043,32 @@ style 9:24-29 fg=LightBlue bg=Reset mod=BOLD
 style 9:30-34 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 38x1 color
-Too small · Ctrl+D exit
+Too small 38x1 · needs 24x8 · Ctrl+D e
 
 === keys: every size from 1x1 to 40x10 38x2 color
-Too small · Ctrl+D exit
+Too small 38x2 · needs 24x8 · Ctrl+D e
 
 
 === keys: every size from 1x1 to 40x10 38x3 color
-Too small · Ctrl+D exit
+Too small 38x3 · needs 24x8 · Ctrl+D e
 
 
 
 === keys: every size from 1x1 to 40x10 38x4 color
-Too small · Ctrl+D exit
+Too small 38x4 · needs 24x8 · Ctrl+D e
 
 
 
 
 === keys: every size from 1x1 to 40x10 38x5 color
-Too small · Ctrl+D exit
+Too small 38x5 · needs 24x8 · Ctrl+D e
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 38x6 color
-Too small · Ctrl+D exit
+Too small 38x6 · needs 24x8 · Ctrl+D e
 
 
 
@@ -30148,7 +30076,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 38x7 color
-Too small · Ctrl+D exit
+Too small 38x7 · needs 24x8 · Ctrl+D e
 
 
 
@@ -30157,7 +30085,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 38x8 color
- 1 Activity  2  3  4      read 0s ago
+ 1 Activity  2  3  4
  ╭──────────────────────────────────╮
  │ Loading activity…  bots activit… │
  │                                  │
@@ -30171,7 +30099,6 @@ style 0:2-11 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:13-13 fg=Reset bg=Reset mod=DIM
 style 0:16-16 fg=Reset bg=Reset mod=DIM
 style 0:19-19 fg=Reset bg=Reset mod=DIM
-style 0:26-36 fg=Reset bg=Reset mod=DIM
 style 1:1-36 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -30192,7 +30119,7 @@ style 7:24-29 fg=LightBlue bg=Reset mod=BOLD
 style 7:30-34 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 38x9 color
- 1 Activity  2  3  4      read 0s ago
+ 1 Activity  2  3  4
  ╭──────────────────────────────────╮
  │ Loading activity…  bots activit… │
  │                                  │
@@ -30207,7 +30134,6 @@ style 0:2-11 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:13-13 fg=Reset bg=Reset mod=DIM
 style 0:16-16 fg=Reset bg=Reset mod=DIM
 style 0:19-19 fg=Reset bg=Reset mod=DIM
-style 0:26-36 fg=Reset bg=Reset mod=DIM
 style 1:1-36 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -30230,7 +30156,7 @@ style 8:24-29 fg=LightBlue bg=Reset mod=BOLD
 style 8:30-34 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 38x10 color
- 1 Activity  2  3  4      read 0s ago
+ 1 Activity  2  3  4
  ╭──────────────────────────────────╮
  │ Loading activity…  bots activit… │
  │                                  │
@@ -30246,7 +30172,6 @@ style 0:2-11 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:13-13 fg=Reset bg=Reset mod=DIM
 style 0:16-16 fg=Reset bg=Reset mod=DIM
 style 0:19-19 fg=Reset bg=Reset mod=DIM
-style 0:26-36 fg=Reset bg=Reset mod=DIM
 style 1:1-36 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -30271,32 +30196,32 @@ style 9:24-29 fg=LightBlue bg=Reset mod=BOLD
 style 9:30-34 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 39x1 color
-Too small · Ctrl+D exit
+Too small 39x1 · needs 24x8 · Ctrl+D ex
 
 === keys: every size from 1x1 to 40x10 39x2 color
-Too small · Ctrl+D exit
+Too small 39x2 · needs 24x8 · Ctrl+D ex
 
 
 === keys: every size from 1x1 to 40x10 39x3 color
-Too small · Ctrl+D exit
+Too small 39x3 · needs 24x8 · Ctrl+D ex
 
 
 
 === keys: every size from 1x1 to 40x10 39x4 color
-Too small · Ctrl+D exit
+Too small 39x4 · needs 24x8 · Ctrl+D ex
 
 
 
 
 === keys: every size from 1x1 to 40x10 39x5 color
-Too small · Ctrl+D exit
+Too small 39x5 · needs 24x8 · Ctrl+D ex
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 39x6 color
-Too small · Ctrl+D exit
+Too small 39x6 · needs 24x8 · Ctrl+D ex
 
 
 
@@ -30304,7 +30229,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 39x7 color
-Too small · Ctrl+D exit
+Too small 39x7 · needs 24x8 · Ctrl+D ex
 
 
 
@@ -30313,7 +30238,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 39x8 color
- 1 Activity  2  3  4       read 0s ago
+ 1 Activity  2  3  4
  ╭───────────────────────────────────╮
  │ Loading activity…  bots activity… │
  │                                   │
@@ -30327,7 +30252,6 @@ style 0:2-11 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:13-13 fg=Reset bg=Reset mod=DIM
 style 0:16-16 fg=Reset bg=Reset mod=DIM
 style 0:19-19 fg=Reset bg=Reset mod=DIM
-style 0:27-37 fg=Reset bg=Reset mod=DIM
 style 1:1-37 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -30348,7 +30272,7 @@ style 7:24-29 fg=LightBlue bg=Reset mod=BOLD
 style 7:30-34 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 39x9 color
- 1 Activity  2  3  4       read 0s ago
+ 1 Activity  2  3  4
  ╭───────────────────────────────────╮
  │ Loading activity…  bots activity… │
  │                                   │
@@ -30363,7 +30287,6 @@ style 0:2-11 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:13-13 fg=Reset bg=Reset mod=DIM
 style 0:16-16 fg=Reset bg=Reset mod=DIM
 style 0:19-19 fg=Reset bg=Reset mod=DIM
-style 0:27-37 fg=Reset bg=Reset mod=DIM
 style 1:1-37 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -30386,7 +30309,7 @@ style 8:24-29 fg=LightBlue bg=Reset mod=BOLD
 style 8:30-34 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 39x10 color
- 1 Activity  2  3  4       read 0s ago
+ 1 Activity  2  3  4
  ╭───────────────────────────────────╮
  │ Loading activity…  bots activity… │
  │                                   │
@@ -30402,7 +30325,6 @@ style 0:2-11 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:13-13 fg=Reset bg=Reset mod=DIM
 style 0:16-16 fg=Reset bg=Reset mod=DIM
 style 0:19-19 fg=Reset bg=Reset mod=DIM
-style 0:27-37 fg=Reset bg=Reset mod=DIM
 style 1:1-37 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -30427,32 +30349,32 @@ style 9:24-29 fg=LightBlue bg=Reset mod=BOLD
 style 9:30-34 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 40x1 color
-Too small · Ctrl+D exit
+Too small 40x1 · needs 24x8 · Ctrl+D exi
 
 === keys: every size from 1x1 to 40x10 40x2 color
-Too small · Ctrl+D exit
+Too small 40x2 · needs 24x8 · Ctrl+D exi
 
 
 === keys: every size from 1x1 to 40x10 40x3 color
-Too small · Ctrl+D exit
+Too small 40x3 · needs 24x8 · Ctrl+D exi
 
 
 
 === keys: every size from 1x1 to 40x10 40x4 color
-Too small · Ctrl+D exit
+Too small 40x4 · needs 24x8 · Ctrl+D exi
 
 
 
 
 === keys: every size from 1x1 to 40x10 40x5 color
-Too small · Ctrl+D exit
+Too small 40x5 · needs 24x8 · Ctrl+D exi
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 40x6 color
-Too small · Ctrl+D exit
+Too small 40x6 · needs 24x8 · Ctrl+D exi
 
 
 
@@ -30460,7 +30382,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 40x7 color
-Too small · Ctrl+D exit
+Too small 40x7 · needs 24x8 · Ctrl+D exi
 
 
 
@@ -30469,7 +30391,7 @@ Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 40x8 color
- 1 Activity  2  3  4        read 0s ago
+ 1 Activity  2  3  4
  ╭────────────────────────────────────╮
  │ Loading activity…  bots activity … │
  │                                    │
@@ -30483,7 +30405,6 @@ style 0:2-11 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:13-13 fg=Reset bg=Reset mod=DIM
 style 0:16-16 fg=Reset bg=Reset mod=DIM
 style 0:19-19 fg=Reset bg=Reset mod=DIM
-style 0:28-38 fg=Reset bg=Reset mod=DIM
 style 1:1-38 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -30504,7 +30425,7 @@ style 7:24-29 fg=LightBlue bg=Reset mod=BOLD
 style 7:30-34 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 40x9 color
- 1 Activity  2  3  4        read 0s ago
+ 1 Activity  2  3  4
  ╭────────────────────────────────────╮
  │ Loading activity…  bots activity … │
  │                                    │
@@ -30519,7 +30440,6 @@ style 0:2-11 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:13-13 fg=Reset bg=Reset mod=DIM
 style 0:16-16 fg=Reset bg=Reset mod=DIM
 style 0:19-19 fg=Reset bg=Reset mod=DIM
-style 0:28-38 fg=Reset bg=Reset mod=DIM
 style 1:1-38 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -30542,7 +30462,7 @@ style 8:24-29 fg=LightBlue bg=Reset mod=BOLD
 style 8:30-34 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 40x10 color
- 1 Activity  2  3  4        read 0s ago
+ 1 Activity  2  3  4
  ╭────────────────────────────────────╮
  │ Loading activity…  bots activity … │
  │                                    │
@@ -30558,7 +30478,6 @@ style 0:2-11 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:13-13 fg=Reset bg=Reset mod=DIM
 style 0:16-16 fg=Reset bg=Reset mod=DIM
 style 0:19-19 fg=Reset bg=Reset mod=DIM
-style 0:28-38 fg=Reset bg=Reset mod=DIM
 style 1:1-38 fg=LightBlue bg=Reset mod=NONE
 style 2:1-1 fg=LightBlue bg=Reset mod=NONE
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
@@ -31549,7 +31468,7 @@ style 39:51-56 fg=LightBlue bg=Reset mod=BOLD
 style 39:57-61 fg=Reset bg=Reset mod=DIM
 
 === bands: every size with no read landed 23x8 color
-Too small · Ctrl+D exit
+Too small 23x8 · needs
 
 
 
@@ -31559,7 +31478,7 @@ Too small · Ctrl+D exit
 
 
 === bands: every size with no read landed 23x8 ascii
-Too small - Ctrl+D exit
+Too small 23x8 - needs
 
 
 
@@ -31569,7 +31488,7 @@ Too small - Ctrl+D exit
 
 
 === bands: every size with no read landed 24x7 color
-Too small · Ctrl+D exit
+Too small 24x7 · needs 2
 
 
 
@@ -31578,7 +31497,7 @@ Too small · Ctrl+D exit
 
 
 === bands: every size with no read landed 24x7 ascii
-Too small - Ctrl+D exit
+Too small 24x7 - needs 2
 
 
 
@@ -31587,7 +31506,7 @@ Too small - Ctrl+D exit
 
 
 === bands: every size with no read landed 30x7 color
-Too small · Ctrl+D exit
+Too small 30x7 · needs 24x8 ·
 
 
 
@@ -31596,7 +31515,7 @@ Too small · Ctrl+D exit
 
 
 === bands: every size with no read landed 30x7 ascii
-Too small - Ctrl+D exit
+Too small 30x7 - needs 24x8 -
 
 
 

@@ -1566,11 +1566,11 @@ async function sendMessage(chat, rawText, inLoop) {
   const line = drained.value.lines.find((entry) => entry.requestId === requestId);
   if (line === undefined) {
     process.stderr.write(`bots: ${requestId} was not drained, the next drain runs it\n`);
-    return chat.rt.runner.EXIT_CODES.runFailure;
+    return chat.rt.runner.EXIT_CODES.waiting;
   }
   if (line.outcome === 'lost-claim') {
-    process.stderr.write(`bots: ${requestId} lost-claim\n`);
-    return chat.rt.runner.EXIT_CODES.runFailure;
+    process.stderr.write(`bots: ${requestId} was claimed by another drain, which runs it\n`);
+    return chat.rt.runner.EXIT_CODES.waiting;
   }
   // A deferred message was not run now and was not lost: it waits in the queue and the drain runs it later.
   if (line.outcome === 'deferred') {
@@ -1585,6 +1585,8 @@ async function sendMessage(chat, rawText, inLoop) {
       return chat.rt.runner.EXIT_CODES.awaitingDecision;
     }
   }
+  // A quarantined send shows the status row only a bare exit code, so it names its cause as well.
+  if (line.outcome === 'quarantined') process.stderr.write(`bots: ${requestId} quarantined: ${line.reason ?? 'unknown'}\n`);
   return chat.rt.runner.EXIT_CODES.runFailure;
 }
 
@@ -4144,4 +4146,4 @@ if (require.main === module) {
 // 14. EXPORTS
 // ─────────────────────────────────────────────────────────────────────────────
 
-module.exports = { parseArgs, USAGE, chatOpeningLine, runChannelVerb, runSetupVerb, uiBuildOffer, uiDownloadOffer, uiOpenWindow, CHANNEL_TRANSPORTS, setupBarRefusal, confirmChange, runIntakeVerb, intakeBarRefusal, grantsBarRefusal, DEFAULT_INTAKE_PORT, INTAKE_PROVIDERS, secretPromptBytes };
+module.exports = { parseArgs, VERB_SPECS, USAGE, chatOpeningLine, runChannelVerb, runSetupVerb, uiBuildOffer, uiDownloadOffer, uiOpenWindow, CHANNEL_TRANSPORTS, setupBarRefusal, confirmChange, runIntakeVerb, intakeBarRefusal, grantsBarRefusal, DEFAULT_INTAKE_PORT, INTAKE_PROVIDERS, secretPromptBytes };

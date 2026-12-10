@@ -32,7 +32,7 @@
       "queued"
     ],
     "importance_tier": "normal",
-    "status": "planned",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -191,7 +191,7 @@
     ],
     "causal_summary": "A line that `bots chat` has already saved and queued can leave with exit 1, which the screen reads as a failed send",
     "created_at": "2026-12-10T10:53:57Z",
-    "last_save_at": "2026-12-10T12:08:13.664Z",
+    "last_save_at": "2026-12-10T13:07:54.806Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -200,13 +200,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:db3bb5bfa51282d51b56c7c028a81688c1915a71d94d22e5084431143ad39bb7",
+    "source_fingerprint": "sha256:c86527529a04804291912404fc1eb168e975539ebb552ce9bc1ccf22533621fc",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "3ae194b49c7bc28c20a4d670ae7aeffa8b06dc19915d1796ac2d40a6ac6f9727",
+      "spec.md": "b079ad9d80fa3256efcf2ec1af1c51924c83a48f8f2c30219f61bf1924cb2dae",
       "plan.md": "71d1824a3f0bb46d8af8ad39e32747e0157014ba6b24424d0feac8226cf6f86b",
-      "tasks.md": "d170ef0bdcc32d599e2fba7f1aa53202268a0998afade80bc897fdc1e0154dcc",
-      "implementation-summary.md": "4dd4e36eb0c685b7e60ed78857fdf2511bf0ccef52713e5a73de44bbd2ca52bb"
+      "tasks.md": "a7b9fc6934c3401dd5d91445473b3ac8679078f5b382f09aa75e309ec897b389",
+      "implementation-summary.md": "6030ce9917671a71f25ef828fb184cf5afce278fb2b7ecfc141e6f283b4dc5fa"
     },
     "last_active_at": null
   }

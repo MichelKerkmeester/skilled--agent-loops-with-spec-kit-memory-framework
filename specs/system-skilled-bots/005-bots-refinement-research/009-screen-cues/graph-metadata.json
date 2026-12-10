@@ -36,40 +36,108 @@
       "plan"
     ],
     "importance_tier": "normal",
-    "status": "planned",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
       "implementation-summary.md",
-      "specs/system-skilled-bots/005-bots-refinement-research/009-screen-cues/spec.md",
-      "specs/system-skilled-bots/005-bots-refinement-research/009-screen-cues/plan.md",
-      "specs/system-skilled-bots/005-bots-refinement-research/009-screen-cues/tasks.md",
-      "specs/system-skilled-bots/005-bots-refinement-research/009-screen-cues/implementation-summary.md"
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/attention.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/mod.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/inbox_row.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/status.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/chat.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/shell.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/tests.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/panes.rs",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/golden/keys.txt",
+      ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/golden/panels.txt"
     ],
     "entities": [
       {
         "name": "spec.md",
         "kind": "doc",
-        "path": "specs/system-skilled-bots/005-bots-refinement-research/009-screen-cues/spec.md",
+        "path": "spec.md",
         "source": "derived"
       },
       {
         "name": "plan.md",
         "kind": "doc",
-        "path": "specs/system-skilled-bots/005-bots-refinement-research/009-screen-cues/plan.md",
+        "path": "plan.md",
         "source": "derived"
       },
       {
         "name": "tasks.md",
         "kind": "doc",
-        "path": "specs/system-skilled-bots/005-bots-refinement-research/009-screen-cues/tasks.md",
+        "path": "tasks.md",
         "source": "derived"
       },
       {
         "name": "implementation-summary.md",
         "kind": "doc",
-        "path": "specs/system-skilled-bots/005-bots-refinement-research/009-screen-cues/implementation-summary.md",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "attention.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/attention.rs",
+        "source": "derived"
+      },
+      {
+        "name": "mod.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/mod.rs",
+        "source": "derived"
+      },
+      {
+        "name": "inbox_row.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/inbox_row.rs",
+        "source": "derived"
+      },
+      {
+        "name": "status.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/status.rs",
+        "source": "derived"
+      },
+      {
+        "name": "chat.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/chat.rs",
+        "source": "derived"
+      },
+      {
+        "name": "shell.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/shell.rs",
+        "source": "derived"
+      },
+      {
+        "name": "tests.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/tests.rs",
+        "source": "derived"
+      },
+      {
+        "name": "panes.rs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/panes.rs",
+        "source": "derived"
+      },
+      {
+        "name": "keys.txt",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/golden/keys.txt",
+        "source": "derived"
+      },
+      {
+        "name": "panels.txt",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/runtime/bots-tui/tests/golden/panels.txt",
         "source": "derived"
       },
       {
@@ -131,71 +199,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Key Components",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Chat Typing",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Notation Paths",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Inbox Alt",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Main Alt",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Completion Criteria",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "the",
-        "kind": "key_phrase",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Implementation Summary",
-        "kind": "proper_noun",
-        "path": "implementation-summary.md",
-        "source": "derived"
-      },
-      {
-        "name": "Spec Folder",
-        "kind": "proper_noun",
-        "path": "implementation-summary.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "Three screen cues disagree with what the user can do",
     "created_at": "2026-12-10T10:54:01Z",
-    "last_save_at": "2026-12-10T12:10:02.884Z",
+    "last_save_at": "2026-12-10T13:42:11.564Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -204,13 +212,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:816a4c70796df4887b3c01c83e0dc5481d2d0d805ed43ba9f114f4cc5a386abc",
+    "source_fingerprint": "sha256:bf61bbb199a58029380dafa09e3058968df7d065c162ff407bff582391d47826",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "733942fbf45acf0afe2841064a3c6a73527dd2f48cc249ba4496ed8b77ac3228",
+      "spec.md": "b7a348818c1495a95271cc07adb79d9401b118e4a36847f3a6970b7390ecdfaf",
       "plan.md": "9c91fe427ac090a0247ea641ea98749a3a2889291b2b6fc51d7e5423e79e2cc8",
-      "tasks.md": "55eb2481f84c2d99c153eca8df9523a34804930a0344f41f04ffea06239e617e",
-      "implementation-summary.md": "dfee7c064cc885b30ab13990c5166c9cf7e3afe6578f8d3dce0d90771af98d53"
+      "tasks.md": "fec560717f39b2a33de182ddb18a3062a37ef5ca458ba4c15c6bd0567a75a0d5",
+      "implementation-summary.md": "64f0ab82d3f63e3fc439cb8d19038bc401a26b067f2da9a4e98fe7f8b90754ad"
     },
     "last_active_at": null
   }

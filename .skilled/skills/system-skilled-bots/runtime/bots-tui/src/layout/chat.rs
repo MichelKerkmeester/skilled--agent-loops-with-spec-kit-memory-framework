@@ -174,20 +174,45 @@ pub fn chat_notice(state: &State) -> Option<(&StatusLine, Option<NoticeKey>)> {
         // A line that waits behind a busy bot and a removal notice report no failure, so the row
         // draws no mark and no key beside them.
         Source::ChatSend | Source::ChatWaiting if is_notice(line) => Some((line, None)),
-        // A focused composer offers the resend key only while its draft holds a line for `Enter`
-        // to send. At rest the key focuses the composer, which is still a step the reader can take.
-        Source::ChatSend
-            if state.chat_view.mode == ChatMode::Typing
-                && state.chat_view.draft.trim().is_empty() =>
-        {
-            Some((line, None))
-        }
-        Source::ChatSend => Some((line, Some(NoticeKey::Resend))),
+        Source::ChatSend => Some((line, chat_resend_key(state))),
         Source::Read(Surface::Chat) => Some((line, Some(NoticeKey::Retry))),
         // A refused rename names the CLI's reason, and the key that fixes it is the rename key.
         Source::Rename => Some((line, None)),
         _ => None,
     }
+}
+
+/// The key that sends a failed chat line again, absent where no row offers it.
+///
+/// A focused composer with an empty draft offers none, because the key would only focus the
+/// composer there. The key sends whatever the draft holds, so it draws only on the conversation the
+/// line it would send again was written for.
+pub fn chat_resend_key(state: &State) -> Option<NoticeKey> {
+    if state.chat_view.mode == ChatMode::Typing && state.chat_view.draft.trim().is_empty() {
+        return None;
+    }
+    let shown = state
+        .chat_view
+        .bot
+        .clone()
+        .map(|bot| (bot, state.chat_view.conversation.clone()));
+    (state.chat_view.notice_target == shown).then_some(NoticeKey::Resend)
+}
+
+/// The key a failed chat send keeps where the body is too short to draw the notice row, absent
+/// where that row draws the line or the line reports no failure.
+///
+/// The status row carries the failure there, so it names the same key the notice row would have
+/// carried, and the reader keeps the step that sends the line again.
+pub fn chat_status_key(state: &State) -> Option<NoticeKey> {
+    if state.active_tab != Tab::Chat || chat_composer_framed(state) {
+        return None;
+    }
+    let line = state.last_error.as_ref()?;
+    if line.source != Source::ChatSend || is_notice(line) {
+        return None;
+    }
+    chat_resend_key(state)
 }
 
 /// The rename prompt's row at one width, its two-space indent included: `title: ` and the end of

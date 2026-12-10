@@ -21,7 +21,7 @@ contextType: "general"
 |-------|-------|
 | **Level** | 1 |
 | **Priority** | P2 |
-| **Status** | Planned |
+| **Status** | Complete. Four Verify commands misfired on their own wording and were closed on caller review (see `tasks.md`) |
 | **Created** | 2026-12-10 |
 | **Branch** | `worktrees/671-bots-refinement-research` |
 | **Parent Spec** | ../spec.md |

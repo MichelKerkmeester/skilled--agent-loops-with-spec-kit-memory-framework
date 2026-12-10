@@ -9,9 +9,9 @@
 // ───────────────────────────────────────────────────────────────────
 
 use crate::ids::{EpochMs, ItemId, Surface};
-use crate::model::{ActivityGroup, ActivityRow, ItemState, RunState};
+use crate::model::{ActivityGroup, ActivityRow, RunState};
 
-use super::{refusal_of, refusal_words, State};
+use super::{refusal_of, refusal_words, waiting, State};
 
 // ───────────────────────────────────────────────────────────────────
 // 2. TYPES
@@ -141,14 +141,16 @@ pub fn read_failure_text(line: &str) -> String {
 
 // Counts the screen draws, kept with the data they count.
 
-/// The items in the inbox that are open and carry no answer mark.
+/// The items in the inbox that wait on an answer.
+///
+/// An answer already out leaves the count, so the tab strip agrees with the status line, which
+/// walks the waiting list the same predicate builds.
 pub fn open_count(state: &State) -> usize {
     state
         .inbox
         .rows
         .iter()
-        .filter(|item| item.state == ItemState::Open)
-        .filter(|item| !state.answered.iter().any(|mark| mark.id == item.id))
+        .filter(|item| waiting(state, item))
         .count()
 }
 

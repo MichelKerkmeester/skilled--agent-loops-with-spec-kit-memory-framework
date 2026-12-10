@@ -8568,7 +8568,7 @@ style 39:71-76 fg=Rgb(175, 215, 255) bg=Reset mod=BOLD
 style 39:77-81 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
 
 === tiers: help 80x24 c256
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
   ────────────────────────────────────────────────────────────────────────────
   Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
   ↑↓ select               Select the row above or below in the list
@@ -8600,7 +8600,6 @@ style 0:31-31 fg=Indexed(145) bg=Reset mod=NONE
 style 0:33-40 fg=Indexed(145) bg=Reset mod=NONE
 style 0:44-44 fg=Indexed(145) bg=Reset mod=NONE
 style 0:46-49 fg=Indexed(145) bg=Reset mod=NONE
-style 0:68-78 fg=Indexed(145) bg=Reset mod=NONE
 style 1:2-77 fg=Indexed(153) bg=Reset mod=BOLD
 style 2:2-73 fg=Indexed(252) bg=Indexed(235) mod=NONE
 style 2:74-77 fg=Reset bg=Indexed(235) mod=NONE
@@ -8651,7 +8650,7 @@ style 23:27-32 fg=Indexed(153) bg=Reset mod=BOLD
 style 23:33-37 fg=Indexed(145) bg=Reset mod=NONE
 
 === tiers: help 120x40 c256
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                          read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
       │ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
      ○│ │ Loading activity…  bots activity --json                                                                     │
      ○│ │                                                                                                             │
@@ -8699,7 +8698,6 @@ style 0:31-31 fg=Indexed(145) bg=Reset mod=NONE
 style 0:33-40 fg=Indexed(145) bg=Reset mod=NONE
 style 0:44-44 fg=Indexed(145) bg=Reset mod=NONE
 style 0:46-49 fg=Indexed(145) bg=Reset mod=NONE
-style 0:108-118 fg=Indexed(145) bg=Reset mod=NONE
 style 1:6-6 fg=Indexed(145) bg=Reset mod=NONE
 style 1:8-118 fg=Indexed(145) bg=Reset mod=NONE
 style 2:2-6 fg=Indexed(145) bg=Reset mod=NONE
@@ -8819,7 +8817,7 @@ style 39:27-32 fg=Indexed(153) bg=Reset mod=BOLD
 style 39:33-37 fg=Indexed(145) bg=Reset mod=NONE
 
 === tiers: help 80x24 rgb
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
   ────────────────────────────────────────────────────────────────────────────
   Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
   ↑↓ select               Select the row above or below in the list
@@ -8851,7 +8849,6 @@ style 0:31-31 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
 style 0:33-40 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
 style 0:44-44 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
 style 0:46-49 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
-style 0:68-78 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
 style 1:2-77 fg=Rgb(175, 215, 255) bg=Reset mod=BOLD
 style 2:2-73 fg=Rgb(208, 208, 208) bg=Rgb(38, 38, 38) mod=NONE
 style 2:74-77 fg=Reset bg=Rgb(38, 38, 38) mod=NONE
@@ -8902,7 +8899,7 @@ style 23:27-32 fg=Rgb(175, 215, 255) bg=Reset mod=BOLD
 style 23:33-37 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
 
 === tiers: help 120x40 rgb
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                          read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
       │ ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
      ○│ │ Loading activity…  bots activity --json                                                                     │
      ○│ │                                                                                                             │
@@ -8950,7 +8947,6 @@ style 0:31-31 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
 style 0:33-40 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
 style 0:44-44 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
 style 0:46-49 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
-style 0:108-118 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
 style 1:6-6 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
 style 1:8-118 fg=Rgb(175, 175, 175) bg=Reset mod=NONE
 style 2:2-6 fg=Rgb(175, 175, 175) bg=Reset mod=NONE

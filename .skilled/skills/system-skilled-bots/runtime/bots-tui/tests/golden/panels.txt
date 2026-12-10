@@ -6094,7 +6094,7 @@ style 39:71-76 fg=LightBlue bg=Reset mod=BOLD
 style 39:77-81 fg=Reset bg=Reset mod=DIM
 
 === palette: the filtered menu 30x7 color
-Too small · Ctrl+D exit
+Too small 30x7 · needs 24x8 ·
 
 
 
@@ -6103,7 +6103,7 @@ Too small · Ctrl+D exit
 
 
 === palette: the filtered menu 24x7 color
-Too small · Ctrl+D exit
+Too small 24x7 · needs 2
 
 
 
@@ -6112,7 +6112,7 @@ Too small · Ctrl+D exit
 
 
 === palette: the filtered menu 23x8 color
-Too small · Ctrl+D exit
+Too small 23x8 · needs
 
 
 
@@ -6336,7 +6336,7 @@ style 39:71-76 fg=LightBlue bg=Reset mod=BOLD
 style 39:77-81 fg=Reset bg=Reset mod=DIM
 
 === palette: the filtered menu 30x7 ascii
-Too small - Ctrl+D exit
+Too small 30x7 - needs 24x8 -
 
 
 
@@ -6345,7 +6345,7 @@ Too small - Ctrl+D exit
 
 
 === palette: the filtered menu 24x7 ascii
-Too small - Ctrl+D exit
+Too small 24x7 - needs 2
 
 
 
@@ -6354,7 +6354,7 @@ Too small - Ctrl+D exit
 
 
 === palette: the filtered menu 23x8 ascii
-Too small - Ctrl+D exit
+Too small 23x8 - needs
 
 
 
@@ -6447,7 +6447,7 @@ style 23:66-71 fg=Reset bg=Reset mod=BOLD
 style 23:72-76 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on chat 80x24 color
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
   ────────────────────────────────────────────────────────────────────────────
   Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
   ↑↓ scroll               Scroll the text one row up or down
@@ -6481,7 +6481,6 @@ style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:43-43 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:44-44 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:45-50 fg=Reset bg=Reset mod=BOLD | REVERSED
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:2-77 fg=LightBlue bg=Reset mod=BOLD
 style 19:3-4 fg=LightBlue bg=Reset mod=NONE
 style 19:5-19 fg=Reset bg=Reset mod=DIM
@@ -6496,7 +6495,7 @@ style 23:27-32 fg=LightBlue bg=Reset mod=BOLD
 style 23:33-37 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on chat 80x24 mono
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
   ────────────────────────────────────────────────────────────────────────────
   Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
   ↑↓ scroll               Scroll the text one row up or down
@@ -6530,7 +6529,6 @@ style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:43-43 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:44-44 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:45-50 fg=Reset bg=Reset mod=BOLD | REVERSED
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:2-77 fg=Reset bg=Reset mod=BOLD
 style 19:5-19 fg=Reset bg=Reset mod=DIM
 style 21:3-14 fg=Reset bg=Reset mod=DIM
@@ -6542,7 +6540,7 @@ style 23:27-32 fg=Reset bg=Reset mod=BOLD
 style 23:33-37 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on chat 80x24 ascii
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
   ----------------------------------------------------------------------------
   Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
   ^v scroll               Scroll the text one row up or down
@@ -6576,7 +6574,6 @@ style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:43-43 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 0:44-44 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:45-50 fg=Reset bg=Reset mod=BOLD | REVERSED
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:2-77 fg=LightBlue bg=Reset mod=BOLD
 style 19:3-4 fg=LightBlue bg=Reset mod=NONE
 style 19:5-19 fg=Reset bg=Reset mod=DIM
@@ -6591,7 +6588,7 @@ style 23:27-32 fg=LightBlue bg=Reset mod=BOLD
 style 23:33-37 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on activity 80x24 color
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
   ────────────────────────────────────────────────────────────────────────────
   Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
   ↑↓ select               Select the row above or below in the list
@@ -6625,7 +6622,6 @@ style 0:31-31 fg=Reset bg=Reset mod=DIM
 style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:2-77 fg=LightBlue bg=Reset mod=BOLD
 style 22:2-13 fg=Reset bg=Reset mod=BOLD
 style 23:1-2 fg=LightBlue bg=Reset mod=BOLD
@@ -6636,7 +6632,7 @@ style 23:27-32 fg=LightBlue bg=Reset mod=BOLD
 style 23:33-37 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on activity 80x24 mono
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
   ────────────────────────────────────────────────────────────────────────────
   Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
   ↑↓ select               Select the row above or below in the list
@@ -6670,7 +6666,6 @@ style 0:31-31 fg=Reset bg=Reset mod=DIM
 style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:2-77 fg=Reset bg=Reset mod=BOLD
 style 22:2-13 fg=Reset bg=Reset mod=BOLD
 style 23:1-2 fg=Reset bg=Reset mod=BOLD
@@ -6681,7 +6676,7 @@ style 23:27-32 fg=Reset bg=Reset mod=BOLD
 style 23:33-37 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on activity 80x24 ascii
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat
   ----------------------------------------------------------------------------
   Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
   ^v select               Select the row above or below in the list
@@ -6715,7 +6710,6 @@ style 0:31-31 fg=Reset bg=Reset mod=DIM
 style 0:33-40 fg=Reset bg=Reset mod=DIM
 style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
-style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:2-77 fg=LightBlue bg=Reset mod=BOLD
 style 22:2-13 fg=Reset bg=Reset mod=BOLD
 style 23:1-2 fg=LightBlue bg=Reset mod=BOLD
@@ -7056,8 +7050,8 @@ style 9:33-37 fg=Reset bg=Reset mod=DIM
   ? help                  Open this list of keys for the tab you are on
   Ctrl+D exit             Press twice to leave the screen, the second press
                           quits
+  Alt+T theme             Pick a theme from a list that previews each one
   [ ] cycle               Go to the previous or the next tab
-  Ctrl+P commands         Open the command menu for the tab you are on
  ↑↓ scroll   Esc/? close   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
@@ -7088,6 +7082,7 @@ style 11:33-37 fg=Reset bg=Reset mod=DIM
   ? help                  Open this list of keys for the tab you are on
   Ctrl+D exit             Press twice to leave the screen, the second press
                           quits
+  Alt+T theme             Pick a theme from a list that previews each one
   [ ] cycle               Go to the previous or the next tab
   Ctrl+P commands         Open the command menu for the tab you are on
   r refresh               Read the tab's data again now
@@ -7101,7 +7096,6 @@ style 11:33-37 fg=Reset bg=Reset mod=DIM
   d detail                Open the selected row's detail over the list
 
   Answering a prompt
-  ↑↓ move                 Move the highlight to the row above or below
  ↑↓ scroll   Esc/? close   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
@@ -7115,7 +7109,7 @@ style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
 style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:2-77 fg=Reset bg=Reset mod=BOLD
-style 21:2-19 fg=Reset bg=Reset mod=BOLD
+style 22:2-19 fg=Reset bg=Reset mod=BOLD
 style 23:1-2 fg=Reset bg=Reset mod=BOLD
 style 23:3-9 fg=Reset bg=Reset mod=DIM
 style 23:13-17 fg=Reset bg=Reset mod=BOLD
@@ -7133,6 +7127,7 @@ style 23:33-37 fg=Reset bg=Reset mod=DIM
   ? help                  Open this list of keys for the tab you are on
   Ctrl+D exit             Press twice to leave the screen, the second press
                           quits
+  Alt+T theme             Pick a theme from a list that previews each one
   [ ] cycle               Go to the previous or the next tab
   Ctrl+P commands         Open the command menu for the tab you are on
   r refresh               Read the tab's data again now
@@ -7146,7 +7141,6 @@ style 23:33-37 fg=Reset bg=Reset mod=DIM
   d detail                Open the selected row's detail over the list
 
   Answering a prompt
-  ^v move                 Move the highlight to the row above or below
  ^v scroll   Esc/? close   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
@@ -7160,7 +7154,7 @@ style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
 style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 1:2-77 fg=LightBlue bg=Reset mod=BOLD
-style 21:2-19 fg=Reset bg=Reset mod=BOLD
+style 22:2-19 fg=Reset bg=Reset mod=BOLD
 style 23:1-2 fg=LightBlue bg=Reset mod=BOLD
 style 23:3-9 fg=Reset bg=Reset mod=DIM
 style 23:13-17 fg=LightBlue bg=Reset mod=BOLD
@@ -7645,7 +7639,7 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
 === palette: the body draws blank beside it 80x24 color
  bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat              read 0s ago
   ────────────────────────────────────────────────────────────────────────────
-  Commands                                                             1 of 16
+  Commands                                                             1 of 17
 
   /
 
@@ -7657,6 +7651,7 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
     disable            bots disable -- hello
     filter             rows whose bot id contains <text>
     answer             hello: Ship the release?
+    Alt+T theme        Pick a theme from a list that previews each one
     ? help             Open this list of keys for the tab you are on
     r refresh          Read the tab's data again now
     Ctrl+L redraw      Clear the terminal and draw the whole screen again
@@ -7665,7 +7660,6 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
     Alt+S health       Open the health page: what each bot needs from you
     Enter open         Open the selected row
     d detail           Open the selected row's detail over the list
-
  ↑↓ select  type to filter  Bksp delete  Enter select  Esc close  Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
@@ -7690,14 +7684,15 @@ style 10:23-42 fg=Reset bg=Reset mod=DIM
 style 11:23-43 fg=Reset bg=Reset mod=DIM
 style 12:23-55 fg=Reset bg=Reset mod=DIM
 style 13:23-46 fg=Reset bg=Reset mod=DIM
-style 14:23-67 fg=Reset bg=Reset mod=DIM
-style 15:23-51 fg=Reset bg=Reset mod=DIM
-style 16:23-72 fg=Reset bg=Reset mod=DIM
+style 14:23-69 fg=Reset bg=Reset mod=DIM
+style 15:23-67 fg=Reset bg=Reset mod=DIM
+style 16:23-51 fg=Reset bg=Reset mod=DIM
 style 17:23-72 fg=Reset bg=Reset mod=DIM
-style 18:23-59 fg=Reset bg=Reset mod=DIM
-style 19:23-72 fg=Reset bg=Reset mod=DIM
-style 20:23-43 fg=Reset bg=Reset mod=DIM
-style 21:23-66 fg=Reset bg=Reset mod=DIM
+style 18:23-72 fg=Reset bg=Reset mod=DIM
+style 19:23-59 fg=Reset bg=Reset mod=DIM
+style 20:23-72 fg=Reset bg=Reset mod=DIM
+style 21:23-43 fg=Reset bg=Reset mod=DIM
+style 22:23-66 fg=Reset bg=Reset mod=DIM
 style 23:1-2 fg=LightBlue bg=Reset mod=BOLD
 style 23:3-9 fg=Reset bg=Reset mod=DIM
 style 23:12-15 fg=LightBlue bg=Reset mod=BOLD
@@ -7714,7 +7709,7 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
 === palette: the body draws blank beside it 80x24 mono
  bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat              read 0s ago
   ────────────────────────────────────────────────────────────────────────────
-  Commands                                                             1 of 16
+  Commands                                                             1 of 17
 
   /
 
@@ -7726,6 +7721,7 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
     disable            bots disable -- hello
     filter             rows whose bot id contains <text>
     answer             hello: Ship the release?
+    Alt+T theme        Pick a theme from a list that previews each one
     ? help             Open this list of keys for the tab you are on
     r refresh          Read the tab's data again now
     Ctrl+L redraw      Clear the terminal and draw the whole screen again
@@ -7734,7 +7730,6 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
     Alt+S health       Open the health page: what each bot needs from you
     Enter open         Open the selected row
     d detail           Open the selected row's detail over the list
-
  ↑↓ select  type to filter  Bksp delete  Enter select  Esc close  Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
@@ -7759,14 +7754,15 @@ style 10:23-42 fg=Reset bg=Reset mod=DIM
 style 11:23-43 fg=Reset bg=Reset mod=DIM
 style 12:23-55 fg=Reset bg=Reset mod=DIM
 style 13:23-46 fg=Reset bg=Reset mod=DIM
-style 14:23-67 fg=Reset bg=Reset mod=DIM
-style 15:23-51 fg=Reset bg=Reset mod=DIM
-style 16:23-72 fg=Reset bg=Reset mod=DIM
+style 14:23-69 fg=Reset bg=Reset mod=DIM
+style 15:23-67 fg=Reset bg=Reset mod=DIM
+style 16:23-51 fg=Reset bg=Reset mod=DIM
 style 17:23-72 fg=Reset bg=Reset mod=DIM
-style 18:23-59 fg=Reset bg=Reset mod=DIM
-style 19:23-72 fg=Reset bg=Reset mod=DIM
-style 20:23-43 fg=Reset bg=Reset mod=DIM
-style 21:23-66 fg=Reset bg=Reset mod=DIM
+style 18:23-72 fg=Reset bg=Reset mod=DIM
+style 19:23-59 fg=Reset bg=Reset mod=DIM
+style 20:23-72 fg=Reset bg=Reset mod=DIM
+style 21:23-43 fg=Reset bg=Reset mod=DIM
+style 22:23-66 fg=Reset bg=Reset mod=DIM
 style 23:1-2 fg=Reset bg=Reset mod=BOLD
 style 23:3-9 fg=Reset bg=Reset mod=DIM
 style 23:12-15 fg=Reset bg=Reset mod=BOLD
@@ -7783,7 +7779,7 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
 === palette: the body draws blank beside it 80x24 ascii
  bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat              read 0s ago
   ----------------------------------------------------------------------------
-  Commands                                                             1 of 16
+  Commands                                                             1 of 17
 
   /
 
@@ -7795,6 +7791,7 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
     disable            bots disable -- hello
     filter             rows whose bot id contains <text>
     answer             hello: Ship the release?
+    Alt+T theme        Pick a theme from a list that previews each one
     ? help             Open this list of keys for the tab you are on
     r refresh          Read the tab's data again now
     Ctrl+L redraw      Clear the terminal and draw the whole screen again
@@ -7803,7 +7800,6 @@ style 23:72-76 fg=Reset bg=Reset mod=DIM
     Alt+S health       Open the health page: what each bot needs from you
     Enter open         Open the selected row
     d detail           Open the selected row's detail over the list
-
  ^v select  type to filter  Bksp delete  Enter select  Esc close  Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
@@ -7828,14 +7824,15 @@ style 10:23-42 fg=Reset bg=Reset mod=DIM
 style 11:23-43 fg=Reset bg=Reset mod=DIM
 style 12:23-55 fg=Reset bg=Reset mod=DIM
 style 13:23-46 fg=Reset bg=Reset mod=DIM
-style 14:23-67 fg=Reset bg=Reset mod=DIM
-style 15:23-51 fg=Reset bg=Reset mod=DIM
-style 16:23-72 fg=Reset bg=Reset mod=DIM
+style 14:23-69 fg=Reset bg=Reset mod=DIM
+style 15:23-67 fg=Reset bg=Reset mod=DIM
+style 16:23-51 fg=Reset bg=Reset mod=DIM
 style 17:23-72 fg=Reset bg=Reset mod=DIM
-style 18:23-59 fg=Reset bg=Reset mod=DIM
-style 19:23-72 fg=Reset bg=Reset mod=DIM
-style 20:23-43 fg=Reset bg=Reset mod=DIM
-style 21:23-66 fg=Reset bg=Reset mod=DIM
+style 18:23-72 fg=Reset bg=Reset mod=DIM
+style 19:23-59 fg=Reset bg=Reset mod=DIM
+style 20:23-72 fg=Reset bg=Reset mod=DIM
+style 21:23-43 fg=Reset bg=Reset mod=DIM
+style 22:23-66 fg=Reset bg=Reset mod=DIM
 style 23:1-2 fg=LightBlue bg=Reset mod=BOLD
 style 23:3-9 fg=Reset bg=Reset mod=DIM
 style 23:12-15 fg=LightBlue bg=Reset mod=BOLD

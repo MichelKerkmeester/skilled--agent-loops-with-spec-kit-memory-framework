@@ -123,6 +123,11 @@ pub struct ChatView {
     /// The last send the CLI refused in the shown conversation, drawn as a failed turn until a
     /// later send lands, another line is sent or the conversation changes.
     pub failed: Option<ChatFailed>,
+    /// The bot and the named conversation, absent for the bot's own, that the shown send line was
+    /// written for, kept only while that send's text went back into the shared draft. The resend
+    /// key draws only where this names the conversation on screen, so `Enter` never sends a line
+    /// into a conversation whose draft never held it.
+    pub notice_target: Option<(BotId, Option<String>)>,
     /// The highlighted bot, by id, absent when no bot is listed.
     pub picker_selected: Option<BotId>,
     /// The highlighted conversation row, absent while a bot row is highlighted.

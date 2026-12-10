@@ -66,7 +66,8 @@ Proceed, Change or Cancel?
 - Bot or job: {bot_id}
 - Held disabled: [yes|no]
 - Full access: [yes|no]
-- Status row or listener line: [quoted from bots status, or "none: this job draws no status line" for drain, daemon, tunnel and intake jobs]
+- Output: [the CLI stdout, quoted]
+- Status row or listener line: [quoted from bots status, or "none: this job draws no status line" for drain, daemon, tunnel and intake jobs, whose own line is in Output]
 
 STATUS=OK
 ```

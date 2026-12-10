@@ -1,6 +1,6 @@
 ---
 title: "Feature Specification: Phase 8: docs-and-router"
-description: "Plan for the docs and router phase of the bots refinement build: one quarantine recovery paragraph in USER-GUIDE.md (C13), three phrases removed from ROUTER.md and the ARCHITECTURE.md line 82 anchors fixed (C20), and one schedule approval sentence in the scheduling mode SKILL.md (O7). Planning only. No file under system-skilled-bots has changed for this phase yet."
+description: "Plan for the docs and router phase of the bots refinement build: one quarantine recovery paragraph in USER-GUIDE.md (C13), three phrases removed from ROUTER.md and the ARCHITECTURE.md line 82 anchors fixed (C20), and one schedule approval sentence in the scheduling mode SKILL.md (O7). Built on 2026-12-10: the paragraph sits at USER-GUIDE.md line 2786, the router list carries no unused phrase, the 17 anchors hold their code and the approval sentence is at line 62 of the scheduling mode contract."
 trigger_phrases:
   - "docs and router"
   - "phase 8 docs and router"
@@ -22,7 +22,7 @@ contextType: "general"
 |-------|-------|
 | **Level** | 1 |
 | **Priority** | P2 |
-| **Status** | Planned |
+| **Status** | Complete |
 | **Created** | 2026-12-10 |
 | **Branch** | `worktrees/671-bots-refinement-research` |
 | **Parent Spec** | ../spec.md |

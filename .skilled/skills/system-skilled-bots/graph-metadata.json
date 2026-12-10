@@ -156,9 +156,6 @@
     "installed bots",
     "bot recipe",
     "make a bot that triggers when",
-    "bots runs",
-    "bot run history",
-    "list bot runs",
     "a bot from a recipe"
   ],
   "derived": {
@@ -357,9 +354,6 @@
     "installed bots",
     "bot recipe",
     "make a bot that triggers when",
-    "bots runs",
-    "bot run history",
-    "list bot runs",
     "a bot from a recipe"
   ],
   "intent_signals_keep": [

@@ -1124,6 +1124,7 @@ const STATUS_ITEM_KEYS: CheckedKey[] = [
   checked('state', 'string'),
   checked('createdAt', 'string'),
   checked('expiresAt', 'string'),
+  checked('delivery', 'array'),
 ];
 
 /** `bots activity --json`, the keys the payload itself carries. */

@@ -208,17 +208,34 @@ fn slave_stdio(slave: RawFd) -> Stdio {
     Stdio::from(unsafe { OwnedFd::from_raw_fd(copy) })
 }
 
+/// The file beside a shim's log that names the scenario the fake CLI answers, absent for `ok`.
+const SCENARIO_FILE: &str = "scenario";
+
+/// The node expression every shim passes as `--fixture-scenario`, read from the file beside its log.
+///
+/// A case writes the scenario it wants into that file before the screen starts, so one shim serves
+/// every case and a case that writes none reaches the fixture's own `ok` answer.
+fn scenario_argument(log: &Path) -> String {
+    let file = log.with_file_name(SCENARIO_FILE);
+    let file =
+        serde_json::to_string(file.to_string_lossy().as_ref()).expect("the scenario path quotes");
+    format!("(fs.existsSync({file}) ? fs.readFileSync({file}, 'utf8').trim() : 'ok')")
+}
+
 /// Writes the shim that hands every call to the fake bots CLI.
 ///
 /// The two paths are baked into the text, so the screen's one fixed program path reaches the
-/// fixture without an environment variable the screen would have to read.
+/// fixture without an environment variable the screen would have to read. The scenario comes from
+/// the file beside the log, so a case pins the answer it needs without a shim of its own.
 fn write_shim(path: &Path, log: &Path) {
     let fixture = serde_json::to_string(FIXTURE).expect("the fixture path quotes");
+    let scenario = scenario_argument(log);
     let log = serde_json::to_string(log.to_string_lossy().as_ref()).expect("the log path quotes");
     let text = format!(
         "const {{ spawnSync }} = require('node:child_process');\n\
+         const fs = require('node:fs');\n\
          const result = spawnSync('bash', [{fixture}, '--fixture-log', {log}, \
-         '--fixture-scenario', 'ok', ...process.argv.slice(2)], {{ stdio: 'inherit' }});\n\
+         '--fixture-scenario', {scenario}, ...process.argv.slice(2)], {{ stdio: 'inherit' }});\n\
          process.exit(result.status === null ? 1 : result.status);\n"
     );
     if let Some(parent) = path.parent() {
@@ -237,6 +254,7 @@ const SHOWN_MARKER: &str = "show-every-item";
 /// `--bell` reports.
 fn write_held_shim(path: &Path, log: &Path) {
     let fixture = serde_json::to_string(FIXTURE).expect("the fixture path quotes");
+    let scenario = scenario_argument(log);
     let marker = log.with_file_name(SHOWN_MARKER);
     let marker =
         serde_json::to_string(marker.to_string_lossy().as_ref()).expect("the marker path quotes");
@@ -246,7 +264,7 @@ fn write_held_shim(path: &Path, log: &Path) {
          const fs = require('node:fs');\n\
          const args = process.argv.slice(2);\n\
          const result = spawnSync('bash', [{fixture}, '--fixture-log', {log}, \
-         '--fixture-scenario', 'ok', ...args], {{ encoding: 'utf8', \
+         '--fixture-scenario', {scenario}, ...args], {{ encoding: 'utf8', \
          stdio: ['inherit', 'pipe', 'inherit'] }});\n\
          let out = result.stdout || '';\n\
          const hold = (text) => {{ const doc = JSON.parse(text); \
@@ -2721,6 +2739,34 @@ fn tx_10_a_pasted_run_with_a_return_lands_in_the_draft_and_sends_nothing() {
     drop(quit_and_read(session));
 }
 
+/// A refused chat send draws the CLI's own line on the notice row, which is the refuse path that
+/// runs through the real binary rather than through the reducer alone.
+///
+/// The fixture exits 4 with one line, so the row carries the words the CLI spoke rather than a
+/// sentence the screen composed for it.
+#[test]
+fn a_refused_chat_send_draws_the_cli_line() {
+    let dir = case_dir("chat-refusal");
+    std::fs::write(dir.join(SCENARIO_FILE), "chat-refuse-quota-spent")
+        .expect("the scenario is written");
+
+    let mut session = start_screen(&dir);
+    open_hello_composer(&mut session);
+
+    // Each run of keys waits for its frame, so the paste detector reads them as typed keys.
+    press(&mut session.keys, b"ship it");
+    wait_screen(&session.output, "ship it", Duration::from_secs(10));
+    std::thread::sleep(Duration::from_millis(300));
+    press(&mut session.keys, b"\r");
+    wait_screen(
+        &session.output,
+        "bots: quota-spent",
+        Duration::from_secs(15),
+    );
+
+    drop(quit_and_read(session));
+}
+
 /// Leaves the screen with two Ctrl+D presses and returns every byte it wrote.
 fn quit_and_read(mut session: Screen) -> Vec<u8> {
     press(&mut session.keys, b"\x04");
@@ -2877,6 +2923,7 @@ const RELEASE_MARKER: &str = "release-the-send";
 /// `starts.log` before it waits, so a test counts the sends the screen started.
 fn write_holding_shim(path: &Path, log: &Path) {
     let fixture = serde_json::to_string(FIXTURE).expect("the fixture path quotes");
+    let scenario = scenario_argument(log);
     let marker = log.with_file_name(RELEASE_MARKER);
     let marker =
         serde_json::to_string(marker.to_string_lossy().as_ref()).expect("the marker path quotes");
@@ -2895,7 +2942,7 @@ fn write_holding_shim(path: &Path, log: &Path) {
            while (!fs.existsSync({marker}) && Date.now() < until) Atomics.wait(nap, 0, 0, 50);\n\
          }}\n\
          const result = spawnSync('bash', [{fixture}, '--fixture-log', {log}, \
-         '--fixture-scenario', 'ok', ...args], {{ stdio: 'inherit' }});\n\
+         '--fixture-scenario', {scenario}, ...args], {{ stdio: 'inherit' }});\n\
          process.exit(result.status === null ? 1 : result.status);\n"
     );
     if let Some(parent) = path.parent() {

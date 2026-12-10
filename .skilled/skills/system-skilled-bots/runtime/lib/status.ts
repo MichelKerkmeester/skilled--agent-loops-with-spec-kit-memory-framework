@@ -31,7 +31,7 @@ import { translateCronStarts } from './cron-translator.js';
 import { botAliases, listBots, readLastChat } from './conversation.js';
 import { readDefinition } from './definition.js';
 import { identityGuard, identityKey } from './identity.js';
-import { checkInstalls, checkInstallsFor, defaultSeams, isBotId, jobCheckout, jobEnv, readInstallRecord } from './installer.js';
+import { checkInstalls, checkInstallsFor, defaultSeams, intakeProvider, isBotId, jobCheckout, jobEnv, readInstallRecord } from './installer.js';
 import { printLabel, UNKNOWN } from './launchctl-print.js';
 import { parseLabel } from './label.js';
 import { DEFAULT_RETENTION, IDENTITY_PATTERN } from './repo-config.js';
@@ -141,6 +141,7 @@ export interface ItemStatusRow {
   state: 'needs-you' | 'expired';
   createdAt: string;
   expiresAt: string;
+  delivery: Array<{ channel: string; state: string }>;
 }
 
 /** A row of the status report: a bot row or a needs-you item row. */
@@ -420,6 +421,10 @@ function itemRows(snapshot: IndexSnapshot, key: string, identity: string, now: D
       state: now.getTime() >= Date.parse(item.expiresAt) ? ('expired' as const) : ('needs-you' as const),
       createdAt: item.createdAt,
       expiresAt: item.expiresAt,
+      // The deliveries table stores no item id, so the notice state is the run's rather than the item's.
+      delivery: snapshot.deliveries
+        .filter((entry) => entry.identityKey === key && entry.runId === item.runId)
+        .map((entry) => ({ channel: entry.channel, state: entry.state })),
     }));
 }
 
@@ -616,6 +621,17 @@ export function statusReport(input: StatusInput): Result<StatusReport> {
     for (const check of installed.checks) if (isBotId(check.botId)) botIds.add(check.botId);
     const context = { key, identity, retired, roots, snapshot, installed, now };
     for (const botId of [...botIds].sort()) rows.push(botRow(input, context, botId));
+    // An intake job is no bot, so it draws no row. It still has to say when launchd holds it dead, which the
+    // install check cannot tell because a job that refuses every restart still reads as installed.
+    for (const check of installed.checks) {
+      if (intakeProvider(check.botId) === null) continue;
+      for (const label of check.labels) {
+        const printed = printLabel(label, input.seams);
+        const failed = printed.presence === 'loaded' && typeof printed.lastExitCode === 'number' && printed.lastExitCode !== 0;
+        if (!failed) continue;
+        notes.push(`${check.botId} is loaded and its last run exited with code ${printed.lastExitCode}`);
+      }
+    }
     rows.push(...itemRows(snapshot, key, identity, now));
 
     const config = readChannelConfig(input.stateRoot, identity);
@@ -968,7 +984,10 @@ export function formatStatus(report: StatusReport): string[] {
   if (report.rows.length === 0) lines.push('no bots and no open needs-you items');
   for (const row of report.rows) {
     if (row.kind === 'needs-you') {
-      lines.push(`${row.state}\t${row.identity}\t${row.botId}\titem ${row.itemId}\trun ${row.runId}\texpires ${row.expiresAt}\tsee bots inbox`);
+      const itemParts = [row.state, row.identity, row.botId, `item ${row.itemId}`, `run ${row.runId}`, `expires ${row.expiresAt}`, 'see bots inbox'];
+      // Appended after every existing part, so a consumer reading the row by position sees no part move.
+      if (row.delivery.length > 0) itemParts.push(`delivery ${row.delivery.map((entry) => `${entry.channel}:${entry.state}`).join(',')}`);
+      lines.push(itemParts.join('\t'));
       continue;
     }
     const parts = [row.state, row.identity, row.botId, row.path ?? '-'];
