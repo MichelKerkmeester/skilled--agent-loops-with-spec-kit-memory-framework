@@ -30,3 +30,30 @@ The current live-check report confirms drain and forget. The create and channel-
 | Reject an invalid bot id | `/bots:create ../x` | `STATUS=FAIL ERROR="Invalid bot id: ../x"`. Git status was clean and no `bots/` directory was created. | PASS |
 | Refuse a forget request | `/bots:run forget request` | `STATUS=FAIL` named `bots remember --forget <entry-id>`. Before and after `bots remember --list` outputs were unchanged. | PASS |
 | Refuse channel listen through run | `/bots:run channel listen telegram` | `STATUS=FAIL` before the channel verb ran. | PASS |
+| BOT-153 chat to a busy bot waits | `bots chat` to a busy bot, then `bots drain` | Waiting notice, exit 6, the later drain ran the message (roles human,bot) | PASS |
+| BOT-103 failure notices | bots-ui with `--bell-failed` | One OSC 9 per new waiting item and one per failed run | PASS, composer row text fixed |
+| BOT-200 stop notice at the fatigue threshold | named fatigue test | Second failure notice sent to the channel, bot disabled, one fatigue item open | PASS |
+| BOT-195 failed intake note | `bots status` with a failing intake job | The intake note line appears | PASS |
+| BOT-023 needs-you rows include delivery | `bots status`, `status --json`, `bots inbox` | Same item id in all three, `delivery slack:queued`, JSON parses | PASS |
+| BOT-196 done-folder retention | named retention test | Keeps the newest files, deletes the oldest, leaves claimed, seen and quarantine alone | PASS |
+| BOT-197 quarantined answer re-queued | `bots answer` after a quarantined resume | Resume queued once, a later answer reports duplicate | PASS |
+| BOT-198 command assets match the CLI | `npx vitest run tests/command-assets.vitest.ts` | Two-way comparison passes | PASS |
+| BOT-025 commit hook refusal line | commits in a scratch repo with the hook leg | One request per commit, none from a marked or switched-off commit, one refusal line | PASS, two step texts fixed |
+| BOT-199 quarantine cause line | bots-ui chat send whose request is quarantined | Notice shows the quarantine cause | PASS |
+| BOT-100 answer draft kept and waiting count | bots-ui Inbox answer flow in tmux | Draft kept per item, count drops while an answer is pending | PASS, turn 4 text fixed |
+| BOT-089 resend key scoped to its conversation | bots-ui Chat, failed send then switch conversation | Draft and resend key stay off the other conversation | PASS, three step texts fixed |
+| BOT-085 PgUp and PgDn while typing | bots-ui Chat in tmux | Pages scroll and the draft is kept | PASS |
+| BOT-067 Alt+T over Inbox | bots-ui Inbox, Alt+T | Theme list opens and Inbox stays active | PASS |
+| BOT-075 narrow status row | bots-ui resized narrow | Speaker dropped first, cause stays readable | PASS |
+| BOT-064 parked run and per-tab read label | bots-ui tabs in tmux | Parked run counts as waiting, each tab shows its own read time | PASS, park line text fixed |
+| Chat conversation end to end | `bots chat` twice in one conversation and the Chat tab | Both replies land in the same conversation, transcript JSON reads back | PASS |
+
+Full command output for every row is in `scratch/stage3-cli-report.md`, `scratch/stage3-cli-rerun-report.md` and `scratch/stage3-tui-report.md`. Every FAIL those reports list was scenario text, not behavior, and the five texts are corrected.
+
+## 3. EXECUTOR SWITCHES
+
+| When | From | To | Reason |
+|------|------|----|--------|
+| Stage 3 terminal scenarios | GPT Luna | DeepSeek Flash max via cli-mistral-vibe | The codex sandbox blocks the local sockets tmux needs |
+| Stage 3 blocked CLI scenarios | GPT Luna | DeepSeek Flash max via cli-mistral-vibe | The codex sandbox blocked vitest temp files and terminal scenarios |
+| From the scenario text fixes | GPT Luna | DeepSeek Flash max via cli-mistral-vibe | ChatGPT usage limit until 23:05, operator chose DeepSeek until the reset |

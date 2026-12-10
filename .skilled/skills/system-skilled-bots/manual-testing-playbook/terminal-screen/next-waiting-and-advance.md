@@ -1,7 +1,7 @@
 ---
 title: "BOT-100 -- One key opens the next question that waits, and an answer moves on to the one after"
 description: "This scenario proves that `Alt+N` opens the oldest open question on the Inbox tab from the Chat tab, that a second `Alt+N` in the open prompt moves to the next question and wraps, and that an approve that lands on a prompt the key opened moves straight on to the next waiting question until none waits."
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # BOT-100 -- One key opens the next question that waits, and an answer moves on to the one after
@@ -122,7 +122,7 @@ rm -rf "$W" && unset -f bot
 
 ### Turn 4 -- an answer moves on by itself
 
-- Action: press `y` on the `pb-ask-a` prompt and watch the count before waiting up to ten seconds for the answer.
+- Action: clear the draft with `Backspace`, press `Esc` and `Alt+N` to reopen the `pb-ask-a` prompt on its shortcuts, then press `y` and watch the count before waiting up to ten seconds for the answer.
 - Expected: while the answer is in flight, the Inbox label drops from `2 Inbox (2)` to `2 Inbox (1)`. Once the answer lands the prompt for `pb-ask-b` opens by itself.
 
 ### Turn 5 -- the last answer leaves nothing waiting

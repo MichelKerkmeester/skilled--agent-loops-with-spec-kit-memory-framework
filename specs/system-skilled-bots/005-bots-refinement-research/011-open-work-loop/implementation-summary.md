@@ -9,21 +9,26 @@ contextType: "implementation"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/005-bots-refinement-research/011-open-work-loop"
-    last_updated_at: "2026-12-10T19:27:00Z"
-    last_updated_by: "codex"
-    recent_action: "Recorded Stage 1 evidence and reconciled phases 004 and 005"
-    next_safe_action: "Run T028 trigger-index verification, then begin Stage 2"
+    last_updated_at: "2026-12-10T21:08:09Z"
+    last_updated_by: "generate-context"
+    recent_action: "Stage 3 scenario runs recorded"
+    next_safe_action: "Commit stage 3, then run refinement cycle 1"
+    packet_purpose: "Purpose: Close the listed work with observed evidence, keep the manuals aligned with the build and continue six-area reviews until the loop meets one of its convergence conditions."
     blockers: []
     key_files:
-      - "spec.md"
-      - "plan.md"
-      - "tasks.md"
-      - "acceptance-criteria.md"
-      - "implementation-summary.md"
+      - "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/cycles.md"
+      - "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/tasks.md"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-011-open-work-loop"
       parent_session_id: null
+    session_ref:
+      runtime: "claude"
+      sessionId: "4f6a06d2-2153-4731-a807-4f2a7910af92"
+      workspace: "/Users/michelkerkmeester/worktrees/public/671-bots-refinement-research"
+      savedAt: "2026-12-10T21:08:09Z"
+      locatorKind: "transcript_path"
+      version: 1
     completion_pct: 67
     open_questions: []
     answered_questions: []

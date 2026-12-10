@@ -46,6 +46,7 @@
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md",
       "specs/system-skilled-bots/005-bots-refinement-research/decision-record.md",
       "specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/payloads/status.json",
@@ -88,6 +89,12 @@
         "name": "goal.md",
         "kind": "doc",
         "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
         "source": "derived"
       },
       {
@@ -197,18 +204,12 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Technical Context",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The bots refinement build is present, but several packet records still show open work, three live `/bots` checks have not been run, and the router scorer and architecture verb table have known drift",
     "created_at": "2026-12-10T17:03:42Z",
-    "last_save_at": "2026-12-10T20:33:17.760Z",
-    "save_lineage": "graph_only",
+    "last_save_at": "2026-12-10T21:08:09.755Z",
+    "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
@@ -216,15 +217,17 @@
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:cc0a9cfb98b13c7021a6f428d11d83dc219eb05bc35397106d0de3b03c8a710c",
+    "source_fingerprint": "sha256:dc48615da214497756eab70fc4b32044112deedf9f33a03cc7a7495331f5e7d5",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "77b2d10260dce9961ae3187bba800a88ff26713719bf9416c3efc1e9a404d2d9",
       "plan.md": "3574260ec98badf115ea739399932e8ce77c8015d5b7f1b9a96d6056d429ede4",
-      "tasks.md": "b0448ffb3f2db9c98c3861eaabc5f60907d57f423d791799a0338dc90dedfc4d",
-      "implementation-summary.md": "f8629c0aef27903b58ebd65fbff0f5dad6cfbeb488ad66683c54889dd9db9d3a"
+      "tasks.md": "e5c065192e150a30a1ab540b00ae8926e7fc7936e428b55e14f0ee4c19de2950",
+      "decision-record.md": "32bfd31a968c62ec8463e122fad051f62586aba20b5dc1b8a063ea66df74cc97",
+      "implementation-summary.md": "e32df343ebdf29a174960b0c8f816405bc735a74e0657f8b1264ebaa550aae51"
     },
     "last_active_at": null
   }

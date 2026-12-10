@@ -208,7 +208,7 @@
     ],
     "causal_summary": "The `system-skilled-bots` skill grew through a nine-phase first build, an OpenBot parity build and six overnight fix cycles, and each of those reviewed its own units against its own plan",
     "created_at": "2026-12-09T21:31:14Z",
-    "last_save_at": "2026-12-10T18:30:16.530Z",
+    "last_save_at": "2026-12-10T21:08:09.825Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -229,7 +229,7 @@
       "implementation-summary.md": "30ac68dd6ce134b42303294d37d7a0228b85fa31e3dd68b894ad816d9a948228",
       "research/research.md": "3e8fca042c9dc17ac273ca1a537c62927b9c84955b75643e0f7ff03badc3076b"
     },
-    "last_active_child_id": "system-skilled-bots/005-bots-refinement-research/002-tui-ux-followup",
-    "last_active_at": "2026-12-10T12:14:26.695Z"
+    "last_active_child_id": "system-skilled-bots/005-bots-refinement-research/011-open-work-loop",
+    "last_active_at": "2026-12-10T21:08:09.825Z"
   }
 }

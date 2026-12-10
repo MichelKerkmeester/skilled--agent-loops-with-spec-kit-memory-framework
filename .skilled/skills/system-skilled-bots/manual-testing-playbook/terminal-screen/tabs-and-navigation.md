@@ -1,7 +1,7 @@
 ---
 title: "BOT-064 -- Every tab key reaches its tab and a drill returns to its row"
 description: "This scenario proves that `Alt+1` to `Alt+4` select the four tabs and `[` and `]` cycle them wrapping at both ends, that the Inbox tab label carries the open count, that `Enter` on a needs-you Activity row drills to the item's prompt with the status bar naming `Esc back` once the prompt closes, that the next `Esc` returns to the row the drill left, and that `r`, `Ctrl+L` and an `Alt+2` taken while a Chat draft is typed reread, repaint and keep the draft."
-version: 1.0.7.0
+version: 1.0.8.0
 ---
 
 # BOT-064 -- Every tab key reaches its tab and a drill returns to its row
@@ -26,7 +26,7 @@ The tab bar is the screen's map, so a tab key that lands on the wrong pane stran
 - Real user request: `Show me that every tab key lands on its tab, that the bar counts what waits, and that a drill into an item brings me back to the row I left.`
 - Prompt: `Show me that every tab key lands on its tab, that the bar counts what waits, and that a drill into an item brings me back to the row I left.`
 - Expected execution process: build the binary, park one item with the stub executor, open the screen at 100x30, do the ten turns in it, leave with `Ctrl+D` twice, run the focused header test with the throwaway state root and read the inbox as JSON.
-- Expected signals: the park prints `bots: pb-ask run <run id> is waiting on a decision: item <item id>. See bots inbox.` with `exit=5`. The tab bar draws `1 Activity`, `2 Inbox (1)`, `3 Routines` and `4 Chat` as each key lands. `]` and `[` wrap at both ends. The prompt lists `1. ship now`, `2. wait for review`, `3. Deny` and `4. Type an answer…`. The status bar names `↑↓ move` first, then `1-9 pick`, `t type`, `n deny`, `Esc close` and `Ctrl+D exit`. After the prompt closes, the tab bar carries `from Activity` and the status bar holds `Esc back`. The return lands on the same row. The tab bar's right end reads `read 0s ago` again after `r`. `Ctrl+L` redraws the same frame and the draft survives `Alt+2`. `the_label_reads_the_shown_tabs_own_read` passes with exit 0. The inbox read holds one open item with a null answer.
+- Expected signals: the park prints `pb-ask › needs you: Ship the release notes now or wait for review? (item <item id>)` with `exit=5`. The tab bar draws `1 Activity`, `2 Inbox (1)`, `3 Routines` and `4 Chat` as each key lands. `]` and `[` wrap at both ends. The prompt lists `1. ship now`, `2. wait for review`, `3. Deny` and `4. Type an answer…`. The status bar names `↑↓ move` first, then `1-9 pick`, `t type`, `n deny`, `Esc close` and `Ctrl+D exit`. After the prompt closes, the tab bar carries `from Activity` and the status bar holds `Esc back`. The return lands on the same row. The tab bar's right end reads `read 0s ago` again after `r`. `Ctrl+L` redraws the same frame and the draft survives `Alt+2`. `the_label_reads_the_shown_tabs_own_read` passes with exit 0. The inbox read holds one open item with a null answer.
 - Desired user-visible outcome: the operator walks every tab with both key pairs, answers nothing by accident on the way, and comes back to the row they drilled from.
 - Pass/fail: PASS if every turn draws what it names below and the final inbox read holds the item open with no answer. FAIL if a tab key lands elsewhere, the cycle does not wrap, the count is missing, the drill opens the wrong item or none, the first `Esc` spends the way back, the return lands on another row, or the draft is lost.
 
@@ -48,7 +48,7 @@ The tab bar is the screen's map, so a tab key that lands on the wrong pane stran
 
 ### Commands
 
-Run from the repository root in a POSIX shell. One block, ten turns: the block builds the binary once, parks the item, opens the screen, and reads the inbox once the screen has exited. The park line prints `bots: pb-ask run <run id> is waiting on a decision: item <item id>. See bots inbox.` with `exit=5`. The second block removes the world.
+Run from the repository root in a POSIX shell. One block, ten turns: the block builds the binary once, parks the item, opens the screen, and reads the inbox once the screen has exited. The park line prints `pb-ask › needs you: Ship the release notes now or wait for review? (item <item id>)` with `exit=5`. The second block removes the world.
 
 ```bash
 # 1. Build the binary once, then a throwaway world with one chat bot.

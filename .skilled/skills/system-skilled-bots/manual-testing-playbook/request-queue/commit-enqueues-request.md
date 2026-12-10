@@ -1,7 +1,7 @@
 ---
 title: "BOT-025 -- A commit in an opted-in repository queues one request and never runs a bot"
 description: "This scenario validates the post-commit enqueue leg for `BOT-025`. It focuses on one request per commit for a git-hook bot, and on a commit inside a bot run or with the leg switched off queuing nothing."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-025 -- A commit in an opted-in repository queues one request and never runs a bot
@@ -68,7 +68,6 @@ git -C "$C" config --local skilled.trustRepoHooks true
 # 2. A helper that commits one change through the real hook, with a clean environment.
 pcommit() { printf '%s\n' "$RANDOM" >> "$C/file.txt"; git -C "$C" add file.txt; env -u SKILLED_BOT_RUN_ID -u SYSTEM_BOTS_ENQUEUE_DISABLED HOME="$W/acct" XDG_STATE_HOME="$W/state" GIT_CONFIG_NOSYSTEM=1 "$@" git -C "$C" -c core.hooksPath="$W/hooks" -c user.email=playbook@example.invalid -c user.name=playbook commit -q -m change; echo "exit=$?"; }
 INBOX="$W/state/system-skilled-bots/local%2Fbots-playbook/requests/inbox"
-export SKILLED_BOTS_STATE_ROOT="$W/state"
 # 3. One commit through the hook queues one request keyed on the commit.
 pcommit
 ls "$INBOX" | wc -l
@@ -82,12 +81,13 @@ find "$W/state" -path '*/records/*' -type f | wc -l
 # 6. A second trusted opted-in checkout has no identity, so its refusal is reported while the commit succeeds.
 R="$W/refused"
 git init -q "$R"
-mkdir -p "$R/.skilled/skills/system-spec-kit" "$R/.skilled/bin" "$R/.skilled/hooks/shared" "$R/.skilled/scripts/git-hooks/lib" "$R/bots"
+mkdir -p "$R/.skilled/skills/system-spec-kit" "$R/.skilled/bin" "$R/.skilled/hooks/shared" "$R/.skilled/scripts/git-hooks/lib" "$R/bots/pb-refuse"
 printf -- '---\nname: system-spec-kit\n---\n' > "$R/.skilled/skills/system-spec-kit/SKILL.md"
 ln -s "$REPO_ROOT/.skilled/bin/bots.cjs" "$R/.skilled/bin/bots.cjs"
 ln -s "$REPO_ROOT/.skilled/hooks/shared/hook-flags.sh" "$R/.skilled/hooks/shared/hook-flags.sh"
 ln -s "$REPO_ROOT/.skilled/scripts/git-hooks/lib/autostash-orphan-guard.sh" "$R/.skilled/scripts/git-hooks/lib/autostash-orphan-guard.sh"
 printf '{"gitHookTrigger": true}\n' > "$R/bots/config.json"
+printf -- '---\nid: pb-refuse\ntrigger: {kind: git-hook}\nruntime: {kind: cli-codex}\nisolation: shared\n---\nReview the commit.\n' > "$R/bots/pb-refuse/BOT.md"
 printf 'seed\n' > "$R/file.txt"
 git -C "$R" -c user.email=playbook@example.invalid -c user.name=playbook add -A
 git -C "$R" -c user.email=playbook@example.invalid -c user.name=playbook -c core.hooksPath=/dev/null commit -q -m seed
