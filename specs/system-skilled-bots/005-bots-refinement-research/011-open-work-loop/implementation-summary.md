@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary: Open work loop for bots refinement research"
-description: "Planned work only. This packet has not built runtime behavior, updated product documentation or run scenario checks."
+description: "Stage 1 evidence is recorded. The catalog, playbook, scenario and convergence stages remain open."
 trigger_phrases:
   - "open work loop implementation summary"
   - "bots refinement planned status"
@@ -9,12 +9,11 @@ contextType: "implementation"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/005-bots-refinement-research/011-open-work-loop"
-    last_updated_at: "2026-12-10T17:27:04Z"
+    last_updated_at: "2026-12-10T19:27:00Z"
     last_updated_by: "codex"
-    recent_action: "Filled the planned packet and recorded that implementation has not started"
-    next_safe_action: "Run the Stage 1 tasks in a disposable checkout"
-    blockers:
-      - "No implementation or live scenario outputs exist yet"
+    recent_action: "Recorded Stage 1 evidence and reconciled phases 004 and 005"
+    next_safe_action: "Run T028 trigger-index verification, then begin Stage 2"
+    blockers: []
     key_files:
       - "spec.md"
       - "plan.md"
@@ -25,7 +24,7 @@ _memory:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-011-open-work-loop"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 67
     open_questions: []
     answered_questions: []
 ---
@@ -53,11 +52,17 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-No runtime, CLI, documentation or terminal behavior has been built in this packet. This authoring step fills the Level 2 plan for reconciling prior work, updating behavior references and running evidence-gated review cycles.
+Stage 1 reconciled the phase 004 and phase 005 records, captured four live route results, corrected the bots hub's singular and plural routing signals, checked the architecture citations, refreshed packet design copies and fixed quarantine-line selection in bots-tui.
 
 ### Phase 11: open-work-loop
 
-The planned loop will close the payload and command-asset records after the required evidence is observed. It will update the feature catalog and manual testing playbook, run each changed scenario in a disposable checkout and keep refining only when a concrete failure passes the evidence bar.
+The four-stage loop is underway. Stage 1 is recorded below. T028 remains unchecked, and Stages 2 to 4 remain open.
+
+### Stage 1
+
+The phase 004 payload results and Q010 decision are recorded. Phase 004 and phase 005 completion records are reconciled. The drain, create, forget and channel-listen route checks passed. The compiled bots router now distinguishes `bots run` from `bots runs`, and two canaries cover both phrases. The architecture table citations were checked, the two packet design copies were refreshed, accepted KEEP decisions were documented and the quarantine cause now takes priority over a preceding chat warning.
+
+T028 remains open. Tasks T030 to T042 cover the catalog and playbook, scenario runs and convergence work, and remain unchecked.
 
 ### Files Changed
 
@@ -65,9 +70,10 @@ The planned loop will close the payload and command-asset records after the requ
 |------|--------|---------|
 | spec.md | Modified | Defines the open work, requirements and convergence rules |
 | plan.md | Modified | Sets the implementation method, gates and loop protocol |
-| tasks.md | Modified | Lists pending tasks and their future Verify commands |
+| tasks.md | Modified | Records completed Stage 1 evidence and pending tasks |
+| cycles.md | Created and updated | Holds the cycle schema and four live route results |
 | acceptance-criteria.md | Modified | Sets the planned closure conditions as Unmet |
-| implementation-summary.md | Modified | Records that implementation has not started |
+| implementation-summary.md | Modified | Records Stage 1 outcomes and remaining work |
 
 <!-- /ANCHOR:what-built -->
 
@@ -76,7 +82,9 @@ The planned loop will close the payload and command-asset records after the requ
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-This is a planning-only packet authoring step. No bots runtime tests, terminal tests, playbook scenarios or live /bots routes were run. The phase 004 payload result remains operator-supplied until Stage 1 reproduces it. No implementation files were changed.
+Stage 1 used the outcomes reported by the orchestrator. The phase 004 CLI test printed 58 passed (58), and the eight-file phase 004 test run printed 274 passed (274). The live route results are recorded in cycles.md. This documentation update did not rerun those checks.
+
+The inspected live-check report contains the drain and forget checks. The create and channel-listen outcomes were supplied by the orchestrator and are identified as such in cycles.md.
 
 <!-- /ANCHOR:how-delivered -->
 
@@ -87,9 +95,9 @@ This is a planning-only packet authoring step. No bots runtime tests, terminal t
 
 | Decision | Why |
 |----------|-----|
-| Keep the packet status Planned | Runtime, documentation and scenario work has not started |
+| Keep the packet status Planned | Stage 1 evidence is recorded, while the catalog, playbook, scenario and convergence stages remain open |
 | Apply the evidence bar to accepted limitations | A concrete failure and missed guard justify a fix, while speculation stays recorded as an observation |
-| Create cycles.md when implementation starts | One cycle record will carry ranked findings, fixes, held observations, commits and gates |
+| Create cycles.md before recording route results | The scenario table now holds the four observed live route results |
 | Use the existing review and test surfaces | No new abstraction or dependency is required by the listed failures |
 
 <!-- /ANCHOR:decisions -->
@@ -101,10 +109,14 @@ This is a planning-only packet authoring step. No bots runtime tests, terminal t
 
 | Check | Result |
 |-------|--------|
-| Packet strict validation | RESULT: PASSED, exit 0 on 2026-12-10 |
-| Bots runtime Vitest | Not run because implementation has not started |
-| bots-tui Cargo tests, format and clippy | Not run because implementation has not started |
-| Playbook and chat scenarios | Not run because implementation has not started |
+| Phase 004 payload test | Orchestrator reported Tests 58 passed (58) |
+| Phase 004 test set | Orchestrator reported Test Files 8 passed (8) and Tests 274 passed (274) |
+| Live route checks | Four PASS results are recorded in cycles.md |
+| bots-tui tests | Two full suite reruns had 0 failures. One earlier full run had a single non-repeating failure, recorded as a flaky observation |
+| bots-tui format and clippy | Orchestrator reported both clean |
+| post-commit-leg.test.sh | Orchestrator reported 34 passed |
+| Packet strict validation | Final strict validation printed RESULT: PASSED with exit 0 |
+| Bots runtime, catalog, playbook and chat scenarios | Remaining work is in T028 and T030 to T042 |
 
 <!-- /ANCHOR:verification -->
 
@@ -113,9 +125,11 @@ This is a planning-only packet authoring step. No bots runtime tests, terminal t
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **Implementation and live evidence are pending.** The 58 of 58 payload result came from the task input and has not been rerun in this authoring step. Run the phase 004 payload test in the disposable checkout before changing its completion records.
+1. **T028 remains open.** Trigger-index regeneration and verification must run before Stage 2.
 
-2. **Convergence is unknown.** No refinement cycle or scenario output exists yet. The future cycle log must record observed commands, output, verdicts and the reason each accepted limitation is fixed or kept.
+2. **Stages 2 to 4 remain open.** Catalog and playbook updates, scenario coverage and refinement convergence have not been completed.
+
+3. **Two route results came from orchestrator-supplied evidence.** The inspected live-check report contains drain and forget, but not create or channel-listen.
 
 <!-- /ANCHOR:limitations -->
 

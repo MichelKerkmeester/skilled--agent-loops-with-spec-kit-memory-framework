@@ -43,6 +43,7 @@ _memory:
 | Q007 | Every build phase takes the recommended default its spec states for its smaller open questions. | Not stated. | None | specs/system-skilled-bots/005-bots-refinement-research/spec.md |
 | Q008 | Phase 010 also builds O13, O17, the parked run drawn as waiting and R24. | Not stated. | None | specs/system-skilled-bots/005-bots-refinement-research/010-terminal-polish |
 | Q009 | Choosing :auto on /bots:schedule is the approval, so the mode's confirm applies to :confirm runs only. | Not stated. | None | specs/system-skilled-bots/005-bots-refinement-research/008-docs-and-router |
+| Q010 | Update the sample (Recommended): add `"delivery": []` to the three needs-you rows of the design payload sample. | The new delivery field broke the sample check, and the sample is the contract copy. | None | specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/payloads/status.json |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -227,6 +228,24 @@ Always confirm installs
 Answer:
 ```text
 :auto skips the confirm (Recommended)
+```
+
+### Q010
+
+Question:
+```text
+The new delivery field broke the sample check. The design payload sample is the contract copy. Should its three needs-you rows be updated?
+```
+
+Options:
+```text
+Update the sample (Recommended)
+Expand the phase scope
+```
+
+Answer:
+```text
+Update the sample (Recommended)
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->

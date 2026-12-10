@@ -55,6 +55,7 @@
       ".skilled/skills/system-skilled-bots/runtime/tests/command-assets.vitest.ts",
       ".skilled/scripts/install-git-hooks.sh",
       ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json",
+      "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/cycles.md",
       ".skilled/bin/bots.cjs",
       ".skilled/skills/system-skilled-bots/hub-router.json"
     ],
@@ -138,6 +139,12 @@
         "source": "derived"
       },
       {
+        "name": "cycles.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/cycles.md",
+        "source": "derived"
+      },
+      {
         "name": "bots.cjs",
         "kind": "file",
         "path": ".skilled/bin/bots.cjs",
@@ -196,17 +203,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Overview First",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The bots refinement build is present, but several packet records still show open work, three live `/bots` checks have not been run, and the router scorer and architecture verb table have known drift",
     "created_at": "2026-12-10T17:03:42Z",
-    "last_save_at": "2026-12-10T17:35:48.815Z",
+    "last_save_at": "2026-12-10T19:31:17.907Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +218,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:b517968d2e617f91076eb9ab40b580cb5e49a31094bd9a15ac3af0ec7292e4db",
+    "source_fingerprint": "sha256:bff34f266214c2f011f0a6215c47a5e4efa56993b2ad638f75580e8eb4e3c64e",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "77b2d10260dce9961ae3187bba800a88ff26713719bf9416c3efc1e9a404d2d9",
       "plan.md": "3574260ec98badf115ea739399932e8ce77c8015d5b7f1b9a96d6056d429ede4",
-      "tasks.md": "6a6cd46d5a1a5538f0c308e65e120cdf8ed7cae5e950f8eca2ee9a86df27091d",
-      "implementation-summary.md": "c29ce0144de6e616d955b57610e0288f3ce08504acb61ec9a1e96d4ae9a703bf"
+      "tasks.md": "9964b4c1d5d9be5914547836c6cc680d1900624f0f7a8f6960b83e10e8b55cdb",
+      "implementation-summary.md": "f8629c0aef27903b58ebd65fbff0f5dad6cfbeb488ad66683c54889dd9db9d3a"
     },
     "last_active_at": null
   }

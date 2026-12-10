@@ -1,5 +1,5 @@
 {
-  "manifestHash": "3fd5c9596ddbe0cc5796297e3a6f3a3b44d6c95c47310ee0d5845b2000da31c5",
+  "manifestHash": "a3c2c171a8119de24b971992f2000c5e362b7bc47ab67cfaff546b281209ad28",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -1431,6 +1431,9 @@
     ],
     "005 barter upstream fixes operator decisions": [
       "005-barter-upstream-fixes operator decisions"
+    ],
+    "005 bots refinement research operator decisions": [
+      "005-bots-refinement-research operator decisions"
     ],
     "005 claudest adr": [
       "005-claudest adr"
@@ -12598,6 +12601,9 @@
     "alpha text meta blend": [
       "alpha text meta blend"
     ],
+    "alt t on inbox": [
+      "alt t on inbox"
+    ],
     "always current live branch": [
       "always current live branch",
       "always-current live branch"
@@ -12913,6 +12919,18 @@
     ],
     "answer scope refusal": [
       "answer scope refusal"
+    ],
+    "answer send safety": [
+      "answer send safety"
+    ],
+    "answer send safety implementation summary": [
+      "answer send safety implementation summary"
+    ],
+    "answer send safety plan": [
+      "answer send safety plan"
+    ],
+    "answer send safety tasks": [
+      "answer send safety tasks"
     ],
     "answer sequence diagram": [
       "answer sequence diagram"
@@ -17647,11 +17665,53 @@
     "bots module import groups": [
       "bots module import groups"
     ],
+    "bots open work loop cycles": [
+      "bots open work loop cycles"
+    ],
+    "bots overengineering research": [
+      "bots overengineering research"
+    ],
     "bots overnight cycle log": [
       "bots overnight cycle log"
     ],
     "bots overnight improvement cycles": [
       "bots overnight improvement cycles"
+    ],
+    "bots quarantine resend paragraph": [
+      "bots quarantine resend paragraph"
+    ],
+    "bots refinement closure gate": [
+      "bots refinement closure gate"
+    ],
+    "bots refinement convergence": [
+      "bots refinement convergence"
+    ],
+    "bots refinement cycles": [
+      "bots refinement cycles"
+    ],
+    "bots refinement implementation plan": [
+      "bots refinement implementation plan"
+    ],
+    "bots refinement open work loop": [
+      "bots refinement open work loop"
+    ],
+    "bots refinement planned status": [
+      "bots refinement planned status"
+    ],
+    "bots refinement research": [
+      "bots refinement research"
+    ],
+    "bots refinement research implementation summary": [
+      "bots refinement research implementation summary"
+    ],
+    "bots refinement research plan": [
+      "bots refinement research plan"
+    ],
+    "bots refinement research tasks": [
+      "bots refinement research tasks"
+    ],
+    "bots refinement verification tasks": [
+      "bots refinement verification tasks"
     ],
     "bots refusal table": [
       "bots refusal table"
@@ -17665,6 +17725,12 @@
     "bots request queue and drain": [
       "bots request queue and drain"
     ],
+    "bots research opus follow up": [
+      "bots research opus follow-up"
+    ],
+    "bots router run history phrases": [
+      "bots router run history phrases"
+    ],
     "bots routines": [
       "bots routines"
     ],
@@ -17673,6 +17739,9 @@
     ],
     "bots run": [
       "bots run"
+    ],
+    "bots run assets drift": [
+      "bots run assets drift"
     ],
     "bots runtime architecture": [
       "bots runtime architecture"
@@ -17740,6 +17809,9 @@
     "bots terminal app and messaging clients": [
       "bots terminal app and messaging clients"
     ],
+    "bots terminal app ux research": [
+      "bots terminal app ux research"
+    ],
     "bots tui answer flow tests": [
       "bots-tui answer flow tests"
     ],
@@ -17787,6 +17859,9 @@
     ],
     "bots tui layout geometry": [
       "bots-tui layout geometry"
+    ],
+    "bots tui observations": [
+      "bots tui observations"
     ],
     "bots tui owner map": [
       "bots-tui owner map"
@@ -21596,6 +21671,18 @@
     ],
     "chat evidence lexicon": [
       "chat evidence lexicon"
+    ],
+    "chat exit": [
+      "chat exit"
+    ],
+    "chat exit implementation summary": [
+      "chat exit implementation summary"
+    ],
+    "chat exit plan": [
+      "chat exit plan"
+    ],
+    "chat exit tasks": [
+      "chat exit tasks"
     ],
     "chat injection boundary": [
       "chat injection boundary"
@@ -28031,6 +28118,9 @@
     "close all deferred findings": [
       "close all deferred findings"
     ],
+    "close bots refinement open work": [
+      "close bots refinement open work"
+    ],
     "close browser pages finally": [
       "close browser pages finally"
     ],
@@ -31096,6 +31186,18 @@
     "command asset provenance cleanup": [
       "command asset provenance cleanup"
     ],
+    "command assets drift test": [
+      "command assets drift test"
+    ],
+    "command assets drift test implementation summary": [
+      "command assets drift test implementation summary"
+    ],
+    "command assets drift test plan": [
+      "command assets drift test plan"
+    ],
+    "command assets drift test tasks": [
+      "command assets drift test tasks"
+    ],
     "command assets txt rename": [
       "command assets txt rename"
     ],
@@ -31752,6 +31854,18 @@
     ],
     "commit hook checks tasks": [
       "commit hook checks tasks"
+    ],
+    "commit hook trace": [
+      "commit hook trace"
+    ],
+    "commit hook trace implementation summary": [
+      "commit hook trace implementation summary"
+    ],
+    "commit hook trace plan": [
+      "commit hook trace plan"
+    ],
+    "commit hook trace tasks": [
+      "commit hook trace tasks"
     ],
     "commit id allocator": [
       "commit-id allocator"
@@ -46586,6 +46700,18 @@
     ],
     "docs and residue sweep tasks": [
       "docs and residue sweep tasks"
+    ],
+    "docs and router": [
+      "docs and router"
+    ],
+    "docs and router implementation summary": [
+      "docs and router implementation summary"
+    ],
+    "docs and router plan": [
+      "docs and router plan"
+    ],
+    "docs and router tasks": [
+      "docs and router tasks"
     ],
     "docs and stress test refresh": [
       "docs and stress test refresh"
@@ -82194,6 +82320,18 @@
     "notice by item acceptance": [
       "notice by item acceptance"
     ],
+    "notices status retention": [
+      "notices status retention"
+    ],
+    "notices status retention implementation summary": [
+      "notices status retention implementation summary"
+    ],
+    "notices status retention plan": [
+      "notices status retention plan"
+    ],
+    "notices status retention tasks": [
+      "notices status retention tasks"
+    ],
     "notion": [
       "notion"
     ],
@@ -83715,6 +83853,12 @@
     "one voice for every skill readme": [
       "One Voice for Every Skill README"
     ],
+    "one waiting count": [
+      "one waiting count"
+    ],
+    "one waiting count plan": [
+      "one waiting count plan"
+    ],
     "onnx backend rejected": [
       "onnx backend rejected"
     ],
@@ -83918,6 +84062,18 @@
     ],
     "open with traversal disabled": [
       "open with traversal disabled"
+    ],
+    "open work loop acceptance criteria": [
+      "open work loop acceptance criteria"
+    ],
+    "open work loop implementation summary": [
+      "open work loop implementation summary"
+    ],
+    "open work loop plan": [
+      "open work loop plan"
+    ],
+    "open work loop tasks": [
+      "open work loop tasks"
     ],
     "openai": [
       "openai"
@@ -85250,6 +85406,18 @@
     ],
     "opus fable never eligible prompt improver": [
       "opus fable never eligible prompt improver"
+    ],
+    "opus followup": [
+      "opus followup"
+    ],
+    "opus followup implementation summary": [
+      "opus followup implementation summary"
+    ],
+    "opus followup plan": [
+      "opus followup plan"
+    ],
+    "opus followup tasks": [
+      "opus followup tasks"
     ],
     "opus medium arbiter": [
       "opus medium arbiter"
@@ -88371,6 +88539,9 @@
     "personal name scrub tasks": [
       "personal name scrub tasks"
     ],
+    "pgup while typing": [
+      "pgup while typing"
+    ],
     "phantom children after rename": [
       "phantom children after rename"
     ],
@@ -89189,6 +89360,9 @@
     ],
     "phase 10 sk prompt": [
       "phase 10 sk prompt"
+    ],
+    "phase 10 terminal polish": [
+      "phase 10 terminal polish"
     ],
     "phase 10 trigger index ci rebuild": [
       "phase 10 trigger index ci rebuild"
@@ -90720,6 +90894,9 @@
     "phase 3 changelog omissions": [
       "phase 3 changelog omissions"
     ],
+    "phase 3 chat exit": [
+      "phase 3 chat exit"
+    ],
     "phase 3 chat pane and proof": [
       "phase 3 chat pane and proof"
     ],
@@ -91299,6 +91476,9 @@
     "phase 4 navigation criteria": [
       "phase 4 navigation criteria"
     ],
+    "phase 4 notices status retention": [
+      "phase 4 notices status retention"
+    ],
     "phase 4 offer lookup at claim": [
       "phase 4 offer lookup at claim"
     ],
@@ -91505,6 +91685,9 @@
     ],
     "phase 5 command and skill doc alignment": [
       "phase 5 command and skill doc alignment"
+    ],
+    "phase 5 command assets drift test": [
+      "phase 5 command assets drift test"
     ],
     "phase 5 completed diagnostics governance": [
       "phase 5 completed diagnostics governance"
@@ -91775,6 +91958,9 @@
     ],
     "phase 6 ai council mode deprecation": [
       "phase 6 ai council mode deprecation"
+    ],
+    "phase 6 answer send safety": [
+      "phase 6 answer send safety"
     ],
     "phase 6 append lock stale reclaim": [
       "phase 6 append lock stale reclaim"
@@ -92097,6 +92283,9 @@
     "phase 7 code agent retry and status": [
       "phase 7 code agent retry and status"
     ],
+    "phase 7 commit hook trace": [
+      "phase 7 commit hook trace"
+    ],
     "phase 7 compaction pointer staleness": [
       "phase 7 compaction pointer staleness"
     ],
@@ -92321,6 +92510,9 @@
     ],
     "phase 8 docs and readmes": [
       "phase 8 docs and readmes"
+    ],
+    "phase 8 docs and router": [
+      "phase 8 docs and router"
     ],
     "phase 8 doctor and ci": [
       "phase 8 doctor and ci"
@@ -92585,6 +92777,9 @@
     ],
     "phase 9 screen commands": [
       "phase 9 screen commands"
+    ],
+    "phase 9 screen cues": [
+      "phase 9 screen cues"
     ],
     "phase 9 second review remediation": [
       "phase 9 second review remediation"
@@ -95894,6 +96089,9 @@
     ],
     "post commit dirty paths marker plan": [
       "post-commit dirty-paths marker plan"
+    ],
+    "post commit enqueue refusal": [
+      "post-commit enqueue refusal"
     ],
     "post commit publication": [
       "post commit publication"
@@ -106199,6 +106397,9 @@
     "research what system spec kit can learn": [
       "research what system spec kit can learn"
     ],
+    "resend key conversation": [
+      "resend key conversation"
+    ],
     "resend reminder": [
       "resend reminder"
     ],
@@ -113432,6 +113633,18 @@
     ],
     "screen commands tasks": [
       "screen commands tasks"
+    ],
+    "screen cues": [
+      "screen cues"
+    ],
+    "screen cues implementation summary": [
+      "screen cues implementation summary"
+    ],
+    "screen cues plan": [
+      "screen cues plan"
+    ],
+    "screen cues tasks": [
+      "screen cues tasks"
     ],
     "screen design routing for sk code": [
       "screen design routing for sk-code"
@@ -126294,6 +126507,9 @@
     "skilled bots performance": [
       "skilled bots performance"
     ],
+    "skilled bots refinement research": [
+      "skilled bots refinement research"
+    ],
     "skilled bots runtime tests": [
       "skilled bots runtime tests"
     ],
@@ -137332,6 +137548,18 @@
     "terminal key map delta": [
       "terminal key map delta"
     ],
+    "terminal polish": [
+      "terminal polish"
+    ],
+    "terminal polish implementation summary": [
+      "terminal polish implementation summary"
+    ],
+    "terminal polish plan": [
+      "terminal polish plan"
+    ],
+    "terminal polish tasks": [
+      "terminal polish tasks"
+    ],
     "terminal proof decisions": [
       "terminal proof decisions"
     ],
@@ -139879,6 +140107,18 @@
     "tsx boot spaced path hardening tasks": [
       "tsx boot spaced path hardening tasks"
     ],
+    "tui ux followup": [
+      "tui ux followup"
+    ],
+    "tui ux followup implementation summary": [
+      "tui ux followup implementation summary"
+    ],
+    "tui ux followup plan": [
+      "tui ux followup plan"
+    ],
+    "tui ux followup tasks": [
+      "tui ux followup tasks"
+    ],
     "turbulence displacement filter": [
       "turbulence displacement filter"
     ],
@@ -140143,6 +140383,9 @@
     ],
     "typed agentir ledger": [
       "typed AgentIR ledger"
+    ],
+    "typed answer kept on close": [
+      "typed answer kept on close"
     ],
     "typed append only ledger": [
       "typed append-only ledger"
@@ -142976,6 +143219,9 @@
     ],
     "venv rebuild tasks": [
       "venv rebuild tasks"
+    ],
+    "verb specs comparator": [
+      "VERB_SPECS comparator"
     ],
     "verbatim command output in spec": [
       "verbatim command output in spec"

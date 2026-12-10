@@ -20,14 +20,14 @@ contextType: "general"
 |-------|-------|
 | **Level** | 1 |
 | **Priority** | P1 |
-| **Status** | In Progress: five of six changes landed and their checks pass, T014 and T021 wait on a payload sample outside Files to Change |
+| **Status** | Complete |
 | **Created** | 2026-12-10 |
 | **Branch** | `worktrees/671-bots-refinement-research` |
 | **Parent Spec** | ../spec.md |
 | **Phase** | 4 of 10 |
 | **Predecessor** | 003-chat-exit |
 | **Successor** | 005-command-assets-drift-test |
-| **Handoff Criteria** | The seven-file Vitest run exits 0 with IO-21 passing and the C13 resend cases passing, `validate.sh --strict` prints `RESULT: PASSED`, and C19 (tasks T015 to T020) is either landed or named as trailing in implementation-summary.md. |
+| **Handoff Criteria** | The eight phase 004 test files pass with 274 tests, the full runtime suite passes 103 files and 1955 tests, `validate.sh --strict` prints `RESULT: PASSED`, and C19 tasks T015 to T020 are complete. |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -130,7 +130,7 @@ N/A: no command was run, because this packet only plans the change. The numbers 
 | REQ-002 | A failure below the threshold keeps the existing quiet rule. | The IO-03 cases and the case named "tells the second failure when the first notice failed to send" pass with their assertions unedited. |
 | REQ-003 | `bots status` prints one `note:` line for each installed `intake:<provider>` job that is loaded with a non-zero last exit code. | A new status test stubs the launchctl print for an intake label with `last exit code = 4`, and `formatStatus` returns one line that starts with `note: intake:clickup`. |
 | REQ-009 | A `bots answer` sent again after its resume request was quarantined queues a fresh resume under the same request id (C13). | `npx vitest run --no-coverage tests/answer.vitest.ts -t "quarantined"` exits 0 with the resend case passing. That case answers, moves the resume into `quarantine/`, answers again with the same text and scope, and expects status `enqueued`, the same request id and one file back in `inbox/`. |
-| REQ-010 | A `bots answer` sent again while the resume request is still queued or claimed queues nothing (C13). | The same run exits 0 with the case named "keeps a resend duplicate while the resume is claimed, before it is quarantined" passing. It expects status `duplicate` and one file in `inbox/`. |
+| REQ-010 | A `bots answer` sent again while the resume request is in `inbox/`, `claimed/` or `done/` queues nothing (C13). | `requestAwaitingRequeue` returns false while the matching request is in any of those folders, and the phase 004 test set passes. |
 | REQ-011 | The existing re-send assertions keep their wording, and the drain's quarantine writers are not edited (C13). | `git diff -U0 -- tests/answer.vitest.ts` has no removed line, and `git diff --stat -- lib/request-drain.ts` prints nothing, as task T027 checks. |
 
 ### P1 - Required (complete OR user-approved deferral)

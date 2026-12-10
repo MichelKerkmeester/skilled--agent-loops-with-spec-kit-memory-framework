@@ -32,7 +32,7 @@
       "stays"
     ],
     "importance_tier": "normal",
-    "status": "in_progress",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -183,12 +183,6 @@
         "source": "derived"
       },
       {
-        "name": "In Progress",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
         "name": "Parent Spec",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -199,11 +193,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "A bot with an `onFailure` channel stays silent on that channel after its first failure, and the stop that switches the bot off is silent too",
     "created_at": "2026-12-10T10:53:58Z",
-    "last_save_at": "2026-12-10T14:25:46.181Z",
+    "last_save_at": "2026-12-10T18:32:02.734Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -212,13 +212,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:0e16431bae9b0056d62a059702eae84cbab3aa520f1ed8489e7dbcaef588233a",
+    "source_fingerprint": "sha256:12b7e5c223ecf168915964e93e5229b58b572745eb4f71faaef3cf5d4b081f18",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "bebb25ee822f82ff012ceb5422e253f8b29e8638927580807a3bc00edf8b51e1",
+      "spec.md": "5660740d1180739b2b7907425ad581e77b91630df5b236206a8d5839e30cd7a7",
       "plan.md": "54bde817cddba443826d06f855745d9007d9681347d8a918c0b2da7cef9fe5d1",
-      "tasks.md": "f973cfde76fc8936c562b54bb3ca011b8e959e0185e70ac12e510734042e2275",
-      "implementation-summary.md": "83378f6ca3943b42fdece93dbfd8f5138b99e5cb299ea8e39d45b305fdf36e31"
+      "tasks.md": "963af223b82813753d46614f5081474cfb33038e945ca58023385a3c53ee6a1c",
+      "implementation-summary.md": "780bddb43a49653619f70bf1f74a756fa1f62488df47fb6a40d49180b99fe667"
     },
     "last_active_at": null
   }

@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Build record for set C of the bots refinement. The /bots:run, /bots:create and /bots:schedule assets now match the CLI grammar and its outcomes, and a two-way comparator holds them there."
+description: "Build record for set C of the bots refinement. The command assets match the CLI grammar, the comparator passes and all three live route tasks pass."
 trigger_phrases:
   - "command assets drift test implementation summary"
 importance_tier: "normal"
@@ -8,12 +8,11 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/005-bots-refinement-research/005-command-assets-drift-test"
-    last_updated_at: "2026-12-10T13:28:06Z"
-    last_updated_by: "implementation-pass"
-    recent_action: "Built the asset fixes, the VERB_SPECS export and the comparator"
-    next_safe_action: "Run the three route checks in a disposable checkout, which T032 to T034 record as blocked"
-    blockers:
-      - "T032, T033 and T034 need a live /bots:* route, which a dispatch without an AI CLI cannot execute"
+    last_updated_at: "2026-12-10T19:27:00Z"
+    last_updated_by: "codex"
+    recent_action: "Recorded passing live route results for T032 to T034"
+    next_safe_action: "Continue with the next build phase"
+    blockers: []
     key_files:
       - ".skilled/commands/bots/assets/bots-run-auto.yaml"
       - ".skilled/commands/bots/assets/bots-run-confirm.yaml"
@@ -23,7 +22,7 @@ _memory:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-005-command-assets-drift-test"
       parent_session_id: null
-    completion_pct: 92
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -127,10 +126,10 @@ The CLI export landed as one line. The file already carried three hunks from an 
 | Full suite, after the edits | `Test Files  1 failed \| 102 passed (103)` and `Tests  1 failed \| 1952 passed (1953)`. The one failure is the baseline test, unchanged, and the delta is the seven new tests |
 | `node -e "console.log(typeof require('./.skilled/bin/bots.cjs').VERB_SPECS)"` | `object` |
 | `git diff -U0 \| rg -P "\x{2014}"` | Printed nothing |
-| `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/005-bots-refinement-research/005-command-assets-drift-test --strict` | `Summary: Errors: 0  Warnings: 0` and `RESULT: PASSED` |
+| `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/005-bots-refinement-research/005-command-assets-drift-test --strict` | After T032 to T034 closed, `Summary: Errors: 0  Warnings: 0` and `RESULT: PASSED` |
 | Document quality, `extract_structure.py` | `spec.md` 87, `plan.md` 87, `tasks.md` 75 and this file 79 |
 | `rg -o "\[YOUR_VALUE_HE[R]E:" <packet>/*.md \| wc -l` | 0 |
-| Route checks T032, T033 and T034 | Not run. This dispatch cannot start a `/bots:*` route, so the three carry a blocked mark with the evidence that stands in for them |
+| Route checks T032, T033 and T034 | PASS. Drain returned `STATUS=OK` with exit 1 and the remain line. Create rejected `../x` before writing. Forget was refused with the CLI remedy and the memory list was unchanged. Channel listen was refused before its verb ran |
 
 ### Baseline drift
 
@@ -142,7 +141,7 @@ The full suite result is compared against the run recorded before the first edit
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **Three route checks did not run.** T032, T033 and T034 need a live `/bots:run` or `/bots:create` call in a disposable checkout, which a dispatch without an AI CLI cannot start. The CLI fact behind the drain rule is confirmed by `tests/queued-run.vitest.ts:278-279`, and the other two rest on the asset line order that T013, T015 and T016 record.
+1. **The checked live report is incomplete.** It records drain and forget, but not create or channel listen. Those two passing outcomes are recorded from the orchestrator-supplied evidence.
 2. **The worktree was not clean at the start.** T001 found 29 modified paths from earlier phases, none under `.skilled/commands/bots`. The scoped diff for this phase is the fourteen files above.
 3. **The CLI diff stat cannot match the task text.** `bots.cjs` already held unrelated edits, so the export line is shown by its own scoped diff rather than by the file total.
 4. **The waiver list is a judgment.** A route that hands its argv to the CLI cannot spell out one flag per form, so 32 options carry a written reason. A waiver turns red once a step declares the option, which is what keeps the list from outliving the gap it excuses.

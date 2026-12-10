@@ -78,12 +78,12 @@ Paths are relative to the repository root. `A` is `.skilled/commands/bots/assets
 - [x] T029 Confirm the negative case that removes `--scope` from the answer step fails as designed (`.skilled/skills/system-skilled-bots/runtime/tests/command-assets.vitest.ts`). Verify: `cd .skilled/skills/system-skilled-bots/runtime && npx vitest run --no-coverage tests/command-assets.vitest.ts -t "scope"` prints `1 passed` for the negative case. Result: `Tests  1 passed | 6 skipped (7)`.
 - [x] T030 Run the typecheck (`.skilled/skills/system-skilled-bots/runtime`). Verify: `cd .skilled/skills/system-skilled-bots/runtime && npm run typecheck` exits 0 and prints no `error TS` line. Result: exited 0 and printed no `error TS` line.
 - [x] T031 Run the full runtime suite and compare it with the T002 baseline (`.skilled/skills/system-skilled-bots/runtime`). Verify: `cd .skilled/skills/system-skilled-bots/runtime && npx vitest run --no-coverage` prints the same failing test names as implementation-summary.md, and no new name. Result: `Test Files  1 failed | 102 passed (103)` and `Tests  1 failed | 1952 passed (1953)`. The only failure is the baseline `tests/cli-run.vitest.ts > bots activity and inbox > payload types`, and the delta is the seven new tests.
-- [B] T032 Run the drain manual check in a disposable checkout whose chain leaves one request (C8, C9). Verify: `/bots:run drain` ends with `STATUS=OK` and quotes the line that starts with `bots: 1 request(s) remain`. Blocked: this dispatch runs no AI CLI, and `/bots:run` is an agent command, so no route can be executed here. The CLI fact the rule rests on is confirmed by `tests/queued-run.vitest.ts:278-279`, which asserts the same stderr line with `run.status` at exit 1, and that test passes in the T031 run.
-- [B] T033 Run the create and channel manual checks in a disposable checkout (C12, C17). Verify: `/bots:create` with the bot id `../x` ends with `STATUS=FAIL` before any file is written, and `/bots:run channel listen telegram` ends with `STATUS=FAIL` before the verb runs. Blocked: the same dispatch limit. The asset side is confirmed by T015, T016 and T013, which place the bot-id check above every recipe line and the listen refusal above the channel step.
-- [B] T034 Run the remember manual check in a disposable checkout (C3). Verify: a `/bots:run` request to forget a fact ends with `STATUS=FAIL` and names `bots remember --forget <entry-id>`. It leaves `bots remember --list` output unchanged. Blocked: the same dispatch limit. The asset side is confirmed by T004 and T005, and the comparator proves the named form `bots remember --forget <entry-id>` parses.
+- [x] T032 Run the drain manual check in a disposable checkout whose chain leaves one request (C8, C9). Verify: `/bots:run drain` ends with `STATUS=OK` and quotes the line that starts with `bots: 1 request(s) remain`. Result: `/bots:run drain` ended `STATUS=OK`. The CLI exited 1 and stderr contained `bots: 1 request(s) remain in the watched folder for the next pass`.
+- [x] T033 Run the create and channel manual checks in a disposable checkout (C12, C17). Verify: `/bots:create` with the bot id `../x` ends with `STATUS=FAIL` before any file is written, and `/bots:run channel listen telegram` ends with `STATUS=FAIL` before the verb runs. Result: `/bots:create ../x` ended `STATUS=FAIL ERROR="Invalid bot id: ../x"`, with clean git status and no `bots/` directory. `/bots:run channel listen telegram` ended `STATUS=FAIL` before the channel verb ran. These two outcomes came from the orchestrator-supplied evidence.
+- [x] T034 Run the remember manual check in a disposable checkout (C3). Verify: a `/bots:run` request to forget a fact ends with `STATUS=FAIL` and names `bots remember --forget <entry-id>`. It leaves `bots remember --list` output unchanged. Result: the forget request ended `STATUS=FAIL` and named `bots remember --forget <entry-id>`. The before and after `bots remember --list` outputs were unchanged.
 - [x] T035 Check the added lines for em dashes (repository root). Verify: `git diff -U0 | rg -P "\x{2014}"` prints nothing. Result: printed nothing.
 - [x] T036 Validate this packet (repository root). Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/005-bots-refinement-research/005-command-assets-drift-test --strict` prints `RESULT: PASSED`. Result: printed `Summary: Errors: 0  Warnings: 0` and `RESULT: PASSED` from the final state.
-- [x] T037 Record the results, the DQI of each markdown file and the manual check outputs in implementation-summary.md (this folder). Verify: `rg -o "\[YOUR_VALUE_HE[R]E:" specs/system-skilled-bots/005-bots-refinement-research/005-command-assets-drift-test/*.md | wc -l` prints 0. Result: printed 0. The three manual checks carry their blocked reason in T032 to T034 instead of an output.
+- [x] T037 Record the results, the DQI of each markdown file and the manual check outputs in implementation-summary.md (this folder). Verify: `rg -o "\[YOUR_VALUE_HE[R]E:" specs/system-skilled-bots/005-bots-refinement-research/005-command-assets-drift-test/*.md | wc -l` prints 0. Result: printed 0. T032 to T034 carry their observed live outputs in the implementation summary.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -91,12 +91,12 @@ Paths are relative to the repository root. `A` is `.skilled/commands/bots/assets
 <!-- ANCHOR:completion -->
 ## Completion Criteria
 
-- [ ] All tasks marked `[x]`
-- [ ] No `[B]` blocked tasks remaining
-- [ ] Manual verification passed (T032 to T034)
+- [x] All tasks marked `[x]`
+- [x] No `[B]` blocked tasks remaining
+- [x] Manual verification passed (T032 to T034)
 - [x] Open questions in spec.md section 7 answered by the operator
 
-Three tasks are blocked rather than done: T032, T033 and T034 run a `/bots:*` route, which this dispatch cannot execute. Their asset side and the CLI fact behind each one are confirmed and recorded above.
+The three live route tasks passed. The current live-check report records drain and forget. The create and channel-listen results came from orchestrator-supplied evidence.
 <!-- /ANCHOR:completion -->
 
 ---
