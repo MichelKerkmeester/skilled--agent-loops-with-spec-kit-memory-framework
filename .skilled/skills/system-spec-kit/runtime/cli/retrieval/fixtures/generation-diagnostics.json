@@ -2,10 +2,10 @@
   "counts": {
     "duplicate-phrase": 49,
     "missing-frontmatter": 7733,
-    "ok": 21822,
+    "ok": 21827,
     "valid-empty-list": 1582
   },
-  "documentsScanned": 31186,
+  "documentsScanned": 31191,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -27,7 +27,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "2fc675cda415ccac12604725eb239f51f8d1c83c73d011c4171c5bb558e74455",
+  "manifestHash": "e3bab7f3b62ffc00c94345a9b7ce1a7a813d02e1ac764d35d92b78ec4007682c",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -45,7 +45,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 48629,
+      "ok": 48637,
       "prose-sentence": 23,
       "single-token": 154,
       "stop-word-only": 1,
@@ -60704,6 +60704,10 @@
     },
     {
       "path": "specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/025-vibe-3-2-1-repin/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/026-vibe-single-executor-loop/scratch",
       "reason": "excluded directory"
     },
     {

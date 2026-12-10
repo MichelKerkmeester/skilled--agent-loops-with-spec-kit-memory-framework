@@ -1,5 +1,5 @@
 {
-  "manifestHash": "2fc675cda415ccac12604725eb239f51f8d1c83c73d011c4171c5bb558e74455",
+  "manifestHash": "e3bab7f3b62ffc00c94345a9b7ce1a7a813d02e1ac764d35d92b78ec4007682c",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -90645,6 +90645,9 @@
     "phase 26 untuned behaviour arm": [
       "phase 26 untuned behaviour arm"
     ],
+    "phase 26 vibe single executor loop": [
+      "phase 26 vibe single executor loop"
+    ],
     "phase 27 alignment preexisting gaps": [
       "phase 27 alignment preexisting gaps"
     ],
@@ -101710,6 +101713,9 @@
     ],
     "refuse single lineage fanout run tasks": [
       "refuse single lineage fanout run tasks"
+    ],
+    "refuse single vibe removal": [
+      "refuse-single-vibe removal"
     ],
     "refuse symlink traversal at open": [
       "refuse symlink traversal at open"
@@ -116918,6 +116924,9 @@
     ],
     "single executor child preamble": [
       "single-executor child preamble"
+    ],
+    "single executor cli mistral vibe": [
+      "single executor cli-mistral-vibe"
     ],
     "single executor silent native fallback deep loop": [
       "single executor silent native fallback deep loop"
@@ -144148,6 +144157,21 @@
     ],
     "vibe session start hook": [
       "vibe session_start hook"
+    ],
+    "vibe single executor loop": [
+      "vibe single executor loop"
+    ],
+    "vibe single executor loop acceptance criteria": [
+      "vibe single executor loop acceptance criteria"
+    ],
+    "vibe single executor loop implementation summary": [
+      "vibe single executor loop implementation summary"
+    ],
+    "vibe single executor loop plan": [
+      "vibe single executor loop plan"
+    ],
+    "vibe single executor loop tasks": [
+      "vibe single executor loop tasks"
     ],
     "vibe sk code audit findings": [
       "vibe sk-code audit findings"
