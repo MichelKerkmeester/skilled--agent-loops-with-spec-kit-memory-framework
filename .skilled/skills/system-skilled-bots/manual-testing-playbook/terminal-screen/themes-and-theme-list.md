@@ -1,7 +1,7 @@
 ---
 title: "BOT-067 -- Themes and the theme list"
 description: "This scenario proves that each of the four `--theme` values opens the screen in its own inks, that `--theme neon` is refused with `bots-ui: unknown theme: neon (system, dark, light or mono)` and the usage line at exit 2, and that the `Theme` list draws `System`, `Dark`, `Light` and `Mono` with the cursor `❯` on the theme the screen opened in, previews each theme on the whole screen as `Down` moves, puts the opening theme back on `Esc`, keeps `Light` on `Enter`, and offers `Mono` alone while colour is off."
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # BOT-067 -- Themes and the theme list
@@ -125,10 +125,11 @@ rm -rf "$W" && unset -f penv pbots pui
 - Expected: the second stderr line reads `usage: bots-ui --repo <path> --skilled-tree <path> [--mono] [--ascii] [--bell] [--bell-failed] [--no-mouse] [--no-motion] [--nerd-font] [--theme system|dark|light|mono] | --version`.
 - Expected: the process exits 2, so the block prints `exit=2`. The refusal happens while argv is parsed, before the terminal is opened, so the shell comes back with the terminal untouched and no screen is drawn.
 
-### Turn 5 -- `Esc` then `Alt+T` opens the Theme list
+### Turn 5 -- `Alt+T` opens the Theme list while Inbox is active
 
-- Action: launch with `pui` alone, at 80 columns by 24 rows. The screen opens on the Chat tab and the composer takes the keys, so press `Esc` first, then press `Alt+T` with Option held.
-- Expected: while the composer holds the keys the Chat context is the only one bound, and it binds `Esc leave` and no `Alt+T`, so `Esc` has to come first. After `Esc` the composer's one row reads `❯ Enter to type` and the main context takes the keys.
+- Action: launch with `pui` alone, at 80 columns by 24 rows. The screen opens on the Chat tab and the composer takes the keys, so press `Esc`, then `Alt+2` to select Inbox and `Alt+T` with Option held.
+- Expected: while the composer holds the keys the Chat context is the only one bound and it binds `Esc leave` with no `Alt+T`, so `Esc` has to come first. After `Esc` the composer's one row reads `❯ Enter to type` and the main context takes the keys. `Alt+2` selects Inbox before the theme shortcut is used.
+- Expected: the tab bar still marks Inbox as active when the overlay opens. `Alt+T` opens the Theme list over Inbox and does not change the active tab.
 - Expected: `Alt+T` docks the list at the bottom of the main pane under a rule row, and it draws the title `Theme` over the four theme rows `System`, `Dark`, `Light` and `Mono`.
 - Expected: the cursor `❯` sits on `System`, because the list opens on the theme the screen draws and this screen launched with no flag, so `System` is the launch theme.
 - Expected: the status bar now names `↑↓ preview`, `Enter keep`, `Esc restore` and `Ctrl+D exit` in place of the tab keys, so the keys the list binds are written where the operator looks for them.
@@ -145,12 +146,12 @@ rm -rf "$W" && unset -f penv pbots pui
 
 - Action: press `Esc`.
 - Expected: the list closes and the screen returns to `System`, the theme it drew when the list opened, so the quiet ink and the active tab's chip go back to what the system sheet gives them on the page the terminal reported.
-- Expected: the list's rows go with it, leaving the Chat pane and the composer's own `❯ Enter to type` row, and the status bar goes back to the tab keys, because the list's context is gone with the list.
+- Expected: the list's rows go with it, leaving the Inbox pane active. The status bar goes back to the tab keys because the list's context is gone with the list.
 - Expected: the previewed `Light` is not kept, so the frame is the one `Alt+T` covered.
 
 ### Turn 8 -- Alt+T again, Light under the cursor, Enter keeps it
 
-- Action: press `Alt+T` again, press `Down` twice, then press `Enter`.
+- Action: after `Esc` returned to Inbox, press `Alt+T` again, press `Down` twice, then press `Enter`.
 - Expected: the cursor opens on `System` again, because the screen draws that theme again after the restore and the list opens on the theme the screen draws.
 - Expected: after the two `Down` presses the whole screen is the light frame and the cursor's row reads `❯ Light`.
 - Expected: `Enter` closes the list and keeps `Light`, so the quiet ink stays dark, the active tab's chip stays filled and the status bar goes back to the tab keys. The kept theme is screen state, so no file is written and the next launch draws `System` again.

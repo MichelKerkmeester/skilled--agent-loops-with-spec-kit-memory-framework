@@ -1,7 +1,7 @@
 ---
 title: "BOT-085 -- A scrolled conversation keeps its place and Jump to bottom returns"
 description: "This scenario proves that a forty-message conversation opens on its two newest turns under an `↑ N lines above · PgUp` marker, that `Esc` and `PgUp` scroll the window off the bottom a page at a time, each page keeping one line of the window in view, and draw `↓ M newer messages · Jump to bottom · End` on its last row, that a reply landing while the window is scrolled keeps the window off the newest line and still offers the jump, that `End` returns the window to the newest reply and puts the marker away, and that the wheel scrolls the transcript one line per notch."
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # BOT-085 -- A scrolled conversation keeps its place and Jump to bottom returns
@@ -90,6 +90,8 @@ pui
 pbots chat pb-chat --transcript --json > "$W/transcript.json"; echo "exit=$?"
 "$NODE" -e 'const o=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log(o.messages.length);for(const m of o.messages.slice(-2))console.log(m.role, JSON.stringify(m.text))' "$W/transcript.json"
 wc -l < "$W/state/local%2Fbots-playbook/conversations/pb-chat.jsonl"
+SKILLED_BOTS_STATE_ROOT="$W/state" cargo test --locked --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml" composer_page_keys_scroll_and_keep_the_draft
+echo "exit=$?"
 ```
 
 ```bash
@@ -306,6 +308,7 @@ pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 41 
 - The rows `▎ ping`, `  <account> → pb-chat · now`, `● new reply while you read` and `  pb-chat · now` as the newest exchange, or `1m ago` on a slower run.
 - `  ↓ Jump to bottom · End` with no count and `  ↑ 279 lines above · PgUp` after one wheel notch up, and the `End` frame again after one notch down.
 - `exit=0` and a transcript read of 42 messages whose last two are a `human` `ping` and a `bot` `new reply while you read`, with the file's own line count reading 42.
+- The focused chat test prints `test composer_page_keys_scroll_and_keep_the_draft ... ok`, one passed test and `exit=0`. While typing, `PgUp` scrolls the transcript up and `PgDn` returns toward its newest line while preserving the draft and caret.
 
 ### Evidence
 
@@ -313,8 +316,8 @@ Copy the whole frame at six decisive moments: at open, where the title counts fo
 
 ### Pass / Fail
 
-- **Pass**: the window opens on the newest turns under the earlier marker, `PgUp` scrolls it off the bottom a page at a time, each page ending on the first line the window drew before the key, and draws the jump marker with its count, a reply landing while it is scrolled keeps the window off the reply and keeps the jump marker, `End` returns the window to the newest reply, ends it on that reply's own facts line with the blank rows above the earlier marker, and puts the jump marker away, the wheel scrolls one line and offers the jump without a count, and the transcript read prints `exit=0` with 42 messages in order.
-- **Fail**: the window opens anywhere but the newest turn, either marker is missing or names the other end, a `PgUp` leaves a line drawn on neither page, the window moves onto the reply when it lands, `End` leaves the window scrolled, the window ends on a blank row rather than the reply's own facts line, a wheel notch moves more than one line or moves nothing, a scrolled window leaves a row blank among its lines, the earlier marker's count is not the display lines above the window's first drawn line, or the transcript read holds another count or order.
+- **Pass**: the window opens on the newest turns under the earlier marker. `PgUp` scrolls it off the bottom a page at a time and each page ends on the first line the window drew before the key. The jump marker shows its count. A reply landing while the window is scrolled keeps it off the reply and preserves the jump marker. `End` returns the window to the newest reply and ends it on that reply's own facts line with blank rows above the earlier marker. The jump marker disappears. The wheel scrolls one line and offers the jump without a count. The focused typing test passes and the transcript read prints `exit=0` with 42 messages in order.
+- **Fail**: the window opens anywhere but the newest turn, either marker is missing or names the other end, a `PgUp` leaves a line drawn on neither page, the window moves onto the reply when it lands, `End` leaves the window scrolled, the window ends on a blank row rather than the reply's own facts line, a wheel notch moves more than one line or moves nothing, a scrolled window leaves a row blank among its lines, the earlier marker's count is not the display lines above the window's first drawn line, the focused typing test fails or the transcript read holds another count or order.
 - **Skip**: only when there is no interactive terminal, when `cargo` is missing, or when the release binary fails to build, naming the missing piece as the blocker and the environment as the cause.
 
 ### Failure Triage

@@ -1,7 +1,7 @@
 ---
 title: "BOT-089 -- A failed send's line returns only to the conversation it was sent from"
-description: "This scenario proves that a chat line whose run fails after the operator moved to another conversation of the same bot goes into no draft there, so the composer of conversation `side` still reads `❯   Message pb-chat` and the notice row names the failure, that `Up` there still recalls `❯ run the report` from the bot's history, and that both conversation files keep what each send appended."
-version: 1.0.2.0
+description: "This scenario proves that a chat line whose run fails after the operator moved to another conversation of the same bot goes into no draft there, the resend key stays with the originating conversation, `Up` still recalls the line from the bot's history and both conversation files keep what each send appended."
+version: 1.0.3.0
 ---
 
 # BOT-089 -- A failed send's line returns only to the conversation it was sent from
@@ -50,7 +50,7 @@ Before this fix the send's reply named only its bot, so a failed line came back 
 
 ### Commands
 
-Run from the repository root in a POSIX shell. One block, five turns: the block builds the binary and the world once, opens the screen, then reads both conversations once the screen has exited. The second block removes the world.
+Run from the repository root in a POSIX shell. One block, five turns: the block builds the binary and the world once, opens the screen, reads both conversations once the screen has exited and runs the focused resend-key test with the throwaway state root. The second block removes the world.
 
 ```bash
 # 1. Build the binary once, then a throwaway world with one chat bot.
@@ -87,6 +87,8 @@ pui
 # 4. Read what the scenario changed: the bot's own conversation and conversation side.
 pbots chat pb-chat --transcript --json; echo "exit=$?"
 pbots chat pb-chat --conversation side --transcript --json; echo "exit=$?"
+SKILLED_BOTS_STATE_ROOT="$W/state" cargo test --locked --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml" tx_06_a_failed_send_draws_no_resend_key_on_another_conversation
+echo "resend scope test exit=$?"
 ```
 
 ```bash
@@ -132,9 +134,10 @@ The block above is the stub variant after `Enter`. The text after the colon is t
 ### Expected
 
 - The seeded line `hello side` under the pane's title `pb-chat · 2 messages` after the switch.
-- The notice row naming `bots: chat --message exited 1` and an empty composer on `side` after the failure: `❯ Enter to type` at rest, `❯   Message pb-chat` once focused.
+- The notice row naming `bots: chat --message exited 1` without the resend key and an empty composer on `side` after the failure: `❯ Enter to type` at rest, `❯   Message pb-chat` once focused.
 - `❯ run the report` after one `Up`.
 - Two reads with `exit=0`: the own conversation holds the line and a failed bot message, and `side` holds no `run the report`.
+- The focused test reports `tx_06_a_failed_send_draws_no_resend_key_on_another_conversation ... ok`, one passed and `resend scope test exit=0`, proving the key is absent on `side` and present on the originating conversation with its draft.
 
 ### Evidence
 
@@ -142,8 +145,8 @@ Copy the frame right after the switch with the pane's title and the seeded line.
 
 ### Pass / Fail
 
-- **Pass**: after the failure the composer on `side` holds no draft (`❯ Enter to type` or `❯   Message pb-chat`), the notice row names the failure, `Up` recalls `❯ run the report`, and both reads print `exit=0` with the messages named above.
-- **Fail**: `❯ run the report` stands in the composer on `side` before `Up` is pressed, the notice row is missing, `Up` recalls nothing, or a file holds another count or text.
+- **Pass**: after the failure the composer on `side` holds no draft (`❯ Enter to type` or `❯   Message pb-chat`), the notice row names the failure without the resend key, the focused test confirms the key is on the originating conversation only, `Up` recalls `❯ run the report` and both reads print `exit=0` with the messages named above.
+- **Fail**: `❯ run the report` stands in the composer on `side` before `Up` is pressed, the notice row shows the resend key on `side`, the focused test fails, `Up` recalls nothing or a file holds another count or text.
 - **Skip**: no interactive terminal or tmux, `cargo` missing, the release build failing, for the external variant `pi` missing or not logged in, or the failure landing before the switch, naming the blocker.
 
 ### Failure Triage

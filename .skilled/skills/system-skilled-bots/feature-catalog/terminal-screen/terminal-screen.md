@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots ui"
   - "bots ui tabs"
   - "answer a bot from the terminal screen"
-version: 1.0.28.0
+version: 1.0.29.0
 ---
 
 # Terminal screen
@@ -39,7 +39,11 @@ Four tabs read `1 Activity`, `2 Inbox`, `3 Routines` and `4 Chat`. `Alt+1` to `A
 
 Each data pane draws one of five states: loading, error, empty, rows and stale. A failed read never blanks a pane that holds rows, because a screen that empties itself on a transient failure tells the operator their bots vanished. Every pane stands in a thin rounded rule with its title on the top edge, and the counts live there: `Activity · 2 need you · 1 working · 1 failed`, `Inbox · 2 need you · 1 expired`, a chat's `<bot> · <n> messages`, and the detail pane's `<bot> · <what it does now>`. The tab strip's right end reads the age of the screen's read as `read <age> ago`, or one flag in its place, in priority order: `status failed` when the read failed, the stale label `stale <age>` when the index is behind, then `listener down: <channels>` naming each channel whose listener is down in sorted order. With no flag, open items in other identities the state root serves take the read age's place as one count, `<n> waiting elsewhere`. The listener flag draws in the error colour and draws nothing while every listener is up. The items waiting on an answer are counted on the Inbox tab as `2 Inbox (2)` and on the Activity title, never on the status bar.
 
-The first poll asks for the status payload alone, because a status read is the only one that names the screen's own identity and every other read would draw another checkout's rows until one lands. Every later refresh reads the inbox, Activity, the Routines surface on that tab and then the status payload, and the chat surface only when a bot is chosen. Activity is read on every tab because the status bar every tab shares reports a finished run, so a run's finish line draws on the Chat tab too. The input thread sends a tick each second and the reducer issues the reads every 5 seconds while something changes and every 10 seconds once a poll found nothing new, so the strip's read age moves in whole seconds.
+The first poll asks for the status payload alone, because a status read is the only one that names the screen's own identity and every other read would draw another checkout's rows until one lands. Every later refresh reads the inbox, Activity, the Routines surface on that tab and then the status payload and the chat surface only when a bot is chosen. Activity is read on every tab because the status bar every tab shares reports a finished run, so a run's finish line draws on the Chat tab too. The input thread sends a tick each second and the reducer issues the reads every 5 seconds while something changes and every 10 seconds once a poll found nothing new. Each tab's `read <age> ago` label uses that tab's own most recent successful read and a tab with no successful read has no age label.
+
+An `awaiting-decision` run appears in Activity as a `needs-you` row and counts as waiting on the Inbox tab. When an answer is sent, the item leaves the waiting count as soon as that answer is in flight. `Alt+T` opens the Theme list while the Inbox tab stays active. The status bar drops lower-priority labels whole when the row is too narrow, keeping every label that remains readable.
+
+The answer panel keeps typed draft text per item when it closes or moves to another item. A refusal leaves that item's draft available. `PgUp` and `PgDn` scroll the chat transcript while the composer is typing and preserve its draft and caret. A failed chat line's resend key appears only on the conversation that sent the line, while the line is back in that conversation's draft. When a chat send's stderr has a quarantine cause line, the notice row prefers `bots: <request id> quarantined: <reason>` over an earlier generic warning. `--bell-failed` posts one OSC 9 notification for each newly failed run.
 
 ### Names and titles
 
@@ -115,6 +119,7 @@ A normal quit exits 0, a lost thread or a terminal error exits 1, an argv the bi
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/panes.rs` | Integration | The pane bodies, their five states and the frames they must match |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/answer_flow.rs` | Integration | The answer path from the fake CLI's argv log: the two scopes, the in-flight lock, the refusals and the quit |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/chat.rs` | Integration | The chat tab's frames and the send's exit routing |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/quarantine-cause-line.md` | Manual playbook | A quarantine cause line takes priority over an earlier generic chat warning |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/cli_client.rs` | Integration | The four reads and the answer against the fake CLI |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/end_to_end.rs` | Integration | The scripted loop from the fake CLI to a drawn frame, compared cell for cell with the design |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs` | Integration | The built binary in a pseudo-terminal, approving one item |

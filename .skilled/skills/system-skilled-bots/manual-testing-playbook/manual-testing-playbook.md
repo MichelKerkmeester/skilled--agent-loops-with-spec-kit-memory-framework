@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.44.0
+version: 1.3.45.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -17,7 +17,7 @@ This is the operator index for the bots hub and its runtime. The routing scenari
 
 ## 1. OVERVIEW
 
-The playbook holds 170 scenarios in nineteen categories. The package validator counts 6 routing-gold scenarios and 164 operator scenarios. The 6 are BOT-001 to BOT-006, whose frontmatter carries a non-empty `expected_workflow_mode` and at least one `expected_leaf_resources` pair. BOT-007 and BOT-008 are the two defer scenarios with an empty leaf list, so the routing-gold signature does not match and the validator counts them as operator scenarios. The 162 runtime scenarios carry no routing fields. The admission check keys on `expected_workflow_mode`, so it replays all eight hub-routing prompts through the compiled router.
+The playbook holds 176 scenarios in nineteen categories. The package validator counts 6 routing-gold scenarios and 170 operator scenarios. The 6 are BOT-001 to BOT-006, whose frontmatter carries a non-empty `expected_workflow_mode` and at least one `expected_leaf_resources` pair. BOT-007 and BOT-008 are the two defer scenarios with an empty leaf list, so the routing-gold signature does not match and the validator counts them as operator scenarios. The 168 runtime scenarios carry no routing fields. The admission check keys on `expected_workflow_mode`, so it replays all eight hub-routing prompts through the compiled router.
 
 ### Realistic Test Model
 
@@ -34,6 +34,7 @@ The playbook holds 170 scenarios in nineteen categories. The package validator c
 - The working directory is the repository root.
 - The advisor index includes `system-skilled-bots`. Routing scenarios need nothing else.
 - Runtime scenarios need macOS, node, git and the runtime's installed dependencies under `.skilled/skills/system-skilled-bots/runtime/node_modules`. BOT-017 also needs a logged-in desktop session. BOT-021, BOT-036 and BOT-038 also need the user launchd domain.
+- BOT-195 to BOT-198 and BOT-200 need `pnpm` and the installed runtime dependencies but no interactive terminal. BOT-199 needs `cargo` and the crate but no interactive terminal. Each focused command sets `SKILLED_BOTS_STATE_ROOT` inside its temporary folder.
 - BOT-043 to BOT-045 need `cargo` and the phase 003 crate at `.skilled/skills/system-skilled-bots/runtime/bots-tui`. BOT-059 to BOT-090, BOT-094, BOT-095, BOT-100 to BOT-105 and BOT-120 to BOT-130 need the same and an interactive terminal, because an operator presses the keys and reads the screen. A turn that names tmux, a resize or a mouse action needs that too. BOT-087 and BOT-088 also need the `pi` CLI logged in to llmgateway and network access, and each send costs one short GLM 5.3 Flash call. BOT-070, BOT-075, BOT-089, BOT-090, BOT-100 to BOT-105 and BOT-120 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login. BOT-091 to BOT-093 and BOT-096 each have an external executor variant that needs the same logged-in `pi` CLI and network access, and their stub variant needs neither. BOT-110 to BOT-117 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login. Their chats go through each transport's local stand-in, so they need no channel account, no open port and no tty. BOT-160 to BOT-167 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login. BOT-165's chat goes through the Telegram stand-in, so it needs no channel account. BOT-170 to BOT-179 need `cargo`, the crate and an interactive terminal or tmux, and run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login. BOT-180 to BOT-183 run the same two ways with the same `pi` login. BOT-185 to BOT-187 need `cargo`, the crate and tmux but no display, and run the same two ways with the same `pi` login. BOT-188 and BOT-189 need macOS but no `cargo`, no display and no `pi` login, because they start no bot: BOT-188 puts a stand-in in place of the screen binary and BOT-189 reads the setup check on throwaway homes. BOT-181 drives the installer's Linux seams with a stand-in `systemctl` and installs nothing on the host, and BOT-182 needs macOS and `/usr/bin/expect`, which types the yes at a pseudo-terminal. It puts stand-in `gh` folders first on `PATH`, so it reaches no network and needs no `gh` login. BOT-058 needs one free local port for its stand-in daemon and no channel account, because the stand-in never reaches a network. BOT-190 needs `cargo`, the crate and an interactive terminal or tmux, and runs once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login. BOT-191 needs the same inside an attached tmux session, whose `focus-events` option its block turns on. BOT-192 needs `cargo`, the crate and an interactive terminal or tmux. BOT-194 needs the release binary already built from the crate and an interactive terminal or tmux, and BOT-193 needs that binary and tmux but no display, because it drives a private tmux server. Neither block runs `cargo`. All three run once, with the stub executor, and need no `pi` login.
 - Run the runtime scenarios from a plain terminal, never from inside an AI runtime session. The CLI refuses `run`, `drain` and `answer` from a bot child before the runtime loads, with `bots: child-write-refused` and exit 2, and the recursion guard refuses a dispatch whose ancestry or environment names an executor, which `bots run` reports with exit 3 and a drain or a chat send reports as a failed run. That is a setup `SKIP`, not a product `FAIL`.
 - Neither the repository path nor any temp path may contain an executor word: `claude`, `codex`, `opencode` or `vibe`.
@@ -87,7 +88,7 @@ The playbook holds 170 scenarios in nineteen categories. The package validator c
 
 ## 7. HUB ROUTING
 
-Eight scenarios: one or two per mode, the defer contract and one out-of-domain prompt. Six of the eight carry routing gold in their frontmatter. BOT-007 and BOT-008 declare the defer mode with an empty leaf list, so the routing-gold signature does not match and the package validator counts them as operator scenarios. The admission check keys on `expected_workflow_mode`, so it replays all eight prompts through the compiled router.
+Eight routing scenarios: one or two per mode, the defer contract and one out-of-domain prompt. Six of the eight carry routing gold in their frontmatter. BOT-007 and BOT-008 declare the defer mode with an empty leaf list, so the routing-gold signature does not match and the package validator counts them as operator scenarios. BOT-198 checks the command assets against the CLI parser. The admission check keys on `expected_workflow_mode`, so it replays all eight prompts through the compiled router.
 
 ### BOT-001 | New bot request routes to create
 
@@ -204,6 +205,19 @@ Expected signals: the router prints `action: "defer"` with an empty `targets` li
 | BOT-007 | `help with my headless bots` | hub selected, mode deferred |
 | BOT-008 | `check my email inbox` | neither stage selects the hub |
 
+### BOT-198 | The bots command assets match the CLI
+
+#### Description
+Verify every command named by a `/bots` workflow parses and that deliberate asset drift fails.
+
+#### Scenario Contract
+Prompt: `Check that the bots command assets still match what the shipped CLI accepts.`
+
+Expected signals: seven command-asset tests pass, including the deliberate option and CLI verb drift mutations, with `exit=0`.
+
+#### Test Execution
+> **Feature File:** [BOT-198](hub-routing/command-assets-match-cli.md)
+
 ---
 
 ## 8. BOT AUTHORING (`BOT-009..BOT-011`)
@@ -251,9 +265,9 @@ Expected signals: the checker prints `FAIL: executor-kind-native` with `exit=1`,
 
 ---
 
-## 9. MANUAL RUN (`BOT-012..BOT-015`, `BOT-092`)
+## 9. MANUAL RUN (`BOT-012..BOT-015`, `BOT-092`, `BOT-197`)
 
-Five scenarios on `bots run` by hand: a clean completion, a timeout, a timed-out run whose helper processes all end, a run that parks on a question and the answer that resumes it.
+Six scenarios on `bots run` by hand: a clean completion, a timeout, a timed-out run whose helper processes all end, a run that parks on a question and the answer that resumes it. BOT-197 checks an answer whose resume request was quarantined.
 
 ### BOT-012 | A manual run completes and leaves one record
 
@@ -307,6 +321,19 @@ Expected signals: the run exits 5. The first answer prints `bots: item <item id>
 #### Test Execution
 > **Feature File:** [BOT-015](manual-run/answer-resumes-parked-run.md)
 
+### BOT-197 | A quarantined resume can be queued again
+
+#### Description
+Verify answering again after a resume was quarantined queues one request with the original id.
+
+#### Scenario Contract
+Prompt: `Retry the answer for a parked run when its resume request was quarantined.`
+
+Expected signals: the new inbox request has the same id as the quarantined request, the inbox has one copy, the quarantine folder still has its copy and the focused test exits 0.
+
+#### Test Execution
+> **Feature File:** [BOT-197](manual-run/quarantined-resume-requeued.md)
+
 ### BOT-092 | A run past its timeout ends every process its executor started
 
 #### Description
@@ -322,9 +349,9 @@ Expected signals: the timeout line with `exit=1` and `grandchild gone`.
 
 ---
 
-## 10. WORKTREE AND DELIVERY (`BOT-016..BOT-017`)
+## 10. WORKTREE AND DELIVERY (`BOT-016..BOT-017`, `BOT-200`)
 
-Two scenarios on where a run works and how it tells the operator it finished.
+Three scenarios on where a run works and how it tells the operator it finished. BOT-200 checks the notice sent when a failure reaches the fatigue threshold.
 
 ### BOT-016 | A worktree bot runs in its own tree and the clean tree is removed
 
@@ -351,6 +378,19 @@ Expected signals: one notification, a delivery entry with `"state":"attempted"` 
 
 #### Test Execution
 > **Feature File:** [BOT-017](worktree-and-delivery/desktop-delivery-recorded.md)
+
+### BOT-200 | A fatigue stop still notifies its target
+
+#### Description
+Verify the failure reaching the fatigue threshold still sends its notice to the configured target.
+
+#### Scenario Contract
+Prompt: `Tell the failure target when the run that disables a bot reaches the fatigue limit.`
+
+Expected signals: two failure notices are recorded, the second reaches `desktop:oncall`, the bot is disabled and one fatigue item is open, with `exit=0`.
+
+#### Test Execution
+> **Feature File:** [BOT-200](worktree-and-delivery/fatigue-stop-notice.md)
 
 ---
 
@@ -405,7 +445,7 @@ Verify a commit through the real post-commit hook queues one `git-commit` reques
 #### Scenario Contract
 Prompt: `Queue a review run for my bot every time I commit, but never let a commit wait on the bot.`
 
-Expected signals: every commit `exit=0`, one inbox request keyed `git-commit:<sha>` after the first commit, still one after the run-marker and off-switch commits, and no run record.
+Expected signals: every commit prints `exit=0`. After the first commit, the inbox has one request keyed `git-commit:<sha>`. It still has one after the run-marker and off-switch commits, with no run record. The no-identity commit prints one `bots:` refusal line with its non-zero CLI exit and the `SYSTEM_BOTS_ENQUEUE_DISABLED=1` off switch. The commit then prints `exit=0`.
 
 #### Test Execution
 > **Feature File:** [BOT-025](request-queue/commit-enqueues-request.md)
@@ -496,9 +536,9 @@ Expected signals: `hold: first-install loaded: false units: none`, the `.service
 
 ---
 
-## 13. STATUS AND INBOX (`BOT-022..BOT-023`, `BOT-183`)
+## 13. STATUS AND INBOX (`BOT-022..BOT-023`, `BOT-183`, `BOT-195..BOT-196`)
 
-Three scenarios on reading what the bots did and what they need, BOT-183 through the capability report.
+Five scenarios on reading what the bots did and what they need, including BOT-183 through the capability report and focused checks for failed intake notes and done-request retention.
 
 ### BOT-022 | Status says when its index is stale and a rebuild catches up
 
@@ -521,10 +561,36 @@ Verify text status, JSON status and the inbox all report the parked item under o
 #### Scenario Contract
 Prompt: `What do my bots need from me right now? Give it to me as JSON too.`
 
-Expected signals: the run exits 5 and names an item id. Text status prints a `needs-you` line with that item id ending `see bots inbox`. The JSON parses and holds the item id. The inbox lists the same id as `open`.
+Expected signals: the run exits 5 and names an item id. Text status prints a `needs-you` line with that item id ending `see bots inbox` and appends `delivery slack:queued`. The JSON parses and holds the item id. The inbox lists the same id as `open`.
 
 #### Test Execution
 > **Feature File:** [BOT-023](status-and-inbox/status-json-open-item.md)
+
+### BOT-195 | Status names a failed intake's last exit
+
+#### Description
+Verify status names a loaded intake and its last non-zero exit code.
+
+#### Scenario Contract
+Prompt: `Tell me why the loaded ClickUp intake is not running cleanly.`
+
+Expected signals: status prints `note: intake:clickup is loaded and its last run exited with code 4` and the focused test exits 0.
+
+#### Test Execution
+> **Feature File:** [BOT-195](status-and-inbox/intake-failure-note.md)
+
+### BOT-196 | Rebuild keeps only the newest done requests
+
+#### Description
+Verify status index rebuild retains only the newest done requests within its bound.
+
+#### Scenario Contract
+Prompt: `Keep the newest completed requests and preserve anything still in another queue state.`
+
+Expected signals: done requests `rq-b.json` and `rq-c.json` remain. `rq-a.json` is removed. Claimed, seen and quarantine fixtures remain. The focused test exits 0.
+
+#### Test Execution
+> **Feature File:** [BOT-196](status-and-inbox/done-request-retention.md)
 
 ### BOT-183 | The capability report reads pass only when every listed test passed, fail on a failure and not run otherwise
 
@@ -775,6 +841,7 @@ Verify a scrolled conversation keeps its place and Jump to bottom returns.
 Prompt: `Scroll back through this long conversation, show me a reply landing without my window jumping, and get me back to the newest line in one key.`
 
 Expected signals: the pane's title `pb-chat · Morning. Release week for 2.14.0 starts today, so let's get… · 40 messages`, naming the bot, the conversation's own title and the count. `  ↑ 282 lines above · PgUp · Three open questions before tomorrow: do we hold the collaborati…` under ten blank rows, with a blank row and the two newest turns under it: the count of display lines above the window, then the newest operator line above it. Two `PgUp` presses lowering that count to `266` and then `250`, with `  ↓ 1 newer message · Jump to bottom · End` and then `  ↓ 3 newer messages · Jump to bottom · End` on the window's last row under a blank row. The same title reading `40 messages · working` after the send and `41 messages · working` on the poll that brings the sent line in, then `42 messages` with no working word once the reply lands, with no `Esc` pressed while the send is out. The window still on the older turns it was reading across the landing, the jump marker counting `5`. After `Esc` and `End`, the newest rows `▎ ping`, `  <account> → pb-chat · now`, `● new reply while you read` and `  pb-chat · now` ending the window, four blank rows above `  ↑ 282 lines above · PgUp`, and no notice row above the composer. `  ↓ Jump to bottom · End` with no count after one wheel notch. `exit=0` and a transcript of 42 messages whose last two are a `human` `ping` and a `bot` `new reply while you read`.
+Focused test signal: `composer_page_keys_scroll_and_keep_the_draft` passes with `exit=0` and confirms `PgUp` and `PgDn` preserve the typed draft and caret.
 
 #### Test Execution
 > **Feature File:** [BOT-085](conversations/chat-scroll-and-jump-to-bottom.md)
@@ -827,6 +894,7 @@ Verify a failed send's line goes into no draft of another conversation of the sa
 Prompt: `Send my bot a line, switch to another of its conversations while it runs, and show me the failed line does not end up in that other conversation's draft.`
 
 Expected signals: after the switch the caption on the pane's first row reads `pb-chat · 2 messages` over the seeded line `hello side`. After the failure the composer row on `side` reads `❯ Enter to type` at rest or `❯   Message pb-chat` once `Enter` focuses it, never `❯ run the report`. The notice row above the composer names `bots: chat --message exited 1`. `Up` draws `❯ run the report`. `exit=0` for both reads, `pb-chat`'s own conversation holding `run the report` and a bot message whose text starts `failed: `, and `side` holding only its seeded messages.
+Focused test signal: `tx_06_a_failed_send_draws_no_resend_key_on_another_conversation` passes, with no resend key on `side` and the key on the originating conversation with its draft.
 
 #### Test Execution
 > **Feature File:** [BOT-089](conversations/chat-failed-line-stays-with-its-conversation.md)
@@ -1088,9 +1156,9 @@ Expected signals: the first record's `actor` is the OS user, the foreign `--as` 
 
 ---
 
-## 17. TERMINAL SCREEN (`BOT-043..BOT-045`, `BOT-059..BOT-076`, `BOT-090`, `BOT-094..BOT-095`, `BOT-100..BOT-104`, `BOT-120..BOT-130`, `BOT-182`, `BOT-185..BOT-194`)
+## 17. TERMINAL SCREEN (`BOT-043..BOT-045`, `BOT-059..BOT-076`, `BOT-090`, `BOT-094..BOT-095`, `BOT-100..BOT-104`, `BOT-120..BOT-130`, `BOT-182`, `BOT-185..BOT-194`, `BOT-199`)
 
-51 scenarios. BOT-043 to BOT-045 cover the `ui` refusal, the inbox pane keys and the drawn key set, and run without a tty. BOT-059 to BOT-076 have an operator open `bots-ui` and press the keys: start-up, the welcome forms, the composer, the notice row, tabs, help and the command menu, the detail view, themes, mono and ASCII, markdown, status signals, the mouse, selection and copy, links, small terminals and the phone sizes. BOT-090 checks that a long link costs one OSC 8 pair per row. BOT-094 and BOT-095 are the two real-window checks the operator runs, each with a headless part an agent runner can run, so a run with no display records the window turns `SKIP` and reports the frames it read. BOT-100 to BOT-104 cover the keys that take the operator to what needs them: the next-waiting key and the answer that moves on, the bots column in attention order with its click and keys, the unseen-run mark, the notice that names the item and the footer that leads with the selected row's action. BOT-120 checks the frame itself: the tab strip, the titled panes and the status bar of keys, at two sizes and under mono and ASCII. BOT-121 folds the quiet Activity groups when the list outgrows its pane, BOT-122 draws the compact bots column from 107 columns, and BOT-123 lists every defined bot with a never-run bot last. BOT-124 checks the reason and class a failed row names and the weight of a fresh done run, BOT-125 the no-motion switch, and BOT-126 the quotes, task items, tables and rules a chat reply draws. BOT-127 checks the compact tiles that tell bots apart, BOT-128 the marker under a reply taller than the transcript, BOT-129 the live follow of a light or dark switch, BOT-130 the stop verb, the working row's progress and the count of what waits elsewhere, BOT-182 the verified release download of `bots ui --download`, and BOT-185 the open-transcript chat look read headless from tmux: the framed input, the status line, the one chip on the tab strip, the icons and the ASCII stand-ins. BOT-186 checks that Esc stops the chat's own send, draws it as stopped by you and leaves another bot's run alone, and BOT-187 that the working line names the step the send's run reached beside the seconds. BOT-188 checks that plain `bots ui` draws in the current terminal, that a window opens only for a named terminal at a desktop, and that a named terminal runs in place inside tmux, without a TTY, over SSH and inside a window it opened, and BOT-189 the setup check's font row and its install after a yes. BOT-190 checks the health page `Alt+S` opens, with its calm line and the block a held bot gets, and BOT-191 the focus reports that keep a run new and the bell quiet while the operator looks at the screen. BOT-192 checks the span a working run has worked, the `quiet` word of a run whose output stopped and the `Needs a look` of a dead run's leftover child, BOT-193 the command menu's `answer` entries for waiting questions and its first-letters match, and BOT-194 the `a ask` key that opens Chat on a failed run with an unsent question and sets a typed draft aside.
+52 scenarios. BOT-043 to BOT-045 cover the `ui` refusal, the inbox pane keys and the drawn key set and run without a tty. BOT-059 to BOT-076 have an operator open `bots-ui` and press the keys: start-up, the welcome forms, the composer, the notice row, tabs, help and the command menu, the detail view, themes, mono and ASCII, markdown, status signals, the mouse, selection and copy, links, small terminals and the phone sizes. BOT-090 checks that a long link costs one OSC 8 pair per row. BOT-094 and BOT-095 are the two real-window checks the operator runs, each with a headless part an agent runner can run, so a run with no display records the window turns `SKIP` and reports the frames it read. BOT-100 to BOT-104 cover the keys that take the operator to what needs them: the next-waiting key and the answer that moves on, the bots column in attention order with its click and keys, the unseen-run mark, the notice that names the item and the footer that leads with the selected row's action. BOT-120 checks the frame itself: the tab strip, the titled panes and the status bar of keys, at two sizes and under mono and ASCII. BOT-121 folds the quiet Activity groups when the list outgrows its pane, BOT-122 draws the compact bots column from 107 columns and BOT-123 lists every defined bot with a never-run bot last. BOT-124 checks the reason and class a failed row names and the weight of a fresh done run, BOT-125 the no-motion switch and BOT-126 the quotes, task items, tables and rules a chat reply draws. BOT-127 checks the compact tiles that tell bots apart, BOT-128 the marker under a reply taller than the transcript, BOT-129 the live follow of a light or dark switch, BOT-130 the stop verb, the working row's progress and the count of what waits elsewhere, BOT-182 the verified release download of `bots ui --download` and BOT-185 the open-transcript chat look read headless from tmux: the framed input, the status line, the one chip on the tab strip, the icons and the ASCII stand-ins. BOT-186 checks that Esc stops the chat's own send, draws it as stopped by you and leaves another bot's run alone and BOT-187 that the working line names the step the send's run reached beside the seconds. BOT-188 checks that plain `bots ui` draws in the current terminal, that a window opens only for a named terminal at a desktop and that a named terminal runs in place inside tmux, without a TTY, over SSH and inside a window it opened and BOT-189 the setup check's font row and its install after a yes. BOT-190 checks the health page `Alt+S` opens, with its calm line and the block a held bot gets and BOT-191 the focus reports that keep a run new and the bell quiet while the operator looks at the screen. BOT-192 checks the span a working run has worked, the `quiet` word of a run whose output stopped and the `Needs a look` of a dead run's leftover child, BOT-193 the command menu's `answer` entries for waiting questions and its first-letters match, BOT-194 the `a ask` key that opens Chat on a failed run with an unsent question and sets a typed draft aside and BOT-199 that the quarantine cause line takes priority over an earlier generic chat warning.
 
 ### BOT-043 | The ui verb refuses a missing crate and a missing binary, and the crate is MIT and Apache-2.0
 
@@ -1204,7 +1272,8 @@ Verify every tab key reaches its tab and a drill returns to its row.
 #### Scenario Contract
 Prompt: `Show me that every tab key lands on its tab, that the bar counts what waits, and that a drill into an item brings me back to the row I left.`
 
-Expected signals: the park prints `bots: pb-ask run <run id> is waiting on a decision: item <item id>. See bots inbox.` with `exit=5`; the tab bar draws `1 Activity`, `2 Inbox (1)`, `3 Routines` and `4 Chat` as each key lands; `]` and `[` wrap at both ends; the prompt lists `1. ship now`, `2. wait for review`, `3. Deny` and `4. Type an answer…` with the status bar naming `↑↓ move` first, then `1-9 pick`, `t type`, `n deny`, `Esc close` and `Ctrl+D exit`; after the prompt closes the tab bar carries `from Activity` and the status bar holds `Esc back`; the return lands on the same row; the tab bar's right end reads `read 0s ago` again after `r`; `Ctrl+L` redraws the same frame; the draft survives `Alt+2`; the inbox read holds one open item with a null answer.
+Expected signals: the park prints `bots: pb-ask run <run id> is waiting on a decision: item <item id>. See bots inbox.` with `exit=5`. Activity shows the parked run as `needs-you`. The tab bar draws `1 Activity`, `2 Inbox (1)`, `3 Routines` and `4 Chat` as each key lands. `]` and `[` wrap at both ends. The prompt lists `1. ship now`, `2. wait for review`, `3. Deny` and `4. Type an answer…`. The status bar names `↑↓ move` first, then `1-9 pick`, `t type`, `n deny`, `Esc close` and `Ctrl+D exit`. After the prompt closes, the tab bar carries `from Activity` and the status bar holds `Esc back`. The return lands on the same row. The tab bar's right end reads `read 0s ago` again after `r`. `Ctrl+L` redraws the same frame and the draft survives `Alt+2`. The inbox read holds one open item with a null answer.
+Focused test signal: `the_label_reads_the_shown_tabs_own_read` passes with `exit=0` and a tab with no successful read has no read age.
 
 #### Test Execution
 > **Feature File:** [BOT-064](terminal-screen/tabs-and-navigation.md)
@@ -1244,6 +1313,7 @@ Verify themes and the theme list.
 Prompt: `Show me the four themes on the real screen, show me a theme name being refused, and let me pick one from the list without relaunching.`
 
 Expected signals: each launch draws its own quiet ink, its own fills and its own amount of colour; the refusal prints `bots-ui: unknown theme: neon (system, dark, light or mono)` and the usage line with `exit=2`; the list draws the title `Theme` over the rows `System`, `Dark`, `Light` and `Mono` with `❯` on the launch theme, and its status bar names `↑↓ preview`, `Enter keep`, `Esc restore` and `Ctrl+D exit`; `Down` repaints the whole screen; `Esc` gives the opening theme back; `Enter` keeps `Light`; `NO_COLOR=1` draws `❯ Mono` alone; the closing reads hold the three sent lines and no checkout change.
+Additional expected signal: with Inbox active, `Alt+T` opens the Theme list overlay and closing it leaves Inbox active.
 
 #### Test Execution
 > **Feature File:** [BOT-067](terminal-screen/themes-and-theme-list.md)
@@ -1413,6 +1483,7 @@ Verify `Alt+N` reaches the next waiting question from any tab and wraps, and an 
 Prompt: `Take me to the next thing that needs me, and after I answer it take me to the one after.`
 
 Expected signals: both parks print `exit=5`; the first `Alt+N` shows the Inbox tab with the prompt naming `pb-ask-a`; the second names `pb-ask-b`; the third names `pb-ask-a` again; after the first `y` lands the prompt names `pb-ask-b` with no key pressed; after the second `y` lands no prompt is open and the status bar reads `nothing waits on you`; the closing inbox read lists no open item.
+Additional expected signals: a per-item `half` draft survives moving away and returning and survives closing and reopening the prompt. The Inbox count drops while each answer is pending and does not count it as waiting.
 
 #### Test Execution
 > **Feature File:** [BOT-100](terminal-screen/next-waiting-and-advance.md)
@@ -1759,6 +1830,19 @@ Expected signals: the run prints `bots: pb-fail run <run id> failed: crash (clas
 
 #### Test Execution
 > **Feature File:** [BOT-194](terminal-screen/failed-run-ask-draft.md)
+
+### BOT-199 | The chat notice prefers the quarantine cause
+
+#### Description
+Verify the quarantine cause line wins over an earlier generic warning in the chat notice.
+
+#### Scenario Contract
+Prompt: `Show the reason my chat request was quarantined.`
+
+Expected signals: the selected line reads `bots: abc123 quarantined: target-mismatch` and the focused test exits 0.
+
+#### Test Execution
+> **Feature File:** [BOT-199](terminal-screen/quarantine-cause-line.md)
 
 ---
 
@@ -2191,6 +2275,8 @@ Expected signals: a `working` row with `reason leftover-child`, a second run ref
 #### Test Execution
 > **Feature File:** [BOT-155](run-control/leftover-child-shown-and-stopped.md)
 
+---
+
 ## 25. BOT IDENTITY (`BOT-160..BOT-167`, `BOT-170..BOT-179`)
 
 Eighteen scenarios on who a bot is and what its sessions are called: a conversation named by its first message and renamed by the operator, the title that goes with a reset or a delete, the cut and the secret scan on a title, an alias that addresses a bot and is shown in its replies, the checker's alias uniqueness and the alias in the status payload, an alias addressed from a Telegram chat, the per-bot `AGENTS.md` before the body in every chat, and the approval and size bound that guard it. BOT-170 to BOT-179 carry the same names onto the terminal screen: the bots column and its tiles, the list rows and detail heads, the Chat pane title, the picker, a hostile title, the `t` rename and its refusals, the at-sign bot names, and two scripted conversations. Each runs once with the stub executor and once with `VARIANT=external` on pi GLM 5.3 Flash, and every chat-facing one carries a scripted test conversation.
@@ -2429,6 +2515,8 @@ Expected signals: `helper · Plan the release notes for Friday · 2 messages`, `
 #### Test Execution
 > **Feature File:** [BOT-179](bot-identity/screen-title-test-conversation.md)
 
+---
+
 ## 26. AUTOMATED TEST CROSS-REFERENCE
 
 The runtime's vitest suite covers the same behavior with stubbed hosts. These scenarios add the real terminal, the real launchd domain and the real desktop.
@@ -2496,6 +2584,12 @@ The runtime's vitest suite covers the same behavior with stubbed hosts. These sc
 | `.skilled/skills/system-skilled-bots/runtime/tests/systemd-backend.vitest.ts` | Golden systemd units and the install transaction through the Linux seams | BOT-181 |
 | `.skilled/skills/system-skilled-bots/runtime/tests/ui-release.vitest.ts` | The release manifest, its verify refusals and the typed yes of `bots ui --download` | BOT-182 |
 | `.skilled/skills/system-skilled-bots/runtime/tests/capability-report.vitest.ts` | Every report verdict, the exit codes and the shipped catalog read | BOT-183 |
+| `.skilled/skills/system-skilled-bots/runtime/tests/status.vitest.ts` | The loaded intake note and its last non-zero exit | BOT-195 |
+| `.skilled/skills/system-skilled-bots/runtime/tests/status-index.vitest.ts` | The done-request retention bound | BOT-196 |
+| `.skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts` | Requeueing a quarantined resume under the same id | BOT-197 |
+| `.skilled/skills/system-skilled-bots/runtime/tests/command-assets.vitest.ts` | Workflow commands, owned options and deliberate drift | BOT-198 |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/mod.rs` | Choosing the quarantine cause over a generic chat warning | BOT-199 |
+| `.skilled/skills/system-skilled-bots/runtime/tests/delivery.vitest.ts` | The fatigue-threshold notice to a failure target | BOT-200 |
 
 ---
 
@@ -2643,3 +2737,9 @@ The hub's feature inventory lives in [`../feature-catalog/feature-catalog.md`](.
 | BOT-192 | A working run says how long it worked, a quiet run says so, and a held bot shows its age | Terminal Screen | [BOT-192](terminal-screen/working-run-age-and-quiet-reason.md) | [terminal-screen](../feature-catalog/terminal-screen/terminal-screen.md) |
 | BOT-193 | The command menu offers each waiting question as an answer entry and finds a key by its first letters | Terminal Screen | [BOT-193](terminal-screen/menu-answer-entries-and-initials.md) | [terminal-screen](../feature-catalog/terminal-screen/terminal-screen.md) |
 | BOT-194 | A failed run offers `a ask` and opens Chat with an unsent question, setting a typed draft aside | Terminal Screen | [BOT-194](terminal-screen/failed-run-ask-draft.md) | [terminal-screen](../feature-catalog/terminal-screen/terminal-screen.md) |
+| BOT-195 | Status names a failed intake's last exit | Status And Inbox | [BOT-195](status-and-inbox/intake-failure-note.md) | [status-and-inbox-report](../feature-catalog/status/status-and-inbox-report.md) |
+| BOT-196 | Rebuild keeps only the newest done requests | Status And Inbox | [BOT-196](status-and-inbox/done-request-retention.md) | [status-index](../feature-catalog/status/status-index.md) |
+| BOT-197 | A quarantined resume can be queued again | Manual Run | [BOT-197](manual-run/quarantined-resume-requeued.md) | [needs-you-answer](../feature-catalog/operator-loop/needs-you-answer.md) |
+| BOT-198 | The bots command assets match the CLI | Hub Routing | [BOT-198](hub-routing/command-assets-match-cli.md) | [four-mode-hub-routing](../feature-catalog/hub-routing/four-mode-hub-routing.md) |
+| BOT-199 | The chat notice prefers the quarantine cause | Terminal Screen | [BOT-199](terminal-screen/quarantine-cause-line.md) | [terminal-screen](../feature-catalog/terminal-screen/terminal-screen.md) |
+| BOT-200 | A fatigue stop still notifies its target | Worktree And Delivery | [BOT-200](worktree-and-delivery/fatigue-stop-notice.md) | [run-delivery](../feature-catalog/operator-loop/run-delivery.md) |

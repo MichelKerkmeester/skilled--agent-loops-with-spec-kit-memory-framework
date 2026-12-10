@@ -1,7 +1,7 @@
 ---
 title: "BOT-153 -- A chat message to a busy bot says it waits instead of ending with no reply"
 description: "This scenario validates run control and recovery for `BOT-153`. It focuses on `bots chat` saving a message for a bot that is in another run, telling its sender that the message waits, and exiting 6, then the message running once the bot is free."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-153 -- A chat message to a busy bot says it waits instead of ending with no reply
@@ -77,9 +77,13 @@ commit() { git -C "$W/checkout" -c user.email=playbook@example.invalid -c user.n
 if [ "$VARIANT" = external ]; then
   command -v pi; echo "pi: exit=$?"
   pi --list-models glm-5.3-flash 2>/dev/null | grep -c '^llmgateway'; echo "models: exit=$?"
-  pbots() { PATH="$(dirname "$NODE"):$(dirname "$(command -v pi)"):/usr/bin:/bin" "$NODE" "$BOTS_CLI" "$@" --repo "$W/checkout" --skilled-tree "$W/skilled"; }
+  pbots() {
+    SKILLED_BOTS_STATE_ROOT="$W/state" PATH="$(dirname "$NODE"):$(dirname "$(command -v pi)"):/usr/bin:/bin" "$NODE" "$BOTS_CLI" "$@" --repo "$W/checkout" --skilled-tree "$W/skilled"
+  }
 else
-  pbots() { HOME="$W/acct" PATH="$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" "$NODE" "$BOTS_CLI" "$@" --repo "$W/checkout" --skilled-tree "$W/skilled"; }
+  pbots() {
+    HOME="$W/acct" SKILLED_BOTS_STATE_ROOT="$W/state" PATH="$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" "$NODE" "$BOTS_CLI" "$@" --repo "$W/checkout" --skilled-tree "$W/skilled"
+  }
 fi
 records() { "$NODE" -e 'const fs=require("fs"),p=require("path");for(const d of process.argv.slice(1))for(const f of fs.readdirSync(d).sort()){const r=JSON.parse(fs.readFileSync(p.join(d,f),"utf8"));console.log([r.identity.runId,r.identity.botId,r.dispatch.dispatchedAt,r.exit.reason,String(r.exit.class),String(r.exit.detail??null),"noUpdate="+(r.noUpdate===true),"session="+JSON.stringify(r.harnessSession??null)].join(" | "))}' "$W"/state/*/records; }
 mkbot pb-chat 'trigger: {kind: manual}
