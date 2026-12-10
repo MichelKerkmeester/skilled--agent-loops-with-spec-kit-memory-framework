@@ -155,6 +155,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | 8 | 008-docs-and-router/ | Build set F: quarantine recovery paragraph (C13) and router phrases and anchors (C20) | Pending |
 | 9 | 009-screen-cues/ | Build set G: one waiting count (C14), PgUp while typing (C15), Alt+T on Inbox (C16) | Pending |
 | 10 | 010-terminal-polish/ | Terminal app polish: the screen observations O3, O9, O11, O13 to O22 and R24, each verified before it is built | Pending |
+| 11 | 011-open-work-loop/ | [Phase 11 scope] | Pending |
 
 ### Phase Transition Rules
 
@@ -176,4 +177,5 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | 007-commit-hook-trace | 008-docs-and-router | None: the change sets touch separate files and can land in any order | The phase's own observable check passes and `validate.sh --strict` prints `RESULT: PASSED` |
 | 008-docs-and-router | 009-screen-cues | 006 has landed, because 006 and 009 both edit the screen's `update/chat.rs` | The phase's own observable check passes and `validate.sh --strict` prints `RESULT: PASSED` |
 | 009-screen-cues | 010-terminal-polish | 006 and 009 have landed, because 010 edits the same screen files | The phase's own observable check passes and `validate.sh --strict` prints `RESULT: PASSED` |
+| 010-terminal-polish | 011-open-work-loop | [Criteria TBD] | [Verification TBD] |
 <!-- /ANCHOR:phase-map -->
