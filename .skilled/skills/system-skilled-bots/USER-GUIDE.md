@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.73.0
+version: 1.2.74.0
 ---
 
 # Skilled Bots User Guide
@@ -608,6 +608,8 @@ The copy keeps the recipe's origin comment, so a later change to the recipe neve
 ## 4. RUN AND ANSWER
 
 A run either finishes, fails or stops to ask you something. This section runs a bot by hand, answers the question it parks and talks to it in a conversation.
+
+A word that starts with `-` is read as an option, so a bare `--` ends the options and the words after it are free text: `bots answer <item-id> -- "--help is broken"` answers with that text, where the same words with no `--` are refused `bots: unknown option: --help is broken`.
 
 ### 4.1 Run a bot by hand
 

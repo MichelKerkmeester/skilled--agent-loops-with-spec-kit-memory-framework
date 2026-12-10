@@ -1,7 +1,7 @@
 ---
 title: "Skilled Bots Install Guide"
 description: "Install the skilled bots runtime, prove it with a first bot, then add the terminal screen, schedules and messaging clients, with a check after every step."
-version: 1.1.14.0
+version: 1.1.15.0
 ---
 
 # Skilled Bots Install Guide
@@ -84,7 +84,7 @@ Every step below ends with a check, so you know the step worked before you start
 
 ### 3.1 Run the guided setup
 
-One command takes a repository from nothing to a first bot. `bots setup` installs the runtime dependencies, creates the state root, writes `bots/config.json`, writes a first bot from a recipe, installs and enables the drain job, then offers the screen build and one offer per channel. Every host change waits for a typed yes.
+One command takes a repository from nothing to a first bot. `bots setup` installs the runtime dependencies, creates the state root, writes `bots/config.json`, writes a first bot from a recipe, installs and enables the drain job, then offers the screen build, the Nerd Font install the screen draws its icons in and one offer per channel. Every host change waits for a typed yes.
 
 Run it from the root of your checkout. The `bots` alias arrives in section 3.3, so this section spells the command out.
 
@@ -103,6 +103,7 @@ job:drain missing
 commit-trigger skipped: no bot has a git-hook trigger
 tool:cargo missing
 screen missing
+font missing: brew install --cask font-jetbrains-mono-nerd-font
 channel:telegram missing
 channel:slack missing
 channel:signal missing
@@ -131,7 +132,7 @@ bots: setup-waiting: config: setup-waiting
 
 Each command a yes would run prints first, with two leading spaces, then `Type yes to run them: ` on stderr. Only the answer `yes` proceeds, and no flag answers it in advance. Setup proposes `skilledTree` only when a linked tree resolves to one, and `identity` only when neither `GITHUB_REPOSITORY` nor the origin remote supplies one. A key the file already holds is kept and printed as `bots: kept <key> as <json>`.
 
-The twelve steps, in the order the run walks them:
+The thirteen steps, in the order the run walks them:
 
 | Step | What it asks | A yes does | A no does |
 |---|---|---|---|
@@ -143,10 +144,13 @@ The twelve steps, in the order the run walks them:
 | `commit-trigger` | `  set gitHookTrigger to true in bots/config.json`, then `Type yes to run them: ` | Sets the key, then prints `bots: run bash .skilled/scripts/install-git-hooks.sh from the repository root to install the post-commit hook that queues these bots` | `waiting`. With no git-hook bot the step reads `skipped: no bot has a git-hook trigger` |
 | `tool:cargo` | `  brew install rust`, then `Type yes to run them: ` | Runs brew and records the undo | `skipped`, detail `operator said no to brew install rust` |
 | `screen` | `  cargo build --release --locked --manifest-path <manifest>`, then `Type yes to run them: ` | Builds the screen and records `done` with the binary path | `skipped`, detail `operator said no to the build; build it later with <build>` |
+| `font` | `  brew install --cask font-jetbrains-mono-nerd-font`, then `Type yes to run them: ` | Runs brew and records `done`, with no undo | `skipped`, detail `operator said no to the font install` or `no font and no brew` on a host without brew |
 | `channel:telegram` | `Set up telegram now? yes, no or later [later]: ` | Hands the yes to `bots channel setup telegram` | `no` records `skipped: operator said no`. `later` records `skipped: later` |
 | `channel:slack` | `Set up slack now? yes, no or later [later]: ` | Hands the yes to `bots channel setup slack` | `no` records `skipped: operator said no`. `later` records `skipped: later` |
 | `channel:signal` | `Set up signal now? yes, no or later [later]: ` | Hands the yes to `bots channel setup signal` | `no` records `skipped: operator said no`. `later` records `skipped: later` |
 | `channel:whatsapp` | `Set up whatsapp now? yes, no or later [later]: ` | Hands the yes to `bots channel setup whatsapp` | `no` records `skipped: operator said no`. `later` records `skipped: later` |
+
+The `font` step offers JetBrainsMono Nerd Font, the font the screen's own window opens in. It reads the two macOS font folders, so off macOS it reads `unavailable: the font is read from the macOS font folders only`.
 
 A `later` is not a no. The check reads each channel live and settles it without a setup only on a recorded no, so after `later` it prints `channel:<channel> missing` and exits 1, and the next `bots setup` asks again.
 
@@ -162,7 +166,7 @@ One `  bots run <id>` line per bot id in the checkout, sorted, then `  bots stat
 
 Setup never runs a bot and never enables a bot's own schedule. Nothing in your checkout, your scheduler or your installed tools changes without a typed yes. Two things are written with no question: the state folders, and the setup record under the state root. It needs a terminal: without one it prints the commands a yes would run, one per line with two leading spaces, then prints `bots: setup-needs-tty: nothing changed` and exits 4.
 
-When the runtime dependencies are missing, stage one runs before the twelve steps. It checks `node`, `npm` and `deps` and prints one row each. A `bots setup --check` on that machine prints only those three rows and exits 1. The run itself prints three lines before the yes:
+When the runtime dependencies are missing, stage one runs before the thirteen steps. It checks `node`, `npm` and `deps` and prints one row each. A `bots setup --check` on that machine prints only those three rows and exits 1. The run itself prints three lines before the yes:
 
 ```text
 bots: setup installs the runtime dependencies in <tree>
@@ -424,6 +428,7 @@ job:drain missing
 commit-trigger skipped: no bot has a git-hook trigger
 tool:cargo missing
 screen missing
+font missing: brew install --cask font-jetbrains-mono-nerd-font
 channel:telegram missing
 channel:slack missing
 channel:signal missing
@@ -432,7 +437,7 @@ channel:whatsapp missing
 
 On a host with `cargo` on `PATH` the row reads `tool:cargo done`. In a tree with no `.skilled/skills/system-skilled-bots/runtime/bots-tui` the two rows read `tool:cargo skipped: no crate to build in <path>` and `screen unavailable: no .skilled/skills/system-skilled-bots/runtime/bots-tui in <path>`. A built screen reads `screen done`.
 
-Each line is `<id> <state>` or `<id> <state>: <detail>`. The twelve rows come in the order a setup run walks them. The state word is one of six:
+Each line is `<id> <state>` or `<id> <state>: <detail>`. The thirteen rows come in the order a setup run walks them. The state word is one of six:
 
 | State | What it means |
 |---|---|
@@ -448,7 +453,7 @@ The check exits 0 only when every row is `done`, `skipped` or `unavailable`. Any
 In the same state `bots setup --check --json` prints the same report as one object:
 
 ```json
-{"version":1,"scope":"first-run","steps":[{"id":"state","state":"done","by":"found","detail":null},{"id":"config","state":"missing","by":null,"detail":null},{"id":"bot","state":"done","by":"found","detail":"found digest"},{"id":"checker","state":"done","by":"found","detail":null},{"id":"job:drain","state":"missing","by":null,"detail":null},{"id":"commit-trigger","state":"skipped","by":null,"detail":"no bot has a git-hook trigger"},{"id":"tool:cargo","state":"missing","by":null,"detail":null},{"id":"screen","state":"missing","by":null,"detail":null},{"id":"channel:telegram","state":"missing","by":null,"detail":null},{"id":"channel:slack","state":"missing","by":null,"detail":null},{"id":"channel:signal","state":"missing","by":null,"detail":null},{"id":"channel:whatsapp","state":"missing","by":null,"detail":null}],"next":"bots setup"}
+{"version":1,"scope":"first-run","steps":[{"id":"state","state":"done","by":"found","detail":null},{"id":"config","state":"missing","by":null,"detail":null},{"id":"bot","state":"done","by":"found","detail":"found digest"},{"id":"checker","state":"done","by":"found","detail":null},{"id":"job:drain","state":"missing","by":null,"detail":null},{"id":"commit-trigger","state":"skipped","by":null,"detail":"no bot has a git-hook trigger"},{"id":"tool:cargo","state":"missing","by":null,"detail":null},{"id":"screen","state":"missing","by":null,"detail":null},{"id":"font","state":"missing","by":null,"detail":"brew install --cask font-jetbrains-mono-nerd-font"},{"id":"channel:telegram","state":"missing","by":null,"detail":null},{"id":"channel:slack","state":"missing","by":null,"detail":null},{"id":"channel:signal","state":"missing","by":null,"detail":null},{"id":"channel:whatsapp","state":"missing","by":null,"detail":null}],"next":"bots setup"}
 ```
 
 `scope` is `first-run`. Each step carries `id`, `state`, `by` and `detail`. `by` names the source of the row: `setup` when a setup run did the step, `found` when a live check found it in place with no setup run behind it and `null` when nobody did. A `bots setup` run that created the state folders makes the `state` row read `setup`. `next` is `bots setup` while any row is left, then `null`.
@@ -502,7 +507,7 @@ The success line is the first one, which means the run finished without asking y
 | `identity` | The `owner/name` every label, queue and state folder is keyed by. It wins over `GITHUB_REPOSITORY` and the origin remote, and an identity an installed job pinned wins over it | `null`, read from `GITHUB_REPOSITORY` in the environment, then from the origin remote |
 | `gitHookTrigger` | Opts in to the post-commit hook queueing one request per bot with a git-hook trigger | `false` |
 | `needsYou` | The needs-you expiry in days, as `{"expiryDays": <n>}` | `{"expiryDays": 7}` |
-| `retention` | Bounds how much state is kept: `indexRowsPerIdentity`, `runFoldersPerBot`, `skippedSlotsPerSummary`, `closedNeedsYouPerIdentity` and `seenMarkerDays` | `1000`, `200`, `100`, `200` and `null`, which keeps every marker |
+| `retention` | Bounds how much state is kept: `indexRowsPerIdentity`, `runFoldersPerBot`, `skippedSlotsPerSummary`, `closedNeedsYouPerIdentity`, `doneRequestsPerIdentity` and `seenMarkerDays` | `1000`, `200`, `100`, `200` and `200` for the first five. `seenMarkerDays` is unset by default, which keeps every marker. A value you set there is a positive whole number of days |
 | `fatigueThreshold` | How many failed runs in a row switch a routine bot off | `10` |
 | `drainLanes` | How many bots one drain pass runs side by side, a whole number from 1 to 8 | absent, one serial lane |
 | `worktreeSharedPaths` | Checkout-relative paths a bot worktree links from the main checkout, replacing the launcher's default list | absent, so `SPECKIT_WORKTREE_SHARED_PATHS` applies when set, else the launcher's own list |

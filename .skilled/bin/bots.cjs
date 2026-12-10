@@ -33,6 +33,7 @@ const SETUP_BOOTSTRAP = path.resolve(__dirname, '..', 'skills', 'system-skilled-
 
 const USAGE = [
   'usage: bots <verb> [id] [--repo <path>] [--skilled-tree <path>]',
+  '       a bare -- ends the options, so free text that starts with a dash can follow it',
   '',
   'verbs:',
   '  run <id> [--schedule-index <n>] [--as <name>]',
