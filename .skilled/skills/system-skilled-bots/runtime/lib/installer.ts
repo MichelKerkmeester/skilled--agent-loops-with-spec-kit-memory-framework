@@ -1080,7 +1080,11 @@ export function jobEnv(input: { checkoutRoot: string; botId?: string; env?: Node
   const config = readRepoConfig(input.checkoutRoot);
   if (!config.ok || config.value.stateRoot !== null) return bare;
   if (found !== undefined) return jobFileEnv(seams, found.job);
-  return launchdJobEnv({ accountHome: seams.accountHome, environmentVariables: jobEnvironmentVariables(config.value, userStateRoot(config.value, env)) });
+  // A shell that pins the state root by absolute path has that pin written into the job an install from it
+  // writes, and the state home beside it names another root, so the fallback carries the pin too.
+  const pinnedRoot = env[PINNED_STATE_ROOT_ENV]?.trim();
+  const pin: Record<string, string> = pinnedRoot !== undefined && pinnedRoot !== '' && isAbsolute(pinnedRoot) ? { [PINNED_STATE_ROOT_ENV]: pinnedRoot } : {};
+  return launchdJobEnv({ accountHome: seams.accountHome, environmentVariables: { ...jobEnvironmentVariables(config.value, userStateRoot(config.value, env)), ...pin } });
 }
 
 /**

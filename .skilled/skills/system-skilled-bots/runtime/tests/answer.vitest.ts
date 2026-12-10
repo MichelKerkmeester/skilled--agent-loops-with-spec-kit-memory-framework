@@ -6,7 +6,7 @@
 // item, and the item can expire.
 
 import { spawn, spawnSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { userInfo } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { Readable } from 'node:stream';
@@ -294,10 +294,19 @@ describe('bots answer', () => {
     expect(claimRequest(queueOf(world), name).ok).toBe(true);
     expect(finishRequest(queueOf(world), name).ok).toBe(true);
 
+    // The quarantine copy leaves with the run, so no finished resume reads as one still waiting to be sent.
+    expect(entries(queueOf(world).quarantine)).toEqual([]);
+
     const third = answer();
     expect(third).toMatchObject({ ok: true, value: { status: 'duplicate', requestId: first.value.requestId } });
     expect(entries(queueOf(world).inbox)).toEqual([]);
     expect(entries(queueOf(world).done)).toEqual([name]);
+
+    // A retention prune takes the done file away, and the finished resume is still no fresh request.
+    rmSync(join(queueOf(world).done, name), { force: true });
+    const fourth = answer();
+    expect(fourth).toMatchObject({ ok: true, value: { status: 'duplicate', requestId: first.value.requestId } });
+    expect(entries(queueOf(world).inbox)).toEqual([]);
   }, 60_000);
 
   it('keeps a resend duplicate while the resume is claimed, before it is quarantined', () => {

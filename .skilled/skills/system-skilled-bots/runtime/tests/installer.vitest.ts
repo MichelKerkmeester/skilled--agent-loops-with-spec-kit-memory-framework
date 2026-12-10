@@ -1113,6 +1113,23 @@ describe('operator verbs from a shell with another state home', () => {
   }, 60_000);
 });
 
+describe('an operator verb before any install from a shell that pins the state root', () => {
+  it('resolves the pin, the root the install from the same shell resolves', () => {
+    const world = installWorld();
+    const pin = tempDir('bots-pinned-root-');
+    // No job file is installed yet, so the fallback answers rather than a job's own values.
+    const shell: NodeJS.ProcessEnv = { ...world.env, [PINNED_STATE_ROOT_ENV]: pin };
+    const verbs = jobEnv({ checkoutRoot: world.checkoutRoot, botId: DRAIN_ID, env: shell, seams: world.seams });
+    expect(userStateRoot(defaultRepoConfig(), verbs)).toBe(resolve(pin));
+    // The install resolves its root from that shell and carries the pin into the job it writes, so the two agree.
+    expect(userStateRoot(defaultRepoConfig(), verbs)).toBe(userStateRoot(defaultRepoConfig(), shell));
+
+    mustInstall(world, 'digest', { env: { ...shell, [PINNED_IDENTITY_ENV]: IDENTITY } });
+    expect(readInstallRecord(resolve(pin), IDENTITY, 'digest')).not.toBeNull();
+    expect(userStateRoot(defaultRepoConfig(), jobEnv({ checkoutRoot: world.checkoutRoot, botId: 'digest', env: shell, seams: world.seams }))).toBe(resolve(pin));
+  });
+});
+
 describe('a reinstall from a shell with another state home', () => {
   it('refuses state-home-changed and writes nothing, and the same state home still meets the kill switch', () => {
     const stateHome = tempDir('bots-state-a-');

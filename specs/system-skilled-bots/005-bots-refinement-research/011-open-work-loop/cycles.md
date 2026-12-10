@@ -17,6 +17,7 @@ The six-area rotation is runtime logic and CLI commands, docs against the code, 
 
 | Cycle | Area | Executors and outcome | Findings (P0/P1/P2) | Fixed | Held | Commits | Gates |
 |-------|------|-----------------------|---------------------|-------|------|---------|-------|
+| 01 | 1. Runtime logic and CLI commands: request lifecycle, CLI verbs, state root | Review: 2 DeepSeek Flash max reviewers via cli-mistral-vibe (scratch/cycle1-a.md, scratch/cycle1-b.md), both finished. Fixes: 2 DeepSeek workers, verified by the orchestrator | 0/2/1 | P1: a finished requeued resume kept its quarantine copy, so a later answer ran it again after retention pruned done/ (`request-queue.ts` finishRequest drops both copies). P1: before any install the CLI dropped a shell `SKILLED_BOTS_STATE_ROOT` pin (`installer.ts` jobEnv fallback keeps it). Each new test fails without its fix | P2 follow-up: a standing-grant answer killed between its writes wedges the bot until `bots answer <item> approve`. Observations: `seenMarkerDays: null` doc edge, relative pin ignored silently, dash-led free text needs `--`, empty drain creates state folders, `key in defaults` matches prototype names | this cycle | vitest 103 files 1956 passed, cargo unchanged, hook leg 34 passed |
 
 ---
 

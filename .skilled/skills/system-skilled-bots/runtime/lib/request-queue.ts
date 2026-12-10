@@ -613,10 +613,20 @@ export function readClaimed(folders: QueueFolders, name: string): Result<QueuedR
   return valid;
 }
 
-/** Move a claimed request that ran to `done/`. */
+/**
+ * Move a claimed request that ran to `done/`, and drop any quarantine copy it
+ * was queued again from. A requeued request is written to the watched folder
+ * while its quarantined file stays, so a copy left there after the run
+ * finishes reads as a request still waiting to be sent once retention prunes
+ * the done file.
+ */
 export function finishRequest(folders: QueueFolders, name: string): Result<string> {
   const moved = move(join(folders.claimed, name), join(folders.done, name), 'request-vanished');
-  if (moved.ok) removeOwner(folders, name);
+  if (moved.ok) {
+    removeOwner(folders, name);
+    rmSync(join(folders.quarantine, name), { force: true });
+    rmSync(reasonFile(folders, name), { force: true });
+  }
   return moved;
 }
 
@@ -747,9 +757,10 @@ export function requestQuarantined(folders: QueueFolders, requestId: string): bo
 /**
  * Whether a quarantined request is one a producer should queue again: it sits
  * in `quarantine/` and no copy of it waits, is claimed or has finished. A
- * quarantined file is never removed, so the folder alone cannot say whether a
- * replacement was already sent. A request whose id is in one of the live
- * folders has been sent again or has run, so a second send would run it twice.
+ * quarantined file survives until the copy queued from it finishes, so the
+ * folder alone cannot say whether a replacement was already sent. A request
+ * whose id is in one of the live folders has been sent again or has run, so a
+ * second send would run it twice.
  */
 export function requestAwaitingRequeue(folders: QueueFolders, requestId: string): boolean {
   if (!requestQuarantined(folders, requestId)) return false;
