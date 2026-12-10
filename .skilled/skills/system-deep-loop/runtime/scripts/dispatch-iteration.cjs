@@ -26,6 +26,7 @@ const EXECUTOR_KIND_NAMES = Object.freeze([
   'cli-devin',
   'cli-pi',
   'cli-deepseek-harness',
+  'cli-mistral-vibe',
 ]);
 
 const NATIVE_REFUSAL =
@@ -106,6 +107,7 @@ const {
   sweepStaleDshHomes,
   validateClaudeConfigDir,
   validateDshCompletion,
+  validateVibeCompletion,
   withAgentPersona,
   writeRedactedLineageLog,
 } = require('./fanout-run.cjs');
@@ -226,12 +228,16 @@ function validateFlags(values) {
       "flag '--claude-config-dir' is only valid with --executor cli-claude-code",
     );
   }
-  const harness = values.executor === 'cli-deepseek-harness';
-  if (harness && !hasFlag(values, 'specFolder')) {
+  // Both kinds start the child outside the repository root, so the packet its hooks read
+  // must be named rather than found from the working directory.
+  const specFolderKind = values.executor === 'cli-deepseek-harness' || values.executor === 'cli-mistral-vibe';
+  if (specFolderKind && !hasFlag(values, 'specFolder')) {
     throw new UsageError("missing required flag '--spec-folder'");
   }
-  if (!harness && hasFlag(values, 'specFolder')) {
-    throw new UsageError("flag '--spec-folder' is only valid with --executor cli-deepseek-harness");
+  if (!specFolderKind && hasFlag(values, 'specFolder')) {
+    throw new UsageError(
+      "flag '--spec-folder' is only valid with --executor cli-deepseek-harness or cli-mistral-vibe",
+    );
   }
 }
 
@@ -666,6 +672,130 @@ function runDeepseekHarness(context) {
   return dispatchExit;
 }
 
+// What a Vibe run writes into the folder it runs from. The home and the export hold the
+// full session journal, so none of them may stay in the committed artifact folder. The
+// compaction hook keeps its watermark under the session's working folder, which for a
+// dispatched run is the artifact folder.
+const VIBE_COMPACTION_STATE = path.join('.skilled', 'skills', '.state', 'vibe-compaction');
+const VIBE_RUN_ENTRIES = Object.freeze(['vibe-home', 'vibe-output', 'vibe-prompt.txt', VIBE_COMPACTION_STATE]);
+
+// Vibe unpacks its plugin packages into the home as read-only folders, and an entry inside
+// a folder without write permission cannot be unlinked, so the removal would stop at the
+// first one. Every folder is made writable first; links are left alone, never followed.
+function makeFoldersWritable(target) {
+  let stat;
+  try {
+    stat = fs.lstatSync(target);
+  } catch {
+    return;
+  }
+  if (!stat.isDirectory()) return;
+  fs.chmodSync(target, stat.mode | 0o700);
+  for (const entry of fs.readdirSync(target)) makeFoldersWritable(path.join(target, entry));
+}
+
+function removeVibeRunEntries(runDir) {
+  for (const entry of VIBE_RUN_ENTRIES) {
+    const target = path.join(runDir, entry);
+    makeFoldersWritable(target);
+    fs.rmSync(target, { recursive: true, force: true });
+  }
+  // The compaction state's parents exist only because the hook made them; one that holds
+  // anything else is kept.
+  const root = path.resolve(runDir);
+  let parent = path.dirname(path.join(root, VIBE_COMPACTION_STATE));
+  while (parent !== root && parent.startsWith(root + path.sep)) {
+    try {
+      fs.rmdirSync(parent);
+    } catch {
+      break;
+    }
+    parent = path.dirname(parent);
+  }
+}
+
+function runMistralVibe(context) {
+  const { lineage, executor, sandboxMode, resolvedPermission } = singleIterationLineage(context);
+  const timeoutSeconds = executor.timeoutSeconds;
+
+  const repoRoot = context.repoRoot;
+  const artifactDir = context.artifactDir;
+  // Vibe confines its file tools to the folder it starts in, and the leaf writes its iteration
+  // there, so the run starts in the artifact folder. The prompt pack's paths are repo-relative,
+  // so the prompt names the root and tells the leaf to run commands from it.
+  const promptBody = 'REPOSITORY ROOT: ' + repoRoot + '. Resolve every relative path in this prompt '
+    + 'against it and run every command as `cd ' + repoRoot + ' && <command>`.\n\n'
+    + readPrompt(context);
+  // A leftover home from a killed run would carry its trust store and journal into this one.
+  removeVibeRunEntries(artifactDir);
+  // The builder is the one the fan-out lineage path uses, so the version pin, the two-alias
+  // roster and the hook rendering stay one source of truth, and a missing binary, another
+  // release or an alias off the roster fails closed before any child starts. No repoRoot is
+  // passed: the home takes its config and guard hooks from the checkout this runtime lives in,
+  // which also lets this runtime review a repository that carries no .vibe folder of its own.
+  let built;
+  try {
+    built = buildLineageCommand(
+      lineage,
+      promptBody,
+      sandboxMode,
+      resolvedPermission,
+      { env: process.env, cwd: repoRoot, lineageDir: artifactDir },
+    );
+  } catch (error) {
+    removeVibeRunEntries(artifactDir);
+    throw error;
+  }
+  const { command, args, input, cwd, env, effectiveConfig } = built;
+  // The step timeout equals the executor timeout, so the child gets a shorter one. An outer
+  // kill while the child still runs would skip the finally block and strand the home.
+  const dispatchTimeoutSeconds = Math.max(Math.ceil(timeoutSeconds / 2), timeoutSeconds - 30);
+  const preDispatchDirtyPaths = snapshotOutOfScopeDirtyPaths({ repoRoot, artifactDir });
+  let dispatchExit;
+  try {
+    dispatchExit = runWithStdoutLog({
+      command,
+      args,
+      cwd,
+      timeoutSeconds: dispatchTimeoutSeconds,
+      stateLogPath: context.stateLogPath,
+      executor: executorAsBuilt(executor, effectiveConfig),
+      iteration: context.iteration,
+      input,
+      receiptDir: context.receiptDir,
+      dispatchId: context.dispatchId,
+      sessionId: context.sessionId,
+      // The env filter replaces an inherited VIBE_HOME, so the builder's home and the
+      // absolute packet path the session-start hook reads ride in after it.
+      dispatchEnv: {
+        ...env,
+        VIBE_SPEC_FOLDER: path.resolve(repoRoot, context.specFolder),
+        // The leaf has no user turn to answer the spec gate, so the gate is a no-op, as in fan-out.
+        SYSTEM_SPEC_GATE_DISABLED: '1',
+        AI_SESSION_CHILD: '1',
+        // The session-start hook's self-heal compiles into the checkout; the parent owns that.
+        SPECKIT_DIST_AUTO_REBUILD: '0',
+      },
+      // Vibe can exit 0 after a denied tool call left the run unfinished, so the export
+      // record decides, never the exit code alone.
+      completionCheck: (exitCode) => validateVibeCompletion(exitCode, artifactDir),
+      echoStdout: false,
+    }, artifactDir, context.iteration);
+  } finally {
+    removeVibeRunEntries(artifactDir);
+  }
+  reportWriteContainment({
+    preDispatchDirtyPaths,
+    repoRoot,
+    artifactDir,
+    stateLogPath: context.stateLogPath,
+    iteration: context.iteration,
+    label: context.dispatchId,
+    sessionId: context.sessionId,
+  });
+  return dispatchExit;
+}
+
 // ───────────────────────────────────────────────────────────────────
 // 6. REVIEW OPENCODE PREFLIGHT
 // ───────────────────────────────────────────────────────────────────
@@ -974,6 +1104,8 @@ function runDispatch(values) {
       return runCodex(context);
     case 'cli-deepseek-harness':
       return runDeepseekHarness(context);
+    case 'cli-mistral-vibe':
+      return runMistralVibe(context);
     default:
       throw new Error(`unhandled executor kind '${context.executorKind}'`);
   }

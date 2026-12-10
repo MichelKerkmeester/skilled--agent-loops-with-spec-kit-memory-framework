@@ -452,13 +452,6 @@ function replayLegacyReview() {
   process.stdout.write(JSON.stringify({ replayedIterations, keptOnlyInLegacyLog, legacyLog }) + "\n");
 }
 
-// cli-mistral-vibe has no single-executor path, so the step refuses it before
-// any dispatch receipt is written.
-function refuseSingleVibe() {
-  console.error('cli-mistral-vibe runs only as a fan-out lineage; rerun with --count=2 or a second --executor group, or choose another executor kind');
-  process.exit(2);
-}
-
 // ───────────────────────────────────────────────────────────────────
 // 2. DISPATCH
 // ───────────────────────────────────────────────────────────────────
@@ -472,7 +465,6 @@ const SUBCOMMANDS = Object.freeze({
   'run-open-review': runOpenReview,
   'max-duration': maxDuration,
   'replay-legacy-review': replayLegacyReview,
-  'refuse-single-vibe': refuseSingleVibe,
 });
 
 function main() {

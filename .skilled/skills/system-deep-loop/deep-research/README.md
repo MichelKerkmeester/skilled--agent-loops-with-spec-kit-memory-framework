@@ -8,7 +8,7 @@ trigger_phrases:
   - "iterative research"
   - "autonomous research"
   - "/deep:research"
-version: 1.14.30.0
+version: 1.14.31.0
 ---
 
 # deep-research
@@ -61,7 +61,7 @@ Expected output: auto resolves setup without a prompt, writes the first packet f
 
 Expected output: the loop stops at the six-round cap or when the legal-stop gates pass, then writes `{spec_folder}/research/research.md` with the synthesized findings. The iteration trail sits under `{spec_folder}/research/iterations/`.
 
-`--executor=<kind>` selects the executor kind. The native kind dispatches the agent. The CLI kinds dispatch each round through `dispatch-iteration.cjs`. `cli-mistral-vibe` runs only as a fan-out lineage, so its inline branch fails closed. `--dry-run` previews setup and focus selection, then halts before the first write.
+`--executor=<kind>` selects the executor kind. The native kind dispatches the agent. The CLI kinds dispatch each round through `dispatch-iteration.cjs`. `--dry-run` previews setup and focus selection, then halts before the first write.
 
 **Step 3: Rebuild the derived files.**
 

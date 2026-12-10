@@ -64,6 +64,7 @@ const EXECUTOR_KINDS = [
   'cli-devin',
   'cli-pi',
   'cli-deepseek-harness',
+  'cli-mistral-vibe',
 ];
 
 function runScript(args: string[]): { status: number | null; stderr: string; stdout: string } {
@@ -854,7 +855,11 @@ describe('dispatch-iteration sandbox mode per executor kind', () => {
       },
     };
 
-    it.each([...CONFIGURED_EXECUTOR_KINDS])('records the model the %s command runs', (kind) => {
+    // Vibe has no default model to compare against, so its model cell lives in the single
+    // Vibe block, which names a roster alias.
+    const MODEL_KINDS = CONFIGURED_EXECUTOR_KINDS.filter((kind) => kind !== 'cli-mistral-vibe');
+
+    it.each([...MODEL_KINDS])('records the model the %s command runs', (kind) => {
       const spec = DISPATCHABLE[kind];
       if (!spec) {
         // No single-iteration dispatch path: refused before any audit row exists.
@@ -986,5 +991,159 @@ describe.skipIf(detectFromAncestry('cli-devin'))('dispatch-iteration stdout log'
 
     expect(run.status, run.stderr).toBe(0);
     expect(statSync(join(run.packet, 'iterations', 'iteration-002.out')).size).toBe(0);
+  });
+});
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Dispatch Iteration Single Vibe
+// ───────────────────────────────────────────────────────────────────
+//
+// A single Vibe iteration runs through the fan-out builder from the artifact folder. Its
+// export record, not its exit code, decides success, and its home never outlives the run.
+
+describe.skipIf(detectFromAncestry('cli-mistral-vibe'))('dispatch-iteration single cli-mistral-vibe', () => {
+  const tempDirs: string[] = [];
+
+  afterEach(() => {
+    for (const dir of tempDirs.splice(0)) {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  type VibeRun = {
+    root: string;
+    packet: string;
+    status: number | null;
+    stderr: string;
+    seen: {
+      argv: string[];
+      cwd: string;
+      prompt: string;
+      homeHadHooks: boolean;
+      env: Record<string, string | null>;
+    } | null;
+  };
+
+  // The shim answers the version probe, records what the real run saw and writes the
+  // export record with the outcome the test asks for. The fixture repository carries no
+  // .vibe folder, so the home must come from the runtime's own checkout.
+  function dispatchVibe(outcome: string, flags: string[] = ['--spec-folder', 'packet']): VibeRun {
+    const root = mkdtempSync(join(tmpdir(), 'dispatch-vibe-'));
+    tempDirs.push(root);
+    const repo = join(root, 'repo');
+    const binDir = join(root, 'bin');
+    const packet = join(repo, 'packet');
+    mkdirSync(binDir);
+    mkdirSync(join(repo, '.skilled', 'agents'), { recursive: true });
+    mkdirSync(packet);
+    writeFileSync(join(repo, '.skilled', 'agents', 'deep-research.md'), 'persona\n', 'utf8');
+    writeFileSync(join(root, 'prompt.md'), 'fixture prompt\n', 'utf8');
+    writeFileSync(join(root, 'state.jsonl'), '', 'utf8');
+    spawnSync('git', ['init', '-q', repo], { encoding: 'utf8' });
+    const seenPath = join(root, 'seen.json');
+    const shimPath = join(binDir, 'vibe');
+    writeFileSync(
+      shimPath,
+      '#!/usr/bin/env node\n'
+        + "const fs = require('node:fs');\n"
+        + "const path = require('node:path');\n"
+        + 'const argv = process.argv.slice(2);\n'
+        + "if (argv[0] === '--version') { process.stdout.write('vibe 3.2.1\\n'); process.exit(0); }\n"
+        + "const flag = (name) => argv[argv.indexOf(name) + 1];\n"
+        + "const env = {};\n"
+        + "for (const key of ['VIBE_HOME', 'VIBE_SPEC_FOLDER', 'AI_SESSION_CHILD', 'SYSTEM_SPEC_GATE_DISABLED', 'SPECKIT_DIST_AUTO_REBUILD']) env[key] = process.env[key] ?? null;\n"
+        + `fs.writeFileSync(${JSON.stringify(seenPath)}, JSON.stringify({ argv, cwd: process.cwd(), env,\n`
+        + "  prompt: fs.readFileSync(flag('--prompt-file'), 'utf8'),\n"
+        + "  homeHadHooks: fs.existsSync(path.join(process.env.VIBE_HOME || '', 'hooks.toml')) }));\n"
+        // Vibe unpacks plugin packages into its home as read-only folders.
+        + "const pkg = path.join(process.env.VIBE_HOME, 'logs', 'session', 'plugins', 'packages', 'd3');\n"
+        + "fs.mkdirSync(path.join(pkg, 'skills'), { recursive: true });\n"
+        + "fs.writeFileSync(path.join(pkg, 'skills', 'SKILL.md'), 'x');\n"
+        + "fs.chmodSync(path.join(pkg, 'skills'), 0o500);\n"
+        + "fs.chmodSync(pkg, 0o500);\n"
+        // The compaction hook keeps its watermark under the session's working folder.
+        + "fs.mkdirSync(path.join('.skilled', 'skills', '.state', 'vibe-compaction'), { recursive: true });\n"
+        + "fs.writeFileSync(path.join('.skilled', 'skills', '.state', 'vibe-compaction', 'a.size'), '1');\n"
+        + "fs.mkdirSync(flag('--output-dir'), { recursive: true });\n"
+        + `fs.writeFileSync(path.join(flag('--output-dir'), 'export.json'), JSON.stringify(${outcome}));\n`
+        + 'process.exit(0);\n',
+      'utf8',
+    );
+    chmodSync(shimPath, 0o755);
+    const result = spawnSync(process.execPath, [
+      SCRIPT,
+      '--executor', 'cli-mistral-vibe',
+      '--loop-type', 'research',
+      '--repo-root', repo,
+      '--prompt-file', join(root, 'prompt.md'),
+      '--state-log', join(root, 'state.jsonl'),
+      '--packet-dir', packet,
+      '--artifact-dir', packet,
+      '--iteration', '4',
+      '--generation', '1',
+      '--session-id', 's',
+      '--model', 'deepseek-flash',
+      '--reasoning-effort', 'null',
+      '--service-tier', 'null',
+      '--sandbox-mode', 'null',
+      '--timeout-seconds', '60',
+      ...flags,
+    ], {
+      cwd: repo,
+      encoding: 'utf8',
+      timeout: 60_000,
+      env: { PATH: `${binDir}:${process.env.PATH}`, HOME: root, TMPDIR: process.env.TMPDIR },
+    });
+    return {
+      root,
+      packet,
+      status: result.status,
+      stderr: result.stderr ?? '',
+      seen: existsSync(seenPath) ? JSON.parse(readFileSync(seenPath, 'utf8')) : null,
+    };
+  }
+
+  function leftoverRunEntries(packet: string): string[] {
+    return ['vibe-home', 'vibe-output', 'vibe-prompt.txt', '.skilled'].filter((entry) => existsSync(join(packet, entry)));
+  }
+
+  it('runs a finished iteration from the artifact folder with a rendered home, then removes it', () => {
+    const run = dispatchVibe("{ exit_code: 0, outcome: 'finished' }");
+
+    expect(run.status, run.stderr).toBe(0);
+    expect(run.seen).not.toBeNull();
+    const seen = run.seen!;
+    expect(seen.cwd).toBe(realpathSync(run.packet));
+    expect(seen.argv[seen.argv.indexOf('--model') + 1]).toBe('deepseek-flash');
+    expect(seen.homeHadHooks).toBe(true);
+    expect(seen.prompt.startsWith(`REPOSITORY ROOT: ${join(run.root, 'repo')}.`)).toBe(true);
+    expect(seen.prompt).toContain('GATE 3 IS PRE-RESOLVED');
+    expect(seen.env).toMatchObject({
+      VIBE_SPEC_FOLDER: run.packet,
+      AI_SESSION_CHILD: '1',
+      SYSTEM_SPEC_GATE_DISABLED: '1',
+      SPECKIT_DIST_AUTO_REBUILD: '0',
+    });
+    expect(seen.env.VIBE_HOME).toBe(join(realpathSync(run.packet), 'vibe-home'));
+    expect(readFileSync(join(run.root, 'state.jsonl'), 'utf8')).not.toContain('dispatch_failure');
+    expect(leftoverRunEntries(run.packet)).toEqual([]);
+  });
+
+  it('records a clean exit whose export is not finished as a dispatch failure', () => {
+    const run = dispatchVibe("{ exit_code: 1, outcome: 'interrupted' }");
+
+    expect(run.status, run.stderr).toBe(0);
+    const state = readFileSync(join(run.root, 'state.jsonl'), 'utf8');
+    expect(state).toContain('dispatch_failure');
+    expect(state).toContain('outcome interrupted');
+    expect(leftoverRunEntries(run.packet)).toEqual([]);
+  });
+
+  it('requires --spec-folder before any child starts', () => {
+    const run = dispatchVibe("{ exit_code: 0, outcome: 'finished' }", []);
+
+    expect(run.status).toBe(64);
+    expect(run.stderr).toContain("missing required flag '--spec-folder'");
+    expect(run.seen).toBeNull();
   });
 });
