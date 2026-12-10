@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/005-bots-refinement-research/008-docs-and-router",
+  "spec_folder": "system-skilled-bots/005-bots-refinement-research/008-docs-and-router",
+  "parent_id": "system-skilled-bots/005-bots-refinement-research",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "docs and router",
+      "phase 8 docs and router",
+      "bots quarantine resend paragraph",
+      "bots router run history phrases",
+      "docs and router plan",
+      "docs and router tasks",
+      "docs and router implementation summary"
+    ],
+    "key_topics": [
+      "docs",
+      "router",
+      "phase",
+      "bots",
+      "quarantine",
+      "resend",
+      "paragraph",
+      "run",
+      "history",
+      "phrases",
+      "plan",
+      "tasks"
+    ],
+    "importance_tier": "normal",
+    "status": "planned",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+      ".skilled/skills/system-skilled-bots/ROUTER.md",
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+      ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md",
+      ".skilled/commands/bots/assets/bots-schedule-auto.yaml",
+      ".skilled/commands/doctor/skill-advisor.md",
+      "specs/system-skilled-bots/005-bots-refinement-research/008-docs-and-router/spec.md",
+      ".skilled/skills/system-skilled-bots/hub-router.json",
+      ".skilled/bin/bots.cjs",
+      ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+      "specs/system-skilled-bots/005-bots-refinement-research/008-docs-and-router/implementation-summary.md",
+      "specs/system-skilled-bots/005-bots-refinement-research/research/combined-synthesis.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/005-bots-refinement-research/008-docs-and-router/spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/005-bots-refinement-research/008-docs-and-router/implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "USER-GUIDE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+        "source": "derived"
+      },
+      {
+        "name": "ROUTER.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ROUTER.md",
+        "source": "derived"
+      },
+      {
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots-schedule-auto.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/bots/assets/bots-schedule-auto.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "skill-advisor.md",
+        "kind": "doc",
+        "path": ".skilled/commands/doctor/skill-advisor.md",
+        "source": "derived"
+      },
+      {
+        "name": "hub-router.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-skilled-bots/hub-router.json",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "request-queue.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+        "source": "derived"
+      },
+      {
+        "name": "combined-synthesis.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/005-bots-refinement-research/research/combined-synthesis.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Three",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The bots docs leave two gaps",
+    "created_at": "2026-12-10T10:54:00Z",
+    "last_save_at": "2026-12-10T12:12:41.258Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:93bdc6072ab2ce7f9a04dad575ce929048e593e85b1118d0ca56c1fa33bc1a1b",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "67b051c388e2c6ef3df694e168cc15e66c26e618a8fc38a9a7eaa08b94abf13f",
+      "plan.md": "6e87b6328b9617958de8ce372f82e8b2aed8a42e5cdb675ffe24e112f07d87b4",
+      "tasks.md": "137d99202162534ae7bb14eae333042542c95023839b6792a1f65cc3be919191",
+      "implementation-summary.md": "9aab828f5819608818ae1fd3b2e28726ffa16be41c8cf7f82d8496ab5a9529dd"
+    },
+    "last_active_at": null
+  }
+}

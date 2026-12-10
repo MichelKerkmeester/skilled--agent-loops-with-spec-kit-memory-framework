@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/005-bots-refinement-research/005-command-assets-drift-test",
+  "spec_folder": "system-skilled-bots/005-bots-refinement-research/005-command-assets-drift-test",
+  "parent_id": "system-skilled-bots/005-bots-refinement-research",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "command assets drift test",
+      "phase 5 command assets drift test",
+      "VERB_SPECS comparator",
+      "bots run assets drift",
+      "command assets drift test plan",
+      "command assets drift test tasks",
+      "command assets drift test implementation summary"
+    ],
+    "key_topics": [
+      "command",
+      "assets",
+      "drift",
+      "test",
+      "phase",
+      "comparator",
+      "bots",
+      "run",
+      "plan",
+      "tasks",
+      "implementation",
+      "summary"
+    ],
+    "importance_tier": "normal",
+    "status": "planned",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "runtime/tests/README.md",
+      ".skilled/commands/bots/assets/bots-run-auto.yaml",
+      ".skilled/commands/bots/assets/bots-run-confirm.yaml",
+      ".skilled/commands/bots/assets/bots-run-presentation.txt",
+      ".skilled/commands/bots/assets/bots-schedule-presentation.txt",
+      ".skilled/commands/bots/assets/bots-status-presentation.txt",
+      ".skilled/commands/bots/assets/bots-create-auto.yaml",
+      ".skilled/commands/bots/assets/bots-create-confirm.yaml",
+      ".skilled/commands/bots/run.md",
+      ".skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md",
+      ".skilled/skills/system-skilled-bots/skilled-bot-execution/SKILL.md",
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+      ".skilled/bin/bots.cjs",
+      ".skilled/skills/system-skilled-bots/runtime/tests/README.md",
+      "specs/system-skilled-bots/005-bots-refinement-research/research/combined-synthesis.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "runtime/tests/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots-run-auto.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/bots/assets/bots-run-auto.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "bots-run-confirm.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/bots/assets/bots-run-confirm.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "bots-run-presentation.txt",
+        "kind": "file",
+        "path": ".skilled/commands/bots/assets/bots-run-presentation.txt",
+        "source": "derived"
+      },
+      {
+        "name": "bots-schedule-presentation.txt",
+        "kind": "file",
+        "path": ".skilled/commands/bots/assets/bots-schedule-presentation.txt",
+        "source": "derived"
+      },
+      {
+        "name": "bots-status-presentation.txt",
+        "kind": "file",
+        "path": ".skilled/commands/bots/assets/bots-status-presentation.txt",
+        "source": "derived"
+      },
+      {
+        "name": "bots-create-auto.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/bots/assets/bots-create-auto.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "bots-create-confirm.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/bots/assets/bots-create-confirm.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "run.md",
+        "kind": "doc",
+        "path": ".skilled/commands/bots/run.md",
+        "source": "derived"
+      },
+      {
+        "name": "run-queue-and-answer.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/skilled-bot-execution/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "combined-synthesis.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/005-bots-refinement-research/research/combined-synthesis.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The `/bots:run`, `/bots:create` and `/bots:schedule` assets copy the CLI grammar and its outcomes by hand",
+    "created_at": "2026-12-10T10:53:58Z",
+    "last_save_at": "2026-12-10T12:08:36.073Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:9482b3928c1713888b4125e9151625ee31a424154523f06bb295a1eef5f03bda",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "fea4a0cff5a89cfc9a9a10700a0e38008a7a597ff927f0c274ad3bbd5f949015",
+      "plan.md": "9fb93e50cd05392117678207ab10a15295d89ef1ef1780a53a16c7bc8b0d67c4",
+      "tasks.md": "9d19a628f9e17242554ba6699b8bd632205b0d76b646ec39a4c49ff00c7c1580",
+      "implementation-summary.md": "3faff325226621c22da3e5bea16c04971df9300f282a45262ba3d975813313aa"
+    },
+    "last_active_at": null
+  }
+}

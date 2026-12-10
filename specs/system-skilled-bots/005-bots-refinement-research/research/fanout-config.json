@@ -1,0 +1,5 @@
+{"executors":[
+{"kind":"cli-codex","model":"gpt-6-luna","reasoningEffort":"max","serviceTier":"fast","iterations":12,"label":"a-runtime-luna","count":1},
+{"kind":"cli-opencode","model":"opencode-go/deepseek-v4.1-flash","reasoningEffort":"max","iterations":9,"label":"b-commands-opencode","count":1},
+{"kind":"cli-mistral-vibe","model":"deepseek-flash","iterations":9,"label":"c-screen-vibe","count":1}
+],"concurrency":3}

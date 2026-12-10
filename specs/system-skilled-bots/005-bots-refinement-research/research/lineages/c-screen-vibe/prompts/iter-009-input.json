@@ -1,0 +1,37 @@
+{
+  "iteration": 9,
+  "status": "complete",
+  "findingsCount": 4,
+  "newInfoRatio": 0.75,
+  "noveltyJustification": "Two findings are fully new (Esc drops a typed answer, and the close test pins only the sending phase), one is partially new (the decision-record cross-check confirms iteration 7's notice finding rather than repeating it), and one is partially new (the shared Inbox landing is documented design, which demotes iteration 7's second finding).",
+  "keyQuestions": ["After a chat turn parks, which screen-side key reaches the answer flow and does the drawn notice name it?"],
+  "answeredQuestions": ["After a chat turn parks, which screen-side key reaches the answer flow and does the drawn notice name it?"],
+  "ruledOut": [
+    "a screen-side gap in the answer routing itself (the key is bound and the prompt opens)",
+    "reopening 001 ADR-001's answer-by-CLI design"
+  ],
+  "focusTrack": "chat-outcomes",
+  "edgeCase": "none",
+  "toolsUsed": ["Read", "Grep", "Bash"],
+  "sourcesQueried": [
+    "specs/system-skilled-bots/005-bots-refinement-research/research/lineages/c-screen-vibe/steer.md",
+    ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/overlay.rs:40-95",
+    ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/overlay.rs:979-1015",
+    ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/lists.rs:312-341",
+    ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:1029",
+    ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/mod.rs:311",
+    ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/keys/mod.rs:243",
+    "specs/system-skilled-bots/001-headless-bots-first-build/decision-record.md:72-75",
+    "specs/system-skilled-bots/003-openbot-parity-build/decision-record.md",
+    "specs/system-skilled-bots/004-continuous-improvement/decision-record.md",
+    "specs/system-skilled-bots/004-continuous-improvement/003-open-items-closeout/decision-record.md",
+    "specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/decision-record.md:44-58"
+  ],
+  "findings": [
+    {"type":"finding","id":"f-iter009-001","severity":"P2","label":"Esc on a typed answer throws it away: the overlay close action clears the buffer, the only draft retention happens when the next-waiting walk carries text to another item, and the restore path the walk uses already exists, so the smallest change is to record the buffer on close as the walk does.","iteration":9,"sources":[".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/overlay.rs:82-87",".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/lists.rs:333-341",".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/overlay.rs:57-63"]},
+    {"type":"finding","id":"f-iter009-002","severity":"P3","label":"No test closes the answer overlay while it holds typed text: the only close test types, sends, then closes, so the Esc loss is unpinned.","iteration":9,"sources":[".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/overlay.rs:979-1015"]},
+    {"type":"finding","id":"f-iter009-003","severity":"P3","label":"Nothing in the 001, 003, 004 or chat-ux-redesign decision records rules on the parked notice naming a screen key, and the bots answer sentence the screen copies is 001 ADR-001's own design, so iteration 7's notice finding stands and the fix belongs screen-side.","iteration":9,"sources":["specs/system-skilled-bots/001-headless-bots-first-build/decision-record.md:72-75","specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/decision-record.md:44-58"]},
+    {"type":"finding","id":"f-iter009-004","severity":"P3","label":"The answer flow is one landing on the Inbox tab by design: Alt+N routes through open_next_waiting to open_waiting, documented as the landing the next-waiting key and the menu answer entries share, so iteration 7's off-the-conversation cost is intended design rather than a defect.","iteration":9,"sources":[".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/lists.rs:312-333",".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:1029"]}
+  ],
+  "proposals": []
+}

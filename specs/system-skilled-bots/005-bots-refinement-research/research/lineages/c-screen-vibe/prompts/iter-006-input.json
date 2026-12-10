@@ -1,0 +1,29 @@
+{
+  "iteration": 6,
+  "status": "complete",
+  "findingsCount": 2,
+  "newInfoRatio": 1.0,
+  "noveltyJustification": "Both findings are new: no earlier iteration read the notice-row predicate, and the fact that the screen's reducer tests drive only codes 0 and 1 was not recorded.",
+  "keyQuestions": ["Does each drain outcome reach exactly one drawn screen state, and which of those states does a test pin?"],
+  "answeredQuestions": [],
+  "ruledOut": ["a duplicate-turn risk from the resend key on a parked notice", "an untested failed-turn row"],
+  "focusTrack": "chat-outcomes",
+  "edgeCase": "none",
+  "toolsUsed": ["Read", "Grep", "Bash"],
+  "sourcesQueried": [
+    "specs/system-skilled-bots/005-bots-refinement-research/research/lineages/c-screen-vibe/steer.md",
+    ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:860-1060",
+    ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:1680-2050",
+    ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/status.rs:120-135",
+    ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/chat.rs:485-500",
+    ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:150-200",
+    ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:800-815",
+    ".skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/chat.rs:955-1040",
+    ".skilled/skills/system-skilled-bots/runtime/tests/cli-chat.vitest.ts:220-232"
+  ],
+  "findings": [
+    {"type":"finding","id":"f-iter006-001","severity":"P2","label":"A parked turn is drawn through the failure-notice path with the resend key: every chat warning except exit code 6 is Source::ChatSend, that branch attaches NoticeKey::Resend, and a parked send leaves an empty draft so the key reads Enter type and sends nothing.","iteration":6,"sources":[".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:989-999",".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/status.rs:123-131",".skilled/skills/system-skilled-bots/runtime/bots-tui/src/layout/chat.rs:176-185",".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs:809",".skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/chat.rs:493-494"]},
+    {"type":"finding","id":"f-iter006-002","severity":"P2","label":"The screen's reducer tests drive exit codes 0 and 1 only, so the drawn states for the waiting and parked outcomes are unpinned while the CLI suite pins the parked exit code and sentence.","iteration":6,"sources":[".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:1714-1720",".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:1836-1842",".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:1982-1988",".skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs:2032-2038",".skilled/skills/system-skilled-bots/runtime/tests/cli-chat.vitest.ts:225-231"]}
+  ],
+  "proposals": []
+}

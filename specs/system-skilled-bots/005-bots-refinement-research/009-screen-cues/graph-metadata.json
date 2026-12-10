@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/005-bots-refinement-research/009-screen-cues",
+  "spec_folder": "system-skilled-bots/005-bots-refinement-research/009-screen-cues",
+  "parent_id": "system-skilled-bots/005-bots-refinement-research",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "screen cues",
+      "phase 9 screen cues",
+      "one waiting count",
+      "pgup while typing",
+      "alt t on inbox",
+      "screen cues plan",
+      "one waiting count plan",
+      "screen cues tasks",
+      "screen cues implementation summary"
+    ],
+    "key_topics": [
+      "screen",
+      "cues",
+      "phase",
+      "one",
+      "waiting",
+      "count",
+      "pgup",
+      "while",
+      "typing",
+      "alt",
+      "inbox",
+      "plan"
+    ],
+    "importance_tier": "normal",
+    "status": "planned",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "specs/system-skilled-bots/005-bots-refinement-research/009-screen-cues/spec.md",
+      "specs/system-skilled-bots/005-bots-refinement-research/009-screen-cues/plan.md",
+      "specs/system-skilled-bots/005-bots-refinement-research/009-screen-cues/tasks.md",
+      "specs/system-skilled-bots/005-bots-refinement-research/009-screen-cues/implementation-summary.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/005-bots-refinement-research/009-screen-cues/spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/005-bots-refinement-research/009-screen-cues/plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/005-bots-refinement-research/009-screen-cues/tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/005-bots-refinement-research/009-screen-cues/implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "One Inbox",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Build",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Other",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Chat Typing",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation Paths",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Inbox Alt",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Main Alt",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "the",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Spec Folder",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Three screen cues disagree with what the user can do",
+    "created_at": "2026-12-10T10:54:01Z",
+    "last_save_at": "2026-12-10T12:10:02.884Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:816a4c70796df4887b3c01c83e0dc5481d2d0d805ed43ba9f114f4cc5a386abc",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "733942fbf45acf0afe2841064a3c6a73527dd2f48cc249ba4496ed8b77ac3228",
+      "plan.md": "9c91fe427ac090a0247ea641ea98749a3a2889291b2b6fc51d7e5423e79e2cc8",
+      "tasks.md": "55eb2481f84c2d99c153eca8df9523a34804930a0344f41f04ffea06239e617e",
+      "implementation-summary.md": "dfee7c064cc885b30ab13990c5166c9cf7e3afe6578f8d3dce0d90771af98d53"
+    },
+    "last_active_at": null
+  }
+}

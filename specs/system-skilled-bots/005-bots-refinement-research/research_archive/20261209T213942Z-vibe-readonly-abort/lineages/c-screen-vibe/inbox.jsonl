@@ -1,0 +1,2 @@
+{"id":"F-1-003","text":"Which chat-turn outcomes and screen-CLI contract cases (version skew, failed reads, daily tasks) does the Rust screen show wrongly, not at all, or force to the shell? Covers plan Q4, Q11 and Q12.","source":"frontier","origin":"frontier","injectedAtIteration":0}
+{"id":"F-1-006","text":"Do module boundaries still hold: is the CLI thin, have the four channel transports drifted, and which deep-loop imports could break bots with no failing bots test? Covers plan Q5, Q13 and Q14.","source":"frontier","origin":"frontier","injectedAtIteration":0}

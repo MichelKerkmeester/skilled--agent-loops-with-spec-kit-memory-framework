@@ -1,0 +1,19 @@
+The lineage is complete: nine iterations, nine state records, and a synthesis record carrying `maxIterationsReached`.
+
+What it found, strongest first:
+
+1. Esc on a typed answer throws the text away (`update/overlay.rs:82-87`), while the restore path for drafts already exists.
+2. `retry` and `lost-claim` drain outcomes exit 1, so the screen draws a queued or lost send as a failure and restores a draft that can be sent twice.
+3. A quarantined send prints its reason without the `bots:` line, so the screen drops the reason it needs.
+4. The parked notice names `bots answer` and offers an inert resend key, while `Alt+N`, the key that works, is drawn only on the help line. The decision records are silent on that notice and the shared Inbox landing is documented design, so the smallest change is the notice text alone.
+5. The payload version gate refuses only newer-than-build, so a newer screen fails later with a worse message.
+6. Reads get no second attempt inside a single 10 s bound that must also cover node and tsx start-up.
+7. Three P3 gaps: the progress line is a two-copy protocol with no shared fixture, the send outcome map exists twice untested, and no test layer draws a real non-1 outcome because every pty shim hard-codes its scenario to success.
+
+No defect was found in transport retry, dedupe or failed-send classification, and the skew handshake does exist. The registry holds 25 findings with 0 open questions, the dashboard reads COMPLETE, and the full synthesis with the five-part bar for every recommendation is in `research.md`.
+
+One boundary breach to report: the optional resource-map flag made the reducer write `specs/system-skilled-bots/005-bots-refinement-research/research/resource-map.md`, which is outside the lineage. I left it rather than delete it, since a delete would be a second write outside the surface and the file is the reducer's own packet artifact.
+
+Your call: whether that packet-level `resource-map.md` stays, since the merge regenerates it anyway and no lineage evidence depends on it.
+
+FANOUT_LINEAGE_COMPLETE:c-screen-vibe

@@ -1,0 +1,1 @@
+Broadening pass: the /bots:run chat and remember input forms against the CLI's documented forms, and whether a read or maintenance request can be executed as a send or an append

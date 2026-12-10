@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/005-bots-refinement-research",
+  "spec_folder": "system-skilled-bots/005-bots-refinement-research",
+  "parent_id": null,
+  "children_ids": [
+    "system-skilled-bots/005-bots-refinement-research/001-opus-followup",
+    "system-skilled-bots/005-bots-refinement-research/002-tui-ux-followup",
+    "system-skilled-bots/005-bots-refinement-research/003-chat-exit",
+    "system-skilled-bots/005-bots-refinement-research/004-notices-status-retention",
+    "system-skilled-bots/005-bots-refinement-research/005-command-assets-drift-test",
+    "system-skilled-bots/005-bots-refinement-research/006-answer-send-safety",
+    "system-skilled-bots/005-bots-refinement-research/007-commit-hook-trace",
+    "system-skilled-bots/005-bots-refinement-research/008-docs-and-router",
+    "system-skilled-bots/005-bots-refinement-research/009-screen-cues",
+    "system-skilled-bots/005-bots-refinement-research/010-terminal-polish"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "bots refinement research",
+      "skilled bots refinement research",
+      "bots overengineering research",
+      "bots refinement research plan",
+      "bots refinement research tasks",
+      "005-bots-refinement-research operator decisions",
+      "bots refinement research implementation summary"
+    ],
+    "key_topics": [
+      "bots",
+      "refinement",
+      "research",
+      "skilled",
+      "overengineering",
+      "plan",
+      "tasks",
+      "005-bots-refinement-research",
+      "operator",
+      "decisions",
+      "implementation",
+      "summary"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "research/research.md",
+      "scratch/research-plan.md",
+      "specs/system-skilled-bots/005-bots-refinement-research/scratch/research-plan.md",
+      "research/combined-synthesis.md",
+      "specs/system-skilled-bots/001-headless-bots-first-build/decision-record.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/decision-record.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "research-plan.md",
+        "kind": "doc",
+        "path": "scratch/research-plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "combined-synthesis.md",
+        "kind": "doc",
+        "path": "research/combined-synthesis.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Progress",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Research Findings",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Measured Behavior",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview This",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Fan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "a Fable",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The `system-skilled-bots` skill grew through a nine-phase first build, an OpenBot parity build and six overnight fix cycles, and each of those reviewed its own units against its own plan",
+    "created_at": "2026-12-09T21:31:14Z",
+    "last_save_at": "2026-12-10T12:14:26.695Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:7f2ca84e7bf150ce98334ba41533209cc2cbc606adbc963fa63de31676e11920",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "95f6bb921abc5c63f5db38e82640c1e6affccc314f0b16f5444dedc46dc4c099",
+      "plan.md": "2201390e0bf8e16747eefdc686f577f6d651e2c5d2be411efd4c0cd2d077cb4f",
+      "tasks.md": "f75243341a0237d4f6805766db76ccb0271e87ff81618e499786e0aea04b4b89",
+      "decision-record.md": "eff1c23c1ce12a24fb540011701bc9a52b415d8b573b6b3ef161491f8ee73fd1",
+      "implementation-summary.md": "30ac68dd6ce134b42303294d37d7a0228b85fa31e3dd68b894ad816d9a948228",
+      "research/research.md": "3e8fca042c9dc17ac273ca1a537c62927b9c84955b75643e0f7ff03badc3076b"
+    },
+    "last_active_child_id": "system-skilled-bots/005-bots-refinement-research/002-tui-ux-followup",
+    "last_active_at": "2026-12-10T12:14:26.695Z"
+  }
+}

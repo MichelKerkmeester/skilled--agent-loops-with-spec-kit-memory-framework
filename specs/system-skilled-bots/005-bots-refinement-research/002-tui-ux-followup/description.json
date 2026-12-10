@@ -1,0 +1,21 @@
+{
+  "level": "1",
+  "specFolder": "system-skilled-bots/005-bots-refinement-research/002-tui-ux-followup",
+  "description": "Phase 2: tui-ux-followup",
+  "keywords": [
+    "phase",
+    "tui-ux-followup"
+  ],
+  "lastUpdated": "2026-12-10T09:40:06.503Z",
+  "specId": "002",
+  "folderSlug": "tui-ux-followup",
+  "parentChain": [
+    "system-skilled-bots",
+    "005-bots-refinement-research"
+  ],
+  "memorySequence": 2,
+  "memoryNameHistory": [
+    "10-12-26_07-27__deep-research-on-the-bots-terminal-app-finished.md",
+    "10-12-26_10-40__extended-the-30-iteration-bots-refinement.md"
+  ]
+}
