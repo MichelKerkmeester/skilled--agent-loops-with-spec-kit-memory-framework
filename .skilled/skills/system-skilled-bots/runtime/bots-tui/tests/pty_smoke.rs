@@ -824,6 +824,8 @@ fn spawn_screen_env(
     command.args(extra);
     command.env_remove("TERM_PROGRAM");
     command.env_remove("TMUX");
+    // A runner's own TERM decides mouse capture, so pin it; a case may still override it.
+    command.env("TERM", "xterm-256color");
     // Skips the start-up background query, so no test waits out its window.
     command.env("BOTS_NO_BG_QUERY", "1");
     command.envs(envs.iter().copied());
@@ -1671,6 +1673,7 @@ fn start_held_screen(dir: &Path, stderr_on_terminal: bool, own_session: bool) ->
     let mut command = Command::new(env!("CARGO_BIN_EXE_bots-ui"));
     command.arg("--repo").arg(&repo);
     command.arg("--skilled-tree").arg(&tree);
+    command.env("TERM", "xterm-256color");
     // Skips the start-up background query, so no test waits out its window.
     command.env("BOTS_NO_BG_QUERY", "1");
     command.stdin(slave_stdio(slave));
