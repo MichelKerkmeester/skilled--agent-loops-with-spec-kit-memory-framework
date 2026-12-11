@@ -1,5 +1,5 @@
 {
-  "manifestHash": "02637bf41b8c680fe8137f7ec74c86beaebf4ceca8b42b5c1b441eed7e540cf5",
+  "manifestHash": "26580b03cb0b47fe7422a4d41f4a0f1f4816ffa2ef53b3c669a49cb052aad574",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -2830,6 +2830,9 @@
     ],
     "010 mixed track sweep guard operator decisions": [
       "010-mixed-track-sweep-guard operator decisions"
+    ],
+    "010 openscale concurrency limit operator decisions": [
+      "010-openscale-concurrency-limit operator decisions"
     ],
     "010 p0 p1 p2 aggregate": [
       "010 P0 P1 P2 aggregate"

@@ -1,5 +1,5 @@
 {
-  "corpusHash": "14833cfb6c0280be4ffd790473a13d478038efd651d1fddf196e5429613c64e5",
+  "corpusHash": "330067461d7631f18589a088e2151d5ab2f2db4283b42a78a2994ccb8f3ad250",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -20,7 +20,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 30616,
+  "includedPathCount": 30617,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -16497,6 +16497,7 @@
     "specs/system-cli-orchestration/model-rosters/009-openscale-deepseek-provider/plan.md",
     "specs/system-cli-orchestration/model-rosters/009-openscale-deepseek-provider/spec.md",
     "specs/system-cli-orchestration/model-rosters/009-openscale-deepseek-provider/tasks.md",
+    "specs/system-cli-orchestration/model-rosters/010-openscale-concurrency-limit/decision-record.md",
     "specs/system-cli-orchestration/model-rosters/010-openscale-concurrency-limit/implementation-summary.md",
     "specs/system-cli-orchestration/model-rosters/010-openscale-concurrency-limit/plan.md",
     "specs/system-cli-orchestration/model-rosters/010-openscale-concurrency-limit/spec.md",
@@ -30640,7 +30641,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "02637bf41b8c680fe8137f7ec74c86beaebf4ceca8b42b5c1b441eed7e540cf5",
+  "manifestHash": "26580b03cb0b47fe7422a4d41f4a0f1f4816ffa2ef53b3c669a49cb052aad574",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
