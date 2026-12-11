@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots schedule install"
   - "install a bot schedule"
   - "/bots:schedule"
-version: 1.0.14.0
+version: 1.0.15.0
 ---
 
 # launchd installer (bots schedule install)
@@ -46,6 +46,8 @@ A definition cannot grant itself full access. `bots schedule install <id> --full
 An install approves the exact `BOT.md` bytes its preflight vetted and the current `bots/config.json`. `bots enable` approves the files as they are now, and for a bot with no installed schedule it only writes that approval and lifts the disable switch, so the bot's queued requests may run.
 
 ### Install Records And Uninstall
+
+Before any job is installed, an absolute `SKILLED_BOTS_STATE_ROOT` from the shell is kept as the state root, so the verbs, the install record and the installed job all use the root the shell named.
 
 Each install writes a record under the user-level state root naming what the job runs, the real path it resolved to, the kind of `.skilled` tree and a vendored tree's pin. It also pins the bot's executor: the absolute path a plain `/bin/sh` resolves for the executor binary in the installing shell, or null when none resolves. launchd starts a job with a bare PATH, so a scheduled fire runs with the pinned executor's folder and the interpreter's folder put first on its PATH, as long as the definition still names that kind. The drain job's record pins every executor the shell resolves, and a scheduled drain pass puts all their folders first on the PATH its runs get, so a bot that is only enabled still finds its executor. The job file itself carries no PATH. A read-only check compares each record with the tree as it is now and names a reinstall reason such as a missing or retargeted runner, a pinned executor that is gone, a changed kind or pin and a changed identity or state root. A listener job's record sits under the key `listen.<channel>`, which no bot id can take, and it names the agent `listen` with a null executor and a null schedule, because a listener runs no bot definition. An event intake job's record sits under the key `intake.<provider>` and names the agent `intake` with the same nulls. A service job's record sits under `daemon.<channel>` or `tunnel.<channel>` and names the agent `daemon` or `tunnel` with the same nulls, and a tunnel record also carries the tunnel kind it ran. `bots schedule uninstall` removes a schedule and sweeps this identity's orphaned jobs, `bots schedule uninstall listen:<channel>` removes that one listener job, the same verb on `intake:<provider>` removes that intake job, and the same verb on `daemon:signal` or `tunnel:whatsapp` removes that service job.
 

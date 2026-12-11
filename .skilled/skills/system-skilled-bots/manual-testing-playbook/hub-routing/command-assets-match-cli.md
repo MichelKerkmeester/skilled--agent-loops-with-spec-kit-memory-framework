@@ -1,7 +1,7 @@
 ---
 title: "BOT-198 -- The bots command assets match the CLI"
 description: "This scenario runs the command asset suite and checks that every workflow command parses, owned options are covered and drift mutations fail."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-198 -- The bots command assets match the CLI
@@ -51,6 +51,7 @@ REPO_ROOT="$(git rev-parse --show-toplevel)"
 W="$(d="$(mktemp -d)" && cd "$d" && pwd -P)"
 mkdir -p "$W/state"
 rg -n 'skilled-tree|skilled_tree' "$REPO_ROOT/.skilled/commands/bots/run.md" "$REPO_ROOT/.skilled/commands/bots/schedule.md" "$REPO_ROOT/.skilled/commands/bots/assets/bots-run-auto.yaml" "$REPO_ROOT/.skilled/commands/bots/assets/bots-run-confirm.yaml" "$REPO_ROOT/.skilled/commands/bots/assets/bots-schedule-auto.yaml" "$REPO_ROOT/.skilled/commands/bots/assets/bots-schedule-confirm.yaml"; echo "asset-read exit=$?"
+rg -c '^STATUS=CANCELLED' "$REPO_ROOT"/.skilled/commands/bots/assets/bots-*-presentation.txt; echo "cancelled-read exit=$?"
 cd "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime"
 set +e
 SKILLED_BOTS_STATE_ROOT="$W/state" pnpm exec vitest run tests/command-assets.vitest.ts
@@ -65,6 +66,7 @@ rm -rf "$W"
 - The test `runs every command a route names through the CLI` passes.
 - The suite reports seven passing tests, including the mutations that drop `--scope` or a CLI verb owner.
 - The asset search prints the optional input declarations and the workflow command rows for both run modes and both schedule modes, with `--skilled-tree` only on the allowed commands; it prints `asset-read exit=0`.
+- The cancelled search prints a count of at least 1 for each of the four bots presentation files, so every `/bots` route has a result block for a cancel, and it prints `cancelled-read exit=0`.
 - The block prints `exit=0`.
 
 ### Evidence

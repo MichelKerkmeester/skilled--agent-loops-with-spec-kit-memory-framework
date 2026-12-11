@@ -6,7 +6,7 @@ trigger_phrases:
   - "system-skilled-bots routing"
   - "bots hub modes"
   - "bot request defer"
-version: 1.0.8.0
+version: 1.0.9.0
 ---
 
 # Four-mode hub routing
@@ -27,7 +27,7 @@ Create writes or edits a definition from the template, or copies one from a reci
 
 Every signal but `~link chat` is anchored on the word bot or the bot-only term needs-you, because bare verbs like run, schedule and status also name unrelated work. A bot request that names no mode defers and asks which mode the reader means. A request that never names a bot, such as running tests or scheduling a meeting, routes elsewhere. Checking definitions as a doctor task goes to `/doctor:bots`.
 
-The `/bots` workflow assets are checked against the CLI parser exported by `parseArgs`. `command-assets.vitest.ts` verifies every command a route names, checks that owned CLI options appear in a step or have a current waiver and fails on deliberate drift mutations. It also checks that every CLI verb has a route owner or an explicit CLI-only record. `/bots:run` accepts `--skilled-tree <path>` and passes it only to `run` and `drain`; `/bots:schedule` accepts it and passes it only to `schedule install`. Each workflow passes the flag only when the operator supplies it.
+The `/bots` workflow assets are checked against the CLI parser exported by `parseArgs`. `command-assets.vitest.ts` verifies every command a route names, checks that owned CLI options appear in a step or have a current waiver and fails on deliberate drift mutations. It also checks that every CLI verb has a route owner or an explicit CLI-only record. `/bots:run` accepts `--skilled-tree <path>` and passes it only to `run` and `drain`; `/bots:schedule` accepts it and passes it only to `schedule install`. Each workflow passes the flag only when the operator supplies it. Each `/bots` presentation also carries a `STATUS=CANCELLED` result block, so a confirm route the operator cancels reports that, not a failure.
 
 ---
 

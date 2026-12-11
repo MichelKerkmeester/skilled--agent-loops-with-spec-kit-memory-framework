@@ -1,7 +1,7 @@
 ---
 title: "BOT-197 -- A quarantined resume can be queued again"
 description: "This scenario runs the focused answer test and confirms a quarantined resume is requeued once with the same request id."
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # BOT-197 -- A quarantined resume can be queued again
@@ -50,6 +50,9 @@ cd "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime"
 set +e
 SKILLED_BOTS_STATE_ROOT="$W/state" pnpm exec vitest run tests/answer.vitest.ts -t "answers again once the resume is quarantined and queues a fresh resume"
 TEST_EXIT=$?
+SKILLED_BOTS_STATE_ROOT="$W/state" pnpm exec vitest run tests/answer.vitest.ts -t "answers as a duplicate once the fresh resume has finished"
+FINISH_EXIT=$?
+echo "finish exit=$FINISH_EXIT"
 set -e
 echo "exit=$TEST_EXIT"
 rm -rf "$W"
@@ -58,6 +61,7 @@ rm -rf "$W"
 ### Expected
 
 - Vitest reports `answers again once the resume is quarantined and queues a fresh resume` as passed.
+- Vitest reports `answers as a duplicate once the fresh resume has finished` as passed: once the requeued resume finishes, the quarantine folder holds no copy of it, the inbox is empty and a later answer reads as a duplicate rather than dispatching it again. The block prints `finish exit=0`.
 - The test confirms the requeued id equals the original id, the inbox has one copy and quarantine still contains that id.
 - The block prints `exit=0`.
 

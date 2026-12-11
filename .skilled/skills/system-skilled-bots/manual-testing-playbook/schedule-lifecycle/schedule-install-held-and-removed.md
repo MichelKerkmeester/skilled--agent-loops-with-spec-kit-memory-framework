@@ -1,7 +1,7 @@
 ---
 title: "BOT-021 -- A schedule installs held disabled and uninstalls cleanly"
 description: "This scenario validates the launchd installer for `BOT-021`. It focuses on a first install landing a linted job file that is held disabled, showing in status, and being removed by uninstall."
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # BOT-021 -- A schedule installs held disabled and uninstalls cleanly
@@ -91,6 +91,8 @@ ls "$HOME/Library/LaunchAgents/$LABEL.plist" 2>&1
 [ -n "$LABEL" ] && [ ! -e "$HOME/Library/LaunchAgents/$LABEL.plist" ] && launchctl enable "gui/$(id -u)/$LABEL"
 [ -n "$LABEL" ] && launchctl print-disabled "gui/$(id -u)" | grep "$LABEL" | grep -c '=> disabled'
 unset -f sbots
+# The state-root pin holds before any job exists: run the focused installer test.
+( cd "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime" && SKILLED_BOTS_STATE_ROOT="$W/state" pnpm exec vitest run tests/installer.vitest.ts -t "resolves the pin, the root the install from the same shell resolves" ); echo "pin-test exit=$?"
 # Last. Remove the throwaway world.
 [ "$RECEIPTS_BEFORE" = no ] && rm -rf "$HOME/stub-receipts"
 rm -rf "$W" && unset -f pbots records
@@ -102,6 +104,7 @@ rm -rf "$W" && unset -f pbots records
 - The no-`.skilled` checkout prints `bots: runner-unresolved: $W/no-skilled/.skilled/bin/bots.cjs is missing; install Skilled in that checkout or link its .skilled folder, then run this again` and `exit=4`.
 - `schedule preview pb-missing` prints `bots: read failed: pb-missing BOT.md: definition-missing` and `exit=4`.
 - `plutil -lint` prints `OK`.
+- The focused pin test `resolves the pin, the root the install from the same shell resolves` in `runtime/tests/installer.vitest.ts` passes: before any job exists, an absolute `SKILLED_BOTS_STATE_ROOT` from the shell is the root the verbs use, the root the install writes to and the root the installed job carries.
 - `ProgramArguments` holds an absolute node path, the absolute `bots.cjs` path, `run`, `pb-weekday`, `--schedule-index`, `--repo` with the world's checkout and `--skilled-tree` with the world's own run tree.
 - The disabled list shows the label as disabled (`=> disabled` or `=> true`, depending on the macOS version).
 - Status prints a row for `pb-weekday` with `no run` and `exit=0`.
