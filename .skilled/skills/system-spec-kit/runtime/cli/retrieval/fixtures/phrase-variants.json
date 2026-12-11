@@ -1,5 +1,5 @@
 {
-  "manifestHash": "e3bab7f3b62ffc00c94345a9b7ce1a7a813d02e1ac764d35d92b78ec4007682c",
+  "manifestHash": "52f3b28fe627ca8be84ae03eec3fccce2de6323d5e422722ba959f3df972f985",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -26748,6 +26748,9 @@
     "cli opencode 2 0 3 0": [
       "cli-opencode 2.0.3.0"
     ],
+    "cli opencode 2 0 4 0": [
+      "cli-opencode 2.0.4.0"
+    ],
     "cli opencode authoring complete": [
       "cli-opencode authoring complete"
     ],
@@ -27027,6 +27030,9 @@
     "cli opencode v2 0 3 0": [
       "cli-opencode v2.0.3.0"
     ],
+    "cli opencode v2 0 4 0": [
+      "cli-opencode v2.0.4.0"
+    ],
     "cli opencode version detection": [
       "cli-opencode version detection"
     ],
@@ -27149,6 +27155,9 @@
     ],
     "cli pi 1 5 23 0": [
       "cli-pi 1.5.23.0"
+    ],
+    "cli pi 1 5 24 0": [
+      "cli-pi 1.5.24.0"
     ],
     "cli pi 1 5 3 0": [
       "cli-pi 1.5.3.0"
@@ -27372,6 +27381,9 @@
     ],
     "cli pi v1 5 23 0": [
       "cli-pi v1.5.23.0"
+    ],
+    "cli pi v1 5 24 0": [
+      "cli-pi v1.5.24.0"
     ],
     "cli pi v1 5 3 0": [
       "cli-pi v1.5.3.0"
@@ -84388,6 +84400,9 @@
     "opencode openscale default": [
       "opencode openscale default"
     ],
+    "opencode openscale slot lock": [
+      "opencode openscale slot lock"
+    ],
     "opencode overlay guard": [
       "opencode overlay guard"
     ],
@@ -84855,6 +84870,18 @@
     "openrouter session affinity fix": [
       "openrouter session affinity fix"
     ],
+    "openscale concurrency limit": [
+      "openscale concurrency limit"
+    ],
+    "openscale concurrency limit implementation summary": [
+      "openscale concurrency limit implementation summary"
+    ],
+    "openscale concurrency limit plan": [
+      "openscale concurrency limit plan"
+    ],
+    "openscale concurrency limit tasks": [
+      "openscale concurrency limit tasks"
+    ],
     "openscale deepseek provider": [
       "openscale deepseek provider"
     ],
@@ -84875,6 +84902,12 @@
     ],
     "openscale deepseek v4 1 flash provider for cli": [
       "openscale deepseek v4 1 flash provider for cli"
+    ],
+    "openscale slot lock": [
+      "openscale slot lock"
+    ],
+    "openscale two slot concurrency limit for cli pi": [
+      "openscale two slot concurrency limit for cli pi"
     ],
     "openscale unlimited plan pi opencode": [
       "openscale unlimited plan pi opencode"

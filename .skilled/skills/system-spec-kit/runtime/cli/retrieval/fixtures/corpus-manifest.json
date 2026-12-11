@@ -1,5 +1,5 @@
 {
-  "corpusHash": "5f0b4373f572807cd79a73a8494189b2bb4e90e0bf6908addfcffca8debddaac",
+  "corpusHash": "29716e3c9104ac5b124645ea78c8e0810849eec1b3a617a9849e19ff56c3efb0",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 31191,
+  "includedPathCount": 31197,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -1656,6 +1656,7 @@
     ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v2.0.1.0.md",
     ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v2.0.2.0.md",
     ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v2.0.3.0.md",
+    ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v2.0.4.0.md",
     ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/context-leaf-agent.md",
     ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/deep-research-agent-iterations.md",
     ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/deep-review-agent-audit.md",
@@ -1917,6 +1918,7 @@
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.21.0.md",
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.22.0.md",
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.23.0.md",
+    ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.24.0.md",
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.3.0.md",
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.4.0.md",
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.5.0.md",
@@ -10801,6 +10803,10 @@
     "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/plan.md",
     "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/spec.md",
     "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/tasks.md",
+    "specs/cli-external-orchestration/model-rosters/010-openscale-concurrency-limit/implementation-summary.md",
+    "specs/cli-external-orchestration/model-rosters/010-openscale-concurrency-limit/plan.md",
+    "specs/cli-external-orchestration/model-rosters/010-openscale-concurrency-limit/spec.md",
+    "specs/cli-external-orchestration/model-rosters/010-openscale-concurrency-limit/tasks.md",
     "specs/cli-external-orchestration/opencode-platform/001-layer-3-own-paths-baseline/implementation-summary.md",
     "specs/cli-external-orchestration/opencode-platform/001-layer-3-own-paths-baseline/plan.md",
     "specs/cli-external-orchestration/opencode-platform/001-layer-3-own-paths-baseline/spec.md",
@@ -31223,7 +31229,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "e3bab7f3b62ffc00c94345a9b7ce1a7a813d02e1ac764d35d92b78ec4007682c",
+  "manifestHash": "52f3b28fe627ca8be84ae03eec3fccce2de6323d5e422722ba959f3df972f985",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -33171,6 +33177,10 @@
     },
     {
       "path": "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/cli-external-orchestration/model-rosters/010-openscale-concurrency-limit/scratch",
       "reason": "excluded directory"
     },
     {

@@ -2,10 +2,10 @@
   "counts": {
     "duplicate-phrase": 49,
     "missing-frontmatter": 7733,
-    "ok": 21827,
+    "ok": 21833,
     "valid-empty-list": 1582
   },
-  "documentsScanned": 31191,
+  "documentsScanned": 31197,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -27,7 +27,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "e3bab7f3b62ffc00c94345a9b7ce1a7a813d02e1ac764d35d92b78ec4007682c",
+  "manifestHash": "52f3b28fe627ca8be84ae03eec3fccce2de6323d5e422722ba959f3df972f985",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -45,7 +45,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 48637,
+      "ok": 48648,
       "prose-sentence": 23,
       "single-token": 154,
       "stop-word-only": 1,
@@ -59808,6 +59808,10 @@
     },
     {
       "path": "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/cli-external-orchestration/model-rosters/010-openscale-concurrency-limit/scratch",
       "reason": "excluded directory"
     },
     {
