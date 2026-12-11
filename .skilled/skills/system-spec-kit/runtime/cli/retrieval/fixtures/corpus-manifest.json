@@ -1,5 +1,5 @@
 {
-  "corpusHash": "0e5dec76d57ccba6e7784ee30a6ad1de5060d15527f62e50c97aa77497a73b9b",
+  "corpusHash": "0b034c490487f7df9132966f959209a84dd89a893a03444f9d03234b7824a378",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 31248,
+  "includedPathCount": 31249,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -8698,6 +8698,7 @@
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/slack-chat-follows-its-history.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/telegram-chat-follows-its-history.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/whatsapp-chat-follows-its-history.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/foundations/first-run-setup-declined-step-waits.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/author-new-bot.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/command-assets-match-cli.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/hub-only-defer.md",
@@ -31280,7 +31281,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "301a352784cebae527fee14d520e4b3eb6aadd2c7af736b648159644e9237503",
+  "manifestHash": "9578336a2707b62ca032e91d5259a67087e5bc160ba7925fa9b74b0f1383fa8a",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [

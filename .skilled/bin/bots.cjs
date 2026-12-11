@@ -306,6 +306,8 @@ const KNOWN_OPTIONS = new Set([...COMMON_OPTIONS, ...ENQUEUE_OPTIONS, ...STATUS_
 // The marker a bot schedule's job file sets, the renderer's SCHEDULED_FIRE_ENV. A schedule index
 // moves the schedule's slot accounting, so only the installed job may pass one.
 const SCHEDULED_FIRE_ENV = 'SKILLED_BOTS_SCHEDULED_FIRE';
+const PINNED_IDENTITY_ENV = 'SKILLED_BOTS_IDENTITY';
+const PINNED_STATE_ROOT_ENV = 'SKILLED_BOTS_STATE_ROOT';
 // The names an actor may take, mirroring ACTOR_PATTERN in the runtime's actor module. The pattern
 // is repeated here because these refusals run before the runtime loads.
 const ACTOR_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
@@ -3866,7 +3868,7 @@ function describeOutcome(id, outcome) {
     case 'awaiting-decision':
       return `bots: ${id} run ${outcome.runId} is waiting on a decision: item ${outcome.itemId}. See bots inbox.`;
     case 'refused': {
-      if (outcome.cause === 'identity-unknown' || (outcome.cause === 'run-folder-refused' && outcome.detail === 'skilled-tree-is-worktree')) {
+      if (outcome.cause === 'identity-unknown' || outcome.cause === 'identity-mismatch' || (outcome.cause === 'run-folder-refused' && outcome.detail === 'skilled-tree-is-worktree')) {
         return describeRefusal({ reason: outcome.cause, detail: outcome.detail });
       }
       const detail = outcome.detail ? `: ${outcome.detail}` : '';
@@ -3986,6 +3988,16 @@ async function main(argv) {
   const { runner, switches } = rt;
   const checkoutRoot = checkoutRootFrom(parsed.options.repo);
   const skilledTree = skilledTreeFor(rt, parsed, checkoutRoot);
+
+  // Jobs carry state root and identity together so their pins keep resolving their state after checkout config changes.
+  const hasInstalledJobPins = Boolean(process.env[PINNED_IDENTITY_ENV]?.trim() && process.env[PINNED_STATE_ROOT_ENV]?.trim());
+  if (!hasInstalledJobPins) {
+    const shellIdentity = runner.checkShellIdentity(checkoutRoot, process.env);
+    if (!shellIdentity.ok && shellIdentity.reason === 'identity-mismatch') {
+      writeRefusal(process.stderr, rt, shellIdentity, parsed.options.json === true);
+      return runner.EXIT_CODES.refused;
+    }
+  }
 
   // Install compares what the shell and the job's environment resolve, and refuses when they differ.
   if (parsed.verb === 'schedule' && parsed.args[0] === 'preview') return schedulePreviewVerb(rt, parsed, checkoutRoot);

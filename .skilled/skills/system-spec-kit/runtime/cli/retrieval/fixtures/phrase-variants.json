@@ -1,5 +1,5 @@
 {
-  "manifestHash": "301a352784cebae527fee14d520e4b3eb6aadd2c7af736b648159644e9237503",
+  "manifestHash": "9578336a2707b62ca032e91d5259a67087e5bc160ba7925fa9b74b0f1383fa8a",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -66256,6 +66256,9 @@
     ],
     "identity lock implementation plan": [
       "identity lock implementation plan"
+    ],
+    "identity mismatch refusal": [
+      "identity-mismatch refusal"
     ],
     "identity ownership adr": [
       "identity ownership ADR"

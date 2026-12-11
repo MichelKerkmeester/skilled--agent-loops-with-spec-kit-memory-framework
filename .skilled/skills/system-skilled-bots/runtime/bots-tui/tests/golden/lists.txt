@@ -9298,7 +9298,7 @@ style 39:76-76 fg=Red bg=Reset mod=NONE
  │                                                                            │
  │                                                                            │
  ╰────────────────────────────────────────────────────────────────────────────╯
- Enter open  ? help  Ctrl+D exit    ✗ bots: inbox --json exited 1: index locked
+ / commands  ? help  Ctrl+D exit    ✗ bots: inbox --json exited 1: index locked
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -9353,8 +9353,8 @@ style 20:78-78 fg=LightBlue bg=Reset mod=NONE
 style 21:1-1 fg=LightBlue bg=Reset mod=NONE
 style 21:78-78 fg=LightBlue bg=Reset mod=NONE
 style 22:1-78 fg=LightBlue bg=Reset mod=NONE
-style 23:1-5 fg=LightBlue bg=Reset mod=BOLD
-style 23:6-10 fg=Reset bg=Reset mod=DIM
+style 23:1-1 fg=LightBlue bg=Reset mod=BOLD
+style 23:2-10 fg=Reset bg=Reset mod=DIM
 style 23:13-13 fg=LightBlue bg=Reset mod=BOLD
 style 23:14-18 fg=Reset bg=Reset mod=DIM
 style 23:21-26 fg=LightBlue bg=Reset mod=BOLD
@@ -9401,7 +9401,7 @@ style 23:36-36 fg=Red bg=Reset mod=NONE
       │ │                                                                                                             │
       │ │                                                                                                             │
       │ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
- Enter open  Alt+1..4 tabs  ↑↓ select  / commands  ? help  Ctrl+D exit      ✗ bots: inbox --json exited 1: index locked
+ Alt+1..4 tabs   / commands   ? help   Ctrl+D exit                          ✗ bots: inbox --json exited 1: index locked
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -9527,18 +9527,14 @@ style 37:8-8 fg=LightBlue bg=Reset mod=NONE
 style 37:118-118 fg=LightBlue bg=Reset mod=NONE
 style 38:6-6 fg=Reset bg=Reset mod=DIM
 style 38:8-118 fg=LightBlue bg=Reset mod=NONE
-style 39:1-5 fg=LightBlue bg=Reset mod=BOLD
-style 39:6-10 fg=Reset bg=Reset mod=DIM
-style 39:13-20 fg=LightBlue bg=Reset mod=BOLD
-style 39:21-25 fg=Reset bg=Reset mod=DIM
-style 39:28-29 fg=LightBlue bg=Reset mod=BOLD
-style 39:30-36 fg=Reset bg=Reset mod=DIM
-style 39:39-39 fg=LightBlue bg=Reset mod=BOLD
-style 39:40-48 fg=Reset bg=Reset mod=DIM
-style 39:51-51 fg=LightBlue bg=Reset mod=BOLD
-style 39:52-56 fg=Reset bg=Reset mod=DIM
-style 39:59-64 fg=LightBlue bg=Reset mod=BOLD
-style 39:65-69 fg=Reset bg=Reset mod=DIM
+style 39:1-8 fg=LightBlue bg=Reset mod=BOLD
+style 39:9-13 fg=Reset bg=Reset mod=DIM
+style 39:17-17 fg=LightBlue bg=Reset mod=BOLD
+style 39:18-26 fg=Reset bg=Reset mod=DIM
+style 39:30-30 fg=LightBlue bg=Reset mod=BOLD
+style 39:31-35 fg=Reset bg=Reset mod=DIM
+style 39:39-44 fg=LightBlue bg=Reset mod=BOLD
+style 39:45-49 fg=Reset bg=Reset mod=DIM
 style 39:76-76 fg=Red bg=Reset mod=NONE
 
 === Inbox, error with no rows 24x8 color
@@ -9596,7 +9592,7 @@ style 7:1-1 fg=Red bg=Reset mod=NONE
  │                                                                            │
  │                                                                            │
  ╰────────────────────────────────────────────────────────────────────────────╯
- Enter open  ? help  Ctrl+D exit    ✗ bots: inbox --json exited 1: index locked
+ / commands  ? help  Ctrl+D exit    ✗ bots: inbox --json exited 1: index locked
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -9609,8 +9605,8 @@ style 0:44-44 fg=Reset bg=Reset mod=DIM
 style 0:46-49 fg=Reset bg=Reset mod=DIM
 style 2:3-36 fg=Reset bg=Reset mod=BOLD
 style 3:3-43 fg=Reset bg=Reset mod=DIM
-style 23:1-5 fg=Reset bg=Reset mod=BOLD
-style 23:6-10 fg=Reset bg=Reset mod=DIM
+style 23:1-1 fg=Reset bg=Reset mod=BOLD
+style 23:2-10 fg=Reset bg=Reset mod=DIM
 style 23:13-13 fg=Reset bg=Reset mod=BOLD
 style 23:14-18 fg=Reset bg=Reset mod=DIM
 style 23:21-26 fg=Reset bg=Reset mod=BOLD
@@ -9640,7 +9636,7 @@ style 23:27-31 fg=Reset bg=Reset mod=DIM
  |                                                                            |
  |                                                                            |
  +----------------------------------------------------------------------------+
- Enter open  ? help  Ctrl+D exit    x bots: inbox --json exited 1: index locked
+ / commands  ? help  Ctrl+D exit    x bots: inbox --json exited 1: index locked
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -9695,8 +9691,8 @@ style 20:78-78 fg=LightBlue bg=Reset mod=NONE
 style 21:1-1 fg=LightBlue bg=Reset mod=NONE
 style 21:78-78 fg=LightBlue bg=Reset mod=NONE
 style 22:1-78 fg=LightBlue bg=Reset mod=NONE
-style 23:1-5 fg=LightBlue bg=Reset mod=BOLD
-style 23:6-10 fg=Reset bg=Reset mod=DIM
+style 23:1-1 fg=LightBlue bg=Reset mod=BOLD
+style 23:2-10 fg=Reset bg=Reset mod=DIM
 style 23:13-13 fg=LightBlue bg=Reset mod=BOLD
 style 23:14-18 fg=Reset bg=Reset mod=DIM
 style 23:21-26 fg=LightBlue bg=Reset mod=BOLD
@@ -9743,7 +9739,7 @@ style 23:36-36 fg=Red bg=Reset mod=NONE
       │ │                                                                                                             │
       │ │                                                                                                             │
       │ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
- Enter open  Alt+1..4 tabs  ↑↓ select  / commands  ? help  Ctrl+D exit      ✗ bots: inbox --json exited 1: index locked
+ Alt+1..4 tabs   / commands   ? help   Ctrl+D exit                          ✗ bots: inbox --json exited 1: index locked
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -9794,18 +9790,14 @@ style 35:6-6 fg=Reset bg=Reset mod=DIM
 style 36:6-6 fg=Reset bg=Reset mod=DIM
 style 37:6-6 fg=Reset bg=Reset mod=DIM
 style 38:6-6 fg=Reset bg=Reset mod=DIM
-style 39:1-5 fg=Reset bg=Reset mod=BOLD
-style 39:6-10 fg=Reset bg=Reset mod=DIM
-style 39:13-20 fg=Reset bg=Reset mod=BOLD
-style 39:21-25 fg=Reset bg=Reset mod=DIM
-style 39:28-29 fg=Reset bg=Reset mod=BOLD
-style 39:30-36 fg=Reset bg=Reset mod=DIM
-style 39:39-39 fg=Reset bg=Reset mod=BOLD
-style 39:40-48 fg=Reset bg=Reset mod=DIM
-style 39:51-51 fg=Reset bg=Reset mod=BOLD
-style 39:52-56 fg=Reset bg=Reset mod=DIM
-style 39:59-64 fg=Reset bg=Reset mod=BOLD
-style 39:65-69 fg=Reset bg=Reset mod=DIM
+style 39:1-8 fg=Reset bg=Reset mod=BOLD
+style 39:9-13 fg=Reset bg=Reset mod=DIM
+style 39:17-17 fg=Reset bg=Reset mod=BOLD
+style 39:18-26 fg=Reset bg=Reset mod=DIM
+style 39:30-30 fg=Reset bg=Reset mod=BOLD
+style 39:31-35 fg=Reset bg=Reset mod=DIM
+style 39:39-44 fg=Reset bg=Reset mod=BOLD
+style 39:45-49 fg=Reset bg=Reset mod=DIM
 
 === Inbox, error with no rows 120x40 ascii
  bots   1 Activity   2 Inbox   3 Routines   4 Chat
@@ -9847,7 +9839,7 @@ style 39:65-69 fg=Reset bg=Reset mod=DIM
       | |                                                                                                             |
       | |                                                                                                             |
       | +-------------------------------------------------------------------------------------------------------------+
- Enter open  Alt+1..4 tabs  ^v select  / commands  ? help  Ctrl+D exit      x bots: inbox --json exited 1: index locked
+ Alt+1..4 tabs   / commands   ? help   Ctrl+D exit                          x bots: inbox --json exited 1: index locked
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -9973,18 +9965,14 @@ style 37:8-8 fg=LightBlue bg=Reset mod=NONE
 style 37:118-118 fg=LightBlue bg=Reset mod=NONE
 style 38:6-6 fg=Reset bg=Reset mod=DIM
 style 38:8-118 fg=LightBlue bg=Reset mod=NONE
-style 39:1-5 fg=LightBlue bg=Reset mod=BOLD
-style 39:6-10 fg=Reset bg=Reset mod=DIM
-style 39:13-20 fg=LightBlue bg=Reset mod=BOLD
-style 39:21-25 fg=Reset bg=Reset mod=DIM
-style 39:28-29 fg=LightBlue bg=Reset mod=BOLD
-style 39:30-36 fg=Reset bg=Reset mod=DIM
-style 39:39-39 fg=LightBlue bg=Reset mod=BOLD
-style 39:40-48 fg=Reset bg=Reset mod=DIM
-style 39:51-51 fg=LightBlue bg=Reset mod=BOLD
-style 39:52-56 fg=Reset bg=Reset mod=DIM
-style 39:59-64 fg=LightBlue bg=Reset mod=BOLD
-style 39:65-69 fg=Reset bg=Reset mod=DIM
+style 39:1-8 fg=LightBlue bg=Reset mod=BOLD
+style 39:9-13 fg=Reset bg=Reset mod=DIM
+style 39:17-17 fg=LightBlue bg=Reset mod=BOLD
+style 39:18-26 fg=Reset bg=Reset mod=DIM
+style 39:30-30 fg=LightBlue bg=Reset mod=BOLD
+style 39:31-35 fg=Reset bg=Reset mod=DIM
+style 39:39-44 fg=LightBlue bg=Reset mod=BOLD
+style 39:45-49 fg=Reset bg=Reset mod=DIM
 style 39:76-76 fg=Red bg=Reset mod=NONE
 
 === Routines, loading 80x24 color

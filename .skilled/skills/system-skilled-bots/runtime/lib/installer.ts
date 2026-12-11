@@ -59,7 +59,7 @@ import { BOT_ID_PATTERN, definitionPath, parseDefinition } from './definition.js
 import { DEFAULT_INTAKE_PORT, pollStartExpressions } from './event-intake.js';
 import { CLICKUP_TEAM_ID_PATTERN } from './event-poll-clickup.js';
 import { findOnPath, HOST_TOOLS } from './host-tools.js';
-import { identityGuard, identityKey, PINNED_IDENTITY_ENV } from './identity.js';
+import { identityGuard, identityKey, PINNED_IDENTITY_ENV, shellIdentityGuard } from './identity.js';
 import { buildBotLabel, buildDaemonLabel, buildDrainLabel, buildIntakeLabel, buildListenLabel, buildTunnelLabel, LABEL_PREFIX, parseLabel, RESERVED_BOT_IDS } from './label.js';
 import { FULL_ACCESS_ENV, pinnedFromPlist, renderBotPlist, renderDaemonPlist, renderDrainPlist, renderIntakePlist, renderListenPlist, renderTunnelPlist, sameSchedule, scheduleFromPlist, SIGNAL_DAEMON_ADDRESS, stateHomeFromPlist, TUNNEL_NAME_PATTERN, WHATSAPP_LISTEN_PORT } from './plist-render.js';
 import { validatePosture } from './posture.js';
@@ -637,6 +637,8 @@ function preflight(input: InstallInput, seams: InstallerSeams): Result<Preflight
 
   const config = readRepoConfig(checkoutRoot);
   if (!config.ok) return config;
+  const shellIdentity = shellIdentityGuard({ checkoutRoot, config: config.value, env });
+  if (!shellIdentity.ok) return shellIdentity;
   const identity = identityGuard(checkoutRoot, env);
   if (!identity.ok) return identity;
 

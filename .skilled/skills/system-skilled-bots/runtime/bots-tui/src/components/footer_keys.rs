@@ -56,7 +56,10 @@ fn label_rows(state: &State, line: FooterLine) -> Vec<&'static Row> {
             continue;
         }
         if state.active_tab == crate::ids::Tab::Inbox
-            && state.inbox.pane_state() == crate::state::PaneState::Empty
+            && matches!(
+                state.inbox.pane_state(),
+                crate::state::PaneState::Empty | crate::state::PaneState::Error
+            )
             && row.context == Context::List
             && matches!(
                 row.action,

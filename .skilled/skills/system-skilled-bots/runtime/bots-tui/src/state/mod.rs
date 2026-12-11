@@ -75,7 +75,7 @@ pub(crate) use context::{detail_open, selected_row};
 
 pub use health::{health_rows, Health, HealthRow, CALM_LINE};
 
-pub use help::{help_groups, help_key_rows, help_lines, help_title, Help};
+pub use help::{help_groups, help_key_rows, help_lines, Help};
 
 pub use identity::{
     bot_alias, bot_name, bot_name_with_id, conversation_title, rebuild_aliases, shown_title,

@@ -483,6 +483,38 @@ describe('bots answer', () => {
     expect(stored.value.answer?.by).toBe(pinned);
   }, 60_000);
 
+  it('re-queues a standing-grant answer when its resume is missing', () => {
+    const world = botWorld();
+    const item = questionItem(world);
+    const answeredAt = new Date().toISOString();
+    if (item.grants === null || item.grants === undefined) throw new Error('expected grant metadata');
+    const written = writeNeedsYouItem(world.stateRoot, {
+      ...item,
+      answer: {
+        text: 'approve',
+        answeredAt,
+        by: 'ada',
+        scope: 'once',
+        grantId: 'grant-recovery',
+      },
+      resumeRequestId: null,
+      grants: { ...item.grants, scope: 'once', grantedBy: 'ada', grantedAt: answeredAt },
+    });
+    if (!written.ok) throw new Error(written.reason);
+    expect(entries(queueOf(world).inbox)).toEqual([]);
+
+    const result = answerItem({
+      checkoutRoot: world.checkoutRoot,
+      itemId: item.id,
+      text: 'continue',
+      env: world.env,
+      surface: 'terminal',
+      actor: 'ada',
+    });
+    expect(result).toMatchObject({ ok: true, value: { status: 'enqueued' } });
+    expect(entries(queueOf(world).inbox)).toHaveLength(1);
+  }, 60_000);
+
   it('answers with no resume', async () => {
     const world = botWorld();
     const item = writeItem(world, 'manual-ok');

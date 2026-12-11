@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.77.0
+version: 1.2.78.0
 ---
 
 # Skilled Bots User Guide
@@ -2723,6 +2723,7 @@ Every row below is a line the CLI prints or an exit code it returns. Find your l
 | `bots: <id> refused before dispatch (definition-unapproved)` | no approval is recorded for the bot, so an unattended run has nothing to trust, and the detail names the three fixes | `bots enable <id>`, reinstall its schedule or `bots run <id>` once by hand |
 | `bots: <id> refused before dispatch (definition-drifted)` | `bots/<id>/BOT.md` or `bots/config.json` changed since the approval, and the detail names the file, the approval and its instant | `bots enable <id>`, or `bots run <id>` by hand |
 | `bots: identity-unknown: this repository has no identity; set "identity": "owner/name" in bots/config.json, or add an origin remote` | the repository has no identity, so no state root could be resolved | set `"identity": "owner/name"` in `bots/config.json`, set `GITHUB_REPOSITORY` to `owner/name` in the environment, or add an origin remote |
+| `bots: identity-mismatch: SKILLED_BOTS_IDENTITY is <env> but this repository is <repo>; unset SKILLED_BOTS_IDENTITY, or set "identity" in bots/config.json` | the shell pin names another repository, so the CLI refuses before using state | unset `SKILLED_BOTS_IDENTITY`, or set the repository's correct `"identity": "owner/name"` in `bots/config.json` |
 | `bots: run-folder-refused: the Skilled tree is a linked worktree; pass --skilled-tree <primary checkout> or set "skilledTree" in bots/config.json` | the run folder would be inside a linked worktree, so it cannot safely hold run evidence | pass `--skilled-tree <primary checkout>` or set `"skilledTree"` in `bots/config.json` |
 | `bots: <id> refused before dispatch (run-folder-refused): run-folder-not-ignored` | the run folder would not be ignored by git, so run evidence could appear in the checkout | add the run-folder ignore line to the tree's `.gitignore` |
 | `bots: <id> refused before dispatch (disabled)` | `bots disable <id>` was run, so the run-layer switch is set | `bots enable <id>` |

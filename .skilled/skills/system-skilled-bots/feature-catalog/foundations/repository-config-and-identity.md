@@ -6,7 +6,8 @@ trigger_phrases:
   - "bots config.json"
   - "bot repository identity"
   - "identity-unknown refusal"
-version: 1.0.4.0
+  - "identity-mismatch refusal"
+version: 1.0.5.0
 ---
 
 # Repository config and identity (bots/config.json)
@@ -31,7 +32,7 @@ Git-hook triggers stay off unless the file opts in. A needs-you item expires aft
 
 ### Identity Resolution
 
-An installed job pins the identity it was installed under in `SKILLED_BOTS_IDENTITY`, and that value wins over the config, because a run with write access could edit `bots/config.json` to move every lookup under another identity's empty folders. A pinned value that is not `owner/name` is refused as `identity-unknown` rather than skipped. Outside a job, the declared `identity` field in the config wins. Without it the resolver asks the shared repository-identity module, which reads the environment and then the origin remote. When neither answers, resolution returns the refusal `identity-unknown`. Install and enqueue both call one guard that reads the config itself and refuses while the identity is unknown, so no caller can skip the declared identity.
+An installed job pins the identity it was installed under in `SKILLED_BOTS_IDENTITY`, and that value wins over the config, because a run with write access could edit `bots/config.json` to move every lookup under another identity's empty folders. A pinned value that is not `owner/name` is refused as `identity-unknown` rather than skipped. Outside a job, the declared `identity` field in the config wins. Without it the resolver asks the shared repository-identity module, which reads the environment and then the origin remote. When neither answers, resolution returns the refusal `identity-unknown`. Install and enqueue both call one guard that reads the config itself and refuses while the identity is unknown, so no caller can skip the declared identity. A shell that carries `SKILLED_BOTS_IDENTITY` without the job's pinned state root is checked against the repository: when the pin names another identity than the config or the origin remote, the CLI and install refuse with exit 4, `bots: identity-mismatch: SKILLED_BOTS_IDENTITY is <env> but this repository is <repo>; unset SKILLED_BOTS_IDENTITY, or set "identity" in bots/config.json`, before any state is read or pinned. A matching pin is accepted.
 
 ### Identity Key
 
@@ -46,7 +47,7 @@ Every state folder name comes from the identity through one key function, so two
 | File | Layer | Role |
 |---|---|---|
 | `.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts` | Shared | The one reader of `bots/config.json`: field parsing, defaults and named refusals |
-| `.skilled/skills/system-skilled-bots/runtime/lib/identity.ts` | Shared | Resolves identity from a job's pinned value, then the config and then the shared resolver, refusing an unknown identity |
+| `.skilled/skills/system-skilled-bots/runtime/lib/identity.ts` | Shared | Resolves identity from a job's pinned value, then the config and then the shared resolver, refusing an unknown identity and a shell pin that names another repository |
 
 ### Validation And Tests
 
@@ -54,7 +55,7 @@ Every state folder name comes from the identity through one key function, so two
 |---|---|---|
 | `.skilled/skills/system-skilled-bots/runtime/tests/repo-config.vitest.ts` | Vitest | Missing, malformed and valid config files with their defaults |
 | `.skilled/skills/system-skilled-bots/runtime/tests/identity.vitest.ts` | Vitest | Shared resolver shape, the identity guard and two checkouts of one origin |
-| `.skilled/skills/system-skilled-bots/runtime/tests/identity-refusal.vitest.ts` | Vitest | Enqueue refuses while the repository identity is unknown |
+| `.skilled/skills/system-skilled-bots/runtime/tests/identity-refusal.vitest.ts` | Vitest | Enqueue refuses while the repository identity is unknown; enqueue, run and install refuse a mismatched shell pin |
 
 ---
 

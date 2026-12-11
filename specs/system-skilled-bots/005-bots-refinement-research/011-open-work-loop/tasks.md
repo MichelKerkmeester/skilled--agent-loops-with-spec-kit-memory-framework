@@ -127,6 +127,21 @@ Each item from the operator's open work list, the tasks that closed it and its o
 - [x] T041 Confirm all cycle and scenario evidence is present in the packet for REQ-012 and REQ-013 (PKT/cycles.md). Verify: the cycle log contains each command, output, exit status, finding rank, fix or Keep decision, commit and gate result. Evidence: cycles.md rows 01 to 09 and STOP name the area, findings by rank, fixes, follow-ups, commit and gate results; each row names its scratch report with the commands and output.
 - [x] T042 Rerun strict validation after the final packet edit for REQ-013 (PKT). Verify: bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh PKT --strict prints RESULT: PASSED. Evidence: validate.sh --strict printed RESULT: PASSED after the final edit.
 
+
+### Follow-up fixes
+
+The operator reopened this packet to fix the ten follow-ups on the STOP row (decision-record.md Q003 to Q005).
+
+- [x] T043 Make an item answered by a grant whose resume was never queued re-answerable (runtime/lib/answer.ts). Verify: a failing-first answer.vitest.ts case returns enqueued. Evidence: "re-queues a standing-grant answer when its resume is missing" passes (1 passed) and fails against the pre-fix answer.ts.
+- [x] T044 Stop listing a quarantine reason file whose request is gone, and test finishRequest's quarantine cleanup directly (runtime/lib/request-queue.ts). Verify: request-queue.vitest.ts cases pass, the reader case fails first. Evidence: "does not list a reason file when its quarantined request is gone" fails pre-fix and passes; a direct finishRequest cleanup case passes; request-queue.vitest.ts 20 cases pass.
+- [x] T045 Refuse a shell SKILLED_BOTS_IDENTITY that differs from the repository identity, per Q004 (runtime and bots.cjs). Verify: a failing-first test, the guide rows and a playbook step. Evidence: identity-refusal and installer vitest 123 passed, 5 failing against the pre-fix code; the live playbook run prints the identity-mismatch line with exit=4 and an empty state folder; a matching pin enqueues with exit 0; the line is quoted in INSTALL-GUIDE.md, USER-GUIDE.md, the catalog and the playbook.
+- [x] T046 Hide Enter open and select on an Inbox whose read failed (bots-tui footer_keys.rs). Verify: a new test and cargo test. Evidence: the worker's unit test passed against the pre-fix code too, so it was dropped; the re-recorded golden_lists and snapshot::inbox_error frames fail against the pre-fix footer and pass now (1 and 2 passed); only the Inbox-error footer rows changed.
+- [x] T047 Delete the help title nothing draws, per Q005 (bots-tui state/help.rs). Verify: cargo test with no frame change. Evidence: help title removed from state/help.rs, state/mod.rs and state/README.md; cargo test 1323 passed with no frame change from this task.
+- [x] T048 Correct the loose bots.cjs citations in ARCHITECTURE.md. Verify: every verb-table citation points at its line. Evidence: citations corrected, then remapped after the identity change moved bots.cjs (ui early exit 3920, main 3882, uiVerb 3759, schedule preview 4003 spot-checked).
+- [x] T049 Report the schedule hold only when the CLI printed one in both schedule workflow assets. Verify: command-assets.vitest.ts passes. Evidence: both schedule YAMLs report the CLI hold line or "not reported by <action>"; command-assets.vitest.ts 7 passed.
+- [x] T050 Assert the linked-worktree refusal through the real run path (cli-run.vitest.ts). Verify: the new case passes. Evidence: "prints the linked-worktree refusal through the run CLI" passes (1 passed) on a real linked worktree.
+- [x] T051 Recheck pf_01 on the final head. Verify: full pty_smoke runs with TERM unset pass. Evidence: env -u TERM cargo test --locked --test pty_smoke three times, 38 passed 0 failed each; not reproduced in seven full runs, closed as not reproducible.
+- [x] T052 Run the follow-up scenarios and all gates, then commit and push. Verify: cycles.md rows, gate output, git status -sb even. Evidence: eight follow-up rows in cycles.md section 2, all PASS; vitest 1972 passed; bots-tui cargo test 1323 passed, 0 failed; cargo fmt --check and clippy -D warnings clean; post-commit-leg 34 passed; trigger index and recursive strict validate rerun before the commit; committed and pushed on worktrees/671-bots-refinement-research.
 <!-- /ANCHOR:phase-3 -->
 
 ---

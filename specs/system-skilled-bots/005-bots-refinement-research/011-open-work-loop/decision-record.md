@@ -36,6 +36,9 @@ _memory:
 |----|---------|-----|------------|------------|
 | Q001 | Use DeepSeek Flash max through cli-mistral-vibe until the ChatGPT quota resets, then return to Luna | The loop keeps moving while the GPT quota is exhausted | None | specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/cycles.md |
 | Q002 | Fix both cycle 09 P1s, then stop the loop | Not stated. | None | specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/cycles.md |
+| Q003 | Fix all ten STOP-row follow-ups in this packet, reopened | The operator chose to reopen 011 rather than open a sibling packet | None | specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/tasks.md |
+| Q004 | Refuse a shell SKILLED_BOTS_IDENTITY that differs from the repository identity | One source of truth: no silent split between shell and job, and no foreign identity baked into a job | None | specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/tasks.md |
+| Q005 | Delete the help title nothing draws | The screen and the guide already show no title | None | specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/tasks.md |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -73,6 +76,51 @@ Options: none
 Answer:
 ```text
 Fix both, then stop
+```
+
+### Q003
+<!-- source: claude:4f6a06d2-2153-4731-a807-4f2a7910af92:toolu_01UkwmnDbHsSh6fVzdC37Yhg:0 -->
+
+Question:
+```text
+Where should the fixes for the 10 follow-ups be documented?
+```
+
+Options: none
+
+Answer:
+```text
+Reopen 011
+```
+
+### Q004
+<!-- source: claude:4f6a06d2-2153-4731-a807-4f2a7910af92:toolu_015BspPpBMQbuoP8g94AmBv4:0 -->
+
+Question:
+```text
+Given the comparison, which identity-pin behavior should I build? With C, the CLI verbs and the install refuse when a shell exports a SKILLED_BOTS_IDENTITY that differs from the repository's identity.
+```
+
+Options: none
+
+Answer:
+```text
+C) Refuse the mismatch (Recommended)
+```
+
+### Q005
+<!-- source: claude:4f6a06d2-2153-4731-a807-4f2a7910af92:toolu_01UkwmnDbHsSh6fVzdC37Yhg:2 -->
+
+Question:
+```text
+The terminal app computes a help-panel title (state/help.rs) that it never draws, and the guide now says the panel has no title. What should happen to it?
+```
+
+Options: none
+
+Answer:
+```text
+Delete the dead code (Recommended)
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->

@@ -1,7 +1,7 @@
 ---
 title: "Skilled Bots Install Guide"
 description: "Install the skilled bots runtime, prove it with a first bot, then add the terminal screen, schedules and messaging clients, with a check after every step."
-version: 1.1.16.0
+version: 1.1.17.0
 ---
 
 # Skilled Bots Install Guide
@@ -695,6 +695,7 @@ Each row names the line you see, what produced it and the one thing that clears 
 | `bots: ui-install-failed` | The verified binary could not be written or renamed into place, for example on a read-only tree or a full disk. No staged file is left | Free space or fix the folder's permissions, then run it again |
 | `install-step-failed` on Linux with `systemctl` in the detail | The user manager refused a step, often because no systemd user session is running for this account | Log in with a session that starts `systemd --user`, or run `loginctl enable-linger <you>`, then install again |
 | `bots: identity-unknown` | The repository has no `identity` in `bots/config.json`, and neither `GITHUB_REPOSITORY` nor an origin remote gives one | Add `"identity": "owner/name"` to `bots/config.json` |
+| `bots: identity-mismatch: SKILLED_BOTS_IDENTITY is <env> but this repository is <repo>; unset SKILLED_BOTS_IDENTITY, or set "identity" in bots/config.json` | The shell pin names another repository, so the CLI stops before using its state | Unset `SKILLED_BOTS_IDENTITY`, or set the repository's correct `"identity": "owner/name"` in `bots/config.json` |
 | `isolation-undeclared` | A `BOT.md` declares no `isolation` and the config declares no `defaultIsolation`. The checker prints `FAIL: isolation-undeclared` and a run refuses it as `posture-refused` | Add `"defaultIsolation": "shared"` to `bots/config.json` |
 | `bots: <id> refused before dispatch (definition-unapproved)` | No approval is recorded for the definition, so an unattended run may not use it | Run `bots enable <id>` |
 | `bots: <id> refused before dispatch (definition-drifted)` | The `BOT.md` or `bots/config.json` changed since the recorded approval | Review the change, then run `bots enable <id>` |

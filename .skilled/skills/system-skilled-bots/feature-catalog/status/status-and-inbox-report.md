@@ -7,7 +7,7 @@ trigger_phrases:
   - "bots inbox"
   - "/bots:status"
   - "which bots are installed"
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # Status and inbox report (bots status, bots inbox)
@@ -34,7 +34,7 @@ A row ends with `branch <name>` when the last run recorded a branch and `worktre
 
 ### Quarantined Requests
 
-After the listener lines and before the notes, `bots status` prints one tab-separated line per identity and quarantine reason: `quarantined <identity> <reason> <count> <id,id,...>`. A reason file that does not read groups under `reason-unreadable`. `bots status --json` carries the same facts as a top-level key `quarantined`, an array of `{identity, reason, count, requestIds}`.
+After the listener lines and before the notes, `bots status` prints one tab-separated line per identity and quarantine reason: `quarantined <identity> <reason> <count> <id,id,...>`. A reason file that does not read groups under `reason-unreadable`, and a reason file whose quarantined request is gone is not listed. `bots status --json` carries the same facts as a top-level key `quarantined`, an array of `{identity, reason, count, requestIds}`.
 
 ### launchctl print
 

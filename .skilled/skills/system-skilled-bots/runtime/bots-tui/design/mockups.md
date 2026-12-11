@@ -867,7 +867,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
  │                                                                            │
  │                                                                            │
  ╰────────────────────────────────────────────────────────────────────────────╯
- Enter open  ? help  Ctrl+D exit    ✗ bots: inbox --json exited 1: index locked
+ / commands  ? help  Ctrl+D exit    ✗ bots: inbox --json exited 1: index locked
 ```
 
 **120x40**
@@ -912,7 +912,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
       │ │                                                                                                             │
       │ │                                                                                                             │
       │ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
- Enter open  Alt+1..4 tabs  ↑↓ select  / commands  ? help  Ctrl+D exit      ✗ bots: inbox --json exited 1: index locked
+ Alt+1..4 tabs   / commands   ? help   Ctrl+D exit                          ✗ bots: inbox --json exited 1: index locked
 ```
 
 ### Routines, loading

@@ -141,30 +141,81 @@ describe('WF-11 quarantined requests are grouped by reason', () => {
     ]);
   });
 
+  it('does not list a reason file when its quarantined request is gone', () => {
+    const stateRoot = tempDir();
+    const folders = queueFolders(stateRoot, IDENTITY);
+    const sent = request('evt-orphaned-quarantine-reason');
+    const name = `${sent.id}.json`;
+    const record = {
+      name,
+      requestId: sent.id,
+      reason: 'retry-bound',
+      detail: null,
+      quarantinedAt: '2026-11-30T00:00:00.000Z',
+    };
+    writeFileSync(join(folders.quarantine, `${name}${REASON_SUFFIX}`), JSON.stringify(record));
+
+    expect(quarantineByReason(folders)).toEqual([]);
+  });
+
+  it('removes both quarantine files when a claimed request finishes', () => {
+    const stateRoot = tempDir();
+    const folders = queueFolders(stateRoot, IDENTITY);
+    const sent = request('evt-finish-quarantined-request');
+    const name = `${sent.id}.json`;
+    const record = {
+      name,
+      requestId: sent.id,
+      reason: 'retry-bound',
+      detail: null,
+      quarantinedAt: '2026-11-30T00:00:00.000Z',
+    };
+    writeFileSync(join(folders.claimed, name), JSON.stringify(sent));
+    writeFileSync(join(folders.quarantine, name), JSON.stringify(sent));
+    writeFileSync(join(folders.quarantine, `${name}${REASON_SUFFIX}`), JSON.stringify(record));
+
+    expect(finishRequest(folders, name).ok).toBe(true);
+    expect(foldersHolding(folders, name)).toEqual(['done']);
+    expect(existsSync(join(folders.quarantine, `${name}${REASON_SUFFIX}`))).toBe(false);
+  });
+
   it('sorts the groups by reason, not by file order', () => {
     const stateRoot = tempDir();
     const folders = queueFolders(stateRoot, IDENTITY);
     const entries = [
-      { name: 'rq-a.json', requestId: 'rq-a', reason: 'paused' },
-      { name: 'rq-b.json', requestId: 'rq-b', reason: 'disabled' },
-      { name: 'rq-c.json', requestId: 'rq-c', reason: 'held-needs-you' },
+      { sent: request('evt-rq-a'), reason: 'paused' },
+      { sent: request('evt-rq-b'), reason: 'disabled' },
+      { sent: request('evt-rq-c'), reason: 'held-needs-you' },
     ];
-    for (const { name, requestId, reason } of entries) {
-      const record = { name, requestId, reason, detail: null, quarantinedAt: '2026-11-30T00:00:00.000Z' };
+    for (const { sent, reason } of entries) {
+      const name = `${sent.id}.json`;
+      const record = {
+        name,
+        requestId: sent.id,
+        reason,
+        detail: null,
+        quarantinedAt: '2026-11-30T00:00:00.000Z',
+      };
+      writeFileSync(join(folders.quarantine, name), JSON.stringify(sent));
       writeFileSync(join(folders.quarantine, `${name}${REASON_SUFFIX}`), JSON.stringify(record));
     }
     expect(quarantineByReason(folders)).toEqual([
-      { reason: 'disabled', count: 1, requestIds: ['rq-b'] },
-      { reason: 'held-needs-you', count: 1, requestIds: ['rq-c'] },
-      { reason: 'paused', count: 1, requestIds: ['rq-a'] },
+      { reason: 'disabled', count: 1, requestIds: [entries[1].sent.id] },
+      { reason: 'held-needs-you', count: 1, requestIds: [entries[2].sent.id] },
+      { reason: 'paused', count: 1, requestIds: [entries[0].sent.id] },
     ]);
   });
 
   it('counts a reason file that does not parse under the unreadable reason, without throwing', () => {
     const stateRoot = tempDir();
     const folders = queueFolders(stateRoot, IDENTITY);
-    writeFileSync(join(folders.quarantine, `rq-torn.json${REASON_SUFFIX}`), 'torn');
-    expect(quarantineByReason(folders)).toEqual([{ reason: 'reason-unreadable', count: 1, requestIds: ['rq-torn'] }]);
+    const sent = request('evt-torn-quarantine-reason');
+    const name = `${sent.id}.json`;
+    writeFileSync(join(folders.quarantine, name), JSON.stringify(sent));
+    writeFileSync(join(folders.quarantine, `${name}${REASON_SUFFIX}`), 'torn');
+    expect(quarantineByReason(folders)).toEqual([
+      { reason: 'reason-unreadable', count: 1, requestIds: [sent.id] },
+    ]);
   });
 
   it('reads a quarantine folder that does not exist as empty and leaves it absent', () => {

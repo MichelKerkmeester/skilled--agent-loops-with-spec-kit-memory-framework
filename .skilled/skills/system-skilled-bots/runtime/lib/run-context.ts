@@ -16,7 +16,7 @@
 
 import { createRequire } from 'node:module';
 
-import { resolveIdentity } from './identity.js';
+import { resolveIdentity, shellIdentityGuard } from './identity.js';
 import { readRepoConfig } from './repo-config.js';
 import { userStateRoot } from './state-root.js';
 
@@ -54,6 +54,7 @@ export const REFUSAL_CAUSES = Object.freeze({
   'definition-unapproved': { reason: 'definition-unapproved', class: 'operator' },
   'definition-drifted': { reason: 'definition-drifted', class: 'operator' },
   'identity-unknown': { reason: 'identity-unknown', class: 'operator' },
+  'identity-mismatch': { reason: 'identity-mismatch', class: 'operator' },
   'run-folder-refused': { reason: 'run-folder-refused', class: 'environment' },
   disabled: { reason: 'disabled', class: null },
   'routine-fatigued': { reason: 'routine-fatigued', class: null },
@@ -107,6 +108,13 @@ export interface BotContext {
 // ───────────────────────────────────────────────────────────────────
 // 2. CONTEXT & PATHS
 // ───────────────────────────────────────────────────────────────────
+
+/** Check the invoking shell's pin without changing the environment a job resolves. */
+export function checkShellIdentity(checkoutRoot: string, env: NodeJS.ProcessEnv = process.env): Result<null> {
+  const config = readRepoConfig(checkoutRoot);
+  if (!config.ok) return { ok: false, reason: config.reason, ...(config.detail === undefined ? {} : { detail: config.detail }) };
+  return shellIdentityGuard({ checkoutRoot, config: config.value, env });
+}
 
 /**
  * Read the repository config and identity and resolve the state root.

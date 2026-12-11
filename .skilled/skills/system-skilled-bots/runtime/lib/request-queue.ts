@@ -788,8 +788,12 @@ export function readQuarantineReasons(folders: QueueFolders): QuarantineReason[]
 /** The quarantined requests grouped by reason, sorted by reason. A pure read that creates no folder. */
 export function quarantineByReason(folders: QueueFolders): QuarantineGroup[] {
   const groups = new Map<string, string[]>();
-  for (const name of listFolder(folders.quarantine).filter((entry) => entry.endsWith(REASON_SUFFIX))) {
-    const fallbackId = name.slice(0, -REASON_SUFFIX.length).replace(/\.json$/, '');
+  const quarantineFiles = listFolder(folders.quarantine);
+  const quarantineFileNames = new Set(quarantineFiles);
+  for (const name of quarantineFiles.filter((entry) => entry.endsWith(REASON_SUFFIX))) {
+    const requestName = name.slice(0, -REASON_SUFFIX.length);
+    if (!quarantineFileNames.has(requestName)) continue;
+    const fallbackId = requestName.replace(/\.json$/, '');
     let parsed: unknown;
     try {
       parsed = JSON.parse(readFileSync(join(folders.quarantine, name), 'utf8'));

@@ -6,7 +6,7 @@
 // scheduled fire accounts belongs to the installed job alone, so a hand-typed
 // `--schedule-index` must never reach slot accounting.
 
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { userInfo } from 'node:os';
@@ -31,7 +31,18 @@ import { recordScheduledFire } from '../lib/slot-accounting.js';
 import { drainBackoffFile, identityStatePaths, installFile, PINNED_STATE_ROOT_ENV, slotSnapshotFile, writeStateFile } from '../lib/state-root.js';
 import { readSwitch, setSwitch } from '../lib/switches.js';
 import { drain, entries, queueOf, records, writeItem } from './queue-support.js';
-import { approveBots, botWorld, BOTS_CLI, filesUnder, IDENTITY, runCli, stubReceipt, stubRunCount, writeBot } from './runner-support.js';
+import {
+  approveBots,
+  botWorld,
+  BOTS_CLI,
+  commitAll,
+  filesUnder,
+  IDENTITY,
+  runCli,
+  stubReceipt,
+  stubRunCount,
+  writeBot,
+} from './runner-support.js';
 import { writeRecord } from './status-support.js';
 import { cleanupTemp, REAL_CHECKOUT, tempDir, writeConfig } from './support.js';
 
@@ -58,6 +69,25 @@ describe('bots run refusal output', () => {
     );
     expect(describeOutcome('badbot', { kind: 'refused', cause: 'definition-missing', detail: '/repo/bots/badbot/BOT.md' })).toBe(
       'bots: badbot refused before dispatch (definition-missing): /repo/bots/badbot/BOT.md',
+    );
+  });
+
+  it('prints the linked-worktree refusal through the run CLI', () => {
+    const world = botWorld();
+    commitAll(world.skilledTree);
+    const linkedTree = join(world.home, 'linked-skilled-tree');
+    execFileSync('git', ['-C', world.skilledTree, 'worktree', 'add', '--detach', linkedTree], {
+      env: world.env,
+      stdio: 'ignore',
+    });
+    world.skilledTree = linkedTree;
+
+    const refused = runCli(world, ['run', 'manual-ok']);
+    expect(refused.status).toBe(EXIT_CODES.refused);
+    expect(refused.stdout).toBe('');
+    expect(refused.stderr.trim()).toBe(
+      'bots: run-folder-refused: the Skilled tree is a linked worktree; pass ' +
+        '--skilled-tree <primary checkout> or set "skilledTree" in bots/config.json',
     );
   });
 });

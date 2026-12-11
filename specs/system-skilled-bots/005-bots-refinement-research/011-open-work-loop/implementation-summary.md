@@ -9,24 +9,24 @@ contextType: "implementation"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/005-bots-refinement-research/011-open-work-loop"
-    last_updated_at: "2026-12-11T05:42:12Z"
+    last_updated_at: "2026-12-11T10:13:10Z"
     last_updated_by: "generate-context"
-    recent_action: "Closed packet 011 and pushed the branch"
-    next_safe_action: "Review the STOP row follow-ups in cycles.md"
+    recent_action: "Fixed the ten STOP-row follow-ups and closed the reopened packet"
+    next_safe_action: "Open a new packet for any further bots work"
     packet_purpose: "Purpose: Close the listed work with observed evidence, keep the manuals aligned with the build and continue six-area reviews until the loop meets one of its convergence conditions."
     blockers: []
     key_files:
       - "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/cycles.md"
       - "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/tasks.md"
     session_dedup:
-      fingerprint: "sha256:d5b50475ac14a1a49e4cd08d796d15f979f7f21ed3278fd62fc7c8ac85b60a87"
+      fingerprint: "sha256:05eedc2c37495fd70eb3498bf64b51e06f2bc8d66cf85f7eaac4ca47ad1883ac"
       session_id: "scaffold-011-open-work-loop"
       parent_session_id: null
     session_ref:
       runtime: "claude"
       sessionId: "4f6a06d2-2153-4731-a807-4f2a7910af92"
       workspace: "/Users/michelkerkmeester/worktrees/public/671-bots-refinement-research"
-      savedAt: "2026-12-11T05:42:12Z"
+      savedAt: "2026-12-11T10:13:10Z"
       locatorKind: "transcript_path"
       version: 1
     completion_pct: 100
@@ -67,7 +67,7 @@ The four-stage loop ran nine refinement cycles. Cycle 09 matched cycle 03 at two
 
 The phase 004 payload results and Q010 decision are recorded. Phase 004 and phase 005 completion records are reconciled. The drain, create, forget and channel-listen route checks passed. The compiled bots router now distinguishes `bots run` from `bots runs`, and two canaries cover both phrases. The architecture table citations were checked, the two packet design copies were refreshed, accepted KEEP decisions were documented and the quarantine cause now takes priority over a preceding chat warning.
 
-The cycle log records 9 cycles, 0 P0 and 26 P1 findings. Every P1 is recorded as fixed and verified. The STOP row lists these follow-ups:
+The cycle log records 9 cycles, 0 P0 and 26 P1 findings. Every P1 is recorded as fixed and verified. The STOP row lists these follow-ups. The operator reopened the packet for them (Q003), and all are now closed (T043 to T052):
 
 - A standing-grant answer killed between its writes wedges the bot.
 - `finishRequest` removes a quarantined request and its reason file in two deletions.
@@ -77,7 +77,12 @@ The cycle log records 9 cycles, 0 P0 and 26 P1 findings. Every P1 is recorded as
 - The linked-worktree refusal sentence is asserted only on a hand-built outcome.
 - The `finishRequest` quarantine cleanup is asserted only from `answer.vitest.ts`.
 - `pf_01` was reported failing with TERM unset but was not reproduced.
-- Carrying the identity pin into jobs waits on the operator against ADR-006.
+- Carrying the identity pin into jobs waits on the operator against ADR-006. The operator chose to refuse a mismatched shell pin (Q004), so the CLI and install now exit 4 with `bots: identity-mismatch: ...` before reading or pinning state.
+- An Inbox whose read failed still offered Enter open. The footer now leaves out Enter open and select on an empty or errored Inbox.
+
+The unused help title was deleted (Q005), and `pf_01` was closed as not reproducible after seven clean full runs.
+
+Follow-up gates: vitest 1972 passed; bots-tui cargo test 1323 passed, 0 failed; cargo fmt --check and clippy -D warnings clean; post-commit-leg 34 passed.
 
 Final gates on the pushed head: vitest 103 files, 1959 passed; bots-tui cargo test 1323 passed, 0 failed; cargo fmt --check and clippy -D warnings clean; post-commit-leg 34 passed; trigger index --check exit 0; validate.sh --strict --recursive on 005 printed RESULT: PASSED for 12 of 12 folders.
 
@@ -147,7 +152,7 @@ The inspected live-check report contains the drain and forget checks. The create
 
 1. **Some fix-discipline checks are not met.** CHK-012 and CHK-FIX-001 to 003 in tasks.md stay unchecked: failing-first runs, finding classes and producer inventories were recorded for some cycles only. Each item says which.
 
-2. **Follow-ups stay open.** The nine items on the STOP row in cycles.md were not fixed in this packet.
+2. **Job identity pins are not re-checked.** A process that carries both `SKILLED_BOTS_IDENTITY` and `SKILLED_BOTS_STATE_ROOT`, as an installed job does, keeps its pinned identity without the mismatch check, so a job keeps its state after the checkout identity changes.
 
 <!-- /ANCHOR:limitations -->
 

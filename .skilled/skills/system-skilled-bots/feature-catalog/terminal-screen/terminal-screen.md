@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots ui"
   - "bots ui tabs"
   - "answer a bot from the terminal screen"
-version: 1.0.31.0
+version: 1.0.32.0
 ---
 
 # Terminal screen
@@ -53,7 +53,7 @@ A bot reads by its alias wherever the screen names it, taken from `alias` on its
 
 ### The answer path
 
-`Enter` on the Inbox tab opens the overlay and captures the item id, its options and the item as it stood. Every answer from that overlay carries the captured id, so a refresh that reorders rows cannot retarget the answer.
+`Enter` on the Inbox tab opens the overlay and captures the item id, its options and the item as it stood. Every answer from that overlay carries the captured id, so a refresh that reorders rows cannot retarget the answer. While the Inbox is empty or shows an error, the footer leaves out `Enter open` and `↑↓ select`, because there is no row to open.
 
 | Key | Text sent | Scope |
 |-----|-----------|-------|

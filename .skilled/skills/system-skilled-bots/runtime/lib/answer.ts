@@ -436,7 +436,12 @@ function answerLocked(input: AnswerInput, ctx: LockedContext): Result<AnswerResu
   // A grant is written only beside the answer that settles an open item, so asking for one on an answered item would
   // report success and write nothing.
   if (standing !== null && state !== 'open') return { ok: false, reason: 'grant-item-unsupported', detail: 'answered' };
-  if (state === 'answered' && item.answer !== null && !noResume) {
+  if (
+    state === 'answered' &&
+    item.answer !== null &&
+    !noResume &&
+    !(item.resumeRequestId === null && item.answer.grantId !== undefined)
+  ) {
     const stored = normalizeAnswer(item.answer);
     // The answer's identity is its text and its scope together, so the same words under another scope are another answer.
     if (stored.text !== input.text || stored.scope !== answerScope) {

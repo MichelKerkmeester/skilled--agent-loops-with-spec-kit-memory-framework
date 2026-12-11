@@ -66,6 +66,7 @@ _memory:
 | AC-011 | REQ-011 | Given the nineteen behaviors listed in spec.md, when the feature catalog and playbook are updated, then each behavior has a catalog entry and a matching scenario. | Observed: T030 and T031 record all nineteen mappings; the catalog validator and playbook validator pass, with the playbook reporting 176 scenarios and 0 violations. Evidence: `specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/tasks.md:83`, `:84`. | Met | - |
 | AC-012 | REQ-012 | Given every new or changed scenario, when it is run in the disposable checkout, then its actual command, output and verdict are recorded. Chat scenarios also run through the bots CLI and terminal app. | Observed: cycles.md section 2 records each changed scenario command, output and PASS verdict, including the CLI and terminal-app chat flow. Evidence: `specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/cycles.md:39`, `:59`, `specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/tasks.md:86`. | Met | - |
 | AC-013 | REQ-013 | Given the six review areas, when the loop runs, then each closed cycle has ranked findings, evidence-backed fixes, all five passing gates and a commit, and the branch is pushed only after convergence. | cycles.md rows 01 to 09 each name their commit, and the STOP row records the no-progress stop the operator chose (decision-record.md Q002). The cycle 09 and closeout commit ebbdea8280a was pushed: git push printed 03be0cd9913..ebbdea8280a, and git status -sb shows the branch even with origin. All five gates passed on that head. | Met | - |
+| AC-014 | REQ-013 | Given the ten STOP-row follow-ups and the operator decisions Q003 to Q005, when they are fixed, then each has a passing test or a recorded check, the identity mismatch refuses with its documented line, and every gate passes on the pushed head. | Observed: T043 to T052 checked with evidence; the live playbook run prints the identity-mismatch line with exit=4 and writes no state; vitest 1972 passed; bots-tui cargo test 1323 passed, 0 failed; cargo fmt --check and clippy -D warnings clean; post-commit-leg 34 passed; follow-up rows in cycles.md section 2 all PASS. | Met | - |
 
 ### Status values
 
@@ -89,6 +90,6 @@ Write - when the row is Met or Unmet. Write ADR-NNN when the row is Waived or Su
 
 **Closeable:** Yes
 
-Every row is Met. The loop stopped after cycle 09 on the no-progress rule by operator choice, the five gates pass on the pushed head and the follow-ups are listed on the STOP row in cycles.md.
+Reopened by the operator for the ten STOP-row follow-ups (Q003). All ten are fixed or closed with a recorded check, and AC-014 is Met.
 <!-- /ANCHOR:closure -->
 

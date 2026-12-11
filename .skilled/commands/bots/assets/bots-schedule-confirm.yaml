@@ -47,14 +47,14 @@ execution:
         when: "After the action and bot id are resolved and before the verb runs"
         question: "Proceed with /bots:schedule as shown?"
         options:
-          - { label: "Proceed", description: "Run the verb as shown; a first install is held disabled" }
+          - { label: "Proceed", description: "Run the verb as shown; report a hold only if the CLI prints one" }
           - { label: "Change", description: "Edit the action, the bot id or the full-access grant" }
           - { label: "Cancel", description: "Stop without running anything" }
         wait_for: user_reply
     - "Run exactly one verb: node .skilled/bin/bots.cjs schedule preview {bot_id} --repo \"{repo}\", node .skilled/bin/bots.cjs schedule install {bot_id} --repo \"{repo}\" [--skilled-tree \"{skilled_tree}\"] [--full-access] [--port {port}] [--team {team}], node .skilled/bin/bots.cjs schedule uninstall {bot_id} --repo \"{repo}\", node .skilled/bin/bots.cjs enable {bot_id} --repo \"{repo}\", node .skilled/bin/bots.cjs disable {bot_id} --repo \"{repo}\", node .skilled/bin/bots.cjs pause {bot_id} --repo \"{repo}\" or node .skilled/bin/bots.cjs resume {bot_id} --repo \"{repo}\". Pass --skilled-tree only when skilled_tree is given. Pass --full-access only when the request asks for it: without it a definition's danger-full-access sandbox is capped to workspace-write, and the flag needs a tty."
     - "A preview prints the phrase, the zone and the next five fire times, writes nothing and is refused schedule-not-cron for a start that is not cron and for the id drain."
     - "The id listen:<channel> takes schedule install, schedule uninstall, enable and disable. It names a kept-alive listener job that runs bots channel listen <channel>, and any other channel name is refused listen-channel-invalid."
-    - "A first install is held disabled. Say so in the result, and never run enable unless the request asked for it."
+    - "Set Held disabled to the CLI's hold line when it printed one; otherwise report \"not reported by <action>\". Never run enable unless the request asked for it."
     - "For a bot, run node .skilled/bin/bots.cjs status --repo \"{repo}\" and quote the bot's row; for listen:<channel>, quote that channel's listener line from the same read. The drain, daemon:signal, tunnel:whatsapp and intake:<provider> jobs draw no status line, so for those skip this read and report the verb's own output."
     - "A zero exit ends with STATUS=OK. A non-zero exit ends with STATUS=FAIL quoting the CLI output."
 

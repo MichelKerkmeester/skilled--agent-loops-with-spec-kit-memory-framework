@@ -433,6 +433,32 @@ describe('preflight', () => {
     expect(existsSync(world.stateRoot)).toBe(false);
   });
 
+  it('refuses a shell identity that differs from the repository before writing', () => {
+    const world = installWorld();
+    const env = {
+      ...world.env,
+      [PINNED_STATE_ROOT_ENV]: world.stateRoot,
+      [PINNED_IDENTITY_ENV]: 'elsewhere/tool',
+    };
+    const result = installSchedule(world.input('digest', { env }));
+    expect(result).toEqual({
+      ok: false,
+      reason: 'identity-mismatch',
+      detail: 'SKILLED_BOTS_IDENTITY is elsewhere/tool but this repository is acme/tool; unset SKILLED_BOTS_IDENTITY, or set "identity" in bots/config.json',
+    });
+    expect(existsSync(world.stateRoot)).toBe(false);
+    expect(readdirSync(world.agentsDir)).toEqual([]);
+    expect(world.scheduler.calls).toEqual([]);
+  });
+
+  it('allows an install when the shell identity matches the repository', () => {
+    const world = installWorld();
+    const env = { ...world.env, [PINNED_IDENTITY_ENV]: IDENTITY };
+    const result = installSchedule(world.input('digest', { env }));
+    expect(result.ok).toBe(true);
+    expect(world.scheduler.calls.length).toBeGreaterThan(0);
+  });
+
   it('refuses a definition the real checker fails', () => {
     const world = installWorld();
     writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/15 * * * *', 'cli-nothing'));

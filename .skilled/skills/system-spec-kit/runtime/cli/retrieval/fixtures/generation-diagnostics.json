@@ -1,11 +1,11 @@
 {
   "counts": {
     "duplicate-phrase": 49,
-    "missing-frontmatter": 7742,
+    "missing-frontmatter": 7743,
     "ok": 21875,
     "valid-empty-list": 1582
   },
-  "documentsScanned": 31248,
+  "documentsScanned": 31249,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -27,7 +27,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "301a352784cebae527fee14d520e4b3eb6aadd2c7af736b648159644e9237503",
+  "manifestHash": "9578336a2707b62ca032e91d5259a67087e5bc160ba7925fa9b74b0f1383fa8a",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -45,7 +45,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 48712,
+      "ok": 48713,
       "prose-sentence": 23,
       "single-token": 154,
       "stop-word-only": 1,
@@ -33877,6 +33877,12 @@
       "category": "missing-frontmatter",
       "line": 2,
       "path": ".skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/whatsapp-chat-follows-its-history.md",
+      "reason": "no trigger_phrases key in frontmatter"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 2,
+      "path": ".skilled/skills/system-skilled-bots/manual-testing-playbook/foundations/first-run-setup-declined-step-waits.md",
       "reason": "no trigger_phrases key in frontmatter"
     },
     {
