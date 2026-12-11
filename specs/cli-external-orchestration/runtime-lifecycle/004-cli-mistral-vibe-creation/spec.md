@@ -141,6 +141,7 @@ Summary for audit only. Each child's plan.md holds the detail.
 | 23 | 023-vibe-review-remediation/ | The deep review's findings: the runner's Vibe model pin, VIB-HK-005, 006 and 007 rewritten and rerun live, compaction detector fixes, and the doc drift | Complete: VIB-HK-004 to 008 PASS live with the model recorded; every finding dispositioned |
 | 24 | 024-vibe-hook-review-2-remediation/ | The second deep review's verified findings: background `process.start` shell commands mapped into every shell guard with payload tests, the cwd and existing-directory rules for the Vibe writers, binding scope and budget fixes, testability, and the guard reference drift | Complete: every verified finding fixed with unit tests; VIB-HK-029 and VIB-HK-030 PASS live, a background dotenv read and one typed into a running shell denied by env-secret-guard |
 | 25 | 025-vibe-3-2-1-repin/ | The re-pin from vibe 3.1.2 to the installed 3.2.1: a fresh capture, the `--thinking` override held at max by the roster rule, the changed catalog and print-mode approval posture, the runner's pin and read-only tools, and one live deepseek-flash dispatch with `--add-dir` | Complete: a fresh 3.2.1 capture, the rule that holds thinking at max, and a live `--add-dir` dispatch that finished with a file written |
+| 26 | 026-vibe-single-executor-loop/ | [Phase 26 scope] | Pending |
 
 Phases 004 to 012 follow `001-deep-research/research/phase-plan.md`. Phases 013 to 021 close the parity gaps a source reading of Vibe 3.1.2 reopened: a `post_agent` deny sends the turn back for revision, `pre_agent` and `post_tool` can add context, and an `ask_user_question` tool exists. The handoff rows below are linear, and each child's Phase Context names its real dependencies. The ACP supervisor, the automatic session-relaunch tier and sandbox mode stay deferred.
 
@@ -179,6 +180,7 @@ Phases 004 to 012 follow `001-deep-research/research/phase-plan.md`. Phases 013 
 | 022-vibe-hook-playbook-and-live-scenarios | 023-vibe-review-remediation | Every scenario has a recorded live verdict, and the deep review has run over the packet | `scratch/verdicts.md` and `review-archive/2026-11-16T05-57-42Z/review-report.md` |
 | 023-vibe-review-remediation | 024-vibe-hook-review-2-remediation | Every 023 finding is dispositioned and the second deep review has run over the Vibe hooks and plugins | `review/review-report.md` and 023's `implementation-summary.md` disposition table |
 | 024-vibe-hook-review-2-remediation | 025-vibe-3-2-1-repin | The installed binary no longer matches the 3.1.2 pin, so no dispatch can start | `vibe --version </dev/null` prints `vibe 3.2.1` |
+| 025-vibe-3-2-1-repin | 026-vibe-single-executor-loop | [Criteria TBD] | [Verification TBD] |
 <!-- /ANCHOR:phase-map -->
 
 ---

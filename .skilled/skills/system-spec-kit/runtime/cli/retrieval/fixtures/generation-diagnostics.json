@@ -2,10 +2,10 @@
   "counts": {
     "duplicate-phrase": 49,
     "missing-frontmatter": 7743,
-    "ok": 21875,
+    "ok": 21895,
     "valid-empty-list": 1582
   },
-  "documentsScanned": 31249,
+  "documentsScanned": 31269,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -27,7 +27,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "9b84e020d2a83959ee454d7478db6e863aba154028d3597bdbc47902004c9250",
+  "manifestHash": "a972a67df15e2778c799379e90beb486451108586efb3a72a78c0113f8a2dbf3",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -45,7 +45,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 48713,
+      "ok": 48746,
       "prose-sentence": 23,
       "single-token": 154,
       "stop-word-only": 1,
@@ -59871,6 +59871,10 @@
       "reason": "excluded directory"
     },
     {
+      "path": "specs/cli-external-orchestration/model-rosters/010-openscale-concurrency-limit/scratch",
+      "reason": "excluded directory"
+    },
+    {
       "path": "specs/cli-external-orchestration/model-rosters/z_archive",
       "reason": "excluded directory"
     },
@@ -60764,6 +60768,10 @@
     },
     {
       "path": "specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/025-vibe-3-2-1-repin/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/026-vibe-single-executor-loop/scratch",
       "reason": "excluded directory"
     },
     {
@@ -68184,6 +68192,14 @@
     },
     {
       "path": "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/012-tui-style-trials/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/013-claude-dark-theme/scratch",
       "reason": "excluded directory"
     },
     {

@@ -8,7 +8,7 @@ trigger_phrases:
   - "coverage graph script exit codes"
 importance_tier: important
 contextType: implementation
-version: 1.4.6.0
+version: 1.4.7.0
 ---
 
 # Deep Loop Runtime Script Interface Contract
@@ -93,7 +93,7 @@ The matrix above is the `classifyExitCode` set in `scripts/lib/cli-guards.cjs`, 
 | `loop-heartbeat.cjs` | 64 for a usage error. |
 | `run-now-sentinel.cjs` | 64 for a usage error. Otherwise the status of `append-mode-event.cjs` draining the staged events, raised to 1 when staging failed and the drain returned 0. |
 | `reduce-state.cjs` | 2 on state corruption. 3 on a bad argument, a missing spec folder, input validation or any other reducer failure. |
-| `workflow-steps.cjs` | 2 for an unknown subcommand, a failing step program, `refuse-single-vibe` and a gateway refusal during `replay-legacy-review`. 1 when `prior-lineage` cannot read an existing old config. See the source for each step's own paths. |
+| `workflow-steps.cjs` | 2 for an unknown subcommand, a failing step program and a gateway refusal during `replay-legacy-review`. 1 when `prior-lineage` cannot read an existing old config. See the source for each step's own paths. |
 | `verify-iteration.cjs` | 2 for a usage error, 1 when the iteration fails verification. |
 | `review-verdict.cjs`, `terminal-gates.cjs`, `frontier-admit.cjs` | 2 on any error. |
 | `synthesis-closeout.cjs` | 2 when a research synthesis fails its completeness invariant, 1 on any other error. |

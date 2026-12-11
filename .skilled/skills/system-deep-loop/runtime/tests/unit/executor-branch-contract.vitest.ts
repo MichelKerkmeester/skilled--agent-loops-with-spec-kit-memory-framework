@@ -181,6 +181,15 @@ describe('deep-loop executor branch contract', () => {
     expect(dshSingleBranchText('if_cli_codex:\n  command: codex\n')).toBe('');
   });
 
+  it('routes the cli-mistral-vibe branch through dispatch-iteration.cjs in both workflows', () => {
+    for (const [file, yaml] of workflows) {
+      const body = branchBody(stepText(yaml, 'step_dispatch_iteration'), 'if_cli_mistral_vibe');
+      expect(body, file).not.toContain('refuse-single-vibe');
+      expect(body, file)
+        .toContain('dispatch-iteration.cjs --executor cli-mistral-vibe {cli_dispatch_args} --spec-folder "{spec_folder}"');
+    }
+  });
+
   it('runs a single harness lineage through the shared builder in dispatch-iteration.cjs', () => {
     const body = harnessHandlerText(readFileSync(DISPATCH_SCRIPT, 'utf8'));
     expect(DSH_SINGLE_BRANCH_TOKENS.filter((token) => !body.includes(token))).toEqual([]);

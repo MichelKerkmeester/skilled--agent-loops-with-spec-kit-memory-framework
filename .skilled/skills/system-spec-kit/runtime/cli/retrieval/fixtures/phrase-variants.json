@@ -1,5 +1,5 @@
 {
-  "manifestHash": "9b84e020d2a83959ee454d7478db6e863aba154028d3597bdbc47902004c9250",
+  "manifestHash": "a972a67df15e2778c799379e90beb486451108586efb3a72a78c0113f8a2dbf3",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -17872,6 +17872,9 @@
     "bots tui pane tests": [
       "bots-tui pane tests"
     ],
+    "bots tui redesign mockups": [
+      "bots tui redesign mockups"
+    ],
     "bots tui reducer": [
       "bots-tui reducer"
     ],
@@ -23617,6 +23620,12 @@
     "claude code cli flags": [
       "claude code cli flags"
     ],
+    "claude code dark theme": [
+      "claude code dark theme"
+    ],
+    "claude code dark theme plan": [
+      "claude code dark theme plan"
+    ],
     "claude code deep reasoning delegation": [
       "claude code deep reasoning delegation"
     ],
@@ -23827,6 +23836,24 @@
     ],
     "claude cursor opencode copilot hooks": [
       "claude cursor opencode copilot hooks"
+    ],
+    "claude dark theme": [
+      "claude dark theme"
+    ],
+    "claude dark theme acceptance criteria": [
+      "claude dark theme acceptance criteria"
+    ],
+    "claude dark theme implementation summary": [
+      "claude dark theme implementation summary"
+    ],
+    "claude dark theme plan": [
+      "claude dark theme plan"
+    ],
+    "claude dark theme tasks": [
+      "claude dark theme tasks"
+    ],
+    "claude day palette": [
+      "claude day palette"
     ],
     "claude decision capture": [
       "claude decision capture"
@@ -26838,6 +26865,9 @@
     "cli opencode 2 0 3 0": [
       "cli-opencode 2.0.3.0"
     ],
+    "cli opencode 2 0 4 0": [
+      "cli-opencode 2.0.4.0"
+    ],
     "cli opencode authoring complete": [
       "cli-opencode authoring complete"
     ],
@@ -27117,6 +27147,9 @@
     "cli opencode v2 0 3 0": [
       "cli-opencode v2.0.3.0"
     ],
+    "cli opencode v2 0 4 0": [
+      "cli-opencode v2.0.4.0"
+    ],
     "cli opencode version detection": [
       "cli-opencode version detection"
     ],
@@ -27239,6 +27272,9 @@
     ],
     "cli pi 1 5 23 0": [
       "cli-pi 1.5.23.0"
+    ],
+    "cli pi 1 5 24 0": [
+      "cli-pi 1.5.24.0"
     ],
     "cli pi 1 5 3 0": [
       "cli-pi 1.5.3.0"
@@ -27462,6 +27498,9 @@
     ],
     "cli pi v1 5 23 0": [
       "cli-pi v1.5.23.0"
+    ],
+    "cli pi v1 5 24 0": [
+      "cli-pi v1.5.24.0"
     ],
     "cli pi v1 5 3 0": [
       "cli-pi v1.5.3.0"
@@ -44244,6 +44283,9 @@
     ],
     "design md chart delivery": [
       "design-md chart delivery"
+    ],
+    "design md color trial": [
+      "design md color trial"
     ],
     "design md colour system": [
       "design-md colour system"
@@ -84550,6 +84592,9 @@
     "opencode openscale default": [
       "opencode openscale default"
     ],
+    "opencode openscale slot lock": [
+      "opencode openscale slot lock"
+    ],
     "opencode overlay guard": [
       "opencode overlay guard"
     ],
@@ -85017,6 +85062,18 @@
     "openrouter session affinity fix": [
       "openrouter session affinity fix"
     ],
+    "openscale concurrency limit": [
+      "openscale concurrency limit"
+    ],
+    "openscale concurrency limit implementation summary": [
+      "openscale concurrency limit implementation summary"
+    ],
+    "openscale concurrency limit plan": [
+      "openscale concurrency limit plan"
+    ],
+    "openscale concurrency limit tasks": [
+      "openscale concurrency limit tasks"
+    ],
     "openscale deepseek provider": [
       "openscale deepseek provider"
     ],
@@ -85037,6 +85094,12 @@
     ],
     "openscale deepseek v4 1 flash provider for cli": [
       "openscale deepseek v4 1 flash provider for cli"
+    ],
+    "openscale slot lock": [
+      "openscale slot lock"
+    ],
+    "openscale two slot concurrency limit for cli pi": [
+      "openscale two slot concurrency limit for cli pi"
     ],
     "openscale unlimited plan pi opencode": [
       "openscale unlimited plan pi opencode"
@@ -90824,6 +90887,9 @@
     ],
     "phase 26 untuned behaviour arm": [
       "phase 26 untuned behaviour arm"
+    ],
+    "phase 26 vibe single executor loop": [
+      "phase 26 vibe single executor loop"
     ],
     "phase 27 alignment preexisting gaps": [
       "phase 27 alignment preexisting gaps"
@@ -101914,6 +101980,9 @@
     ],
     "refuse single lineage fanout run tasks": [
       "refuse single lineage fanout run tasks"
+    ],
+    "refuse single vibe removal": [
+      "refuse-single-vibe removal"
     ],
     "refuse symlink traversal at open": [
       "refuse symlink traversal at open"
@@ -117137,6 +117206,9 @@
     ],
     "single executor child preamble": [
       "single-executor child preamble"
+    ],
+    "single executor cli mistral vibe": [
+      "single executor cli-mistral-vibe"
     ],
     "single executor silent native fallback deep loop": [
       "single executor silent native fallback deep loop"
@@ -140113,6 +140185,18 @@
     "tsx boot spaced path hardening tasks": [
       "tsx boot spaced path hardening tasks"
     ],
+    "tui style trials": [
+      "tui style trials"
+    ],
+    "tui style trials implementation summary": [
+      "tui style trials implementation summary"
+    ],
+    "tui style trials plan": [
+      "tui style trials plan"
+    ],
+    "tui style trials tasks": [
+      "tui style trials tasks"
+    ],
     "tui ux followup": [
       "tui ux followup"
     ],
@@ -144400,6 +144484,21 @@
     ],
     "vibe session start hook": [
       "vibe session_start hook"
+    ],
+    "vibe single executor loop": [
+      "vibe single executor loop"
+    ],
+    "vibe single executor loop acceptance criteria": [
+      "vibe single executor loop acceptance criteria"
+    ],
+    "vibe single executor loop implementation summary": [
+      "vibe single executor loop implementation summary"
+    ],
+    "vibe single executor loop plan": [
+      "vibe single executor loop plan"
+    ],
+    "vibe single executor loop tasks": [
+      "vibe single executor loop tasks"
     ],
     "vibe sk code audit findings": [
       "vibe sk-code audit findings"

@@ -1,5 +1,5 @@
 {
-  "corpusHash": "39d5054ca2e5bb1dc8eed71af7452c3362d4b380344c47894fdae6c34febd8be",
+  "corpusHash": "4005b8f9d02fb2f02c4c804220d7d3fd292a074da37aaab34cff3edce1b23a03",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 31249,
+  "includedPathCount": 31269,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -1656,6 +1656,7 @@
     ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v2.0.1.0.md",
     ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v2.0.2.0.md",
     ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v2.0.3.0.md",
+    ".skilled/skills/cli-external-orchestration/cli-opencode/changelog/v2.0.4.0.md",
     ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/context-leaf-agent.md",
     ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/deep-research-agent-iterations.md",
     ".skilled/skills/cli-external-orchestration/cli-opencode/manual-testing-playbook/agent-routing/deep-review-agent-audit.md",
@@ -1917,6 +1918,7 @@
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.21.0.md",
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.22.0.md",
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.23.0.md",
+    ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.24.0.md",
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.3.0.md",
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.4.0.md",
     ".skilled/skills/cli-external-orchestration/cli-pi/changelog/v1.5.5.0.md",
@@ -10808,6 +10810,10 @@
     "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/plan.md",
     "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/spec.md",
     "specs/cli-external-orchestration/model-rosters/009-openscale-deepseek-provider/tasks.md",
+    "specs/cli-external-orchestration/model-rosters/010-openscale-concurrency-limit/implementation-summary.md",
+    "specs/cli-external-orchestration/model-rosters/010-openscale-concurrency-limit/plan.md",
+    "specs/cli-external-orchestration/model-rosters/010-openscale-concurrency-limit/spec.md",
+    "specs/cli-external-orchestration/model-rosters/010-openscale-concurrency-limit/tasks.md",
     "specs/cli-external-orchestration/opencode-platform/001-layer-3-own-paths-baseline/implementation-summary.md",
     "specs/cli-external-orchestration/opencode-platform/001-layer-3-own-paths-baseline/plan.md",
     "specs/cli-external-orchestration/opencode-platform/001-layer-3-own-paths-baseline/spec.md",
@@ -11652,6 +11658,11 @@
     "specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/025-vibe-3-2-1-repin/plan.md",
     "specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/025-vibe-3-2-1-repin/spec.md",
     "specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/025-vibe-3-2-1-repin/tasks.md",
+    "specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/026-vibe-single-executor-loop/acceptance-criteria.md",
+    "specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/026-vibe-single-executor-loop/implementation-summary.md",
+    "specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/026-vibe-single-executor-loop/plan.md",
+    "specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/026-vibe-single-executor-loop/spec.md",
+    "specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/026-vibe-single-executor-loop/tasks.md",
     "specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/decision-record.md",
     "specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/review-archive/2026-11-16T05-57-42Z/fanout-attribution.md",
     "specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/review-archive/2026-11-16T05-57-42Z/review-report.md",
@@ -22271,6 +22282,15 @@
     "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/plan.md",
     "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/spec.md",
     "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/tasks.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/012-tui-style-trials/implementation-summary.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/012-tui-style-trials/plan.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/012-tui-style-trials/spec.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/012-tui-style-trials/tasks.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/013-claude-dark-theme/acceptance-criteria.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/013-claude-dark-theme/implementation-summary.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/013-claude-dark-theme/plan.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/013-claude-dark-theme/spec.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/013-claude-dark-theme/tasks.md",
     "specs/system-skilled-bots/005-bots-refinement-research/decision-record.md",
     "specs/system-skilled-bots/005-bots-refinement-research/implementation-summary.md",
     "specs/system-skilled-bots/005-bots-refinement-research/plan.md",
@@ -31281,7 +31301,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "9b84e020d2a83959ee454d7478db6e863aba154028d3597bdbc47902004c9250",
+  "manifestHash": "a972a67df15e2778c799379e90beb486451108586efb3a72a78c0113f8a2dbf3",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -33232,6 +33252,10 @@
       "reason": "excluded directory"
     },
     {
+      "path": "specs/cli-external-orchestration/model-rosters/010-openscale-concurrency-limit/scratch",
+      "reason": "excluded directory"
+    },
+    {
       "path": "specs/cli-external-orchestration/model-rosters/z_archive",
       "reason": "excluded directory"
     },
@@ -34125,6 +34149,10 @@
     },
     {
       "path": "specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/025-vibe-3-2-1-repin/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/026-vibe-single-executor-loop/scratch",
       "reason": "excluded directory"
     },
     {
@@ -41545,6 +41573,14 @@
     },
     {
       "path": "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/012-tui-style-trials/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-skilled-bots/005-bots-refinement-research/013-claude-dark-theme/scratch",
       "reason": "excluded directory"
     },
     {

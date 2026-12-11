@@ -1522,8 +1522,15 @@ const DISPATCH_ENV_KEYS: Readonly<Partial<Record<ExecutorKind, readonly string[]
   'cli-deepseek-harness': ['DSH_HOME', 'DSH_SPEC_FOLDER', 'SYSTEM_SPEC_GATE_DISABLED', 'AI_SESSION_CHILD'],
   'cli-opencode': ['OPENCODE_CONFIG_CONTENT'],
   // The Vibe builder names a lineage-local home, which the per-kind filter drops when
-  // inherited, and turns off the session-start rebuild for a read-only lineage.
-  'cli-mistral-vibe': ['VIBE_HOME', 'SPECKIT_DIST_AUTO_REBUILD'],
+  // inherited, and turns off the session-start rebuild for a read-only lineage. A single
+  // iteration also names its packet and the child markers, as the harness does.
+  'cli-mistral-vibe': [
+    'VIBE_HOME',
+    'SPECKIT_DIST_AUTO_REBUILD',
+    'VIBE_SPEC_FOLDER',
+    'SYSTEM_SPEC_GATE_DISABLED',
+    'AI_SESSION_CHILD',
+  ],
 };
 
 // The one namespace a caller may name keys in for a single dispatch: the bot runtime's per-run

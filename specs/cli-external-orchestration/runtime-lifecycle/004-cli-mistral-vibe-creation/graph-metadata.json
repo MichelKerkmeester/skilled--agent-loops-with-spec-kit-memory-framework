@@ -28,7 +28,8 @@
     "cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/022-vibe-hook-playbook-and-live-scenarios",
     "cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/023-vibe-review-remediation",
     "cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/024-vibe-hook-review-2-remediation",
-    "cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/025-vibe-3-2-1-repin"
+    "cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/025-vibe-3-2-1-repin",
+    "cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/026-vibe-single-executor-loop"
   ],
   "manual": {
     "depends_on": [],
@@ -59,7 +60,7 @@
       "routes"
     ],
     "importance_tier": "normal",
-    "status": "complete",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "decision-record.md",
@@ -182,20 +183,20 @@
     ],
     "causal_summary": "The operator subscribed to Mistral, whose plan serves DeepSeek V4.1 Flash 1017 and GLM-5.3-Flash beside Mistral's own models and its Vibe coding agent",
     "created_at": "2026-11-14T12:01:21Z",
-    "last_save_at": "2026-12-05T13:04:30.376Z",
+    "last_save_at": "2026-12-10T17:47:25.939Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:ceac44beaba862a82317722e064a199876fb6468b3a7b41da23b83c436347768",
+    "source_fingerprint": "sha256:b115d092059a5318d470777b64dafa5354b75ac651f91bab725a99a98b5976b8",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "e51d6517c8efcfeb0a2429e095e1404cd61b210c27f641fccb2b5fdaa15b6956",
+      "spec.md": "7f89c3ad3137c91b468e2e417232fefa68ca922f87bcfe249bbd1ff0c96f9fcb",
       "decision-record.md": "d17652095b3c7b46c2309a360e61dd7d5ba3bb9f6e2e2d613e023210ab782a52"
     },
-    "last_active_child_id": "cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/022-vibe-hook-playbook-and-live-scenarios",
-    "last_active_at": "2026-11-16T14:13:20.687Z"
+    "last_active_child_id": "cli-external-orchestration/runtime-lifecycle/004-cli-mistral-vibe-creation/026-vibe-single-executor-loop",
+    "last_active_at": "2026-12-10T17:47:25.939Z"
   }
 }

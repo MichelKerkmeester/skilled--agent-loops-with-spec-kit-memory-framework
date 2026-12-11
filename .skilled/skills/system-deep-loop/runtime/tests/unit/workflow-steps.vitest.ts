@@ -289,15 +289,6 @@ describe('workflow-steps replay-legacy-review', () => {
   });
 });
 
-describe('workflow-steps refuse-single-vibe', () => {
-  it('exits 2 with the fan-out-only message', () => {
-    const result = run('refuse-single-vibe');
-    expect(result.status).toBe(2);
-    expect(result.stdout).toBe('');
-    expect(result.stderr).toBe('cli-mistral-vibe runs only as a fan-out lineage; rerun with --count=2 or a second --executor group, or choose another executor kind\n');
-  });
-});
-
 describe('workflow-steps dispatch', () => {
   it('exits 2 with the usage line on an unknown subcommand', () => {
     const result = run('no-such-step');

@@ -11,7 +11,7 @@ trigger_phrases:
   - "opencode openscale deepseek route"
 importance_tier: normal
 contextType: implementation
-version: 1.4.27.0
+version: 1.4.28.0
 ---
 
 # cli-opencode Providers, Models & Invocation
@@ -86,7 +86,9 @@ opencode-go gateway (subsidized "2x usage" rate). It fronts the DeepSeek, GLM, Q
 
 The operator's OpenScale Unlimited plan, base `https://api.openscale.so/v1`, OpenAI-compatible. It hosts this mode's **default model**, `openscale/deepseek/deepseek-v4.1-flash`. OpenScale is not on models.dev, so OpenCode knows it only through the `providers.openscale` block in the repository's `opencode.json`, which uses the OpenCode 2 `providers` schema and sets `reasoning_content` as the reasoning field. Pass the **three-segment** `openscale/deepseek/<id>` to `-m`: OpenScale names its models with the vendor path, and that path is the id sent on the wire. Confirm the listing with `opencode models --standalone` filtered for the `openscale/` prefix.
 
-> **The plan covers one model and two requests at a time.** A plan key (`sk-openscale-plan-…`) gets unlimited tokens on DeepSeek V4.1 Flash only. Any other OpenScale model, and any `:fast` id, returns `400 model_not_in_plan` on a plan key. The plan runs two requests at full speed. A third waits for a free slot by default rather than failing, and extra slots run at lower priority and lower speed. OpenScale also caps each account at 100 requests and 10M tokens per minute per model. Keep wide parallel work on another route: the deep-loop fan-out default stays on DevPass for that reason.
+> **The plan covers one model and two requests at a time.** A plan key (`sk-openscale-plan-…`) gets unlimited tokens on DeepSeek V4.1 Flash only. Any other OpenScale model, and any `:fast` id, returns `400 model_not_in_plan` on a plan key. OpenScale also caps each account at 100 requests and 10M tokens per minute per model. Keep wide parallel work on another route: the deep-loop fan-out default stays on DevPass for that reason.
+
+> **The plan allows 2 concurrent requests, machine-wide.** The cap is shared by every session and loop on the machine, not counted per session. Usage is unlimited, so width is the only limit. Run every OpenScale dispatch through [`../../cli-pi/scripts/openscale-slot.sh`](../../cli-pi/scripts/openscale-slot.sh), which holds one of two slots for the life of the command (§5 shows the wrapped envelope). Extra width goes to `opencode-go` or to the `cli-mistral-vibe` `deepseek-flash` alias, which this cap does not cover. Exit `75` from the script means no slot freed within `OPENSCALE_SLOT_WAIT` seconds (default 3600). Retry later and never bypass the script. A run that drops mid-stream with `other side closed` and exit `0` can be the local network rather than OpenScale.
 
 > **The credential comes from the Keychain.** Store the plan key once as the `openscale-api-key` Keychain item, then import it into OpenCode's credential store with the command in [`.pi/custom-providers.md`](../../../../../.pi/custom-providers.md) §6. The key never enters a process environment or a command line. An exported `OPENSCALE_API_KEY` also works for a direct dispatch, because the provider block lists it. The deep-loop fan-out does not pass that variable through to a child. The provider is declared in this repository's `opencode.json` only, so a dispatch started in another directory cannot resolve it and names a catalog route such as `llmgateway/deepseek-v4.1-flash-1017`.
 
@@ -138,13 +140,14 @@ Dispatch this mode's default without opening any other file:
 | Default format | `--format json` |
 
 ```bash
-cd "$REPO_ROOT" && opencode run --standalone \
+cd "$REPO_ROOT" && .skilled/skills/cli-external-orchestration/cli-pi/scripts/openscale-slot.sh \
+  opencode run --standalone \
   -m openscale/deepseek/deepseek-v4.1-flash#max \
   --format json \
   "<prompt>" </dev/null
 ```
 
-`openscale/deepseek/deepseek-v4.1-flash` is the single default for a direct dispatch. The deep-loop fan-out keeps `llmgateway/deepseek-v4.1-flash-1017` as its default for unpinned cli-opencode lineages, because the OpenScale plan runs only two requests at full speed. Confirm that `opencode models --standalone` lists the `<provider>/` prefix of the model you pass to `-m` first. A leading `cd` carries the working directory, and the model id carries the effort as its `#<level>` suffix. The install and upgrade path is in [install-and-versions.md](./install-and-versions.md).
+`openscale/deepseek/deepseek-v4.1-flash` is the single default for a direct dispatch, and it always runs inside the slot script. The deep-loop fan-out keeps `llmgateway/deepseek-v4.1-flash-1017` as its default for unpinned cli-opencode lineages, because the OpenScale plan allows only two concurrent requests across the machine. Confirm that `opencode models --standalone` lists the `<provider>/` prefix of the model you pass to `-m` first. A leading `cd` carries the working directory, and the model id carries the effort as its `#<level>` suffix. The install and upgrade path is in [install-and-versions.md](./install-and-versions.md).
 
 If the default provider is not configured, the mode ASKS the operator before substituting. It never silently swaps a model. See the auth pre-flight decision tree in [cli-reference.md](./cli-reference.md) §4.
 
@@ -172,9 +175,12 @@ When dispatching as a non-interactive child (spec-gate-neutralized worker), pref
 
 ```bash
 cd "$REPO_ROOT" && SYSTEM_SPEC_GATE_ENFORCE=0 AI_SESSION_CHILD=1 \
+  .skilled/skills/cli-external-orchestration/cli-pi/scripts/openscale-slot.sh \
   opencode run --standalone -m openscale/deepseek/deepseek-v4.1-flash#max --format json \
   "<prompt>" </dev/null > stdout.log 2> stderr.log
 ```
+
+- `openscale-slot.sh`: REQUIRED around every OpenScale dispatch. It holds one of the two machine-wide slots, returns the command's exit code, and exits `75` with `openscale-slot: no slot free` in `stderr.log` when none frees in time. A dispatch on another provider runs without it.
 
 - `SYSTEM_SPEC_GATE_ENFORCE=0 AI_SESSION_CHILD=1`: neutralizes the spec-gate for a bound child worker so it does not stall waiting on an interactive Gate-3 answer.
 - `</dev/null`: REQUIRED before stdout/stderr redirects. opencode reads stdin at startup and hangs at 0% CPU without an EOF. See [integration-patterns.md](./integration-patterns.md) §6.
