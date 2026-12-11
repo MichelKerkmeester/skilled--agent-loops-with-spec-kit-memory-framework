@@ -142,6 +142,7 @@ The operator reopened this packet to fix the ten follow-ups on the STOP row (dec
 - [x] T050 Assert the linked-worktree refusal through the real run path (cli-run.vitest.ts). Verify: the new case passes. Evidence: "prints the linked-worktree refusal through the run CLI" passes (1 passed) on a real linked worktree.
 - [x] T051 Recheck pf_01 on the final head. Verify: full pty_smoke runs with TERM unset pass. Evidence: env -u TERM cargo test --locked --test pty_smoke three times, 38 passed 0 failed each; not reproduced in seven full runs, closed as not reproducible.
 - [x] T052 Run the follow-up scenarios and all gates, then commit and push. Verify: cycles.md rows, gate output, git status -sb even. Evidence: eight follow-up rows in cycles.md section 2, all PASS; vitest 1972 passed; bots-tui cargo test 1323 passed, 0 failed; cargo fmt --check and clippy -D warnings clean; post-commit-leg 34 passed; trigger index and recursive strict validate rerun before the commit; committed and pushed on worktrees/671-bots-refinement-research.
+- [x] T053 Retake the published terminal pictures from the final head. Evidence: the capture harness from 004-chat-ux-redesign/004-open-items-fixes ran 116 desktop and 16 phone shots at a2e3ffb31c7 with no failed shot after retaking 01 and 103; 129 of 132 frames changed (moved relative times, per-tab read age, Inbox footer hints), 3 came out byte-identical; the component gallery re-rendered 36 pictures, 32 byte-identical and 4 replaced; both indexes and the contact sheet name the new head.
 <!-- /ANCHOR:phase-3 -->
 
 ---

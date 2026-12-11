@@ -80,7 +80,7 @@ The cycle log records 9 cycles, 0 P0 and 26 P1 findings. Every P1 is recorded as
 - Carrying the identity pin into jobs waits on the operator against ADR-006. The operator chose to refuse a mismatched shell pin (Q004), so the CLI and install now exit 4 with `bots: identity-mismatch: ...` before reading or pinning state.
 - An Inbox whose read failed still offered Enter open. The footer now leaves out Enter open and select on an empty or errored Inbox.
 
-The unused help title was deleted (Q005), and `pf_01` was closed as not reproducible after seven clean full runs.
+The published terminal pictures were retaken from the final head: 132 terminal frames and the 4 component pictures that had changed. The unused help title was deleted (Q005), and `pf_01` was closed as not reproducible after seven clean full runs.
 
 Follow-up gates: vitest 1972 passed; bots-tui cargo test 1323 passed, 0 failed; cargo fmt --check and clippy -D warnings clean; post-commit-leg 34 passed.
 
