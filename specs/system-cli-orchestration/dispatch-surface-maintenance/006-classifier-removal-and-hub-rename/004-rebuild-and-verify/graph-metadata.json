@@ -198,7 +198,7 @@
     ],
     "causal_summary": "Generated artifacts still carry the old names: the advisor graph lists cli-classifier, the trigger index and retrieval fixtures name the old paths, and compiled routing hashes cover renamed files",
     "created_at": "2026-12-11T06:44:06Z",
-    "last_save_at": "2026-12-11T15:32:28.622Z",
+    "last_save_at": "2026-12-11T18:12:14.129Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -208,13 +208,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:2cecd8aa25bb410780e0de8000958e029d6e2935fd70c4f66e78a5ffbebd1a06",
+    "source_fingerprint": "sha256:bb994b2eca6ffd0d83437913bb6ae7a1c489ad385ccb9c955c777f8ca14dc09d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "acc32f2b852d15b0e99ba587289326f27af8268ad6ab4b1057b2e7c24fdd5041",
       "plan.md": "4fb965093138ea4865a6640659df3ccd7132cd72894b816dd7d9d54d1310d8e9",
       "tasks.md": "8f9d1f7b70eee5b1c5e6d74df49065f3ebcd2e02d9ab163845f6f9333c1201f3",
-      "implementation-summary.md": "3e817f5e3f20f20249399547146dc264e2431063ba18e4ab7989e143828914d9"
+      "implementation-summary.md": "da3dfb14ed49516984ee5b3abd7252cb5ab19dd257c113b2b475aeb5ac784e8f"
     },
     "last_active_at": null
   }

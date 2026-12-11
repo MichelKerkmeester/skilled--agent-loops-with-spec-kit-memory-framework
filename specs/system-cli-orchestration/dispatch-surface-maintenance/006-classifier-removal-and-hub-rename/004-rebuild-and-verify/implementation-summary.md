@@ -119,6 +119,10 @@ Main's numbers were recorded first. Then each store was rebuilt with its own gen
 | `/local-skilled-alignment` over the change, Luna xhigh fast | n/a | Battery 564 pass, 80 fail. The cause of 76 packet failures and the stale deep-loop contracts was this change, and both are fixed. Report in `../alignment/skilled-alignment/report.md`, recheck in `../alignment/skilled-recheck/recheck.md` |
 | `check-contract-drift.cjs` | OK, 2 commands | OK, 2 commands, after recompiling `deep/review` and `deep/research` |
 | `validate.sh --strict` on every changed packet | n/a | 1,256 of 1,258 pass after the graph-metadata refresh. Both failures fail identically on main |
+| Merge of main (four commits, OpenScale slot cap and sk-design removal) | n/a | Rename conflicts resolved so main's cli-opencode, cli-pi and `010-openscale-concurrency-limit` edits sit under the new hub and track. No tracked file outside this packet names the old hub |
+| Ten alignment findings fixed by DeepSeek Flash max workers through `opencode run` | n/a | 10 of 10 DONE, each diff checked against the code it cites. The CLI gold builder now throws `GOLD_MISMATCH` on a wrong fixture expectation and still builds 17 cases from the real one |
+| `compiled-route-guard.cjs` after the rebuild | n/a | All hubs fresh or excused. The Vibe playbook records the live policy hash `dabf6804...` |
+| `relocate-real-pipeline.vitest.ts` after commit | 4/4 | 4/4 |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -126,7 +130,7 @@ Main's numbers were recorded first. Then each store was rebuilt with its own gen
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **`relocate-real-pipeline.vitest.ts` fails here with `spawnSync git ENOBUFS`.** About 11,000 uncommitted changes overflow its git output buffer. Main passes 4/4. Re-run it after the branch is committed.
+1. **Five alignment findings stay open on purpose.** The advisor probe rankings PRB-01, PRB-02, D-S8-01 and D-S8-02 rank the same on main and need a tuning change, and BAT-01 is a generated benchmark report.
 2. **The hub no longer scores on the word "external".** Its old id contained that word, so prompts that say "external cli" score the hub about 0.03 lower than on main. Top-1 is unchanged in every probe.
 3. **The operator-local alignment assets still name the old hub.** Their `executors.json` preamble paths and two `topics.json` code roots point at `cli-external-orchestration`, and they are shared with the primary checkout through a link. Update them when this branch merges, or the alignment lanes lose their preamble.
 <!-- /ANCHOR:limitations -->
