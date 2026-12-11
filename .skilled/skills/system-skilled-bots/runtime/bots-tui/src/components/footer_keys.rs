@@ -18,7 +18,7 @@ use unicode_width::UnicodeWidthStr;
 
 use crate::components::clip_spans;
 use crate::components::status_line::without_speaker;
-use crate::keys::{FooterLine, Row};
+use crate::keys::{Action, Context, FooterLine, Row};
 use crate::state::State;
 use crate::style::look::{Look, Tier};
 use crate::style::sheet::SHEET;
@@ -53,6 +53,16 @@ fn label_rows(state: &State, line: FooterLine) -> Vec<&'static Row> {
             continue;
         }
         if !crate::keys::row_holds(row, &facts) {
+            continue;
+        }
+        if state.active_tab == crate::ids::Tab::Inbox
+            && state.inbox.pane_state() == crate::state::PaneState::Empty
+            && row.context == Context::List
+            && matches!(
+                row.action,
+                Action::MoveUp | Action::MoveDown | Action::OpenItem
+            )
+        {
             continue;
         }
         // An open file list takes every key but a few for itself and names its own on its row, so

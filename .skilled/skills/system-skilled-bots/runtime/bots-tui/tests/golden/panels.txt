@@ -6094,7 +6094,7 @@ style 39:71-76 fg=LightBlue bg=Reset mod=BOLD
 style 39:77-81 fg=Reset bg=Reset mod=DIM
 
 === palette: the filtered menu 30x7 color
-Too small 30x7 · needs 24x8 ·
+Too small · Ctrl+D exit
 
 
 
@@ -6103,7 +6103,7 @@ Too small 30x7 · needs 24x8 ·
 
 
 === palette: the filtered menu 24x7 color
-Too small 24x7 · needs 2
+Too small · Ctrl+D exit
 
 
 
@@ -6112,7 +6112,7 @@ Too small 24x7 · needs 2
 
 
 === palette: the filtered menu 23x8 color
-Too small 23x8 · needs
+Too small · Ctrl+D exit
 
 
 
@@ -6336,7 +6336,7 @@ style 39:71-76 fg=LightBlue bg=Reset mod=BOLD
 style 39:77-81 fg=Reset bg=Reset mod=DIM
 
 === palette: the filtered menu 30x7 ascii
-Too small 30x7 - needs 24x8 -
+Too small - Ctrl+D exit
 
 
 
@@ -6345,7 +6345,7 @@ Too small 30x7 - needs 24x8 -
 
 
 === palette: the filtered menu 24x7 ascii
-Too small 24x7 - needs 2
+Too small - Ctrl+D exit
 
 
 
@@ -6354,7 +6354,7 @@ Too small 24x7 - needs 2
 
 
 === palette: the filtered menu 23x8 ascii
-Too small 23x8 - needs
+Too small - Ctrl+D exit
 
 
 

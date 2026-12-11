@@ -6,8 +6,9 @@
 //! line, and a folded heading opens while the selection stands on it or inside its group.
 
 use super::support::*;
-use bots_tui::ids::Tab;
+use bots_tui::ids::{ItemId, Tab};
 use bots_tui::keys::Key;
+use bots_tui::model::{ActivityGroup, ActivityRow, InboxItem, ItemState, RunState};
 use bots_tui::state::{Msg, Payload};
 use bots_tui::update::update;
 use bots_tui::Options;
@@ -64,6 +65,78 @@ fn the_quiet_groups_draw_folded() {
     ] {
         assert!(!joined.contains(hidden), "{hidden} drew in {joined}");
     }
+}
+
+/// Failed rows with reasons count their second line when the quiet groups decide whether to fold.
+#[test]
+fn failed_reason_lines_fold_the_quiet_groups_before_the_tail_is_clipped() {
+    let mut state = base(60, 20, Tab::Activity);
+    land(
+        &mut state,
+        Payload::Inbox(vec![InboxItem {
+            id: ItemId("ask".to_string()),
+            bot_id: "alpha".to_string(),
+            question: "Ship it?".to_string(),
+            state: ItemState::Open,
+            ..InboxItem::default()
+        }]),
+    );
+    let row = |bot_id: &str, run_state: RunState| ActivityRow {
+        identity: bot_id.to_string(),
+        bot_id: bot_id.to_string(),
+        state: run_state,
+        ..ActivityRow::default()
+    };
+    let group = |id: &str, title: &str, rows: Vec<ActivityRow>| ActivityGroup {
+        id: id.to_string(),
+        title: title.to_string(),
+        rows,
+    };
+    let failed = |bot_id: &str, reason: &str, detail: &str| ActivityRow {
+        reason: Some(reason.to_string()),
+        detail: Some(detail.to_string()),
+        ..row(bot_id, RunState::Failed)
+    };
+    land(
+        &mut state,
+        Payload::Activity(vec![
+            group(
+                "needs-you",
+                "Needs you",
+                vec![row("alpha", RunState::NeedsYou)],
+            ),
+            group(
+                "scheduled",
+                "Scheduled",
+                vec![row("beta", RunState::Scheduled)],
+            ),
+            group(
+                "done",
+                "Done",
+                ["gamma", "delta", "epsilon", "theta"]
+                    .into_iter()
+                    .map(|bot_id| row(bot_id, RunState::Done))
+                    .collect(),
+            ),
+            group(
+                "failed",
+                "Failed",
+                vec![
+                    failed("helper", "timeout", "environment"),
+                    failed("zeta", "stopped", "operator"),
+                ],
+            ),
+        ]),
+    );
+
+    let drawn = lines(&state, 60, 20, Options::default());
+    let joined = drawn.join("\n");
+    assert!(has(&drawn, "▸ Scheduled 1"), "{drawn:#?}");
+    assert!(has(&drawn, "▸ Done 4"), "{drawn:#?}");
+    assert!(joined.contains("✗ helper"), "{joined}");
+    assert!(joined.contains("timeout · environment"), "{joined}");
+    assert!(joined.contains("✗ zeta"), "{joined}");
+    assert!(joined.contains("stopped · operator"), "{joined}");
 }
 
 /// A folded heading opens while it is selected, the walk goes on into its rows, and the group

@@ -11,6 +11,7 @@
 use ratatui::layout::Rect;
 use ratatui::widgets::Paragraph;
 use ratatui::Frame;
+use unicode_width::UnicodeWidthStr;
 
 use crate::style::look::Look;
 use crate::style::metrics::{MIN_COLS, MIN_ROWS};
@@ -23,9 +24,17 @@ use crate::style::metrics::{MIN_COLS, MIN_ROWS};
 /// needs and the key that leaves it.
 pub fn line(cols: u16, rows: u16, look: &Look) -> String {
     let separator = look.glyph(|glyphs| glyphs.separator);
-    format!(
+    let full = format!(
         "Too small {cols}x{rows} {separator} needs {MIN_COLS}x{MIN_ROWS} {separator} Ctrl+D exit"
-    )
+    );
+    if UnicodeWidthStr::width(full.as_str()) <= usize::from(cols) {
+        return full;
+    }
+    let short = format!("Too small {separator} Ctrl+D exit");
+    if UnicodeWidthStr::width(short.as_str()) <= usize::from(cols) {
+        return short;
+    }
+    "Ctrl+D exit".to_string()
 }
 
 /// Draws the one line on the first row of an area too small to hold the shell.
@@ -66,5 +75,7 @@ mod tests {
         let row = drawn(48, 6);
         assert!(row.contains("48x6"), "the size is not named: {row:?}");
         assert!(row.contains("24x8"), "the floor is not named: {row:?}");
+        assert_eq!(drawn(23, 8).trim_end(), "Too small · Ctrl+D exit");
+        assert_eq!(drawn(22, 8).trim_end(), "Ctrl+D exit");
     }
 }

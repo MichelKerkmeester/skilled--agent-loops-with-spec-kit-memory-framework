@@ -323,6 +323,15 @@ fn reduce(state: &mut State, msg: Msg) -> Vec<Effect> {
             let pending = state.identity_pending();
             on_fetched(state, surface, generation, outcome);
             let mut effects = Vec::new();
+            // Until the status read names this checkout, no other pane can issue a filtered read.
+            // Give those panes the same failure so their loading state does not hide the cause.
+            if surface == Surface::Status && generation == state.status.generation {
+                if let Some(error) = state.status.error.clone() {
+                    state.inbox.error = Some(error.clone());
+                    state.activity.error = Some(error.clone());
+                    state.routines.error = Some(error);
+                }
+            }
             // The first status read names the bots, so the chat pane can choose one and read it.
             if surface == Surface::Status && chat_first_choice(state) {
                 effects.extend(issue_chat_fetch(state));

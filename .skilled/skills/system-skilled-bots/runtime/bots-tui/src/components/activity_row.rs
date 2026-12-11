@@ -167,13 +167,7 @@ pub fn done_unseen(state: &State, row: &ActivityRow) -> bool {
 /// question it waits on, under a failed or stopped row the reason it ended, or under a working row
 /// why it needs a look or else what its run is doing.
 pub fn activity_row_lines(state: &State, row: &ActivityRow) -> usize {
-    let asks = row.state == RunState::NeedsYou && question(state, row).is_some();
-    let doing = row.state == RunState::Working && row.progress.is_some();
-    if asks || doing || reason(row).is_some() {
-        2
-    } else {
-        1
-    }
+    crate::state::activity_row_lines(state, row)
 }
 
 /// One activity row's display lines: the focus mark, the state marker, the name and the age at the

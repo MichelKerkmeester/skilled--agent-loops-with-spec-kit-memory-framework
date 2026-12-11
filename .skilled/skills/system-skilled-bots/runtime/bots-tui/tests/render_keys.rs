@@ -695,13 +695,7 @@ fn too_small_draws_resize_line_only() {
     for (cols, rows) in [(23, 8), (24, 7)] {
         let mut state = shell(cols, rows);
         let drawn = draw(&state, cols, rows);
-        // The line names the size the terminal has, and the floor it needs as far as the row holds.
-        let head = format!("Too small {cols}x{rows}");
-        let shown: String = head.chars().take(usize::from(cols)).collect();
-        assert!(
-            drawn[0].starts_with(shown.trim_end()),
-            "at {cols}x{rows}: {drawn:?}"
-        );
+        assert_eq!(drawn[0].trim_end(), "Too small · Ctrl+D exit");
         for row in &drawn[1..] {
             assert_eq!(row, "", "at {cols}x{rows}");
         }
@@ -722,8 +716,12 @@ fn too_small_draws_resize_line_only() {
             }
             let state = shell(cols, rows);
             let drawn = draw(&state, cols, rows);
-            let head = format!("Too small {cols}x{rows}");
-            let shown: String = head.chars().take(usize::from(cols)).collect();
+            let expected = if cols >= 23 {
+                "Too small · Ctrl+D exit"
+            } else {
+                "Ctrl+D exit"
+            };
+            let shown: String = expected.chars().take(usize::from(cols)).collect();
             assert!(
                 drawn[0].starts_with(shown.trim_end()),
                 "at {cols}x{rows}: {:?}",
@@ -731,6 +729,20 @@ fn too_small_draws_resize_line_only() {
             );
         }
     }
+}
+
+/// An empty Inbox names the keys that still act, but no open or selection keys.
+#[test]
+fn empty_inbox_footer_omits_list_keys() {
+    let state = State {
+        active_tab: Tab::Inbox,
+        ..shell(80, 24)
+    };
+    let drawn = draw(&state, 80, 24);
+    assert!(!drawn[23].contains("Enter open"), "{}", drawn[23]);
+    assert!(!drawn[23].contains("↑↓ select"), "{}", drawn[23]);
+    assert!(drawn[23].contains("Alt+1..4 tabs"), "{}", drawn[23]);
+    assert!(drawn[23].contains("? help"), "{}", drawn[23]);
 }
 
 /// The strip ends on the age of the newest read rather than a bot count, because the bots column

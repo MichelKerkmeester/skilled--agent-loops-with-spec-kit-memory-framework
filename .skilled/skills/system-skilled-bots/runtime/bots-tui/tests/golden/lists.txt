@@ -7513,7 +7513,7 @@ style 39:70-74 fg=Reset bg=Reset mod=DIM
  │                                                                            │
  │                                                                            │
  ╰────────────────────────────────────────────────────────────────────────────╯
- Enter open   Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
+ Alt+1..4 tabs   / commands   ? help   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -7569,18 +7569,14 @@ style 20:78-78 fg=LightBlue bg=Reset mod=NONE
 style 21:1-1 fg=LightBlue bg=Reset mod=NONE
 style 21:78-78 fg=LightBlue bg=Reset mod=NONE
 style 22:1-78 fg=LightBlue bg=Reset mod=NONE
-style 23:1-5 fg=LightBlue bg=Reset mod=BOLD
-style 23:6-10 fg=Reset bg=Reset mod=DIM
-style 23:14-21 fg=LightBlue bg=Reset mod=BOLD
-style 23:22-26 fg=Reset bg=Reset mod=DIM
-style 23:30-31 fg=LightBlue bg=Reset mod=BOLD
-style 23:32-38 fg=Reset bg=Reset mod=DIM
-style 23:42-42 fg=LightBlue bg=Reset mod=BOLD
-style 23:43-51 fg=Reset bg=Reset mod=DIM
-style 23:55-55 fg=LightBlue bg=Reset mod=BOLD
-style 23:56-60 fg=Reset bg=Reset mod=DIM
-style 23:64-69 fg=LightBlue bg=Reset mod=BOLD
-style 23:70-74 fg=Reset bg=Reset mod=DIM
+style 23:1-8 fg=LightBlue bg=Reset mod=BOLD
+style 23:9-13 fg=Reset bg=Reset mod=DIM
+style 23:17-17 fg=LightBlue bg=Reset mod=BOLD
+style 23:18-26 fg=Reset bg=Reset mod=DIM
+style 23:30-30 fg=LightBlue bg=Reset mod=BOLD
+style 23:31-35 fg=Reset bg=Reset mod=DIM
+style 23:39-44 fg=LightBlue bg=Reset mod=BOLD
+style 23:45-49 fg=Reset bg=Reset mod=DIM
 
 === Inbox, empty, banner hidden 120x40 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                          read 0s ago
@@ -7622,7 +7618,7 @@ style 23:70-74 fg=Reset bg=Reset mod=DIM
       │ │                                                                                                             │
       │ │                                                                                                             │
       │ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
- Enter open   Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
+ Alt+1..4 tabs   / commands   ? help   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -7749,18 +7745,14 @@ style 37:8-8 fg=LightBlue bg=Reset mod=NONE
 style 37:118-118 fg=LightBlue bg=Reset mod=NONE
 style 38:6-6 fg=Reset bg=Reset mod=DIM
 style 38:8-118 fg=LightBlue bg=Reset mod=NONE
-style 39:1-5 fg=LightBlue bg=Reset mod=BOLD
-style 39:6-10 fg=Reset bg=Reset mod=DIM
-style 39:14-21 fg=LightBlue bg=Reset mod=BOLD
-style 39:22-26 fg=Reset bg=Reset mod=DIM
-style 39:30-31 fg=LightBlue bg=Reset mod=BOLD
-style 39:32-38 fg=Reset bg=Reset mod=DIM
-style 39:42-42 fg=LightBlue bg=Reset mod=BOLD
-style 39:43-51 fg=Reset bg=Reset mod=DIM
-style 39:55-55 fg=LightBlue bg=Reset mod=BOLD
-style 39:56-60 fg=Reset bg=Reset mod=DIM
-style 39:64-69 fg=LightBlue bg=Reset mod=BOLD
-style 39:70-74 fg=Reset bg=Reset mod=DIM
+style 39:1-8 fg=LightBlue bg=Reset mod=BOLD
+style 39:9-13 fg=Reset bg=Reset mod=DIM
+style 39:17-17 fg=LightBlue bg=Reset mod=BOLD
+style 39:18-26 fg=Reset bg=Reset mod=DIM
+style 39:30-30 fg=LightBlue bg=Reset mod=BOLD
+style 39:31-35 fg=Reset bg=Reset mod=DIM
+style 39:39-44 fg=LightBlue bg=Reset mod=BOLD
+style 39:45-49 fg=Reset bg=Reset mod=DIM
 
 === Inbox, empty, banner hidden 24x8 color
  1  2 Inbox  3  4
@@ -7820,7 +7812,7 @@ style 7:15-19 fg=Reset bg=Reset mod=DIM
  │                                                                            │
  │                                                                            │
  ╰────────────────────────────────────────────────────────────────────────────╯
- Enter open   Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
+ Alt+1..4 tabs   / commands   ? help   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -7834,18 +7826,14 @@ style 0:46-49 fg=Reset bg=Reset mod=DIM
 style 0:68-78 fg=Reset bg=Reset mod=DIM
 style 2:3-19 fg=Reset bg=Reset mod=BOLD
 style 3:3-42 fg=Reset bg=Reset mod=DIM
-style 23:1-5 fg=Reset bg=Reset mod=BOLD
-style 23:6-10 fg=Reset bg=Reset mod=DIM
-style 23:14-21 fg=Reset bg=Reset mod=BOLD
-style 23:22-26 fg=Reset bg=Reset mod=DIM
-style 23:30-31 fg=Reset bg=Reset mod=BOLD
-style 23:32-38 fg=Reset bg=Reset mod=DIM
-style 23:42-42 fg=Reset bg=Reset mod=BOLD
-style 23:43-51 fg=Reset bg=Reset mod=DIM
-style 23:55-55 fg=Reset bg=Reset mod=BOLD
-style 23:56-60 fg=Reset bg=Reset mod=DIM
-style 23:64-69 fg=Reset bg=Reset mod=BOLD
-style 23:70-74 fg=Reset bg=Reset mod=DIM
+style 23:1-8 fg=Reset bg=Reset mod=BOLD
+style 23:9-13 fg=Reset bg=Reset mod=DIM
+style 23:17-17 fg=Reset bg=Reset mod=BOLD
+style 23:18-26 fg=Reset bg=Reset mod=DIM
+style 23:30-30 fg=Reset bg=Reset mod=BOLD
+style 23:31-35 fg=Reset bg=Reset mod=DIM
+style 23:39-44 fg=Reset bg=Reset mod=BOLD
+style 23:45-49 fg=Reset bg=Reset mod=DIM
 
 === Inbox, empty, banner hidden 80x24 ascii
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                  read 0s ago
@@ -7871,7 +7859,7 @@ style 23:70-74 fg=Reset bg=Reset mod=DIM
  |                                                                            |
  |                                                                            |
  +----------------------------------------------------------------------------+
- Enter open   Alt+1..4 tabs   ^v select   / commands   ? help   Ctrl+D exit
+ Alt+1..4 tabs   / commands   ? help   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -7927,18 +7915,14 @@ style 20:78-78 fg=LightBlue bg=Reset mod=NONE
 style 21:1-1 fg=LightBlue bg=Reset mod=NONE
 style 21:78-78 fg=LightBlue bg=Reset mod=NONE
 style 22:1-78 fg=LightBlue bg=Reset mod=NONE
-style 23:1-5 fg=LightBlue bg=Reset mod=BOLD
-style 23:6-10 fg=Reset bg=Reset mod=DIM
-style 23:14-21 fg=LightBlue bg=Reset mod=BOLD
-style 23:22-26 fg=Reset bg=Reset mod=DIM
-style 23:30-31 fg=LightBlue bg=Reset mod=BOLD
-style 23:32-38 fg=Reset bg=Reset mod=DIM
-style 23:42-42 fg=LightBlue bg=Reset mod=BOLD
-style 23:43-51 fg=Reset bg=Reset mod=DIM
-style 23:55-55 fg=LightBlue bg=Reset mod=BOLD
-style 23:56-60 fg=Reset bg=Reset mod=DIM
-style 23:64-69 fg=LightBlue bg=Reset mod=BOLD
-style 23:70-74 fg=Reset bg=Reset mod=DIM
+style 23:1-8 fg=LightBlue bg=Reset mod=BOLD
+style 23:9-13 fg=Reset bg=Reset mod=DIM
+style 23:17-17 fg=LightBlue bg=Reset mod=BOLD
+style 23:18-26 fg=Reset bg=Reset mod=DIM
+style 23:30-30 fg=LightBlue bg=Reset mod=BOLD
+style 23:31-35 fg=Reset bg=Reset mod=DIM
+style 23:39-44 fg=LightBlue bg=Reset mod=BOLD
+style 23:45-49 fg=Reset bg=Reset mod=DIM
 
 === Inbox, empty, banner hidden 120x40 mono
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                          read 0s ago
@@ -7980,7 +7964,7 @@ style 23:70-74 fg=Reset bg=Reset mod=DIM
       │ │                                                                                                             │
       │ │                                                                                                             │
       │ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
- Enter open   Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
+ Alt+1..4 tabs   / commands   ? help   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -8032,18 +8016,14 @@ style 35:6-6 fg=Reset bg=Reset mod=DIM
 style 36:6-6 fg=Reset bg=Reset mod=DIM
 style 37:6-6 fg=Reset bg=Reset mod=DIM
 style 38:6-6 fg=Reset bg=Reset mod=DIM
-style 39:1-5 fg=Reset bg=Reset mod=BOLD
-style 39:6-10 fg=Reset bg=Reset mod=DIM
-style 39:14-21 fg=Reset bg=Reset mod=BOLD
-style 39:22-26 fg=Reset bg=Reset mod=DIM
-style 39:30-31 fg=Reset bg=Reset mod=BOLD
-style 39:32-38 fg=Reset bg=Reset mod=DIM
-style 39:42-42 fg=Reset bg=Reset mod=BOLD
-style 39:43-51 fg=Reset bg=Reset mod=DIM
-style 39:55-55 fg=Reset bg=Reset mod=BOLD
-style 39:56-60 fg=Reset bg=Reset mod=DIM
-style 39:64-69 fg=Reset bg=Reset mod=BOLD
-style 39:70-74 fg=Reset bg=Reset mod=DIM
+style 39:1-8 fg=Reset bg=Reset mod=BOLD
+style 39:9-13 fg=Reset bg=Reset mod=DIM
+style 39:17-17 fg=Reset bg=Reset mod=BOLD
+style 39:18-26 fg=Reset bg=Reset mod=DIM
+style 39:30-30 fg=Reset bg=Reset mod=BOLD
+style 39:31-35 fg=Reset bg=Reset mod=DIM
+style 39:39-44 fg=Reset bg=Reset mod=BOLD
+style 39:45-49 fg=Reset bg=Reset mod=DIM
 
 === Inbox, empty, banner hidden 120x40 ascii
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                          read 0s ago
@@ -8085,7 +8065,7 @@ style 39:70-74 fg=Reset bg=Reset mod=DIM
       | |                                                                                                             |
       | |                                                                                                             |
       | +-------------------------------------------------------------------------------------------------------------+
- Enter open   Alt+1..4 tabs   ^v select   / commands   ? help   Ctrl+D exit
+ Alt+1..4 tabs   / commands   ? help   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -8212,18 +8192,14 @@ style 37:8-8 fg=LightBlue bg=Reset mod=NONE
 style 37:118-118 fg=LightBlue bg=Reset mod=NONE
 style 38:6-6 fg=Reset bg=Reset mod=DIM
 style 38:8-118 fg=LightBlue bg=Reset mod=NONE
-style 39:1-5 fg=LightBlue bg=Reset mod=BOLD
-style 39:6-10 fg=Reset bg=Reset mod=DIM
-style 39:14-21 fg=LightBlue bg=Reset mod=BOLD
-style 39:22-26 fg=Reset bg=Reset mod=DIM
-style 39:30-31 fg=LightBlue bg=Reset mod=BOLD
-style 39:32-38 fg=Reset bg=Reset mod=DIM
-style 39:42-42 fg=LightBlue bg=Reset mod=BOLD
-style 39:43-51 fg=Reset bg=Reset mod=DIM
-style 39:55-55 fg=LightBlue bg=Reset mod=BOLD
-style 39:56-60 fg=Reset bg=Reset mod=DIM
-style 39:64-69 fg=LightBlue bg=Reset mod=BOLD
-style 39:70-74 fg=Reset bg=Reset mod=DIM
+style 39:1-8 fg=LightBlue bg=Reset mod=BOLD
+style 39:9-13 fg=Reset bg=Reset mod=DIM
+style 39:17-17 fg=LightBlue bg=Reset mod=BOLD
+style 39:18-26 fg=Reset bg=Reset mod=DIM
+style 39:30-30 fg=LightBlue bg=Reset mod=BOLD
+style 39:31-35 fg=Reset bg=Reset mod=DIM
+style 39:39-44 fg=LightBlue bg=Reset mod=BOLD
+style 39:45-49 fg=Reset bg=Reset mod=DIM
 
 === Inbox, stale with the rows kept 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat              read 2m ago
@@ -21908,7 +21884,7 @@ style 7:12-17 fg=LightBlue bg=Reset mod=BOLD
 style 7:18-22 fg=Reset bg=Reset mod=DIM
 
 === sweep: a frame one column under the floor 23x8 ascii
-Too small 23x8 - needs
+Too small - Ctrl+D exit
 
 
 
@@ -23191,7 +23167,7 @@ cursor 5,5
 
    ❯ zq7
 
- Esc leave  Ctrl+D exit
+ Enter send  Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:4-4 fg=Reset bg=Reset mod=BOLD
 style 0:5-8 fg=Yellow bg=Reset mod=BOLD
@@ -23201,10 +23177,10 @@ style 0:14-14 fg=Reset bg=Reset mod=BOLD | DIM | REVERSED
 style 0:15-20 fg=Reset bg=Reset mod=BOLD | REVERSED
 style 1:3-20 fg=LightBlue bg=Reset mod=BOLD
 style 7:3-3 fg=LightBlue bg=Reset mod=BOLD
-style 9:1-3 fg=LightBlue bg=Reset mod=BOLD
-style 9:4-9 fg=Reset bg=Reset mod=DIM
-style 9:12-17 fg=LightBlue bg=Reset mod=BOLD
-style 9:18-22 fg=Reset bg=Reset mod=DIM
+style 9:1-5 fg=LightBlue bg=Reset mod=BOLD
+style 9:6-10 fg=Reset bg=Reset mod=DIM
+style 9:13-18 fg=LightBlue bg=Reset mod=BOLD
+style 9:19-23 fg=Reset bg=Reset mod=DIM
 cursor 5,7
 
 === sizes: the chat composer 40x12 color
@@ -24608,7 +24584,7 @@ style 23:57-61 fg=Reset bg=Reset mod=DIM
  │                                                                            │
  │                                                                            │
  ╰────────────────────────────────────────────────────────────────────────────╯
- Enter open   Alt+1..4 tabs   ↑↓ select   / commands   ? help   Ctrl+D exit
+ Alt+1..4 tabs   / commands   ? help   Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
 style 0:10-17 fg=Reset bg=Reset mod=DIM
@@ -24664,18 +24640,14 @@ style 20:78-78 fg=LightBlue bg=Reset mod=NONE
 style 21:1-1 fg=LightBlue bg=Reset mod=NONE
 style 21:78-78 fg=LightBlue bg=Reset mod=NONE
 style 22:1-78 fg=LightBlue bg=Reset mod=NONE
-style 23:1-5 fg=LightBlue bg=Reset mod=BOLD
-style 23:6-10 fg=Reset bg=Reset mod=DIM
-style 23:14-21 fg=LightBlue bg=Reset mod=BOLD
-style 23:22-26 fg=Reset bg=Reset mod=DIM
-style 23:30-31 fg=LightBlue bg=Reset mod=BOLD
-style 23:32-38 fg=Reset bg=Reset mod=DIM
-style 23:42-42 fg=LightBlue bg=Reset mod=BOLD
-style 23:43-51 fg=Reset bg=Reset mod=DIM
-style 23:55-55 fg=LightBlue bg=Reset mod=BOLD
-style 23:56-60 fg=Reset bg=Reset mod=DIM
-style 23:64-69 fg=LightBlue bg=Reset mod=BOLD
-style 23:70-74 fg=Reset bg=Reset mod=DIM
+style 23:1-8 fg=LightBlue bg=Reset mod=BOLD
+style 23:9-13 fg=Reset bg=Reset mod=DIM
+style 23:17-17 fg=LightBlue bg=Reset mod=BOLD
+style 23:18-26 fg=Reset bg=Reset mod=DIM
+style 23:30-30 fg=LightBlue bg=Reset mod=BOLD
+style 23:31-35 fg=Reset bg=Reset mod=DIM
+style 23:39-44 fg=LightBlue bg=Reset mod=BOLD
+style 23:45-49 fg=Reset bg=Reset mod=DIM
 
 === keys: the shell on chat 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat
@@ -26224,32 +26196,32 @@ style 23:41-45 fg=Reset bg=Reset mod=DIM
 style 23:56-56 fg=Red bg=Reset mod=NONE
 
 === keys: every size from 1x1 to 40x10 1x1 color
-T
+C
 
 === keys: every size from 1x1 to 40x10 1x2 color
-T
+C
 
 
 === keys: every size from 1x1 to 40x10 1x3 color
-T
+C
 
 
 
 === keys: every size from 1x1 to 40x10 1x4 color
-T
+C
 
 
 
 
 === keys: every size from 1x1 to 40x10 1x5 color
-T
+C
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 1x6 color
-T
+C
 
 
 
@@ -26257,7 +26229,7 @@ T
 
 
 === keys: every size from 1x1 to 40x10 1x7 color
-T
+C
 
 
 
@@ -26266,7 +26238,7 @@ T
 
 
 === keys: every size from 1x1 to 40x10 1x8 color
-T
+C
 
 
 
@@ -26276,7 +26248,7 @@ T
 
 
 === keys: every size from 1x1 to 40x10 1x9 color
-T
+C
 
 
 
@@ -26287,7 +26259,7 @@ T
 
 
 === keys: every size from 1x1 to 40x10 1x10 color
-T
+C
 
 
 
@@ -26299,32 +26271,32 @@ T
 
 
 === keys: every size from 1x1 to 40x10 2x1 color
-To
+Ct
 
 === keys: every size from 1x1 to 40x10 2x2 color
-To
+Ct
 
 
 === keys: every size from 1x1 to 40x10 2x3 color
-To
+Ct
 
 
 
 === keys: every size from 1x1 to 40x10 2x4 color
-To
+Ct
 
 
 
 
 === keys: every size from 1x1 to 40x10 2x5 color
-To
+Ct
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 2x6 color
-To
+Ct
 
 
 
@@ -26332,7 +26304,7 @@ To
 
 
 === keys: every size from 1x1 to 40x10 2x7 color
-To
+Ct
 
 
 
@@ -26341,7 +26313,7 @@ To
 
 
 === keys: every size from 1x1 to 40x10 2x8 color
-To
+Ct
 
 
 
@@ -26351,7 +26323,7 @@ To
 
 
 === keys: every size from 1x1 to 40x10 2x9 color
-To
+Ct
 
 
 
@@ -26362,7 +26334,7 @@ To
 
 
 === keys: every size from 1x1 to 40x10 2x10 color
-To
+Ct
 
 
 
@@ -26374,32 +26346,32 @@ To
 
 
 === keys: every size from 1x1 to 40x10 3x1 color
-Too
+Ctr
 
 === keys: every size from 1x1 to 40x10 3x2 color
-Too
+Ctr
 
 
 === keys: every size from 1x1 to 40x10 3x3 color
-Too
+Ctr
 
 
 
 === keys: every size from 1x1 to 40x10 3x4 color
-Too
+Ctr
 
 
 
 
 === keys: every size from 1x1 to 40x10 3x5 color
-Too
+Ctr
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 3x6 color
-Too
+Ctr
 
 
 
@@ -26407,7 +26379,7 @@ Too
 
 
 === keys: every size from 1x1 to 40x10 3x7 color
-Too
+Ctr
 
 
 
@@ -26416,7 +26388,7 @@ Too
 
 
 === keys: every size from 1x1 to 40x10 3x8 color
-Too
+Ctr
 
 
 
@@ -26426,7 +26398,7 @@ Too
 
 
 === keys: every size from 1x1 to 40x10 3x9 color
-Too
+Ctr
 
 
 
@@ -26437,7 +26409,7 @@ Too
 
 
 === keys: every size from 1x1 to 40x10 3x10 color
-Too
+Ctr
 
 
 
@@ -26449,32 +26421,32 @@ Too
 
 
 === keys: every size from 1x1 to 40x10 4x1 color
-Too
+Ctrl
 
 === keys: every size from 1x1 to 40x10 4x2 color
-Too
+Ctrl
 
 
 === keys: every size from 1x1 to 40x10 4x3 color
-Too
+Ctrl
 
 
 
 === keys: every size from 1x1 to 40x10 4x4 color
-Too
+Ctrl
 
 
 
 
 === keys: every size from 1x1 to 40x10 4x5 color
-Too
+Ctrl
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 4x6 color
-Too
+Ctrl
 
 
 
@@ -26482,7 +26454,7 @@ Too
 
 
 === keys: every size from 1x1 to 40x10 4x7 color
-Too
+Ctrl
 
 
 
@@ -26491,7 +26463,7 @@ Too
 
 
 === keys: every size from 1x1 to 40x10 4x8 color
-Too
+Ctrl
 
 
 
@@ -26501,7 +26473,7 @@ Too
 
 
 === keys: every size from 1x1 to 40x10 4x9 color
-Too
+Ctrl
 
 
 
@@ -26512,7 +26484,7 @@ Too
 
 
 === keys: every size from 1x1 to 40x10 4x10 color
-Too
+Ctrl
 
 
 
@@ -26524,32 +26496,32 @@ Too
 
 
 === keys: every size from 1x1 to 40x10 5x1 color
-Too s
+Ctrl+
 
 === keys: every size from 1x1 to 40x10 5x2 color
-Too s
+Ctrl+
 
 
 === keys: every size from 1x1 to 40x10 5x3 color
-Too s
+Ctrl+
 
 
 
 === keys: every size from 1x1 to 40x10 5x4 color
-Too s
+Ctrl+
 
 
 
 
 === keys: every size from 1x1 to 40x10 5x5 color
-Too s
+Ctrl+
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 5x6 color
-Too s
+Ctrl+
 
 
 
@@ -26557,7 +26529,7 @@ Too s
 
 
 === keys: every size from 1x1 to 40x10 5x7 color
-Too s
+Ctrl+
 
 
 
@@ -26566,7 +26538,7 @@ Too s
 
 
 === keys: every size from 1x1 to 40x10 5x8 color
-Too s
+Ctrl+
 
 
 
@@ -26576,7 +26548,7 @@ Too s
 
 
 === keys: every size from 1x1 to 40x10 5x9 color
-Too s
+Ctrl+
 
 
 
@@ -26587,7 +26559,7 @@ Too s
 
 
 === keys: every size from 1x1 to 40x10 5x10 color
-Too s
+Ctrl+
 
 
 
@@ -26599,32 +26571,32 @@ Too s
 
 
 === keys: every size from 1x1 to 40x10 6x1 color
-Too sm
+Ctrl+D
 
 === keys: every size from 1x1 to 40x10 6x2 color
-Too sm
+Ctrl+D
 
 
 === keys: every size from 1x1 to 40x10 6x3 color
-Too sm
+Ctrl+D
 
 
 
 === keys: every size from 1x1 to 40x10 6x4 color
-Too sm
+Ctrl+D
 
 
 
 
 === keys: every size from 1x1 to 40x10 6x5 color
-Too sm
+Ctrl+D
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 6x6 color
-Too sm
+Ctrl+D
 
 
 
@@ -26632,7 +26604,7 @@ Too sm
 
 
 === keys: every size from 1x1 to 40x10 6x7 color
-Too sm
+Ctrl+D
 
 
 
@@ -26641,7 +26613,7 @@ Too sm
 
 
 === keys: every size from 1x1 to 40x10 6x8 color
-Too sm
+Ctrl+D
 
 
 
@@ -26651,7 +26623,7 @@ Too sm
 
 
 === keys: every size from 1x1 to 40x10 6x9 color
-Too sm
+Ctrl+D
 
 
 
@@ -26662,7 +26634,7 @@ Too sm
 
 
 === keys: every size from 1x1 to 40x10 6x10 color
-Too sm
+Ctrl+D
 
 
 
@@ -26674,32 +26646,32 @@ Too sm
 
 
 === keys: every size from 1x1 to 40x10 7x1 color
-Too sma
+Ctrl+D
 
 === keys: every size from 1x1 to 40x10 7x2 color
-Too sma
+Ctrl+D
 
 
 === keys: every size from 1x1 to 40x10 7x3 color
-Too sma
+Ctrl+D
 
 
 
 === keys: every size from 1x1 to 40x10 7x4 color
-Too sma
+Ctrl+D
 
 
 
 
 === keys: every size from 1x1 to 40x10 7x5 color
-Too sma
+Ctrl+D
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 7x6 color
-Too sma
+Ctrl+D
 
 
 
@@ -26707,7 +26679,7 @@ Too sma
 
 
 === keys: every size from 1x1 to 40x10 7x7 color
-Too sma
+Ctrl+D
 
 
 
@@ -26716,7 +26688,7 @@ Too sma
 
 
 === keys: every size from 1x1 to 40x10 7x8 color
-Too sma
+Ctrl+D
 
 
 
@@ -26726,7 +26698,7 @@ Too sma
 
 
 === keys: every size from 1x1 to 40x10 7x9 color
-Too sma
+Ctrl+D
 
 
 
@@ -26737,7 +26709,7 @@ Too sma
 
 
 === keys: every size from 1x1 to 40x10 7x10 color
-Too sma
+Ctrl+D
 
 
 
@@ -26749,32 +26721,32 @@ Too sma
 
 
 === keys: every size from 1x1 to 40x10 8x1 color
-Too smal
+Ctrl+D e
 
 === keys: every size from 1x1 to 40x10 8x2 color
-Too smal
+Ctrl+D e
 
 
 === keys: every size from 1x1 to 40x10 8x3 color
-Too smal
+Ctrl+D e
 
 
 
 === keys: every size from 1x1 to 40x10 8x4 color
-Too smal
+Ctrl+D e
 
 
 
 
 === keys: every size from 1x1 to 40x10 8x5 color
-Too smal
+Ctrl+D e
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 8x6 color
-Too smal
+Ctrl+D e
 
 
 
@@ -26782,7 +26754,7 @@ Too smal
 
 
 === keys: every size from 1x1 to 40x10 8x7 color
-Too smal
+Ctrl+D e
 
 
 
@@ -26791,7 +26763,7 @@ Too smal
 
 
 === keys: every size from 1x1 to 40x10 8x8 color
-Too smal
+Ctrl+D e
 
 
 
@@ -26801,7 +26773,7 @@ Too smal
 
 
 === keys: every size from 1x1 to 40x10 8x9 color
-Too smal
+Ctrl+D e
 
 
 
@@ -26812,7 +26784,7 @@ Too smal
 
 
 === keys: every size from 1x1 to 40x10 8x10 color
-Too smal
+Ctrl+D e
 
 
 
@@ -26824,32 +26796,32 @@ Too smal
 
 
 === keys: every size from 1x1 to 40x10 9x1 color
-Too small
+Ctrl+D ex
 
 === keys: every size from 1x1 to 40x10 9x2 color
-Too small
+Ctrl+D ex
 
 
 === keys: every size from 1x1 to 40x10 9x3 color
-Too small
+Ctrl+D ex
 
 
 
 === keys: every size from 1x1 to 40x10 9x4 color
-Too small
+Ctrl+D ex
 
 
 
 
 === keys: every size from 1x1 to 40x10 9x5 color
-Too small
+Ctrl+D ex
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 9x6 color
-Too small
+Ctrl+D ex
 
 
 
@@ -26857,7 +26829,7 @@ Too small
 
 
 === keys: every size from 1x1 to 40x10 9x7 color
-Too small
+Ctrl+D ex
 
 
 
@@ -26866,7 +26838,7 @@ Too small
 
 
 === keys: every size from 1x1 to 40x10 9x8 color
-Too small
+Ctrl+D ex
 
 
 
@@ -26876,7 +26848,7 @@ Too small
 
 
 === keys: every size from 1x1 to 40x10 9x9 color
-Too small
+Ctrl+D ex
 
 
 
@@ -26887,7 +26859,7 @@ Too small
 
 
 === keys: every size from 1x1 to 40x10 9x10 color
-Too small
+Ctrl+D ex
 
 
 
@@ -26899,32 +26871,32 @@ Too small
 
 
 === keys: every size from 1x1 to 40x10 10x1 color
-Too small
+Ctrl+D exi
 
 === keys: every size from 1x1 to 40x10 10x2 color
-Too small
+Ctrl+D exi
 
 
 === keys: every size from 1x1 to 40x10 10x3 color
-Too small
+Ctrl+D exi
 
 
 
 === keys: every size from 1x1 to 40x10 10x4 color
-Too small
+Ctrl+D exi
 
 
 
 
 === keys: every size from 1x1 to 40x10 10x5 color
-Too small
+Ctrl+D exi
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 10x6 color
-Too small
+Ctrl+D exi
 
 
 
@@ -26932,7 +26904,7 @@ Too small
 
 
 === keys: every size from 1x1 to 40x10 10x7 color
-Too small
+Ctrl+D exi
 
 
 
@@ -26941,7 +26913,7 @@ Too small
 
 
 === keys: every size from 1x1 to 40x10 10x8 color
-Too small
+Ctrl+D exi
 
 
 
@@ -26951,7 +26923,7 @@ Too small
 
 
 === keys: every size from 1x1 to 40x10 10x9 color
-Too small
+Ctrl+D exi
 
 
 
@@ -26962,7 +26934,7 @@ Too small
 
 
 === keys: every size from 1x1 to 40x10 10x10 color
-Too small
+Ctrl+D exi
 
 
 
@@ -26974,32 +26946,32 @@ Too small
 
 
 === keys: every size from 1x1 to 40x10 11x1 color
-Too small 1
+Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 11x2 color
-Too small 1
+Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 11x3 color
-Too small 1
+Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 11x4 color
-Too small 1
+Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 11x5 color
-Too small 1
+Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 11x6 color
-Too small 1
+Ctrl+D exit
 
 
 
@@ -27007,7 +26979,7 @@ Too small 1
 
 
 === keys: every size from 1x1 to 40x10 11x7 color
-Too small 1
+Ctrl+D exit
 
 
 
@@ -27016,7 +26988,7 @@ Too small 1
 
 
 === keys: every size from 1x1 to 40x10 11x8 color
-Too small 1
+Ctrl+D exit
 
 
 
@@ -27026,7 +26998,7 @@ Too small 1
 
 
 === keys: every size from 1x1 to 40x10 11x9 color
-Too small 1
+Ctrl+D exit
 
 
 
@@ -27037,7 +27009,7 @@ Too small 1
 
 
 === keys: every size from 1x1 to 40x10 11x10 color
-Too small 1
+Ctrl+D exit
 
 
 
@@ -27049,32 +27021,32 @@ Too small 1
 
 
 === keys: every size from 1x1 to 40x10 12x1 color
-Too small 12
+Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 12x2 color
-Too small 12
+Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 12x3 color
-Too small 12
+Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 12x4 color
-Too small 12
+Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 12x5 color
-Too small 12
+Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 12x6 color
-Too small 12
+Ctrl+D exit
 
 
 
@@ -27082,7 +27054,7 @@ Too small 12
 
 
 === keys: every size from 1x1 to 40x10 12x7 color
-Too small 12
+Ctrl+D exit
 
 
 
@@ -27091,7 +27063,7 @@ Too small 12
 
 
 === keys: every size from 1x1 to 40x10 12x8 color
-Too small 12
+Ctrl+D exit
 
 
 
@@ -27101,7 +27073,7 @@ Too small 12
 
 
 === keys: every size from 1x1 to 40x10 12x9 color
-Too small 12
+Ctrl+D exit
 
 
 
@@ -27112,7 +27084,7 @@ Too small 12
 
 
 === keys: every size from 1x1 to 40x10 12x10 color
-Too small 12
+Ctrl+D exit
 
 
 
@@ -27124,32 +27096,32 @@ Too small 12
 
 
 === keys: every size from 1x1 to 40x10 13x1 color
-Too small 13x
+Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 13x2 color
-Too small 13x
+Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 13x3 color
-Too small 13x
+Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 13x4 color
-Too small 13x
+Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 13x5 color
-Too small 13x
+Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 13x6 color
-Too small 13x
+Ctrl+D exit
 
 
 
@@ -27157,7 +27129,7 @@ Too small 13x
 
 
 === keys: every size from 1x1 to 40x10 13x7 color
-Too small 13x
+Ctrl+D exit
 
 
 
@@ -27166,7 +27138,7 @@ Too small 13x
 
 
 === keys: every size from 1x1 to 40x10 13x8 color
-Too small 13x
+Ctrl+D exit
 
 
 
@@ -27176,7 +27148,7 @@ Too small 13x
 
 
 === keys: every size from 1x1 to 40x10 13x9 color
-Too small 13x
+Ctrl+D exit
 
 
 
@@ -27187,7 +27159,7 @@ Too small 13x
 
 
 === keys: every size from 1x1 to 40x10 13x10 color
-Too small 13x
+Ctrl+D exit
 
 
 
@@ -27199,32 +27171,32 @@ Too small 13x
 
 
 === keys: every size from 1x1 to 40x10 14x1 color
-Too small 14x1
+Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 14x2 color
-Too small 14x2
+Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 14x3 color
-Too small 14x3
+Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 14x4 color
-Too small 14x4
+Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 14x5 color
-Too small 14x5
+Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 14x6 color
-Too small 14x6
+Ctrl+D exit
 
 
 
@@ -27232,7 +27204,7 @@ Too small 14x6
 
 
 === keys: every size from 1x1 to 40x10 14x7 color
-Too small 14x7
+Ctrl+D exit
 
 
 
@@ -27241,7 +27213,7 @@ Too small 14x7
 
 
 === keys: every size from 1x1 to 40x10 14x8 color
-Too small 14x8
+Ctrl+D exit
 
 
 
@@ -27251,7 +27223,7 @@ Too small 14x8
 
 
 === keys: every size from 1x1 to 40x10 14x9 color
-Too small 14x9
+Ctrl+D exit
 
 
 
@@ -27262,7 +27234,7 @@ Too small 14x9
 
 
 === keys: every size from 1x1 to 40x10 14x10 color
-Too small 14x1
+Ctrl+D exit
 
 
 
@@ -27274,32 +27246,32 @@ Too small 14x1
 
 
 === keys: every size from 1x1 to 40x10 15x1 color
-Too small 15x1
+Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 15x2 color
-Too small 15x2
+Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 15x3 color
-Too small 15x3
+Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 15x4 color
-Too small 15x4
+Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 15x5 color
-Too small 15x5
+Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 15x6 color
-Too small 15x6
+Ctrl+D exit
 
 
 
@@ -27307,7 +27279,7 @@ Too small 15x6
 
 
 === keys: every size from 1x1 to 40x10 15x7 color
-Too small 15x7
+Ctrl+D exit
 
 
 
@@ -27316,7 +27288,7 @@ Too small 15x7
 
 
 === keys: every size from 1x1 to 40x10 15x8 color
-Too small 15x8
+Ctrl+D exit
 
 
 
@@ -27326,7 +27298,7 @@ Too small 15x8
 
 
 === keys: every size from 1x1 to 40x10 15x9 color
-Too small 15x9
+Ctrl+D exit
 
 
 
@@ -27337,7 +27309,7 @@ Too small 15x9
 
 
 === keys: every size from 1x1 to 40x10 15x10 color
-Too small 15x10
+Ctrl+D exit
 
 
 
@@ -27349,32 +27321,32 @@ Too small 15x10
 
 
 === keys: every size from 1x1 to 40x10 16x1 color
-Too small 16x1 ·
+Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 16x2 color
-Too small 16x2 ·
+Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 16x3 color
-Too small 16x3 ·
+Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 16x4 color
-Too small 16x4 ·
+Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 16x5 color
-Too small 16x5 ·
+Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 16x6 color
-Too small 16x6 ·
+Ctrl+D exit
 
 
 
@@ -27382,7 +27354,7 @@ Too small 16x6 ·
 
 
 === keys: every size from 1x1 to 40x10 16x7 color
-Too small 16x7 ·
+Ctrl+D exit
 
 
 
@@ -27391,7 +27363,7 @@ Too small 16x7 ·
 
 
 === keys: every size from 1x1 to 40x10 16x8 color
-Too small 16x8 ·
+Ctrl+D exit
 
 
 
@@ -27401,7 +27373,7 @@ Too small 16x8 ·
 
 
 === keys: every size from 1x1 to 40x10 16x9 color
-Too small 16x9 ·
+Ctrl+D exit
 
 
 
@@ -27412,7 +27384,7 @@ Too small 16x9 ·
 
 
 === keys: every size from 1x1 to 40x10 16x10 color
-Too small 16x10
+Ctrl+D exit
 
 
 
@@ -27424,32 +27396,32 @@ Too small 16x10
 
 
 === keys: every size from 1x1 to 40x10 17x1 color
-Too small 17x1 ·
+Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 17x2 color
-Too small 17x2 ·
+Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 17x3 color
-Too small 17x3 ·
+Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 17x4 color
-Too small 17x4 ·
+Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 17x5 color
-Too small 17x5 ·
+Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 17x6 color
-Too small 17x6 ·
+Ctrl+D exit
 
 
 
@@ -27457,7 +27429,7 @@ Too small 17x6 ·
 
 
 === keys: every size from 1x1 to 40x10 17x7 color
-Too small 17x7 ·
+Ctrl+D exit
 
 
 
@@ -27466,7 +27438,7 @@ Too small 17x7 ·
 
 
 === keys: every size from 1x1 to 40x10 17x8 color
-Too small 17x8 ·
+Ctrl+D exit
 
 
 
@@ -27476,7 +27448,7 @@ Too small 17x8 ·
 
 
 === keys: every size from 1x1 to 40x10 17x9 color
-Too small 17x9 ·
+Ctrl+D exit
 
 
 
@@ -27487,7 +27459,7 @@ Too small 17x9 ·
 
 
 === keys: every size from 1x1 to 40x10 17x10 color
-Too small 17x10 ·
+Ctrl+D exit
 
 
 
@@ -27499,32 +27471,32 @@ Too small 17x10 ·
 
 
 === keys: every size from 1x1 to 40x10 18x1 color
-Too small 18x1 · n
+Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 18x2 color
-Too small 18x2 · n
+Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 18x3 color
-Too small 18x3 · n
+Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 18x4 color
-Too small 18x4 · n
+Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 18x5 color
-Too small 18x5 · n
+Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 18x6 color
-Too small 18x6 · n
+Ctrl+D exit
 
 
 
@@ -27532,7 +27504,7 @@ Too small 18x6 · n
 
 
 === keys: every size from 1x1 to 40x10 18x7 color
-Too small 18x7 · n
+Ctrl+D exit
 
 
 
@@ -27541,7 +27513,7 @@ Too small 18x7 · n
 
 
 === keys: every size from 1x1 to 40x10 18x8 color
-Too small 18x8 · n
+Ctrl+D exit
 
 
 
@@ -27551,7 +27523,7 @@ Too small 18x8 · n
 
 
 === keys: every size from 1x1 to 40x10 18x9 color
-Too small 18x9 · n
+Ctrl+D exit
 
 
 
@@ -27562,7 +27534,7 @@ Too small 18x9 · n
 
 
 === keys: every size from 1x1 to 40x10 18x10 color
-Too small 18x10 ·
+Ctrl+D exit
 
 
 
@@ -27574,32 +27546,32 @@ Too small 18x10 ·
 
 
 === keys: every size from 1x1 to 40x10 19x1 color
-Too small 19x1 · ne
+Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 19x2 color
-Too small 19x2 · ne
+Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 19x3 color
-Too small 19x3 · ne
+Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 19x4 color
-Too small 19x4 · ne
+Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 19x5 color
-Too small 19x5 · ne
+Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 19x6 color
-Too small 19x6 · ne
+Ctrl+D exit
 
 
 
@@ -27607,7 +27579,7 @@ Too small 19x6 · ne
 
 
 === keys: every size from 1x1 to 40x10 19x7 color
-Too small 19x7 · ne
+Ctrl+D exit
 
 
 
@@ -27616,7 +27588,7 @@ Too small 19x7 · ne
 
 
 === keys: every size from 1x1 to 40x10 19x8 color
-Too small 19x8 · ne
+Ctrl+D exit
 
 
 
@@ -27626,7 +27598,7 @@ Too small 19x8 · ne
 
 
 === keys: every size from 1x1 to 40x10 19x9 color
-Too small 19x9 · ne
+Ctrl+D exit
 
 
 
@@ -27637,7 +27609,7 @@ Too small 19x9 · ne
 
 
 === keys: every size from 1x1 to 40x10 19x10 color
-Too small 19x10 · n
+Ctrl+D exit
 
 
 
@@ -27649,32 +27621,32 @@ Too small 19x10 · n
 
 
 === keys: every size from 1x1 to 40x10 20x1 color
-Too small 20x1 · nee
+Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 20x2 color
-Too small 20x2 · nee
+Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 20x3 color
-Too small 20x3 · nee
+Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 20x4 color
-Too small 20x4 · nee
+Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 20x5 color
-Too small 20x5 · nee
+Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 20x6 color
-Too small 20x6 · nee
+Ctrl+D exit
 
 
 
@@ -27682,7 +27654,7 @@ Too small 20x6 · nee
 
 
 === keys: every size from 1x1 to 40x10 20x7 color
-Too small 20x7 · nee
+Ctrl+D exit
 
 
 
@@ -27691,7 +27663,7 @@ Too small 20x7 · nee
 
 
 === keys: every size from 1x1 to 40x10 20x8 color
-Too small 20x8 · nee
+Ctrl+D exit
 
 
 
@@ -27701,7 +27673,7 @@ Too small 20x8 · nee
 
 
 === keys: every size from 1x1 to 40x10 20x9 color
-Too small 20x9 · nee
+Ctrl+D exit
 
 
 
@@ -27712,7 +27684,7 @@ Too small 20x9 · nee
 
 
 === keys: every size from 1x1 to 40x10 20x10 color
-Too small 20x10 · ne
+Ctrl+D exit
 
 
 
@@ -27724,32 +27696,32 @@ Too small 20x10 · ne
 
 
 === keys: every size from 1x1 to 40x10 21x1 color
-Too small 21x1 · need
+Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 21x2 color
-Too small 21x2 · need
+Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 21x3 color
-Too small 21x3 · need
+Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 21x4 color
-Too small 21x4 · need
+Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 21x5 color
-Too small 21x5 · need
+Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 21x6 color
-Too small 21x6 · need
+Ctrl+D exit
 
 
 
@@ -27757,7 +27729,7 @@ Too small 21x6 · need
 
 
 === keys: every size from 1x1 to 40x10 21x7 color
-Too small 21x7 · need
+Ctrl+D exit
 
 
 
@@ -27766,7 +27738,7 @@ Too small 21x7 · need
 
 
 === keys: every size from 1x1 to 40x10 21x8 color
-Too small 21x8 · need
+Ctrl+D exit
 
 
 
@@ -27776,7 +27748,7 @@ Too small 21x8 · need
 
 
 === keys: every size from 1x1 to 40x10 21x9 color
-Too small 21x9 · need
+Ctrl+D exit
 
 
 
@@ -27787,7 +27759,7 @@ Too small 21x9 · need
 
 
 === keys: every size from 1x1 to 40x10 21x10 color
-Too small 21x10 · nee
+Ctrl+D exit
 
 
 
@@ -27799,32 +27771,32 @@ Too small 21x10 · nee
 
 
 === keys: every size from 1x1 to 40x10 22x1 color
-Too small 22x1 · needs
+Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 22x2 color
-Too small 22x2 · needs
+Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 22x3 color
-Too small 22x3 · needs
+Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 22x4 color
-Too small 22x4 · needs
+Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 22x5 color
-Too small 22x5 · needs
+Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 22x6 color
-Too small 22x6 · needs
+Ctrl+D exit
 
 
 
@@ -27832,7 +27804,7 @@ Too small 22x6 · needs
 
 
 === keys: every size from 1x1 to 40x10 22x7 color
-Too small 22x7 · needs
+Ctrl+D exit
 
 
 
@@ -27841,7 +27813,7 @@ Too small 22x7 · needs
 
 
 === keys: every size from 1x1 to 40x10 22x8 color
-Too small 22x8 · needs
+Ctrl+D exit
 
 
 
@@ -27851,7 +27823,7 @@ Too small 22x8 · needs
 
 
 === keys: every size from 1x1 to 40x10 22x9 color
-Too small 22x9 · needs
+Ctrl+D exit
 
 
 
@@ -27862,7 +27834,7 @@ Too small 22x9 · needs
 
 
 === keys: every size from 1x1 to 40x10 22x10 color
-Too small 22x10 · need
+Ctrl+D exit
 
 
 
@@ -27874,32 +27846,32 @@ Too small 22x10 · need
 
 
 === keys: every size from 1x1 to 40x10 23x1 color
-Too small 23x1 · needs
+Too small · Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 23x2 color
-Too small 23x2 · needs
+Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 23x3 color
-Too small 23x3 · needs
+Too small · Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 23x4 color
-Too small 23x4 · needs
+Too small · Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 23x5 color
-Too small 23x5 · needs
+Too small · Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 23x6 color
-Too small 23x6 · needs
+Too small · Ctrl+D exit
 
 
 
@@ -27907,7 +27879,7 @@ Too small 23x6 · needs
 
 
 === keys: every size from 1x1 to 40x10 23x7 color
-Too small 23x7 · needs
+Too small · Ctrl+D exit
 
 
 
@@ -27916,7 +27888,7 @@ Too small 23x7 · needs
 
 
 === keys: every size from 1x1 to 40x10 23x8 color
-Too small 23x8 · needs
+Too small · Ctrl+D exit
 
 
 
@@ -27926,7 +27898,7 @@ Too small 23x8 · needs
 
 
 === keys: every size from 1x1 to 40x10 23x9 color
-Too small 23x9 · needs
+Too small · Ctrl+D exit
 
 
 
@@ -27937,7 +27909,7 @@ Too small 23x9 · needs
 
 
 === keys: every size from 1x1 to 40x10 23x10 color
-Too small 23x10 · needs
+Too small · Ctrl+D exit
 
 
 
@@ -27949,32 +27921,32 @@ Too small 23x10 · needs
 
 
 === keys: every size from 1x1 to 40x10 24x1 color
-Too small 24x1 · needs 2
+Too small · Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 24x2 color
-Too small 24x2 · needs 2
+Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 24x3 color
-Too small 24x3 · needs 2
+Too small · Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 24x4 color
-Too small 24x4 · needs 2
+Too small · Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 24x5 color
-Too small 24x5 · needs 2
+Too small · Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 24x6 color
-Too small 24x6 · needs 2
+Too small · Ctrl+D exit
 
 
 
@@ -27982,7 +27954,7 @@ Too small 24x6 · needs 2
 
 
 === keys: every size from 1x1 to 40x10 24x7 color
-Too small 24x7 · needs 2
+Too small · Ctrl+D exit
 
 
 
@@ -28096,32 +28068,32 @@ style 9:9-14 fg=LightBlue bg=Reset mod=BOLD
 style 9:15-19 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 25x1 color
-Too small 25x1 · needs 24
+Too small · Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 25x2 color
-Too small 25x2 · needs 24
+Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 25x3 color
-Too small 25x3 · needs 24
+Too small · Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 25x4 color
-Too small 25x4 · needs 24
+Too small · Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 25x5 color
-Too small 25x5 · needs 24
+Too small · Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 25x6 color
-Too small 25x6 · needs 24
+Too small · Ctrl+D exit
 
 
 
@@ -28129,7 +28101,7 @@ Too small 25x6 · needs 24
 
 
 === keys: every size from 1x1 to 40x10 25x7 color
-Too small 25x7 · needs 24
+Too small · Ctrl+D exit
 
 
 
@@ -28243,32 +28215,32 @@ style 9:9-14 fg=LightBlue bg=Reset mod=BOLD
 style 9:15-19 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 26x1 color
-Too small 26x1 · needs 24x
+Too small · Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 26x2 color
-Too small 26x2 · needs 24x
+Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 26x3 color
-Too small 26x3 · needs 24x
+Too small · Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 26x4 color
-Too small 26x4 · needs 24x
+Too small · Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 26x5 color
-Too small 26x5 · needs 24x
+Too small · Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 26x6 color
-Too small 26x6 · needs 24x
+Too small · Ctrl+D exit
 
 
 
@@ -28276,7 +28248,7 @@ Too small 26x6 · needs 24x
 
 
 === keys: every size from 1x1 to 40x10 26x7 color
-Too small 26x7 · needs 24x
+Too small · Ctrl+D exit
 
 
 
@@ -28390,32 +28362,32 @@ style 9:9-14 fg=LightBlue bg=Reset mod=BOLD
 style 9:15-19 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 27x1 color
-Too small 27x1 · needs 24x8
+Too small · Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 27x2 color
-Too small 27x2 · needs 24x8
+Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 27x3 color
-Too small 27x3 · needs 24x8
+Too small · Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 27x4 color
-Too small 27x4 · needs 24x8
+Too small · Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 27x5 color
-Too small 27x5 · needs 24x8
+Too small · Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 27x6 color
-Too small 27x6 · needs 24x8
+Too small · Ctrl+D exit
 
 
 
@@ -28423,7 +28395,7 @@ Too small 27x6 · needs 24x8
 
 
 === keys: every size from 1x1 to 40x10 27x7 color
-Too small 27x7 · needs 24x8
+Too small · Ctrl+D exit
 
 
 
@@ -28537,32 +28509,32 @@ style 9:9-14 fg=LightBlue bg=Reset mod=BOLD
 style 9:15-19 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 28x1 color
-Too small 28x1 · needs 24x8
+Too small · Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 28x2 color
-Too small 28x2 · needs 24x8
+Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 28x3 color
-Too small 28x3 · needs 24x8
+Too small · Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 28x4 color
-Too small 28x4 · needs 24x8
+Too small · Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 28x5 color
-Too small 28x5 · needs 24x8
+Too small · Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 28x6 color
-Too small 28x6 · needs 24x8
+Too small · Ctrl+D exit
 
 
 
@@ -28570,7 +28542,7 @@ Too small 28x6 · needs 24x8
 
 
 === keys: every size from 1x1 to 40x10 28x7 color
-Too small 28x7 · needs 24x8
+Too small · Ctrl+D exit
 
 
 
@@ -28684,32 +28656,32 @@ style 9:9-14 fg=LightBlue bg=Reset mod=BOLD
 style 9:15-19 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 29x1 color
-Too small 29x1 · needs 24x8 ·
+Too small · Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 29x2 color
-Too small 29x2 · needs 24x8 ·
+Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 29x3 color
-Too small 29x3 · needs 24x8 ·
+Too small · Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 29x4 color
-Too small 29x4 · needs 24x8 ·
+Too small · Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 29x5 color
-Too small 29x5 · needs 24x8 ·
+Too small · Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 29x6 color
-Too small 29x6 · needs 24x8 ·
+Too small · Ctrl+D exit
 
 
 
@@ -28717,7 +28689,7 @@ Too small 29x6 · needs 24x8 ·
 
 
 === keys: every size from 1x1 to 40x10 29x7 color
-Too small 29x7 · needs 24x8 ·
+Too small · Ctrl+D exit
 
 
 
@@ -28831,32 +28803,32 @@ style 9:9-14 fg=LightBlue bg=Reset mod=BOLD
 style 9:15-19 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 30x1 color
-Too small 30x1 · needs 24x8 ·
+Too small · Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 30x2 color
-Too small 30x2 · needs 24x8 ·
+Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 30x3 color
-Too small 30x3 · needs 24x8 ·
+Too small · Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 30x4 color
-Too small 30x4 · needs 24x8 ·
+Too small · Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 30x5 color
-Too small 30x5 · needs 24x8 ·
+Too small · Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 30x6 color
-Too small 30x6 · needs 24x8 ·
+Too small · Ctrl+D exit
 
 
 
@@ -28864,7 +28836,7 @@ Too small 30x6 · needs 24x8 ·
 
 
 === keys: every size from 1x1 to 40x10 30x7 color
-Too small 30x7 · needs 24x8 ·
+Too small · Ctrl+D exit
 
 
 
@@ -28978,32 +28950,32 @@ style 9:9-14 fg=LightBlue bg=Reset mod=BOLD
 style 9:15-19 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 31x1 color
-Too small 31x1 · needs 24x8 · C
+Too small · Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 31x2 color
-Too small 31x2 · needs 24x8 · C
+Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 31x3 color
-Too small 31x3 · needs 24x8 · C
+Too small · Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 31x4 color
-Too small 31x4 · needs 24x8 · C
+Too small · Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 31x5 color
-Too small 31x5 · needs 24x8 · C
+Too small · Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 31x6 color
-Too small 31x6 · needs 24x8 · C
+Too small · Ctrl+D exit
 
 
 
@@ -29011,7 +28983,7 @@ Too small 31x6 · needs 24x8 · C
 
 
 === keys: every size from 1x1 to 40x10 31x7 color
-Too small 31x7 · needs 24x8 · C
+Too small · Ctrl+D exit
 
 
 
@@ -29125,32 +29097,32 @@ style 9:9-14 fg=LightBlue bg=Reset mod=BOLD
 style 9:15-19 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 32x1 color
-Too small 32x1 · needs 24x8 · Ct
+Too small · Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 32x2 color
-Too small 32x2 · needs 24x8 · Ct
+Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 32x3 color
-Too small 32x3 · needs 24x8 · Ct
+Too small · Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 32x4 color
-Too small 32x4 · needs 24x8 · Ct
+Too small · Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 32x5 color
-Too small 32x5 · needs 24x8 · Ct
+Too small · Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 32x6 color
-Too small 32x6 · needs 24x8 · Ct
+Too small · Ctrl+D exit
 
 
 
@@ -29158,7 +29130,7 @@ Too small 32x6 · needs 24x8 · Ct
 
 
 === keys: every size from 1x1 to 40x10 32x7 color
-Too small 32x7 · needs 24x8 · Ct
+Too small · Ctrl+D exit
 
 
 
@@ -29278,32 +29250,32 @@ style 9:20-25 fg=LightBlue bg=Reset mod=BOLD
 style 9:26-30 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 33x1 color
-Too small 33x1 · needs 24x8 · Ctr
+Too small · Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 33x2 color
-Too small 33x2 · needs 24x8 · Ctr
+Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 33x3 color
-Too small 33x3 · needs 24x8 · Ctr
+Too small · Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 33x4 color
-Too small 33x4 · needs 24x8 · Ctr
+Too small · Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 33x5 color
-Too small 33x5 · needs 24x8 · Ctr
+Too small · Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 33x6 color
-Too small 33x6 · needs 24x8 · Ctr
+Too small · Ctrl+D exit
 
 
 
@@ -29311,7 +29283,7 @@ Too small 33x6 · needs 24x8 · Ctr
 
 
 === keys: every size from 1x1 to 40x10 33x7 color
-Too small 33x7 · needs 24x8 · Ctr
+Too small · Ctrl+D exit
 
 
 
@@ -29431,32 +29403,32 @@ style 9:20-25 fg=LightBlue bg=Reset mod=BOLD
 style 9:26-30 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 34x1 color
-Too small 34x1 · needs 24x8 · Ctrl
+Too small · Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 34x2 color
-Too small 34x2 · needs 24x8 · Ctrl
+Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 34x3 color
-Too small 34x3 · needs 24x8 · Ctrl
+Too small · Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 34x4 color
-Too small 34x4 · needs 24x8 · Ctrl
+Too small · Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 34x5 color
-Too small 34x5 · needs 24x8 · Ctrl
+Too small · Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 34x6 color
-Too small 34x6 · needs 24x8 · Ctrl
+Too small · Ctrl+D exit
 
 
 
@@ -29464,7 +29436,7 @@ Too small 34x6 · needs 24x8 · Ctrl
 
 
 === keys: every size from 1x1 to 40x10 34x7 color
-Too small 34x7 · needs 24x8 · Ctrl
+Too small · Ctrl+D exit
 
 
 
@@ -29584,32 +29556,32 @@ style 9:20-25 fg=LightBlue bg=Reset mod=BOLD
 style 9:26-30 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 35x1 color
-Too small 35x1 · needs 24x8 · Ctrl+
+Too small · Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 35x2 color
-Too small 35x2 · needs 24x8 · Ctrl+
+Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 35x3 color
-Too small 35x3 · needs 24x8 · Ctrl+
+Too small · Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 35x4 color
-Too small 35x4 · needs 24x8 · Ctrl+
+Too small · Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 35x5 color
-Too small 35x5 · needs 24x8 · Ctrl+
+Too small · Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 35x6 color
-Too small 35x6 · needs 24x8 · Ctrl+
+Too small · Ctrl+D exit
 
 
 
@@ -29617,7 +29589,7 @@ Too small 35x6 · needs 24x8 · Ctrl+
 
 
 === keys: every size from 1x1 to 40x10 35x7 color
-Too small 35x7 · needs 24x8 · Ctrl+
+Too small · Ctrl+D exit
 
 
 
@@ -29737,32 +29709,32 @@ style 9:20-25 fg=LightBlue bg=Reset mod=BOLD
 style 9:26-30 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 36x1 color
-Too small 36x1 · needs 24x8 · Ctrl+D
+Too small · Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 36x2 color
-Too small 36x2 · needs 24x8 · Ctrl+D
+Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 36x3 color
-Too small 36x3 · needs 24x8 · Ctrl+D
+Too small · Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 36x4 color
-Too small 36x4 · needs 24x8 · Ctrl+D
+Too small · Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 36x5 color
-Too small 36x5 · needs 24x8 · Ctrl+D
+Too small · Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 36x6 color
-Too small 36x6 · needs 24x8 · Ctrl+D
+Too small · Ctrl+D exit
 
 
 
@@ -29770,7 +29742,7 @@ Too small 36x6 · needs 24x8 · Ctrl+D
 
 
 === keys: every size from 1x1 to 40x10 36x7 color
-Too small 36x7 · needs 24x8 · Ctrl+D
+Too small · Ctrl+D exit
 
 
 
@@ -29890,32 +29862,32 @@ style 9:24-29 fg=LightBlue bg=Reset mod=BOLD
 style 9:30-34 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 37x1 color
-Too small 37x1 · needs 24x8 · Ctrl+D
+Too small · Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 37x2 color
-Too small 37x2 · needs 24x8 · Ctrl+D
+Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 37x3 color
-Too small 37x3 · needs 24x8 · Ctrl+D
+Too small · Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 37x4 color
-Too small 37x4 · needs 24x8 · Ctrl+D
+Too small · Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 37x5 color
-Too small 37x5 · needs 24x8 · Ctrl+D
+Too small · Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 37x6 color
-Too small 37x6 · needs 24x8 · Ctrl+D
+Too small · Ctrl+D exit
 
 
 
@@ -29923,7 +29895,7 @@ Too small 37x6 · needs 24x8 · Ctrl+D
 
 
 === keys: every size from 1x1 to 40x10 37x7 color
-Too small 37x7 · needs 24x8 · Ctrl+D
+Too small · Ctrl+D exit
 
 
 
@@ -30043,32 +30015,32 @@ style 9:24-29 fg=LightBlue bg=Reset mod=BOLD
 style 9:30-34 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 38x1 color
-Too small 38x1 · needs 24x8 · Ctrl+D e
+Too small · Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 38x2 color
-Too small 38x2 · needs 24x8 · Ctrl+D e
+Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 38x3 color
-Too small 38x3 · needs 24x8 · Ctrl+D e
+Too small · Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 38x4 color
-Too small 38x4 · needs 24x8 · Ctrl+D e
+Too small · Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 38x5 color
-Too small 38x5 · needs 24x8 · Ctrl+D e
+Too small · Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 38x6 color
-Too small 38x6 · needs 24x8 · Ctrl+D e
+Too small · Ctrl+D exit
 
 
 
@@ -30076,7 +30048,7 @@ Too small 38x6 · needs 24x8 · Ctrl+D e
 
 
 === keys: every size from 1x1 to 40x10 38x7 color
-Too small 38x7 · needs 24x8 · Ctrl+D e
+Too small · Ctrl+D exit
 
 
 
@@ -30196,32 +30168,32 @@ style 9:24-29 fg=LightBlue bg=Reset mod=BOLD
 style 9:30-34 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 39x1 color
-Too small 39x1 · needs 24x8 · Ctrl+D ex
+Too small · Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 39x2 color
-Too small 39x2 · needs 24x8 · Ctrl+D ex
+Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 39x3 color
-Too small 39x3 · needs 24x8 · Ctrl+D ex
+Too small · Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 39x4 color
-Too small 39x4 · needs 24x8 · Ctrl+D ex
+Too small · Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 39x5 color
-Too small 39x5 · needs 24x8 · Ctrl+D ex
+Too small · Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 39x6 color
-Too small 39x6 · needs 24x8 · Ctrl+D ex
+Too small · Ctrl+D exit
 
 
 
@@ -30229,7 +30201,7 @@ Too small 39x6 · needs 24x8 · Ctrl+D ex
 
 
 === keys: every size from 1x1 to 40x10 39x7 color
-Too small 39x7 · needs 24x8 · Ctrl+D ex
+Too small · Ctrl+D exit
 
 
 
@@ -30349,32 +30321,32 @@ style 9:24-29 fg=LightBlue bg=Reset mod=BOLD
 style 9:30-34 fg=Reset bg=Reset mod=DIM
 
 === keys: every size from 1x1 to 40x10 40x1 color
-Too small 40x1 · needs 24x8 · Ctrl+D exi
+Too small · Ctrl+D exit
 
 === keys: every size from 1x1 to 40x10 40x2 color
-Too small 40x2 · needs 24x8 · Ctrl+D exi
+Too small · Ctrl+D exit
 
 
 === keys: every size from 1x1 to 40x10 40x3 color
-Too small 40x3 · needs 24x8 · Ctrl+D exi
+Too small · Ctrl+D exit
 
 
 
 === keys: every size from 1x1 to 40x10 40x4 color
-Too small 40x4 · needs 24x8 · Ctrl+D exi
+Too small · Ctrl+D exit
 
 
 
 
 === keys: every size from 1x1 to 40x10 40x5 color
-Too small 40x5 · needs 24x8 · Ctrl+D exi
+Too small · Ctrl+D exit
 
 
 
 
 
 === keys: every size from 1x1 to 40x10 40x6 color
-Too small 40x6 · needs 24x8 · Ctrl+D exi
+Too small · Ctrl+D exit
 
 
 
@@ -30382,7 +30354,7 @@ Too small 40x6 · needs 24x8 · Ctrl+D exi
 
 
 === keys: every size from 1x1 to 40x10 40x7 color
-Too small 40x7 · needs 24x8 · Ctrl+D exi
+Too small · Ctrl+D exit
 
 
 
@@ -31468,7 +31440,7 @@ style 39:51-56 fg=LightBlue bg=Reset mod=BOLD
 style 39:57-61 fg=Reset bg=Reset mod=DIM
 
 === bands: every size with no read landed 23x8 color
-Too small 23x8 · needs
+Too small · Ctrl+D exit
 
 
 
@@ -31478,7 +31450,7 @@ Too small 23x8 · needs
 
 
 === bands: every size with no read landed 23x8 ascii
-Too small 23x8 - needs
+Too small - Ctrl+D exit
 
 
 
@@ -31488,7 +31460,7 @@ Too small 23x8 - needs
 
 
 === bands: every size with no read landed 24x7 color
-Too small 24x7 · needs 2
+Too small · Ctrl+D exit
 
 
 
@@ -31497,7 +31469,7 @@ Too small 24x7 · needs 2
 
 
 === bands: every size with no read landed 24x7 ascii
-Too small 24x7 - needs 2
+Too small - Ctrl+D exit
 
 
 
@@ -31506,7 +31478,7 @@ Too small 24x7 - needs 2
 
 
 === bands: every size with no read landed 30x7 color
-Too small 30x7 · needs 24x8 ·
+Too small · Ctrl+D exit
 
 
 
@@ -31515,7 +31487,7 @@ Too small 30x7 · needs 24x8 ·
 
 
 === bands: every size with no read landed 30x7 ascii
-Too small 30x7 - needs 24x8 -
+Too small - Ctrl+D exit
 
 
 
@@ -31524,20 +31496,20 @@ Too small 30x7 - needs 24x8 -
 
 
 === bands: every size with no read landed 5x3 color
-Too s
+Ctrl+
 
 
 
 === bands: every size with no read landed 5x3 ascii
-Too s
+Ctrl+
 
 
 
 === bands: every size with no read landed 1x1 color
-T
+C
 
 === bands: every size with no read landed 1x1 ascii
-T
+C
 
 === theme: the mono frame draws the same symbols 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                     stale 2m

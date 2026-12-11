@@ -601,6 +601,7 @@ pub fn label_priority(row: &Row) -> u8 {
         "Ctrl+D exit" => 1,
         "? help" => 2,
         _ => match row.action {
+            Action::OpenHelp | Action::SendText => 2,
             Action::PaletteBack
             | Action::DrillBack
             | Action::GrantBack

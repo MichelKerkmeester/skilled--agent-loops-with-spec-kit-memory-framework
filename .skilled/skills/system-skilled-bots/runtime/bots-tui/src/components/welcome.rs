@@ -128,7 +128,12 @@ pub fn welcome_rows(
 /// The form the pane is in, for the state it holds.
 pub fn form_for_no_bot(state: &State) -> Form {
     if chat_bots(state).is_empty() {
-        Form::NoBots
+        match state.status.error.as_deref() {
+            Some(error) => {
+                Form::Refused(vec![error.lines().next().unwrap_or_default().to_string()])
+            }
+            None => Form::NoBots,
+        }
     } else {
         Form::NoBotChosen
     }
@@ -337,6 +342,42 @@ mod tests {
     use super::*;
     use crate::style::look::Tier;
     use crate::style::sheet::SHEET;
+
+    /// A failed status read is shown in the welcome block instead of suggesting an empty checkout.
+    #[test]
+    fn a_failed_status_read_names_its_first_line() {
+        let mut state = State {
+            checkout: Some("/own".to_string()),
+            ..State::default()
+        };
+        state.status.generation = 1;
+        crate::update::update(
+            &mut state,
+            crate::state::Msg::Fetched {
+                surface: crate::ids::Surface::Status,
+                generation: 1,
+                outcome: Err(crate::state::ReadError {
+                    kind: crate::state::FailKind::Exit(1),
+                    line: "bots: status --json exited 1: index locked\nsecond detail".to_string(),
+                }),
+            },
+        );
+
+        let form = form_for_no_bot(&state);
+        let look = Look::new(&SHEET, Tier::C256, false, false);
+        let rows = welcome_rows(&state, &look, &form, 60, 12);
+        let text = rows
+            .iter()
+            .map(|(line, _)| words(line))
+            .collect::<Vec<_>>()
+            .join("\n");
+        assert!(
+            text.contains("bots: status --json exited 1: index locked"),
+            "{text}"
+        );
+        assert!(!text.contains("second detail"), "{text}");
+        assert!(!text.contains("/bots:create"), "{text}");
+    }
 
     fn words(line: &Line<'static>) -> String {
         line.spans
