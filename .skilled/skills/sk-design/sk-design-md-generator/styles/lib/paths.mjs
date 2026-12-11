@@ -26,7 +26,3 @@ export const RETRIEVAL_MANIFEST_FILENAME = 'retrieval-manifest.json';
 // the library under library/manifests/.
 export const CRAWL_MANIFEST_PATH = path.join(BUNDLE_ROOT, CRAWL_MANIFEST_FILENAME);
 export const RETRIEVAL_MANIFEST_PATH = path.join(STYLES_ROOT, 'library', 'manifests', RETRIEVAL_MANIFEST_FILENAME);
-
-// Mutable persistent-database root. Not created here; publication is owned by
-// the database lifecycle and its contents stay out of source control.
-export const DATABASE_ROOT = path.join(STYLES_ROOT, 'database');

@@ -7,7 +7,8 @@
     "sk-design/018-sk-design-parent-v2",
     "sk-design/019-sk-design-diagram-upgrade",
     "sk-design/020-chart-and-diagram-review",
-    "sk-design/021-deprecate-fundamentals"
+    "sk-design/021-deprecate-fundamentals",
+    "sk-design/022-remove-style-database"
   ],
   "manual": {
     "depends_on": [],

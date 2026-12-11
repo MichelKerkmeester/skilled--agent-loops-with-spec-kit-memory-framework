@@ -2,7 +2,7 @@
 name: cli-opencode
 description: "OpenCode CLI orchestrator: external dispatch, in-OpenCode parallel sessions, cross-AI handback with full runtime context."
 allowed-tools: [Bash, Read, Glob, Grep]
-version: 2.0.3.0
+version: 2.0.4.0
 ---
 
 # OpenCode CLI Orchestrator - Full-Runtime Cross-AI Dispatch
@@ -140,6 +140,8 @@ Run `opencode models --standalone` filtered for the `<provider>/` prefix; `model
 
 **Six providers are reachable** (`openscale`, `opencode-go`, `openai`, `llmgateway` (**DevPass**), `minimax`, `mistral`), with `openscale/deepseek/deepseek-v4.1-flash` the single default for a direct dispatch, and the full roster and per-provider caveats in [references/providers-and-models.md](references/providers-and-models.md).
 One cross-provider footgun is worth carrying here: **id shape differs per provider**, and copying a form between providers returns a 400 (see [references/providers-and-models.md](references/providers-and-models.md) §2).
+
+**OpenScale allows 2 concurrent requests, machine-wide**, shared by every session and loop, with unlimited usage. Run every OpenScale dispatch through `.skilled/skills/system-cli-orchestration/cli-pi/scripts/openscale-slot.sh <command...>`, send extra width to `opencode-go` or `cli-mistral-vibe`, and treat its exit `75` as "no slot freed, retry later", never as a reason to bypass it. Details: [references/providers-and-models.md](references/providers-and-models.md) §2 openscale.
 
 **Closed roster: only models catalogued in that reference may be dispatched. Any model outside it is FORBIDDEN for cli-opencode** (a hard discipline rule, since cli-opencode has no code-enforced allowlist).
 

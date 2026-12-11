@@ -12,7 +12,8 @@
     "system-cli-orchestration/model-rosters/006-remove-llmgateway-luna-route",
     "system-cli-orchestration/model-rosters/007-hy4-flash-free-opencode-roster",
     "system-cli-orchestration/model-rosters/008-glm-5-3-opencode-go-roster",
-    "system-cli-orchestration/model-rosters/009-openscale-deepseek-provider"
+    "system-cli-orchestration/model-rosters/009-openscale-deepseek-provider",
+    "system-cli-orchestration/model-rosters/010-openscale-concurrency-limit"
   ],
   "manual": {
     "depends_on": [],

@@ -2,7 +2,7 @@
 name: cli-pi
 description: "Pi CLI executor for guarded headless coding, JSON/RPC integration, native skills/extensions, and community-package delegation."
 allowed-tools: [Bash, Read, Glob, Grep]
-version: 1.5.23.0
+version: 1.5.24.0
 ---
 
 # Pi CLI Orchestrator - Cross-AI Task Delegation
@@ -62,7 +62,7 @@ For research and review lineages, the shared deep-loop runtime owns process cons
 That runner accepts only the `research` and `review` loop types, so a single build or doc dispatch uses the child dispatch envelope in [providers-and-models.md](./references/providers-and-models.md) §5.
 Do not add a packet-local wrapper, spawn path, or command builder.
 
-**Six providers are reachable:** `openscale` (the operator's flat-price OpenScale plan, the default for a direct dispatch as `--model openscale/deepseek/deepseek-v4.1-flash --thinking max`), `openai` (the ChatGPT sign-in, named `openai-codex` before Pi 1.0), `opencode-go`, `llmgateway` (**DevPass**, the operator's LLM Gateway plan, metered per token with a 3x credit bonus, and still the fan-out default), `minimax` and `mistral` (the operator's Mistral subscription, a Pi builtin, direct dispatch only).
+**Six providers are reachable:** `openscale` (the operator's flat-price OpenScale plan, the default for a direct dispatch as `--model openscale/deepseek/deepseek-v4.1-flash --thinking max`, always through the two-slot lock in Dispatch-Critical Gotchas), `openai` (the ChatGPT sign-in, named `openai-codex` before Pi 1.0), `opencode-go`, `llmgateway` (**DevPass**, the operator's LLM Gateway plan, metered per token with a 3x credit bonus, and still the fan-out default), `minimax` and `mistral` (the operator's Mistral subscription, a Pi builtin, direct dispatch only).
 `openscale` and `llmgateway` are not Pi builtins. They exist only because `.pi/models.json` declares them, and their setup, credentials and removal are in [.pi/custom-providers.md](../../../../.pi/custom-providers.md).
 
 **Closed roster: non-roster models are FORBIDDEN.** Dispatch ONLY the models in [references/providers-and-models.md](./references/providers-and-models.md) §2. That file is the single place the ids, thinking ceilings and per-provider id shapes are recorded, and this file names the providers without restating their models.
@@ -84,6 +84,9 @@ The full flag glossary and pinned-contract citations are in the ALWAYS-loaded [c
 - **`--offline` is required for any automated or CI dispatch.** `pi --verbose` without `--offline` hung for over two minutes with no reachable network path in the pinned contract's live probe. Any non-interactive dispatch through this packet must pass `--offline` explicitly rather than rely on a fast failure.
 - **The exit code is never an availability or auth signal.** An identical unauthenticated `pi -p` dispatch returned exit `0` on the first run and exit `1` on every subsequent run in the pinned contract. Every guard in this packet checks output text (`No API key found...`), never exit code.
 - **An invalid `.pi/extensions/*.ts` fails the whole session, not just that extension.** The pinned contract confirmed Pi validates extensions must export a factory function; a broken one blocks the entire dispatch with `Extension does not export a valid factory function` rather than skipping it with a warning.
+- **OpenScale allows 2 concurrent requests, machine-wide.** The plan caps every session and loop on the machine together at 2 requests at once, not 2 per session. Usage is unlimited, so width is the only limit.
+  Run every OpenScale dispatch through [`scripts/openscale-slot.sh`](./scripts/openscale-slot.sh) (`.skilled/skills/system-cli-orchestration/cli-pi/scripts/openscale-slot.sh <command...>`), which holds one of the two slots for the run. Send extra width to `opencode-go` or to the `cli-mistral-vibe` `deepseek-flash` alias, which this cap does not cover.
+  Exit `75` from the script means no slot freed in time. Retry later and never bypass the script. A run that drops mid-stream with `other side closed` and exit `0` can be the local network rather than OpenScale.
 - **The default provider is `google`, not Anthropic.** `pi --help` documents `--provider <name> (default: google)`. Do not assume an Anthropic-first default when you compose a dispatch that omits `--provider`.
   This repository's `.pi/settings.json` names no default model, so a run that names no model still goes to `google`. Name the model on every dispatch.
 - **`pi install`/`pi list` require `--approve` to see or modify project-local package config.** Without it, both commands behave as if no packages exist, even when one is installed — the trust gate applies to reads, not only writes.
@@ -191,6 +194,7 @@ The caller remains responsible for task scope, files, acceptance criteria, and v
 
 - [prompt-quality-card.md](./assets/prompt-quality-card.md) - Thin delegator to the canonical prompt-models card
 - [prompt-templates.md](./assets/prompt-templates.md) - Print, JSON, RPC, review, and generation scaffolds
+- [openscale-slot.sh](./scripts/openscale-slot.sh) - The two-slot lock every OpenScale dispatch runs through
 
 ### External Sources
 

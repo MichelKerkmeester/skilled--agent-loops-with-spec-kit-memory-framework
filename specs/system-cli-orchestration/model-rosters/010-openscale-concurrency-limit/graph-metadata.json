@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-cli-orchestration/model-rosters/010-openscale-concurrency-limit",
+  "spec_folder": "system-cli-orchestration/model-rosters/010-openscale-concurrency-limit",
+  "parent_id": "system-cli-orchestration/model-rosters",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "openscale concurrency limit",
+      "openscale two slot concurrency limit for cli pi",
+      "openscale concurrency limit plan",
+      "openscale concurrency limit tasks",
+      "openscale concurrency limit implementation summary"
+    ],
+    "key_topics": [
+      "openscale",
+      "concurrency",
+      "limit",
+      "two",
+      "slot",
+      "cli",
+      "plan",
+      "tasks",
+      "implementation",
+      "summary",
+      "allows",
+      "concurrent"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-cli-orchestration/cli-pi/scripts/openscale-slot.sh",
+      ".skilled/skills/system-cli-orchestration/cli-pi/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/SKILL.md",
+      ".skilled/skills/system-cli-orchestration/cli-opencode/references/providers-and-models.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "openscale-slot.sh",
+        "kind": "script",
+        "path": ".skilled/skills/system-cli-orchestration/cli-pi/scripts/openscale-slot.sh",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-pi/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "providers-and-models.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-cli-orchestration/cli-pi/references/providers-and-models.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Every",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Measured Behavior Run",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "File Path",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Ship",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Wrapper",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "the",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 1: Setup",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The OpenScale plan allows 2 concurrent requests, counted across every session and loop on the machine",
+    "created_at": "2026-12-10T17:12:06Z",
+    "last_save_at": "2026-12-11T17:57:47.664Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:eb39222aefbdca360cd42e31baef63ffd5cbd001816fcf2993c6b6f176de6ed1",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "872297ed9ab52054a65578faf13a82a774fc959337eec6d1113af4016afedc8e",
+      "plan.md": "5ddc626bc850f2ac6890ce27be4a07c47086f6569e128d9f27a8a68ddaa9dd8f",
+      "tasks.md": "14688a2e8f6f8538ba021ab30de2ca36b78608b3e63dcd06b93a59213e771627",
+      "implementation-summary.md": "335f2d872976de58914ad60e667ec82572926d5d4c7956e4346f7df7d7aaecdc"
+    },
+    "last_active_at": null
+  }
+}

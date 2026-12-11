@@ -1,0 +1,22 @@
+{
+  "specFolder": "system-cli-orchestration/model-rosters/010-openscale-concurrency-limit",
+  "description": "OpenScale two-slot concurrency limit for cli-pi and cli-opencode",
+  "keywords": [
+    "openscale",
+    "two-slot",
+    "concurrency",
+    "limit",
+    "cli-pi",
+    "cli-opencode"
+  ],
+  "lastUpdated": "2026-12-10T17:12:06.888Z",
+  "specId": "010",
+  "folderSlug": "openscale-concurrency-limit",
+  "parentChain": [
+    "system-cli-orchestration",
+    "model-rosters"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

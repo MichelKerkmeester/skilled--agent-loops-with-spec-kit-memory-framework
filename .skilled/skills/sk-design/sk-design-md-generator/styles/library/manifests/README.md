@@ -11,6 +11,5 @@ The flat engine's manifest(s) over the bundle corpus.
 
 ## Architecture fit
 
-This is distinct from the **database generation manifest** (owned by `../../lib/database/`), which tracks
-published SQLite generations. This retrieval manifest is the *flat* engine's contract and stays the
-authority for the default `legacy` read path.
+This retrieval manifest is the engine's contract: `style-library.mjs build --check` fails when it no
+longer matches the corpus.

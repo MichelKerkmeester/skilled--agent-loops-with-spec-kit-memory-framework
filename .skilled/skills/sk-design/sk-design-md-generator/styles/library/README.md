@@ -2,8 +2,8 @@
 
 ## 1. OVERVIEW
 
-The committed style-corpus **data** and its manifests. This is the content authority, both the flat
-engine and the database indexer read from here.
+The committed style-corpus **data** and its manifests. This is the content authority, and the flat
+engine reads from here.
 
 ## Contents
 
@@ -12,6 +12,4 @@ engine and the database indexer read from here.
 
 ## Architecture fit
 
-Data only: no code (that is `../lib/`) and no tests (`../tests/`). The flat files here remain the content
-authority even when the persistent database is enabled; the SQLite generation in `../database/` is derived
-from this corpus, never the reverse.
+Data only: no code (that is `../lib/`) and no tests (`../tests/`).

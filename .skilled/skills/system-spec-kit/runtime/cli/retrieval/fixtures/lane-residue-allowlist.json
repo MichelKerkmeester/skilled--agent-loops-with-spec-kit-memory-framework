@@ -50,34 +50,6 @@
       "reason": "It holds an optional-require example with sqlite-vec. Not the advisor lane."
     },
     {
-      "path": ".skilled/skills/sk-design/sk-design-md-generator/styles/lib/database/indexer.mjs",
-      "reason": "sk-design's own style vector store takes an embedder callback parameter. Not the advisor lane."
-    },
-    {
-      "path": ".skilled/skills/sk-design/sk-design-md-generator/styles/lib/database/vectors.mjs",
-      "reason": "sk-design's own style vector store takes an embedder callback parameter. Not the advisor lane."
-    },
-    {
-      "path": ".skilled/skills/sk-design/sk-design-md-generator/styles/tests/database/retrieval.test.mjs",
-      "reason": "Tests of sk-design's own vector store pass stub embedder callbacks. Not the advisor lane."
-    },
-    {
-      "path": ".skilled/skills/sk-design/sk-design-md-generator/styles/tests/database/telemetry.test.mjs",
-      "reason": "Tests of sk-design's own vector store pass stub embedder callbacks. Not the advisor lane."
-    },
-    {
-      "path": ".skilled/skills/sk-design/sk-design-md-generator/styles/tests/oracle/differential-oracle.mjs",
-      "reason": "sk-design's own oracle uses a deterministic embedder and vector coverage of its style corpus. Not the advisor lane."
-    },
-    {
-      "path": ".skilled/skills/sk-design/sk-design-md-generator/styles/tests/oracle/query-set.mjs",
-      "reason": "sk-design's own oracle defines a deterministic embedder for its style corpus. Not the advisor lane."
-    },
-    {
-      "path": ".skilled/skills/sk-design/sk-design-md-generator/styles/tests/oracle/replay-fixtures.mjs",
-      "reason": "sk-design's own oracle defines a scaled deterministic embedder. Not the advisor lane."
-    },
-    {
       "path": ".skilled/skills/sk-design/sk-design-md-generator/styles/library/bundles/neverhack/DESIGN.md",
       "reason": "It uses semantic lanes for colour roles in a design system. Not the advisor lane."
     },
