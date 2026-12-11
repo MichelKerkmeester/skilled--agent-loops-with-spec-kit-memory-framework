@@ -26,7 +26,7 @@ fn dl_12_theme_flag_overrides_the_query() {
     };
     assert_eq!(
         Theme::new(&light).look().fill(Surface::Raised),
-        Some(Color::Rgb(0xe4, 0xe4, 0xe4)),
+        Some(Color::Rgb(0xe7, 0xe6, 0xe1)),
         "the light pairs over a dark reply"
     );
 
@@ -76,7 +76,7 @@ fn dl_12_a_live_theme_switch_flips_the_pairs() {
             .with_name(ThemeName::Light)
             .look()
             .fill(Surface::Raised),
-        Some(Color::Rgb(0xe4, 0xe4, 0xe4)),
+        Some(Color::Rgb(0xe7, 0xe6, 0xe1)),
         "the light pairs after the switch"
     );
     assert_eq!(

@@ -22,11 +22,11 @@ use bots_tui::style::look::Tier;
 use bots_tui::Options;
 
 /// The fill and ink a needs-you glyph draws on at the truecolor tier.
-const QUESTION_CHIP: Color = Color::Rgb(0xd7, 0x87, 0x87);
+const QUESTION_CHIP: Color = Color::Rgb(0xd7, 0x77, 0x57);
 const QUESTION_INK: Color = Color::Rgb(0, 0, 0);
 
 /// The fill and ink a failed glyph draws on at the truecolor tier.
-const FAILED_CHIP: Color = Color::Rgb(0xe4, 0x00, 0x14);
+const FAILED_CHIP: Color = Color::Rgb(0xff, 0x6b, 0x80);
 const FAILED_INK: Color = Color::Rgb(0xff, 0xff, 0xff);
 
 /// The glyphs a chip carries, the done glyph beside them and the mark a selected row opens with.

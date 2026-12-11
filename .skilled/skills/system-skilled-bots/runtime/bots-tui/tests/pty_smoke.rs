@@ -3346,7 +3346,7 @@ fn dl_02_a_pty_that_answers_gets_the_light_pairs() {
     // without its escape prefix. The chip draws on the first frame, before any read lands, and
     // its pair is the light sheet's own, which the dark sheet never draws.
     assert!(
-        find(&bytes, b"38;5;232;48;5;252m").is_some(),
+        find(&bytes, b"38;5;233;48;5;254m").is_some(),
         "the answering terminal drew no light tab chip. Wrote:\n{}",
         String::from_utf8_lossy(&bytes)
     );

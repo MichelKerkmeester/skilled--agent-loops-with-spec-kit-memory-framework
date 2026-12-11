@@ -31,7 +31,7 @@ use bots_tui::Options;
 const RAISED: Color = Color::Rgb(0x26, 0x26, 0x26);
 
 /// The fill a bot's tile draws on, which the bracketed stand-in replaces where a look keeps none.
-const TILE: Color = Color::Rgb(0xd7, 0xd7, 0xff);
+const TILE: Color = Color::Rgb(0x50, 0x50, 0x50);
 
 /// The glyph a selected row and an armed menu entry open with.
 const FOCUS: char = '\u{276f}';
@@ -46,7 +46,7 @@ const SIZES: [(u16, u16); 3] = [(140, 40), (120, 40), (24, 8)];
 
 /// The two state chips' fills: a needs-you or failed glyph keeps its own one-cell chip wherever it
 /// stands, so a cell carrying one is the glyph's and not the surface's.
-const CHIPS: [Color; 2] = [Color::Rgb(0xd7, 0x87, 0x87), Color::Rgb(0xe4, 0x00, 0x14)];
+const CHIPS: [Color; 2] = [Color::Rgb(0xd7, 0x77, 0x57), Color::Rgb(0xff, 0x6b, 0x80)];
 
 /// The options a band is read at: the richest tier, where every surface draws its fill.
 fn colour() -> Options {

@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.78.0
+version: 1.2.79.0
 ---
 
 # Skilled Bots User Guide
@@ -1488,7 +1488,7 @@ bots ui --ascii
 bots ui --theme light
 ```
 
-`dark` always draws the soft grey quiet text meant for a dark background, which is what `system` draws on a dark page, `light` darkens the quiet text, and `mono` draws no colour. Your own turn stands on the page with its accent bar and no band in every theme. `NO_COLOR`, `TERM=dumb` and a piped stdout still draw without colour whatever the theme. `Alt+T` opens the theme list to try each theme live. Under `system` the screen turns on the terminal's colour-scheme reports, mode 2031, and redraws for a switch between light and dark the moment the terminal reports it, while every key typed around the switch lands as typed. A terminal that never sends such a report keeps the start-up choice, and a theme named with `--theme`, or `dark`, `light` or `mono` picked with `Alt+T`, is never changed by what the terminal reports. The reports are turned off again on exit, around `Ctrl+G`'s editor and across `Ctrl+Z`. The screen reads your keys through a small pseudo-terminal it puts in front of its terminal library, so a report never reaches that library, and the editor `Ctrl+G` opens still gets your real terminal. A lone `Esc` reaches the screen up to 15 ms later than a key, because it could be the start of a report. A reply on the Chat tab draws its headings, lists, bold, italic and code as structure, and a fenced block tagged with its language draws in colour until `Alt+H` turns that off.
+`dark` always draws Claude Code's dark theme meant for a dark background, which is what `system` draws on a dark page, `light` draws Claude's warm day palette, and `mono` draws no colour. Your own turn stands on the page with its accent bar and no band in every theme. `NO_COLOR`, `TERM=dumb` and a piped stdout still draw without colour whatever the theme. `Alt+T` opens the theme list to try each theme live. Under `system` the screen turns on the terminal's colour-scheme reports, mode 2031, and redraws for a switch between light and dark the moment the terminal reports it, while every key typed around the switch lands as typed. A terminal that never sends such a report keeps the start-up choice, and a theme named with `--theme`, or `dark`, `light` or `mono` picked with `Alt+T`, is never changed by what the terminal reports. The reports are turned off again on exit, around `Ctrl+G`'s editor and across `Ctrl+Z`. The screen reads your keys through a small pseudo-terminal it puts in front of its terminal library, so a report never reaches that library, and the editor `Ctrl+G` opens still gets your real terminal. A lone `Esc` reaches the screen up to 15 ms later than a key, because it could be the start of a report. A reply on the Chat tab draws its headings, lists, bold, italic and code as structure, and a fenced block tagged with its language draws in colour until `Alt+H` turns that off.
 
 `bots ui --no-motion` passes `--no-motion` to the binary, which then draws no animation, the same as `BOTS_NO_MOTION=1`, which `bots ui` also passes through.
 

@@ -21,7 +21,7 @@ contextType: "research"
 |-------|-------|
 | **Level** | 1 |
 | **Priority** | P1 |
-| **Status** | In Progress |
+| **Status** | Complete |
 | **Created** | 2026-12-09 |
 | **Branch** | `worktrees/671-bots-refinement-research` |
 <!-- /ANCHOR:metadata -->
@@ -147,15 +147,17 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 |-------|--------|-------|--------|
 | 1 | 001-opus-followup/ | Five Opus medium iterations on the open questions, observations O1, O2, O6 and O7, and the schedule and status result paths | Complete |
 | 2 | 002-tui-ux-followup/ | Five Opus medium iterations on the bots terminal app and its general UI and UX | Complete |
-| 3 | 003-chat-exit/ | Build set A: chat send reports a queued line as waiting (C1), with the quarantine cause line (R13) | Pending |
-| 4 | 004-notices-status-retention/ | Build set B: fatigue notice (C2), intake status note (C7), needs-you delivery state (C11), done-requests bound (C19) | Pending |
-| 5 | 005-command-assets-drift-test/ | Build set C: command assets (C3, C8, C9, C10, C12, C17, C18) and the two-way VERB_SPECS drift test | Pending |
-| 6 | 006-answer-send-safety/ | Build set D: keep typed answers (C4) and tie a failed send to its conversation (C6) | Pending |
-| 7 | 007-commit-hook-trace/ | Build set E: commit hook prints one line when the enqueue fails (C5) | Pending |
-| 8 | 008-docs-and-router/ | Build set F: quarantine recovery paragraph (C13) and router phrases and anchors (C20) | Pending |
-| 9 | 009-screen-cues/ | Build set G: one waiting count (C14), PgUp while typing (C15), Alt+T on Inbox (C16) | Pending |
-| 10 | 010-terminal-polish/ | Terminal app polish: the screen observations O3, O9, O11, O13 to O22 and R24, each verified before it is built | Pending |
-| 11 | 011-open-work-loop/ | [Phase 11 scope] | Pending |
+| 3 | 003-chat-exit/ | Build set A: chat send reports a queued line as waiting (C1), with the quarantine cause line (R13) | Complete |
+| 4 | 004-notices-status-retention/ | Build set B: fatigue notice (C2), intake status note (C7), needs-you delivery state (C11), done-requests bound (C19) | Complete |
+| 5 | 005-command-assets-drift-test/ | Build set C: command assets (C3, C8, C9, C10, C12, C17, C18) and the two-way VERB_SPECS drift test | Complete |
+| 6 | 006-answer-send-safety/ | Build set D: keep typed answers (C4) and tie a failed send to its conversation (C6) | Complete |
+| 7 | 007-commit-hook-trace/ | Build set E: commit hook prints one line when the enqueue fails (C5) | Complete |
+| 8 | 008-docs-and-router/ | Build set F: quarantine recovery paragraph (C13) and router phrases and anchors (C20) | Complete |
+| 9 | 009-screen-cues/ | Build set G: one waiting count (C14), PgUp while typing (C15), Alt+T on Inbox (C16) | Complete |
+| 10 | 010-terminal-polish/ | Terminal app polish: the screen observations O3, O9, O11, O13 to O22 and R24, each verified before it is built | Complete |
+| 11 | 011-open-work-loop/ | A review-and-fix loop over the build: open items found, fixed and closed until a cycle found none | Complete |
+| 12 | 012-tui-style-trials/ | Six design-system styles tried on the real terminal screen, five pictures each, for the operator to pick from | Complete |
+| 13 | 013-claude-dark-theme/ | The chosen style built in: Claude Code's dark theme and Claude's light palette in the sheet, every screenshot retaken | Complete |
 
 ### Phase Transition Rules
 
@@ -177,5 +179,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | 007-commit-hook-trace | 008-docs-and-router | None: the change sets touch separate files and can land in any order | The phase's own observable check passes and `validate.sh --strict` prints `RESULT: PASSED` |
 | 008-docs-and-router | 009-screen-cues | 006 has landed, because 006 and 009 both edit the screen's `update/chat.rs` | The phase's own observable check passes and `validate.sh --strict` prints `RESULT: PASSED` |
 | 009-screen-cues | 010-terminal-polish | 006 and 009 have landed, because 010 edits the same screen files | The phase's own observable check passes and `validate.sh --strict` prints `RESULT: PASSED` |
-| 010-terminal-polish | 011-open-work-loop | [Criteria TBD] | [Verification TBD] |
+| 010-terminal-polish | 011-open-work-loop | 003 to 010 have landed, because the loop reviews the finished build | The loop's last cycle finds no open item and `validate.sh --strict` prints `RESULT: PASSED` |
+| 011-open-work-loop | 012-tui-style-trials | None: the trials draw the current screen and change no shipped file | The trial pictures exist and `validate.sh --strict` prints `RESULT: PASSED` |
+| 012-tui-style-trials | 013-claude-dark-theme | The operator picked a style from the trials | `cargo test` passes, the screenshots are retaken and `validate.sh --strict` prints `RESULT: PASSED` |
 <!-- /ANCHOR:phase-map -->

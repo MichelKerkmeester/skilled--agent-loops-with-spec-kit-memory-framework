@@ -7,19 +7,19 @@ trigger_phrases:
   - "bots ui terminal captures"
 importance_tier: "normal"
 contextType: "reference"
-version: 1.3.1.0
+version: 1.4.0.0
 ---
 
 # Terminal screen captures
 
-Head: a2e3ffb31c732caf0ecad031cfdd4414e55749d4
-tree: clean
-bots-ui: bots-ui 0.1.0 contract 1, release build sha256 857f2ef695db958294a7300fb94518fc70d95966875296af51e31605e987aecb
-taken: 2026-12-11, one run from 11:14 to 11:16 UTC, with shots 01 and 103 retaken minutes later from the same binary
+Head: ee577ae65615e2275f00a8ab9ece8f7dbcef38a3
+tree: working tree with uncommitted crate changes, the Claude Code dark sheet in `src/style/sheet.rs`
+bots-ui: bots-ui 0.1.0 contract 1, release build sha256 a9a82462fb2612dacef7082482fbc85fed3a585338e4197df2900c9dc6f1ae67
+taken: 2026-12-11, one run from 17:29 to 17:32 UTC, with shot 01 retaken minutes later from the same binary
 font: JetBrainsMono Nerd Font 15, line height 1.33, the fallbacks Menlo, Apple Symbols, Arial Unicode and Apple Color Emoji
 window: skipped
 
-This set retakes every frame from `a2e3ffb31c7`, a clean crate, so the run record names that head alone. Since the 2026-12-08 set the screen changed in ways these pictures show: the tab strip carries the read age of the shown tab only, a tab whose read failed draws the error in place of a Loading line, and the Inbox footer leaves out `Enter open` and `↑↓ select` when there is no row to open (shots 07 and 09). The screen also keeps what the earlier set showed: a working row shows how long its run has worked, the bots column names a working bot's age and a bot that needs a look, the help panel lists `Alt+S health`, the command menu lists an `answer <bot>: <question>` entry for each waiting item, a failed run of a chat bot offers `a ask` in the footer, and `Alt+S` opens a health page that reads `never-run` as calm. The set holds 116 desktop and 16 phone shots, taken from one release binary built at that head with `cargo build --release --locked`. Shot 01 missed its loading text on the first pass and passed on a retake. Shot 103 drew correctly, but the `@` file list ranks this checkout's own files, and the repository has gained files that now rank above `payloads/status-stale.json`, so the retake waited for the list's key line `↑↓ move · Enter insert · Esc close` in place of that file name. Every frame became a picture through `render_wide.py`, the renderer this change keeps in its spec folder (`specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/scratch/capture/render_wide.py`), and its coverage report finds a face for every character the frames draw. The fixtures carry fixed dates, so the relative times on screen, such as `12d ago`, count from the day of the run and move with it. Every shot starts the screen with `--nerd-font`, so the bot icon on the input frame and the other icons draw. The flag is added by the harness, so the Args column leaves it out. The frames are drawn in JetBrainsMono Nerd Font, which holds those icons, and a glyph the face lacks falls back to Menlo, Apple Symbols, Arial Unicode and then Apple Color Emoji. The [contact sheet](./contact-sheet.html) shows every published picture on one page: these 132 frames and the 36 component pictures, 168 images for 168 PNG files.
+This set retakes every frame for the new dark palette, Claude Code's dark theme: its inactive grey for quiet text, its suggestion blue-violet for focus and work, Claude orange for what waits on you, its error pink for a failure and a grey chip for the active tab. The light pictures, shots 92 and 104, draw Claude's warm day palette. The frames are drawn at the 256-colour tier the harness sets, so each colour shows as its nearest table entry. Shot 103 waits on its key line, `↑↓ move · Enter insert · Esc close`, because the file it used to wait on no longer ranks first in the `@` list. 128 of the 132 frames changed; the four that came out byte-identical draw no colour that moved.
 
 Folders: `desktop/` and `mobile/`. A capture goes in `mobile/` when its grid is a phone grid, otherwise in `desktop/`. A real-window shot, when a set takes one, sits in `desktop/` too, with a `window-` filename prefix. This set took no window shots, so the Window column is `-` throughout.
 

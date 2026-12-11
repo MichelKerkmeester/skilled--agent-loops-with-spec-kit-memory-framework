@@ -1,7 +1,7 @@
 ---
 title: "BOT-067 -- Themes and the theme list"
 description: "This scenario proves that each of the four `--theme` values opens the screen in its own inks, that `--theme neon` is refused with `bots-ui: unknown theme: neon (system, dark, light or mono)` and the usage line at exit 2, and that the `Theme` list draws `System`, `Dark`, `Light` and `Mono` with the cursor `❯` on the theme the screen opened in, previews each theme on the whole screen as `Down` moves, puts the opening theme back on `Esc`, keeps `Light` on `Enter`, and offers `Mono` alone while colour is off."
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # BOT-067 -- Themes and the theme list
@@ -97,7 +97,7 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 1 -- `--theme dark` draws the dark sheet
 
 - Action: launch with `pui --theme dark` at 80 columns by 24 rows. The screen opens on the Chat tab and its first read hands the composer the keys, so wait until the composer's one row reads `❯   Message pb-chat`, type `theme dark`, then press `Enter`. Wait for the reply `stub done`, then press `Ctrl+D` twice to leave.
-- Expected: the quiet ink is the dark sheet's soft grey: the terminal's own ink at the 16-word tier, colour 145 at the 256 table and `#afafaf` at 24-bit (`src/style/sheet.rs:15`). The muted facts line under each turn, the status bar's quiet labels, the hints and the tab labels at rest are where it shows.
+- Expected: the quiet ink is the dark sheet's inactive grey: the terminal's own ink at the 16-word tier, colour 246 at the 256 table and `#999999` at 24-bit (`src/style/sheet.rs:18`). The muted facts line under each turn, the status bar's quiet labels, the hints and the tab labels at rest are where it shows.
 - Expected: the frame is the one plain `pui` draws on a dark page or on a terminal that reports no page, because the dark theme is the system sheet as written (`DARK = SHEET`, `src/style/sheet.rs:222`). Only a terminal that reports a light page tells the two apart, because there the system theme takes the light sheet.
 - Expected: the operator's turn and the muted facts line under it stand on the page with no fill behind them, as they do in the system theme, because the transcript draws plain text in the open chat pane, which draws no rule, and no theme adds a band behind a turn.
 - Expected: every glyph (`❯`, `─`, `→`) and every label is the one the system theme draws, because a theme changes what a cell is painted with and never what it says.
