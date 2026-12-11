@@ -1,5 +1,5 @@
 {
-  "corpusHash": "8e1c308b12d5374af48f591af5101fb2c16bfd81d9ed405ab9b56f9e1e63aca7",
+  "corpusHash": "9f90dd5c40445cf55e6f082c4c4af47ded022f7877fe9db3fa54773f3c8a9290",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -20,7 +20,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 30526,
+  "includedPathCount": 30540,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -87,6 +87,7 @@
     ".skilled/changelog/skilled/v4.1.0.0.md",
     ".skilled/changelog/skilled/v4.2.0.0.md",
     ".skilled/changelog/skilled/v4.2.1.0.md",
+    ".skilled/changelog/skilled/v4.2.2.0.md",
     ".skilled/hooks/README.md",
     ".skilled/hooks/ask-surface-guard/README.md",
     ".skilled/hooks/cli-dispatch/README.md",
@@ -2120,6 +2121,7 @@
     ".skilled/skills/sk-design/sk-design-md-generator/changelog/v1.1.7.0.md",
     ".skilled/skills/sk-design/sk-design-md-generator/changelog/v1.1.8.0.md",
     ".skilled/skills/sk-design/sk-design-md-generator/changelog/v1.1.9.0.md",
+    ".skilled/skills/sk-design/sk-design-md-generator/changelog/v1.2.0.0.md",
     ".skilled/skills/sk-design/sk-design-md-generator/feature-catalog/cluster-classify/cluster-classify.md",
     ".skilled/skills/sk-design/sk-design-md-generator/feature-catalog/extract/extract.md",
     ".skilled/skills/sk-design/sk-design-md-generator/feature-catalog/feature-catalog.md",
@@ -2180,9 +2182,7 @@
     ".skilled/skills/sk-design/sk-design-md-generator/references/troubleshooting.md",
     ".skilled/skills/sk-design/sk-design-md-generator/references/writing-style-guide.md",
     ".skilled/skills/sk-design/sk-design-md-generator/styles/README.md",
-    ".skilled/skills/sk-design/sk-design-md-generator/styles/database/README.md",
     ".skilled/skills/sk-design/sk-design-md-generator/styles/lib/README.md",
-    ".skilled/skills/sk-design/sk-design-md-generator/styles/lib/database/README.md",
     ".skilled/skills/sk-design/sk-design-md-generator/styles/lib/engine/README.md",
     ".skilled/skills/sk-design/sk-design-md-generator/styles/library/README.md",
     ".skilled/skills/sk-design/sk-design-md-generator/styles/library/bundles/099-supply/DESIGN.md",
@@ -4769,10 +4769,7 @@
     ".skilled/skills/sk-design/sk-design-md-generator/styles/library/manifests/README.md",
     ".skilled/skills/sk-design/sk-design-md-generator/styles/scripts/README.md",
     ".skilled/skills/sk-design/sk-design-md-generator/styles/tests/README.md",
-    ".skilled/skills/sk-design/sk-design-md-generator/styles/tests/database/README.md",
     ".skilled/skills/sk-design/sk-design-md-generator/styles/tests/engine/README.md",
-    ".skilled/skills/sk-design/sk-design-md-generator/styles/tests/oracle/README.md",
-    ".skilled/skills/sk-design/sk-design-md-generator/styles/tests/oracle/golden/README.md",
     ".skilled/skills/sk-doc/README.md",
     ".skilled/skills/sk-doc/ROUTER.md",
     ".skilled/skills/sk-doc/SKILL.md",
@@ -7175,6 +7172,7 @@
     ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v2.0.1.0.md",
     ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v2.0.2.0.md",
     ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v2.0.3.0.md",
+    ".skilled/skills/system-cli-orchestration/cli-opencode/changelog/v2.0.4.0.md",
     ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/agent-routing/context-leaf-agent.md",
     ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/agent-routing/deep-research-agent-iterations.md",
     ".skilled/skills/system-cli-orchestration/cli-opencode/manual-testing-playbook/agent-routing/deep-review-agent-audit.md",
@@ -7435,6 +7433,7 @@
     ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.21.0.md",
     ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.22.0.md",
     ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.23.0.md",
+    ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.24.0.md",
     ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.3.0.md",
     ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.4.0.md",
     ".skilled/skills/system-cli-orchestration/cli-pi/changelog/v1.5.5.0.md",
@@ -14707,6 +14706,12 @@
     "specs/sk-design/021-deprecate-fundamentals/005-advisor-negation-and-routing/tasks.md",
     "specs/sk-design/021-deprecate-fundamentals/decision-record.md",
     "specs/sk-design/021-deprecate-fundamentals/spec.md",
+    "specs/sk-design/022-remove-style-database/acceptance-criteria.md",
+    "specs/sk-design/022-remove-style-database/decision-record.md",
+    "specs/sk-design/022-remove-style-database/implementation-summary.md",
+    "specs/sk-design/022-remove-style-database/plan.md",
+    "specs/sk-design/022-remove-style-database/spec.md",
+    "specs/sk-design/022-remove-style-database/tasks.md",
     "specs/sk-doc/authoring-modes-and-playbooks/001-playbook-coverage-and-sync/001-sk-doc-playbook-coverage/001-authoring-surfaces/acceptance-criteria.md",
     "specs/sk-doc/authoring-modes-and-playbooks/001-playbook-coverage-and-sync/001-sk-doc-playbook-coverage/001-authoring-surfaces/implementation-summary.md",
     "specs/sk-doc/authoring-modes-and-playbooks/001-playbook-coverage-and-sync/001-sk-doc-playbook-coverage/001-authoring-surfaces/plan.md",
@@ -16434,6 +16439,11 @@
     "specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/004-rebuild-and-verify/plan.md",
     "specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/004-rebuild-and-verify/spec.md",
     "specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/004-rebuild-and-verify/tasks.md",
+    "specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/alignment/doc-alignment/fix-plan.md",
+    "specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/alignment/doc-alignment/report.md",
+    "specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/alignment/skilled-alignment/fix-plan.md",
+    "specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/alignment/skilled-alignment/report.md",
+    "specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/alignment/skilled-recheck/recheck.md",
     "specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/spec.md",
     "specs/system-cli-orchestration/model-rosters/001-union-alpha-dual-provider-roster/implementation-summary.md",
     "specs/system-cli-orchestration/model-rosters/001-union-alpha-dual-provider-roster/plan.md",
@@ -16476,6 +16486,10 @@
     "specs/system-cli-orchestration/model-rosters/009-openscale-deepseek-provider/plan.md",
     "specs/system-cli-orchestration/model-rosters/009-openscale-deepseek-provider/spec.md",
     "specs/system-cli-orchestration/model-rosters/009-openscale-deepseek-provider/tasks.md",
+    "specs/system-cli-orchestration/model-rosters/010-openscale-concurrency-limit/implementation-summary.md",
+    "specs/system-cli-orchestration/model-rosters/010-openscale-concurrency-limit/plan.md",
+    "specs/system-cli-orchestration/model-rosters/010-openscale-concurrency-limit/spec.md",
+    "specs/system-cli-orchestration/model-rosters/010-openscale-concurrency-limit/tasks.md",
     "specs/system-cli-orchestration/opencode-platform/001-layer-3-own-paths-baseline/implementation-summary.md",
     "specs/system-cli-orchestration/opencode-platform/001-layer-3-own-paths-baseline/plan.md",
     "specs/system-cli-orchestration/opencode-platform/001-layer-3-own-paths-baseline/spec.md",
@@ -30550,7 +30564,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "56cc77db24cf42c20b12049c37b06aa4d691d0b159b2bb07d7016ff070cc0e4b",
+  "manifestHash": "5b5f7d967b7916b7fc72e80151ac9c2f58b10b6803cacc1a97d7ec291dbed54f",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [
@@ -35321,6 +35335,10 @@
       "reason": "excluded directory"
     },
     {
+      "path": "specs/sk-design/022-remove-style-database/scratch",
+      "reason": "excluded directory"
+    },
+    {
       "path": "specs/sk-design/z_archive",
       "reason": "excluded directory"
     },
@@ -36870,6 +36888,10 @@
     },
     {
       "path": "specs/system-cli-orchestration/model-rosters/009-openscale-deepseek-provider/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-cli-orchestration/model-rosters/010-openscale-concurrency-limit/scratch",
       "reason": "excluded directory"
     },
     {

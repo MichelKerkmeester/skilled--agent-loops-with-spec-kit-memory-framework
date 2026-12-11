@@ -2,10 +2,10 @@
   "counts": {
     "duplicate-phrase": 49,
     "missing-frontmatter": 7673,
-    "ok": 21222,
+    "ok": 21236,
     "valid-empty-list": 1582
   },
-  "documentsScanned": 30526,
+  "documentsScanned": 30540,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -17,7 +17,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "56cc77db24cf42c20b12049c37b06aa4d691d0b159b2bb07d7016ff070cc0e4b",
+  "manifestHash": "5b5f7d967b7916b7fc72e80151ac9c2f58b10b6803cacc1a97d7ec291dbed54f",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -35,7 +35,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 47123,
+      "ok": 47150,
       "prose-sentence": 23,
       "single-token": 154,
       "stop-word-only": 1,
@@ -4807,19 +4807,7 @@
     {
       "category": "missing-frontmatter",
       "line": 1,
-      "path": ".skilled/skills/sk-design/sk-design-md-generator/styles/database/README.md",
-      "reason": "no opening frontmatter delimiter"
-    },
-    {
-      "category": "missing-frontmatter",
-      "line": 1,
       "path": ".skilled/skills/sk-design/sk-design-md-generator/styles/lib/README.md",
-      "reason": "no opening frontmatter delimiter"
-    },
-    {
-      "category": "missing-frontmatter",
-      "line": 1,
-      "path": ".skilled/skills/sk-design/sk-design-md-generator/styles/lib/database/README.md",
       "reason": "no opening frontmatter delimiter"
     },
     {
@@ -20335,25 +20323,7 @@
     {
       "category": "missing-frontmatter",
       "line": 1,
-      "path": ".skilled/skills/sk-design/sk-design-md-generator/styles/tests/database/README.md",
-      "reason": "no opening frontmatter delimiter"
-    },
-    {
-      "category": "missing-frontmatter",
-      "line": 1,
       "path": ".skilled/skills/sk-design/sk-design-md-generator/styles/tests/engine/README.md",
-      "reason": "no opening frontmatter delimiter"
-    },
-    {
-      "category": "missing-frontmatter",
-      "line": 1,
-      "path": ".skilled/skills/sk-design/sk-design-md-generator/styles/tests/oracle/README.md",
-      "reason": "no opening frontmatter delimiter"
-    },
-    {
-      "category": "missing-frontmatter",
-      "line": 1,
-      "path": ".skilled/skills/sk-design/sk-design-md-generator/styles/tests/oracle/golden/README.md",
       "reason": "no opening frontmatter delimiter"
     },
     {
@@ -40712,6 +40682,36 @@
       "category": "missing-frontmatter",
       "line": 1,
       "path": "specs/sk-prompt/010-sk-prompt-improvements/research/research.md",
+      "reason": "no opening frontmatter delimiter"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 1,
+      "path": "specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/alignment/doc-alignment/fix-plan.md",
+      "reason": "no opening frontmatter delimiter"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 1,
+      "path": "specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/alignment/doc-alignment/report.md",
+      "reason": "no opening frontmatter delimiter"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 1,
+      "path": "specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/alignment/skilled-alignment/fix-plan.md",
+      "reason": "no opening frontmatter delimiter"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 1,
+      "path": "specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/alignment/skilled-alignment/report.md",
+      "reason": "no opening frontmatter delimiter"
+    },
+    {
+      "category": "missing-frontmatter",
+      "line": 1,
+      "path": "specs/system-cli-orchestration/dispatch-surface-maintenance/006-classifier-removal-and-hub-rename/alignment/skilled-recheck/recheck.md",
       "reason": "no opening frontmatter delimiter"
     },
     {
@@ -62261,6 +62261,10 @@
       "reason": "excluded directory"
     },
     {
+      "path": "specs/sk-design/022-remove-style-database/scratch",
+      "reason": "excluded directory"
+    },
+    {
       "path": "specs/sk-design/z_archive",
       "reason": "excluded directory"
     },
@@ -63810,6 +63814,10 @@
     },
     {
       "path": "specs/system-cli-orchestration/model-rosters/009-openscale-deepseek-provider/scratch",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/system-cli-orchestration/model-rosters/010-openscale-concurrency-limit/scratch",
       "reason": "excluded directory"
     },
     {

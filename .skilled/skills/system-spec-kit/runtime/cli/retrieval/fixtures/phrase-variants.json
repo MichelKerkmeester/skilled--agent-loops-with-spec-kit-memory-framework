@@ -1,5 +1,5 @@
 {
-  "manifestHash": "56cc77db24cf42c20b12049c37b06aa4d691d0b159b2bb07d7016ff070cc0e4b",
+  "manifestHash": "5b5f7d967b7916b7fc72e80151ac9c2f58b10b6803cacc1a97d7ec291dbed54f",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -5321,6 +5321,9 @@
     ],
     "022 remediation plan": [
       "022 remediation plan"
+    ],
+    "022 remove style database operator decisions": [
+      "022-remove-style-database operator decisions"
     ],
     "022 scope shift remediation to substrate": [
       "022 scope shift remediation to substrate"
@@ -23803,6 +23806,9 @@
     "cli clarity tasks": [
       "cli clarity tasks"
     ],
+    "cli classifier skill is removed": [
+      "cli-classifier skill is removed"
+    ],
     "cli claude code": [
       "cli claude code"
     ],
@@ -25160,6 +25166,9 @@
     "cli hub doc version reconciliation tasks": [
       "cli hub doc version reconciliation tasks"
     ],
+    "cli hub is now system cli orchestration": [
+      "CLI hub is now system-cli-orchestration"
+    ],
     "cli hub routing and classifier": [
       "cli hub routing and classifier"
     ],
@@ -25445,6 +25454,9 @@
     "cli opencode 2 0 3 0": [
       "cli-opencode 2.0.3.0"
     ],
+    "cli opencode 2 0 4 0": [
+      "cli-opencode 2.0.4.0"
+    ],
     "cli opencode authoring complete": [
       "cli-opencode authoring complete"
     ],
@@ -25724,6 +25736,9 @@
     "cli opencode v2 0 3 0": [
       "cli-opencode v2.0.3.0"
     ],
+    "cli opencode v2 0 4 0": [
+      "cli-opencode v2.0.4.0"
+    ],
     "cli opencode version detection": [
       "cli-opencode version detection"
     ],
@@ -25846,6 +25861,9 @@
     ],
     "cli pi 1 5 23 0": [
       "cli-pi 1.5.23.0"
+    ],
+    "cli pi 1 5 24 0": [
+      "cli-pi 1.5.24.0"
     ],
     "cli pi 1 5 3 0": [
       "cli-pi 1.5.3.0"
@@ -26069,6 +26087,9 @@
     ],
     "cli pi v1 5 23 0": [
       "cli-pi v1.5.23.0"
+    ],
+    "cli pi v1 5 24 0": [
+      "cli-pi v1.5.24.0"
     ],
     "cli pi v1 5 3 0": [
       "cli-pi v1.5.3.0"
@@ -80415,6 +80436,9 @@
     "one skill graph scan": [
       "one skill graph scan"
     ],
+    "one source scan": [
+      "one source scan"
+    ],
     "one status vocabulary": [
       "one status vocabulary"
     ],
@@ -81100,6 +81124,9 @@
     "opencode openscale default": [
       "opencode openscale default"
     ],
+    "opencode openscale slot lock": [
+      "opencode openscale slot lock"
+    ],
     "opencode overlay guard": [
       "opencode overlay guard"
     ],
@@ -81564,6 +81591,18 @@
     "openrouter session affinity fix": [
       "openrouter session affinity fix"
     ],
+    "openscale concurrency limit": [
+      "openscale concurrency limit"
+    ],
+    "openscale concurrency limit implementation summary": [
+      "openscale concurrency limit implementation summary"
+    ],
+    "openscale concurrency limit plan": [
+      "openscale concurrency limit plan"
+    ],
+    "openscale concurrency limit tasks": [
+      "openscale concurrency limit tasks"
+    ],
     "openscale deepseek provider": [
       "openscale deepseek provider"
     ],
@@ -81584,6 +81623,12 @@
     ],
     "openscale deepseek v4 1 flash provider for cli": [
       "openscale deepseek v4 1 flash provider for cli"
+    ],
+    "openscale slot lock": [
+      "openscale slot lock"
+    ],
+    "openscale two slot concurrency limit for cli pi": [
+      "openscale two slot concurrency limit for cli pi"
     ],
     "openscale unlimited plan pi opencode": [
       "openscale unlimited plan pi opencode"
@@ -100317,6 +100362,21 @@
     "remove stored token": [
       "remove stored token"
     ],
+    "remove style database": [
+      "remove style database"
+    ],
+    "remove style database acceptance criteria": [
+      "remove style database acceptance criteria"
+    ],
+    "remove style database implementation summary": [
+      "remove style database implementation summary"
+    ],
+    "remove style database plan": [
+      "remove style database plan"
+    ],
+    "remove style database tasks": [
+      "remove style database tasks"
+    ],
     "remove subagent dispatch directive": [
       "remove subagent dispatch directive"
     ],
@@ -100358,6 +100418,9 @@
     ],
     "remove the operator s personal account name": [
       "remove the operator s personal account name"
+    ],
+    "remove the sqlite style database and the fts": [
+      "remove the sqlite style database and the fts"
     ],
     "remove the unused nested spec changelog generator templates": [
       "remove the unused nested spec changelog generator templates"
@@ -117959,6 +118022,9 @@
     "sk design md generator 1 1 9 0": [
       "sk-design-md-generator 1.1.9.0"
     ],
+    "sk design md generator 1 2 0 0": [
+      "sk-design-md-generator 1.2.0.0"
+    ],
     "sk design md generator implementation summary": [
       "sk design md generator implementation summary"
     ],
@@ -117970,6 +118036,9 @@
     ],
     "sk design md generator routing": [
       "sk-design-md-generator routing"
+    ],
+    "sk design md generator sqlite removal": [
+      "sk-design-md-generator sqlite removal"
     ],
     "sk design md generator tasks": [
       "sk design md generator tasks"
@@ -118012,6 +118081,9 @@
     ],
     "sk design md generator v1 1 9 0": [
       "sk-design-md-generator v1.1.9.0"
+    ],
+    "sk design md generator v1 2 0 0": [
+      "sk-design-md-generator v1.2.0.0"
     ],
     "sk design metadata cleanup": [
       "sk-design metadata cleanup"
@@ -122672,6 +122744,9 @@
     "skilled v4 2 1 0": [
       "skilled v4.2.1.0"
     ],
+    "skilled v4 2 2 0": [
+      "skilled v4.2.2.0"
+    ],
     "skilled verification phase goal": [
       "skilled verification phase goal"
     ],
@@ -126071,6 +126146,9 @@
     ],
     "sqlite namespace scoping": [
       "sqlite namespace scoping"
+    ],
+    "sqlite style database": [
+      "SQLite style database"
     ],
     "sqlite3 shell out replacement": [
       "sqlite3 shell-out replacement"
@@ -137659,6 +137737,9 @@
     ],
     "v4 2 1 0 release notes": [
       "v4.2.1.0 release notes"
+    ],
+    "v4 2 2 0 release notes": [
+      "v4.2.2.0 release notes"
     ],
     "v4 changelog": [
       "v4 changelog"
