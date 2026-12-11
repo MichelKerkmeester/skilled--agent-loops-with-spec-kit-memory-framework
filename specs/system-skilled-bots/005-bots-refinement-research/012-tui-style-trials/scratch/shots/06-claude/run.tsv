@@ -1,0 +1,5 @@
+05	activity-rows	-	-	wait Message archive ; key M-1	140x40	settled	emulated/05-activity-rows.png	-
+10	inbox-rows	-	-	wait Message archive ; key M-2	140x40	settled	emulated/10-inbox-rows.png	-
+40	overlay-approval	-	-	wait Message archive ; key M-2 ; wait Ship the release? ; key Enter ; wait Approve once	140x40	settled	emulated/40-overlay-approval.png	-
+52	palette	-	-	wait Message archive ; key Escape ; key / ; wait Commands	140x40	settled	emulated/52-palette.png	-
+93	chat-markdown	-	-	wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait fn cache_key	140x40	settled	emulated/93-chat-markdown.png	-

@@ -1,0 +1,31 @@
+{
+  "specFolder": "system-skilled-bots/005-bots-refinement-research/012-tui-style-trials",
+  "description": "Try six Refero DESIGN.md color systems on the bots terminal screen as throwaway mockups, five screens each, reviewed visually",
+  "keywords": [
+    "try",
+    "six",
+    "refero",
+    "design",
+    "color",
+    "systems",
+    "bots",
+    "terminal",
+    "screen",
+    "throwaway",
+    "mockups",
+    "five",
+    "screens",
+    "reviewed",
+    "visually"
+  ],
+  "lastUpdated": "2026-12-11T15:03:16.644Z",
+  "specId": "012",
+  "folderSlug": "tui-style-trials",
+  "parentChain": [
+    "system-skilled-bots",
+    "005-bots-refinement-research"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

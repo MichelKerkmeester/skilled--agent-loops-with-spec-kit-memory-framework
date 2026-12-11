@@ -1,0 +1,5 @@
+05	activity-rows	140	40	-	-	-	yes	2 need you · 1 working · 1 failed	wait Message archive ; key M-1
+10	inbox-rows	140	40	-	-	-	yes	2 need you · 1 expired	wait Message archive ; key M-2
+40	overlay-approval	140	40	-	-	-	yes	Approve once	wait Message archive ; key M-2 ; wait Ship the release? ; key Enter ; wait Approve once
+52	palette	140	40	-	-	-	no	Commands	wait Message archive ; key Escape ; key / ; wait Commands
+93	chat-markdown	140	40	chat-transcript=file:chat-markdown.json	-	-	no	fn cache_key	wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait fn cache_key
