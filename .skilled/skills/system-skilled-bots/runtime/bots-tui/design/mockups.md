@@ -2004,7 +2004,7 @@ Too small · Ctrl+D exit
 | The cursor in free text | Drawn as `> ` before the typed text. The real cursor sits after the last character. |
 | The 5-second refresh | No frame changes when a read returns the same rows. The read age at the tab strip's right end is the only cell that moves. |
 | A 2,000-row list | The frame shows 15 list lines at 80x24 and 31 at 120x40. The list scrolls, and the selection stays visible. The frame is the window, not the list. |
-| The too-small screen at 20 columns | The message is drawn truncated to the frame width, so at 20 columns it reads `Too small · Ctrl+D e`. It fits whole from 23 columns up. |
+| The too-small screen at 20 columns | The line takes the longest form that fits rather than truncating, so at 20 columns it reads `Ctrl+D exit`, from 23 columns `Too small · Ctrl+D exit`, and the full `Too small <cols>x<rows> · needs 24x8 · Ctrl+D exit` wherever that fits. |
 | The overlay over a scrolled list | The panel clears its own area, so the rows behind it are not drawn. The tab strip and the status bar stay visible, which is how the operator keeps their place. |
 | A grant the item does not carry | The overlay and the detail column draw a grant's kind and rung only when the item carries them. Frame 17's item carries none, so no grant line is drawn. Frame 22's item carries one, so the line is. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md, REQ-001] |
 | The detail column's grant lines | Frame 2's item carries no grant, so the detail column draws none. When an item carries one, the detail column draws the same grant line frame 22 draws in the overlay. |

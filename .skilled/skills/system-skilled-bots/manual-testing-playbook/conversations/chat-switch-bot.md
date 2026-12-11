@@ -1,7 +1,7 @@
 ---
 title: "BOT-083 -- Switching bots in the chat gives each bot its own conversation"
 description: "This scenario proves that `Esc` then `b` opens the bot picker over the chosen bot with the rows `❯ pb-chat` and `  pb-two` under the note `  The bot you pick is the default bot of its own conversation.`, that `Enter` on `pb-two` draws `pb-two · 0 messages` on the pane's first row with its own empty block and `❯   Message pb-two`, that choosing `pb-chat` again brings its `▎ hi one` turns back under `pb-chat · hi one · 2 messages`, that `Esc` and `Ctrl+C` in the picker keep the bot chosen before, that a typed draft crosses the switch, and that a line beginning `@pb-two` sent to `pb-chat` appends its two turns to `pb-chat`'s conversation under `pb-two`."
-version: 1.0.11.0
+version: 1.0.12.0
 ---
 
 # BOT-083 -- Switching bots in the chat gives each bot its own conversation
@@ -42,7 +42,7 @@ One composer serves every bot, so the caption on the pane's first row, the trans
 
 > **Executor stand-in.** `pui` and `pbots` put the shipped test executor first on `PATH`, so both bots' `runtime: {kind: cli-codex}` resolves to a stub that never calls a model. The stub answers every send with the one line `stub done`, so both bots reply with the same words and the facts lines are what tell them apart here.
 
-> **The size matters.** Open the screen at 80 columns by 24 rows, which leaves the pane 20 text rows, the terminal's rows less the tab strip, the status bar, the pane's caption row and one blank row. The composer draws in its rounded frame from 9 text rows and as one bare row at 8 or fewer, and a terminal under 24 columns or 8 rows draws `Too small · Ctrl+D exit` alone, so the rows this scenario reads need the room.
+> **The size matters.** Open the screen at 80 columns by 24 rows, which leaves the pane 20 text rows, the terminal's rows less the tab strip, the status bar, the pane's caption row and one blank row. The composer draws in its rounded frame from 9 text rows and as one bare row at 8 or fewer, and a terminal under 24 columns or 8 rows draws the too-small line alone, `Too small · Ctrl+D exit` from 23 columns and `Ctrl+D exit` under that, so the rows this scenario reads need the room.
 
 > **A send is fast.** The stub answers in well under a second, so the working line is drawn for a frame at most and a slow eye may never catch it. The turns, the pane title and the two reads are the pass, and the working line is read from the frame that catches it.
 
