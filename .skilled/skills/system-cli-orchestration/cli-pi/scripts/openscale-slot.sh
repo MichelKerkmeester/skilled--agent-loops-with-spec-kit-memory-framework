@@ -16,42 +16,101 @@
 #
 # Exit Codes:
 #   the command's own exit code when it ran
-#   64  - Usage error
+#   64  - Usage error, or a wait or slot count that is not a whole number
 #   75  - No slot freed within OPENSCALE_SLOT_WAIT
 #   130 - Interrupted
 #   143 - Terminated
 
-set -u
-ROOT="${OPENSCALE_SLOT_ROOT:-/private/tmp/openscale-slot/locks}"
-WAIT="${OPENSCALE_SLOT_WAIT:-3600}"
-SLOTS="${OPENSCALE_SLOTS:-2}"
-[ "$#" -gt 0 ] || { echo "usage: openscale-slot.sh <command...>" >&2; exit 64; }
-mkdir -p "$ROOT"
-held=""
-release() { [ -n "$held" ] && rm -rf "$held"; held=""; }
-trap release EXIT
-trap 'release; exit 130' INT
-trap 'release; exit 143' TERM
-deadline=$(( $(date +%s) + WAIT ))
-while [ -z "$held" ]; do
-  for n in $(seq 1 "$SLOTS"); do
-    d="$ROOT/slot$n"
-    if mkdir "$d" 2>/dev/null; then
-      echo "$$" > "$d/pid"; held="$d"; break
+set -euo pipefail
+
+# ───────────────────────────────────────────────────────────────
+# 1. CONFIGURATION
+# ───────────────────────────────────────────────────────────────
+
+readonly ROOT="${OPENSCALE_SLOT_ROOT:-/private/tmp/openscale-slot/locks}"
+readonly WAIT="${OPENSCALE_SLOT_WAIT:-3600}"
+readonly SLOTS="${OPENSCALE_SLOTS:-2}"
+readonly POLL_SECONDS=3
+
+# The slot directory this process holds, empty while it holds none.
+HELD=""
+
+# ───────────────────────────────────────────────────────────────
+# 2. LOCK FUNCTIONS
+# ───────────────────────────────────────────────────────────────
+
+usage_error() {
+    printf 'openscale-slot: %s\n' "$1" >&2
+    exit 64
+}
+
+release() {
+    if [[ -n "$HELD" ]]; then
+        rm -rf "$HELD"
     fi
-    owner=$(cat "$d/pid" 2>/dev/null)
-    # A lock with no live owner is stale: the owner died or the pid file was never written.
-    if [ -n "$owner" ] && ! kill -0 "$owner" 2>/dev/null; then
-      rm -rf "$d"
-    elif [ -z "$owner" ] && [ -n "$(find "$d" -maxdepth 0 -mmin +1 2>/dev/null)" ]; then
-      rm -rf "$d"
+    HELD=""
+}
+
+# Remove a slot whose owner is gone. A slot with no pid file is stale only after
+# a minute, because its owner may be between mkdir and writing the pid.
+reclaim_stale() {
+    local slot_dir="$1"
+    local owner=""
+
+    owner=$(cat "$slot_dir/pid" 2>/dev/null || true)
+    if [[ -n "$owner" ]] && ! kill -0 "$owner" 2>/dev/null; then
+        rm -rf "$slot_dir"
+    elif [[ -z "$owner" && -n "$(find "$slot_dir" -maxdepth 0 -mmin +1 2>/dev/null)" ]]; then
+        rm -rf "$slot_dir"
     fi
-  done
-  [ -n "$held" ] && break
-  [ "$(date +%s)" -ge "$deadline" ] && { echo "openscale-slot: no slot free after ${WAIT}s" >&2; exit 75; }
-  sleep 3
-done
-"$@"
-rc=$?
-release
-exit $rc
+}
+
+try_acquire() {
+    local n=""
+    local slot_dir=""
+
+    for (( n = 1; n <= SLOTS; n++ )); do
+        slot_dir="$ROOT/slot$n"
+        if mkdir "$slot_dir" 2>/dev/null; then
+            printf '%s\n' "$$" > "$slot_dir/pid"
+            HELD="$slot_dir"
+            return 0
+        fi
+        reclaim_stale "$slot_dir"
+    done
+    return 1
+}
+
+# ───────────────────────────────────────────────────────────────
+# 3. MAIN
+# ───────────────────────────────────────────────────────────────
+
+main() {
+    local deadline=""
+    local rc=0
+
+    [[ "$#" -gt 0 ]] || usage_error "usage: openscale-slot.sh <command...>"
+    [[ "$WAIT" =~ ^[0-9]+$ ]] || usage_error "OPENSCALE_SLOT_WAIT must be a whole number of seconds"
+    [[ "$SLOTS" =~ ^[1-9][0-9]*$ ]] || usage_error "OPENSCALE_SLOTS must be a whole number of 1 or more"
+
+    mkdir -p "$ROOT"
+    trap release EXIT
+    trap 'release; exit 130' INT
+    trap 'release; exit 143' TERM
+
+    deadline=$(( $(date +%s) + WAIT ))
+    until try_acquire; do
+        if [[ "$(date +%s)" -ge "$deadline" ]]; then
+            printf 'openscale-slot: no slot free after %ss\n' "$WAIT" >&2
+            exit 75
+        fi
+        sleep "$POLL_SECONDS"
+    done
+
+    # The command's status is the script's, so strict mode must not end the run first.
+    "$@" || rc=$?
+    release
+    exit "$rc"
+}
+
+main "$@"

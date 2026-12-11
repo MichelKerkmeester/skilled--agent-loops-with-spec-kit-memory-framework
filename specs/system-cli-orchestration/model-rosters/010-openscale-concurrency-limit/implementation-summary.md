@@ -98,6 +98,7 @@ The script was checked first in a `mktemp -d` lock root, so the live slots other
 | TERM to a holder running `sleep 30` | PASS, exit 143, 0 locks left |
 | `grep -c openscale-slot` on the four docs | PASS, 2, 4, 1 and 4, all 0 at `HEAD` |
 | `grep -c "A third waits"` on the four docs | PASS, 0 each |
+| Alignment with the sk-code Skilled shell standards (T011) | PASS: the same probe gives identical results before and after for every valid input. `OPENSCALE_SLOT_WAIT=abc` and `OPENSCALE_SLOTS=0`, which used to run on, now exit 64. `shellcheck` exits 0, `verify_alignment_drift.py` reports 0 findings, and `/bin/bash` 3.2.57 gives identical results |
 <!-- /ANCHOR:verification -->
 
 ---

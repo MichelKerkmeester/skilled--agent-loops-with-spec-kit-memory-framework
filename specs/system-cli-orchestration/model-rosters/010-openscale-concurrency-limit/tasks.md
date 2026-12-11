@@ -57,6 +57,7 @@ contextType: "general"
 - [x] T008 Run the happy path in a `mktemp -d` lock root (`S`). Verify: `S sh -c 'exit 7'` exits 7.
 - [x] T009 Run the edge cases (`S`). Verify: no args exits 64, a third caller exits 75, dead-pid locks are reclaimed, TERM exits 143 with 0 locks left.
 - [x] T010 Confirm the soft-queue wording is gone (`D`). Verify: `grep -rc "A third waits"` over the four docs prints 0 each.
+- [x] T011 Align the script with the sk-code Skilled shell standards: `set -euo pipefail`, `[[ ]]`, numbered sections, `main` with local variables, and a usage exit for a non-numeric wait or a slot count below 1 (`S`). Verify: the T008 and T009 probe gives the same results before and after, the two bad-input cases exit 64, `shellcheck` and `verify_alignment_drift.py` report 0 findings, and `/bin/bash` 3.2 gives identical results.
 <!-- /ANCHOR:phase-3 -->
 
 ---
