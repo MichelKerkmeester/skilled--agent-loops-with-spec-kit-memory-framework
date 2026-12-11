@@ -1,5 +1,5 @@
 {
-  "manifestHash": "a3c2c171a8119de24b971992f2000c5e362b7bc47ab67cfaff546b281209ad28",
+  "manifestHash": "301a352784cebae527fee14d520e4b3eb6aadd2c7af736b648159644e9237503",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -2992,6 +2992,9 @@
     ],
     "011 migration bridge": [
       "011 migration bridge"
+    ],
+    "011 open work loop operator decisions": [
+      "011-open-work-loop operator decisions"
     ],
     "011 opencode pi handover parity operator decisions": [
       "011-opencode-pi-handover-parity operator decisions"
@@ -17692,11 +17695,11 @@
     "bots refinement implementation plan": [
       "bots refinement implementation plan"
     ],
+    "bots refinement in progress status": [
+      "bots refinement in-progress status"
+    ],
     "bots refinement open work loop": [
       "bots refinement open work loop"
-    ],
-    "bots refinement planned status": [
-      "bots refinement planned status"
     ],
     "bots refinement research": [
       "bots refinement research"

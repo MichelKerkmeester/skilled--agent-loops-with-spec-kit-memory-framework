@@ -21,7 +21,7 @@ contextType: "implementation"
 |-------|-------|
 | **Level** | 2 |
 | **Priority** | P1 |
-| **Status** | Planned |
+| **Status** | In Progress |
 | **Created** | 2026-12-10 |
 | **Branch** | `worktrees/671-bots-refinement-research` |
 | **Parent Spec** | ../spec.md |

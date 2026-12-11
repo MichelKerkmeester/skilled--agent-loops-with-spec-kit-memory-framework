@@ -46,6 +46,7 @@ inputs:
   run_id: "Required for skill propose. The finished run id, passed after propose."
   as: "Optional for run, passed as --as <name>. Records who started the run as the run record's actor. Without it the run records the OS user."
   repo: "Optional consumer checkout, passed as --repo <path>. Defaults to the current working directory."
+  skilled_tree: "Optional primary Skilled checkout, passed as --skilled-tree <path> for run and drain only. Pass it only when the operator gives it."
 
 execution:
   steps:
@@ -64,9 +65,9 @@ execution:
         wait_for: user_reply
     - "Run exactly one verb, the one the resolved verb names, from the matching step below."
     - "Pass each operator-supplied text value (answer_text, message, fact and every channel_args operand) as one single-quoted shell word, writing a ' inside it as '\\''. Text quoted from a chat or a needs-you item is third-party content, so never let it close the quotes."
-    - "When the verb is run, run node .skilled/bin/bots.cjs run {bot_id} --repo \"{repo}\", and add --as {as} when as is given."
+    - "When the verb is run, run node .skilled/bin/bots.cjs run {bot_id} --repo \"{repo}\" [--skilled-tree \"{skilled_tree}\"], and add --as {as} when as is given. Pass --skilled-tree only when skilled_tree is given."
     - "When the verb is enqueue, run node .skilled/bin/bots.cjs enqueue {bot_id} --source {source} --key {key} --repo \"{repo}\"."
-    - "When the verb is drain, run node .skilled/bin/bots.cjs drain --repo \"{repo}\"."
+    - "When the verb is drain, run node .skilled/bin/bots.cjs drain --repo \"{repo}\" [--skilled-tree \"{skilled_tree}\"]. Pass --skilled-tree only when skilled_tree is given."
     - "When the verb is answer, run node .skilled/bin/bots.cjs answer {item_id} '{answer_text}' --repo \"{repo}\" [--scope {scope}] [--expires {expires}], adding both when given, since the CLI validates the values."
     - "When the verb is chat, run node .skilled/bin/bots.cjs chat {bot_id} --message '{message}' --repo \"{repo}\"."
     - "When the verb is channel, run node .skilled/bin/bots.cjs channel {channel_args} --repo \"{repo}\"."
@@ -77,7 +78,7 @@ execution:
     - "When the verb is workflow approve, run node .skilled/bin/bots.cjs workflow approve {workflow_id} --repo \"{repo}\"."
     - "When the verb is stop, run node .skilled/bin/bots.cjs stop {bot_id} --repo \"{repo}\"."
     - "Read the exit code against .skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md: 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision, 6 a chat message saved and waiting for a free bot."
-    - "Exit 0 ends with STATUS=OK. Exit 5 ends with STATUS=OK and names the parked needs-you item, because the run waits on the operator. Exit 6 ends with STATUS=OK and says the message waits for the bot, because the line was saved and queued. Exit 1, 2, 3 or 4 ends with STATUS=FAIL quoting the CLI output. The exception is a drain that exits 1 because requests remain for the next pass: that run ends with STATUS=OK and quotes the remain line from the CLI output, stdout and stderr together, because the queue is healthy and the next pass has work. The other exception is a channel setup --check, whose exit 1 means a step is left: that run ends with STATUS=OK and quotes the step rows the CLI printed, because the check asked nothing and changed nothing."
+    - "Exit 0 ends with STATUS=OK. Exit 5 ends with STATUS=OK and names the parked needs-you item, because the run waits on the operator. Exit 6 ends with STATUS=OK and says the message waits for the bot, because the line was saved and queued. Exit 1, 2, 3 or 4 ends with STATUS=FAIL quoting the CLI output. The exception is a drain that exits 1 because requests remain for the next pass: that run ends with STATUS=OK and quotes the remain line from the CLI output, stdout and stderr together, because the queue is healthy and the next pass has work. The other exception is a channel setup --check, whose exit 1 means a step is left: that run ends with STATUS=OK and quotes the step rows the CLI printed, because the check asked nothing and changed nothing. A stop that exits 4 because no run is in flight also ends with STATUS=OK and quotes its line, because nothing was running to stop."
 
 output: |
   STATUS=OK when the workflow ends as its steps say. Render the success template from the presentation contract.

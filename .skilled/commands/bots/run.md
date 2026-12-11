@@ -1,6 +1,6 @@
 ---
 description: Run, queue or drain runs, answer an item, chat, manage channels, remember or propose a skill. :auto/:confirm.
-argument-hint: "<bot-id|drain|enqueue <bot-id> --source <name> --key <key>|answer|chat|channel|remember|skill propose|grants list|grants revoke <grant-id>|workflow approve <workflow-id>|stop> [--as <name>] [--repo <path>] [:auto|:confirm]"
+argument-hint: "<bot-id|drain|enqueue <bot-id> --source <name> --key <key>|answer|chat|channel|remember|skill propose|grants list|grants revoke <grant-id>|workflow approve <workflow-id>|stop> [--as <name>] [--repo <path>] [--skilled-tree <path>] [:auto|:confirm]"
 allowed-tools: Read, Bash, Grep, Glob
 ---
 

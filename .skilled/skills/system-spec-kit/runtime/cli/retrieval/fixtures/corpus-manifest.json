@@ -1,5 +1,5 @@
 {
-  "corpusHash": "607590874d161cb8420aa45d11e908d386f2af79356e6f23eee091f0ca743622",
+  "corpusHash": "0e5dec76d57ccba6e7784ee30a6ad1de5060d15527f62e50c97aa77497a73b9b",
   "corpusHashRecipe": "sha256 over, for each included path in code-unit order: utf8(path) + 0x00 + file bytes + 0x0a",
   "exclusions": [
     "**/z_archive/**",
@@ -28,7 +28,7 @@
       "reason": "captured model transcript whose leading rule pair is not frontmatter"
     }
   ],
-  "includedPathCount": 31241,
+  "includedPathCount": 31248,
   "includedPaths": [
     ".skilled/changelog/skilled/README.md",
     ".skilled/changelog/skilled/v1+/v1.0.0.0.md",
@@ -8699,6 +8699,7 @@
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/telegram-chat-follows-its-history.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/conversations/whatsapp-chat-follows-its-history.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/author-new-bot.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/command-assets-match-cli.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/hub-only-defer.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/out-of-domain-defer.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/hub-routing/run-answer-question.md",
@@ -8710,6 +8711,7 @@
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-run/manual-run-completes.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-run/manual-run-timeout.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-run/needs-you-park-and-hold.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-run/quarantined-resume-requeued.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-run/timeout-ends-process-group.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/memory/memory-block-injected.md",
@@ -8749,6 +8751,8 @@
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/skills/skills-list-injects-body.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/skills/skills-over-budget.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/status-and-inbox/capability-report-rows.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/status-and-inbox/done-request-retention.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/status-and-inbox/intake-failure-note.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/status-and-inbox/status-json-open-item.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/status-and-inbox/status-stale-and-rebuild.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/activity-fold.md",
@@ -8785,6 +8789,7 @@
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/notice-row.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/notices-by-item.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/phone-grid.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/quarantine-cause-line.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/real-window-captures.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/real-window-look.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/terminal-screen/run-progress-elsewhere-and-stop.md",
@@ -8808,6 +8813,7 @@
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/working-place/status-branch-and-worktree.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/working-place/working-place-line.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/worktree-and-delivery/desktop-delivery-recorded.md",
+    ".skilled/skills/system-skilled-bots/manual-testing-playbook/worktree-and-delivery/fatigue-stop-notice.md",
     ".skilled/skills/system-skilled-bots/manual-testing-playbook/worktree-and-delivery/worktree-run-cleans-up.md",
     ".skilled/skills/system-skilled-bots/runtime/README.md",
     ".skilled/skills/system-skilled-bots/runtime/bots-tui/README.md",
@@ -22258,6 +22264,7 @@
     "specs/system-skilled-bots/005-bots-refinement-research/010-terminal-polish/tasks.md",
     "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/acceptance-criteria.md",
     "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/cycles.md",
+    "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/decision-record.md",
     "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/goal.md",
     "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/implementation-summary.md",
     "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/plan.md",
@@ -31273,7 +31280,7 @@
     "specs/system-speckit/spec-folder-tooling/007-nested-subtracks/tasks.md"
   ],
   "indexSchemaVersion": 2,
-  "manifestHash": "a3c2c171a8119de24b971992f2000c5e362b7bc47ab67cfaff546b281209ad28",
+  "manifestHash": "301a352784cebae527fee14d520e4b3eb6aadd2c7af736b648159644e9237503",
   "parserVersion": "1.0.0",
   "promptSetHash": null,
   "roots": [

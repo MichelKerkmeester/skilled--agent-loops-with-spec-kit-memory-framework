@@ -28,6 +28,7 @@ For `:auto`, resolve the inputs from `$ARGUMENTS` and defaults. Ask only for a r
 | `workflow_id` | Yes | Required for workflow approve, the workflow id that bots workflow check prints. |
 | `as` | No | Optional for run, passed as --as <name>. Records who started the run as the run record's actor. Without it the run records the OS user. |
 | `repo` | No | Optional consumer checkout, passed as --repo <path>. Defaults to the current working directory. |
+| `skilled_tree` | No | Optional primary Skilled checkout, passed as --skilled-tree <path> on run and drain only, when the operator gives it. |
 
 ### Consolidated Prompt Template
 
@@ -57,7 +58,7 @@ Reply with the missing value, or "go" to proceed.
 
 ```text
 /bots:run needs a missing input: [field].
-Usage: /bots:run <bot-id|drain|enqueue <bot-id> --source <name> --key <key>|answer <item-id> <text>|chat <bot-id> --message <text>|channel <subverb>|remember <fact>|skill propose <run-id>|grants list|grants revoke <grant-id>|workflow approve <workflow-id>|stop <bot-id>> [--as <name>] [--repo <path>] [:auto|:confirm]
+Usage: /bots:run <bot-id|drain|enqueue <bot-id> --source <name> --key <key>|answer <item-id> <text>|chat <bot-id> --message <text>|channel <subverb>|remember <fact>|skill propose <run-id>|grants list|grants revoke <grant-id>|workflow approve <workflow-id>|stop <bot-id>> [--as <name>] [--repo <path>] [--skilled-tree <path>] [:auto|:confirm]
 
 STATUS=FAIL ERROR="Missing required input: [field]"
 ```

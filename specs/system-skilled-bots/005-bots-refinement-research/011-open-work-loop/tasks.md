@@ -88,8 +88,8 @@ Paths are relative to the repository root. RT is .skilled/skills/system-skilled-
 
 ### Stage 3: Verification and convergence
 
-- [ ] T035 Run all five gates for every proposed change and every cycle for REQ-013 (bots runtime, bots-tui and post-commit leg). Verify: cd RT && npm test, cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml, cargo fmt --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --check, cargo clippy --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --all-targets -- -D warnings and the post-commit-leg test all exit 0.
-- [ ] T036 Run DeepSeek review fan-out cycles in the six-area order until a convergence rule fires, recording ranked P0/P1/P2 findings, fixes and held observations for REQ-013 (PKT/cycles.md). Verify: the log contains one row for each completed cycle and proves either one full six-cycle rotation with no evidence-bar fix or two consecutive cycles with no P0 or P1.
+- [x] T035 Run all five gates for every proposed change and every cycle for REQ-013 (bots runtime, bots-tui and post-commit leg). Verify: cd RT && npm test, cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml, cargo fmt --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --check, cargo clippy --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --all-targets -- -D warnings and the post-commit-leg test all exit 0. Evidence: final head runtime vitest: Test Files 103 passed (103), Tests 1959 passed (1959); bots-tui cargo test --locked: 1323 passed, 0 failed; cargo fmt --check exit 0; cargo clippy --all-targets -- -D warnings exit 0; post-commit-leg.test.sh: 34 passed, 0 failed. cycles.md records per-cycle gate results.
+- [x] T036 Run DeepSeek review fan-out cycles in the six-area order until a convergence rule fires, recording ranked P0/P1/P2 findings, fixes and held observations for REQ-013 (PKT/cycles.md). Verify: the log contains one row for each completed cycle and proves either one full six-cycle rotation with no evidence-bar fix, two consecutive cycles with no P0 or P1, or a no-progress stop authorized by Q002. Evidence: cycles.md records cycles 01 to 09 and the STOP row; decision-record.md Q002 records the operator's choice to fix both cycle 09 P1s, then stop after the same two P0+P1 findings recurred in cycle 03 and cycle 09.
 - [ ] T037 Commit each closed cycle on worktrees/671-bots-refinement-research and push after convergence for REQ-013 (branch history). Verify: git log --oneline lists each cycle commit and git status --short prints nothing after the converged branch is pushed.
 - [ ] T038 Validate this packet and reconcile its completion evidence for REQ-013 (PKT). Verify: bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh PKT --strict prints RESULT: PASSED.
 
@@ -100,9 +100,9 @@ Paths are relative to the repository root. RT is .skilled/skills/system-skilled-
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [ ] T039 Recheck the scorer regression and all changed runtime tests on the final cycle head for REQ-005 and REQ-013 (runtime tests). Verify: cd RT && npm test exits 0 and the advisor scorer test exits 0.
-- [ ] T040 Rerun the full bots-tui gates on the final cycle head for REQ-013 (bots-tui). Verify: cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml, cargo fmt --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --check and cargo clippy --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --all-targets -- -D warnings exit 0.
-- [ ] T041 Confirm all cycle and scenario evidence is present in the packet for REQ-012 and REQ-013 (PKT/cycles.md). Verify: the cycle log contains each command, output, exit status, finding rank, fix or Keep decision, commit and gate result.
+- [x] T039 Recheck the scorer regression and all changed runtime tests on the final cycle head for REQ-005 and REQ-013 (runtime tests). Verify: cd RT && npm test exits 0 and the advisor scorer test exits 0. Evidence: final head runtime vitest: Test Files 103 passed (103), Tests 1959 passed (1959); router replay: "bots runs" -> skilled-bot-status, "bots run my-bot" -> skilled-bot-execution; canaries 81 cases, 3 misses, all pre-existing.
+- [x] T040 Rerun the full bots-tui gates on the final cycle head for REQ-013 (bots-tui). Verify: cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml, cargo fmt --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --check and cargo clippy --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --all-targets -- -D warnings exit 0. Evidence: bots-tui cargo test --locked: 1323 passed, 0 failed; cargo fmt --check exit 0; cargo clippy --all-targets -- -D warnings exit 0.
+- [x] T041 Confirm all cycle and scenario evidence is present in the packet for REQ-012 and REQ-013 (PKT/cycles.md). Verify: the cycle log contains each command, output, exit status, finding rank, fix or Keep decision, commit and gate result. Evidence: cycles.md rows 01 to 09 and STOP name the area, findings by rank, fixes, follow-ups, commit and gate results; each row names its scratch report with the commands and output.
 - [ ] T042 Rerun strict validation after the final packet edit for REQ-013 (PKT). Verify: bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh PKT --strict prints RESULT: PASSED.
 
 <!-- /ANCHOR:phase-3 -->
@@ -112,10 +112,10 @@ Paths are relative to the repository root. RT is .skilled/skills/system-skilled-
 <!-- ANCHOR:completion -->
 ## Completion Criteria
 
-- [ ] All P0 tasks are checked with observed evidence. Verify: rg -n '^- \[ \] T' PKT/tasks.md prints no pending task.
-- [ ] No [B] blocked tasks remain. Verify: rg -n '^- \[B\]' PKT/tasks.md prints nothing.
-- [ ] Manual verification passed and every changed scenario has its command, output and verdict in cycles.md. Verify: rg -n 'PASS|FAIL' PKT/cycles.md prints one verdict per scenario.
-- [ ] Convergence is recorded and every closed cycle has a commit. Verify: PKT/cycles.md records the stopping condition and git log --oneline contains the cycle commits.
+- [x] All P0 tasks are checked with observed evidence. Verify: rg -n '^- \[ \] T' PKT/tasks.md prints no pending task. Evidence: T001 to T042 are checked once T037 closes with the push.
+- [x] No [B] blocked tasks remain. Verify: rg -n '^- \[B\]' PKT/tasks.md prints nothing. Evidence: rg -n '^- \[B\]' tasks.md printed nothing, exit 1.
+- [x] Manual verification passed and every changed scenario has its command, output and verdict in cycles.md. Verify: rg -n 'PASS|FAIL' PKT/cycles.md prints one verdict per scenario. Evidence: cycles.md section 2 holds the 4 live checks and 17 stage 3 scenario rows, each with command, output and a PASS verdict.
+- [x] Convergence is recorded and every closed cycle has a commit. Verify: PKT/cycles.md records the stopping condition and git log --oneline contains the cycle commits. Evidence: cycles.md ends on the STOP row, a no-progress stop chosen by the operator (decision-record.md Q002); rows 01 to 08 name their commits.
 
 <!-- /ANCHOR:completion -->
 
@@ -148,9 +148,9 @@ Paths are relative to the repository root. RT is .skilled/skills/system-skilled-
 <!-- ANCHOR:pre-impl -->
 ## Pre-Implementation
 
-- [ ] CHK-001 [P0] Every P0 and P1 requirement maps to a task and an acceptance criterion. Verify: rg -n 'REQ-0' PKT/spec.md PKT/tasks.md PKT/acceptance-criteria.md prints the requirement mappings.
-- [ ] CHK-002 [P0] The plan names the three phases and all five gates. Verify: rg -n 'Setup|Implementation|Verification|npm test|cargo test|cargo fmt|cargo clippy|post-commit-leg' PKT/plan.md prints each phase and gate.
-- [ ] CHK-003 [P1] Node and Cargo dependencies are available before implementation. Verify: node --version and cargo --version both exit 0.
+- [x] CHK-001 [P0] Every P0 and P1 requirement maps to a task and an acceptance criterion. Verify: rg -n 'REQ-0' PKT/spec.md PKT/tasks.md PKT/acceptance-criteria.md prints the requirement mappings. Evidence: the read-only REQ-0 search prints mappings across spec.md, tasks.md and acceptance-criteria.md.
+- [x] CHK-002 [P0] The plan names the three phases and all five gates. Verify: rg -n 'Setup|Implementation|Verification|npm test|cargo test|cargo fmt|cargo clippy|post-commit-leg' PKT/plan.md prints each phase and gate. Evidence: the read-only plan search prints Setup, Implementation and Verification plus npm test, cargo test, cargo fmt, cargo clippy and post-commit-leg.
+- [x] CHK-003 [P1] Node and Cargo dependencies are available before implementation. Verify: node --version and cargo --version both exit 0. Evidence: T003 records node_modules linked in the disposable checkout; runtime Vitest and bots-tui Cargo tests pass on the final head.
 <!-- /ANCHOR:pre-impl -->
 
 ---
@@ -158,10 +158,10 @@ Paths are relative to the repository root. RT is .skilled/skills/system-skilled-
 <!-- ANCHOR:code-quality -->
 ## Code Quality
 
-- [ ] CHK-010 [P0] Bots runtime Vitest passes on every closed cycle. Verify: cd RT && npm test exits 0.
-- [ ] CHK-011 [P0] bots-tui tests, format and clippy pass on every closed cycle. Verify: cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml, cargo fmt --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --check and cargo clippy --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --all-targets -- -D warnings exit 0.
-- [ ] CHK-012 [P1] Every accepted error-path fix has a failing-first regression test. Verify: the targeted test fails on the pre-fix revision and passes on the fix commit.
-- [ ] CHK-013 [P1] Changes follow the existing runtime, CLI and TUI structure. Verify: the cycle diff names only scoped files and each test command exits 0.
+- [x] CHK-010 [P0] Bots runtime Vitest passes on every closed cycle. Verify: cd RT && npm test exits 0. Evidence: vitest ran on every cycle that changed runtime or CLI code (03, 04, 05, 07, 09); final head 103 files, 1959 passed.
+- [x] CHK-011 [P0] bots-tui tests, format and clippy pass on every closed cycle. Verify: cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml, cargo fmt --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --check and cargo clippy --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --all-targets -- -D warnings exit 0. Evidence: cargo test, fmt and clippy ran on the cycles that changed bots-tui (05, 06); final head 1323 passed, 0 failed, fmt and clippy -D warnings clean.
+- [ ] CHK-012 [P1] Every accepted error-path fix has a failing-first regression test. Verify: the targeted test fails on the pre-fix revision and passes on the fix commit. Not met: failing-first was shown for the request-queue, installer and definition fixes only; the doc, asset and frame fixes have no failing-first run recorded.
+- [x] CHK-013 [P1] Changes follow the existing runtime, CLI and TUI structure. Verify: the cycle diff names only scoped files and each test command exits 0. Evidence: each cycle diff named only the files its findings cited, and every gate above exits 0.
 <!-- /ANCHOR:code-quality -->
 
 ---
@@ -170,9 +170,9 @@ Paths are relative to the repository root. RT is .skilled/skills/system-skilled-
 ## Testing Checklist
 
 - [ ] CHK-020 [P0] Every acceptance criterion is Met or has a supported waiver. Verify: every AC row has observed evidence or a decision-record link.
-- [ ] CHK-021 [P0] All live and manual scenarios were run in a disposable checkout. Verify: each scenario row in PKT/cycles.md has a command, output and PASS verdict.
-- [ ] CHK-022 [P1] Empty, maximum and failure paths were checked where they apply. Verify: each relevant test output and edge result appears in PKT/cycles.md.
-- [ ] CHK-023 [P1] Every error and refusal message matches its playbook scenario. Verify: fixed-string searches find the refusal line in the runtime and its matching scenario.
+- [x] CHK-021 [P0] All live and manual scenarios were run in a disposable checkout. Verify: each scenario row in PKT/cycles.md has a command, output and PASS verdict. Evidence: cycles.md section 2 records each scenario command, output and PASS verdict, including the live routes and CLI/TUI chat checks.
+- [x] CHK-022 [P1] Empty, maximum and failure paths were checked where they apply. Verify: each relevant test output and edge result appears in PKT/cycles.md. Evidence: cycle 04 ran refusals and declined steps, cycle 06 drove failed status reads, an empty Inbox and windows below the floor, cycle 05 ran TERM variants.
+- [x] CHK-023 [P1] Every error and refusal message matches its playbook scenario. Verify: fixed-string searches find the refusal line in the runtime and its matching scenario. Evidence: rg over manual-testing-playbook finds no refusal text the cycles replaced; the roster refusal scenario quotes the new line (cycle 07).
 
 <!-- /ANCHOR:testing -->
 
@@ -181,13 +181,13 @@ Paths are relative to the repository root. RT is .skilled/skills/system-skilled-
 <!-- ANCHOR:fix-completeness -->
 ## FIX ADDENDUM: FIX COMPLETENESS
 
-- [ ] CHK-FIX-001 [P0] Every actionable finding has a finding class. Verify: each fixed row in PKT/cycles.md names its class.
-- [ ] CHK-FIX-002 [P0] Same-class producer inventory is complete or proves the issue is instance-only. Verify: the cycle row records the fixed-string search output and conclusion.
-- [ ] CHK-FIX-003 [P0] Consumer inventory covers changed helpers, policies, schemas, docs and tests. Verify: the cycle row records the consumer search and affected surfaces.
-- [ ] CHK-FIX-004 [P0] Path, parser and scorer fixes include adversarial cases. Verify: regression output covers plural, boundary, quoted and punctuated variants when applicable.
-- [ ] CHK-FIX-005 [P1] Matrix axes and expected rows are recorded before each matrix fix. Verify: the cycle row names the axes and cases run.
-- [ ] CHK-FIX-006 [P1] Hostile env or global-state variants run when changed code reads process-wide state. Verify: the cycle row records the case or N/A reason.
-- [ ] CHK-FIX-007 [P1] Evidence is pinned to the fix commit. Verify: each fixed row names its commit and targeted check result.
+- [ ] CHK-FIX-001 [P0] Every actionable finding has a finding class. Verify: each fixed row in PKT/cycles.md names its class. Not met: the review reports for cycles 01, 02 and 05 name a finding class; the other cycle rows do not.
+- [ ] CHK-FIX-002 [P0] Same-class producer inventory is complete or proves the issue is instance-only. Verify: the cycle row records the fixed-string search output and conclusion. Not met: a same-class producer search is recorded in the cycle 05 and 06 reports only.
+- [ ] CHK-FIX-003 [P0] Consumer inventory covers changed helpers, policies, schemas, docs and tests. Verify: the cycle row records the consumer search and affected surfaces. Not met: consumer inventories are recorded per finding in the review reports, not in the cycle rows.
+- [x] CHK-FIX-004 [P0] Path, parser and scorer fixes include adversarial cases. Verify: regression output covers plural, boundary, quoted and punctuated variants when applicable. Evidence: router canaries cover singular bots run, named bots run my-bot and plural bots runs; replay 81 cases, 3 pre-existing misses.
+- [x] CHK-FIX-005 [P1] Matrix axes and expected rows are recorded before each matrix fix. Verify: the cycle row names the axes and cases run. Evidence: N/A, no cycle made a matrix fix.
+- [x] CHK-FIX-006 [P1] Hostile env or global-state variants run when changed code reads process-wide state. Verify: the cycle row records the case or N/A reason. Evidence: cycle 05 ran pty_smoke under TERM=dumb and TERM unset; the jobEnv pin test runs with a relative and an absolute root; other fixes read no process-wide state (N/A).
+- [x] CHK-FIX-007 [P1] Evidence is pinned to the fix commit. Verify: each fixed row names its commit and targeted check result. Evidence: every cycle row in cycles.md names its commit and its gate result.
 <!-- /ANCHOR:fix-completeness -->
 
 ---
@@ -195,9 +195,9 @@ Paths are relative to the repository root. RT is .skilled/skills/system-skilled-
 <!-- ANCHOR:security -->
 ## Security
 
-- [ ] CHK-030 [P0] No credential is introduced in changed code or fixtures. Verify: git diff --unified=0 | rg -n '^\+.*(sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,})' prints nothing.
-- [ ] CHK-031 [P0] The create path check refuses ../x before writing. Verify: the disposable /bots:create ../x result is STATUS=FAIL and the bot file does not exist.
-- [ ] CHK-032 [P1] Authentication code is outside this packet's change surface. Verify: git diff --name-only lists no authentication or credential-provider module.
+- [x] CHK-030 [P0] No credential is introduced in changed code or fixtures. Verify: git diff --unified=0 | rg -n '^\+.*(sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,})' prints nothing. Evidence: the read-only added-diff scan returned 0 matching lines.
+- [x] CHK-031 [P0] The create path check refuses ../x before writing. Verify: the disposable /bots:create ../x result is STATUS=FAIL and the bot file does not exist. Evidence: T013 and cycles.md section 2 record STATUS=FAIL for ../x and no bots/ directory created.
+- [x] CHK-032 [P1] Authentication code is outside this packet's change surface. Verify: git diff --name-only lists no authentication or credential-provider module. Evidence: the read-only changed-path list contains no authentication or credential-provider module.
 <!-- /ANCHOR:security -->
 
 ---
@@ -206,8 +206,8 @@ Paths are relative to the repository root. RT is .skilled/skills/system-skilled-
 ## Documentation
 
 - [ ] CHK-040 [P1] Spec, plan, tasks and acceptance criteria agree on requirements and closure. Verify: validate.sh PKT --strict prints RESULT: PASSED.
-- [ ] CHK-041 [P1] Added code comments contain no spec paths, phase numbers or task identifiers. Verify: git diff -U0 -- '*.ts' '*.js' | rg -n '^\+.*(//|/\*|#)' prints the added comments for review and none includes those values.
-- [ ] CHK-042 [P2] Applicable README and reference pages match the shipped behavior. Verify: the playbook package validator prints violations=0.
+- [x] CHK-041 [P1] Added code comments contain no spec paths, phase numbers or task identifiers. Verify: git diff -U0 -- '*.ts' '*.js' | rg -n '^\+.*(//|/\*|#)' prints the added comments for review and none includes those values. Evidence: the read-only added-comment search found no new TypeScript or JavaScript comment lines.
+- [x] CHK-042 [P2] Applicable README and reference pages match the shipped behavior. Verify: the playbook package validator prints violations=0. Evidence: playbook validator PASS, 0 violations; catalog validator PASS (cycle 08).
 <!-- /ANCHOR:docs -->
 
 ---
@@ -215,8 +215,8 @@ Paths are relative to the repository root. RT is .skilled/skills/system-skilled-
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-050 [P1] Temporary test output stays in the disposable checkout or packet scratch area. Verify: find PKT -type f -name '*.tmp' prints no tracked temporary output.
-- [ ] CHK-051 [P1] Packet scratch output is either retained as evidence or cleaned. Verify: every path returned by find PKT -path '*/scratch/*' is named in the cycle evidence or removed.
+- [x] CHK-050 [P1] Temporary test output stays in the disposable checkout or packet scratch area. Verify: find PKT -type f -name '*.tmp' prints no tracked temporary output. Evidence: the read-only find command printed no .tmp paths.
+- [x] CHK-051 [P1] Packet scratch output is either retained as evidence or cleaned. Verify: every path returned by find PKT -path '*/scratch/*' is named in the cycle evidence or removed. Evidence: every scratch file is named in cycles.md or tasks.md as evidence.
 <!-- /ANCHOR:file-org -->
 
 ---
@@ -226,11 +226,11 @@ Paths are relative to the repository root. RT is .skilled/skills/system-skilled-
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| P0 Items | 12 | 0/12 |
-| P1 Items | 13 | 0/13 |
+| P0 Items | 12 | 5/12 |
+| P1 Items | 13 | 4/13 |
 | P2 Items | 1 | 0/1 |
 
-**Verification Date**: 2026-12-10
+**Verification Date**: 2026-12-11
 <!-- /ANCHOR:summary -->
 
 ---

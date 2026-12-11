@@ -15,6 +15,7 @@ For `:auto`, resolve the inputs from `$ARGUMENTS` and defaults. Ask only for a r
 | `action` | Yes | Required. preview, install, uninstall, enable, disable, pause or resume. A preview prints the next fire times and writes nothing. |
 | `bot_id` | Yes | Required. The bot the action applies to. The reserved id `drain` installs this repository's queue-drain job instead of a bot. The id `listen:<channel>` names one bot channel's kept-alive listener job, `daemon:signal` the Signal daemon job, `tunnel:whatsapp` the WhatsApp tunnel job and `intake:<provider>` the webhook listener job for clickup, github or linear. Each of those four takes install, uninstall, enable and disable. |
 | `repo` | No | Optional consumer checkout, passed as --repo <path>. Defaults to the current working directory. |
+| `skilled_tree` | No | Optional primary Skilled checkout, passed as --skilled-tree <path> on schedule install only, when the operator gives it. |
 | `full_access` | No | Optional. Pass --full-access on schedule install only, when the request asks for it. Without it a definition's danger-full-access sandbox is capped to workspace-write. The flag needs a tty. |
 | `port` | No | Optional. Pass --port <n> on schedule install intake:<provider> only, a whole number from 1024 to 65535. |
 | `team` | No | Optional. Pass --team <id> on schedule install intake:clickup only, a ClickUp team id of 1 to 20 digits. |
@@ -37,7 +38,7 @@ Reply with the missing value, or "go" to proceed.
 
 ```text
 /bots:schedule needs a missing input: [field].
-Usage: /bots:schedule <preview|install|uninstall|enable|disable|pause|resume> <bot-id|drain|listen:<channel>|daemon:signal|tunnel:whatsapp|intake:<provider>> [--repo <path>] [--full-access] [--port <n>] [--team <id>] [:auto|:confirm]
+Usage: /bots:schedule <preview|install|uninstall|enable|disable|pause|resume> <bot-id|drain|listen:<channel>|daemon:signal|tunnel:whatsapp|intake:<provider>> [--repo <path>] [--skilled-tree <path>] [--full-access] [--port <n>] [--team <id>] [:auto|:confirm]
 
 STATUS=FAIL ERROR="Missing required input: [field]"
 ```
