@@ -32,6 +32,28 @@ Paths are relative to the repository root. RT is .skilled/skills/system-skilled-
 
 ---
 
+### Open items 1 to 15
+
+Each item from the operator's open work list, the tasks that closed it and its outcome.
+
+| Item | Open work | Tasks | Outcome |
+|------|-----------|-------|---------|
+| 1 | Phase 004 records predate the payload update | T007 to T011 | Closed: phase 004 reads Complete, 0 unchecked |
+| 2 | Phase 005 Complete with 6 items unchecked | T015 to T017 | Closed: phase 005 reads Complete, 0 unchecked |
+| 3 | Sample-file approval missing from the decision record | T004 | Closed: recorded as Q010 in the parent decision record |
+| 4 | Three live /bots checks | T012 to T014 | Closed: drain, create ../x and forget all ran with recorded results |
+| 5 | bots runs reaches the run mode | T018, T019, T039 | Closed: router fix plus canaries and runtime/tests/hub-routing.vitest.ts |
+| 6 | Stale ARCHITECTURE.md line numbers | T020 | Closed: citations fixed in stage 1 and cycle 02, remapped again at closeout |
+| 7 | Packet 003 design copies stale | T021 | Closed: write-frames.sh ran and refreshed both copies |
+| 8 | Closed answer drafts never pruned | T022 | Kept: no user failure, phase 006 accepts it |
+| 9 | Resend key kept after a same-conversation edit | T023 | Kept: Enter sends the visible draft, phase 006 accepts it |
+| 10 | Retried enqueue with the same commit reports duplicate | T024 | Kept: phase 007 retains the at-most-once marker |
+| 11 | Terminal title waiting count lags | T025 | Kept: phase 009 accepts the lag until the next poll |
+| 12 | Quarantine cause hidden behind a last-chat warning | T026 | Closed: cli_line prefers the quarantine line, with two tests |
+| 13 | Commit hook does not fire in worktree 671 | T027 | Closed: hooks already fire through the global hook folder; install-git-hooks.sh is not run because it would repoint every repository |
+| 14 | Trigger index stale | T028 | Closed: regenerated, --check exits 0 on the final head |
+| 15 | Observations O18, O9 and O19 to O22 | T029 | Kept: each stays an observation with path and line evidence |
+
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
