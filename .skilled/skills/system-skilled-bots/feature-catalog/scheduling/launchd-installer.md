@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots schedule install"
   - "install a bot schedule"
   - "/bots:schedule"
-version: 1.0.13.0
+version: 1.0.14.0
 ---
 
 # launchd installer (bots schedule install)
@@ -15,7 +15,7 @@ version: 1.0.13.0
 
 Installs a cron bot, the queue-drain job, a channel's kept-alive listener, one provider's event intake, the Signal daemon or the WhatsApp tunnel as a launchd agent through one preflighted transaction, held disabled on first install.
 
-The installer is the one module that writes a job file into `~/Library/LaunchAgents` or calls `launchctl`. A schedule is the moment an unattended agent gains a trigger, so every install reruns its preflight and refuses before it writes anything. The schedule mode drives it through `bots schedule install`, `bots schedule preview`, `bots schedule uninstall`, `bots enable` and `bots disable`. `bots schedule preview <id>` is a pure read: it prints `bots: <id> fires <phrase> (<cron>) in <zone>`, then the next five fire times as `  YYYY-MM-DD Ddd HH:MM` in the local zone, and it writes nothing and touches no launchd. When fewer than five fire times exist it prints `bots: only <n> fire time(s) in the next five years`, and `bots: no fire time in the next five years` when none does. A start that is not cron, or `drain`, is refused `schedule-not-cron` with exit 4. `bots schedule` stays refused inside a bot run.
+The installer is the one module that writes a job file into `~/Library/LaunchAgents` or calls `launchctl`. A schedule is the moment an unattended agent gains a trigger, so every install reruns its preflight and refuses before it writes anything. The schedule mode drives it through `bots schedule install`, `bots schedule preview`, `bots schedule uninstall`, `bots enable` and `bots disable`. `bots schedule preview <id>` is a pure read: it prints `bots: <id> fires <phrase> (<cron>) in <zone>`, then the next five fire times as `  YYYY-MM-DD Ddd HH:MM` in the local zone, and it writes nothing and touches no launchd. When fewer than five fire times exist it prints `bots: only <n> fire time(s) in the next five years`, and `bots: no fire time in the next five years` when none does. A start that is not cron, or `drain`, is refused `schedule-not-cron` with exit 4. A missing bot definition in `bots schedule preview <id>` is refused with `bots: read failed: <id> BOT.md: definition-missing` and exit 4. `bots schedule` stays refused inside a bot run.
 
 ---
 
@@ -23,7 +23,7 @@ The installer is the one module that writes a job file into `~/Library/LaunchAge
 
 ### Preflight And Transaction
 
-Every install checks the runner, the stop switches, the repository identity, the registered-roots file, the definition checker and the bot's posture first, and a drain, listener or service install, which has no definition, skips those two. A registered-roots file that does not read is refused as `registered-roots-unreadable` before anything is written, because the transaction registers the checkout only after the job is in place. The write is one transaction: render the job to a private temp file, lint it, boot out the old job, move the file into place, bootstrap, print and read back. Every path in a rendered job is absolute and resolved at install time, the interpreter included, because launchd starts a job with a bare `PATH` and no home expansion.
+Every install checks the runner, the stop switches, the repository identity, the registered-roots file, the definition checker and the bot's posture first, and a drain, listener or service install, which has no definition, skips those two. When the checkout has no `.skilled/bin/bots.cjs`, install is refused as `bots: runner-unresolved: <path> is missing; install Skilled in that checkout or link its .skilled folder, then run this again` with exit 4 before the host job file is touched. A registered-roots file that does not read is refused as `registered-roots-unreadable` before anything is written, because the transaction registers the checkout only after the job is in place. The write is one transaction: render the job to a private temp file, lint it, boot out the old job, move the file into place, bootstrap, print and read back. Every path in a rendered job is absolute and resolved at install time, the interpreter included, because launchd starts a job with a bare `PATH` and no home expansion.
 
 ### Held First Install
 

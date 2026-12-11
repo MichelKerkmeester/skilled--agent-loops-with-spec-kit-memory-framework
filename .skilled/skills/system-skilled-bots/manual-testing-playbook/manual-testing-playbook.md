@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
-description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.45.0
+description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel, set up a checkout and drive the terminal screen on throwaway bots."
+version: 1.3.46.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -17,7 +17,7 @@ This is the operator index for the bots hub and its runtime. The routing scenari
 
 ## 1. OVERVIEW
 
-The playbook holds 176 scenarios in nineteen categories. The package validator counts 6 routing-gold scenarios and 170 operator scenarios. The 6 are BOT-001 to BOT-006, whose frontmatter carries a non-empty `expected_workflow_mode` and at least one `expected_leaf_resources` pair. BOT-007 and BOT-008 are the two defer scenarios with an empty leaf list, so the routing-gold signature does not match and the validator counts them as operator scenarios. The 168 runtime scenarios carry no routing fields. The admission check keys on `expected_workflow_mode`, so it replays all eight hub-routing prompts through the compiled router.
+The playbook holds 177 scenarios in twenty categories. The package validator counts 6 routing-gold scenarios and 171 operator scenarios. The 6 are BOT-001 to BOT-006, whose frontmatter carries a non-empty `expected_workflow_mode` and at least one `expected_leaf_resources` pair. BOT-007 and BOT-008 are the two defer scenarios with an empty leaf list, so the routing-gold signature does not match and the validator counts them as operator scenarios. The 169 runtime scenarios carry no routing fields. The admission check keys on `expected_workflow_mode`, so it replays all eight hub-routing prompts through the compiled router.
 
 ### Realistic Test Model
 
@@ -33,7 +33,7 @@ The playbook holds 176 scenarios in nineteen categories. The package validator c
 
 - The working directory is the repository root.
 - The advisor index includes `system-skilled-bots`. Routing scenarios need nothing else.
-- Runtime scenarios need macOS, node, git and the runtime's installed dependencies under `.skilled/skills/system-skilled-bots/runtime/node_modules`. BOT-017 also needs a logged-in desktop session. BOT-021, BOT-036 and BOT-038 also need the user launchd domain.
+- Runtime scenarios need macOS, node, git and the runtime's installed dependencies under `.skilled/skills/system-skilled-bots/runtime/node_modules`. BOT-017 also needs a logged-in desktop session. BOT-021, BOT-036 and BOT-038 also need the user launchd domain. BOT-201 needs an interactive terminal to decline the first-run config step.
 - BOT-195 to BOT-198 and BOT-200 need `pnpm` and the installed runtime dependencies but no interactive terminal. BOT-199 needs `cargo` and the crate but no interactive terminal. Each focused command sets `SKILLED_BOTS_STATE_ROOT` inside its temporary folder.
 - BOT-043 to BOT-045 need `cargo` and the phase 003 crate at `.skilled/skills/system-skilled-bots/runtime/bots-tui`. BOT-059 to BOT-090, BOT-094, BOT-095, BOT-100 to BOT-105 and BOT-120 to BOT-130 need the same and an interactive terminal, because an operator presses the keys and reads the screen. A turn that names tmux, a resize or a mouse action needs that too. BOT-087 and BOT-088 also need the `pi` CLI logged in to llmgateway and network access, and each send costs one short GLM 5.3 Flash call. BOT-070, BOT-075, BOT-089, BOT-090, BOT-100 to BOT-105 and BOT-120 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login. BOT-091 to BOT-093 and BOT-096 each have an external executor variant that needs the same logged-in `pi` CLI and network access, and their stub variant needs neither. BOT-110 to BOT-117 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login. Their chats go through each transport's local stand-in, so they need no channel account, no open port and no tty. BOT-160 to BOT-167 run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login. BOT-165's chat goes through the Telegram stand-in, so it needs no channel account. BOT-170 to BOT-179 need `cargo`, the crate and an interactive terminal or tmux, and run once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login. BOT-180 to BOT-183 run the same two ways with the same `pi` login. BOT-185 to BOT-187 need `cargo`, the crate and tmux but no display, and run the same two ways with the same `pi` login. BOT-188 and BOT-189 need macOS but no `cargo`, no display and no `pi` login, because they start no bot: BOT-188 puts a stand-in in place of the screen binary and BOT-189 reads the setup check on throwaway homes. BOT-181 drives the installer's Linux seams with a stand-in `systemctl` and installs nothing on the host, and BOT-182 needs macOS and `/usr/bin/expect`, which types the yes at a pseudo-terminal. It puts stand-in `gh` folders first on `PATH`, so it reaches no network and needs no `gh` login. BOT-058 needs one free local port for its stand-in daemon and no channel account, because the stand-in never reaches a network. BOT-190 needs `cargo`, the crate and an interactive terminal or tmux, and runs once with the stub executor and once with `VARIANT=external`, whose run needs the same `pi` login. BOT-191 needs the same inside an attached tmux session, whose `focus-events` option its block turns on. BOT-192 needs `cargo`, the crate and an interactive terminal or tmux. BOT-194 needs the release binary already built from the crate and an interactive terminal or tmux, and BOT-193 needs that binary and tmux but no display, because it drives a private tmux server. Neither block runs `cargo`. All three run once, with the stub executor, and need no `pi` login.
 - Run the runtime scenarios from a plain terminal, never from inside an AI runtime session. The CLI refuses `run`, `drain` and `answer` from a bot child before the runtime loads, with `bots: child-write-refused` and exit 2, and the recursion guard refuses a dispatch whose ancestry or environment names an executor, which `bots run` reports with exit 3 and a drain or a chat send reports as a failed run. That is a setup `SKIP`, not a product `FAIL`.
@@ -213,7 +213,7 @@ Verify every command named by a `/bots` workflow parses and that deliberate asse
 #### Scenario Contract
 Prompt: `Check that the bots command assets still match what the shipped CLI accepts.`
 
-Expected signals: seven command-asset tests pass, including the deliberate option and CLI verb drift mutations, with `exit=0`.
+Expected signals: seven command-asset tests pass, including the deliberate option and CLI verb drift mutations, with `exit=0`. Both run modes pass `--skilled-tree` only to `run` and `drain`; both schedule modes pass it only to `schedule install`.
 
 #### Test Execution
 > **Feature File:** [BOT-198](hub-routing/command-assets-match-cli.md)
@@ -277,7 +277,7 @@ Verify one manual run dispatches once, exits 0 and leaves one record and one rec
 #### Scenario Contract
 Prompt: `Run my test bot now and show me that it finished and left a record.`
 
-Expected signals: `bots: pb-ok run <run id> completed`, `exit=0` and one record with reason `converged`.
+Expected signals: the primary tree run prints `bots: pb-ok run <run id> completed`, `exit=0` and one record with reason `converged`; passing a linked worktree as the Skilled tree prints `bots: run-folder-refused: the Skilled tree is a linked worktree; pass --skilled-tree <primary checkout> or set "skilledTree" in bots/config.json` with `exit=4`.
 
 #### Test Execution
 > **Feature File:** [BOT-012](manual-run/manual-run-completes.md)
@@ -516,7 +516,7 @@ Verify a first install is linted, held disabled and visible in status, and that 
 #### Scenario Contract
 Prompt: `Put my bot on a weekday schedule, but do not let it fire yet. Then take the schedule off again.`
 
-Expected signals: install exits 0 and prints `bots: installed <label> at <plist path>`, `bots: held disabled (...); nothing fires until: bots enable pb-weekday` and `bots: next fire: ...`. The label starts with `com.skilled.bots.`. Uninstall exits 0 and prints `bots: removed <label>`.
+Expected signals: `bots schedule install drain --repo <checkout without .skilled>` prints `bots: runner-unresolved: <path> is missing; install Skilled in that checkout or link its .skilled folder, then run this again` with `exit=4`, and `bots schedule preview <missing bot>` prints `bots: read failed: <bot> BOT.md: definition-missing` with `exit=4`. Both checks happen before the normal held install. Install exits 0 and prints `bots: installed <label> at <plist path>`, `bots: held disabled (...); nothing fires until: bots enable pb-weekday` and `bots: next fire: ...`. The label starts with `com.skilled.bots.`. Uninstall exits 0 and prints `bots: removed <label>`.
 
 #### Test Execution
 > **Feature File:** [BOT-021](schedule-lifecycle/schedule-install-held-and-removed.md)
@@ -1220,7 +1220,7 @@ Verify the welcome block, the first run page and the bot last chatted with.
 #### Scenario Contract
 Prompt: `Show me what the screen says before any bot exists, and that it remembers the bot I talked to last.`
 
-Expected signals: the Chat welcome reads `No bots in this repository yet.` and `Create one with /bots:create.`; the Activity pane draws the page's title `Your AI teammate`, the sentence `No bot in this repository yet.`, the check lines `bots CLI answered the status read`, `status index built` and `bot none installed`, and the setup line `bots setup sets up this repository and its first bot.`; the second visit names `pb-chat · 2 bots ready` with the picker closed; the picker marks `pb-chat` then `pb-two` under the pane title `choose a bot`; the reply `stub done` lands and the third visit reads the pane title `pb-two · 2 messages` with the conversation drawn and no picker.
+Expected signals: with `--skilled-tree /nonexistent-tree`, Activity, Inbox and Routines show the failed status read instead of `Loading`, and Chat shows the read error instead of `No bots in this repository yet.`; on the normal tree the Chat welcome reads `No bots in this repository yet.` and `Create one with /bots:create.`; the Activity pane draws the page's title `Your AI teammate`, the sentence `No bot in this repository yet.`, the check lines `bots CLI answered the status read`, `status index built` and `bot none installed`, and the setup line `bots setup sets up this repository and its first bot.`; the second visit names `pb-chat · 2 bots ready` with the picker closed; the picker marks `pb-chat` then `pb-two` under the pane title `choose a bot`; the reply `stub done` lands and the third visit reads the pane title `pb-two · 2 messages` with the conversation drawn and no picker.
 
 #### Test Execution
 > **Feature File:** [BOT-060](terminal-screen/startup-welcome-and-last-bot.md)
@@ -1535,7 +1535,7 @@ Verify the footer leads with `Enter answer` on a needs-you Activity row and `Ent
 #### Scenario Contract
 Prompt: `Show me in the footer what Enter does on the row I am on.`
 
-Expected signals: the park prints `exit=5`; on Activity with the needs-you row selected the status bar names `Enter answer` first, then `Alt+1..4 tabs`, `↑↓ select`, `/ commands`, `? help` and `Ctrl+D exit`, with no `·` between the pairs; `Enter` opens the prompt for `pb-ask`, and the bar names `Esc close` while the panel stands; on Inbox the bar names `Enter open` first, with the same labels after it; the bar is the screen's one bottom row, with no second line under it and no `Ctrl+C exit` drawn.
+Expected signals: at 60x30 the Chat footer keeps `Enter send` and `? every key` before `Esc leave`, and the empty Inbox footer omits `Enter open` and `↑↓ select`; the park prints `exit=5`; on Activity with the needs-you row selected the status bar names `Enter answer` first, then `Alt+1..4 tabs`, `↑↓ select`, `/ commands`, `? help` and `Ctrl+D exit`, with no `·` between the pairs; `Enter` opens the prompt for `pb-ask`, and the bar names `Esc close` while the panel stands; on Inbox with a row selected the bar names `Enter open` first, with the same labels after it; the bar is the screen's one bottom row, with no second line under it and no `Ctrl+C exit` drawn.
 
 #### Test Execution
 > **Feature File:** [BOT-104](terminal-screen/footer-row-action.md)
@@ -2140,7 +2140,7 @@ Verify `bots stop` ends a live run, the record names the stop, and a stop with n
 #### Scenario Contract
 Prompt: `My bot is stuck on a long run. Stop it now.`
 
-Expected signals: `bots: pb-long run <run id> stopped` with exit 0, the run line `failed: stopped-by-operator (class operator)`, and a second stop with exit 4.
+Expected signals: `bots: pb-long run <run id> stopped` with exit 0 and the run line `failed: stopped-by-operator (class operator)`. With no live run, `bots stop pb-long` prints `bots: no-live-run: pb-long has no run in flight` with exit 4; `/bots:run stop pb-long` ends `STATUS=OK` and quotes that CLI line.
 
 #### Test Execution
 > **Feature File:** [BOT-145](run-control/stop-ends-a-live-run.md)
@@ -2517,7 +2517,26 @@ Expected signals: `helper · Plan the release notes for Friday · 2 messages`, `
 
 ---
 
-## 26. AUTOMATED TEST CROSS-REFERENCE
+## 26. FOUNDATIONS (`BOT-201`)
+
+One scenario checks the interactive first-run setup contract when the operator declines a step.
+
+### BOT-201 | A declined first-run setup step returns one waiting result
+
+#### Description
+Verify declining the config write reports the waiting step once, exits 5 and does not print the no-tty `nothing changed` message.
+
+#### Scenario Contract
+Prompt: `Start setting up this checkout, but leave the config unwritten when it asks.`
+
+Expected signals: `bots: setup-waiting: config: setup-waiting` with `exit=5`, no `bots: nothing changed` line and `config absent exit=0`.
+
+#### Test Execution
+> **Feature File:** [BOT-201](foundations/first-run-setup-declined-step-waits.md)
+
+---
+
+## 27. AUTOMATED TEST CROSS-REFERENCE
 
 The runtime's vitest suite covers the same behavior with stubbed hosts. These scenarios add the real terminal, the real launchd domain and the real desktop.
 
@@ -2593,9 +2612,9 @@ The runtime's vitest suite covers the same behavior with stubbed hosts. These sc
 
 ---
 
-## 27. FEATURE CATALOG CROSS-REFERENCE INDEX
+## 28. FEATURE CATALOG CROSS-REFERENCE INDEX
 
-The hub's feature inventory lives in [`../feature-catalog/feature-catalog.md`](../feature-catalog/feature-catalog.md). Each scenario maps to the catalog entry it exercises most directly, and every row names that entry. Six catalog entries have no dedicated scenario: first-run setup, repository config and identity, state layout, cron translation, missed-slot accounting and the run record and result ledger. The runtime vitest suite covers them in `first-run-setup.vitest.ts`, `identity.vitest.ts`, `repo-config.vitest.ts`, `state-root.vitest.ts`, `cron-translator.vitest.ts`, `slot-accounting.vitest.ts`, `run-record.vitest.ts` and `result-ledger.vitest.ts`.
+The hub's feature inventory lives in [`../feature-catalog/feature-catalog.md`](../feature-catalog/feature-catalog.md). Each scenario maps to the catalog entry it exercises most directly, and every row names that entry. Five catalog entries have no dedicated scenario: repository config and identity, state layout, cron translation, missed-slot accounting and the run record and result ledger. The runtime vitest suite covers them in `identity.vitest.ts`, `repo-config.vitest.ts`, `state-root.vitest.ts`, `cron-translator.vitest.ts`, `slot-accounting.vitest.ts`, `run-record.vitest.ts` and `result-ledger.vitest.ts`.
 
 | Feature ID | Feature Name | Category | Feature File | Catalog Entry |
 |---|---|---|---|---|
@@ -2743,3 +2762,4 @@ The hub's feature inventory lives in [`../feature-catalog/feature-catalog.md`](.
 | BOT-198 | The bots command assets match the CLI | Hub Routing | [BOT-198](hub-routing/command-assets-match-cli.md) | [four-mode-hub-routing](../feature-catalog/hub-routing/four-mode-hub-routing.md) |
 | BOT-199 | The chat notice prefers the quarantine cause | Terminal Screen | [BOT-199](terminal-screen/quarantine-cause-line.md) | [terminal-screen](../feature-catalog/terminal-screen/terminal-screen.md) |
 | BOT-200 | A fatigue stop still notifies its target | Worktree And Delivery | [BOT-200](worktree-and-delivery/fatigue-stop-notice.md) | [run-delivery](../feature-catalog/operator-loop/run-delivery.md) |
+| BOT-201 | A declined first-run setup step returns one waiting result | Foundations | [BOT-201](foundations/first-run-setup-declined-step-waits.md) | [first-run-setup](../feature-catalog/foundations/first-run-setup.md) |

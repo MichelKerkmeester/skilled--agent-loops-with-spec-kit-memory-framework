@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots setup"
   - "setup check"
   - "setup remove"
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # First-run setup
@@ -27,7 +27,7 @@ The second walks the steps in order: the state root, `bots/config.json`, a first
 
 `bots setup --check` reads local state only and prints one line per step, or with `--json` one document whose `next` names `bots setup` until every step settles, and it exits 0 only then. `bots setup --remove` reverses only what setup did, in reverse order, deletes a file only while it still reads as setup wrote it and never touches the state root.
 
-A stopped run exits 1 when a step failed and 5 when a step waits for the operator. Without a tty the run prints every pending command and exits 4 with nothing changed, and inside a bot run every form is refused `child-write-refused`. `/doctor:install` names it as its sixth step and `/doctor:bots` runs its check form.
+A stopped run exits 1 when a step failed and 5 when a step waits for the operator. When an operator declines a step in a live `bots setup` walk, the final result line is `bots: setup-waiting: <step>: setup-waiting` and the command exits 5; it does not print `bots: nothing changed`. Without a tty the run prints every pending command and exits 4 with `bots: setup-needs-tty: nothing changed`, and inside a bot run every form is refused `child-write-refused`. `/doctor:install` names it as its sixth step and `/doctor:bots` runs its check form.
 
 The record of what setup did lives in `setup.json` under the state root, in the `first-run` scope beside each channel's own scope. It holds who did each step, the undo for a job or a brew install and the digest of each repository file setup wrote, and never a secret value. A record that does not have that shape is refused `setup-record-malformed` and never read as empty.
 
