@@ -301,7 +301,9 @@ describe('bots channel roster', () => {
 
     const refused = runBots(world, ['channel', 'link', 'telegram']);
     expect(refused.status).toBe(4);
-    expect(refused.stderr).toContain('channel-roster-missing');
+    expect(refused.stderr).toBe(
+      'bots: channel-roster-missing: add an owner first: run bots channel roster add <name> --role owner\n',
+    );
   }, 120_000);
 
   it('leaves the owner and the other members on a remove', () => {
@@ -320,7 +322,9 @@ describe('bots channel roster', () => {
 
     const refused = runBots(world, ['channel', 'roster', 'add', 'bob', '--role', 'member']);
     expect(refused.status).toBe(4);
-    expect(refused.stderr.startsWith('bots: channel-roster-missing')).toBe(true);
+    expect(refused.stderr).toBe(
+      'bots: channel-roster-missing: add an owner first: run bots channel roster add <name> --role owner\n',
+    );
     expect(existsSync(rosterPath(world))).toBe(false);
   }, 120_000);
 });

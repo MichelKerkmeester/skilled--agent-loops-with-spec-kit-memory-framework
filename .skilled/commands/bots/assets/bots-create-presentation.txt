@@ -93,6 +93,17 @@ The Operator commands block appears only when a recipe was used, and the route r
 STATUS=FAIL ERROR="[named cause]"
 ```
 
+### Cancelled
+
+```text
+/bots:create cancelled
+- Bot: {bot_id}
+- File: {repo}/bots/{bot_id}/BOT.md
+- Draft: kept on disk at that path, for the operator to keep or delete
+
+STATUS=CANCELLED
+```
+
 ## 4. NEXT-STEP SUGGESTIONS
 
 | Condition | Suggested Command | Reason |

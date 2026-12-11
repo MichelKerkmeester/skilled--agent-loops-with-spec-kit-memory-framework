@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots status rebuild"
   - "bot run retention"
   - "status index sqlite"
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # Status index (bots status --rebuild)
@@ -23,7 +23,7 @@ Keeps a derived SQLite index of run records and needs-you items under the user-l
 
 A run row is written once and never updated, because a summary that can change after the run ended cannot be trusted as history. What does change after a run (its delivery outcome and an item's answer) lives in tables of its own. The index records the generation stamp it last read per identity, so status can tell when records changed since the last build and point to `bots status --rebuild`. The file is owner-only and opened with a busy timeout.
 
-Retention is a count bound per identity and per bot, read from the repository config, and it is applied the same way on every write and every rebuild, so a rebuild lands on the same rows. Applying it deletes run folders and closed needs-you item files past their bounds. A build plans its deletions and carries them out only after the new file is in place, so a build that fails deletes nothing.
+Retention is a count bound per identity and per bot, read from the repository config. It is applied the same way on every write and every rebuild, so a rebuild lands on the same rows. Applying it deletes run folders, closed needs-you item files and done request files past their bounds. `doneRequestsPerIdentity` defaults to 200. The done folder keeps the newest valid requests by `enqueuedAt`, using the filename to break a tie. Unreadable files are excluded. The claimed, seen and quarantine folders are left alone. A build plans its deletions and carries them out only after the new file is in place, so a build that fails deletes nothing.
 
 `bots status --rebuild` rebuilds the index from the run records first. `bots status --unregister <owner/name>` writes a retired identity into the registered-roots file, which hides its rows and deletes nothing, and `--all` shows them again. It prints `bots: <owner/name> unregistered: <n> row(s) hidden from status; nothing was deleted`, and the count comes from the same rows a status read draws, so an installed bot that never ran counts too. With no status index yet it prints `bots: <owner/name> unregistered: its rows are hidden from status; no status index exists yet, so none were counted; nothing was deleted`. Both write, so the status mode names them for the operator instead of running them.
 
@@ -42,7 +42,8 @@ Retention is a count bound per identity and per bot, read from the repository co
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skilled-bots/runtime/tests/status-index.vitest.ts` | Vitest | Opening, building, rebuilding and retention of the index |
+| `.skilled/skills/system-skilled-bots/runtime/tests/status-index.vitest.ts` | Vitest | Index rebuilds and the bounded retention of done requests |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/status-and-inbox/done-request-retention.md` | Manual playbook | Rebuild keeps the newest done requests and leaves other request folders alone |
 | `.skilled/skills/system-skilled-bots/skilled-bot-status/references/status-and-inbox.md` | Reference | Which status flags write and are left to the operator |
 
 ---

@@ -1,0 +1,71 @@
+{
+  "run_id": "1796852266201-d7q8b0",
+  "loop_type": "research",
+  "spec_folder": "specs/system-skilled-bots/005-bots-refinement-research",
+  "base_artifact_dir": "specs/system-skilled-bots/005-bots-refinement-research/research",
+  "total_cli_lineages": 3,
+  "frontier_partition": {
+    "a-runtime-luna": [
+      "F-1-001",
+      "F-1-004"
+    ],
+    "b-commands-opencode": [
+      "F-1-002",
+      "F-1-005"
+    ],
+    "c-screen-vibe": [
+      "F-1-003",
+      "F-1-006"
+    ]
+  },
+  "stopped": true,
+  "stopped_signal": "SIGTERM",
+  "stopped_at_iso": "2026-12-09T21:39:25.860Z",
+  "status": "partial",
+  "total": 3,
+  "succeeded": 0,
+  "failed": 0,
+  "all_failed": false,
+  "gauges": {
+    "lag": 3,
+    "pending": 0,
+    "failed": 0
+  },
+  "survivors": [],
+  "results": [
+    {
+      "label": "a-runtime-luna",
+      "status": "stopped",
+      "started_at_iso": "2026-12-09T21:37:46.209Z",
+      "stopped_at_iso": "2026-12-09T21:39:25.860Z"
+    },
+    {
+      "label": "b-commands-opencode",
+      "status": "stopped",
+      "started_at_iso": "2026-12-09T21:37:46.406Z",
+      "stopped_at_iso": "2026-12-09T21:39:25.860Z"
+    },
+    {
+      "label": "c-screen-vibe",
+      "status": "stopped",
+      "started_at_iso": "2026-12-09T21:38:58.798Z",
+      "completed_at_iso": "2026-12-09T21:38:58.798Z",
+      "duration_ms": 72134,
+      "error": {
+        "name": "Error",
+        "message": "lineage c-screen-vibe exited 0 but did not produce expected artifact: specs/system-skilled-bots/005-bots-refinement-research/research/lineages/c-screen-vibe/research.md",
+        "failure_class": "salvage_miss",
+        "retry_verdict": "transient",
+        "retryable": true,
+        "exit_code": 0,
+        "timed_out": false,
+        "salvage": {
+          "salvaged": 0,
+          "failed": 1
+        }
+      },
+      "updated_at_iso": "2026-12-09T21:38:58.798Z",
+      "stopped_at_iso": "2026-12-09T21:39:25.860Z"
+    }
+  ]
+}

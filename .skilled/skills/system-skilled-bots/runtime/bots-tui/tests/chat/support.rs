@@ -206,6 +206,7 @@ pub fn frame_state(heading: &str, cols: u16, rows: u16) -> State {
                 source: Source::ChatSend,
                 text: "bots: chat --message exited 1: executor exited 1".into(),
             });
+            state.chat_view.notice_target = Some((hello(), None));
             state
         }
         "Chat, redacted reply" => {

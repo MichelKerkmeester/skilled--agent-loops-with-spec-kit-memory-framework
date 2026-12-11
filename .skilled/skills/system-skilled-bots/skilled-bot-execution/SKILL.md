@@ -52,7 +52,7 @@ The machine router, its intent signals and its resource map live in
 ## 3. HOW IT WORKS
 
 1. Confirm the bot id, or the needs-you item id for an answer, and the repository.
-2. Run the one verb the request names: `bots run <id>`, `bots enqueue <id> ...`, `bots drain`, `bots answer <item-id> <text>`, `bots chat <id>`, `bots channel <subverb>`, `bots remember <fact>` or `bots skill propose <run-id> [--name <skill-name>]`, with `--repo <path>`.
+2. Run the one verb the request names: `bots run <id>`, `bots enqueue <id> ...`, `bots drain`, `bots answer <item-id> <text>`, `bots chat <id>`, `bots channel <subverb>`, `bots remember <fact>`, `bots skill propose <run-id> [--name <skill-name>]`, `bots grants list`, `bots grants revoke <grant-id>`, `bots workflow approve <workflow-id>` or `bots stop <id>`, with `--repo <path>`.
 3. Read the exit code against the table in `references/run-queue-and-answer.md`.
 4. Report the verb, its exit code and what the code means.
 

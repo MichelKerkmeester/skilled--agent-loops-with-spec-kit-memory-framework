@@ -6,7 +6,7 @@ trigger_phrases:
   - "git-hook bot trigger"
   - "post-commit bots enqueue"
   - "gitHookTrigger"
-version: 1.0.1.0
+version: 1.0.3.0
 ---
 
 # Commit-triggered requests (post-commit hook)
@@ -23,7 +23,7 @@ The post-commit hook fires in every repository on the machine, so its bots leg i
 
 The leg runs only when `bots/config.json` exists and sets `gitHookTrigger` to true, no `SKILLED_BOT_RUN_ID` run marker is set, the trusted source root holds the bots CLI and `node` is present. The file test comes first, so a repository without bots starts no process. The `bots-enqueue` hook flag, set off by `SYSTEM_BOTS_ENQUEUE_DISABLED=1`, switches the leg off, and so does the master switch `SYSTEM_HOOKS_DISABLED=1` or its legacy name `MK_HOOKS_DISABLED=1`, which turns off every hook. A commit made inside a bot run is skipped, so a bot cannot enqueue itself, and the CLI is reached only through the trusted source root and never through `PATH`.
 
-The leg calls `bots enqueue --git-commit <sha>`. The CLI rereads the config and stays the authority on whether anything is queued. It finds every bot whose definition parses, whose folder matches its id and whose trigger kind is `git-hook`, and writes one `run` request per bot with the source `git-commit` and the commit sha as the event id. Recommitting the same sha is therefore a duplicate. Every failure in the leg is swallowed, and the hook always exits 0.
+The leg calls `bots enqueue --git-commit <sha>`. The CLI rereads the config and stays the authority on whether anything is queued. It finds every bot whose definition parses, whose folder matches its id and whose trigger kind is `git-hook`. It writes one `run` request per bot with the source `git-commit` and the commit sha as the event id. Recommitting the same sha is therefore a duplicate. A refused enqueue prints one line on stderr in the form `bots: enqueue refused for this commit (exit <code>)[: <CLI detail>]. Set SYSTEM_BOTS_ENQUEUE_DISABLED=1 to switch this leg off.` The optional detail is the CLI's first stderr line with its leading `bots: ` removed. The hook always exits 0, so a refusal does not block the commit.
 
 ---
 
@@ -41,7 +41,8 @@ The leg calls `bots enqueue --git-commit <sha>`. The CLI rereads the config and 
 
 | File | Type | Role |
 |---|---|---|
-| `.skilled/skills/system-skilled-bots/runtime/tests/post-commit-leg.test.sh` | Automated test | Commits through the real hook in temp repositories and counts what lands in the inbox |
+| `.skilled/skills/system-skilled-bots/runtime/tests/post-commit-leg.test.sh` | Automated test | Commits through the real hook in temp repositories and checks the refusal line while each commit still exits 0 |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/request-queue/commit-enqueues-request.md` | Manual playbook | A no-identity refusal uses one `bots:` line, includes the off switch and leaves the commit at exit 0 |
 | `.skilled/scripts/git-hooks/README.md` | Reference | The hook set and the bots leg's place in it |
 
 ---

@@ -40,7 +40,10 @@ pub const QUIET_MS: EpochMs = 300_000;
 
 /// Whether an inbox item still waits on this screen's answer: open, not answered from here and
 /// with no answer out.
-fn waiting(state: &State, item: &InboxItem) -> bool {
+///
+/// Every surface that marks a waiting item reads this one predicate, so a count and a needs-you
+/// mark never disagree about one item.
+pub(crate) fn waiting(state: &State, item: &InboxItem) -> bool {
     item.state == ItemState::Open
         && !state.answered.iter().any(|mark| mark.id == item.id)
         && !state.pending_answers.contains(&item.id)
@@ -423,8 +426,9 @@ fn failed_line(run_id: Option<&str>, reason: Option<&str>, detail: Option<&str>)
 mod tests {
     use super::*;
 
+    use crate::components::inbox_row::is_open;
     use crate::model::{Grant, InboxItem};
-    use crate::state::{AnsweredRow, Outcome, Remote};
+    use crate::state::{open_count, AnsweredRow, Outcome, Remote};
 
     fn item(id: &str, bot: &str, at: &str) -> InboxItem {
         InboxItem {
@@ -487,6 +491,22 @@ mod tests {
         assert_eq!(next_needs_you(&state, Some(&id("a"))), Some(id("a")));
         state.pending_answers.push(id("a"));
         assert_eq!(next_needs_you(&state, Some(&id("a"))), None);
+    }
+
+    /// An answer that is out leaves its item waiting nowhere: the count the tab strip draws, the
+    /// list the status line walks and the row's own mark all leave it out together.
+    #[test]
+    fn open_count_ignores_an_answer_in_flight() {
+        let mut state = with_inbox(vec![item("a", "x", "2026-12-01T00:00:00Z")]);
+        let id = ItemId("a".to_string());
+        assert_eq!(open_count(&state), 1);
+        assert_eq!(waiting_items(&state).len(), 1);
+        assert!(is_open(&state, &state.inbox.rows[0]));
+
+        state.pending_answers.push(id);
+        assert_eq!(open_count(&state), 0);
+        assert_eq!(waiting_items(&state).len(), 0);
+        assert!(!is_open(&state, &state.inbox.rows[0]));
     }
 
     /// The bots sort by attention: a waiting item first, then a failed run not seen, then the rest

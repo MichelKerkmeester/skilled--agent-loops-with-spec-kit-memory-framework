@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.57.0
+version: 1.0.58.0
 ---
 
 # Bots Terminal Screen
@@ -364,7 +364,7 @@ The panel docks to the bottom of the main pane, and its title line carries `<n> 
 
 ### Themes and Rendered Replies
 
-`--theme` takes `system`, `dark`, `light` or `mono` and defaults to `system`, and `bots ui --theme <name>` passes it to `bots-ui`. `dark` draws the system sheet as written, the soft grey quiet text meant for a dark background, whatever page the terminal reports. `light` darkens the quiet text, draws the accent and the working mark in blue, the needs-you mark in a deep salmon and a stale reading in magenta. The operator's turn draws no band in any theme. `mono` draws no colour and no fill. `NO_COLOR`, `TERM=dumb`, a stdout that is not a terminal and `--mono` draw without colour and without a fill whatever `--theme` says, and the theme list then offers Mono alone. Every theme keeps each glyph and each label.
+`--theme` takes `system`, `dark`, `light` or `mono` and defaults to `system`, and `bots ui --theme <name>` passes it to `bots-ui`. `dark` draws the system sheet as written, Claude Code's dark theme meant for a dark background, whatever page the terminal reports. `light` draws Claude's warm day palette: near-black ink for the accent, a warm mid grey for the quiet text and the working mark, deepened clay for the needs-you mark, a warm red for a failure and ochre for a stale reading. The operator's turn draws no band in any theme. `mono` draws no colour and no fill. `NO_COLOR`, `TERM=dumb`, a stdout that is not a terminal and `--mono` draw without colour and without a fill whatever `--theme` says, and the theme list then offers Mono alone. Every theme keeps each glyph and each label.
 
 `Alt+T` in `main` opens the theme list under the pane. The status bar reads `↑↓ preview`, `Enter keep`, `Esc restore` and `Ctrl+D exit`. `Up` and `Down` preview the theme under the cursor on the whole screen, `Enter` keeps it and `Esc` puts back the theme the list opened on. Without Option as Meta `Alt+T` arrives as a plain character that `main` ignores, and the `--theme` flag is the fallback.
 
@@ -428,13 +428,13 @@ The sheet names one colour per meaning and holds three values for it, and the ti
 
 | Meaning | 16 colours | 256 colours | 24-bit | What carries it with no colour |
 |---------|------------|-------------|--------|--------------------------------|
-| Muted text, a row's age, a heading, a rule | the dim weight | 145 | #afafaf | The dim weight |
-| A run that waits on an answer | yellow, bold | 174 | #d78787 | The words `need you` and the `●` mark |
-| A run in progress | light blue | 153 | #afd7ff | The word `working` and the `◑` mark |
-| A run that failed | red | 160 | #e40014 | The word `failed` and the `✗` mark |
-| A run that finished, a run that was stopped, a run on a schedule | the dim weight | 145 | #afafaf | The heading's word and the mark |
+| Muted text, a row's age, a heading, a rule | the dim weight | 246 | #999999 | The dim weight |
+| A run that waits on an answer | yellow, bold | 173 | #d77757 | The words `need you` and the `●` mark |
+| A run in progress | light blue | 147 | #b1b9f9 | The word `working` and the `◑` mark |
+| A run that failed | red | 204 | #ff6b80 | The word `failed` and the `✗` mark |
+| A run that finished, a run that was stopped, a run on a schedule | the dim weight | 246 | #999999 | The heading's word and the mark |
 | Ordinary text | the terminal's own foreground | the same | the same | The text itself |
-| The operator's turn | the bar in light blue, the words in the terminal's own foreground | the bar in 153 | the bar in #afd7ff | The `▎` bar in front of each line, a vertical bar under `--ascii` |
+| The operator's turn | the bar in light blue, the words in the terminal's own foreground | the bar in 147 | the bar in #b1b9f9 | The `▎` bar in front of each line, a vertical bar under `--ascii` |
 
 `--mono` drops every colour and every background, and keeps the weights, so the bold and the dim still say what the colour said. The binary also draws mono when `NO_COLOR` is set to a value that is not empty, when `TERM` is `dumb` or when stdout is not a terminal, and the `ui` verb passes `--mono` when `NO_COLOR` is set. The environment can only add mono, so a `--mono` on argv survives an empty `NO_COLOR`. A mono frame is the same frame with the same glyphs and the same labels, which is the test of whether colour was carrying meaning: if the mono frame still reads, colour was decoration.
 

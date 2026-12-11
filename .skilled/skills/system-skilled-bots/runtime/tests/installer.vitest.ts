@@ -433,6 +433,32 @@ describe('preflight', () => {
     expect(existsSync(world.stateRoot)).toBe(false);
   });
 
+  it('refuses a shell identity that differs from the repository before writing', () => {
+    const world = installWorld();
+    const env = {
+      ...world.env,
+      [PINNED_STATE_ROOT_ENV]: world.stateRoot,
+      [PINNED_IDENTITY_ENV]: 'elsewhere/tool',
+    };
+    const result = installSchedule(world.input('digest', { env }));
+    expect(result).toEqual({
+      ok: false,
+      reason: 'identity-mismatch',
+      detail: 'SKILLED_BOTS_IDENTITY is elsewhere/tool but this repository is acme/tool; unset SKILLED_BOTS_IDENTITY, or set "identity" in bots/config.json',
+    });
+    expect(existsSync(world.stateRoot)).toBe(false);
+    expect(readdirSync(world.agentsDir)).toEqual([]);
+    expect(world.scheduler.calls).toEqual([]);
+  });
+
+  it('allows an install when the shell identity matches the repository', () => {
+    const world = installWorld();
+    const env = { ...world.env, [PINNED_IDENTITY_ENV]: IDENTITY };
+    const result = installSchedule(world.input('digest', { env }));
+    expect(result.ok).toBe(true);
+    expect(world.scheduler.calls.length).toBeGreaterThan(0);
+  });
+
   it('refuses a definition the real checker fails', () => {
     const world = installWorld();
     writeFileSync(join(world.checkoutRoot, 'bots', 'digest', 'BOT.md'), cronBot('digest', '*/15 * * * *', 'cli-nothing'));
@@ -1113,6 +1139,23 @@ describe('operator verbs from a shell with another state home', () => {
   }, 60_000);
 });
 
+describe('an operator verb before any install from a shell that pins the state root', () => {
+  it('resolves the pin, the root the install from the same shell resolves', () => {
+    const world = installWorld();
+    const pin = tempDir('bots-pinned-root-');
+    // No job file is installed yet, so the fallback answers rather than a job's own values.
+    const shell: NodeJS.ProcessEnv = { ...world.env, [PINNED_STATE_ROOT_ENV]: pin };
+    const verbs = jobEnv({ checkoutRoot: world.checkoutRoot, botId: DRAIN_ID, env: shell, seams: world.seams });
+    expect(userStateRoot(defaultRepoConfig(), verbs)).toBe(resolve(pin));
+    // The install resolves its root from that shell and carries the pin into the job it writes, so the two agree.
+    expect(userStateRoot(defaultRepoConfig(), verbs)).toBe(userStateRoot(defaultRepoConfig(), shell));
+
+    mustInstall(world, 'digest', { env: { ...shell, [PINNED_IDENTITY_ENV]: IDENTITY } });
+    expect(readInstallRecord(resolve(pin), IDENTITY, 'digest')).not.toBeNull();
+    expect(userStateRoot(defaultRepoConfig(), jobEnv({ checkoutRoot: world.checkoutRoot, botId: 'digest', env: shell, seams: world.seams }))).toBe(resolve(pin));
+  });
+});
+
 describe('a reinstall from a shell with another state home', () => {
   it('refuses state-home-changed and writes nothing, and the same state home still meets the kill switch', () => {
     const stateHome = tempDir('bots-state-a-');
@@ -1732,8 +1775,9 @@ describe('IO-05 skilled tree resolution', () => {
     const world = installWorld({ checkoutRoot });
     const result = installSchedule(world.input('digest'));
     expect(result).toMatchObject({ ok: false, reason: 'runner-unresolved' });
-    expect(!result.ok && result.detail).toContain(join(checkoutRoot, '.skilled', 'bin', 'bots.cjs'));
-    expect(!result.ok && result.detail).toContain('--repo <checkout>');
+    expect(!result.ok && result.detail).toBe(
+      `${join(checkoutRoot, '.skilled', 'bin', 'bots.cjs')} is missing; install Skilled in that checkout or link its .skilled folder, then run this again`,
+    );
   });
 });
 

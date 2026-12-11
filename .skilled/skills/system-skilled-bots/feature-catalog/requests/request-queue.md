@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots enqueue"
   - "enqueue a bot run"
   - "bot request dedupe"
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # Request queue (bots enqueue)
@@ -23,7 +23,7 @@ Every producer (a typed enqueue, an answered needs-you item, a commit, a chat me
 
 A request is a `run` or a `resume`. Its idempotency key comes from the event source and that source's own event id, or from a key the caller supplies. It is never a hash of the body, because a producer that re-sends one event with a changed payload must still land on the same key. The request id is derived from the bot and the key, so a re-sent event names the request that is already queued. Each request records its target repository identity and checkout path.
 
-The queue lives under the identity's request folder in sibling folders: `inbox`, `tmp`, `claimed`, `done`, `quarantine` and `seen`. Every state change is one rename between siblings on one filesystem, so a request is in exactly one folder and only one consumer can win a claim. Temp files are written in `tmp/`, so the watched inbox holds only complete requests, because a launchd queue agent keeps firing while anything sits there.
+The queue lives under the identity's request folder in sibling folders: `inbox`, `tmp`, `claimed`, `done`, `quarantine` and `seen`. Every state change is one rename between siblings on one filesystem, so a request is in exactly one folder and only one consumer can win a claim. Temp files are written in `tmp/`, so the watched inbox holds only complete requests, because a launchd queue agent keeps firing while anything sits there. Finishing a request also removes any quarantine copy of it and its reason file, so a resume that was quarantined, requeued and then finished is neither listed as quarantined nor dispatched again by a later answer once retention prunes its done file.
 
 Every request's text is scanned as the record is built for an attempt to redirect the bot. Each rule it trips is written on the request as `injectionWarnings`, a list of `{rule, severity}`: `override-instructions`, `prompt-exfiltration`, `fake-role-tag` and `remote-exec` at high, `role-hijack` and `conceal-from-operator` at medium. The scan is audit only and refuses nothing, because the roster and the signature check decide who may send and its false alarm rate on real traffic is not known. The drain carries the list into the run record as `request.injectionWarnings`, and `bots runs show` prints it on one `warning` line. A request with no warning carries no key, and a malformed list read back from a folder is refused `request-field-invalid`.
 

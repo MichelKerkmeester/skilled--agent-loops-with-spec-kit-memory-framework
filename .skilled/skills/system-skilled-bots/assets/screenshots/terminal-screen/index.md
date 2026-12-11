@@ -7,19 +7,19 @@ trigger_phrases:
   - "bots ui terminal captures"
 importance_tier: "normal"
 contextType: "reference"
-version: 1.3.0.0
+version: 1.4.0.0
 ---
 
 # Terminal screen captures
 
-Head: cd94e5bc204967c5d77d32fd937b7d72e6121be0, plus the uncommitted working tree this set is committed with
-tree: working tree with uncommitted crate changes
-bots-ui: bots-ui 0.1.0 contract 1, release build sha256 f0fedbe991d579e82943418ea5e3d99a4f022ad400670fda0cfb8d9a8eeb0dd9
-taken: 2026-12-08, one run from 15:38 to 15:41 UTC
+Head: ee577ae65615e2275f00a8ab9ece8f7dbcef38a3
+tree: working tree with uncommitted crate changes, the Claude Code dark sheet in `src/style/sheet.rs`
+bots-ui: bots-ui 0.1.0 contract 1, release build sha256 a9a82462fb2612dacef7082482fbc85fed3a585338e4197df2900c9dc6f1ae67
+taken: 2026-12-11, one run from 17:29 to 17:32 UTC, with shot 01 retaken minutes later from the same binary
 font: JetBrainsMono Nerd Font 15, line height 1.33, the fallbacks Menlo, Apple Symbols, Arial Unicode and Apple Color Emoji
 window: skipped
 
-This set retakes every frame from the working tree that is committed with it, not from `cd94e5bc204`. That tree changes what the screen draws: a working row shows how long its run has worked, the bots column names a working bot's age and a bot that needs a look, the help panel lists `Alt+S health`, the command menu lists an `answer <bot>: <question>` entry for each waiting item, a failed run of a chat bot offers `a ask` in the footer, and `Alt+S` opens a health page that reads `never-run` as calm. The set holds 116 desktop and 16 phone shots, all taken in the one run named above from one release binary, built from that tree with `cargo build --release --locked`. The harness refuses a crate with uncommitted changes unless `BC_ALLOW_DIRTY=1` is set, and this run set it, so its run record names the head and says the tree held uncommitted crate changes. Every frame became a picture through `render_wide.py`, the renderer this change keeps in its spec folder (`specs/system-skilled-bots/004-continuous-improvement/004-chat-ux-redesign/004-open-items-fixes/scratch/capture/render_wide.py`), and its coverage report finds a face for every character the frames draw. The fixtures carry fixed dates, so the relative times on screen, such as `12d ago`, count from the day of the run and move with it. Every shot starts the screen with `--nerd-font`, so the bot icon on the input frame and the other icons draw. The flag is added by the harness, so the Args column leaves it out. The frames are drawn in JetBrainsMono Nerd Font, which holds those icons, and a glyph the face lacks falls back to Menlo, Apple Symbols, Arial Unicode and then Apple Color Emoji. The [contact sheet](./contact-sheet.html) shows every published picture on one page: these 132 frames and the 36 component pictures, 168 images for 168 PNG files.
+This set retakes every frame for the new dark palette, Claude Code's dark theme: its inactive grey for quiet text, its suggestion blue-violet for focus and work, Claude orange for what waits on you, its error pink for a failure and a grey chip for the active tab. The light pictures, shots 92 and 104, draw Claude's warm day palette. The frames are drawn at the 256-colour tier the harness sets, so each colour shows as its nearest table entry. Shot 103 waits on its key line, `↑↓ move · Enter insert · Esc close`, because the file it used to wait on no longer ranks first in the `@` list. 128 of the 132 frames changed; the four that came out byte-identical draw no colour that moved.
 
 Folders: `desktop/` and `mobile/`. A capture goes in `mobile/` when its grid is a phone grid, otherwise in `desktop/`. A real-window shot, when a set takes one, sits in `desktop/` too, with a `window-` filename prefix. This set took no window shots, so the Window column is `-` throughout.
 
@@ -35,7 +35,7 @@ Shots 105 to 111 draw the six fixture conversations the scenarios lane seeded, o
 
 Shot 112 serves a status payload that gives two bots an alias, `daily` for `digest` and `night-owl` for `nightly-report`, so the bots column and the Activity rows draw the alias in place of the id. Shot 113 presses `t` on the Chat tab, which opens the rename prompt for the conversation on screen. The loading shots 01, 06 and 11 hold the merged refresh as well as their own read, because the screen's first full read is one inbox call that names the other surfaces.
 
-Shots 114 to 117 are new in this set. Shot 114 opens the health page with `Alt+S` in the default fixture world, where `hello` and `digest` are held by a waiting question and `archive` has a launchd job that is not loaded, so the page draws three blocks and not the calm line. Shot 115 opens the command menu and types `answer`, which leaves the two `answer <bot>: <question>` entries, one for each waiting item. Shots 116 and 117 serve a status payload in which `hello`'s last run failed with `crash (environment)`, as `refresh-failed-ask.json` and `status-failed-ask.json`, which `make-failed-ask.cjs` in the harness folder writes from the fixture CLI's own refresh, the way shot 112's alias payloads are made. With `hello` chosen on the Chat tab the footer offers `a ask` (shot 116), and after `a` the input holds the unsent line `Run 20261125T211304Z-e7d1c0a5 failed: crash (environment). What went wrong?` (shot 117).
+Shots 114 to 117 came in with the 2026-12-08 set. Shot 114 opens the health page with `Alt+S` in the default fixture world, where `hello` and `digest` are held by a waiting question and `archive` has a launchd job that is not loaded, so the page draws three blocks and not the calm line. Shot 115 opens the command menu and types `answer`, which leaves the two `answer <bot>: <question>` entries, one for each waiting item. Shots 116 and 117 serve a status payload in which `hello`'s last run failed with `crash (environment)`, as `refresh-failed-ask.json` and `status-failed-ask.json`, which `make-failed-ask.cjs` in the harness folder writes from the fixture CLI's own refresh, the way shot 112's alias payloads are made. With `hello` chosen on the Chat tab the footer offers `a ask` (shot 116), and after `a` the input holds the unsent line `Run 20261125T211304Z-e7d1c0a5 failed: crash (environment). What went wrong?` (shot 117).
 
 Shot 94 sets `TMUX` empty, so the copy goes out as OSC 52 rather than to the capture's own tmux buffer, which no client reads.
 

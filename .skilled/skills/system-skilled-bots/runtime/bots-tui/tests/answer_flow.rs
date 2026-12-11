@@ -36,7 +36,9 @@ use bots_tui::keys::Key;
 use bots_tui::model::Grant;
 use bots_tui::model::{ActivityGroup, ActivityRow, InboxItem, ItemState, StatusPayload, StatusRow};
 use bots_tui::screens;
-use bots_tui::state::{Effect, FailKind, Msg, Overlay, Payload, Phase, Read, Scope, Size, State};
+use bots_tui::state::{
+    Effect, FailKind, Msg, Overlay, PaneState, Payload, Phase, Read, ReadError, Scope, Size, State,
+};
 use bots_tui::update::answers::on_answered;
 use bots_tui::update::update;
 use bots_tui::Options;
@@ -439,6 +441,36 @@ fn io_16_f109_the_first_poll_draws_no_foreign_rows() {
         .collect();
     assert!(rows.iter().any(|row| row.contains("hello")), "{rows:?}");
     assert!(!rows.iter().any(|row| row.contains("digest")), "{rows:?}");
+}
+
+/// A failed first status read gives every pane the cause instead of leaving them loading.
+#[test]
+fn io_16_a_failed_status_read_marks_the_three_waiting_panes() {
+    let error = "bots: status --json exited 1: index locked".to_string();
+    let mut state = State {
+        checkout: Some("/own".to_string()),
+        ..State::default()
+    };
+    state.status.generation = 1;
+
+    update(
+        &mut state,
+        Msg::Fetched {
+            surface: Surface::Status,
+            generation: 1,
+            outcome: Err(ReadError {
+                kind: FailKind::Exit(1),
+                line: error.clone(),
+            }),
+        },
+    );
+
+    assert_eq!(state.inbox.error.as_deref(), Some(error.as_str()));
+    assert_eq!(state.inbox.pane_state(), PaneState::Error);
+    assert_eq!(state.activity.error.as_deref(), Some(error.as_str()));
+    assert_eq!(state.activity.pane_state(), PaneState::Error);
+    assert_eq!(state.routines.error.as_deref(), Some(error.as_str()));
+    assert_eq!(state.routines.pane_state(), PaneState::Error);
 }
 
 /// The prompt offers the grant as row two, and picking it waits on a confirm line before it writes.

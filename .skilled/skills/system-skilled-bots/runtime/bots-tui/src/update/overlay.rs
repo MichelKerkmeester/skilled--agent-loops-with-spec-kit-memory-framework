@@ -81,7 +81,13 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
         }
         Action::Close => {
             // The answer in flight still lands, so the pending list is left alone.
-            state.overlay = None;
+            if let Some(open) = state.overlay.take() {
+                // A typed answer is kept for its item, so a panel closed by mistake loses no words.
+                // A send still out carries its own text, so it keeps no draft.
+                if !open.buffer.is_empty() && open.phase != Phase::Sending {
+                    stash_answer_draft(state, open.item_id, open.buffer);
+                }
+            }
             state.overlay_view = OverlayView::default();
             Vec::new()
         }
@@ -430,6 +436,14 @@ pub fn reconcile_overlay(state: &mut State) {
         }
     }
     state.overlay = Some(overlay);
+}
+
+/// Keeps a typed answer for the item it was written for, so a panel that closed and an answer the
+/// CLI refused both leave the words where opening the item again finds them. An earlier draft for
+/// the item goes first, because the newest words are the line the operator typed last.
+pub(super) fn stash_answer_draft(state: &mut State, id: ItemId, text: String) {
+    state.answer_drafts.retain(|(item, _)| item != &id);
+    state.answer_drafts.push((id, text));
 }
 
 /// Moves a sending overlay on the reply it was waiting for.
@@ -1048,6 +1062,117 @@ mod on_overlay_action {
         assert_eq!(state.answered.len(), 1);
         assert_eq!(state.answered[0].id, ItemId("i1".to_string()));
         assert_eq!(state.answered[0].outcome, Outcome::Approved);
+    }
+
+    /// Esc on a typed answer keeps it for its item, so reopening the prompt shows the words again,
+    /// while an empty prompt leaves no draft behind for a reopen to restore.
+    #[test]
+    fn close_keeps_a_typed_answer_for_the_reopen() {
+        let mut state = state_on_inbox();
+        state.inbox.rows = vec![item("i1", ItemState::Open, &[])];
+        state.inbox_view.selected = Some(ItemId("i1".to_string()));
+
+        update(&mut state, Msg::Key(Key::Enter));
+        update(&mut state, Msg::Key(Key::Char('t')));
+        for c in "later".chars() {
+            update(&mut state, Msg::Key(Key::Char(c)));
+        }
+        assert_eq!(buffer_of(&state), "later");
+
+        let effects = update(&mut state, Msg::Key(Key::Esc));
+        assert!(effects.is_empty());
+        assert!(state.overlay.is_none());
+        assert_eq!(
+            state.answer_drafts,
+            vec![(ItemId("i1".to_string()), "later".to_string())]
+        );
+
+        update(&mut state, Msg::Key(Key::Enter));
+        assert_eq!(phase_of(&state), Some(Phase::Typing));
+        assert_eq!(buffer_of(&state), "later");
+
+        let mut state = state_on_inbox();
+        state.inbox.rows = vec![item("i1", ItemState::Open, &[])];
+        state.inbox_view.selected = Some(ItemId("i1".to_string()));
+        update(&mut state, Msg::Key(Key::Enter));
+        let effects = update(&mut state, Msg::Key(Key::Esc));
+        assert!(effects.is_empty());
+        assert!(state.answer_drafts.is_empty());
+    }
+
+    /// A refused answer whose panel was already closed goes back to its item, so a refusal that
+    /// lands after Esc keeps the typed words. An approval and one of the item's own options are
+    /// keys rather than typed text, so neither leaves a draft.
+    #[test]
+    fn refusal_after_close_keeps_the_typed_answer_for_the_reopen() {
+        let mut state = state_on_inbox();
+        state.inbox.rows = vec![item("i1", ItemState::Open, &[])];
+        state.inbox_view.selected = Some(ItemId("i1".to_string()));
+
+        update(&mut state, Msg::Key(Key::Enter));
+        update(&mut state, Msg::Key(Key::Char('t')));
+        for c in "later".chars() {
+            update(&mut state, Msg::Key(Key::Char(c)));
+        }
+        let answered = update(&mut state, Msg::Key(Key::Enter));
+        assert_eq!(answered, answer("later", Scope::Once));
+        assert_eq!(phase_of(&state), Some(Phase::Sending));
+
+        // The send is still out, so the panel leaves with the answer it is waiting for and no
+        // draft, because the text it carried is already on its way.
+        let effects = update(&mut state, Msg::Key(Key::Esc));
+        assert!(effects.is_empty());
+        assert!(state.overlay.is_none());
+        assert!(state.answer_drafts.is_empty());
+
+        let effects = update(
+            &mut state,
+            Msg::Answered {
+                id: ItemId("i1".to_string()),
+                text: "later".to_string(),
+                scope: Scope::Once,
+                outcome: Err(AnswerError {
+                    kind: FailKind::Exit(4),
+                    refusal: Some("answer-not-approver".to_string()),
+                    rerun: None,
+                    line: "bots: answer-not-approver".to_string(),
+                }),
+            },
+        );
+        assert!(effects.is_empty());
+        assert_eq!(
+            state.answer_drafts,
+            vec![(ItemId("i1".to_string()), "later".to_string())]
+        );
+
+        update(&mut state, Msg::Key(Key::Enter));
+        assert_eq!(phase_of(&state), Some(Phase::Typing));
+        assert_eq!(buffer_of(&state), "later");
+
+        for text in ["approve", "ship it"] {
+            let mut state = state_on_inbox();
+            state.inbox.rows = vec![item("i1", ItemState::Open, &["ship it", "hold"])];
+            state.inbox_view.selected = Some(ItemId("i1".to_string()));
+
+            update(&mut state, Msg::Key(Key::Enter));
+            update(&mut state, Msg::Key(Key::Esc));
+            let effects = update(
+                &mut state,
+                Msg::Answered {
+                    id: ItemId("i1".to_string()),
+                    text: text.to_string(),
+                    scope: Scope::Once,
+                    outcome: Err(AnswerError {
+                        kind: FailKind::Exit(4),
+                        refusal: None,
+                        rerun: None,
+                        line: "bots: answer-not-approver".to_string(),
+                    }),
+                },
+            );
+            assert!(effects.is_empty());
+            assert!(state.answer_drafts.is_empty(), "{text} left a draft");
+        }
     }
 
     /// A landed answer issues no read of its own, so the outcome word stays until the next poll.

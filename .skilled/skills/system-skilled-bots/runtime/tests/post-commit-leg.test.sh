@@ -89,6 +89,7 @@ OPTED_IN='{"identity": "acme/hooked", "gitHookTrigger": true}'
 # ── 1. trusted, opted in, outside a run, node present: one request per commit ──
 fixture "$T/trusted" "$OPTED_IN"
 chk "$(commit "$T/trusted")" "0" "a commit in an opted-in trusted repository exits 0"
+chk "$(wc -c < "$T/last-stderr" | tr -d ' ')" "0" "a commit that queues prints nothing on stderr"
 chk "$(inbox_count)" "1" "it enqueues one request"
 chk "$(grep -c '"source": "git-commit"' "$QUEUE/inbox/"*.json 2>/dev/null)" "1" "the request names the git-commit source"
 head_sha="$(git -C "$T/trusted" rev-parse HEAD)"
@@ -148,6 +149,15 @@ mkdir -p "$XDG_STATE_HOME"
 fixture "$T/no-identity" '{"gitHookTrigger": true}'
 chk "$(commit "$T/no-identity")" "0" "a commit in an opted-in repository with no identity exits 0"
 chk "$(find "$XDG_STATE_HOME" -type f | wc -l | tr -d ' ')" "0" "an unknown identity writes no file under the state root"
+export XDG_STATE_HOME="$T/state"
+
+# ── 9b. a refused enqueue leaves one bots: line on stderr and the commit still succeeds ──
+export XDG_STATE_HOME="$T/state-refused"
+mkdir -p "$XDG_STATE_HOME"
+fixture "$T/refused" '{"gitHookTrigger": true}'
+chk "$(commit "$T/refused")" "0" "a refused enqueue exits 0"
+chk "$(grep -c '^bots:' "$T/last-stderr")" "1" "a refused enqueue prints exactly one bots: line on stderr"
+chk "$(grep -c 'SYSTEM_BOTS_ENQUEUE_DISABLED=1' "$T/last-stderr")" "1" "the refused enqueue line names the off switch"
 export XDG_STATE_HOME="$T/state"
 
 # ── 10. no row started a bot ──

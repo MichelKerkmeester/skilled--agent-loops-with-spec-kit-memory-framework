@@ -42,7 +42,7 @@ layout/
 | File | Key items |
 |---|---|
 | `mod.rs` | `chat`, `frame`, `overlay`, `palette`, `pane` |
-| `frame.rs` | `TOO_SMALL`, `Bands`, `BodySplit`, `bands`, `split_body`, `body_rect` |
+| `frame.rs` | `Bands`, `BodySplit`, `bands`, `split_body`, `body_rect` |
 | `pane.rs` | `PaneKind`, `Geometry`, `geometry`, `rhythm` |
 | `overlay.rs` | `Ink`, `Run`, `ContentLine`, `Content`, `ListLayout`, `rule_rows`, `dock`, `split`, `content`, `ask_shown`, `status_text`, `grant_confirm_text`, `answer_value`, `view_size`, `layout` |
 | `palette.rs` | `Menu`, `HelpRow`, `Help`, `HealthPage`, `menu`, `help`, `health`, `health_page_rows`, `themes`, `panels_main`, `above_input`, `chat_input_drawn`, `menu_entry_at`, `theme_row_at`, `pane`, `help_rows`, `palette_window`, `window_start`, `confirm_text`, `confirm_view`, `palette_confirm_shown` |
@@ -60,7 +60,7 @@ layout/
 | `body` | Every row between the strip and the status bar, `area.height - CHROME_ROWS` rows tall, and `CHROME_ROWS` is 2. |
 | `footer` | The last row, the status bar. |
 
-Every offset goes through saturating arithmetic, so a smaller frame yields empty rectangles and never an underflow. `body_rect(state)` builds a rectangle from the state's size, takes the body band from `bands` and splits it with `split_body`, so the reducer and the frame never disagree about where the pane sits or how wide a line in it is. `TOO_SMALL` is the one line the shell draws when the terminal is below the floor, and its `·` stays inside the sentence because the frame tests compare the drawn row against this text.
+Every offset goes through saturating arithmetic, so a smaller frame yields empty rectangles and never an underflow. `body_rect(state)` builds a rectangle from the state's size, takes the body band from `bands` and splits it with `split_body`, so the reducer and the frame never disagree about where the pane sits or how wide a line in it is. `components::too_small` owns the one line the shell draws when the terminal is below the floor.
 
 `split_body(body, column)` returns a `BodySplit` with the bots column's pane and the region the main panes draw into, rules included. `column` is the column's width, 0 for none. The body keeps `BODY_MARGIN` (1) page column at each side. With no column the main region is the body less those margins. Beside it the column's pane takes `column` columns, its rule included, and the main region starts `PANE_GAP` (1) blank column after it. `State::column_width` gives `SIDEBAR_WIDTH` (30) from `SIDEBAR_FROM` (132) columns up, `COMPACT_COLUMN_WIDTH` (6) from `COMPACT_COLUMN_FROM` (107) to 131, and 0 below, while a status read names a bot. The compact pane's text sits in `pane::compact_inset`, one column in from each side. Inside a region `pane::geometry` draws a rule around each pane from `RULED_FROM_ROWS` (3) rows and splits a list from its detail pane once the region is `DETAIL_FROM` (98) columns wide.
 

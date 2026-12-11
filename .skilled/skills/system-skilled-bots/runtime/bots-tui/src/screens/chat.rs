@@ -968,6 +968,7 @@ mod tests {
             source: crate::state::Source::ChatSend,
             text: "Not sent: the bots listener is not running".to_string(),
         });
+        state.chat_view.notice_target = Some((hello(), None));
         let look = look();
         let body = pane(&state, &look, area);
         let notice = body

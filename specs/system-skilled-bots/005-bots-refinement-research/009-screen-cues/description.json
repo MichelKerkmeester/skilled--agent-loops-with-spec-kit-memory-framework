@@ -1,0 +1,18 @@
+{
+  "specFolder": "system-skilled-bots/005-bots-refinement-research/009-screen-cues",
+  "description": "Phase 9: screen-cues",
+  "keywords": [
+    "phase",
+    "screen-cues"
+  ],
+  "lastUpdated": "2026-12-10T10:54:01.908Z",
+  "specId": "009",
+  "folderSlug": "screen-cues",
+  "parentChain": [
+    "system-skilled-bots",
+    "005-bots-refinement-research"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

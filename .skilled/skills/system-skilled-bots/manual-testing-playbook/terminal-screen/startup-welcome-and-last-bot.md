@@ -1,7 +1,7 @@
 ---
 title: "BOT-060 -- The welcome block, the first run page and the bot last chatted with"
 description: "This scenario proves that a repository with no bot greets the Chat tab with `No bots in this repository yet.` and a list tab with the first run check page titled `Your AI teammate`, that a first visit with two enabled bots chooses one silently and keeps the picker closed, and that after a chat with the other bot the screen opens on the bot last chatted with."
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # BOT-060 -- The welcome block, the first run page and the bot last chatted with
@@ -13,6 +13,8 @@ This document is the execution contract for `BOT-060`. It names the verbs, the r
 ## 1. OVERVIEW
 
 The operator builds the release binary and makes a throwaway world whose checkout holds a config and no bot. The first visit opens the Chat tab on the welcome block for a repository with no bot, and `Alt+1` shows the first run check page the list tabs draw instead of rows. The operator leaves the screen, adds two bots of one shape, commits them and enables both, and opens the screen again: one bot is chosen without the picker opening, the first of the two sorted ids. The operator opens the picker, moves the mark to the second bot, chooses it and sends `hi`; the stub executor answers `stub done`. The third visit opens Chat on the bot last chatted with, with the conversation drawn and the picker closed. The operator then reads the conversation from the CLI.
+
+A separate visit uses `--skilled-tree /nonexistent-tree`. Its failed status read must appear on Activity, Inbox and Routines, and Chat must show the error instead of its no-bot welcome.
 
 ### Why This Matters
 
@@ -29,6 +31,7 @@ The empty state is the first screen a new operator sees, so a wrong greeting is 
 - Expected signals: the Chat welcome reads `No bots in this repository yet.` and `Create one with /bots:create.`; the Activity pane draws the page's title `Your AI teammate`, the sentence `No bot in this repository yet.`, the check lines `bots CLI answered the status read`, `status index built` and `bot none installed`, and the setup line `bots setup sets up this repository and its first bot.`; the second visit names `pb-chat · 2 bots ready` with the picker closed; the picker marks `pb-chat` then `pb-two` under the pane title `choose a bot`; the reply `stub done` lands and the third visit reads the pane title `pb-two · 2 messages` with the conversation drawn and no picker.
 - Desired user-visible outcome: the operator sees an empty state that says what is missing and what closes it, and comes back to the conversation they left, on the bot they last talked to.
 - Pass/fail: PASS if the welcome names the no-bot lines on the first visit, the first run page draws its title, checks and setup line, the second visit chooses one bot silently, the picker moves the mark from `pb-chat` to `pb-two`, the reply lands, and the third visit opens on `pb-two`. FAIL if the welcome greets a bot that does not exist, the page drops its title or its setup line, the picker opens uninvited, the chosen bot is not the last one chatted with, or the conversation is missing on the third visit.
+- Additional pass rule: PASS if the failed status error appears on Activity, Inbox, Routines and Chat, the three data panes do not stay on `Loading`, and Chat does not say `No bots in this repository yet.`
 
 ---
 
@@ -44,7 +47,7 @@ The empty state is the first screen a new operator sees, so a wrong greeting is 
 
 ### Commands
 
-Run from the repository root in a POSIX shell. One block, eight turns; each `pui` line opens the live screen and holds the turns its comment names.
+Run from the repository root in a POSIX shell. One block, nine checks; each `pui` line opens the live screen and holds the turns its comment names.
 
 ```bash
 # 1. Build the binary once, then a throwaway world with a config and no bot.
@@ -62,6 +65,14 @@ printf '{"identity": "local/bots-playbook", "stateRoot": "%s", "skilledTree": "%
 penv() { env HOME="$W/acct" SKILLED_BOTS_STATE_ROOT="$W/state" PATH="$W/bin:$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" "$@"; }
 pbots() { penv "$NODE" "$BOTS_CLI" "$@" --repo "$W/checkout"; }
 pui() { penv TERM="${TERM:-xterm-256color}" "$UI" --repo "$W/checkout" --skilled-tree "$REPO_ROOT" "$@"; }
+pui_missing_tree() { penv TERM="${TERM:-xterm-256color}" "$UI" --repo "$W/checkout" --skilled-tree /nonexistent-tree "$@"; }
+# 2. Capture the first line of the failed status read, then open the UI with that missing tree.
+STATUS_ERROR="$(penv "$NODE" /nonexistent-tree/.skilled/bin/bots.cjs status --json --repo "$W/checkout" 2>&1)"; STATUS_EXIT=$?
+STATUS_LINE="$(printf '%s\n' "$STATUS_ERROR" | sed -n '1p' | sed 's/^bots: //')"
+ERROR_LINE="bots: status --json exited $STATUS_EXIT: $STATUS_LINE"
+printf 'expected status error: %s\n' "$ERROR_LINE"
+pui_missing_tree; echo "failed-read ui exit=$?"
+# On that screen, inspect Chat first, then press Alt+1, Alt+2 and Alt+3 for the read panes. Press Ctrl+D twice to leave.
 # 2. Turn 1: open the screen on the repository with no bot. The Chat tab holds the welcome block.
 #    Read it, then press Alt+1 for turn 2, and press Ctrl+D twice to leave.
 pui
@@ -83,8 +94,13 @@ pui
 # 6. Turn 8: read the conversation the screen wrote.
 pbots chat pb-two --transcript --json; echo "exit=$?"
 # Last. Remove the throwaway world.
-rm -rf "$W" && unset -f penv pbots pui
+rm -rf "$W" && unset -f penv pbots pui pui_missing_tree
 ```
+
+### Turn 0 -- a failed status read reaches each pane
+
+- Command: `bots-ui --repo "$W/checkout" --skilled-tree /nonexistent-tree`.
+- Expected: the Chat tab shows the status error line printed above as `expected status error`, not `No bots in this repository yet.`. After `Alt+1`, `Alt+2` and `Alt+3`, Activity, Inbox and Routines each show `No rows yet. The last read failed.` followed by the same `ERROR_LINE`; none remains on `Loading`. `Ctrl+D` twice leaves and the UI command exits 0.
 
 ### Turn 1 -- the welcome block with no bot
 
@@ -123,6 +139,7 @@ rm -rf "$W" && unset -f penv pbots pui
 
 ### Expected
 
+- The failed-tree UI prints `failed-read ui exit=0`, shows the same status error on all four tabs, and never shows `Loading` in Activity, Inbox or Routines or `No bots in this repository yet.` in Chat.
 - `No bots in this repository yet.` and `Create one with /bots:create.` on the first visit's Chat welcome, with no `type + Enter` line.
 - The first run page on `Alt+1`: `Your AI teammate`, `No bot in this repository yet.`, the three check lines with `bot none installed` drawn scheduled, the nested `/bots:create to write the first one`, and the setup line.
 - `exit=0` from both enables on turn 3.
@@ -134,12 +151,15 @@ rm -rf "$W" && unset -f penv pbots pui
 
 ### Evidence
 
+The failed-read expected error line, all four error panes and the failed-tree UI exit, then the normal screen visits, the enable lines and exits, the last visit's pane title and transcript, and the JSON transcript read with its exit.
+
 The three screen visits with their turns read off the screen, both enable lines with their exits, the third visit's pane title and transcript, and the JSON transcript read with its exit. Every quoted line is checked in `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/welcome.rs` and `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/first_run.rs` and in the files the anchors table names.
 
 ### Pass / Fail
 
 - **Pass**: the welcome names the no-bot lines, the first run page draws its title, checks and setup line, the second visit chooses `pb-chat` silently, the picker moves the mark to `pb-two` and chooses it, the reply lands, and the third visit opens on `pb-two` with the conversation drawn.
 - **Fail**: the welcome greets a bot that does not exist, the page drops its title or its setup line, the picker opens uninvited on the second or third visit, the chosen bot on the third visit is not the one the send recorded, or the conversation read holds no turns.
+- **Failed-read pass**: Activity, Inbox, Routines and Chat all show the status error, the three data panes do not stay on `Loading`, and Chat does not claim that no bots exist.
 - **Skip**: only when no interactive terminal is available to run the live screen, when `cargo` is missing, or when the release binary fails to build, naming the missing piece as the blocker.
 
 ### Failure Triage
@@ -169,6 +189,9 @@ The three screen visits with their turns read off the screen, both enable lines 
 | File | Role |
 |---|---|
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/welcome.rs` | The welcome block's forms, its key lines and the folded line |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/mod.rs` | Copies the initial status error to Activity, Inbox and Routines |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/error_body.rs` | Draws the failed-read text and first error line |
+| `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/parse.rs` | Composes the status failure line from the command exit and stderr |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/first_run.rs` | The first run page's title, checks, nested command and setup line |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/chat.rs` | The start-up choice and the send |
 | `.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/chat.rs` | The picker |

@@ -1,0 +1,65 @@
+# Iteration 1: Frontier node F-1-002 — verb ownership and command-asset agreement
+
+## Focus
+
+Frontier node F-1-002 at depth 1, scope `.skilled/bin/bots.cjs`, `.skilled/skills/system-skilled-bots/mode-registry.json`, `.skilled/commands/bots/`. The question: does every bots CLI verb have one owning mode, command path and tool grant, and do the auto and confirm command assets agree with the CLI and with each other? Covers plan Q1, Q16 and Q17.
+
+The iteration read the CLI usage block and verb table, `main`'s early exits, the four command routers, all eight auto/confirm YAMLs, the four presentation files, `mode-registry.json` and `hub-router.json`, and the run-queue/answer and workflow sections of the execution reference and the USER-GUIDE.
+
+## Findings
+
+1. **The CLI has 25 verbs and only 17 have a command path; five operator verbs have no owning command, no hub vocabulary and no mode.** The verb table lists run, disable, enable, pause, resume, inbox, enqueue, drain, answer, grants, chat, remember, channel, intake, secret, skill, schedule, status, activity, stop, routines, runs, workflow, ui, setup [SOURCE: .skilled/bin/bots.cjs:275-301]. `/bots:run` owns run, enqueue, drain, answer, chat, channel, remember and skill [SOURCE: .skilled/commands/bots/run.md:13]; `/bots:schedule` owns schedule, enable, disable, pause and resume [SOURCE: .skilled/commands/bots/assets/bots-schedule-auto.yaml:31-42]; `/bots:status` owns status, inbox, activity and routines [SOURCE: .skilled/commands/bots/status.md:19-21]. That leaves grants, intake, secret, stop, runs, workflow, ui and setup without a command. `ui` and `setup` are intentional: the status route names `bots ui` and never runs it [SOURCE: .skilled/commands/bots/status.md:21], and ARCHITECTURE decision 13 says setup adds no mode and no slash command [SOURCE: .skilled/skills/system-skilled-bots/ARCHITECTURE.md:892]. `intake` is a job payload started by `schedule install intake:<provider>`, not an operator verb [SOURCE: .skilled/bin/bots.cjs:44-52]. That leaves five operator verbs with no route: `grants` [SOURCE: .skilled/bin/bots.cjs:83-85], `secret` [SOURCE: .skilled/bin/bots.cjs:157-162], `stop` [SOURCE: .skilled/bin/bots.cjs:173], `runs` [SOURCE: .skilled/bin/bots.cjs:178-181] and `workflow` [SOURCE: .skilled/bin/bots.cjs:184-187]. The failure: a request such as "revoke the send grant on digest" scores no hub mode, because neither the registry aliases [SOURCE: .skilled/skills/system-skilled-bots/mode-registry.json:56] nor the hub vocabulary [SOURCE: .skilled/skills/system-skilled-bots/hub-router.json:58-75] names grants, secret, stop, runs or workflow; the hub then defers, and every command that could be chosen refuses the verb because its own list is shorter. The command layer also forbids running the CLI by hand [SOURCE: .skilled/commands/bots/run.md:23], so the operator has no sanctioned route at all. Why the current design is not enough: decision 11 froze four modes with one command each [SOURCE: .skilled/skills/system-skilled-bots/ARCHITECTURE.md:890], but nothing compares the CLI's verb table with the commands' verb lists, so a verb can ship with no owner and no test fails. Smallest change: extend `/bots:run`'s declared verb set with `grants list|revoke`, `stop` and `workflow approve`, one step per verb in both run YAMLs, and their keywords in the two alias lists; record `secret`, `runs`, `setup` and `ui` as CLI/screen-only in the architecture table. No CLI change, no new mode, no new command. History check: not in the 001 or 003 decision records and not fixed by the 004 cycles; cycle 03 touched only the command claims and the Bash grant (ADR-005), and cycle 05's "secret verb" item was test coverage [SOURCE: specs/system-skilled-bots/004-continuous-improvement/decision-record.md:410-470].
+
+2. **`/bots:run answer` cannot carry `--scope always --expires`, so the documented standing-grant path records `once` instead.** The run route declares only `item_id` and `answer_text` as answer inputs [SOURCE: .skilled/commands/bots/assets/bots-run-auto.yaml:33-34] and its step runs `answer {item_id} '{answer_text}'` with no scope flag [SOURCE: .skilled/commands/bots/assets/bots-run-auto.yaml:53]; the confirm twin is identical apart from its checkpoint [SOURCE: .skilled/commands/bots/assets/bots-run-confirm.yaml:64]. The presentation contract repeats the same two fields [SOURCE: .skilled/commands/bots/assets/bots-run-presentation.txt:17-18], and no run asset mentions scope or expires at all. Yet the execution reference documents `bots answer <item-id> <text> --scope once|deny` and `--scope always --expires <hours>` as the answer path [SOURCE: .skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md:47-48], and the USER-GUIDE presents a standing grant as an operator task [SOURCE: .skilled/skills/system-skilled-bots/USER-GUIDE.md:697-717]. The concrete failure: an operator asking `/bots:run` to answer with a standing grant gets the item answered with the CLI default `once`, so the same bot asks again at the next same-kind action — the opposite of the requested outcome — and nothing in the route says the scope was dropped. Why the current design is not enough: the input table is a hand-maintained copy of the CLI grammar, and no check compares it with `VERB_SPECS`; ADR-005 fixed quoting and doc claims, not the input set [SOURCE: specs/system-skilled-bots/004-continuous-improvement/decision-record.md:443-449]. Smallest change: add `scope` and `expires` inputs and append `--scope {scope}` and `--expires {expires}` only when given, in both run YAMLs and the presentation resolution table. No CLI change. History check: the 004 records hold the grant expiry rule (ARCHITECTURE decision 15) but never the command's ability to pass the flag; not ranked in earlier research.
+
+3. **A standing grant cannot be inspected or revoked through any command, and `bots grants list` is refused even inside a bot run.** `grants list --json` and `grants revoke <grant-id>` are built CLI verbs with documented output [SOURCE: .skilled/bin/bots.cjs:83-85] and the guide presents listing and revoking as the way a grant ends early [SOURCE: .skilled/skills/system-skilled-bots/USER-GUIDE.md:826-842]. The execution command's verb set stops at `skill propose` [SOURCE: .skilled/commands/bots/run.md:13], the status command's allowlist is the four read verbs and never grants [SOURCE: .skilled/skills/system-skilled-bots/mode-registry.json:90], and the hub vocabulary has no grants keyword [SOURCE: .skilled/skills/system-skilled-bots/hub-router.json:58-75]. The concrete failure: after a grant is created by an answer, "what grants are live" and "revoke digest.send" have no `/bots:` route; the hub defers and the only path is the shell, which the command contract forbids for the command layer. Why the current design is not enough: decision 15 gives every grant an expiry and the answer path writes it [SOURCE: .skilled/skills/system-skilled-bots/ARCHITECTURE.md:894], so the store is real and observable, but the read/revoke surface was never added to a command. Smallest change: the same `grants list|revoke` step named in finding 1, plus the `bot grants` and `revoke grant` keywords. History check: cycle 03 (ADR-005) reviewed the command claims and did not add routes; cycle 05 fixed the secret name grammar and `remember --list` flags, not this.
+
+4. **`bots workflow approve` has no command route, so a chain stopped by a workflow edit can only be resumed from the shell, and the stop prints nothing.** Approving a workflow records the file's sha256 and the drain follows the chain only while the hash matches; an edit after approval "stops the chain at that point and prints nothing", and the documented remedy is to run `bots workflow approve` again [SOURCE: .skilled/skills/system-skilled-bots/USER-GUIDE.md:1941]. The verb exists in the CLI [SOURCE: .skilled/bin/bots.cjs:187], but the execution command's verb set excludes it [SOURCE: .skilled/commands/bots/run.md:13] and the hub vocabulary has no workflow keyword [SOURCE: .skilled/skills/system-skilled-bots/hub-router.json:58-75]. The concrete failure: a chain that stops after a workflow edit has no visible cause and no command remedy; the operator must know the shell verb from the guide. Why the current design is not enough: `workflow check` deliberately does not report approval drift because it never reads the approval [SOURCE: .skilled/skills/system-skilled-bots/USER-GUIDE.md:1941], so neither the checker nor a command surfaces the stall. Smallest change: add `workflow approve <workflow-id>` to the run verb set and one step, with the `approve workflow` keyword. The silent-stall notice itself belongs to the runtime's chain path and is recorded as an observation, not folded into this change. History check: the 004 cycle 01 rejected "workflow check filter" as documented design, not this.
+
+## Ruled Out
+
+- A fifth `/bots:*` command for the unowned verbs. Decision 11 freezes four modes with one command each [SOURCE: .skilled/skills/system-skilled-bots/ARCHITECTURE.md:890], and the gap is a mapping omission, not a new workflow.
+- Narrowing the frontmatter `Bash` grant. ADR-005 held that question for the operator and showed the runtimes read the grammar differently [SOURCE: specs/system-skilled-bots/004-continuous-improvement/decision-record.md:443-460]; the registry allowlist is the declared surface and is enough for this finding.
+- Treating `bots setup` and `bots ui` as gaps. Decision 13 keeps setup commandless and the status route names the screen deliberately [SOURCE: .skilled/skills/system-skilled-bots/ARCHITECTURE.md:892] [SOURCE: .skilled/commands/bots/status.md:21].
+
+## Dead Ends
+
+- Comparing auto and confirm assets step by step for a divergence found none: after normalizing the execution mode, each pair differs only by its checkpoint block and the CANCELLED output line. The flag check against `parseArgs` found every flag used by the four workflows is accepted for its verb (`--as`, `--source`, `--key`, `--message`, `--full-access`, `--port`, `--team`, `--repo`, `--json`, `--all`, `--explain`) [SOURCE: .skilled/bin/bots.cjs:622-760]. Q16's asset-parity half is clean; the failure is the missing grammar, not a divergence between the two files.
+
+## Edge Cases
+
+- Ambiguous input: none. The node's scope named the three surfaces read.
+- Contradictory evidence: none between sources; the CLI and the docs agree on what exists, and only the command layer omits it.
+- Missing dependencies: none.
+- Partial success: none; every cited file was opened at HEAD.
+
+## Sources Consulted
+
+- `.skilled/bin/bots.cjs` (usage block lines 33-214, `VERB_SPECS` lines 275-301, `parseArgs` lines 622-760, `main` lines 3871-4020)
+- `.skilled/skills/system-skilled-bots/mode-registry.json`
+- `.skilled/skills/system-skilled-bots/hub-router.json`
+- `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` (lines 82, 409-412, 874-892)
+- `.skilled/commands/bots/run.md`, `schedule.md`, `status.md`, `create.md`
+- `.skilled/commands/bots/assets/bots-run-auto.yaml`, `bots-run-confirm.yaml`, `bots-run-presentation.txt`
+- `.skilled/commands/bots/assets/bots-schedule-auto.yaml`, `bots-schedule-confirm.yaml`, `bots-status-auto.yaml`, `bots-status-confirm.yaml`
+- `.skilled/commands/doctor/bots.md`
+- `.skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md`
+- `.skilled/skills/system-skilled-bots/USER-GUIDE.md` (lines 630, 697-717, 826-842, 1006-1018, 1871-1947)
+- `specs/system-skilled-bots/004-continuous-improvement/decision-record.md` (ADR-005, lines 410-470)
+- `specs/system-skilled-bots/005-bots-refinement-research/scratch/research-plan.md`
+
+## Assessment
+
+- New information ratio: 1.0
+- Questions addressed: F-1-002 (both halves: ownership map and auto/confirm agreement)
+- Questions answered: F-1-002
+
+## Reflection
+
+- What worked and why: enumerating `VERB_SPECS` first and then subtracting each command's declared verb set turned a vague "docs feel incomplete" into a countable map; opening the four command routers and the eight YAMLs confirmed the subtraction at both the router and the step level, so the finding rests on two independent surfaces rather than one grep.
+- What did not work and why: a word-level grep over `.skilled/commands/bots/` for verb names produced false positives because `run`, `status` and `stop` appear in prose; the map had to be built from the declared verb lists and command steps, not from word presence.
+- What I would do differently: read the run YAML input table before the presentation file next time; the input table is the operative contract and the presentation repeats it, so the operative file answers the grammar question first.
+
+## Recommended Next Focus
+
+Frontier node F-1-005 (doc facts across USER-GUIDE, ARCHITECTURE, mode references, the feature catalog and the playbook) is the next open depth-1 node. Two depth-2 children were proposed under F-1-002: the declared allowlist versus the command that runs another mode's verb, and the create → check → first-run path (Q17).

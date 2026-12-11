@@ -1,0 +1,921 @@
+{
+  "sessionId": "fanout-a-runtime-luna-1796852386393-t3stxt",
+  "parentSessionId": null,
+  "lineageMode": "new",
+  "generation": 1,
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "maxIterationsReached",
+    "totalIterations": 12,
+    "answeredCount": 4,
+    "totalQuestions": 6,
+    "timestamp": "2026-12-09T23:06:12.172Z"
+  },
+  "keyQuestions": [
+    {
+      "id": "question-1-where-can-state-file-rewrites-queue-moves-runner-exit-paths-or-unbounded-stores-",
+      "inboxId": "F-1-001",
+      "text": "Where can state-file rewrites, queue moves, runner exit paths or unbounded stores lose, repeat or hide work? Covers plan Q2, Q3, Q6, Q9 and Q10.",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 12,
+      "frontierStatus": "exhausted",
+      "resolved": true
+    },
+    {
+      "id": "question-2-which-triggers-launchd-and-systemd-backends-event-intake-for-clickup-github-and-",
+      "inboxId": "F-1-004",
+      "text": "Which triggers (launchd and systemd backends, event intake for ClickUp, GitHub and Linear, routines, the post-commit hook) can stop or differ silently with no operator-visible notice? Covers plan Q7, Q8 and Q18.",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 12,
+      "frontierStatus": "exhausted",
+      "resolved": true
+    },
+    {
+      "id": "question-3-can-two-unattended-launchd-or-systemd-launches-for-one-bot-race-the-slot-snapsho",
+      "inboxId": "F-2-005",
+      "text": "Can two unattended launchd or systemd launches for one bot race the slot snapshot write before the per-bot lease is acquired?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 1,
+      "promotedQuestionId": null,
+      "addedAtIteration": 1,
+      "resolvedAtIteration": null,
+      "resolved": false
+    },
+    {
+      "id": "question-4-can-a-failed-post-commit-enqueue-for-a-commit-sha-be-retried-safely-without-crea",
+      "inboxId": "F-2-006",
+      "text": "Can a failed post-commit enqueue for a commit SHA be retried safely without creating duplicate requests?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 2,
+      "promotedQuestionId": null,
+      "addedAtIteration": 2,
+      "resolvedAtIteration": 8,
+      "frontierStatus": "answered",
+      "resolved": true
+    },
+    {
+      "id": "question-5-for-needs-you-notices-which-queued-uncertain-or-failed-channel-send-states-remai",
+      "inboxId": "F-2-007",
+      "text": "For needs-you notices, which queued, uncertain, or failed channel-send states remain visible to the operator?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 4,
+      "promotedQuestionId": null,
+      "addedAtIteration": 4,
+      "resolvedAtIteration": 9,
+      "frontierStatus": "answered",
+      "resolved": true
+    },
+    {
+      "id": "question-6-what-operator-supported-recovery-or-deletion-path-exists-for-quarantined-request",
+      "inboxId": "F-2-008",
+      "text": "What operator-supported recovery or deletion path exists for quarantined requests, and which records can be pruned without losing actionable work?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 5,
+      "promotedQuestionId": null,
+      "addedAtIteration": 5,
+      "resolvedAtIteration": null,
+      "resolved": false
+    }
+  ],
+  "openQuestions": [
+    {
+      "id": "question-3-can-two-unattended-launchd-or-systemd-launches-for-one-bot-race-the-slot-snapsho",
+      "inboxId": "F-2-005",
+      "text": "Can two unattended launchd or systemd launches for one bot race the slot snapshot write before the per-bot lease is acquired?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 1,
+      "promotedQuestionId": null,
+      "addedAtIteration": 1,
+      "resolvedAtIteration": null
+    },
+    {
+      "id": "question-6-what-operator-supported-recovery-or-deletion-path-exists-for-quarantined-request",
+      "inboxId": "F-2-008",
+      "text": "What operator-supported recovery or deletion path exists for quarantined requests, and which records can be pruned without losing actionable work?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 5,
+      "promotedQuestionId": null,
+      "addedAtIteration": 5,
+      "resolvedAtIteration": null
+    }
+  ],
+  "resolvedQuestions": [
+    {
+      "id": "question-1-where-can-state-file-rewrites-queue-moves-runner-exit-paths-or-unbounded-stores-",
+      "inboxId": "F-1-001",
+      "text": "Where can state-file rewrites, queue moves, runner exit paths or unbounded stores lose, repeat or hide work? Covers plan Q2, Q3, Q6, Q9 and Q10.",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 12,
+      "frontierStatus": "exhausted"
+    },
+    {
+      "id": "question-2-which-triggers-launchd-and-systemd-backends-event-intake-for-clickup-github-and-",
+      "inboxId": "F-1-004",
+      "text": "Which triggers (launchd and systemd backends, event intake for ClickUp, GitHub and Linear, routines, the post-commit hook) can stop or differ silently with no operator-visible notice? Covers plan Q7, Q8 and Q18.",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 12,
+      "frontierStatus": "exhausted"
+    },
+    {
+      "id": "question-4-can-a-failed-post-commit-enqueue-for-a-commit-sha-be-retried-safely-without-crea",
+      "inboxId": "F-2-006",
+      "text": "Can a failed post-commit enqueue for a commit SHA be retried safely without creating duplicate requests?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 2,
+      "promotedQuestionId": null,
+      "addedAtIteration": 2,
+      "resolvedAtIteration": 8,
+      "frontierStatus": "answered"
+    },
+    {
+      "id": "question-5-for-needs-you-notices-which-queued-uncertain-or-failed-channel-send-states-remai",
+      "inboxId": "F-2-007",
+      "text": "For needs-you notices, which queued, uncertain, or failed channel-send states remain visible to the operator?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 4,
+      "promotedQuestionId": null,
+      "addedAtIteration": 4,
+      "resolvedAtIteration": 9,
+      "frontierStatus": "answered"
+    }
+  ],
+  "carriedForwardOpenQuestions": [
+    {
+      "text": "Which queue and chain failure windows remain after cycle 06?",
+      "addedAtIteration": 1,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "Which stores lack a bounded retention path?",
+      "addedAtIteration": 1,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "Which run-record, routine and registered-root writers can overlap without an operator?",
+      "addedAtIteration": 1,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "Can two unattended scheduler launches for one bot reach slot accounting before either holds the per-bot lease?",
+      "addedAtIteration": 1,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "Does a failed post-commit enqueue have a safe, idempotent retry path for the same commit?",
+      "addedAtIteration": 2,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "Where do event intake and launchd/systemd failures appear in status or operator channels?",
+      "addedAtIteration": 2,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "Does an open needs-you item that suppresses scheduled slots expose the reason to the operator?",
+      "addedAtIteration": 2,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "Does a same-identity drain from a checkout with a different bot definition produce an operator-visible wrong run?",
+      "addedAtIteration": 3,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "Which runner exit or refusal paths leave no useful status record?",
+      "addedAtIteration": 3,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "Which state stores lack a bounded retention path?",
+      "addedAtIteration": 3,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "Where do event-intake and scheduler backend failures appear in status or operator channels?",
+      "addedAtIteration": 4,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "Does each configured delivery surface make a needs-you item visible when its send is queued, uncertain, or fails?",
+      "addedAtIteration": 4,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "What operator-facing record explains the runner's other refusal and exit paths?",
+      "addedAtIteration": 4,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "Which other stores named in Q6, including conversations, memory, activity, channel queues and agent logs, lack a bound and prune caller?",
+      "addedAtIteration": 5,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "Is there a supported operator recovery or removal path for a quarantined request before any retention policy is chosen?",
+      "addedAtIteration": 5,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "Does each configured delivery surface make a needs-you notice visible when its send is queued, uncertain or failed?",
+      "addedAtIteration": 6,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "Where do scheduler backend failures appear in `bots status` or another operator-facing surface?",
+      "addedAtIteration": 6,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "Which launchd and systemd scheduler differences can cause a missed or repeated run under the documented calendar, restart, hold and read-back behaviors?",
+      "addedAtIteration": 6,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "Can repository tests or documentation establish same-job scheduler overlap without relying on external platform assumptions?",
+      "addedAtIteration": 7,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "Which documented systemd calendar, restart, disabled-hold and catch-up behaviors intentionally differ from launchd?",
+      "addedAtIteration": 7,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "Does launchd or systemd read-back expose a failed or repeated scheduled service invocation in `bots status`?",
+      "addedAtIteration": 7,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "Does the scheduler status surface expose failed or repeated scheduled jobs?",
+      "addedAtIteration": 8,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "Does the Rust terminal screen or chat flow expose delivery outcomes for the specific needs-you item it displays?",
+      "addedAtIteration": 9,
+      "source": "iteration-markdown"
+    },
+    {
+      "text": "How do the documented systemd calendar, restart, disabled-hold and catch-up behaviors differ from launchd?",
+      "addedAtIteration": 9,
+      "source": "iteration-markdown"
+    }
+  ],
+  "uncoveredQuestions": [
+    "Can two unattended launchd or systemd launches for one bot race the slot snapshot write before the per-bot lease is acquired?",
+    "What operator-supported recovery or deletion path exists for quarantined requests, and which records can be pruned without losing actionable work?"
+  ],
+  "keyFindings": [
+    {
+      "id": "finding-1-1-observation-no-recommendation-routine-state-run-records-and-slot-snapshots-use-t",
+      "text": "**Observation, no recommendation:** Routine state, run records and slot snapshots use temp-file replacement, which avoids exposing a partially written JSON file. The read-modify-write helpers still have no shared lock. The 004 decision record held a routine-state lock because it had not shown unattended overlap. This pass found one new boundary to verify: runner.ts records a scheduled slot before acquiring its per-bot lease. Two overlapping scheduled launches could therefore race the slot snapshot, but scheduler overlap is not established by this pass. The five-part bar is not met for a lock recommendation. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:172] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:214] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:231] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1278] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1394] [INFERENCE: scheduled slot snapshot is written before per-bot lease acquisition] [SOURCE: specs/system-skilled-bots/004-continuous-improvement/decision-record.md:714] [SOURCE: specs/system-skilled-bots/004-continuous-improvement/cycles.md:25]",
+      "addedAtIteration": 1,
+      "sources": [
+        "specs/system-skilled-bots/005-bots-refinement-research/scratch/research-plan.md",
+        "specs/system-skilled-bots/004-continuous-improvement/cycles.md",
+        "specs/system-skilled-bots/004-continuous-improvement/implementation-summary.md",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md",
+        "specs/system-skilled-bots/004-continuous-improvement/002-reference-repo-review/research/research.md",
+        "specs/system-skilled-bots/001-headless-bots-first-build/decision-record.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/decision-record.md",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:172",
+        ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:574",
+        ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:215",
+        ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:271",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1278",
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1394"
+      ]
+    },
+    {
+      "id": "finding-2-1-recommendation-p2-a-concrete-failure-is-that-an-opted-in-commit-can-produce-no-q",
+      "text": "**Recommendation (P2):** A concrete failure is that an opted-in commit can produce no queued bot request when enqueue fails, while the hook redirects both CLI streams to /dev/null and ends the leg with `|| true` [SOURCE: .skilled/scripts/git-hooks/post-commit:151-155]; the queue can return `enqueue-write-failed` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:199-210], and the manual playbook's zero-inbox triage requires an operator to inspect the hook after the fact [SOURCE: .skilled/skills/system-skilled-bots/manual-testing-playbook/request-queue/commit-enqueues-request.md:104-108]. The current non-blocking commit contract is not enough because it also hides a missed trigger. Smallest change: capture the enqueue exit status and print a concise stderr warning while preserving post-commit's successful exit. Decision check: 004 cycle 04 lists a commit-trigger check among held items [SOURCE: specs/system-skilled-bots/004-continuous-improvement/cycles.md:23], and ADR-008 changes queue refusal into `enqueue-write-failed` while retaining the at-most-once design [SOURCE: specs/system-skilled-bots/004-continuous-improvement/decision-record.md:714]. This recommendation adds a warning while preserving post-commit's successful exit.",
+      "addedAtIteration": 2,
+      "sources": [
+        ".skilled/scripts/git-hooks/post-commit:120-155",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:199-210",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:429-436,480-545",
+        ".skilled/skills/system-skilled-bots/runtime/tests/post-commit-leg.test.sh:87-163",
+        ".skilled/skills/system-skilled-bots/manual-testing-playbook/request-queue/commit-enqueues-request.md:98-108",
+        ".skilled/skills/system-skilled-bots/ARCHITECTURE.md:98",
+        "specs/system-skilled-bots/004-continuous-improvement/cycles.md:23",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:701-714",
+        "specs/system-skilled-bots/005-bots-refinement-research/scratch/research-plan.md:150-152"
+      ]
+    },
+    {
+      "id": "finding-2-2-routine-fatigue-has-a-local-notice-path-evaluatefatigue-documents-and-implements",
+      "text": "Routine fatigue has a local notice path: `evaluateFatigue` documents and implements the needs-you item before recording fatigue and disabling the bot [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:480-487] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:509-545], and the architecture maps `bots inbox` to listing needs-you items [SOURCE: .skilled/skills/system-skilled-bots/ARCHITECTURE.md:98]. This means the fatigue stop is not wholly invisible in the local operator surface; whether that item reaches a configured channel was not checked.",
+      "addedAtIteration": 2,
+      "sources": [
+        ".skilled/scripts/git-hooks/post-commit:120-155",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:199-210",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts:429-436,480-545",
+        ".skilled/skills/system-skilled-bots/runtime/tests/post-commit-leg.test.sh:87-163",
+        ".skilled/skills/system-skilled-bots/manual-testing-playbook/request-queue/commit-enqueues-request.md:98-108",
+        ".skilled/skills/system-skilled-bots/ARCHITECTURE.md:98",
+        "specs/system-skilled-bots/004-continuous-improvement/cycles.md:23",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:701-714",
+        "specs/system-skilled-bots/005-bots-refinement-research/scratch/research-plan.md:150-152"
+      ]
+    },
+    {
+      "id": "finding-3-2-cross-checkout-drain-ownership-remains-an-unresolved-behavior-not-a-proven-wrong",
+      "text": "Cross-checkout drain ownership remains an unresolved behavior, not a proven wrong outcome: enqueue records the originating checkout path [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:261-270], but a drain resolves its current checkout's context [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-context.ts:116-130] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:587-599] and runs the request using the drain's `input.checkoutRoot` after checking target identity only [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:708-727]. 004 held this question because an identity-wide queue may be intentional for worktrees [SOURCE: specs/system-skilled-bots/004-continuous-improvement/implementation-summary.md:151]; current repo evidence does not establish a harmful result when same-identity checkouts differ.",
+      "addedAtIteration": 3,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:146-164,241-276",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:199-219,239-263",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:587-599,708-727",
+        ".skilled/skills/system-skilled-bots/runtime/lib/run-context.ts:116-130",
+        ".skilled/bin/bots.cjs:441-459,875-897",
+        ".skilled/skills/system-skilled-bots/runtime/tests/resume.vitest.ts:38-65",
+        ".skilled/skills/system-skilled-bots/runtime/tests/workflow.vitest.ts:412-424",
+        "specs/system-skilled-bots/004-continuous-improvement/implementation-summary.md:150-151,185",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:714",
+        "specs/system-skilled-bots/005-bots-refinement-research/scratch/research-plan.md:100-104"
+      ]
+    },
+    {
+      "id": "finding-3-1-the-held-resume-key-collision-remains-reachable-by-code-after-an-open-needs-you-",
+      "text": "The held resume-key collision remains reachable by code: after an open needs-you item for bot `<bot-id>` is answered with `bots answer <item-id> merge`, `bots enqueue <bot-id> --source webhook --key <item-id>` supplies the same raw key, so workflow ID plus key produces the same request ID and seen marker; the second run request is returned as a duplicate instead of queued [INFERENCE: explicit caller keys are returned unchanged by `.skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:146-164,253-270`, and the existing marker returns duplicate at `.skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:211-219`]. The answer path queues a resume for the item [`.skilled/skills/system-skilled-bots/runtime/tests/resume.vitest.ts:38-61`], while the CLI blocks only `--source answer`, leaving another source available [`.skilled/bin/bots.cjs:451-459`]. This is not a new recommendation: 004 records the namespace change as operator question 17 and still lists the collision as a limitation [`specs/system-skilled-bots/004-continuous-improvement/implementation-summary.md:150-151,185`].",
+      "addedAtIteration": 3,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:146-164,241-276",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:199-219,239-263",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:587-599,708-727",
+        ".skilled/skills/system-skilled-bots/runtime/lib/run-context.ts:116-130",
+        ".skilled/bin/bots.cjs:441-459,875-897",
+        ".skilled/skills/system-skilled-bots/runtime/tests/resume.vitest.ts:38-65",
+        ".skilled/skills/system-skilled-bots/runtime/tests/workflow.vitest.ts:412-424",
+        "specs/system-skilled-bots/004-continuous-improvement/implementation-summary.md:150-151,185",
+        "specs/system-skilled-bots/004-continuous-improvement/decision-record.md:714",
+        "specs/system-skilled-bots/005-bots-refinement-research/scratch/research-plan.md:100-104"
+      ]
+    },
+    {
+      "id": "finding-4-1-an-open-needs-you-item-does-not-leave-a-scheduled-hold-wholly-silent-the-runner-",
+      "text": "An open needs-you item does not leave a scheduled hold wholly silent: the runner counts the fired slot as held, records an `awaiting-decision-hold` refusal with a `bots inbox` remedy, then writes a run record [SOURCE: `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1326-1339,516-535`]. `bots status` shows the bot's held item id and `bots activity` renders the refusal reason and detail [SOURCE: `.skilled/skills/system-skilled-bots/runtime/lib/status.ts:406,411-423,979-985`; `.skilled/skills/system-skilled-bots/runtime/lib/activity.ts:159-165,326-338`]. The original run that parks a question creates a notice for its needs-you item on configured delivery targets, while the terminal reads open needs-you items itself [SOURCE: `.skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:54,148-176`]. Channel delivery is conditional on a configured target; the later held slot itself is a refusal that tells nobody, so no separate per-slot alert is sent [SOURCE: `.skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:152-154,171-179`]. No change is recommended because the open item and run history already expose the blocker locally, and repeating notices for each held slot would add noise without new information.",
+      "addedAtIteration": 4,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts:516-535,1278-1339,1372-1385",
+        ".skilled/skills/system-skilled-bots/runtime/lib/status.ts:109-147,406,411-423,979-985",
+        ".skilled/skills/system-skilled-bots/runtime/lib/activity.ts:159-165,255-273,326-338",
+        ".skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:54,148-179",
+        ".skilled/skills/system-skilled-bots/runtime/tests/resume.vitest.ts:130-160",
+        ".skilled/skills/system-skilled-bots/runtime/tests/slot-accounting.vitest.ts:145-194",
+        "specs/system-skilled-bots/005-bots-refinement-research/scratch/research-plan.md:150-152"
+      ]
+    },
+    {
+      "id": "finding-5-1-a-completed-request-remains-as-a-json-record-under-the-identity-s-done-folder-th",
+      "text": "A completed request remains as a JSON record under the identity's `done/` folder: the record includes its prompt, and the drain moves every completed request there. The current retention config bounds index rows, run folders, skipped slots and closed needs-you items, while `planRetention` only plans those index, run-folder and item deletions; conversation clearing rewrites prompts in `done/` but does not prune those files [SOURCE: `.skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:55-68`; `.skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:583-587`; `.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:770-778`; `.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:31-39,94-101`; `.skilled/skills/system-skilled-bots/runtime/lib/status-index.ts:538-548,586-594`; `.skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:958-986`]. A recurring daily workflow therefore adds a persistent request file for each completed request, so this store grows with run count and can increase disk use and the time spent scanning requests when a conversation is cleared [INFERENCE: each successful drain leaves one file in `done/`, and the reviewed retention pass has no deletion for that folder]. Smallest change: add a per-identity completed-request bound to the existing retention config and remove the oldest `done/` records in its existing retention pass.",
+      "addedAtIteration": 5,
+      "sources": [
+        "`specs/system-skilled-bots/005-bots-refinement-research/scratch/research-plan.md:76-80`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:56-65,134-152`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:31-39,94-101`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:55-68,81-85`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:334-378,583-587,681-730`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:770-778`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/status-index.ts:538-548,586-594`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/status.ts:631-636`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:958-986`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:319-328`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts:88-118,127-133`",
+        "`specs/system-skilled-bots/004-continuous-improvement/decision-record.md:701-714`"
+      ]
+    },
+    {
+      "id": "finding-5-2-quarantine-is-also-unbounded-each-quarantine-writes-a-reason-record-and-moves-th",
+      "text": "Quarantine is also unbounded: each quarantine writes a reason record and moves the request payload into the identity's `quarantine/` folder. Status groups quarantine entries by reason and request ID, while conversation clearing only rewrites their prompts; neither path prunes them [SOURCE: `.skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:681-697,712-730`; `.skilled/skills/system-skilled-bots/runtime/lib/status.ts:631-636`; `.skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:958-986`]. The queued payload may still be useful to recover a failed request, so a count or age cap could silently discard work; no safe deletion rule is evidenced. No automatic quarantine-pruning recommendation until an operator recovery or archive policy is established.",
+      "addedAtIteration": 5,
+      "sources": [
+        "`specs/system-skilled-bots/005-bots-refinement-research/scratch/research-plan.md:76-80`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:56-65,134-152`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:31-39,94-101`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:55-68,81-85`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:334-378,583-587,681-730`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:770-778`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/status-index.ts:538-548,586-594`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/status.ts:631-636`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:958-986`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:319-328`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts:88-118,127-133`",
+        "`specs/system-skilled-bots/004-continuous-improvement/decision-record.md:701-714`"
+      ]
+    },
+    {
+      "id": "finding-5-3-seen-marker-retention-is-deliberately-source-dependent-the-default-seenmarkerday",
+      "text": "Seen-marker retention is deliberately source-dependent. The default `seenMarkerDays` is `null`, so intake does not run pruning by default; even when configured, pruning only removes old markers from sources that sign timestamps. ClickUp and GitHub declare no timestamp field, while Linear declares `webhookTimestamp` [SOURCE: `.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:37-38,94-101`; `.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:319-328`; `.skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:334-378`; `.skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts:88-118,127-133`]. The 004 decision explicitly rejected changing the at-most-once marker behavior, so this pass does not recommend pruning markers for timestamp-free sources [SOURCE: `specs/system-skilled-bots/004-continuous-improvement/decision-record.md:701-714`].",
+      "addedAtIteration": 5,
+      "sources": [
+        "`specs/system-skilled-bots/005-bots-refinement-research/scratch/research-plan.md:76-80`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:56-65,134-152`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:31-39,94-101`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:55-68,81-85`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:334-378,583-587,681-730`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:770-778`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/status-index.ts:538-548,586-594`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/status.ts:631-636`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:958-986`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:319-328`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts:88-118,127-133`",
+        "`specs/system-skilled-bots/004-continuous-improvement/decision-record.md:701-714`"
+      ]
+    },
+    {
+      "id": "finding-6-1-a-scheduled-intake-that-cannot-bind-its-port-exits-with-an-explicit-refusal-star",
+      "text": "A scheduled intake that cannot bind its port exits with an explicit refusal: `startIntake` returns `intake-listen-failed` with the OS error code, and `bots intake listen` prints that refusal to stderr and exits with the refused code [SOURCE: `.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:392-395`; `.skilled/bin/bots.cjs:2719-2730`]. The scheduler stores stdout and stderr together in the intake job's identity-local `agent-logs` file on launchd, and systemd appends both streams to that same log path [SOURCE: `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1271,1310-1323`; `.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:657-664`; `.skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:386-398`; `.skilled/skills/system-skilled-bots/runtime/lib/systemd-render.ts:242-243`]. The failure is therefore recoverable from a file, but `bots status` omits `intake:<provider>` from bot rows and only reports health for configured chat listeners; a status test explicitly expects an installed intake job to produce no bot row [SOURCE: `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts:158-164`; `.skilled/skills/system-skilled-bots/runtime/lib/status.ts:613-629`; `.skilled/skills/system-skilled-bots/runtime/lib/channel.ts:756-767`; `.skilled/skills/system-skilled-bots/runtime/tests/status.vitest.ts:929-963`]. An operator using the main status view cannot distinguish an installed intake that is failing from one that is absent without finding and reading its log. Smallest change: add a separate intake status row that reuses the recorded install check and scheduler state, and prints the existing log path for the refusal detail.",
+      "addedAtIteration": 6,
+      "sources": [
+        "`specs/system-skilled-bots/005-bots-refinement-research/scratch/research-plan.md:82-93`",
+        "`.skilled/bin/bots.cjs:2719-2730`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:303-317,392-410`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1271,1310-1323`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:657-664`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:386-398`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/systemd-render.ts:238-243`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/systemd-seams.ts:173-179`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts:158-164`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/status.ts:613-629`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel.ts:756-767`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/status.vitest.ts:929-963`"
+      ]
+    },
+    {
+      "id": "finding-7-1-a-cron-bot-is-installed-under-one-label-with-scheduleindex-0-all-routine-cron-st",
+      "text": "A cron bot is installed under one label with `scheduleIndex: 0`; all routine cron starts are merged into that job. The systemd renderer turns the same label into one timer with multiple `OnCalendar` entries, all pointing to one service [SOURCE: `.skilled/skills/system-skilled-bots/runtime/lib/installer.ts:819-829,1339-1351,1484-1486`; `.skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:371-398`; `.skilled/skills/system-skilled-bots/runtime/lib/systemd-render.ts:248-270`]. Within that service invocation, the scheduled fire reads and replaces the slot snapshot before the runner attempts the per-bot lease [SOURCE: `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1278-1299,1408-1428`; `.skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:223-238`; `.skilled/skills/system-deep-loop/runtime/lib/deep-loop/atomic-state.ts:413-415,624-641`]. Atomic replacement prevents a torn snapshot, but the reviewed call path does not serialize the read-modify-write with the later lease. Repository evidence does not establish that either scheduler can start the same scheduled service a second time during this window, so the specific unattended duplicate-fire failure remains UNKNOWN and does not justify a lock recommendation [INFERENCE: the installer and renderers establish one job per bot with merged starts, while the lease is acquired after the snapshot; runtime overlap semantics are not established by these repository sources].",
+      "addedAtIteration": 7,
+      "sources": [
+        "`specs/system-skilled-bots/005-bots-refinement-research/research/lineages/a-runtime-luna/deep-research-strategy.md:120-127,255-256`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts:819-829,1339-1351,1484-1486`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:371-398`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/systemd-render.ts:248-270`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1278-1299,1408-1428`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:215-238`",
+        "`.skilled/skills/system-deep-loop/runtime/lib/deep-loop/atomic-state.ts:405-415,624-641`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/slot-accounting.vitest.ts:90-205`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/runner-kill.vitest.ts:45-70`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/installer.vitest.ts:2340-2368`"
+      ]
+    },
+    {
+      "id": "finding-8-1-a-post-commit-retry-with-the-same-sha-is-safe-only-when-the-earlier-attempt-fail",
+      "text": "A post-commit retry with the same SHA is safe only when the earlier attempt failed before writing its seen marker. The hook passes the current commit SHA to `enqueue --git-commit`, and `enqueueCommit` uses it as the event ID under source `git-commit`; the request ID and seen marker are therefore stable for that commit and bot [SOURCE: `.skilled/scripts/git-hooks/post-commit:151-154`; `.skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:290-315`; `.skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:146-164`]. The queue writes the temp request first, then creates the exclusive marker, then renames the temp request into `inbox/`. A temp or marker-write failure removes the temp and leaves no marker, so a same-SHA retry may enqueue normally [SOURCE: `.skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:199-220`; `.skilled/skills/system-skilled-bots/runtime/tests/request-queue.vitest.ts:71-83`]. If the final rename fails after the marker lands, the code removes the temp but deliberately retains the marker; a retry then returns `duplicate` with no inbox path and does not restore the request [SOURCE: `.skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:211-229`; `.skilled/skills/system-skilled-bots/runtime/tests/request-queue.vitest.ts:61-69`]. So the retry is not uniformly safe: the post-marker failure preserves at-most-once behavior but loses the request. The 004 decision explicitly holds this marker behavior as the documented at-most-once design, so no change is recommended here [SOURCE: `specs/system-skilled-bots/004-continuous-improvement/decision-record.md:701-716`; `specs/system-skilled-bots/004-continuous-improvement/cycles.md:25`].",
+      "addedAtIteration": 8,
+      "sources": [
+        "`specs/system-skilled-bots/005-bots-refinement-research/scratch/research-plan.md:100-104`",
+        "`.skilled/scripts/git-hooks/post-commit:151-155`",
+        "`.skilled/bin/bots.cjs:900-918`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:199-229,290-315`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/request-record.ts:141-164`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/request-queue.vitest.ts:61-83`",
+        "`specs/system-skilled-bots/004-continuous-improvement/decision-record.md:701-716`",
+        "`specs/system-skilled-bots/004-continuous-improvement/cycles.md:25`"
+      ]
+    },
+    {
+      "id": "finding-9-1-for-a-chat-needs-you-notice-the-queue-entry-carries-the-item-and-run-ids-unknown",
+      "text": "For a chat needs-you notice, the queue entry carries the item and run ids; `unknown` represents an uncertain send, and terminal `failed` or `unknown` states can be written back to the originating run record [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:408-431] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:504-537]. `bots status` exposes delivery states only on the bot's last run, while its needs-you row contains no delivery field; `bots inbox` text and JSON also omit delivery state [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/status.ts:319-331,411-423,964-978] [SOURCE: .skilled/bin/bots.cjs:3098-3124]. The status item row points operators to the inbox, where the per-item queued, unknown or failed notice outcome is not shown. The smallest change is to include the originating run's existing delivery states on each inbox item's text and JSON output, keyed by its run id. This exposes stored state without changing the at-most-once send decision [INFERENCE: based on delivery.ts:408-431, channel-queue.ts:517-537, status.ts:319-331,411-423 and bots.cjs:3098-3124].",
+      "addedAtIteration": 9,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:54-71,171-197,408-436`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:45-48,504-537,704-716,907-924`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/status.ts:319-331,411-423,964-978`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/status-index.ts:330-349`",
+        "`.skilled/bin/bots.cjs:1839-1856,3071-3124`",
+        "`specs/system-skilled-bots/004-continuous-improvement/decision-record.md` (targeted delivery-state search; no matching decision surfaced)",
+        "`specs/system-skilled-bots/004-continuous-improvement/cycles.md:22-24`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/channel-queue.vitest.ts:146-158` (read-only search hit; not run)"
+      ]
+    },
+    {
+      "id": "finding-10-1-no-refinement-recommendation-meets-the-evidence-bar-in-this-angle-the-repository",
+      "text": "No refinement recommendation meets the evidence bar in this angle. The repository documents calendar catch-up on the next boot with `Persistent=true`, while launchd catches up after sleep; systemd interval timers omit persistence and count their interval again from boot; kept-alive listeners map to `Restart=always` with `RestartSec` from `ThrottleInterval`; systemd preserves launchd's Day-or-Weekday behavior by emitting separate `OnCalendar` lines; and a disabled first install leaves no systemd unit, matching launchd's unloaded job [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/systemd-render.ts:5-16,169-180,217-266] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:386-398,425-435,441-475] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/systemd-seams.ts:93-105,127-171]. Backend and installer tests pin these distinctions, including missed calendar fires, interval persistence, listener restart, calendar day matching and disabled first install [SOURCE: .skilled/skills/system-skilled-bots/runtime/tests/systemd-backend.vitest.ts:51-124,208-239] [SOURCE: .skilled/skills/system-skilled-bots/runtime/tests/installer.vitest.ts:322-376,1795-1812]. This is a documented design difference rather than a demonstrated failure; the checks use repository fakes and do not establish host-specific systemd or launchd behavior [INFERENCE: based on systemd-render.ts:5-16,217-266 and systemd-backend.vitest.ts:51-124].",
+      "addedAtIteration": 10,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/lib/systemd-render.ts:5-16,169-180,207-275`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:386-398,425-435,441-475`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/systemd-seams.ts:90-107,127-178`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/systemd-backend.vitest.ts:51-124,208-244`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/installer.vitest.ts:322-376,1795-1812,2300-2306`",
+        "`specs/system-skilled-bots/001-headless-bots-first-build/002-schedule-predicates-and-checker/decision-record.md` (read-only search; no decision changed)",
+        "`specs/system-skilled-bots/003-openbot-parity-build/decision-record.md` (read-only search; no decision changed)",
+        "`specs/system-skilled-bots/004-continuous-improvement/decision-record.md` (read-only search; no decision changed)",
+        "`specs/system-skilled-bots/005-bots-refinement-research/research/lineages/a-runtime-luna/deep-research-strategy.md:124-257,299-315`"
+      ]
+    },
+    {
+      "id": "finding-11-1-recommendation-distinguish-a-pending-answer-from-an-unanswered-request-in-the-ru",
+      "text": "**Recommendation — distinguish a pending answer from an unanswered request in the Rust inbox.** When a submission is in flight, `pending_answers` records the item, and the attention counter excludes it, but inbox grouping and row rendering still treat every open, unmarked item as waiting for the operator and draw the needs-you mark (`runtime/bots-tui/src/update/overlay.rs:254-263`, `runtime/bots-tui/src/state/attention.rs:41-63`, `runtime/bots-tui/src/screens/inbox.rs:168-181`, `runtime/bots-tui/src/components/inbox_row.rs:51-54,80-111`). This can tell the operator “Waiting for you” while the same answer is being sent and the overlay is in its Sending phase. The current design is insufficient because the row's `is_open` predicate omits the pending-answer state that the attention counter already handles. The smallest change is to render pending answers as a distinct sending state in the inbox grouping and row, suppressing the needs-you mark until the reply resolves; on failure, return the item to the answerable state. This is a presentation refinement and does not reopen the 001, 003 or 004 decisions or change the shipped answer flow. [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/overlay.rs:254-263; .skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/attention.rs:41-63; .skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/inbox.rs:168-181; .skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/inbox_row.rs:51-54,80-111]",
+      "addedAtIteration": 11,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/overlay.rs:92-95,254-263`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/state/attention.rs:41-63`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/screens/inbox.rs:168-181`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/components/inbox_row.rs:51-54,80-111`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/update/answers.rs:23-66`"
+      ]
+    },
+    {
+      "id": "finding-12-1-observation-bots-run-preserves-the-meaningful-exit-outcomes-and-next-steps-the-r",
+      "text": "**Observation — `/bots:run` preserves the meaningful exit outcomes and next steps.** The router separates execution from presentation, and its workflow reads the CLI exit code; the presentation contract prints the code and meaning, quotes CLI output on failure, and directs exit 5 to `/bots:status` and exit 6 to the chat transcript; the reference and CLI agree that exit 5 means a parked needs-you item and exit 6 means a saved chat message waiting for a free bot (`.skilled/commands/bots/run.md:38-73`, `.skilled/commands/bots/assets/bots-run-presentation.txt:70-102`, `.skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md:75-90`, `.skilled/bin/bots.cjs:204-209`). I found no result-path failure that meets the packet's recommendation bar, so no change is recommended from this check. This does not claim that every command or every runtime execution path is failure-free. [SOURCE: .skilled/commands/bots/run.md:38-73; .skilled/commands/bots/assets/bots-run-presentation.txt:70-102; .skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md:75-90; .skilled/bin/bots.cjs:204-209]",
+      "addedAtIteration": 12,
+      "sources": [
+        "`.skilled/commands/bots/run.md:38-73`",
+        "`.skilled/commands/bots/assets/bots-run-auto.yaml:1-2,44-59`",
+        "`.skilled/commands/bots/assets/bots-run-presentation.txt:70-102`",
+        "`.skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md:75-90`",
+        "`.skilled/bin/bots.cjs:204-209`",
+        "`.skilled/commands/deep/assets/deep-research.yaml:1100-1150`",
+        "`deep-research-config.json` (lineage-local configuration; max-iterations stop policy)"
+      ]
+    }
+  ],
+  "ruledOutDirections": [
+    {
+      "id": "ruled-out-821f4f126e5d",
+      "text": "A blanket lock recommendation based only on short synchronous read-modify-write windows. No unattended collision was proven in this pass.",
+      "contentHash": "821f4f126e5d",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-0c23ccbfb27e",
+      "text": "The 003 decision-record search found no state rewrite, slot snapshot or lock decision that supersedes the 004 hold.",
+      "contentHash": "0c23ccbfb27e",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-722b56c937b6",
+      "text": "The hypothesis that routine fatigue only flips a hidden switch: the code writes a needs-you item before setting the fatigue state and disabled switch.",
+      "contentHash": "722b56c937b6",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-48bfd4589a1e",
+      "text": "The post-commit test harness covers the normal enqueue, disabled and no-Node paths, but no failure injection for a nonzero enqueue command result was found in the reviewed test cases.",
+      "contentHash": "48bfd4589a1e",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-542688122719",
+      "text": "A new recommendation to namespace resume request IDs: the current behavior matches the held 004 limitation, and no new evidence overturns its operator-question status.",
+      "contentHash": "542688122719",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-35ebd20d98dd",
+      "text": "No direct cross-checkout drain test surfaced in the searched runtime test files; the held behavior remains unverified as a failure.",
+      "contentHash": "35ebd20d98dd",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-91180fda661e",
+      "text": "A separate alert for every scheduled slot held by the same unanswered item; the existing item and recorded refusal expose the blocker.",
+      "contentHash": "91180fda661e",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-007fdb0d494f",
+      "text": "None.",
+      "contentHash": "007fdb0d494f",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-4937bb60d96a",
+      "text": "A blind quarantine cap; the request may remain useful for recovery, and the code evidence does not establish a safe deletion point.",
+      "contentHash": "4937bb60d96a",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-96926055cf05",
+      "text": "Automatically pruning seen markers from timestamp-free sources; the marker is their only replay defense and the 004 decision holds that at-most-once behavior.",
+      "contentHash": "96926055cf05",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-455c7b94bcff",
+      "text": "No direct quarantine recovery or prune API surfaced in the runtime and CLI paths searched; status currently groups quarantine records for reporting.",
+      "contentHash": "455c7b94bcff",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-7333ab15a562",
+      "text": "No intake-specific health row or persistent startup result is present in the status report shape inspected; the existing failure evidence is the scheduler's log file.",
+      "contentHash": "7333ab15a562",
+      "addedAtIteration": 6
+    },
+    {
+      "id": "ruled-out-715cf6103b7f",
+      "text": "Treating event-intake startup failures as fully silent; the CLI writes the refusal to the job's stdout/stderr log path.",
+      "contentHash": "715cf6103b7f",
+      "addedAtIteration": 6
+    },
+    {
+      "id": "ruled-out-f97d0fcd4e8e",
+      "text": "Treating the existing channel listener health row as coverage for event intake; status only iterates configured chat channels.",
+      "contentHash": "f97d0fcd4e8e",
+      "addedAtIteration": 6
+    },
+    {
+      "id": "ruled-out-590f6e83f274",
+      "text": "No repository evidence found that simulates launchd or systemd starting the same scheduled job twice while its slot snapshot is being written.",
+      "contentHash": "590f6e83f274",
+      "addedAtIteration": 7
+    },
+    {
+      "id": "ruled-out-c769874b376f",
+      "text": "Recommending a blanket snapshot lock solely because `recordScheduledFire` is a synchronous read-modify-write; the strategy marks that approach BLOCKED without a proven unattended collision.",
+      "contentHash": "c769874b376f",
+      "addedAtIteration": 7
+    },
+    {
+      "id": "ruled-out-bdfc6dc3e43e",
+      "text": "Treating multiple routine cron starts as multiple scheduler jobs; they are merged into one bot label and one systemd service/timer pair.",
+      "contentHash": "bdfc6dc3e43e",
+      "addedAtIteration": 7
+    },
+    {
+      "id": "ruled-out-3fce67ecf210",
+      "text": "Recommending that the marker be removed or replayed after a failed rename; the 004 at-most-once decision still governs that behavior.",
+      "contentHash": "3fce67ecf210",
+      "addedAtIteration": 8
+    },
+    {
+      "id": "ruled-out-740f8cf744b6",
+      "text": "The queue test covers a failure writing the temp request and a normal duplicate resend, but no failure injection for the marker-then-rename window was found.",
+      "contentHash": "740f8cf744b6",
+      "addedAtIteration": 8
+    },
+    {
+      "id": "ruled-out-2ea84463dd62",
+      "text": "Treating every enqueue failure as retryable; the post-marker rename failure leaves a dedupe marker without an inbox request.",
+      "contentHash": "2ea84463dd62",
+      "addedAtIteration": 8
+    },
+    {
+      "id": "ruled-out-12535bf1d55d",
+      "text": "None. The code and CLI paths answered the state mapping question.",
+      "contentHash": "12535bf1d55d",
+      "addedAtIteration": 9
+    },
+    {
+      "id": "ruled-out-6280051c0b64",
+      "text": "Reopening or changing send retry and at-most-once behavior. This pass found a visibility gap and no delivery-state decision in the targeted 004 decision-record search.",
+      "contentHash": "6280051c0b64",
+      "addedAtIteration": 9
+    },
+    {
+      "id": "ruled-out-6f723b1e8d38",
+      "text": "Treating `unknown` as a separate stored state named `uncertain`; the queue records uncertain outcomes as `unknown`.",
+      "contentHash": "6f723b1e8d38",
+      "addedAtIteration": 9
+    },
+    {
+      "id": "ruled-out-37570784adf3",
+      "text": "Adding launchd parity for systemd calendar catch-up or interval timers. The current difference is explicit in the renderer and pinned by tests, and no failure evidence contradicts it.",
+      "contentHash": "37570784adf3",
+      "addedAtIteration": 10
+    },
+    {
+      "id": "ruled-out-1cc6b45daef7",
+      "text": "Recommending a scheduler lock based on the unproven same-job overlap hypothesis.",
+      "contentHash": "1cc6b45daef7",
+      "addedAtIteration": 10
+    },
+    {
+      "id": "ruled-out-a022c4c14213",
+      "text": "Repeating the runtime/CLI search for quarantine recovery or pruning APIs.",
+      "contentHash": "a022c4c14213",
+      "addedAtIteration": 10
+    },
+    {
+      "id": "ruled-out-b05c3480089f",
+      "text": "The broad search of 001/003/004 scheduler decision text did not expose a decision contradicted by current renderer or test evidence.",
+      "contentHash": "b05c3480089f",
+      "addedAtIteration": 10
+    },
+    {
+      "id": "ruled-out-148ae8e1e072",
+      "text": "A broad search across guessed `runtime/lib/chat.ts` and `runtime/lib/conversation*.ts` paths failed because those files do not exist. Narrowing to the Rust inbox and attention modules exposed the relevant predicate split. No further search on the guessed paths is recommended.",
+      "contentHash": "148ae8e1e072",
+      "addedAtIteration": 11
+    },
+    {
+      "id": "ruled-out-256e7487f3b8",
+      "text": "Repeating the strategy's recovery/prune-API search, which is listed as exhausted.",
+      "contentHash": "256e7487f3b8",
+      "addedAtIteration": 11
+    },
+    {
+      "id": "ruled-out-7dd94693dc50",
+      "text": "Treating the matching needs-you counts in the Chat status line and inbox row as proof that both surfaces use the same pending-answer predicate; `waiting_items` and `is_open` are separate implementations.",
+      "contentHash": "7dd94693dc50",
+      "addedAtIteration": 11
+    },
+    {
+      "id": "ruled-out-41711b267aba",
+      "text": "Adding a new exit-5 or exit-6 result message to `/bots:run`; the existing presentation already distinguishes each outcome and names its next step.",
+      "contentHash": "41711b267aba",
+      "addedAtIteration": 12
+    },
+    {
+      "id": "ruled-out-ecdab38716c1",
+      "text": "None. The run command's router, workflow and presentation assets were present and internally aligned for the reviewed exit outcomes.",
+      "contentHash": "ecdab38716c1",
+      "addedAtIteration": 12
+    }
+  ],
+  "rejectedPatterns": [],
+  "rejectedPatternIndex": {
+    "maxEntries": 100,
+    "fuzzyThreshold": 0.85,
+    "entries": []
+  },
+  "rejectedPatternWarnings": [],
+  "suppressedCandidates": [],
+  "minIdeaObservations": 2,
+  "observedIdeas": [],
+  "promotedIdeas": [],
+  "suppressedIdeas": [],
+  "blockedStopHistory": [],
+  "graphConvergenceScore": 0,
+  "graphDecision": null,
+  "graphBlockers": [],
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": "",
+    "activePivotId": null,
+    "activeSourceIteration": null
+  },
+  "metrics": {
+    "iterationsCompleted": 12,
+    "openQuestions": 2,
+    "resolvedQuestions": 4,
+    "carriedForwardOpenQuestions": 24,
+    "keyFindings": 16,
+    "sourceFindings": 16,
+    "rejectedPatterns": 0,
+    "suppressedCandidates": 0,
+    "observedIdeas": 0,
+    "promotedIdeas": 0,
+    "suppressedIdeas": 0,
+    "convergenceScore": 0.5,
+    "coverageBySources": {
+      "code": 171,
+      "other": 17
+    },
+    "completedPivots": 0,
+    "failedPivots": 0,
+    "pivotOverrides": 0
+  },
+  "frontier": {
+    "nodes": [
+      {
+        "nodeId": "F-1-001",
+        "parentId": "root",
+        "depth": 1,
+        "scope": ".skilled/skills/system-skilled-bots/runtime/lib (routine-state, run-record, slot-accounting, state-root, request-queue, request-drain, chain, runner)",
+        "question": "Where can state-file rewrites, queue moves, runner exit paths or unbounded stores lose, repeat or hide work? Covers plan Q2, Q3, Q6, Q9 and Q10.",
+        "status": "exhausted",
+        "reason": "budget",
+        "iteration": 0
+      },
+      {
+        "nodeId": "F-1-004",
+        "parentId": "root",
+        "depth": 1,
+        "scope": "runtime/lib (installer, systemd-seams, systemd-render, plist-render, event-intake, event-adapters, routine, delivery, status)",
+        "question": "Which triggers (launchd and systemd backends, event intake for ClickUp, GitHub and Linear, routines, the post-commit hook) can stop or differ silently with no operator-visible notice? Covers plan Q7, Q8 and Q18.",
+        "status": "exhausted",
+        "reason": "budget",
+        "iteration": 0
+      },
+      {
+        "nodeId": "F-2-005",
+        "parentId": "F-1-001",
+        "depth": 2,
+        "scope": ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts, systemd-seams.ts, runner.ts and slot-accounting.ts",
+        "question": "Can two unattended launchd or systemd launches for one bot race the slot snapshot write before the per-bot lease is acquired?",
+        "status": "open",
+        "reason": null,
+        "iteration": 1
+      },
+      {
+        "nodeId": "F-2-006",
+        "parentId": "F-1-004",
+        "depth": 2,
+        "scope": ".skilled/scripts/git-hooks/post-commit and runtime/lib/request-queue.ts",
+        "question": "Can a failed post-commit enqueue for a commit SHA be retried safely without creating duplicate requests?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 8
+      },
+      {
+        "nodeId": "F-2-007",
+        "parentId": "F-1-004",
+        "depth": 2,
+        "scope": ".skilled/skills/system-skilled-bots/runtime/lib/delivery.ts, channel queue and configured adapters",
+        "question": "For needs-you notices, which queued, uncertain, or failed channel-send states remain visible to the operator?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 9
+      },
+      {
+        "nodeId": "F-2-008",
+        "parentId": "F-1-001",
+        "depth": 2,
+        "scope": ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts, status.ts and bots CLI",
+        "question": "What operator-supported recovery or deletion path exists for quarantined requests, and which records can be pruned without losing actionable work?",
+        "status": "open",
+        "reason": null,
+        "iteration": 5
+      }
+    ],
+    "stats": {
+      "total": 6,
+      "open": 2,
+      "active": 0,
+      "answered": 2,
+      "blocked": 0,
+      "exhausted": 2,
+      "abstained": 0,
+      "pruned": 0
+    },
+    "activeNodeId": "F-2-008",
+    "budget": {
+      "depth1": {
+        "allotted": 6,
+        "spent": 9
+      },
+      "depth2": {
+        "allotted": 4.2,
+        "spent": 3
+      },
+      "depth3": {
+        "allotted": 1.8,
+        "spent": 0
+      }
+    }
+  },
+  "corruptionWarnings": [],
+  "inboxPath": "/Users/michelkerkmeester/worktrees/public/671-bots-refinement-research/specs/system-skilled-bots/005-bots-refinement-research/research/lineages/a-runtime-luna/inbox.jsonl",
+  "inboxWarnings": [],
+  "status": "COMPLETE",
+  "advisoryEvents": [
+    {
+      "type": "event",
+      "event": "trend_flatline",
+      "mode": "research",
+      "severity": "advisory",
+      "metric": "newInfoRatio",
+      "run": 12,
+      "window": 3,
+      "value": 0.5,
+      "sparkline": "▄▄▄",
+      "timestamp": "2026-12-09T22:55:01.195Z"
+    },
+    {
+      "type": "event",
+      "event": "trend_flatline",
+      "mode": "research",
+      "severity": "advisory",
+      "metric": "score",
+      "run": 12,
+      "window": 3,
+      "value": 0.5,
+      "sparkline": "▄▄▄",
+      "timestamp": "2026-12-09T22:55:01.195Z"
+    }
+  ],
+  "strategyWarnings": []
+}

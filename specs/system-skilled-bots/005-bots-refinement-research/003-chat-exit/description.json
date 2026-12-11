@@ -1,0 +1,18 @@
+{
+  "specFolder": "system-skilled-bots/005-bots-refinement-research/003-chat-exit",
+  "description": "Phase 3: chat-exit",
+  "keywords": [
+    "phase",
+    "chat-exit"
+  ],
+  "lastUpdated": "2026-12-10T10:53:57.838Z",
+  "specId": "003",
+  "folderSlug": "chat-exit",
+  "parentChain": [
+    "system-skilled-bots",
+    "005-bots-refinement-research"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}

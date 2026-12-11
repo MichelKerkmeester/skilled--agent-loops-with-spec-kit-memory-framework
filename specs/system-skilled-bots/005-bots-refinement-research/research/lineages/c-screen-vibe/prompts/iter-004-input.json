@@ -1,0 +1,31 @@
+{
+  "iteration": 4,
+  "status": "complete",
+  "findingsCount": 3,
+  "newInfoRatio": 0.9,
+  "noveltyJustification": "The clean negative on transport drift is new to the packet, and both test gaps it exposed are new, though the shared-retry finding partly restates the boundary evidence iteration 2 gathered.",
+  "keyQuestions": ["Do module boundaries still hold: is the CLI thin, have the four channel transports drifted, and which deep-loop imports could break bots with no failing bots test? Covers plan Q5, Q13 and Q14."],
+  "answeredQuestions": [],
+  "ruledOut": ["transport drift on retry", "transport drift on dedupe", "a loopback-port collision across identities as a defect", "a zero-delay retry from the first back-off row"],
+  "focusTrack": "channel-transports",
+  "edgeCase": "missing-dependency",
+  "toolsUsed": ["Read", "Grep", "Bash"],
+  "sourcesQueried": [
+    "specs/system-skilled-bots/005-bots-refinement-research/research/lineages/c-screen-vibe/steer.md",
+    ".skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:30-40",
+    ".skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:800-900",
+    ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts:810-860",
+    ".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts:895-915",
+    ".skilled/skills/system-skilled-bots/runtime/lib/channel-signal.ts:795-815",
+    ".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:970-1000",
+    ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:52",
+    ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:131",
+    ".skilled/skills/system-skilled-bots/runtime/tests/channel-conformance.vitest.ts:101-460"
+  ],
+  "findings": [
+    {"type":"finding","id":"f-iter004-001","severity":"P3","label":"Retry, dedupe and failed-send classification are one shared policy, not four: each transport only classifies a failure and channel-queue owns the retry, the provider wait and the attempt cap, and no drift was found on any audited axis.","iteration":4,"sources":[".skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:884-893",".skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:32-35",".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts:840-845",".skilled/skills/system-skilled-bots/runtime/lib/channel-slack.ts:905-911",".skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:992-995"]},
+    {"type":"finding","id":"f-iter004-002","severity":"P2","label":"Signal is the only transport that classifies a rate limit from provider prose rather than a status, and nothing pins that prose: a signal-cli wording change makes the error non-retryable, the queue fails the entry permanently, and the operator's reply is lost with no test failing.","iteration":4,"sources":[".skilled/skills/system-skilled-bots/runtime/lib/channel-signal.ts:800-806",".skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:894-897",".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts:840"]},
+    {"type":"finding","id":"f-iter004-003","severity":"P3","label":"No test exercises the shared retry path on any transport: the conformance suite covers the capability matrix, roster gate, receipts, typing notices, linking and grouping but carries no rate-limit case, so requeue-versus-fail is verified only by its own constants.","iteration":4,"sources":[".skilled/skills/system-skilled-bots/runtime/tests/channel-conformance.vitest.ts:101-460",".skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:888-892"]}
+  ],
+  "proposals": []
+}

@@ -174,7 +174,7 @@ function botRecovers(checkoutRoot: string, botId: string): boolean {
 }
 
 /** Refusals that would hit every request alike, so the pass stops instead of quarantining. */
-const ENVIRONMENT_CAUSES = new Set(['identity-unknown', 'run-folder-refused']);
+const ENVIRONMENT_CAUSES = new Set(['identity-unknown', 'identity-mismatch', 'run-folder-refused']);
 
 /**
  * Refusals that say "not now" rather than "never". The request goes back with a not-before time

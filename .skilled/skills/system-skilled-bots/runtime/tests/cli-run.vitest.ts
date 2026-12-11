@@ -6,7 +6,7 @@
 // scheduled fire accounts belongs to the installed job alone, so a hand-typed
 // `--schedule-index` must never reach slot accounting.
 
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { userInfo } from 'node:os';
@@ -31,7 +31,18 @@ import { recordScheduledFire } from '../lib/slot-accounting.js';
 import { drainBackoffFile, identityStatePaths, installFile, PINNED_STATE_ROOT_ENV, slotSnapshotFile, writeStateFile } from '../lib/state-root.js';
 import { readSwitch, setSwitch } from '../lib/switches.js';
 import { drain, entries, queueOf, records, writeItem } from './queue-support.js';
-import { approveBots, botWorld, BOTS_CLI, filesUnder, IDENTITY, runCli, stubReceipt, stubRunCount, writeBot } from './runner-support.js';
+import {
+  approveBots,
+  botWorld,
+  BOTS_CLI,
+  commitAll,
+  filesUnder,
+  IDENTITY,
+  runCli,
+  stubReceipt,
+  stubRunCount,
+  writeBot,
+} from './runner-support.js';
 import { writeRecord } from './status-support.js';
 import { cleanupTemp, REAL_CHECKOUT, tempDir, writeConfig } from './support.js';
 
@@ -43,6 +54,43 @@ import type { BotWorld } from './runner-support.js';
 afterEach(cleanupTemp);
 
 const RUN_REFERENCE = resolve(import.meta.dirname, '..', '..', 'skilled-bot-execution', 'references', 'run-queue-and-answer.md');
+
+describe('bots run refusal output', () => {
+  const { describeOutcome } = createRequire(import.meta.url)(BOTS_CLI) as {
+    describeOutcome: (id: string, outcome: { kind: 'refused'; cause: string; detail: string | null }) => string;
+  };
+
+  it('uses the actionable refusal prose for identity and linked-worktree refusals', () => {
+    expect(describeOutcome('nosuchbot', { kind: 'refused', cause: 'identity-unknown', detail: 'identity-unknown' })).toBe(
+      'bots: identity-unknown: this repository has no identity; set "identity": "owner/name" in bots/config.json, or add an origin remote',
+    );
+    expect(describeOutcome('badbot', { kind: 'refused', cause: 'run-folder-refused', detail: 'skilled-tree-is-worktree' })).toBe(
+      'bots: run-folder-refused: the Skilled tree is a linked worktree; pass --skilled-tree <primary checkout> or set "skilledTree" in bots/config.json',
+    );
+    expect(describeOutcome('badbot', { kind: 'refused', cause: 'definition-missing', detail: '/repo/bots/badbot/BOT.md' })).toBe(
+      'bots: badbot refused before dispatch (definition-missing): /repo/bots/badbot/BOT.md',
+    );
+  });
+
+  it('prints the linked-worktree refusal through the run CLI', () => {
+    const world = botWorld();
+    commitAll(world.skilledTree);
+    const linkedTree = join(world.home, 'linked-skilled-tree');
+    execFileSync('git', ['-C', world.skilledTree, 'worktree', 'add', '--detach', linkedTree], {
+      env: world.env,
+      stdio: 'ignore',
+    });
+    world.skilledTree = linkedTree;
+
+    const refused = runCli(world, ['run', 'manual-ok']);
+    expect(refused.status).toBe(EXIT_CODES.refused);
+    expect(refused.stdout).toBe('');
+    expect(refused.stderr.trim()).toBe(
+      'bots: run-folder-refused: the Skilled tree is a linked worktree; pass ' +
+        '--skilled-tree <primary checkout> or set "skilledTree" in bots/config.json',
+    );
+  });
+});
 
 describe('bots run --schedule-index', () => {
   it('refuses a hand-typed schedule index as a usage error and leaves slot accounting untouched', () => {
@@ -658,6 +706,13 @@ describe('IO-18 schedule preview', () => {
     expect(drain.status).toBe(4);
     expect(firstLine(drain.stderr)).toBe('bots: schedule-not-cron: drain has no bot schedule');
   }, 60_000);
+
+  it('names a missing BOT.md as definition-missing', () => {
+    const world = botWorld();
+    const refused = runCli(world, ['schedule', 'preview', 'nosuchbot']);
+    expect(refused.status).toBe(4);
+    expect(firstLine(refused.stderr)).toBe('bots: read failed: nosuchbot BOT.md: definition-missing');
+  }, 60_000);
 });
 
 describe('IO-37 schedule preview of several cron starts', () => {
@@ -1124,6 +1179,7 @@ const STATUS_ITEM_KEYS: CheckedKey[] = [
   checked('state', 'string'),
   checked('createdAt', 'string'),
   checked('expiresAt', 'string'),
+  checked('delivery', 'array'),
 ];
 
 /** `bots activity --json`, the keys the payload itself carries. */

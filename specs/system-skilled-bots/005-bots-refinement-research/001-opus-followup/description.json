@@ -1,0 +1,20 @@
+{
+  "level": "1",
+  "specFolder": "system-skilled-bots/005-bots-refinement-research/001-opus-followup",
+  "description": "Phase 1: opus-followup",
+  "keywords": [
+    "phase",
+    "opus-followup"
+  ],
+  "lastUpdated": "2026-12-10T05:05:10.022Z",
+  "specId": "001",
+  "folderSlug": "opus-followup",
+  "parentChain": [
+    "system-skilled-bots",
+    "005-bots-refinement-research"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "10-12-26_06-05__five-opus-medium-deep-research-iterations.md"
+  ]
+}

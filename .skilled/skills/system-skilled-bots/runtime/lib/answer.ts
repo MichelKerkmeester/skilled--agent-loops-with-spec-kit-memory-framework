@@ -47,7 +47,7 @@ import { collectAllKnownSecrets, findSecretLiteral } from './dispatch.js';
 import { appendMemoryEntry, botMemoryFile, checkMemoryAppend, readMemoryFile } from './memory.js';
 import { acquireItemLock, ANSWER_SCOPES, isAnswerOrigin, itemKind, needsYouState, normalizeAnswer, readNeedsYouItem, releaseItemLock, writeNeedsYouItem } from './needs-you.js';
 import { ANSWER_SOURCE, buildRequest, requestIdFor } from './request-record.js';
-import { enqueueRequest, listInbox, queueContext, queueFolders } from './request-queue.js';
+import { enqueueRequest, forgetSeenMarker, listInbox, queueContext, queueFolders, requestAwaitingRequeue } from './request-queue.js';
 import { isFatigueQuestion } from './routine-state.js';
 import { readRunRecord, writeRunRecord } from './run-record.js';
 import { checkProposalDraft, claimProposalAnswer, DEFAULT_SKILLED_TREE, installProposalDraft, settleProposalAnswer } from './skill-proposal.js';
@@ -436,7 +436,12 @@ function answerLocked(input: AnswerInput, ctx: LockedContext): Result<AnswerResu
   // A grant is written only beside the answer that settles an open item, so asking for one on an answered item would
   // report success and write nothing.
   if (standing !== null && state !== 'open') return { ok: false, reason: 'grant-item-unsupported', detail: 'answered' };
-  if (state === 'answered' && item.answer !== null && !noResume) {
+  if (
+    state === 'answered' &&
+    item.answer !== null &&
+    !noResume &&
+    !(item.resumeRequestId === null && item.answer.grantId !== undefined)
+  ) {
     const stored = normalizeAnswer(item.answer);
     // The answer's identity is its text and its scope together, so the same words under another scope are another answer.
     if (stored.text !== input.text || stored.scope !== answerScope) {
@@ -501,11 +506,13 @@ function answerLocked(input: AnswerInput, ctx: LockedContext): Result<AnswerResu
     };
   }
 
+  // The queue folder is read once here, so the drop below, the duplicate guard and the enqueue all read the same one.
+  const folders = queueFolders(stateRoot, identity);
+
   if (noResume) {
     // The id the resume would have carried, so nothing waits on a request that was never queued.
     const requestId = item.resumeRequestId ?? requestIdFor(item.botId, item.id);
     // A resume an earlier answer queued would dispatch the run this option exists to stop, so it is dropped before the request id is recorded.
-    const folders = queueFolders(stateRoot, identity);
     const queued = `${requestId}.json`;
     if (listInbox(folders).includes(queued)) {
       try {
@@ -524,8 +531,10 @@ function answerLocked(input: AnswerInput, ctx: LockedContext): Result<AnswerResu
     return { ok: true, value: { status: 'reviewed', requestId, itemId: item.id, kind: null, ...(granted !== null ? { grant: granted } : {}) } };
   }
 
-  // An item that already names a resume request has had it queued, so a re-sent answer names that request instead of queueing a second one.
-  if (item.resumeRequestId !== null) {
+  // An item that already names a resume request has had it queued, so a re-sent answer names that request instead of
+  // queueing a second one. A resume that never ran is queued again rather than lost, and it is queued again only while
+  // nothing of that id waits or has finished, so a later answer cannot run the same resume twice.
+  if (item.resumeRequestId !== null && !requestAwaitingRequeue(folders, item.resumeRequestId)) {
     if (changed) writeGenerationStamp(stateRoot, identity, now);
     return { ok: true, value: { status: 'duplicate', requestId: item.resumeRequestId, itemId: item.id, kind: null, ...(granted !== null ? { grant: granted } : {}) } };
   }
@@ -544,11 +553,13 @@ function answerLocked(input: AnswerInput, ctx: LockedContext): Result<AnswerResu
     now,
   });
   if (!request.ok) return request;
+  // The first enqueue wrote a seen marker under the item id, so a request queued again under the same key is cleared to land.
+  if (item.resumeRequestId !== null) forgetSeenMarker(folders, item.botId, item.id);
   const sent = enqueue(stateRoot, request.value);
   if (!sent.ok) return sent;
 
   // The request id is derived from the item id, so a re-sent answer names the request already queued.
-  if (item.resumeRequestId === null) {
+  if (item.resumeRequestId !== sent.value.requestId) {
     const written = writeNeedsYouItem(stateRoot, { ...item, resumeRequestId: sent.value.requestId });
     if (!written.ok) return written;
     changed = true;

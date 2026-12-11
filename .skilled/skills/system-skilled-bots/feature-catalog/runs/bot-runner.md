@@ -7,7 +7,7 @@ trigger_phrases:
   - "run a bot manually"
   - "/bots:run"
   - "bot run exit codes"
-version: 1.0.6.0
+version: 1.0.7.0
 ---
 
 # Bot runner (bots run)
@@ -35,6 +35,8 @@ The precheck is a shell command that runs in the checkout in a process group of 
 ### Exit Codes
 
 `bots run` exits 0 when the run completed, 1 on a run failure, 2 on a usage error, 3 when the recursion guard refused, 4 when the run was refused before dispatch and 5 when the run parked a needs-you item. A run that ends at exit 5 holds every later run of that bot until its item is answered or expires. Only the installed schedule may pass `--schedule-index`, because its job file sets `SKILLED_BOTS_SCHEDULED_FIRE`. A hand-typed `bots run --schedule-index` is a usage error and exits 2, and so does a fire of a job file installed before that marker existed, which `bots schedule install <id>` repairs.
+
+When `--skilled-tree` names a linked worktree, `bots run <id>` refuses before dispatch with `bots: run-folder-refused: the Skilled tree is a linked worktree; pass --skilled-tree <primary checkout> or set "skilledTree" in bots/config.json` and exit 4. Pass the primary Skilled checkout instead, or set `skilledTree` in the repository config.
 
 ### Lease, Timeout And Kill
 

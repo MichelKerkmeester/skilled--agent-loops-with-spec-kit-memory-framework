@@ -33,6 +33,7 @@ inputs:
   action: "Required. preview, install, uninstall, enable, disable, pause or resume."
   bot_id: "Required. The bot the action applies to. The reserved id drain installs this repository's queue-drain job instead of a bot. The id listen:<channel> names one bot channel's kept-alive listener job, daemon:signal the Signal daemon job, tunnel:whatsapp the WhatsApp tunnel job and intake:<provider> the webhook listener job for clickup, github or linear. Each of those four takes install, uninstall, enable and disable."
   repo: "Optional consumer checkout, passed as --repo <path>. Defaults to the current working directory."
+  skilled_tree: "Optional primary Skilled checkout, passed as --skilled-tree <path> for schedule install only. Pass it only when the operator gives it."
   full_access: "Optional. Pass --full-access on schedule install only, when the request asks for it. Without it a definition's danger-full-access sandbox is capped to workspace-write. The flag needs a tty."
   port: "Optional. Pass --port <n> on schedule install intake:<provider> only, a whole number from 1024 to 65535. The CLI refuses it on any other id with exit 2."
   team: "Optional. Pass --team <id> on schedule install intake:clickup only, a ClickUp team id of 1 to 20 digits. That install is refused intake-poll-team-invalid without it when a bot holds a cron start beside its clickup event start."
@@ -46,14 +47,14 @@ execution:
         when: "After the action and bot id are resolved and before the verb runs"
         question: "Proceed with /bots:schedule as shown?"
         options:
-          - { label: "Proceed", description: "Run the verb as shown; a first install is held disabled" }
+          - { label: "Proceed", description: "Run the verb as shown; report a hold only if the CLI prints one" }
           - { label: "Change", description: "Edit the action, the bot id or the full-access grant" }
           - { label: "Cancel", description: "Stop without running anything" }
         wait_for: user_reply
-    - "Run exactly one verb with --repo \"{repo}\": node .skilled/bin/bots.cjs schedule preview {bot_id}, node .skilled/bin/bots.cjs schedule install {bot_id} [--full-access] [--port {port}] [--team {team}], node .skilled/bin/bots.cjs schedule uninstall {bot_id}, node .skilled/bin/bots.cjs enable {bot_id}, node .skilled/bin/bots.cjs disable {bot_id}, node .skilled/bin/bots.cjs pause {bot_id} or node .skilled/bin/bots.cjs resume {bot_id}. Pass --full-access only when the request asks for it: without it a definition's danger-full-access sandbox is capped to workspace-write, and the flag needs a tty."
+    - "Run exactly one verb: node .skilled/bin/bots.cjs schedule preview {bot_id} --repo \"{repo}\", node .skilled/bin/bots.cjs schedule install {bot_id} --repo \"{repo}\" [--skilled-tree \"{skilled_tree}\"] [--full-access] [--port {port}] [--team {team}], node .skilled/bin/bots.cjs schedule uninstall {bot_id} --repo \"{repo}\", node .skilled/bin/bots.cjs enable {bot_id} --repo \"{repo}\", node .skilled/bin/bots.cjs disable {bot_id} --repo \"{repo}\", node .skilled/bin/bots.cjs pause {bot_id} --repo \"{repo}\" or node .skilled/bin/bots.cjs resume {bot_id} --repo \"{repo}\". Pass --skilled-tree only when skilled_tree is given. Pass --full-access only when the request asks for it: without it a definition's danger-full-access sandbox is capped to workspace-write, and the flag needs a tty."
     - "A preview prints the phrase, the zone and the next five fire times, writes nothing and is refused schedule-not-cron for a start that is not cron and for the id drain."
     - "The id listen:<channel> takes schedule install, schedule uninstall, enable and disable. It names a kept-alive listener job that runs bots channel listen <channel>, and any other channel name is refused listen-channel-invalid."
-    - "A first install is held disabled. Say so in the result, and never run enable unless the request asked for it."
+    - "Set Held disabled to the CLI's hold line when it printed one; otherwise report \"not reported by <action>\". Never run enable unless the request asked for it."
     - "For a bot, run node .skilled/bin/bots.cjs status --repo \"{repo}\" and quote the bot's row; for listen:<channel>, quote that channel's listener line from the same read. The drain, daemon:signal, tunnel:whatsapp and intake:<provider> jobs draw no status line, so for those skip this read and report the verb's own output."
     - "A zero exit ends with STATUS=OK. A non-zero exit ends with STATUS=FAIL quoting the CLI output."
 

@@ -15,7 +15,9 @@ import { compareRawStrings } from './ordering.mjs';
 // 2. CONSTANTS
 // ─────────────────────────────────────────────────────────────────────────────
 
-const MAX_DOCUMENT_BYTES = 64 * 1024;
+// Sized above the largest DESIGN.md in the corpus, so a full scan never clips
+// a document; a document that does exceed it marks the rank degraded.
+const MAX_DOCUMENT_BYTES = 256 * 1024;
 
 export const MAX_SOURCE_SCAN_RECORDS = 1_290;
 // The scan is the only ranker, so the byte cap must never stop it before the
@@ -80,7 +82,7 @@ function isContained(rootPath, candidatePath) {
   return relative === '' || (!relative.startsWith('..') && !path.isAbsolute(relative));
 }
 
-async function readDesignDocument(corpusRoot, corpusRealPath, style) {
+async function readDesignDocument(corpusRoot, corpusRealPath, style, maxDocumentBytes) {
   const designPath = path.join(corpusRoot, style.slug, 'DESIGN.md');
   try {
     const designRealPath = await realpath(designPath);
@@ -90,9 +92,12 @@ async function readDesignDocument(corpusRoot, corpusRealPath, style) {
       throw error;
     }
     const buffer = await readFile(designRealPath);
-    return buffer.subarray(0, MAX_DOCUMENT_BYTES);
+    return {
+      document: buffer.subarray(0, maxDocumentBytes),
+      clipped: buffer.byteLength > maxDocumentBytes,
+    };
   } catch (error) {
-    if (error.code === 'ENOENT') return Buffer.alloc(0);
+    if (error.code === 'ENOENT') return { document: Buffer.alloc(0), clipped: false };
     throw error;
   }
 }
@@ -119,12 +124,13 @@ function countTerm(text, term) {
  * @param {Object[]} styles - Already eligible manifest records.
  * @param {Object} request - Generic retrieval request.
  * @param {string} corpusRoot - Styles corpus root.
- * @param {Object} [limits] - Scan limits.
+ * @param {Object} [limits] - Scan limits: maxRecords, maxBytes and maxDocumentBytes.
  * @returns {Promise<{scores:Map,scannedRecords:number,scannedBytes:number,truncated:boolean}>} Scan result.
  */
 export async function rankWithSourceScan(styles, request, corpusRoot, limits = {}) {
   const maxRecords = limits.maxRecords ?? MAX_SOURCE_SCAN_RECORDS;
   const maxBytes = limits.maxBytes ?? MAX_SOURCE_SCAN_BYTES;
+  const maxDocumentBytes = limits.maxDocumentBytes ?? MAX_DOCUMENT_BYTES;
   const terms = queryTerms(request.text ?? '');
   const scores = new Map();
   const corpusRealPath = await realpath(corpusRoot);
@@ -137,9 +143,14 @@ export async function rankWithSourceScan(styles, request, corpusRoot, limits = {
   for (const style of orderedStyles) {
     if (scannedRecords >= maxRecords || scannedBytes >= maxBytes) break;
     const remainingBytes = maxBytes - scannedBytes;
-    const document = await readDesignDocument(corpusRoot, corpusRealPath, style);
+    const { document, clipped } = await readDesignDocument(
+      corpusRoot,
+      corpusRealPath,
+      style,
+      maxDocumentBytes,
+    );
     const body = document.subarray(0, remainingBytes);
-    if (body.byteLength < document.byteLength) truncated = true;
+    if (clipped || body.byteLength < document.byteLength) truncated = true;
     scannedRecords += 1;
     scannedBytes += body.byteLength;
     const title = normalize(style.title);
@@ -167,7 +178,7 @@ export async function rankWithSourceScan(styles, request, corpusRoot, limits = {
  * @param {Object} request - Generic retrieval request.
  * @param {Object} options - Ranking paths and scan controls.
  * @param {string} options.corpusRoot - Styles corpus root.
- * @param {Object} [options.scanLimits] - Record and byte limits for the scan.
+ * @param {Object} [options.scanLimits] - Record, corpus byte and per-document byte limits for the scan.
  * @returns {Promise<Object>} Ranked eligible records and scan metadata.
  */
 export async function rankEligibleStyles(eligibleStyles, request, options) {

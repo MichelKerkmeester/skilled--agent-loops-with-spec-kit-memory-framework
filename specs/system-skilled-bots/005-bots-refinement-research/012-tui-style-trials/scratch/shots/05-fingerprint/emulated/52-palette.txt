@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                          read 0s ago
+   Bots 4                     │   archive · 4 messages
+    H  hello ●        15d ago │
+       ● Ship the release?    │
+                              │   ╭─ 󰚩 archive ─────────────────────────────────────────────────────────────────────────────────────────╮
+    D  digest ●       15d ago │   │ ❯ Enter to type                                                                                     │
+       ● Which channel?       │   ╰─────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                              │     4 messages  ·  Enter type  / commands                                              ● 2 waiting on you
+    N  nightly-report ◑       │
+       ◑ Working 15d          │  ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+                              │  Commands                                                                                          1 of 24
+    A  archive                │
+       Run ended 15d ago      │  /
+                              │
+                              │  ❯ run                bots run -- archive
+                              │    stop               bots stop -- archive
+                              │    pause              bots pause -- archive
+                              │    resume             bots resume -- archive
+                              │    enable             bots enable -- archive
+                              │    disable            bots disable -- archive
+                              │    print              write this conversation to the shell on exit
+                              │    bot                go to archive on the Chat tab
+                              │    answer             digest: Which channel?
+                              │    answer             hello: Ship the release?
+                              │    ? help             Open this list of keys for the tab you are on
+                              │    r refresh          Read the tab's data again now
+                              │    Ctrl+F search      Search the transcript, then n and N to step
+                              │    Ctrl+O transcript  Read the whole transcript full screen
+                              │    Enter type         Start typing a message to the bot
+                              │    b bot              Choose which bot the chat talks to
+                              │    t title            Rename the conversation on screen
+                              │    Ctrl+L redraw      Clear the terminal and draw the whole screen again
+                              │    Alt+T theme        Pick a theme from a list that previews each one
+                              │    Alt+H highlight    Turn code colouring in replies off or back on
+                              │    d detail           Open the conversation's fields in a panel under the transcript
+                              │    Ctrl+Z suspend     Suspend the screen to the shell, fg brings it back
+                              │    Alt+N next waiting Open the next question waiting on you
+                              │    Alt+S health       Open the health page: what each bot needs from you
+                              │
+ ↑↓ select   type to filter   Bksp delete   Enter select   Esc close   Ctrl+D exit
+cursor 27 9 0

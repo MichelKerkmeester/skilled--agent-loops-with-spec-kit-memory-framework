@@ -1,0 +1,893 @@
+{
+  "sessionId": "fanout-b-commands-opencode-1796852386393-t3stxt",
+  "parentSessionId": null,
+  "lineageMode": "new",
+  "generation": 1,
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "maxIterationsReached",
+    "totalIterations": 9,
+    "answeredCount": 4,
+    "totalQuestions": 4,
+    "timestamp": "2026-12-09T22:11:32.419Z"
+  },
+  "keyQuestions": [
+    {
+      "id": "question-1-does-every-bots-cli-verb-have-one-owning-mode-command-path-and-tool-grant-and-do",
+      "inboxId": "F-1-002",
+      "text": "Does every bots CLI verb have one owning mode, command path and tool grant, and do the auto and confirm command assets agree with the CLI and with each other? Covers plan Q1, Q16 and Q17.",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 1,
+      "frontierStatus": "answered",
+      "resolved": true
+    },
+    {
+      "id": "question-2-which-facts-disagree-across-user-guide-architecture-mode-references-the-feature-",
+      "inboxId": "F-1-005",
+      "text": "Which facts disagree across USER-GUIDE, ARCHITECTURE, mode references, the feature catalog and the playbook, and which tests lean on the clock or leave live paths with no automated stand-in? Covers plan Q15, Q19 and Q20.",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 3,
+      "frontierStatus": "answered",
+      "resolved": true
+    },
+    {
+      "id": "question-3-do-the-execution-and-scheduling-modes-declared-bash-allowlists-confine-each-comm",
+      "inboxId": "F-2-006",
+      "text": "Do the execution and scheduling modes' declared bash allowlists confine each command to its own verbs, or can one mode's route run another mode's mutating verb with no refusal?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 1,
+      "promotedQuestionId": null,
+      "addedAtIteration": 1,
+      "resolvedAtIteration": 4,
+      "frontierStatus": "answered",
+      "resolved": true
+    },
+    {
+      "id": "question-4-can-a-new-operator-get-from-bots-create-through-doctor-bots-to-a-first-run-witho",
+      "inboxId": "F-2-007",
+      "text": "Can a new operator get from /bots:create through /doctor:bots to a first run without a refusal that names no remedy or an interruption that cannot resume?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 1,
+      "promotedQuestionId": null,
+      "addedAtIteration": 1,
+      "resolvedAtIteration": 5,
+      "frontierStatus": "answered",
+      "resolved": true
+    }
+  ],
+  "openQuestions": [],
+  "resolvedQuestions": [
+    {
+      "id": "question-1-does-every-bots-cli-verb-have-one-owning-mode-command-path-and-tool-grant-and-do",
+      "inboxId": "F-1-002",
+      "text": "Does every bots CLI verb have one owning mode, command path and tool grant, and do the auto and confirm command assets agree with the CLI and with each other? Covers plan Q1, Q16 and Q17.",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 1,
+      "frontierStatus": "answered"
+    },
+    {
+      "id": "question-2-which-facts-disagree-across-user-guide-architecture-mode-references-the-feature-",
+      "inboxId": "F-1-005",
+      "text": "Which facts disagree across USER-GUIDE, ARCHITECTURE, mode references, the feature catalog and the playbook, and which tests lean on the clock or leave live paths with no automated stand-in? Covers plan Q15, Q19 and Q20.",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 3,
+      "frontierStatus": "answered"
+    },
+    {
+      "id": "question-3-do-the-execution-and-scheduling-modes-declared-bash-allowlists-confine-each-comm",
+      "inboxId": "F-2-006",
+      "text": "Do the execution and scheduling modes' declared bash allowlists confine each command to its own verbs, or can one mode's route run another mode's mutating verb with no refusal?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 1,
+      "promotedQuestionId": null,
+      "addedAtIteration": 1,
+      "resolvedAtIteration": 4,
+      "frontierStatus": "answered"
+    },
+    {
+      "id": "question-4-can-a-new-operator-get-from-bots-create-through-doctor-bots-to-a-first-run-witho",
+      "inboxId": "F-2-007",
+      "text": "Can a new operator get from /bots:create through /doctor:bots to a first run without a refusal that names no remedy or an interruption that cannot resume?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 1,
+      "promotedQuestionId": null,
+      "addedAtIteration": 1,
+      "resolvedAtIteration": 5,
+      "frontierStatus": "answered"
+    }
+  ],
+  "carriedForwardOpenQuestions": [],
+  "uncoveredQuestions": [],
+  "keyFindings": [
+    {
+      "id": "finding-1-2-bots-run-answer-cannot-carry-scope-always-expires-so-the-documented-standing-gra",
+      "text": "**`/bots:run answer` cannot carry `--scope always --expires`, so the documented standing-grant path records `once` instead.** The run route declares only `item_id` and `answer_text` as answer inputs [SOURCE: .skilled/commands/bots/assets/bots-run-auto.yaml:33-34] and its step runs `answer {item_id} '{answer_text}'` with no scope flag [SOURCE: .skilled/commands/bots/assets/bots-run-auto.yaml:53]; the confirm twin is identical apart from its checkpoint [SOURCE: .skilled/commands/bots/assets/bots-run-confirm.yaml:64]. The presentation contract repeats the same two fields [SOURCE: .skilled/commands/bots/assets/bots-run-presentation.txt:17-18], and no run asset mentions scope or expires at all. Yet the execution reference documents `bots answer <item-id> <text> --scope once|deny` and `--scope always --expires <hours>` as the answer path [SOURCE: .skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md:47-48], and the USER-GUIDE presents a standing grant as an operator task [SOURCE: .skilled/skills/system-skilled-bots/USER-GUIDE.md:697-717]. The concrete failure: an operator asking `/bots:run` to answer with a standing grant gets the item answered with the CLI default `once`, so the same bot asks again at the next same-kind action — the opposite of the requested outcome — and nothing in the route says the scope was dropped. Why the current design is not enough: the input table is a hand-maintained copy of the CLI grammar, and no check compares it with `VERB_SPECS`; ADR-005 fixed quoting and doc claims, not the input set [SOURCE: specs/system-skilled-bots/004-continuous-improvement/decision-record.md:443-449]. Smallest change: add `scope` and `expires` inputs and append `--scope {scope}` and `--expires {expires}` only when given, in both run YAMLs and the presentation resolution table. No CLI change. History check: the 004 records hold the grant expiry rule (ARCHITECTURE decision 15) but never the command's ability to pass the flag; not ranked in earlier research.",
+      "addedAtIteration": 1,
+      "sources": [
+        "`.skilled/bin/bots.cjs` (usage block lines 33-214, `VERB_SPECS` lines 275-301, `parseArgs` lines 622-760, `main` lines 3871-4020)",
+        "`.skilled/skills/system-skilled-bots/mode-registry.json`",
+        "`.skilled/skills/system-skilled-bots/hub-router.json`",
+        "`.skilled/skills/system-skilled-bots/ARCHITECTURE.md` (lines 82, 409-412, 874-892)",
+        "`.skilled/commands/bots/run.md`, `schedule.md`, `status.md`, `create.md`",
+        "`.skilled/commands/bots/assets/bots-run-auto.yaml`, `bots-run-confirm.yaml`, `bots-run-presentation.txt`",
+        "`.skilled/commands/bots/assets/bots-schedule-auto.yaml`, `bots-schedule-confirm.yaml`, `bots-status-auto.yaml`, `bots-status-confirm.yaml`",
+        "`.skilled/commands/doctor/bots.md`",
+        "`.skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md`",
+        "`.skilled/skills/system-skilled-bots/USER-GUIDE.md` (lines 630, 697-717, 826-842, 1006-1018, 1871-1947)",
+        "`specs/system-skilled-bots/004-continuous-improvement/decision-record.md` (ADR-005, lines 410-470)",
+        "`specs/system-skilled-bots/005-bots-refinement-research/scratch/research-plan.md`"
+      ]
+    },
+    {
+      "id": "finding-1-4-bots-workflow-approve-has-no-command-route-so-a-chain-stopped-by-a-workflow-edit",
+      "text": "**`bots workflow approve` has no command route, so a chain stopped by a workflow edit can only be resumed from the shell, and the stop prints nothing.** Approving a workflow records the file's sha256 and the drain follows the chain only while the hash matches; an edit after approval \"stops the chain at that point and prints nothing\", and the documented remedy is to run `bots workflow approve` again [SOURCE: .skilled/skills/system-skilled-bots/USER-GUIDE.md:1941]. The verb exists in the CLI [SOURCE: .skilled/bin/bots.cjs:187], but the execution command's verb set excludes it [SOURCE: .skilled/commands/bots/run.md:13] and the hub vocabulary has no workflow keyword [SOURCE: .skilled/skills/system-skilled-bots/hub-router.json:58-75]. The concrete failure: a chain that stops after a workflow edit has no visible cause and no command remedy; the operator must know the shell verb from the guide. Why the current design is not enough: `workflow check` deliberately does not report approval drift because it never reads the approval [SOURCE: .skilled/skills/system-skilled-bots/USER-GUIDE.md:1941], so neither the checker nor a command surfaces the stall. Smallest change: add `workflow approve <workflow-id>` to the run verb set and one step, with the `approve workflow` keyword. The silent-stall notice itself belongs to the runtime's chain path and is recorded as an observation, not folded into this change. History check: the 004 cycle 01 rejected \"workflow check filter\" as documented design, not this.",
+      "addedAtIteration": 1,
+      "sources": [
+        "`.skilled/bin/bots.cjs` (usage block lines 33-214, `VERB_SPECS` lines 275-301, `parseArgs` lines 622-760, `main` lines 3871-4020)",
+        "`.skilled/skills/system-skilled-bots/mode-registry.json`",
+        "`.skilled/skills/system-skilled-bots/hub-router.json`",
+        "`.skilled/skills/system-skilled-bots/ARCHITECTURE.md` (lines 82, 409-412, 874-892)",
+        "`.skilled/commands/bots/run.md`, `schedule.md`, `status.md`, `create.md`",
+        "`.skilled/commands/bots/assets/bots-run-auto.yaml`, `bots-run-confirm.yaml`, `bots-run-presentation.txt`",
+        "`.skilled/commands/bots/assets/bots-schedule-auto.yaml`, `bots-schedule-confirm.yaml`, `bots-status-auto.yaml`, `bots-status-confirm.yaml`",
+        "`.skilled/commands/doctor/bots.md`",
+        "`.skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md`",
+        "`.skilled/skills/system-skilled-bots/USER-GUIDE.md` (lines 630, 697-717, 826-842, 1006-1018, 1871-1947)",
+        "`specs/system-skilled-bots/004-continuous-improvement/decision-record.md` (ADR-005, lines 410-470)",
+        "`specs/system-skilled-bots/005-bots-refinement-research/scratch/research-plan.md`"
+      ]
+    },
+    {
+      "id": "finding-1-3-a-standing-grant-cannot-be-inspected-or-revoked-through-any-command-and-bots-gra",
+      "text": "**A standing grant cannot be inspected or revoked through any command, and `bots grants list` is refused even inside a bot run.** `grants list --json` and `grants revoke <grant-id>` are built CLI verbs with documented output [SOURCE: .skilled/bin/bots.cjs:83-85] and the guide presents listing and revoking as the way a grant ends early [SOURCE: .skilled/skills/system-skilled-bots/USER-GUIDE.md:826-842]. The execution command's verb set stops at `skill propose` [SOURCE: .skilled/commands/bots/run.md:13], the status command's allowlist is the four read verbs and never grants [SOURCE: .skilled/skills/system-skilled-bots/mode-registry.json:90], and the hub vocabulary has no grants keyword [SOURCE: .skilled/skills/system-skilled-bots/hub-router.json:58-75]. The concrete failure: after a grant is created by an answer, \"what grants are live\" and \"revoke digest.send\" have no `/bots:` route; the hub defers and the only path is the shell, which the command contract forbids for the command layer. Why the current design is not enough: decision 15 gives every grant an expiry and the answer path writes it [SOURCE: .skilled/skills/system-skilled-bots/ARCHITECTURE.md:894], so the store is real and observable, but the read/revoke surface was never added to a command. Smallest change: the same `grants list|revoke` step named in finding 1, plus the `bot grants` and `revoke grant` keywords. History check: cycle 03 (ADR-005) reviewed the command claims and did not add routes; cycle 05 fixed the secret name grammar and `remember --list` flags, not this.",
+      "addedAtIteration": 1,
+      "sources": [
+        "`.skilled/bin/bots.cjs` (usage block lines 33-214, `VERB_SPECS` lines 275-301, `parseArgs` lines 622-760, `main` lines 3871-4020)",
+        "`.skilled/skills/system-skilled-bots/mode-registry.json`",
+        "`.skilled/skills/system-skilled-bots/hub-router.json`",
+        "`.skilled/skills/system-skilled-bots/ARCHITECTURE.md` (lines 82, 409-412, 874-892)",
+        "`.skilled/commands/bots/run.md`, `schedule.md`, `status.md`, `create.md`",
+        "`.skilled/commands/bots/assets/bots-run-auto.yaml`, `bots-run-confirm.yaml`, `bots-run-presentation.txt`",
+        "`.skilled/commands/bots/assets/bots-schedule-auto.yaml`, `bots-schedule-confirm.yaml`, `bots-status-auto.yaml`, `bots-status-confirm.yaml`",
+        "`.skilled/commands/doctor/bots.md`",
+        "`.skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md`",
+        "`.skilled/skills/system-skilled-bots/USER-GUIDE.md` (lines 630, 697-717, 826-842, 1006-1018, 1871-1947)",
+        "`specs/system-skilled-bots/004-continuous-improvement/decision-record.md` (ADR-005, lines 410-470)",
+        "`specs/system-skilled-bots/005-bots-refinement-research/scratch/research-plan.md`"
+      ]
+    },
+    {
+      "id": "finding-1-1-the-cli-has-25-verbs-and-only-17-have-a-command-path-five-operator-verbs-have-no",
+      "text": "**The CLI has 25 verbs and only 17 have a command path; five operator verbs have no owning command, no hub vocabulary and no mode.** The verb table lists run, disable, enable, pause, resume, inbox, enqueue, drain, answer, grants, chat, remember, channel, intake, secret, skill, schedule, status, activity, stop, routines, runs, workflow, ui, setup [SOURCE: .skilled/bin/bots.cjs:275-301]. `/bots:run` owns run, enqueue, drain, answer, chat, channel, remember and skill [SOURCE: .skilled/commands/bots/run.md:13]; `/bots:schedule` owns schedule, enable, disable, pause and resume [SOURCE: .skilled/commands/bots/assets/bots-schedule-auto.yaml:31-42]; `/bots:status` owns status, inbox, activity and routines [SOURCE: .skilled/commands/bots/status.md:19-21]. That leaves grants, intake, secret, stop, runs, workflow, ui and setup without a command. `ui` and `setup` are intentional: the status route names `bots ui` and never runs it [SOURCE: .skilled/commands/bots/status.md:21], and ARCHITECTURE decision 13 says setup adds no mode and no slash command [SOURCE: .skilled/skills/system-skilled-bots/ARCHITECTURE.md:892]. `intake` is a job payload started by `schedule install intake:<provider>`, not an operator verb [SOURCE: .skilled/bin/bots.cjs:44-52]. That leaves five operator verbs with no route: `grants` [SOURCE: .skilled/bin/bots.cjs:83-85], `secret` [SOURCE: .skilled/bin/bots.cjs:157-162], `stop` [SOURCE: .skilled/bin/bots.cjs:173], `runs` [SOURCE: .skilled/bin/bots.cjs:178-181] and `workflow` [SOURCE: .skilled/bin/bots.cjs:184-187]. The failure: a request such as \"revoke the send grant on digest\" scores no hub mode, because neither the registry aliases [SOURCE: .skilled/skills/system-skilled-bots/mode-registry.json:56] nor the hub vocabulary [SOURCE: .skilled/skills/system-skilled-bots/hub-router.json:58-75] names grants, secret, stop, runs or workflow; the hub then defers, and every command that could be chosen refuses the verb because its own list is shorter. The command layer also forbids running the CLI by hand [SOURCE: .skilled/commands/bots/run.md:23], so the operator has no sanctioned route at all. Why the current design is not enough: decision 11 froze four modes with one command each [SOURCE: .skilled/skills/system-skilled-bots/ARCHITECTURE.md:890], but nothing compares the CLI's verb table with the commands' verb lists, so a verb can ship with no owner and no test fails. Smallest change: extend `/bots:run`'s declared verb set with `grants list|revoke`, `stop` and `workflow approve`, one step per verb in both run YAMLs, and their keywords in the two alias lists; record `secret`, `runs`, `setup` and `ui` as CLI/screen-only in the architecture table. No CLI change, no new mode, no new command. History check: not in the 001 or 003 decision records and not fixed by the 004 cycles; cycle 03 touched only the command claims and the Bash grant (ADR-005), and cycle 05's \"secret verb\" item was test coverage [SOURCE: specs/system-skilled-bots/004-continuous-improvement/decision-record.md:410-470].",
+      "addedAtIteration": 1,
+      "sources": [
+        "`.skilled/bin/bots.cjs` (usage block lines 33-214, `VERB_SPECS` lines 275-301, `parseArgs` lines 622-760, `main` lines 3871-4020)",
+        "`.skilled/skills/system-skilled-bots/mode-registry.json`",
+        "`.skilled/skills/system-skilled-bots/hub-router.json`",
+        "`.skilled/skills/system-skilled-bots/ARCHITECTURE.md` (lines 82, 409-412, 874-892)",
+        "`.skilled/commands/bots/run.md`, `schedule.md`, `status.md`, `create.md`",
+        "`.skilled/commands/bots/assets/bots-run-auto.yaml`, `bots-run-confirm.yaml`, `bots-run-presentation.txt`",
+        "`.skilled/commands/bots/assets/bots-schedule-auto.yaml`, `bots-schedule-confirm.yaml`, `bots-status-auto.yaml`, `bots-status-confirm.yaml`",
+        "`.skilled/commands/doctor/bots.md`",
+        "`.skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md`",
+        "`.skilled/skills/system-skilled-bots/USER-GUIDE.md` (lines 630, 697-717, 826-842, 1006-1018, 1871-1947)",
+        "`specs/system-skilled-bots/004-continuous-improvement/decision-record.md` (ADR-005, lines 410-470)",
+        "`specs/system-skilled-bots/005-bots-refinement-research/scratch/research-plan.md`"
+      ]
+    },
+    {
+      "id": "finding-2-2-architecture-md-s-line-anchors-point-at-the-wrong-code-at-head-and-no-check-read",
+      "text": "**`ARCHITECTURE.md`'s line anchors point at the wrong code at HEAD, and no check reads them.** Section 1 says `bots ui`, `bots setup`, `bots workflow check`, `bots channel` and `bots intake` leave `main` before the refusals and cites `.skilled/bin/bots.cjs:3728`, `:3730` and `:3733` [SOURCE: .skilled/skills/system-skilled-bots/ARCHITECTURE.md:82]; at HEAD line 3728 is inside `uiOpenWindow`'s spawn handling [SOURCE: .skilled/bin/bots.cjs:3728-3733]. The same paragraph cites the four argument bars at `:3692`, `:3698`, `:3704` and `:3710`, but those lines are in the UI window code; the bars are at `main`'s opening, lines 3874-3892 [SOURCE: .skilled/bin/bots.cjs:3874-3892]. The child-marker claim cites `.skilled/bin/bots.cjs:359` [SOURCE: .skilled/skills/system-skilled-bots/ARCHITECTURE.md:828], and line 359 is a `catch` block [SOURCE: .skilled/bin/bots.cjs:359]. The `state-root.ts` row cites `runtime/lib/state-root.ts:25-29` for the path-naming claim [SOURCE: .skilled/skills/system-skilled-bots/ARCHITECTURE.md:185], and those lines are imports [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:25-29]. Every one of the 640 `path:line` anchors still resolves to an existing file and an in-range line, so a mechanical resolver cannot catch this; the drift is that the line moved inside the file. No test or script reads `ARCHITECTURE.md` [SOURCE: .skilled/skills/system-skilled-bots/runtime/tests/], and the 004 record shows the anchors had to be moved by a git-diff script once already [SOURCE: specs/system-skilled-bots/004-continuous-improvement/cycles.md:21]. The concrete failure: a reader following the anchor for the four bars lands in the screen's window launcher and cannot tell whether the doc is stale or the code changed behaviour. Why the current design is not enough: the document's own evidence contract is a line number into a 4,147-line file, and nothing resolves an anchor to the claim it is supposed to support. Smallest change: for the load-bearing anchors in sections 1, 2 and 6.2, cite the symbol as well as the line (`main` at `bots.cjs:3871`, `setupBarRefusal` at its definition), fix the ten stale anchors, and add one small test that asserts each named anchor's line contains its symbol. Leave the other 630 anchors and the code alone. History check: cycle 02 fixed stale anchors by script and recorded no guard; this is new evidence that the same drift has returned.",
+      "addedAtIteration": 2,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/ROUTER.md` (lines 17, 49, 53)",
+        "`.skilled/skills/system-skilled-bots/hub-router.json` (lines 71-75)",
+        "`.skilled/skills/system-skilled-bots/ARCHITECTURE.md` (lines 82, 185, 405-412, 828)",
+        "`.skilled/skills/system-skilled-bots/mode-registry.json` (lines 43-70, 82-94)",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:25-29`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:95-101`",
+        "`.skilled/bin/bots.cjs` (lines 359, 3692-3733, 3871-3892)",
+        "`.skilled/commands/bots/assets/bots-schedule-auto.yaml`, `bots-schedule-confirm.yaml`, `bots-run-auto.yaml`",
+        "`.skilled/bin/lib/compiled-routing/009-parent-hub-rollout/011-system-skilled-bots/lib/registry-compiler.cjs:255-260`",
+        "`.skilled/bin/lib/compiled-routing/013-live-activation/activation/system-skilled-bots/manifest.json`",
+        "`.skilled/commands/doctor/scripts/parent-skill-check.cjs:1355-1360`",
+        "`specs/system-skilled-bots/004-continuous-improvement/decision-record.md` (ADR-005)",
+        "`specs/system-skilled-bots/004-continuous-improvement/cycles.md` (cycle 02 row)",
+        "`specs/system-skilled-bots/001-headless-bots-first-build/decision-record.md` (D5)"
+      ]
+    },
+    {
+      "id": "finding-2-1-router-md-and-hub-router-json-disagree-on-three-status-keywords-and-a-request-th",
+      "text": "**`ROUTER.md` and `hub-router.json` disagree on three status keywords, and a request those keywords cover defers at stage one.** The router's machine block lists 41 status keywords, among them `bots runs`, `bot run history` and `list bot runs` [SOURCE: .skilled/skills/system-skilled-bots/ROUTER.md:54]. The hub vocabulary that actually scores the request holds 38 and none of those three [SOURCE: .skilled/skills/system-skilled-bots/hub-router.json:71-75]. The router itself says `hub-router.json` selects the mode and this file never re-decides it [SOURCE: .skilled/skills/system-skilled-bots/ROUTER.md:22], and it says the two lists must be kept in sync [SOURCE: .skilled/skills/system-skilled-bots/ROUTER.md:41]. The concrete failure: a request that matches only \"list bot runs\" scores no mode in `hub-router.json`, so the hub takes its defer outcome, while `ROUTER.md` claims the status leaves are what loads; the reader who trusts the machine block believes a route exists that cannot fire. Nothing compares the two lists: the parent-skill check's vocabulary parity compares registry aliases with `hub-router.json` classes, not `ROUTER.md`'s python block [SOURCE: .skilled/commands/doctor/scripts/parent-skill-check.cjs:1355-1360]. Why the current design is not enough: a stage-two document that duplicates stage-one vocabulary by hand is a second source of truth with no guard, and `ROUTER.md` is the file developers read for the intent model. Smallest change: delete the three phrases from `ROUTER.md`'s status row so the stage-two projection matches the stage-one vocabulary; the status command cannot run `bots runs` today, so promising it is the worse of the two. Leave `hub-router.json` and the command untouched. History check: not in a decision record and not fixed by the 004 cycles; cycle 03 (ADR-005) touched the command metadata and the hub catalog, not this python block.",
+      "addedAtIteration": 2,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/ROUTER.md` (lines 17, 49, 53)",
+        "`.skilled/skills/system-skilled-bots/hub-router.json` (lines 71-75)",
+        "`.skilled/skills/system-skilled-bots/ARCHITECTURE.md` (lines 82, 185, 405-412, 828)",
+        "`.skilled/skills/system-skilled-bots/mode-registry.json` (lines 43-70, 82-94)",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:25-29`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:95-101`",
+        "`.skilled/bin/bots.cjs` (lines 359, 3692-3733, 3871-3892)",
+        "`.skilled/commands/bots/assets/bots-schedule-auto.yaml`, `bots-schedule-confirm.yaml`, `bots-run-auto.yaml`",
+        "`.skilled/bin/lib/compiled-routing/009-parent-hub-rollout/011-system-skilled-bots/lib/registry-compiler.cjs:255-260`",
+        "`.skilled/bin/lib/compiled-routing/013-live-activation/activation/system-skilled-bots/manifest.json`",
+        "`.skilled/commands/doctor/scripts/parent-skill-check.cjs:1355-1360`",
+        "`specs/system-skilled-bots/004-continuous-improvement/decision-record.md` (ADR-005)",
+        "`specs/system-skilled-bots/004-continuous-improvement/cycles.md` (cycle 02 row)",
+        "`specs/system-skilled-bots/001-headless-bots-first-build/decision-record.md` (D5)"
+      ]
+    },
+    {
+      "id": "finding-2-3-the-scheduling-mode-is-declared-read-only-in-four-places-while-its-own-workflow-",
+      "text": "**The scheduling mode is declared read-only in four places while its own workflow installs a launchd agent, and the execution row's \"no file writes\" is contradicted by its own YAML.** `mode-registry.json` sets `mutatesWorkspace: false` for `skilled-bot-scheduling` [SOURCE: .skilled/skills/system-skilled-bots/mode-registry.json:69], and both schedule workflows repeat `mutates_workspace: false` [SOURCE: .skilled/commands/bots/assets/bots-schedule-auto.yaml:18] [SOURCE: .skilled/commands/bots/assets/bots-schedule-confirm.yaml:20], while the same file's `allowed_targets` name \"a launchd agent under ~/Library/LaunchAgents, through the installer only, on install and uninstall\" and \"control state under the user-level state root\" [SOURCE: .skilled/commands/bots/assets/bots-schedule-auto.yaml:19-21]. `ARCHITECTURE.md`'s mode table says `skilled-bot-scheduling` may run `node .skilled/bin/bots.cjs`, \"with no file writes\" [SOURCE: .skilled/skills/system-skilled-bots/ARCHITECTURE.md:411], and says the same of `skilled-bot-execution` [SOURCE: .skilled/skills/system-skilled-bots/ARCHITECTURE.md:410] while that mode's own YAML sets `mutates_workspace: true` [SOURCE: .skilled/commands/bots/assets/bots-run-auto.yaml:18]. The compiled route derives `effectClass: 'read-only'` from this flag [SOURCE: .skilled/bin/lib/compiled-routing/009-parent-hub-rollout/011-system-skilled-bots/lib/registry-compiler.cjs:255-260], and the hub is served compiled, not shadow [SOURCE: .skilled/bin/lib/compiled-routing/013-live-activation/activation/system-skilled-bots/manifest.json]. The concrete failure: a policy or review that trusts the read-only classification will let a scheduling session install an agent with no approval step, and the architecture table tells a reader the install writes nothing. Why the current design is not enough: ADR-005 already fixed the same class of false read-only claim on the status command and explicitly left the registry's declared surface as the contract [SOURCE: specs/system-skilled-bots/004-continuous-improvement/decision-record.md:443-449], but it did not check the other three modes against their own workflows. Smallest change: set `mutatesWorkspace: true` for `skilled-bot-scheduling` and `mutates_workspace: true` in the two schedule YAMLs, and correct the execution and scheduling rows in the architecture table; leave the status mode's flag as ADR-005 left it. History check: same claim class as ADR-005, new evidence is the schedule workflow's own `allowed_targets`, so this fixes an omission ADR-005 did not reach.",
+      "addedAtIteration": 2,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/ROUTER.md` (lines 17, 49, 53)",
+        "`.skilled/skills/system-skilled-bots/hub-router.json` (lines 71-75)",
+        "`.skilled/skills/system-skilled-bots/ARCHITECTURE.md` (lines 82, 185, 405-412, 828)",
+        "`.skilled/skills/system-skilled-bots/mode-registry.json` (lines 43-70, 82-94)",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:25-29`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:95-101`",
+        "`.skilled/bin/bots.cjs` (lines 359, 3692-3733, 3871-3892)",
+        "`.skilled/commands/bots/assets/bots-schedule-auto.yaml`, `bots-schedule-confirm.yaml`, `bots-run-auto.yaml`",
+        "`.skilled/bin/lib/compiled-routing/009-parent-hub-rollout/011-system-skilled-bots/lib/registry-compiler.cjs:255-260`",
+        "`.skilled/bin/lib/compiled-routing/013-live-activation/activation/system-skilled-bots/manifest.json`",
+        "`.skilled/commands/doctor/scripts/parent-skill-check.cjs:1355-1360`",
+        "`specs/system-skilled-bots/004-continuous-improvement/decision-record.md` (ADR-005)",
+        "`specs/system-skilled-bots/004-continuous-improvement/cycles.md` (cycle 02 row)",
+        "`specs/system-skilled-bots/001-headless-bots-first-build/decision-record.md` (D5)"
+      ]
+    },
+    {
+      "id": "finding-3-1-race-vitest-ts-fails-the-suite-when-the-scheduler-is-slow-not-when-the-product-i",
+      "text": "**`race.vitest.ts` fails the suite when the scheduler is slow, not when the product is wrong.** The test runs 50 rounds of two drains released by a barrier and asserts that the losing drain reports a lost claim in more than half of them [SOURCE: .skilled/skills/system-skilled-bots/runtime/tests/race.vitest.ts:112-120], with `ROUNDS = 50` [SOURCE: .skilled/skills/system-skilled-bots/runtime/tests/race.vitest.ts:25]. The comment in the test itself says the barrier makes both drains list the request \"in most rounds\" and that without it the loser usually finds an empty folder [SOURCE: .skilled/skills/system-skilled-bots/runtime/tests/race.vitest.ts:116-117], so an empty folder is a legitimate outcome, not a defect. The concrete failure: on a loaded host where the first drain claims before the second lists, every per-round assertion passes (one `ran` line, one joined record, an empty inbox) and the final `lostClaims > 25` still fails, turning a green product into a red suite. Why the current design is not enough: the suite has no retry to absorb it [SOURCE: .skilled/skills/system-skilled-bots/runtime/vitest.config.ts:49], and the lost-claim path is already covered deterministically by the orphaned-claim tests that plant a claimed request and a sidecar [SOURCE: .skilled/skills/system-skilled-bots/runtime/tests/race.vitest.ts:123-140]. Smallest change: delete the single aggregate assertion at line 120 and keep the per-round checks and the log line; the planted-claim tests keep the lost-claim branch covered. History check: the known-limitations list names this test as one that \"can flake on a loaded host\" and records that cycle 05 held it for a later tests cycle [SOURCE: specs/system-skilled-bots/004-continuous-improvement/implementation-summary.md:185], so this is the promised follow-up, not a reopened decision.",
+      "addedAtIteration": 3,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/tests/race.vitest.ts` (lines 25, 112-140)",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts:550-557`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/chain.vitest.ts:548-590`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/action-kind.vitest.ts:120-150`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/cli-intake.vitest.ts:57-62`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:674-844`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/answer.ts:334`",
+        "`.skilled/skills/system-skilled-bots/runtime/vitest.config.ts:49`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/data.rs:924-954`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/argv.rs:42-50`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs:2690-3013`",
+        "`.skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md` (lines 37, 2462-2469)",
+        "`specs/system-skilled-bots/004-continuous-improvement/cycles.md:24`",
+        "`specs/system-skilled-bots/004-continuous-improvement/implementation-summary.md:185`"
+      ]
+    },
+    {
+      "id": "finding-3-3-a-rust-timeout-test-asserts-a-900-ms-scheduling-margin-so-a-loaded-host-fails-a-",
+      "text": "**A Rust timeout test asserts a 900 ms scheduling margin, so a loaded host fails a kill that did happen.** `child_past_timeout_is_killed` injects a 1 second read timeout and asserts the worker replies with `FailKind::Timeout` and that the whole call took under 1,900 ms [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/data.rs:924-954]. The production bound is 10 seconds and the test already injects the shorter one [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/argv.rs:42-50], so the `FailKind::Timeout` assertion is the proof the kill happened; the 1,900 ms ceiling only measures how quickly the test host scheduled the kill. The concrete failure: on a loaded machine the child is killed at the deadline but the test fails on the margin. Why the current design is not enough: the injected timeout makes the deadline deterministic, but the elapsed ceiling reintroduces wall-clock dependence in the assertion, and there is no retry. Smallest change: drop the `elapsed < 1900 ms` assertion, or replace it with `elapsed >= read_timeout`; the error kind already fails the test when the deadline does not fire. History check: the known-limitations list names the clock-dependent tests as held [SOURCE: specs/system-skilled-bots/004-continuous-improvement/implementation-summary.md:185] but does not name this Rust one; this is new evidence for the same held item.",
+      "addedAtIteration": 3,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/tests/race.vitest.ts` (lines 25, 112-140)",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts:550-557`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/chain.vitest.ts:548-590`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/action-kind.vitest.ts:120-150`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/cli-intake.vitest.ts:57-62`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:674-844`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/answer.ts:334`",
+        "`.skilled/skills/system-skilled-bots/runtime/vitest.config.ts:49`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/data.rs:924-954`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/argv.rs:42-50`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs:2690-3013`",
+        "`.skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md` (lines 37, 2462-2469)",
+        "`specs/system-skilled-bots/004-continuous-improvement/cycles.md:24`",
+        "`specs/system-skilled-bots/004-continuous-improvement/implementation-summary.md:185`"
+      ]
+    },
+    {
+      "id": "finding-3-2-the-answer-lock-wait-test-spends-two-real-seconds-to-assert-a-wall-clock-floor-t",
+      "text": "**The answer lock-wait test spends two real seconds to assert a wall-clock floor the refusal already proves.** `answer.vitest.ts` writes a fresh lock held by the test process, calls `answerItem`, and asserts both the `item-busy` refusal and `elapsed >= 1,900` [SOURCE: .skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts:550-557]. The 2,000 ms wait and the 50 ms poll are real time in `needs-you.ts` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:681-684], and the known-limitations list already records this lower bound as flaky on a loaded host [SOURCE: specs/system-skilled-bots/004-continuous-improvement/implementation-summary.md:185]. The concrete failure: the test costs two seconds every run and can still fail on a clock or scheduling anomaly, while the `item-busy` refusal, the `held by pid … since …` detail and the still-held lock already prove the wait happened. Why the current design is not enough: the module takes an injected `now` for the item's timestamps [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:334] but its lock wait reads `Date.now()` directly, so the test cannot shorten the wait without a runtime parameter. Smallest change: drop the `elapsed >= 1,900` assertion and keep the refusal assertions; the test still waits, but a clock anomaly can no longer fail it, and no runtime surface changes. A sleep injection in `needs-you.ts` would remove the two seconds too, but that trades a runtime parameter for test time and is not the smallest first step. History check: same record entry as finding 1; this is the answer lock-wait item named there.",
+      "addedAtIteration": 3,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/tests/race.vitest.ts` (lines 25, 112-140)",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts:550-557`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/chain.vitest.ts:548-590`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/action-kind.vitest.ts:120-150`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/cli-intake.vitest.ts:57-62`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:674-844`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/answer.ts:334`",
+        "`.skilled/skills/system-skilled-bots/runtime/vitest.config.ts:49`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/data.rs:924-954`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/argv.rs:42-50`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs:2690-3013`",
+        "`.skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md` (lines 37, 2462-2469)",
+        "`specs/system-skilled-bots/004-continuous-improvement/cycles.md:24`",
+        "`specs/system-skilled-bots/004-continuous-improvement/implementation-summary.md:185`"
+      ]
+    },
+    {
+      "id": "finding-3-4-the-playbook-s-automated-stand-in-table-omits-pty-smoke-rs-so-the-whole-screen-w",
+      "text": "**The playbook's automated stand-in table omits `pty_smoke.rs`, so the whole screen wave is recorded SKIP on a runner that has no display even though a real pseudo-terminal target covers part of it.** The playbook says BOT-059 to BOT-090, BOT-094, BOT-095, BOT-100 to BOT-105 and BOT-120 to BOT-130 \"need an interactive terminal, because an operator presses the keys and reads the screen\" [SOURCE: .skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md:37], and its stand-in table maps `answer_flow.rs`, `render_keys.rs`, `panes.rs`, `cli_client.rs` and `end_to_end.rs` to named scenarios [SOURCE: .skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md:2462-2469]. `pty_smoke.rs` is absent from that table, although it builds the screen binary and drives it through a real pseudo-terminal, covering a pasted run that sends nothing, mouse capture under `--no-mouse`, `print` on exit, a held send and the editor round trip [SOURCE: .skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs:2690-3013]. The concrete failure: a release run without a display records the screen class SKIP and reports no coverage, even though `cargo test --test pty_smoke` would exercise the same keys through a PTY and catch a regression. Why the current design is not enough: the stand-in table is hand-maintained and nothing compares the test targets on disk with the table's rows, so a target can exist and still not count. Smallest change: add one `pty_smoke.rs` row to the table naming the scenarios its tests cover, and add the file to the wave note at line 37 as a target an agent runner may run. Leave the operator-only window turns (BOT-094, BOT-095) as they are. History check: not in a decision record; cycle 05 held the channel setup manual sheet, the handshake check gates and the timings, not this mapping.",
+      "addedAtIteration": 3,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/tests/race.vitest.ts` (lines 25, 112-140)",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts:550-557`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/chain.vitest.ts:548-590`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/action-kind.vitest.ts:120-150`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/cli-intake.vitest.ts:57-62`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:674-844`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/answer.ts:334`",
+        "`.skilled/skills/system-skilled-bots/runtime/vitest.config.ts:49`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/data.rs:924-954`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/src/cli/argv.rs:42-50`",
+        "`.skilled/skills/system-skilled-bots/runtime/bots-tui/tests/pty_smoke.rs:2690-3013`",
+        "`.skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md` (lines 37, 2462-2469)",
+        "`specs/system-skilled-bots/004-continuous-improvement/cycles.md:24`",
+        "`specs/system-skilled-bots/004-continuous-improvement/implementation-summary.md:185`"
+      ]
+    },
+    {
+      "id": "finding-4-2-bots-run-channel-listen-never-returns-so-a-route-whose-purpose-is-to-report-one-",
+      "text": "**`/bots:run channel listen` never returns, so a route whose purpose is to report one exit code blocks the session instead.** The run route's channel subverbs include `listen` [SOURCE: .skilled/commands/bots/assets/bots-run-auto.yaml:38], and `bots channel listen <channel>` runs one transport \"until stopped\" [SOURCE: .skilled/bin/bots.cjs:139-140]. The route's purpose is to \"run exactly one bots CLI verb … and report its exit code with its meaning\" [SOURCE: .skilled/commands/bots/assets/bots-run-auto.yaml:5], and its output contract ends with STATUS=OK or STATUS=FAIL [SOURCE: .skilled/commands/bots/assets/bots-run-auto.yaml:61-63]. The concrete failure: an operator asking `/bots:run channel listen telegram` gets a foreground process that holds the session until they interrupt it, and the route can never print its result; the supported way to keep a listener alive is the installed `listen:<channel>` job, which `/bots:schedule` owns [SOURCE: .skilled/commands/bots/assets/bots-schedule-auto.yaml:44]. Why the current design is not enough: the free-text `channel_args` makes every channel subverb legal, and nothing distinguishes a verb that returns from one that does not. Smallest change: drop `listen` from the channel subverb list in the run router, both YAMLs, and the presentation resolution table, and point a listener request at `/bots:schedule listen:<channel>`. Leave `channel send`, `drain`, `link`, `unlink`, `roster` and `list` in run. History check: not in a decision record and not fixed by a 004 cycle; cycle 04's channel work covered the `--secret` grammar and the setup steps.",
+      "addedAtIteration": 4,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/mode-registry.json` (lines 43-70)",
+        "`.skilled/commands/bots/assets/bots-run-auto.yaml` (lines 5, 22, 38, 55, 61-63)",
+        "`.skilled/commands/bots/assets/bots-run-confirm.yaml` (lines 24, 40)",
+        "`.skilled/commands/bots/assets/bots-run-presentation.txt:22`",
+        "`.skilled/commands/bots/assets/bots-schedule-auto.yaml:44`",
+        "`.skilled/commands/bots/run.md:15`",
+        "`.skilled/bin/bots.cjs:139-146`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:29,1310`",
+        "`specs/system-skilled-bots/004-continuous-improvement/decision-record.md` (ADR-005)"
+      ]
+    },
+    {
+      "id": "finding-4-1-bots-run-can-install-a-launchd-job-through-channel-setup-contradicting-its-own-i",
+      "text": "**`/bots:run` can install a launchd job through `channel setup`, contradicting its own invariant that the route \"never writes a plist, calls launchctl\".** The run route accepts `channel` as a free-text argument and lists `setup` among its subverbs [SOURCE: .skilled/commands/bots/assets/bots-run-auto.yaml:38] [SOURCE: .skilled/commands/bots/assets/bots-run-confirm.yaml:40], and its step passes that text straight to the CLI [SOURCE: .skilled/commands/bots/assets/bots-run-auto.yaml:55]. `bots channel setup` is the guided flow that stores secrets, starts the channel's jobs and links the operator [SOURCE: .skilled/bin/bots.cjs:141-146], and the setup module calls `installSchedule` and `uninstallSchedule` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:29] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:1310]. The same run route declares in its mutation boundary that it \"never writes a plist, calls launchctl or edits the bots runtime by hand\" [SOURCE: .skilled/commands/bots/assets/bots-run-auto.yaml:22] [SOURCE: .skilled/commands/bots/assets/bots-run-confirm.yaml:24], and the registry lists job installation as the scheduling mode's work [SOURCE: .skilled/skills/system-skilled-bots/mode-registry.json:63-70]. The concrete failure: `/bots:run channel setup telegram` installs a launchd agent from the execution route, so the route a reviewer trusts as \"no plist, no launchctl\" performs the one write the scheduling mode exists to own; an operator or policy that approves execution but not scheduling gets an install anyway. Why the current design is not enough: the allowlist is the whole CLI for both modes [SOURCE: .skilled/skills/system-skilled-bots/mode-registry.json:50] [SOURCE: .skilled/skills/system-skilled-bots/mode-registry.json:70], and the only hold on the step is the model reading the invariant, which the route's own input list contradicts. Smallest change: keep `channel setup` in the run route (the guided channel flow lives there and moving it would strand the documented first-run path), and replace the absolute clause in both run YAML invariants with the one exception: a plist is written and launchctl called only through `channel setup`, which asks its own typed yes. Leave the CLI, the scheduling route and the registry alone. History check: ADR-005 corrected the status command's read-only claim, not the run route's plist claim [SOURCE: specs/system-skilled-bots/004-continuous-improvement/decision-record.md:443-449]; the 004 cycle 04 fixed the channel `--secret` grammar, not this boundary.",
+      "addedAtIteration": 4,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/mode-registry.json` (lines 43-70)",
+        "`.skilled/commands/bots/assets/bots-run-auto.yaml` (lines 5, 22, 38, 55, 61-63)",
+        "`.skilled/commands/bots/assets/bots-run-confirm.yaml` (lines 24, 40)",
+        "`.skilled/commands/bots/assets/bots-run-presentation.txt:22`",
+        "`.skilled/commands/bots/assets/bots-schedule-auto.yaml:44`",
+        "`.skilled/commands/bots/run.md:15`",
+        "`.skilled/bin/bots.cjs:139-146`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:29,1310`",
+        "`specs/system-skilled-bots/004-continuous-improvement/decision-record.md` (ADR-005)"
+      ]
+    },
+    {
+      "id": "finding-5-1-bots-create-checks-the-bot-id-grammar-only-on-the-recipe-path-so-a-template-crea",
+      "text": "**`/bots:create` checks the bot id grammar only on the recipe path, so a template create writes a `BOT.md` the checker immediately refuses.** The recipe path validates `{recipe}` and `{bot_id}` against lowercase letters, digits and hyphens before the copy [SOURCE: .skilled/commands/bots/assets/bots-create-auto.yaml:42], and the confirm twin does the same [SOURCE: .skilled/commands/bots/assets/bots-create-confirm.yaml:44]. The template path has no such step: it copies the template and replaces `<your-bot-id>` with `{bot_id}` as given [SOURCE: .skilled/commands/bots/assets/bots-create-auto.yaml:44], while the route's own input table already says the id is \"Lowercase letters, digits and hyphens\" [SOURCE: .skilled/commands/bots/assets/bots-create-auto.yaml:31]. The runtime refuses any other id shape with `id-invalid` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:355-356]. The concrete failure: `/bots:create MyBot` writes `bots/MyBot/BOT.md` with `id: MyBot`, then `/doctor:bots` fails `definition.id-invalid`, and the operator must edit or recreate a file the create route should not have written. Why the current design is not enough: the grammar lives in three descriptions (the router input, the presentation table and the recipe step) and only the recipe step executes it, so the template path's guard is a sentence the model may or may not enforce. Smallest change: move the id check ahead of both copies, as one step that runs whether or not a recipe is given, in both create YAMLs. Leave the recipe parameter checks as they are. History check: not in a decision record; cycle 04 fixed setup and channel refusals, not this validation order.",
+      "addedAtIteration": 5,
+      "sources": [
+        "`.skilled/commands/bots/assets/bots-create-auto.yaml` (lines 31, 40-47)",
+        "`.skilled/commands/bots/assets/bots-create-confirm.yaml` (lines 33, 42-46, 62)",
+        "`.skilled/commands/bots/assets/bots-create-presentation.txt` (lines 95-105)",
+        "`.skilled/commands/doctor/bots.md`",
+        "`.skilled/commands/doctor/assets/doctor-bots-auto.yaml` (lines 38-39, 43-46)",
+        "`.skilled/commands/doctor/assets/doctor-bots-presentation.txt` (lines 96-115)",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/definition.ts` (lines 5-9, 130, 350-360)",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts:1172`",
+        "`.skilled/skills/system-skilled-bots/scripts/bot-check.cjs` (lines 5-25, 113-145)",
+        "`.skilled/skills/system-skilled-bots/ARCHITECTURE.md:892`"
+      ]
+    },
+    {
+      "id": "finding-5-2-a-recipe-create-cannot-resume-after-an-interruption-the-file-is-written-the-oper",
+      "text": "**A recipe create cannot resume after an interruption: the file is written, the operator commands are never printed, and the rerun refuses instead of finishing.** The recipe path copies `bot.txt` to `bots/<id>/BOT.md` [SOURCE: .skilled/commands/bots/assets/bots-create-auto.yaml:43], prints the recipe's operator commands only at the end [SOURCE: .skilled/commands/bots/assets/bots-create-auto.yaml:47], and refuses outright when the target file already exists [SOURCE: .skilled/commands/bots/assets/bots-create-auto.yaml:40]. The confirm twin has the same order, and its checkpoint admits the draft is already on disk by then [SOURCE: .skilled/commands/bots/assets/bots-create-confirm.yaml:62]. The concrete failure: an interruption between the copy and the print leaves a valid `BOT.md` and no operator commands; rerunning the same command stops with STATUS=FAIL because \"a recipe only creates a new bot\", so the operator must find the recipe's commands in the gallery themselves. Why the current design is not enough: the route's resume rule (read the existing file and edit only the named fields) exists only on the template path [SOURCE: .skilled/commands/bots/assets/bots-create-auto.yaml:44], and the recipe path treats an existing file as an error rather than a finished draft. Smallest change: when the target exists on the recipe path, do not write; re-render the recipe's commands from `recipe.json` and report that the file already exists, then end STATUS=OK. Leave the create-new case as it is. History check: not in a decision record; the 004 cycles fixed recipe instantiation and the create-mode rename, not this resume edge.",
+      "addedAtIteration": 5,
+      "sources": [
+        "`.skilled/commands/bots/assets/bots-create-auto.yaml` (lines 31, 40-47)",
+        "`.skilled/commands/bots/assets/bots-create-confirm.yaml` (lines 33, 42-46, 62)",
+        "`.skilled/commands/bots/assets/bots-create-presentation.txt` (lines 95-105)",
+        "`.skilled/commands/doctor/bots.md`",
+        "`.skilled/commands/doctor/assets/doctor-bots-auto.yaml` (lines 38-39, 43-46)",
+        "`.skilled/commands/doctor/assets/doctor-bots-presentation.txt` (lines 96-115)",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/definition.ts` (lines 5-9, 130, 350-360)",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts:1172`",
+        "`.skilled/skills/system-skilled-bots/scripts/bot-check.cjs` (lines 5-25, 113-145)",
+        "`.skilled/skills/system-skilled-bots/ARCHITECTURE.md:892`"
+      ]
+    },
+    {
+      "id": "finding-6-1-bots-status-s-metadata-hint-offers-all-to-every-view-including-the-two-the-comma",
+      "text": "**`/bots:status`'s metadata hint offers `--all` to every view, including the two the command refuses it on.** The metadata entry's `argumentHint` reads `[status|activity|inbox|routines] [--json] [--all] [--repo <path>]` [SOURCE: .skilled/skills/system-skilled-bots/command-metadata.json:156], while the command's frontmatter separates the views and gives `--all` only to status and inbox [SOURCE: .skilled/commands/bots/status.md:3]. The workflow steps say the activity and routines verbs take no `--all` [SOURCE: .skilled/commands/bots/assets/bots-status-auto.yaml:39], the presentation's input table says the same per view [SOURCE: .skilled/commands/bots/assets/bots-status-presentation.txt:16], the activity verb spec accepts only `--json` and `--explain` [SOURCE: .skilled/bin/bots.cjs:294], and the parser refuses any other option with `<verb> takes no --<option>` [SOURCE: .skilled/bin/bots.cjs:658]. The read-only mirror check reports `/bots:status argumentHint differs from frontmatter` at HEAD and exits 0 because prose divergence is a warning unless `--strict` [SOURCE: .skilled/commands/doctor/scripts/command-catalog-mirror-check.cjs:29-33]. The concrete failure: an agent or reader that takes the catalog hint at face value runs `/bots:status activity --all`, which the route and the CLI refuse; the one copy the advisor reads is the copy that is wrong. Why the current design is not enough: the mirror check sees the divergence but tolerates it as phrasing, and this one is semantic (which flag each view accepts), not phrasing. Smallest change: replace the metadata `argumentHint` with the frontmatter's two-group form. One line; leave the check's warning tier alone. History check: ADR-005 rejected a finding about the command hint's `--all` on the ground that the hint is the union of the views' flags and the workflow names the per-view rule [SOURCE: specs/system-skilled-bots/004-continuous-improvement/decision-record.md:445-447]; this is a different copy (the metadata, not the command hint) and it drops the per-view grouping the command hint keeps, so the new evidence is the mirror check's own warning.",
+      "addedAtIteration": 6,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/command-metadata.json` (lines 15, 156)",
+        "`.skilled/commands/bots/status.md:3`",
+        "`.skilled/commands/bots/assets/bots-status-auto.yaml:39`",
+        "`.skilled/commands/bots/assets/bots-status-presentation.txt:16`",
+        "`.skilled/bin/bots.cjs:294,658`",
+        "`.skilled/commands/bots/assets/bots-create-auto.yaml` (lines 5, 44)",
+        "`.skilled/skills/system-skilled-bots/hub-router.json:52-56`",
+        "`.skilled/skills/system-skilled-bots/USER-GUIDE.md:1871`",
+        "`.skilled/commands/doctor/scripts/command-catalog-mirror-check.cjs` (lines 29-33; run read-only at HEAD)",
+        "`specs/system-skilled-bots/004-continuous-improvement/decision-record.md` (ADR-005)"
+      ]
+    },
+    {
+      "id": "finding-6-2-the-bots-create-metadata-claims-make-a-workflow-but-the-command-has-no-step-that",
+      "text": "**The `/bots:create` metadata claims \"make a workflow\", but the command has no step that writes a workflow file.** The create entry lists `make a workflow` among its owned signals [SOURCE: .skilled/skills/system-skilled-bots/command-metadata.json:15], and its purpose and steps write only `bots/<bot-id>/BOT.md` from the template or a recipe [SOURCE: .skilled/commands/bots/assets/bots-create-auto.yaml:5] [SOURCE: .skilled/commands/bots/assets/bots-create-auto.yaml:44]. A workflow is a separate file, `bots/<workflow-id>.workflow.yaml`, with its own parser and chain planner [SOURCE: .skilled/skills/system-skilled-bots/USER-GUIDE.md:1871], and no `/bots:` command owns authoring one. The hub's create vocabulary does not carry the phrase either [SOURCE: .skilled/skills/system-skilled-bots/hub-router.json:52-56], so the claim exists only in the advisor-facing metadata. The concrete failure: \"make a workflow that chains these two bots\" matches the create command's owned signal, the command writes a BOT.md instead, and the workflow file the request named is never created or mentioned. Why the current design is not enough: the metadata's `ownedSignals` are hand-kept and no check compares them with the command's actual writes; the mirror check compares hints and descriptions, not signals [SOURCE: .skilled/commands/doctor/scripts/command-catalog-mirror-check.cjs:29-33]. Smallest change: delete `make a workflow` from the create entry's owned signals. Leave workflow authoring as a documented hand-written file in USER-GUIDE section 8; a command for it is a product decision, not this fix. History check: the 004 cycle 01 rejected a \"workflow check filter\", not workflow authoring; not in the 001/003 decision records.",
+      "addedAtIteration": 6,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/command-metadata.json` (lines 15, 156)",
+        "`.skilled/commands/bots/status.md:3`",
+        "`.skilled/commands/bots/assets/bots-status-auto.yaml:39`",
+        "`.skilled/commands/bots/assets/bots-status-presentation.txt:16`",
+        "`.skilled/bin/bots.cjs:294,658`",
+        "`.skilled/commands/bots/assets/bots-create-auto.yaml` (lines 5, 44)",
+        "`.skilled/skills/system-skilled-bots/hub-router.json:52-56`",
+        "`.skilled/skills/system-skilled-bots/USER-GUIDE.md:1871`",
+        "`.skilled/commands/doctor/scripts/command-catalog-mirror-check.cjs` (lines 29-33; run read-only at HEAD)",
+        "`specs/system-skilled-bots/004-continuous-improvement/decision-record.md` (ADR-005)"
+      ]
+    },
+    {
+      "id": "finding-7-1-bots-run-models-chat-as-one-send-and-remember-as-one-append-so-a-search-or-a-for",
+      "text": "**`/bots:run` models chat as one send and remember as one append, so a search or a forget is executed as a send or an append instead of being routed or refused.** The run route's chat input is `message`, \"Required for chat, passed as `--message <text>`\" [SOURCE: .skilled/commands/bots/assets/bots-run-auto.yaml:37], and its step always runs `chat {bot_id} --message '{message}'` [SOURCE: .skilled/commands/bots/assets/bots-run-auto.yaml:54]; the remember input is `fact`, \"The fact to add\" [SOURCE: .skilled/commands/bots/assets/bots-run-auto.yaml:39], and its step always runs `remember '{fact}'` [SOURCE: .skilled/commands/bots/assets/bots-run-auto.yaml:56]. The confirm twin is identical [SOURCE: .skilled/commands/bots/assets/bots-run-confirm.yaml:39-41] [SOURCE: .skilled/commands/bots/assets/bots-run-confirm.yaml:65-67], and the presentation resolution table repeats the two fields [SOURCE: .skilled/commands/bots/assets/bots-run-presentation.txt:21-23]. The CLI and the guide document `chat <id> --transcript`, `--list`, `--search <text>`, `--rename`, `--reset`, `--delete` and `--prune --older-than <days>` [SOURCE: .skilled/skills/system-skilled-bots/USER-GUIDE.md:810-820], and `remember --list`, `remember --forget <entry-id>`, `--bot <id>` and `--type <type>` [SOURCE: .skilled/skills/system-skilled-bots/USER-GUIDE.md:2322]. The concrete failure: an operator asking `/bots:run` to \"search digest's chat for the invoice\" has a required `message` input and a send step, so the route either asks for a message or sends the search text as a new message; \"forget memory entry 3\" has one `fact` input and appends the text as a new fact. Both wrong operations are writes, and neither says the documented form was not available. Why the current design is not enough: the route's input table is a hand-kept single-form view of a multi-form verb, and no check compares it with the CLI's per-verb option list, so the missing forms are invisible until a request needs one. Smallest change: add the documented optional flags to the two inputs and steps — `transcript`, `list`, `search`, `rename`, `reset`, `delete`, `prune` and `older-than` for chat, `list`, `forget`, `bot` and `type` for remember — and pass each only when given, in both YAMLs and the presentation table. Leave the send and add forms as the defaults. History check: cycle 05 fixed `remember --list` refusing `--type` and `--as` in the CLI [SOURCE: specs/system-skilled-bots/004-continuous-improvement/cycles.md:24], but never added the forms to the command route; the 004 cycles' chat work was the screen redesign, not this route.",
+      "addedAtIteration": 7,
+      "sources": [
+        "`.skilled/commands/bots/assets/bots-run-auto.yaml` (lines 37-39, 54-56)",
+        "`.skilled/commands/bots/assets/bots-run-confirm.yaml` (lines 39-41, 65-67)",
+        "`.skilled/commands/bots/assets/bots-run-presentation.txt` (lines 21-23)",
+        "`.skilled/commands/bots/run.md:13`",
+        "`.skilled/bin/bots.cjs` (USAGE chat lines 92-108, remember lines 109-115, `VERB_SPECS` 286-287)",
+        "`.skilled/skills/system-skilled-bots/USER-GUIDE.md` (lines 810-820, 2322)",
+        "`specs/system-skilled-bots/004-continuous-improvement/cycles.md:24`"
+      ]
+    },
+    {
+      "id": "finding-8-1-bots-run-drain-reports-status-fail-run-failure-when-the-drain-succeeded-and-left",
+      "text": "**`/bots:run drain` reports STATUS=FAIL \"run failure\" when the drain succeeded and left requests for the next pass.** The route's exit step reads one table — \"0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision, 6 a chat message saved and waiting\" — and ends with STATUS=FAIL on any of 1, 2, 3 or 4 [SOURCE: .skilled/commands/bots/assets/bots-run-auto.yaml:58-59]. The drain verb returns the run-failure code when requests remain: after printing the lines it writes `bots: <n> request(s) remain in the watched folder for the next pass` and returns `EXIT_CODES.runFailure` [SOURCE: .skilled/bin/bots.cjs:974-976]. The USER-GUIDE states that meaning directly: a pass that finds a deferred request's time has not come \"prints the count left in the watched folder and exits 1\" [SOURCE: .skilled/skills/system-skilled-bots/USER-GUIDE.md:712]. The reference the route tells the executor to read does not list drain's exit 1 at all; its drain row stops after the quarantine causes [SOURCE: .skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md:44]. The concrete failure: an operator runs `/bots:run drain` while one request waits on a busy bot; the CLI prints the deferral and \"1 request(s) remain\", exits 1, and the route reports STATUS=FAIL \"run failure\", so a healthy pass that did exactly what the guide says looks broken. Why the current design is not enough: the exit table is per-route, not per-verb, and exit 1 already means three different things across the eight verbs (a failed run, requests left, a grant-list read failure), so no single mapping is right. Smallest change: special-case `drain` in the exit step — exit 1 means requests remain, so quote the stderr line and end STATUS=OK (or WARN), leaving every other verb's exit 1 as failure — in both run YAMLs, and add the meaning to the reference's drain row. History check: not in a decision record; the 004 cycles covered drain logic and the CLI text, not the command route's exit map.",
+      "addedAtIteration": 8,
+      "sources": [
+        "`.skilled/commands/bots/assets/bots-run-auto.yaml:58-59`",
+        "`.skilled/commands/bots/assets/bots-run-confirm.yaml:69-70`",
+        "`.skilled/bin/bots.cjs:974-976`",
+        "`.skilled/skills/system-skilled-bots/USER-GUIDE.md:712`",
+        "`.skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md:44`"
+      ]
+    },
+    {
+      "id": "finding-9-1-the-run-route-s-success-template-drops-the-cli-s-stdout-so-a-chat-reply-a-run-ou",
+      "text": "**The run route's success template drops the CLI's stdout, so a chat reply, a run outcome, an enqueue id and an answer's queued-resume line never reach the display.** The success template is Verb, Bot/item/run, Input, Exit and STATUS=OK [SOURCE: .skilled/commands/bots/assets/bots-run-presentation.txt:72-83]; the failure template, by contrast, carries `- Output: [the CLI output, quoted]` [SOURCE: .skilled/commands/bots/assets/bots-run-presentation.txt:85-91]. The route's output block says to render the success template on a zero exit [SOURCE: .skilled/commands/bots/assets/bots-run-auto.yaml:61-63], and the router says success output lives only in the presentation contract, so the executor is not free to add the reply itself [SOURCE: .skilled/commands/bots/run.md:63]. What is dropped: `chat` prints the bot's reply and appends it to the conversation [SOURCE: .skilled/skills/system-skilled-bots/USER-GUIDE.md:822-824]; `run` prints `bots: <id> run <run-id> completed` or its failure line [SOURCE: .skilled/skills/system-skilled-bots/USER-GUIDE.md:144-149]; `answer` prints the resume line and, with a standing grant, the grant line [SOURCE: .skilled/skills/system-skilled-bots/USER-GUIDE.md:697-725]; `enqueue` prints the request id the operator needs to follow it. The concrete failure: an operator asks `/bots:run chat digest --message \"what shipped?\"`; the run completes, the reply is stored and printed by the CLI, and the command shows only \"Verb: chat … Exit: 0\" with STATUS=OK, so the answer to the question is invisible until a second read. The same happens for a run's outcome and an enqueue's id. Why the current design is not enough: the success template was written for a route whose product was the exit code, but four of the eight verbs it covers produce text the operator asked for; the failure path already shows the fix, and the success path never got it. Smallest change: add `- Output: [the CLI stdout, quoted]` to the success template, as the failure template already has one. One file; the YAML output blocks already say to render that template. History check: not in a decision record; the 004 chat redesign changed the screen, and the cycle 04 CLI UX work changed refusals and setup flow, not this display.",
+      "addedAtIteration": 9,
+      "sources": [
+        "`.skilled/commands/bots/assets/bots-run-presentation.txt` (lines 72-91)",
+        "`.skilled/commands/bots/assets/bots-run-auto.yaml` (lines 54-63)",
+        "`.skilled/commands/bots/assets/bots-run-confirm.yaml` (lines 65-75)",
+        "`.skilled/commands/bots/run.md:63`",
+        "`.skilled/skills/system-skilled-bots/USER-GUIDE.md` (lines 144-149, 697-725, 822-824)"
+      ]
+    }
+  ],
+  "ruledOutDirections": [
+    {
+      "id": "ruled-out-d673eea6b929",
+      "text": "A fifth `/bots:*` command for the unowned verbs. Decision 11 freezes four modes with one command each [SOURCE: .skilled/skills/system-skilled-bots/ARCHITECTURE.md:890], and the gap is a mapping omission, not a new workflow.",
+      "contentHash": "d673eea6b929",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-56080de669ad",
+      "text": "Comparing auto and confirm assets step by step for a divergence found none: after normalizing the execution mode, each pair differs only by its checkpoint block and the CANCELLED output line. The flag check against `parseArgs` found every flag used by the four workflows is accepted for its verb (`--as`, `--source`, `--key`, `--message`, `--full-access`, `--port`, `--team`, `--repo`, `--json`, `--all`, `--explain`) [SOURCE: .skilled/bin/bots.cjs:622-760]. Q16's asset-parity half is clean; the failure is the missing grammar, not a divergence between the two files.",
+      "contentHash": "56080de669ad",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-f2f6ff297be8",
+      "text": "Narrowing the frontmatter `Bash` grant. ADR-005 held that question for the operator and showed the runtimes read the grammar differently [SOURCE: specs/system-skilled-bots/004-continuous-improvement/decision-record.md:443-460]; the registry allowlist is the declared surface and is enough for this finding.",
+      "contentHash": "f2f6ff297be8",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-4244ada36fc8",
+      "text": "Treating `bots setup` and `bots ui` as gaps. Decision 13 keeps setup commandless and the status route names the screen deliberately [SOURCE: .skilled/skills/system-skilled-bots/ARCHITECTURE.md:892] [SOURCE: .skilled/commands/bots/status.md:21].",
+      "contentHash": "4244ada36fc8",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-5af0fec014ff",
+      "text": "A mechanical anchor resolver (file exists, line in range) reports 640 of 640 anchors valid, because the drift is semantic: the cited line still exists, it just no longer holds the claim. That ruled out the cheap guard as sufficient and forced the symbol-plus-assertion shape.",
+      "contentHash": "5af0fec014ff",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-517f1c696e4b",
+      "text": "A new documentation-drift daemon or a doc build step. The failure is one stale projection and one hand-kept duplicate; the check for each fits in the existing test tree.",
+      "contentHash": "517f1c696e4b",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-94cab861a41e",
+      "text": "Comparing the feature catalog's activity groups (seven) with `activity.ts` found agreement, so no finding there.",
+      "contentHash": "94cab861a41e",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-5a3a0c7cbc0e",
+      "text": "Re-litigating the status command's read-only claim or the frontmatter Bash grant. ADR-005 settled both and this iteration proposes neither [SOURCE: specs/system-skilled-bots/004-continuous-improvement/decision-record.md:443-449].",
+      "contentHash": "5a3a0c7cbc0e",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-68ade8e36c24",
+      "text": "Retention defaults are stated in no user document at all: `DEFAULT_RETENTION` holds 1,000 index rows, 200 run folders, 100 skipped slots and 200 closed items [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:95-101], and D5 records the same numbers [SOURCE: specs/system-skilled-bots/001-headless-bots-first-build/decision-record.md:759]. That is an omission, not a disagreement, so it is recorded as an observation for the doc owner rather than a recommendation.",
+      "contentHash": "68ade8e36c24",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-b281e1e1658a",
+      "text": "Rewriting `ARCHITECTURE.md` to bare file references. The anchors are useful when true; the smallest fix names the symbol and asserts it.",
+      "contentHash": "b281e1e1658a",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-13b9a9e6062c",
+      "text": "`action-kind.vitest.ts` asserts two pathological inputs finish under 100 ms, but both are linear-time guards on pure functions and the margin is not a scheduling window; no finding.",
+      "contentHash": "13b9a9e6062c",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-fd98e7eb9f57",
+      "text": "`chain.vitest.ts` asserts a 200 ms lock wait finishes under 2,000 ms; the tenfold margin makes it load-tolerant, and the behaviour is asserted by the returned fallback, so no finding.",
+      "contentHash": "fd98e7eb9f57",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-3c50a9a71321",
+      "text": "`cli-intake.vitest.ts` polls a listening line with a 20 second deadline [SOURCE: .skilled/skills/system-skilled-bots/runtime/tests/cli-intake.vitest.ts:57-62]; it is a startup wait for a process to print, not an assertion on elapsed time. Raising the bound is a one-line change but the record already groups it with the held items, so it is recorded as an observation rather than a fourth recommendation.",
+      "contentHash": "3c50a9a71321",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-95f1f8eb953e",
+      "text": "Adding a retry to the whole suite. A retry hides a real flake instead of removing it, and the suite has no retry today by design [SOURCE: .skilled/skills/system-skilled-bots/runtime/vitest.config.ts:49].",
+      "contentHash": "95f1f8eb953e",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-2f9ed69fefb3",
+      "text": "Adding a sleep injection to `needs-you.ts` as the first fix. It removes two seconds of test time but adds a runtime parameter; dropping the floor is smaller and removes the failure mode the record names.",
+      "contentHash": "2f9ed69fefb3",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-b07f4361269c",
+      "text": "Treating BOT-094 and BOT-095 as coverable by a PTY. They check a real window opening, which a headless PTY cannot prove; the playbook already gives them a headless part and a SKIP for the window turns.",
+      "contentHash": "b07f4361269c",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-d372b38e65f7",
+      "text": "`enqueue`'s producer-owned sources are already refused by the CLI (`--source chain`, `--source answer`, `--source git-commit`), so the run route cannot forge a chain or a resume through enqueue.",
+      "contentHash": "d372b38e65f7",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-a752aff44904",
+      "text": "A new `channel` subverb allowlist in the CLI. The CLI is right to accept every subverb; the restriction is a command-layer concern.",
+      "contentHash": "a752aff44904",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-c3c560c223f7",
+      "text": "Moving `channel setup` to `/bots:schedule`. The guided channel flow is a run-mode task in every doc and the schedule route has no secret-and-link flow; moving it would break the first-run path the 004 cycles built. Correcting the invariant is the smaller and truer change.",
+      "contentHash": "c3c560c223f7",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-5438db9a79d6",
+      "text": "Narrowing the registry allowlists to per-verb patterns. No runtime enforces them (ADR-005 records the grant as declared, not enforced) [SOURCE: specs/system-skilled-bots/004-continuous-improvement/decision-record.md:443-449], so a narrower list would change no behaviour; the run YAML steps are the live guard. Recorded as an observation.",
+      "contentHash": "5438db9a79d6",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-cbb227303867",
+      "text": "The `drain` verb has two owners on paper (run's manual pass, schedule's installed job), but they are the same verb with different callers and no conflicting write, so it is not a finding.",
+      "contentHash": "cbb227303867",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-b917ef838ed3",
+      "text": "A second parser in `bot-check.cjs`. The checker loads the runtime's own `definition`, `repo-config`, `identity`, `workflow`, `chain` and `dispatch` modules through `tsx` [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:113-145], and the definition module states the checker and the runner import the same predicates [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:5-9]. Q17's \"two sets that can disagree\" concern is answered: there is one set by construction.",
+      "contentHash": "b917ef838ed3",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-26caee6d1832",
+      "text": "Adding an id check to `bot-check.cjs`. The checker is right to refuse an invalid id; the defect is that the create route writes it.",
+      "contentHash": "26caee6d1832",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-34ed125317ba",
+      "text": "Making `bots setup` a slash command. Decision 13 keeps setup commandless [SOURCE: .skilled/skills/system-skilled-bots/ARCHITECTURE.md:892], and `bots setup` already names `bots run <id>` in its closing output [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts:1172], so the first-run step is not missing from that path.",
+      "contentHash": "34ed125317ba",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-3ce9489cb38a",
+      "text": "The doctor setup leg is complete: it shows one line per setup step, adds a \"run bots setup\" line when a step is left, and never lets the setup leg change the checker's STATUS [SOURCE: .skilled/commands/doctor/assets/doctor-bots-auto.yaml:39]. No remedy gap found there.",
+      "contentHash": "3ce9489cb38a",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-ff95da98059b",
+      "text": "The two parsers agree, so the suspected drift is not there. The checker's import list is the strongest form of the guarantee: it cannot pass a file the runtime would refuse, because it calls the same predicates.",
+      "contentHash": "ff95da98059b",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-9224834b8cba",
+      "text": "Adding a `/bots:workflow` command or a workflow mode. Decision 11 freezes four modes with one command each [SOURCE: .skilled/skills/system-skilled-bots/ARCHITECTURE.md:890]; the defect is a false routing claim, and deleting it is smaller.",
+      "contentHash": "9224834b8cba",
+      "addedAtIteration": 6
+    },
+    {
+      "id": "ruled-out-5813c468ae4d",
+      "text": "Promoting every prose divergence to a hard failure in the mirror check. Two of the three at HEAD are legitimate phrasing differences (`/create:changelog`, `/deep:review`); this one is semantic, so the fix is the copy, not the tier.",
+      "contentHash": "5813c468ae4d",
+      "addedAtIteration": 6
+    },
+    {
+      "id": "ruled-out-fd456fa36510",
+      "text": "The derived command bridge does not carry the metadata hint (a repo-wide grep finds the wrong status hint only in `command-metadata.json`), so the wrong copy does not propagate further.",
+      "contentHash": "fd456fa36510",
+      "addedAtIteration": 6
+    },
+    {
+      "id": "ruled-out-175b576edeb1",
+      "text": "The four presentation contracts match their routers' hints and their YAML inputs key for key: `run`, `schedule`, `status` and `create` each declare the same input set in the YAML and the resolution table, and the usage line matches the router's `argument-hint`. Q16's presentation half is clean.",
+      "contentHash": "175b576edeb1",
+      "addedAtIteration": 6
+    },
+    {
+      "id": "ruled-out-f494ee745b05",
+      "text": "Adding one generic free-text `chat_args` like `channel_args`. The channel verb already shows the cost of that shape: it passes any subverb, including ones that write a plist (iteration 4). Enumerated optional flags keep the route's surface readable and testable.",
+      "contentHash": "f494ee745b05",
+      "addedAtIteration": 7
+    },
+    {
+      "id": "ruled-out-7d8836741e35",
+      "text": "Refusing the missing forms and naming the shell. The command layer forbids running the CLI from the route, so a refusal would leave the documented daily task with no path at all.",
+      "contentHash": "7d8836741e35",
+      "addedAtIteration": 7
+    },
+    {
+      "id": "ruled-out-df06359c4a9c",
+      "text": "The `--as` attribution flag is accepted by `answer`, `chat` and `remember` in the CLI, and the route passes it only for `run`. Attribution defaults to the OS user, which is the operator for a command-driven session, so this is not a wrong outcome; recorded as an observation.",
+      "contentHash": "df06359c4a9c",
+      "addedAtIteration": 7
+    },
+    {
+      "id": "ruled-out-29f5d70d4d64",
+      "text": "The `--message -` stdin form is documented in the route's own input line, but the route passes the literal `-` with no stdin payload; in an agent session that reads EOF and sends an empty message. That is the same root cause as the finding (one hard-coded form), so it is recorded inside the finding rather than as a second one.",
+      "contentHash": "29f5d70d4d64",
+      "addedAtIteration": 7
+    },
+    {
+      "id": "ruled-out-79140bbb2f66",
+      "text": "`drain --scheduled` is the job's form and never runs through the command; its back-off path returns 0 by design, so the route's `drain` step is the only one affected.",
+      "contentHash": "79140bbb2f66",
+      "addedAtIteration": 8
+    },
+    {
+      "id": "ruled-out-7d245870e4e0",
+      "text": "Changing the CLI to return 0 when requests remain. Exit 1 is the documented signal the drain job and scripts rely on; the command route is what misreads it.",
+      "contentHash": "7d245870e4e0",
+      "addedAtIteration": 8
+    },
+    {
+      "id": "ruled-out-324c01771a25",
+      "text": "One exit table per verb in the route. It would be accurate but repeats the CLI's whole enum; the only divergence found is drain's exit 1, so one exception is the smaller fix.",
+      "contentHash": "324c01771a25",
+      "addedAtIteration": 8
+    },
+    {
+      "id": "ruled-out-13fb8ce49472",
+      "text": "The other seven verbs' exit meanings match the table: run and enqueue use 0/1/2/3/4, answer adds 5, chat adds 6, skill propose settles at 0/4. No second divergence found.",
+      "contentHash": "13fb8ce49472",
+      "addedAtIteration": 8
+    },
+    {
+      "id": "ruled-out-c9cfb2b5066f",
+      "text": "A per-verb success template. One `Output` field covers every verb, and a per-verb set would multiply the surfaces for no gain.",
+      "contentHash": "c9cfb2b5066f",
+      "addedAtIteration": 9
+    },
+    {
+      "id": "ruled-out-24ef6f8a412f",
+      "text": "Echoing stderr on success. The success path should quote stdout; stderr is where deferrals and warnings land and the failure template already covers a failed step.",
+      "contentHash": "24ef6f8a412f",
+      "addedAtIteration": 9
+    },
+    {
+      "id": "ruled-out-0a6ae83189d9",
+      "text": "Letting the executor improvise the reply in prose. The router forbids inventing visible wording outside the presentation contract [SOURCE: .skilled/commands/bots/run.md:63], which is why the omission is visible at all.",
+      "contentHash": "0a6ae83189d9",
+      "addedAtIteration": 9
+    },
+    {
+      "id": "ruled-out-03731e19bba5",
+      "text": "The `enqueue` request id is also printed by the CLI and, for the event and key forms, the id is derived; quoting stdout covers both without a new field.",
+      "contentHash": "03731e19bba5",
+      "addedAtIteration": 9
+    },
+    {
+      "id": "ruled-out-6eb8727633a9",
+      "text": "The schedule and status presentations already show their product: schedule quotes the verb output and the status row, status quotes the rows as printed. The defect is specific to the run route's success template.",
+      "contentHash": "6eb8727633a9",
+      "addedAtIteration": 9
+    }
+  ],
+  "rejectedPatterns": [],
+  "rejectedPatternIndex": {
+    "maxEntries": 100,
+    "fuzzyThreshold": 0.85,
+    "entries": []
+  },
+  "rejectedPatternWarnings": [],
+  "suppressedCandidates": [],
+  "minIdeaObservations": 2,
+  "observedIdeas": [],
+  "promotedIdeas": [],
+  "suppressedIdeas": [],
+  "blockedStopHistory": [],
+  "graphConvergenceScore": 0,
+  "graphDecision": null,
+  "graphBlockers": [],
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": "",
+    "activePivotId": null,
+    "activeSourceIteration": null
+  },
+  "metrics": {
+    "iterationsCompleted": 9,
+    "openQuestions": 0,
+    "resolvedQuestions": 4,
+    "carriedForwardOpenQuestions": 0,
+    "keyFindings": 20,
+    "sourceFindings": 20,
+    "rejectedPatterns": 0,
+    "suppressedCandidates": 0,
+    "observedIdeas": 0,
+    "promotedIdeas": 0,
+    "suppressedIdeas": 0,
+    "convergenceScore": 1,
+    "coverageBySources": {
+      "code": 143,
+      "other": 56
+    },
+    "completedPivots": 0,
+    "failedPivots": 0,
+    "pivotOverrides": 0
+  },
+  "frontier": {
+    "nodes": [
+      {
+        "nodeId": "F-1-002",
+        "parentId": "root",
+        "depth": 1,
+        "scope": ".skilled/bin/bots.cjs, .skilled/skills/system-skilled-bots/mode-registry.json, .skilled/commands/bots/",
+        "question": "Does every bots CLI verb have one owning mode, command path and tool grant, and do the auto and confirm command assets agree with the CLI and with each other? Covers plan Q1, Q16 and Q17.",
+        "status": "answered",
+        "reason": null,
+        "iteration": 1
+      },
+      {
+        "nodeId": "F-1-005",
+        "parentId": "root",
+        "depth": 1,
+        "scope": ".skilled/skills/system-skilled-bots docs, feature-catalog, manual-testing-playbook, runtime/tests, bots-tui/tests",
+        "question": "Which facts disagree across USER-GUIDE, ARCHITECTURE, mode references, the feature catalog and the playbook, and which tests lean on the clock or leave live paths with no automated stand-in? Covers plan Q15, Q19 and Q20.",
+        "status": "answered",
+        "reason": null,
+        "iteration": 3
+      },
+      {
+        "nodeId": "F-2-006",
+        "parentId": "F-1-002",
+        "depth": 2,
+        "scope": ".skilled/skills/system-skilled-bots/mode-registry.json, .skilled/commands/bots/, .skilled/bin/bots.cjs",
+        "question": "Do the execution and scheduling modes' declared bash allowlists confine each command to its own verbs, or can one mode's route run another mode's mutating verb with no refusal?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 4
+      },
+      {
+        "nodeId": "F-2-007",
+        "parentId": "F-1-002",
+        "depth": 2,
+        "scope": ".skilled/commands/bots/create.md, .skilled/commands/doctor/bots.md, .skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts, setup-steps.ts, scripts/bot-check.cjs",
+        "question": "Can a new operator get from /bots:create through /doctor:bots to a first run without a refusal that names no remedy or an interruption that cannot resume?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 5
+      }
+    ],
+    "stats": {
+      "total": 4,
+      "open": 0,
+      "active": 0,
+      "answered": 4,
+      "blocked": 0,
+      "exhausted": 0,
+      "abstained": 0,
+      "pruned": 0
+    },
+    "activeNodeId": null,
+    "budget": {
+      "depth1": {
+        "allotted": 4.5,
+        "spent": 3
+      },
+      "depth2": {
+        "allotted": 4.65,
+        "spent": 2
+      },
+      "depth3": {
+        "allotted": 4,
+        "spent": 0
+      }
+    }
+  },
+  "corruptionWarnings": [],
+  "inboxPath": "/Users/michelkerkmeester/worktrees/public/671-bots-refinement-research/specs/system-skilled-bots/005-bots-refinement-research/research/lineages/b-commands-opencode/inbox.jsonl",
+  "inboxWarnings": [],
+  "status": "COMPLETE",
+  "advisoryEvents": [
+    {
+      "type": "event",
+      "event": "novelty_signal_inert",
+      "mode": "research",
+      "severity": "warning",
+      "metric": "newInfoRatio",
+      "run": 9,
+      "window": 3,
+      "value": 1,
+      "sparkline": "▄▄▄",
+      "note": "newInfoRatio held flat at 1 across 3 iterations — the novelty signal is uninformative, so convergence and \"not exhausted\" claims derived from it are untrustworthy.",
+      "timestamp": "2026-12-09T22:10:14.777Z"
+    },
+    {
+      "type": "event",
+      "event": "trend_flatline",
+      "mode": "research",
+      "severity": "advisory",
+      "metric": "score",
+      "run": 9,
+      "window": 3,
+      "value": 1,
+      "sparkline": "▄▄▄",
+      "timestamp": "2026-12-09T22:10:14.777Z"
+    }
+  ],
+  "strategyWarnings": []
+}

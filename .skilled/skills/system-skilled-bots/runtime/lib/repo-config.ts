@@ -34,6 +34,8 @@ export interface RetentionConfig {
   runFoldersPerBot: number;
   skippedSlotsPerSummary: number;
   closedNeedsYouPerIdentity: number;
+  /** Finished request files one identity keeps in the queue's done folder. */
+  doneRequestsPerIdentity: number;
   /** Days a seen marker of a source that signs a timestamp is kept before a prune removes it. Null keeps every marker. */
   seenMarkerDays?: number | null;
 }
@@ -97,6 +99,7 @@ export const DEFAULT_RETENTION: Readonly<RetentionConfig> = Object.freeze({
   runFoldersPerBot: 200,
   skippedSlotsPerSummary: 100,
   closedNeedsYouPerIdentity: 200,
+  doneRequestsPerIdentity: 200,
   seenMarkerDays: null,
 });
 

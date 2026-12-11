@@ -1,6 +1,6 @@
 // Single source of truth for styles-library filesystem paths.
 //
-// Every root and manifest location the engine, indexer, and harness resolve by
+// Every root and manifest location the engine and harness resolve by
 // default is defined here so the physical layout can move without editing the
 // modules that consume it: callers still pass explicit overrides, and only the
 // defaults below change when the tree is restructured or the manifests renamed.

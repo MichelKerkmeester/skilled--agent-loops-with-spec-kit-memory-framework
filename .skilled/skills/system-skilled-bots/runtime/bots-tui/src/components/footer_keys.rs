@@ -17,7 +17,8 @@ use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
 use crate::components::clip_spans;
-use crate::keys::{FooterLine, Row};
+use crate::components::status_line::without_speaker;
+use crate::keys::{Action, Context, FooterLine, Row};
 use crate::state::State;
 use crate::style::look::{Look, Tier};
 use crate::style::sheet::SHEET;
@@ -52,6 +53,19 @@ fn label_rows(state: &State, line: FooterLine) -> Vec<&'static Row> {
             continue;
         }
         if !crate::keys::row_holds(row, &facts) {
+            continue;
+        }
+        if state.active_tab == crate::ids::Tab::Inbox
+            && matches!(
+                state.inbox.pane_state(),
+                crate::state::PaneState::Empty | crate::state::PaneState::Error
+            )
+            && row.context == Context::List
+            && matches!(
+                row.action,
+                Action::MoveUp | Action::MoveDown | Action::OpenItem
+            )
+        {
             continue;
         }
         // An open file list takes every key but a few for itself and names its own on its row, so
@@ -292,6 +306,9 @@ pub fn draw(frame: &mut Frame, area: Rect, state: &State, look: &Look, status: &
         ));
     }
     frame.render_widget(Paragraph::new(Line::from(spans)), bar);
+    let room = usize::from(bar.width).saturating_sub(2);
+    // The row keeps the cause of a line it has to clip, so the speaker goes before the words do.
+    let status = without_speaker(status.to_vec(), room);
     let status_width: usize = status
         .iter()
         .map(|(text, _)| UnicodeWidthStr::width(text.as_str()))
@@ -299,7 +316,6 @@ pub fn draw(frame: &mut Frame, area: Rect, state: &State, look: &Look, status: &
     if status_width == 0 {
         return;
     }
-    let room = usize::from(bar.width).saturating_sub(2);
     let shown = status_width.min(room);
     let x = bar
         .right()
@@ -327,7 +343,7 @@ pub fn draw(frame: &mut Frame, area: Rect, state: &State, look: &Look, status: &
 mod tests {
     use super::*;
     use crate::ids::Tab;
-    use crate::state::{Palette, Size};
+    use crate::state::{Palette, Size, Source, StatusLine};
     use ratatui::backend::TestBackend;
     use ratatui::Terminal;
 
@@ -425,5 +441,41 @@ mod tests {
         let drawn: String = (0..34u16).map(|x| buffer[(x, 0)].symbol()).collect();
         let expected = format!(" {}", bar_line(&state, 33));
         assert_eq!(drawn.trim_end(), expected);
+    }
+
+    /// The row the status bar draws at a width, with the status parts the screens hand it.
+    fn drawn_status(state: &State, width: u16) -> String {
+        let look = plain_look();
+        let status =
+            crate::components::status_line::bar_parts(state, &look, usize::from(width), None);
+        let mut terminal =
+            Terminal::new(TestBackend::new(width, 1)).expect("the test terminal opens");
+        terminal
+            .draw(|frame| {
+                let area = frame.area();
+                draw(frame, area, state, &look, &status);
+            })
+            .expect("the frame draws");
+        let buffer = terminal.backend().buffer();
+        (0..width).map(|x| buffer[(x, 0)].symbol()).collect()
+    }
+
+    /// A row too narrow for the line keeps the cause and gives up the speaker, because the cause is
+    /// the part the reader acts on, while a row that fits the line keeps both.
+    #[test]
+    fn a_narrow_status_row_drops_the_speaker() {
+        let state = State {
+            last_error: Some(StatusLine {
+                source: Source::Answer,
+                text: "bots-ui: answer timed out after 1s, it may have landed".to_string(),
+            }),
+            ..state_on(Tab::Activity)
+        };
+        let wide = drawn_status(&state, 100);
+        assert!(wide.contains("bots-ui:"), "{wide}");
+
+        let narrow = drawn_status(&state, 40);
+        assert!(narrow.contains("answer timed out"), "{narrow}");
+        assert!(!narrow.contains("bots-ui:"), "{narrow}");
     }
 }

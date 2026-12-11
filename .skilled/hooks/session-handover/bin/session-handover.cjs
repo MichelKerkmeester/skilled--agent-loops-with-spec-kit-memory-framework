@@ -7,6 +7,7 @@
 // 1. IMPORTS
 // ─────────────────────────────────────────────────────────────────────────────
 
+const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const core = require('../lib/relaunch-core.cjs');
@@ -272,6 +273,19 @@ function runtimePidFromLoop(loopId, processes, preferredPid) {
   return core.resolveKillerTarget(loopId, { preferredPid, pid: process.pid, processTable });
 }
 
+// Claude Code keeps git's file-monitor daemon alive under a shell wrapper parented to the
+// runtime for the whole session. It runs no agent job, so counting it would block every
+// handover. A failed lookup returns false, so an uninspectable shell still refuses.
+const HARNESS_HELPER_ARGS = /\bfsmonitor--daemon\b/;
+
+function isHarnessHelper(pid) {
+  const result = spawnSync('ps', ['-o', 'args=', '-p', String(pid)], {
+    encoding: 'utf8',
+    timeout: 5000,
+  });
+  return result.status === 0 && HARNESS_HELPER_ARGS.test(String(result.stdout || ''));
+}
+
 function shellChildOfRuntime(
   runtimePid,
   runtime,
@@ -284,6 +298,7 @@ function shellChildOfRuntime(
     // A login shell reports its argv[0] with a leading dash, so strip one before the lookup.
     && LIVE_SHELL_NAMES.has(processInfo.command.replace(/^-/, ''))
     && !cliAncestors.has(processInfo.pid)
+    && !isHarnessHelper(processInfo.pid)
   )) || null;
 }
 

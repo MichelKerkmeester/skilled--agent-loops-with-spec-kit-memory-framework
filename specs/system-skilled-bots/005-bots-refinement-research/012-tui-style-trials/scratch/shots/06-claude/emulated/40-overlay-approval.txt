@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                          read 0s ago
+   Bots 4                     │ ╭─ Inbox · 2 need you · 1 expired ─────────────────╮ ╭─ hello · Wants your approval ──────────────────────╮
+    H  hello ●        15d ago │ │ Permission needed 1                              │ │ Ship the release?                                  │
+       ● Ship the release?    │ │   ● Ship the release?                    15d ago │ │                                                    │
+                              │ │     hello                                        │ │ asked 15d ago · 25 Nov 22:12                       │
+    D  digest ●       15d ago │ │ Waiting for you 1                                │ │ expired 14d ago                                    │
+       ● Which channel?       │ │   ● Which channel?                       15d ago │ │                                                    │
+                              │ │     digest                                       │ │ Enter answers it.                                  │
+    N  nightly-report ◑       │ │                                                  │ │                                                    │
+       ◑ Working 15d          │ │ Expired 1                                        │ │                                                    │
+                              │ │     Delete the old runs?                 16d ago │ │                                                    │
+    A  archive                │ │     archive                                      │ │                                                    │
+       Run ended 15d ago      │ │                                                  │ │                                                    │
+                              │ │     Expired items stay listed and cannot be      │ │                                                    │
+                              │ │     answered.                                    │ │                                                    │
+                              │ │                                                  │ │                                                    │
+                              │ │                                                  │ │                                                    │
+                              │ │                                                  │ │                                                    │
+                              │ │                                                  │ │                                                    │
+                              │ │                                                  │ │                                                    │
+                              │ │                                                  │ │                                                    │
+                              │ │                                                  │ │                                                    │
+                              │ │                                                  │ │                                                    │
+                              │ │                                                  │ │                                                    │
+                              │ │                                                  │ │                                                    │
+                              │ │                                                  │ │                                                    │
+                              │ │                                                  │ │                                                    │
+                              │ │                                                  │ │                                                    │
+                              │ │                                                  │ │                                                    │
+                              │ ╰──────────────────────────────────────────────────╯ ╰────────────────────────────────────────────────────╯
+                              │  ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+                              │  Permission needed  hello · 15d ago
+                              │
+                              │  Ship the release?
+                              │
+                              │    1. Approve once
+                              │    2. Deny
+                              │    3. Type an answer…
+                              │
+ ↑↓ move   1-9 pick   t type   n deny   y approve once   Esc close   Enter pick   Ctrl+D exit
+cursor 27 9 0

@@ -28,7 +28,7 @@ use bots_tui::Options;
 const RAISED: Color = Color::Rgb(0x26, 0x26, 0x26);
 
 /// The fill a bot's tile draws on, which the bracketed stand-in replaces where a look keeps none.
-const TILE: Color = Color::Rgb(0xd7, 0xd7, 0xff);
+const TILE: Color = Color::Rgb(0x50, 0x50, 0x50);
 
 /// The glyph a selected row opens with, whose cell carries the selection band's fill.
 const FOCUS: char = '\u{276f}';

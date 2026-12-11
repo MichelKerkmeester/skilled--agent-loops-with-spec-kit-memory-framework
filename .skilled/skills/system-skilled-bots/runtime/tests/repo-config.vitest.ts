@@ -42,6 +42,7 @@ describe('readRepoConfig', () => {
           runFoldersPerBot: 200,
           skippedSlotsPerSummary: 100,
           closedNeedsYouPerIdentity: 200,
+          doneRequestsPerIdentity: 200,
           seenMarkerDays: null,
         },
         fatigueThreshold: 10,
@@ -63,6 +64,7 @@ describe('readRepoConfig', () => {
         runFoldersPerBot: 20,
         skippedSlotsPerSummary: 10,
         closedNeedsYouPerIdentity: 5,
+        doneRequestsPerIdentity: 5,
         seenMarkerDays: 30,
       },
       fatigueThreshold: 4,
@@ -90,6 +92,8 @@ describe('readRepoConfig', () => {
     expect(reason({ retention: { closedNeedsYouPerIdentity: '200' } })).toBe(
       'retention.closedNeedsYouPerIdentity-invalid',
     );
+    expect(reason({ retention: { doneRequestsPerIdentity: 0 } })).toBe('retention.doneRequestsPerIdentity-invalid');
+    expect(reason({ retention: { doneRequestsPerIdentity: '200' } })).toBe('retention.doneRequestsPerIdentity-invalid');
     expect(reason({ needsYou: { expiryDays: 0 } })).toBe('needsYou.expiryDays-invalid');
     expect(reason({ retention: { keepForever: 1 } })).toBe('unknown-key');
     expect(reason({ worktreeSharedPaths: 'node_modules' })).toBe('worktreeSharedPaths-invalid');

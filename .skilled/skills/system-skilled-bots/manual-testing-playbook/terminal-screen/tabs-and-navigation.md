@@ -1,7 +1,7 @@
 ---
 title: "BOT-064 -- Every tab key reaches its tab and a drill returns to its row"
 description: "This scenario proves that `Alt+1` to `Alt+4` select the four tabs and `[` and `]` cycle them wrapping at both ends, that the Inbox tab label carries the open count, that `Enter` on a needs-you Activity row drills to the item's prompt with the status bar naming `Esc back` once the prompt closes, that the next `Esc` returns to the row the drill left, and that `r`, `Ctrl+L` and an `Alt+2` taken while a Chat draft is typed reread, repaint and keep the draft."
-version: 1.0.6.0
+version: 1.0.8.0
 ---
 
 # BOT-064 -- Every tab key reaches its tab and a drill returns to its row
@@ -12,7 +12,7 @@ This document is the execution contract for `BOT-064`. It names the keys, the dr
 
 ## 1. OVERVIEW
 
-The operator builds the release binary and makes a throwaway world with a chat bot and a second bot whose run parks one open item, then opens the screen at 100 columns by 30 rows. The screen opens on Chat with the composer typing, and `Esc` leaves typing. `Alt+1`, `Alt+2`, `Alt+3` and `Alt+4` select Activity, Inbox, Routines and Chat, and the Inbox tab label carries `(1)` while the item waits. `[` and `]` cycle the tabs and wrap at both ends. On Activity the needs-you row is the list's only row, and `Enter` drills to the item's prompt on Inbox: the first `Esc` closes the prompt and the status bar names `Esc back`, and the next returns to Activity with the same row selected. `r` reads the tab again, `Ctrl+L` repaints the whole screen, and an `Alt+2` taken while a Chat draft is typed switches the tab and keeps the draft. The inbox read at the end proves the walk answered nothing.
+The operator builds the release binary and makes a throwaway world with a chat bot and a second bot whose run parks one open item, then opens the screen at 100 columns by 30 rows. The screen opens on Chat with the composer typing and `Esc` leaves typing. `Alt+1`, `Alt+2`, `Alt+3` and `Alt+4` select Activity, Inbox, Routines and Chat and the Inbox tab label carries `(1)` while the item waits. `[` and `]` cycle the tabs and wrap at both ends. On Activity the needs-you row is the list's only row and `Enter` drills to the item's prompt on Inbox. The first `Esc` closes the prompt and the status bar names `Esc back`. The next returns to Activity with the same row selected. `r` reads the tab again. `Ctrl+L` repaints the whole screen and an `Alt+2` taken while a Chat draft is typed switches the tab and keeps the draft. The command block also runs the header test that proves the read label comes from the shown tab's own successful read. The inbox read at the end proves the walk answered nothing.
 
 ### Why This Matters
 
@@ -25,8 +25,8 @@ The tab bar is the screen's map, so a tab key that lands on the wrong pane stran
 - Objective: Prove the four tab keys, the wrapping cycle pair, the open count on the Inbox label, the drill from a needs-you row to its prompt, the two-step `Esc` back, the refresh and repaint keys, and the draft that survives a tab switch while typing.
 - Real user request: `Show me that every tab key lands on its tab, that the bar counts what waits, and that a drill into an item brings me back to the row I left.`
 - Prompt: `Show me that every tab key lands on its tab, that the bar counts what waits, and that a drill into an item brings me back to the row I left.`
-- Expected execution process: build the binary, park one item with the stub executor, open the screen at 100x30, do the ten turns in it, leave with `Ctrl+D` twice, then read the inbox as JSON.
-- Expected signals: the park prints `bots: pb-ask run <run id> is waiting on a decision: item <item id>. See bots inbox.` with `exit=5`; the tab bar draws `1 Activity`, `2 Inbox (1)`, `3 Routines` and `4 Chat` as each key lands; `]` and `[` wrap at both ends; the prompt lists `1. ship now`, `2. wait for review`, `3. Deny` and `4. Type an answer…` with the status bar naming `↑↓ move` first, then `1-9 pick`, `t type`, `n deny`, `Esc close` and `Ctrl+D exit`; after the prompt closes the tab bar carries `from Activity` and the status bar holds `Esc back`; the return lands on the same row; the tab bar's right end reads `read 0s ago` again after `r`; `Ctrl+L` redraws the same frame; the draft survives `Alt+2`; the inbox read holds one open item with a null answer.
+- Expected execution process: build the binary, park one item with the stub executor, open the screen at 100x30, do the ten turns in it, leave with `Ctrl+D` twice, run the focused header test with the throwaway state root and read the inbox as JSON.
+- Expected signals: the park prints `pb-ask › needs you: Ship the release notes now or wait for review? (item <item id>)` with `exit=5`. The tab bar draws `1 Activity`, `2 Inbox (1)`, `3 Routines` and `4 Chat` as each key lands. `]` and `[` wrap at both ends. The prompt lists `1. ship now`, `2. wait for review`, `3. Deny` and `4. Type an answer…`. The status bar names `↑↓ move` first, then `1-9 pick`, `t type`, `n deny`, `Esc close` and `Ctrl+D exit`. After the prompt closes, the tab bar carries `from Activity` and the status bar holds `Esc back`. The return lands on the same row. The tab bar's right end reads `read 0s ago` again after `r`. `Ctrl+L` redraws the same frame and the draft survives `Alt+2`. `the_label_reads_the_shown_tabs_own_read` passes with exit 0. The inbox read holds one open item with a null answer.
 - Desired user-visible outcome: the operator walks every tab with both key pairs, answers nothing by accident on the way, and comes back to the row they drilled from.
 - Pass/fail: PASS if every turn draws what it names below and the final inbox read holds the item open with no answer. FAIL if a tab key lands elsewhere, the cycle does not wrap, the count is missing, the drill opens the wrong item or none, the first `Esc` spends the way back, the return lands on another row, or the draft is lost.
 
@@ -48,7 +48,7 @@ The tab bar is the screen's map, so a tab key that lands on the wrong pane stran
 
 ### Commands
 
-Run from the repository root in a POSIX shell. One block, ten turns: the block builds the binary once, parks the item, opens the screen, and reads the inbox once the screen has exited. The park line prints `bots: pb-ask run <run id> is waiting on a decision: item <item id>. See bots inbox.` with `exit=5`. The second block removes the world.
+Run from the repository root in a POSIX shell. One block, ten turns: the block builds the binary once, parks the item, opens the screen, and reads the inbox once the screen has exited. The park line prints `pb-ask › needs you: Ship the release notes now or wait for review? (item <item id>)` with `exit=5`. The second block removes the world.
 
 ```bash
 # 1. Build the binary once, then a throwaway world with one chat bot.
@@ -81,6 +81,8 @@ pbots chat pb-ask --message "Ask a question."; echo "exit=$?"
 pui
 # 4. Read the inbox to confirm the walk answered nothing.
 pbots inbox --json | "$NODE" -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const o=JSON.parse(s);for(const i of o.items)console.log([i.id,i.state,JSON.stringify(i.answer)].join(" | "))})'; echo "exit=$?"
+SKILLED_BOTS_STATE_ROOT="$W/state" cargo test --locked --manifest-path "$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml" the_label_reads_the_shown_tabs_own_read
+echo "exit=$?"
 ```
 
 ```bash
@@ -146,6 +148,7 @@ rm -rf "$W" && unset -f penv pbots pui
 - `Enter` on the needs-you row opens the item's prompt with the two options numbered first, then `Deny`, then `Type an answer…`, and the status bar naming `↑↓ move`, `1-9 pick`, `t type`, `n deny`, `Esc close` and `Ctrl+D exit`.
 - The first `Esc` closes the prompt, leaves the item selected, draws the crumb `from Activity` and puts `Esc back` on the status bar; the next returns to Activity on the same row and takes both away.
 - `r` resets the tab bar's right end to `read 0s ago`; `Ctrl+L` repaints the same frame; the draft `Answer after the review` survives `Alt+2`.
+- The focused header test prints `test components::header::tests::the_label_reads_the_shown_tabs_own_read ... ok`, one passed test and `exit=0`.
 - The final inbox read prints one row with `state` reading `open` and `answer` reading `null`, with `exit=0`.
 
 ### Evidence
@@ -154,8 +157,8 @@ Copy the frame at five decisive moments: the composer at rest after Turn 1, the 
 
 ### Pass / Fail
 
-- **Pass**: every turn draws the tab, count, crumb, status bar labels, prompt rows and draft named above, the return lands on the same row, and the inbox read holds the item open with a null answer.
-- **Fail**: a tab key lands elsewhere, the cycle refuses to wrap, the `(1)` count is missing, the drill opens nothing or the wrong item, the first `Esc` spends the way back, the return lands on another row, the repaint loses the frame, the draft is lost, or the item reads answered.
+- **Pass**: every turn draws the tab, count, crumb, status bar labels, prompt rows and draft named above, the header test passes, the return lands on the same row and the inbox read holds the item open with a null answer.
+- **Fail**: a tab key lands elsewhere, the cycle refuses to wrap, the `(1)` count is missing, the drill opens nothing or the wrong item, the first `Esc` spends the way back, the return lands on another row, the repaint loses the frame, the read label test fails, the draft is lost or the item reads answered.
 - **Skip**: only when there is no interactive terminal to run the live screen, when `cargo` is missing, or when the release binary fails to build, naming the missing piece as the blocker and the environment as the cause.
 
 ### Failure Triage

@@ -63,6 +63,7 @@ pub use chat::{
     TranscriptSearch,
 };
 
+pub(crate) use attention::waiting;
 pub(crate) use chat::history_preview;
 
 pub use context::{
@@ -74,7 +75,7 @@ pub(crate) use context::{detail_open, selected_row};
 
 pub use health::{health_rows, Health, HealthRow, CALM_LINE};
 
-pub use help::{help_groups, help_key_rows, help_lines, help_title, Help};
+pub use help::{help_groups, help_key_rows, help_lines, Help};
 
 pub use identity::{
     bot_alias, bot_name, bot_name_with_id, conversation_title, rebuild_aliases, shown_title,
@@ -98,7 +99,8 @@ pub use palette::{
 pub(crate) use palette::palette_keys;
 
 pub use rows::{
-    activity_folding, activity_key, filtered_view, folds, group_open, tab_filter, ActivityKey,
+    activity_folding, activity_key, activity_row_lines, filtered_view, folds, group_open,
+    tab_filter, ActivityKey,
 };
 
 pub(crate) use rows::{activity_keys, activity_row_keys, inbox_keys, routine_keys};

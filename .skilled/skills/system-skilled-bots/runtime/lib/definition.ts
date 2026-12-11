@@ -487,7 +487,7 @@ export function definitionPath(checkoutRoot: string, botId: string): string {
 /**
  * Read and parse one BOT.md file.
  *
- * @returns The definition, or a refusal; an unreadable file is `definition-unreadable`.
+ * @returns The definition, or a refusal; a missing file is definition-missing and other read failures are definition-unreadable.
  */
 export function readDefinition(path: string): Result<BotDefinition> {
   let text: string;
@@ -495,7 +495,11 @@ export function readDefinition(path: string): Result<BotDefinition> {
     text = readFileSync(path, 'utf8');
   } catch (error: unknown) {
     const code = (error as NodeJS.ErrnoException | null)?.code;
-    return { ok: false, reason: 'definition-unreadable', detail: code ?? 'unknown error' } satisfies Refusal;
+    return {
+      ok: false,
+      reason: code === 'ENOENT' ? 'definition-missing' : 'definition-unreadable',
+      detail: code ?? 'unknown error',
+    } satisfies Refusal;
   }
   return parseDefinition(text);
 }

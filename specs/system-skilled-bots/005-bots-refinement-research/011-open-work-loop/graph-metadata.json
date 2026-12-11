@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/005-bots-refinement-research/011-open-work-loop",
+  "spec_folder": "system-skilled-bots/005-bots-refinement-research/011-open-work-loop",
+  "parent_id": "system-skilled-bots/005-bots-refinement-research",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "bots refinement open work loop",
+      "close bots refinement open work",
+      "bots refinement convergence",
+      "open work loop plan",
+      "bots refinement implementation plan",
+      "open work loop tasks",
+      "bots refinement verification tasks",
+      "open work loop acceptance criteria",
+      "bots refinement closure gate",
+      "packet goal",
+      "durable directive",
+      "completion criteria"
+    ],
+    "key_topics": [
+      "bots",
+      "refinement",
+      "open",
+      "work",
+      "loop",
+      "close",
+      "convergence",
+      "plan",
+      "implementation",
+      "tasks",
+      "verification",
+      "acceptance"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      "specs/system-skilled-bots/005-bots-refinement-research/decision-record.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/payloads/status.json",
+      ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/explicit.ts",
+      ".skilled/skills/system-skilled-advisor/runtime/tests/scorer-predicate-cases.vitest.ts",
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+      ".skilled/skills/system-skilled-bots/runtime/tests/command-assets.vitest.ts",
+      ".skilled/scripts/install-git-hooks.sh",
+      ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json",
+      "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/cycles.md",
+      ".skilled/bin/bots.cjs",
+      ".skilled/skills/system-skilled-bots/hub-router.json"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "status.json",
+        "kind": "config",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/002-architecture-and-contracts/design/payloads/status.json",
+        "source": "derived"
+      },
+      {
+        "name": "explicit.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-advisor/runtime/lib/scorer/lanes/explicit.ts",
+        "source": "derived"
+      },
+      {
+        "name": "scorer-predicate-cases.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-advisor/runtime/tests/scorer-predicate-cases.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+        "source": "derived"
+      },
+      {
+        "name": "command-assets.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/command-assets.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "install-git-hooks.sh",
+        "kind": "script",
+        "path": ".skilled/scripts/install-git-hooks.sh",
+        "source": "derived"
+      },
+      {
+        "name": "trigger-index.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-spec-kit/runtime/data/trigger-index.json",
+        "source": "derived"
+      },
+      {
+        "name": "cycles.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/cycles.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "hub-router.json",
+        "kind": "config",
+        "path": ".skilled/skills/system-skilled-bots/hub-router.json",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The bots refinement build is present, but several packet records still show open work, three live `/bots` checks have not been run, and the router scorer and architecture verb table have known drift",
+    "created_at": "2026-12-10T17:03:42Z",
+    "last_save_at": "2026-12-11T11:18:34.514Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:47e2b757ea17a28dbbf4d40f318e984f869c336ca04e0bf7e4d7d709b5c47471",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "844f202fb6d088ccc1c5a816bc5aad2ae50128996bcd0ab8cda350e8521ee4e0",
+      "plan.md": "3574260ec98badf115ea739399932e8ce77c8015d5b7f1b9a96d6056d429ede4",
+      "tasks.md": "143181f85c49a72440ce8f422a963cde6fe948f6b3b01e13616c239f40298fa6",
+      "decision-record.md": "f84044942ecf69c968953fa8ff2e05771f6ac3ec4b8da5934958d3b39120763e",
+      "implementation-summary.md": "b74aef6daf0ea6644d97aa900c52f14255eb6cb5069510f33d2536fb97c80138"
+    },
+    "last_active_at": null
+  }
+}

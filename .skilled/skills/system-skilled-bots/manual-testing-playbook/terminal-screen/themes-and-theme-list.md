@@ -1,7 +1,7 @@
 ---
 title: "BOT-067 -- Themes and the theme list"
 description: "This scenario proves that each of the four `--theme` values opens the screen in its own inks, that `--theme neon` is refused with `bots-ui: unknown theme: neon (system, dark, light or mono)` and the usage line at exit 2, and that the `Theme` list draws `System`, `Dark`, `Light` and `Mono` with the cursor `❯` on the theme the screen opened in, previews each theme on the whole screen as `Down` moves, puts the opening theme back on `Esc`, keeps `Light` on `Enter`, and offers `Mono` alone while colour is off."
-version: 1.0.4.0
+version: 1.0.6.0
 ---
 
 # BOT-067 -- Themes and the theme list
@@ -97,7 +97,7 @@ rm -rf "$W" && unset -f penv pbots pui
 ### Turn 1 -- `--theme dark` draws the dark sheet
 
 - Action: launch with `pui --theme dark` at 80 columns by 24 rows. The screen opens on the Chat tab and its first read hands the composer the keys, so wait until the composer's one row reads `❯   Message pb-chat`, type `theme dark`, then press `Enter`. Wait for the reply `stub done`, then press `Ctrl+D` twice to leave.
-- Expected: the quiet ink is the dark sheet's soft grey: the terminal's own ink at the 16-word tier, colour 145 at the 256 table and `#afafaf` at 24-bit (`src/style/sheet.rs:15`). The muted facts line under each turn, the status bar's quiet labels, the hints and the tab labels at rest are where it shows.
+- Expected: the quiet ink is the dark sheet's inactive grey: the terminal's own ink at the 16-word tier, colour 246 at the 256 table and `#999999` at 24-bit (`src/style/sheet.rs:18`). The muted facts line under each turn, the status bar's quiet labels, the hints and the tab labels at rest are where it shows.
 - Expected: the frame is the one plain `pui` draws on a dark page or on a terminal that reports no page, because the dark theme is the system sheet as written (`DARK = SHEET`, `src/style/sheet.rs:222`). Only a terminal that reports a light page tells the two apart, because there the system theme takes the light sheet.
 - Expected: the operator's turn and the muted facts line under it stand on the page with no fill behind them, as they do in the system theme, because the transcript draws plain text in the open chat pane, which draws no rule, and no theme adds a band behind a turn.
 - Expected: every glyph (`❯`, `─`, `→`) and every label is the one the system theme draws, because a theme changes what a cell is painted with and never what it says.
@@ -125,10 +125,11 @@ rm -rf "$W" && unset -f penv pbots pui
 - Expected: the second stderr line reads `usage: bots-ui --repo <path> --skilled-tree <path> [--mono] [--ascii] [--bell] [--bell-failed] [--no-mouse] [--no-motion] [--nerd-font] [--theme system|dark|light|mono] | --version`.
 - Expected: the process exits 2, so the block prints `exit=2`. The refusal happens while argv is parsed, before the terminal is opened, so the shell comes back with the terminal untouched and no screen is drawn.
 
-### Turn 5 -- `Esc` then `Alt+T` opens the Theme list
+### Turn 5 -- `Alt+T` opens the Theme list while Inbox is active
 
-- Action: launch with `pui` alone, at 80 columns by 24 rows. The screen opens on the Chat tab and the composer takes the keys, so press `Esc` first, then press `Alt+T` with Option held.
-- Expected: while the composer holds the keys the Chat context is the only one bound, and it binds `Esc leave` and no `Alt+T`, so `Esc` has to come first. After `Esc` the composer's one row reads `❯ Enter to type` and the main context takes the keys.
+- Action: launch with `pui` alone, at 80 columns by 24 rows. The screen opens on the Chat tab and the composer takes the keys, so press `Esc`, then `Alt+2` to select Inbox and `Alt+T` with Option held.
+- Expected: while the composer holds the keys the Chat context is the only one bound and it binds `Esc leave` with no `Alt+T`, so `Esc` has to come first. After `Esc` the composer's one row reads `❯ Enter to type` and the main context takes the keys. `Alt+2` selects Inbox before the theme shortcut is used.
+- Expected: the tab bar still marks Inbox as active when the overlay opens. `Alt+T` opens the Theme list over Inbox and does not change the active tab.
 - Expected: `Alt+T` docks the list at the bottom of the main pane under a rule row, and it draws the title `Theme` over the four theme rows `System`, `Dark`, `Light` and `Mono`.
 - Expected: the cursor `❯` sits on `System`, because the list opens on the theme the screen draws and this screen launched with no flag, so `System` is the launch theme.
 - Expected: the status bar now names `↑↓ preview`, `Enter keep`, `Esc restore` and `Ctrl+D exit` in place of the tab keys, so the keys the list binds are written where the operator looks for them.
@@ -145,12 +146,12 @@ rm -rf "$W" && unset -f penv pbots pui
 
 - Action: press `Esc`.
 - Expected: the list closes and the screen returns to `System`, the theme it drew when the list opened, so the quiet ink and the active tab's chip go back to what the system sheet gives them on the page the terminal reported.
-- Expected: the list's rows go with it, leaving the Chat pane and the composer's own `❯ Enter to type` row, and the status bar goes back to the tab keys, because the list's context is gone with the list.
+- Expected: the list's rows go with it, leaving the Inbox pane active. The status bar goes back to the tab keys because the list's context is gone with the list.
 - Expected: the previewed `Light` is not kept, so the frame is the one `Alt+T` covered.
 
 ### Turn 8 -- Alt+T again, Light under the cursor, Enter keeps it
 
-- Action: press `Alt+T` again, press `Down` twice, then press `Enter`.
+- Action: after `Esc` returned to Inbox, press `Alt+T` again, press `Down` twice, then press `Enter`.
 - Expected: the cursor opens on `System` again, because the screen draws that theme again after the restore and the list opens on the theme the screen draws.
 - Expected: after the two `Down` presses the whole screen is the light frame and the cursor's row reads `❯ Light`.
 - Expected: `Enter` closes the list and keeps `Light`, so the quiet ink stays dark, the active tab's chip stays filled and the status bar goes back to the tab keys. The kept theme is screen state, so no file is written and the next launch draws `System` again.

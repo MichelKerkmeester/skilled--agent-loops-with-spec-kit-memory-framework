@@ -13,5 +13,5 @@ generated or mutable.
 
 ## Architecture fit
 
-`engine/style-library.mjs` is the facade (`runQuery` / `runHydrate`) that all four design-mode corpus
-consumers call. It reads flat files only. Data lives in `../library/` and tests in `../tests/`.
+`engine/style-library.mjs` is the facade (`runQuery` / `runHydrate`) that every corpus consumer
+calls. Today that caller is `sk-design-md-generator/backend/scripts/study-prepare.ts`. It reads flat files only. Data lives in `../library/` and tests in `../tests/`.

@@ -6,7 +6,7 @@
 // item, and the item can expire.
 
 import { spawn, spawnSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { userInfo } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { Readable } from 'node:stream';
@@ -22,6 +22,7 @@ import { createTerminalTransport } from '../lib/channel-terminal.js';
 import { appendMemoryEntry, botMemoryFile, forgetMemoryEntry, MEMORY_LIMITS, readMemoryFile } from '../lib/memory.js';
 import { checkStandingGrant, itemAwaitingResume, listNeedsYouItems, needsYouExpiry, needsYouState, readNeedsYouItem, validateNeedsYouItem, writeNeedsYouItem } from '../lib/needs-you.js';
 import { requestIdFor } from '../lib/request-record.js';
+import { claimRequest, finishRequest, quarantineRequest, RETRY_BOUND_REASON } from '../lib/request-queue.js';
 import { fatigueQuestion } from '../lib/routine-state.js';
 import { readRunRecord, writeRunRecord } from '../lib/run-record.js';
 import { generationStampFile, newRunId, runBot } from '../lib/runner.js';
@@ -229,6 +230,105 @@ describe('bots answer', () => {
     expect(calls).toEqual([first.value.requestId]);
   }, 60_000);
 
+  it('answers again once the resume is quarantined and queues a fresh resume', () => {
+    const world = botWorld();
+    const item = writeItem(world, 'manual-ok');
+    const answer = () => answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'merge', scope: 'once', env: world.env, surface: 'terminal', actor: 'ada' });
+    const first = answer();
+    if (!first.ok) throw new Error(first.reason);
+    expect(first.value.status).toBe('enqueued');
+    const name = `${first.value.requestId}.json`;
+    expect(entries(queueOf(world).inbox)).toEqual([name]);
+
+    // The drain quarantines the resume it took, so the request never ran and the item still names it.
+    expect(claimRequest(queueOf(world), name).ok).toBe(true);
+    expect(quarantineRequest(queueOf(world), name, first.value.requestId, RETRY_BOUND_REASON, null).ok).toBe(true);
+    expect(entries(queueOf(world).quarantine)).toContain(name);
+
+    const again = answer();
+    if (!again.ok) throw new Error(again.reason);
+    expect(again.value.status).toBe('enqueued');
+    expect(again.value.requestId).toBe(first.value.requestId);
+    expect(entries(queueOf(world).inbox)).toEqual([name]);
+  }, 60_000);
+
+  it('answers as a duplicate once a fresh resume waits after the quarantine', () => {
+    const world = botWorld();
+    const item = writeItem(world, 'manual-ok');
+    const answer = () => answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'merge', scope: 'once', env: world.env, surface: 'terminal', actor: 'ada' });
+    const first = answer();
+    if (!first.ok) throw new Error(first.reason);
+    expect(first.value.status).toBe('enqueued');
+    const name = `${first.value.requestId}.json`;
+
+    expect(claimRequest(queueOf(world), name).ok).toBe(true);
+    expect(quarantineRequest(queueOf(world), name, first.value.requestId, RETRY_BOUND_REASON, null).ok).toBe(true);
+
+    const again = answer();
+    expect(again).toMatchObject({ ok: true, value: { status: 'enqueued', requestId: first.value.requestId } });
+    expect(entries(queueOf(world).inbox)).toEqual([name]);
+
+    // The quarantined file stays behind, so the queued copy is what tells this answer the resume was already sent.
+    const third = answer();
+    expect(third).toMatchObject({ ok: true, value: { status: 'duplicate', requestId: first.value.requestId } });
+    expect(entries(queueOf(world).inbox)).toEqual([name]);
+    expect(entries(queueOf(world).quarantine)).toContain(name);
+  }, 60_000);
+
+  it('answers as a duplicate once the fresh resume has finished', () => {
+    const world = botWorld();
+    const item = writeItem(world, 'manual-ok');
+    const answer = () => answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'merge', scope: 'once', env: world.env, surface: 'terminal', actor: 'ada' });
+    const first = answer();
+    if (!first.ok) throw new Error(first.reason);
+    expect(first.value.status).toBe('enqueued');
+    const name = `${first.value.requestId}.json`;
+
+    expect(claimRequest(queueOf(world), name).ok).toBe(true);
+    expect(quarantineRequest(queueOf(world), name, first.value.requestId, RETRY_BOUND_REASON, null).ok).toBe(true);
+
+    const again = answer();
+    expect(again).toMatchObject({ ok: true, value: { status: 'enqueued', requestId: first.value.requestId } });
+
+    // The fresh resume runs, so its done file is what tells a later answer that nothing waits to be sent again.
+    expect(claimRequest(queueOf(world), name).ok).toBe(true);
+    expect(finishRequest(queueOf(world), name).ok).toBe(true);
+
+    // The quarantine copy leaves with the run, so no finished resume reads as one still waiting to be sent.
+    expect(entries(queueOf(world).quarantine)).toEqual([]);
+
+    const third = answer();
+    expect(third).toMatchObject({ ok: true, value: { status: 'duplicate', requestId: first.value.requestId } });
+    expect(entries(queueOf(world).inbox)).toEqual([]);
+    expect(entries(queueOf(world).done)).toEqual([name]);
+
+    // A retention prune takes the done file away, and the finished resume is still no fresh request.
+    rmSync(join(queueOf(world).done, name), { force: true });
+    const fourth = answer();
+    expect(fourth).toMatchObject({ ok: true, value: { status: 'duplicate', requestId: first.value.requestId } });
+    expect(entries(queueOf(world).inbox)).toEqual([]);
+  }, 60_000);
+
+  it('keeps a resend duplicate while the resume is claimed, before it is quarantined', () => {
+    const world = botWorld();
+    const item = writeItem(world, 'manual-ok');
+    const answer = () => answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'merge', scope: 'once', env: world.env, surface: 'terminal', actor: 'ada' });
+    const first = answer();
+    if (!first.ok) throw new Error(first.reason);
+    expect(first.value.status).toBe('enqueued');
+    const name = `${first.value.requestId}.json`;
+
+    const queued = answer();
+    expect(queued).toMatchObject({ ok: true, value: { status: 'duplicate', requestId: first.value.requestId } });
+    expect(entries(queueOf(world).inbox)).toEqual([name]);
+
+    // The claim moves the one live request out of the inbox, and the answer is still no fresh request.
+    expect(claimRequest(queueOf(world), name).ok).toBe(true);
+    const claimed = answer();
+    expect(claimed).toMatchObject({ ok: true, value: { status: 'duplicate', requestId: first.value.requestId } });
+    expect(entries(queueOf(world).inbox)).toEqual([]);
+  }, 60_000);
+
   it('refuses a different answer, an unknown item, a missing text and a secret named by key', async () => {
     const secret = 'Zx9-deploy-token-value-42';
     const world = botWorld({ DEPLOY_TOKEN: secret });
@@ -381,6 +481,38 @@ describe('bots answer', () => {
     const stored = readNeedsYouItem(world.stateRoot, IDENTITY, item.id);
     if (!stored.ok) throw new Error(stored.reason);
     expect(stored.value.answer?.by).toBe(pinned);
+  }, 60_000);
+
+  it('re-queues a standing-grant answer when its resume is missing', () => {
+    const world = botWorld();
+    const item = questionItem(world);
+    const answeredAt = new Date().toISOString();
+    if (item.grants === null || item.grants === undefined) throw new Error('expected grant metadata');
+    const written = writeNeedsYouItem(world.stateRoot, {
+      ...item,
+      answer: {
+        text: 'approve',
+        answeredAt,
+        by: 'ada',
+        scope: 'once',
+        grantId: 'grant-recovery',
+      },
+      resumeRequestId: null,
+      grants: { ...item.grants, scope: 'once', grantedBy: 'ada', grantedAt: answeredAt },
+    });
+    if (!written.ok) throw new Error(written.reason);
+    expect(entries(queueOf(world).inbox)).toEqual([]);
+
+    const result = answerItem({
+      checkoutRoot: world.checkoutRoot,
+      itemId: item.id,
+      text: 'continue',
+      env: world.env,
+      surface: 'terminal',
+      actor: 'ada',
+    });
+    expect(result).toMatchObject({ ok: true, value: { status: 'enqueued' } });
+    expect(entries(queueOf(world).inbox)).toHaveLength(1);
   }, 60_000);
 
   it('answers with no resume', async () => {

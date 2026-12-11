@@ -1,0 +1,2 @@
+{"id":"F-1-001","text":"Where can state-file rewrites, queue moves, runner exit paths or unbounded stores lose, repeat or hide work? Covers plan Q2, Q3, Q6, Q9 and Q10.","source":"frontier","origin":"frontier","injectedAtIteration":0}
+{"id":"F-1-004","text":"Which triggers (launchd and systemd backends, event intake for ClickUp, GitHub and Linear, routines, the post-commit hook) can stop or differ silently with no operator-visible notice? Covers plan Q7, Q8 and Q18.","source":"frontier","origin":"frontier","injectedAtIteration":0}

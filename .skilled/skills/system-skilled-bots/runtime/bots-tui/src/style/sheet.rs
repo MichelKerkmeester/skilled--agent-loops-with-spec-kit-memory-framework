@@ -6,40 +6,43 @@ use super::look::*;
 
 pub const SHEET: Sheet = Sheet {
     // Inks: the named colours every role draws in.
-    // The three hues a tier picks are Orca's light phone palette values, MIT, see
-    // THIRD-PARTY-NOTICES.md.
+    // The dark page takes Claude Code's dark theme: white ink on neutral greys, its suggestion
+    // blue-violet for focus and work, Claude orange for what waits on you, its error pink for a
+    // failure and its warning yellow for a stale reading. Orange marks only what waits on you, so
+    // the colour that asks for action is never spent on chrome. The sixteen-colour words stay the
+    // terminal's own, because that tier draws in the reader's palette, not this one.
     colors: Inks {
         text: DEFAULT,
-        // The quiet inks take one soft grey, the secondary text of the agent apps this screen is
-        // modelled on, light enough to read on a dark page. The light page darkens them.
-        dim: tiers(DEFAULT, idx(145), hex("#afafaf")),
+        // The quiet inks take the theme's one inactive grey, light enough to read on a dark page.
+        // The light page darkens them.
+        dim: tiers(DEFAULT, idx(246), hex("#999999")),
         // The accent marks focus alone: the pane that holds the keys, its title, its rules, the
-        // input frame and a key on the status bar, in one pale blue.
-        accent: tiers(LIGHT_BLUE, idx(153), hex("#afd7ff")),
-        stale: YELLOW,
-        error: tiers(RED, idx(160), hex("#e40014")),
-        // Salmon for what waits on you. The sixteen words hold no salmon, so that tier keeps
+        // input frame and a key on the status bar, in the blue-violet the theme picks a choice in.
+        accent: tiers(LIGHT_BLUE, idx(147), hex("#b1b9f9")),
+        stale: tiers(YELLOW, idx(214), hex("#ffc107")),
+        error: tiers(RED, idx(204), hex("#ff6b80")),
+        // Claude orange for what waits on you. The sixteen words hold no orange, so that tier keeps
         // yellow and the roles add bold there.
-        needs_you: tiers(YELLOW, idx(174), hex("#d78787")),
-        // A run at work shares the accent's pale blue, as the working line does.
-        working: tiers(LIGHT_BLUE, idx(153), hex("#afd7ff")),
-        scheduled: tiers(DEFAULT, idx(145), hex("#afafaf")),
-        done: tiers(DEFAULT, idx(145), hex("#afafaf")),
-        stopped: tiers(DEFAULT, idx(145), hex("#afafaf")),
-        failed: tiers(RED, idx(160), hex("#e40014")),
-        recurring: tiers(DEFAULT, idx(145), hex("#afafaf")),
+        needs_you: tiers(YELLOW, idx(173), hex("#d77757")),
+        // A run at work shares the accent's blue-violet, as the working line does.
+        working: tiers(LIGHT_BLUE, idx(147), hex("#b1b9f9")),
+        scheduled: tiers(DEFAULT, idx(246), hex("#999999")),
+        done: tiers(DEFAULT, idx(246), hex("#999999")),
+        stopped: tiers(DEFAULT, idx(246), hex("#999999")),
+        failed: tiers(RED, idx(204), hex("#ff6b80")),
+        recurring: tiers(DEFAULT, idx(246), hex("#999999")),
         unknown: DEFAULT,
-        tile_ink: tiers(BLACK, idx(16), hex("#000000")),
-        // The picked bot's tile, in lavender.
-        tile_band: tiers(DEFAULT, idx(189), hex("#d7d7ff")),
-        code: tiers(CYAN, idx(31), hex("#0087af")),
-        keyword: tiers(MAGENTA, idx(133), hex("#af5faf")),
-        literal: tiers(GREEN, idx(64), hex("#5f8700")),
-        added: tiers(GREEN, idx(28), hex("#008700")),
-        // The active tab's chip: white on a grey fill. It has no 16-colour value, so the tab
-        // draws in reverse there.
+        tile_ink: tiers(BLACK, idx(231), hex("#ffffff")),
+        // The picked bot's tile: white on the grey the active tab's chip shares.
+        tile_band: tiers(DEFAULT, idx(239), hex("#505050")),
+        code: tiers(CYAN, idx(147), hex("#b1b9f9")),
+        keyword: tiers(MAGENTA, idx(205), hex("#fd5db1")),
+        literal: tiers(GREEN, idx(71), hex("#4eba65")),
+        added: tiers(GREEN, idx(71), hex("#4eba65")),
+        // The active tab's chip: white on a grey fill. It has no 16-colour value, so the tab draws
+        // in reverse there.
         tab_ink: tiers(DEFAULT, idx(231), hex("#ffffff")),
-        tab_fill: tiers(DEFAULT, idx(59), hex("#5f5f5f")),
+        tab_fill: tiers(DEFAULT, idx(239), hex("#505050")),
     },
 
     // Roles: the ink a part is drawn in, then its weights.
@@ -55,7 +58,7 @@ pub const SHEET: Sheet = Sheet {
         pane_rule_focus: role(Accent),
         pane_title_focus: role(Accent).bold(),
         footer_key: role(Accent).bold(),
-        tile_selected: role(TileInk).on(TileBand).bold(), // Orca's avatar sky blue, MIT, see THIRD-PARTY-NOTICES.md.
+        tile_selected: role(TileInk).on(TileBand).bold(),
         pane_title: role(Text),
         divider: role(Dim).dim16(),
         group_heading: role(Text).bold(),
@@ -158,61 +161,62 @@ pub const SHEET: Sheet = Sheet {
         palette_name: 9,
     },
 
-    // Surfaces: one fill and five inks per plane. The fills are fixed greys, so a terminal that
-    // reports its background can replace them with fills derived from the page it draws on.
+    // Surfaces: one fill and five inks per plane. The fills are fixed greys, so a terminal
+    // that reports its background can replace them with fills derived from the page it draws on.
+    // Each ink is lifted on its fill so it keeps 4.5:1 against it.
     surfaces: Surfaces {
         dark: PairSet {
             chrome: pair(
                 tiers(DEFAULT, idx(236), hex("#303030")),
-                tiers(DEFAULT, idx(254), hex("#e4e4e4")),
-                tiers(DEFAULT, idx(145), hex("#afafaf")),
-                tiers(DEFAULT, idx(174), hex("#d78787")),
-                tiers(DEFAULT, idx(153), hex("#afd7ff")),
-                tiers(DEFAULT, idx(203), hex("#ff5f5f")),
+                tiers(DEFAULT, idx(231), hex("#ffffff")),
+                tiers(DEFAULT, idx(248), hex("#a8a8a8")),
+                tiers(DEFAULT, idx(173), hex("#e08a6d")),
+                tiers(DEFAULT, idx(147), hex("#b1b9f9")),
+                tiers(DEFAULT, idx(210), hex("#ff8095")),
             ),
             raised: pair(
                 tiers(DEFAULT, idx(235), hex("#262626")),
-                tiers(DEFAULT, idx(252), hex("#d0d0d0")),
-                tiers(DEFAULT, idx(145), hex("#afafaf")),
-                tiers(DEFAULT, idx(174), hex("#d78787")),
-                tiers(DEFAULT, idx(153), hex("#afd7ff")),
-                tiers(DEFAULT, idx(203), hex("#ff5f5f")),
-            ),
-            // The picked row stands on a lighter grey band, one step below the active tab's chip so the
-            // two never read alike, and its inks lift to clear it.
-            selection: pair(
-                tiers(DEFAULT, idx(239), hex("#4e4e4e")),
                 tiers(DEFAULT, idx(231), hex("#ffffff")),
-                tiers(DEFAULT, idx(254), hex("#e4e4e4")),
-                tiers(DEFAULT, idx(224), hex("#ffd7d7")),
-                tiers(DEFAULT, idx(195), hex("#d7ffff")),
-                tiers(DEFAULT, idx(224), hex("#ffd7d7")),
+                tiers(DEFAULT, idx(248), hex("#a8a8a8")),
+                tiers(DEFAULT, idx(173), hex("#e08a6d")),
+                tiers(DEFAULT, idx(147), hex("#b1b9f9")),
+                tiers(DEFAULT, idx(210), hex("#ff8095")),
+            ),
+            // The picked row stands on the theme's message grey, one step below the active tab's
+            // chip so the two never read alike, and its inks lift to clear it.
+            selection: pair(
+                tiers(DEFAULT, idx(237), hex("#373737")),
+                tiers(DEFAULT, idx(231), hex("#ffffff")),
+                tiers(DEFAULT, idx(250), hex("#bcbcbc")),
+                tiers(DEFAULT, idx(174), hex("#eb9a7d")),
+                tiers(DEFAULT, idx(153), hex("#c3c9fb")),
+                tiers(DEFAULT, idx(211), hex("#ff94a6")),
             ),
         },
         light: PairSet {
             chrome: pair(
-                tiers(DEFAULT, idx(253), hex("#dadada")),
-                tiers(DEFAULT, idx(234), hex("#1c1c1c")),
-                tiers(DEFAULT, idx(240), hex("#585858")),
-                tiers(DEFAULT, idx(95), hex("#875f5f")),
-                tiers(DEFAULT, idx(24), hex("#005f87")),
-                tiers(DEFAULT, idx(124), hex("#af0000")),
+                tiers(DEFAULT, idx(255), hex("#efeeeb")),
+                tiers(DEFAULT, idx(234), hex("#1f1e1c")),
+                tiers(DEFAULT, idx(59), hex("#5f5d58")),
+                tiers(DEFAULT, idx(95), hex("#9a4a28")),
+                tiers(DEFAULT, idx(234), hex("#1f1e1c")),
+                tiers(DEFAULT, idx(88), hex("#a8221a")),
             ),
             raised: pair(
-                tiers(DEFAULT, idx(254), hex("#e4e4e4")),
-                tiers(DEFAULT, idx(234), hex("#1c1c1c")),
-                tiers(DEFAULT, idx(240), hex("#585858")),
-                tiers(DEFAULT, idx(95), hex("#875f5f")),
-                tiers(DEFAULT, idx(24), hex("#005f87")),
-                tiers(DEFAULT, idx(124), hex("#af0000")),
+                tiers(DEFAULT, idx(254), hex("#e7e6e1")),
+                tiers(DEFAULT, idx(234), hex("#1f1e1c")),
+                tiers(DEFAULT, idx(59), hex("#5f5d58")),
+                tiers(DEFAULT, idx(95), hex("#944726")),
+                tiers(DEFAULT, idx(234), hex("#1f1e1c")),
+                tiers(DEFAULT, idx(88), hex("#a32119")),
             ),
             selection: pair(
-                tiers(DEFAULT, idx(252), hex("#d0d0d0")),
-                tiers(DEFAULT, idx(232), hex("#080808")),
-                tiers(DEFAULT, idx(238), hex("#444444")),
-                tiers(DEFAULT, idx(95), hex("#875f5f")),
-                tiers(DEFAULT, idx(24), hex("#005f87")),
-                tiers(DEFAULT, idx(88), hex("#870000")),
+                tiers(DEFAULT, idx(188), hex("#dcdad3")),
+                tiers(DEFAULT, idx(234), hex("#1f1e1c")),
+                tiers(DEFAULT, idx(238), hex("#4f4d49")),
+                tiers(DEFAULT, idx(95), hex("#8a4223")),
+                tiers(DEFAULT, idx(234), hex("#1f1e1c")),
+                tiers(DEFAULT, idx(88), hex("#981f18")),
             ),
         },
     },
@@ -221,24 +225,31 @@ pub const SHEET: Sheet = Sheet {
 // Dark: the system sheet as written, which is chosen for a dark page.
 pub const DARK: Sheet = SHEET;
 
-// Light: the sheet for a light background. The same roles take darker inks, because the pale blue,
-// soft grey and lavender of the dark page vanish on a light one: a mid grey for quiet text, blue for
-// focus and work, a deep salmon for what waits on you, magenta for a stale reading and a light grey
-// chip for the active tab.
+// Light: the sheet for a light background, in Claude's day palette. The same roles take darker
+// inks, because the white and pale inks of the dark page vanish on a light one: warm ink for focus,
+// a warm mid grey for quiet text and work, deepened clay for what waits on you, a warm red for a
+// failure, ochre for a stale reading and a light warm chip for the active tab.
 pub const LIGHT: Sheet = Sheet {
     colors: Inks {
-        dim: tiers(BLACK, idx(241), hex("#636363")),
-        scheduled: tiers(BLACK, idx(241), hex("#636363")),
-        done: tiers(BLACK, idx(241), hex("#636363")),
-        stopped: tiers(BLACK, idx(241), hex("#636363")),
-        recurring: tiers(BLACK, idx(241), hex("#636363")),
-        accent: tiers(BLUE, idx(25), hex("#1d6fb8")),
-        working: tiers(BLUE, idx(25), hex("#1d6fb8")),
-        needs_you: tiers(YELLOW, idx(131), hex("#af5f5f")),
-        tile_band: tiers(DEFAULT, idx(147), hex("#afafff")),
-        tab_fill: tiers(DEFAULT, idx(252), hex("#d0d0d0")),
-        tab_ink: tiers(DEFAULT, idx(232), hex("#080808")),
-        stale: MAGENTA,
+        dim: tiers(BLACK, idx(242), hex("#6b6963")),
+        scheduled: tiers(BLACK, idx(242), hex("#6b6963")),
+        done: tiers(BLACK, idx(242), hex("#6b6963")),
+        stopped: tiers(BLACK, idx(242), hex("#6b6963")),
+        recurring: tiers(BLACK, idx(242), hex("#6b6963")),
+        accent: tiers(BLUE, idx(233), hex("#121212")),
+        working: tiers(BLUE, idx(242), hex("#6b6963")),
+        needs_you: tiers(YELLOW, idx(130), hex("#a8502c")),
+        error: tiers(RED, idx(124), hex("#b3261e")),
+        failed: tiers(RED, idx(124), hex("#b3261e")),
+        tile_ink: tiers(BLACK, idx(233), hex("#121212")),
+        tile_band: tiers(DEFAULT, idx(254), hex("#e7e6e1")),
+        code: tiers(CYAN, idx(233), hex("#121212")),
+        keyword: tiers(MAGENTA, idx(239), hex("#6b4f2a")),
+        literal: tiers(GREEN, idx(240), hex("#5c5a55")),
+        added: tiers(GREEN, idx(58), hex("#6b5a2a")),
+        tab_fill: tiers(DEFAULT, idx(254), hex("#e7e6e1")),
+        tab_ink: tiers(DEFAULT, idx(233), hex("#121212")),
+        stale: tiers(MAGENTA, idx(94), hex("#8a5a17")),
         ..SHEET.colors
     },
     ..SHEET
@@ -619,27 +630,27 @@ mod tests {
         }
     }
 
-    /// The dark page draws the colour roles of the agent apps the screen is modelled on: soft grey
-    /// for secondary text, pale blue for rules, focus and work, lavender for the picked bot's tile,
-    /// salmon for what waits on you and a grey chip for the active tab. A line that drifts fails
-    /// here with the ink's name.
+    /// The dark page draws Claude Code's dark theme: one inactive grey for secondary text, the
+    /// suggestion blue-violet for focus and work, Claude orange for what waits on you and a grey chip
+    /// for the active tab and the picked bot's tile. A line that drifts fails here with the ink's
+    /// name.
     #[test]
     fn dark_page_inks_hold_the_agent_app_roles() {
         use ratatui::style::Color;
 
         let inks = super::SHEET.colors;
         for (name, ink, c256, rgb) in [
-            ("dim", inks.dim, 145, (175, 175, 175)),
-            ("scheduled", inks.scheduled, 145, (175, 175, 175)),
-            ("done", inks.done, 145, (175, 175, 175)),
-            ("stopped", inks.stopped, 145, (175, 175, 175)),
-            ("recurring", inks.recurring, 145, (175, 175, 175)),
-            ("accent", inks.accent, 153, (175, 215, 255)),
-            ("working", inks.working, 153, (175, 215, 255)),
-            ("needs_you", inks.needs_you, 174, (215, 135, 135)),
-            ("tile_band", inks.tile_band, 189, (215, 215, 255)),
-            ("tab_fill", inks.tab_fill, 59, (95, 95, 95)),
-            ("tab_ink", inks.tab_ink, 231, (255, 255, 255)),
+            ("dim", inks.dim, 246, (0x99, 0x99, 0x99)),
+            ("scheduled", inks.scheduled, 246, (0x99, 0x99, 0x99)),
+            ("done", inks.done, 246, (0x99, 0x99, 0x99)),
+            ("stopped", inks.stopped, 246, (0x99, 0x99, 0x99)),
+            ("recurring", inks.recurring, 246, (0x99, 0x99, 0x99)),
+            ("accent", inks.accent, 147, (0xb1, 0xb9, 0xf9)),
+            ("working", inks.working, 147, (0xb1, 0xb9, 0xf9)),
+            ("needs_you", inks.needs_you, 173, (0xd7, 0x77, 0x57)),
+            ("tile_band", inks.tile_band, 239, (0x50, 0x50, 0x50)),
+            ("tab_fill", inks.tab_fill, 239, (0x50, 0x50, 0x50)),
+            ("tab_ink", inks.tab_ink, 231, (0xff, 0xff, 0xff)),
         ] {
             assert_eq!(ink.c256, Color::Indexed(c256), "{name} at 256 colours");
             assert_eq!(

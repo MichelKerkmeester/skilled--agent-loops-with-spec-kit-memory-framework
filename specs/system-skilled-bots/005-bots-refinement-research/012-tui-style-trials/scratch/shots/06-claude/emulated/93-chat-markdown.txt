@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                          read 0s ago
+   Bots 4                     │   hello · what changed on main since yesterday? · 2 messages
+    H  hello ●        15d ago │
+       ● Ship the release?    │
+                              │
+    D  digest ●       15d ago │
+       ● Which channel?       │
+                              │
+    N  nightly-report ◑       │
+       ◑ Working 15d          │
+                              │
+    A  archive                │
+       Run ended 15d ago      │
+                              │
+                              │
+                              │
+                              │
+                              │   ▎ how is the CI cache key built?
+                              │     ada → hello · 15d ago
+                              │
+                              │   ● The cache key comes from the lockfile, so two jobs share it:
+                              │
+                              │     ◦ lint restores it first
+                              │     ◦ test saves it after the run
+                              │
+                              │     fn cache_key(lock: &str) -> String {
+                              │         let hash = blake3::hash(lock.as_bytes());
+                              │         format!("deps-{}", hash.to_hex())
+                              │     }
+                              │
+                              │     See https://example.com/ci/cache for the run that wrote it.
+                              │     hello · 15d ago
+                              │
+                              │   ● hello asks: Ship the release? · Alt+2 → inbox
+                              │   ╭─ 󰚩 hello ───────────────────────────────────────────────────────────────────────────────────────────╮
+                              │   │ ❯ Enter to type                                                                                     │
+                              │   ╰─────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                              │     2 messages  ·  Enter type  / commands                                              ● 2 waiting on you
+                              │
+ Alt+1..4 tabs   ↑↓ scroll   Enter type   / commands   ? help   b bot   t title   Ctrl+D exit
+cursor 92 1 0

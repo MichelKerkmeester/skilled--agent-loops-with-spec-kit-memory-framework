@@ -103,6 +103,17 @@ STATUS=WARN
 STATUS=FAIL ERROR="[named cause]"
 ```
 
+### Cancelled
+
+```text
+/doctor:bots cancelled
+- Root: {root}
+- Strict: [yes|no]
+- Checked: nothing, because the checker never ran
+
+STATUS=CANCELLED
+```
+
 ## 4. NEXT-STEP SUGGESTIONS
 
 | Condition | Suggested Command | Reason |
