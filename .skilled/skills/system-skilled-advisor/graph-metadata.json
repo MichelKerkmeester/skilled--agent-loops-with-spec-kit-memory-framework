@@ -70,6 +70,8 @@
   ],
   "intent_signals": [
     "skill routing",
+    "advisor routing",
+    "remove a skill from advisor routing",
     "gate 2",
     "which skill should i use",
     "route my request",

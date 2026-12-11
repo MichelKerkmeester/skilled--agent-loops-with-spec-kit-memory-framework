@@ -51,6 +51,9 @@
     "codex"
   ],
   "intent_signals": [
+    "external cli",
+    "invoke an external cli",
+    "choose an external cli",
     "opencode cli",
     "opencode run",
     "delegate to opencode",
