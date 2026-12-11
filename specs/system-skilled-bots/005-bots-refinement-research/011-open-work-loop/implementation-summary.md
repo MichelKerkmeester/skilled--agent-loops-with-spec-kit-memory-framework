@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary: Open work loop for bots refinement research"
-description: "Nine refinement cycles stopped by operator choice Q002. Packet status remains in progress pending stale architecture citations and the cycle 09 commit and branch push."
+description: "Nine refinement cycles stopped by operator choice Q002. Every acceptance criterion is Met and the branch is pushed."
 trigger_phrases:
   - "open work loop implementation summary"
   - "bots refinement in-progress status"
@@ -9,27 +9,27 @@ contextType: "implementation"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/005-bots-refinement-research/011-open-work-loop"
-    last_updated_at: "2026-12-10T21:08:09Z"
+    last_updated_at: "2026-12-11T05:42:12Z"
     last_updated_by: "generate-context"
-    recent_action: "Stage 3 scenario runs recorded"
-    next_safe_action: "Commit stage 3, then run refinement cycle 1"
+    recent_action: "Closed packet 011 and pushed the branch"
+    next_safe_action: "Review the STOP row follow-ups in cycles.md"
     packet_purpose: "Purpose: Close the listed work with observed evidence, keep the manuals aligned with the build and continue six-area reviews until the loop meets one of its convergence conditions."
     blockers: []
     key_files:
       - "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/cycles.md"
       - "specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/tasks.md"
     session_dedup:
-      fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      fingerprint: "sha256:d5b50475ac14a1a49e4cd08d796d15f979f7f21ed3278fd62fc7c8ac85b60a87"
       session_id: "scaffold-011-open-work-loop"
       parent_session_id: null
     session_ref:
       runtime: "claude"
       sessionId: "4f6a06d2-2153-4731-a807-4f2a7910af92"
       workspace: "/Users/michelkerkmeester/worktrees/public/671-bots-refinement-research"
-      savedAt: "2026-12-10T21:08:09Z"
+      savedAt: "2026-12-11T05:42:12Z"
       locatorKind: "transcript_path"
       version: 1
-    completion_pct: 67
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -47,7 +47,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 011-open-work-loop |
-| **Status** | In Progress |
+| **Status** | Complete |
 | **Updated** | 2026-12-11 |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
@@ -61,7 +61,7 @@ Stage 1 reconciled the phase 004 and phase 005 records, captured four live route
 
 ### Phase 11: open-work-loop
 
-The four-stage loop ran nine refinement cycles. Cycle 09 matched cycle 03 at two P1 findings in the slash-command area. Under Q002 the operator chose to fix both findings and stop. Packet closeout remains In Progress because AC-006 and AC-013 are Unmet.
+The four-stage loop ran nine refinement cycles. Cycle 09 matched cycle 03 at two P1 findings in the slash-command area. Under Q002 the operator chose to fix both findings and stop. The architecture citations were remapped to the final source, the closeout commit ebbdea8280a was pushed, and every acceptance criterion is Met.
 
 ### Stage 1
 
@@ -79,7 +79,7 @@ The cycle log records 9 cycles, 0 P0 and 26 P1 findings. Every P1 is recorded as
 - `pf_01` was reported failing with TERM unset but was not reproduced.
 - Carrying the identity pin into jobs waits on the operator against ADR-006.
 
-AC-006 remains Unmet because the architecture verb table has a stale source citation. AC-013 remains Unmet because the cycle 09 commit and branch push are after this closeout.
+Final gates on the pushed head: vitest 103 files, 1959 passed; bots-tui cargo test 1323 passed, 0 failed; cargo fmt --check and clippy -D warnings clean; post-commit-leg 34 passed; trigger index --check exit 0; validate.sh --strict --recursive on 005 printed RESULT: PASSED for 12 of 12 folders.
 
 ### Files Changed
 
@@ -89,7 +89,7 @@ AC-006 remains Unmet because the architecture verb table has a stale source cita
 | plan.md | Modified | Sets the implementation method, gates and loop protocol |
 | tasks.md | Modified | Records the completed work, evidence-backed verification items and pending closeout tasks |
 | cycles.md | Created and updated | Holds the cycle schema and four live route results |
-| acceptance-criteria.md | Modified | Records evidence for each criterion and the remaining Unmet items |
+| acceptance-criteria.md | Modified | Records evidence for each criterion; all are Met |
 | implementation-summary.md | Modified | Records the nine-cycle outcome, final gate results and open closeout work |
 
 <!-- /ANCHOR:what-built -->
@@ -112,7 +112,7 @@ The inspected live-check report contains the drain and forget checks. The create
 
 | Decision | Why |
 |----------|-----|
-| Keep the packet status In Progress | AC-006 and AC-013 remain Unmet because the verb table has a stale citation and cycle 09 commit and branch push are not complete |
+| Close the packet as Complete | Every acceptance criterion is Met: the citations were remapped and the closeout commit was pushed |
 | Apply the evidence bar to accepted limitations | A concrete failure and missed guard justify a fix, while speculation stays recorded as an observation |
 | Create cycles.md before recording route results | The scenario table now holds the four observed live route results |
 | Use the existing review and test surfaces | No new abstraction or dependency is required by the listed failures |
@@ -145,13 +145,9 @@ The inspected live-check report contains the drain and forget checks. The create
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **AC-006 remains Unmet.** ARCHITECTURE.md line 86 cites bots.cjs:4009, which currently points to the activityVerb dispatch.
+1. **Some fix-discipline checks are not met.** CHK-012 and CHK-FIX-001 to 003 in tasks.md stay unchecked: failing-first runs, finding classes and producer inventories were recorded for some cycles only. Each item says which.
 
-2. **AC-013 remains Unmet.** Local history has cycle commits through cycle 08. Cycle 09 still says "the closing commit", and the branch push is after this closeout.
-
-3. **T041 remains unchecked.** The cycle log contains ranked findings, fixes, held observations, commits, gate summaries and scenario commands with outcomes, but it does not record every per-cycle gate command and exit status.
-
-4. **Strict validation remains failed.** It reports a stale graph source fingerprint and description drift. The suggested metadata repair writes description.json and graph-metadata.json, which are outside the requested four-file scope.
+2. **Follow-ups stay open.** The nine items on the STOP row in cycles.md were not fixed in this packet.
 
 <!-- /ANCHOR:limitations -->
 

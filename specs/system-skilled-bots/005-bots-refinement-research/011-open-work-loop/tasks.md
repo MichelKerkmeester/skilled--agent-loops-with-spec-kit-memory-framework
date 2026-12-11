@@ -90,8 +90,8 @@ Paths are relative to the repository root. RT is .skilled/skills/system-skilled-
 
 - [x] T035 Run all five gates for every proposed change and every cycle for REQ-013 (bots runtime, bots-tui and post-commit leg). Verify: cd RT && npm test, cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml, cargo fmt --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --check, cargo clippy --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --all-targets -- -D warnings and the post-commit-leg test all exit 0. Evidence: final head runtime vitest: Test Files 103 passed (103), Tests 1959 passed (1959); bots-tui cargo test --locked: 1323 passed, 0 failed; cargo fmt --check exit 0; cargo clippy --all-targets -- -D warnings exit 0; post-commit-leg.test.sh: 34 passed, 0 failed. cycles.md records per-cycle gate results.
 - [x] T036 Run DeepSeek review fan-out cycles in the six-area order until a convergence rule fires, recording ranked P0/P1/P2 findings, fixes and held observations for REQ-013 (PKT/cycles.md). Verify: the log contains one row for each completed cycle and proves either one full six-cycle rotation with no evidence-bar fix, two consecutive cycles with no P0 or P1, or a no-progress stop authorized by Q002. Evidence: cycles.md records cycles 01 to 09 and the STOP row; decision-record.md Q002 records the operator's choice to fix both cycle 09 P1s, then stop after the same two P0+P1 findings recurred in cycle 03 and cycle 09.
-- [ ] T037 Commit each closed cycle on worktrees/671-bots-refinement-research and push after convergence for REQ-013 (branch history). Verify: git log --oneline lists each cycle commit and git status --short prints nothing after the converged branch is pushed.
-- [ ] T038 Validate this packet and reconcile its completion evidence for REQ-013 (PKT). Verify: bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh PKT --strict prints RESULT: PASSED.
+- [x] T037 Commit each closed cycle on worktrees/671-bots-refinement-research and push after convergence for REQ-013 (branch history). Verify: git log --oneline lists each cycle commit and git status --short prints nothing after the converged branch is pushed. Evidence: cycles.md rows name each cycle commit; git push 03be0cd9913..ebbdea8280a; git status -sb even with origin.
+- [x] T038 Validate this packet and reconcile its completion evidence for REQ-013 (PKT). Verify: bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh PKT --strict prints RESULT: PASSED. Evidence: validate.sh --strict printed RESULT: PASSED.
 
 <!-- /ANCHOR:phase-2 -->
 
@@ -103,7 +103,7 @@ Paths are relative to the repository root. RT is .skilled/skills/system-skilled-
 - [x] T039 Recheck the scorer regression and all changed runtime tests on the final cycle head for REQ-005 and REQ-013 (runtime tests). Verify: cd RT && npm test exits 0 and the advisor scorer test exits 0. Evidence: final head runtime vitest: Test Files 103 passed (103), Tests 1959 passed (1959); router replay: "bots runs" -> skilled-bot-status, "bots run my-bot" -> skilled-bot-execution; canaries 81 cases, 3 misses, all pre-existing.
 - [x] T040 Rerun the full bots-tui gates on the final cycle head for REQ-013 (bots-tui). Verify: cargo test --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml, cargo fmt --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --check and cargo clippy --locked --manifest-path .skilled/skills/system-skilled-bots/runtime/bots-tui/Cargo.toml --all-targets -- -D warnings exit 0. Evidence: bots-tui cargo test --locked: 1323 passed, 0 failed; cargo fmt --check exit 0; cargo clippy --all-targets -- -D warnings exit 0.
 - [x] T041 Confirm all cycle and scenario evidence is present in the packet for REQ-012 and REQ-013 (PKT/cycles.md). Verify: the cycle log contains each command, output, exit status, finding rank, fix or Keep decision, commit and gate result. Evidence: cycles.md rows 01 to 09 and STOP name the area, findings by rank, fixes, follow-ups, commit and gate results; each row names its scratch report with the commands and output.
-- [ ] T042 Rerun strict validation after the final packet edit for REQ-013 (PKT). Verify: bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh PKT --strict prints RESULT: PASSED.
+- [x] T042 Rerun strict validation after the final packet edit for REQ-013 (PKT). Verify: bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh PKT --strict prints RESULT: PASSED. Evidence: validate.sh --strict printed RESULT: PASSED after the final edit.
 
 <!-- /ANCHOR:phase-3 -->
 
@@ -169,7 +169,7 @@ Paths are relative to the repository root. RT is .skilled/skills/system-skilled-
 <!-- ANCHOR:testing -->
 ## Testing Checklist
 
-- [ ] CHK-020 [P0] Every acceptance criterion is Met or has a supported waiver. Verify: every AC row has observed evidence or a decision-record link.
+- [x] CHK-020 [P0] Every acceptance criterion is Met or has a supported waiver. Verify: every AC row has observed evidence or a decision-record link. Evidence: all 13 AC rows are Met.
 - [x] CHK-021 [P0] All live and manual scenarios were run in a disposable checkout. Verify: each scenario row in PKT/cycles.md has a command, output and PASS verdict. Evidence: cycles.md section 2 records each scenario command, output and PASS verdict, including the live routes and CLI/TUI chat checks.
 - [x] CHK-022 [P1] Empty, maximum and failure paths were checked where they apply. Verify: each relevant test output and edge result appears in PKT/cycles.md. Evidence: cycle 04 ran refusals and declined steps, cycle 06 drove failed status reads, an empty Inbox and windows below the floor, cycle 05 ran TERM variants.
 - [x] CHK-023 [P1] Every error and refusal message matches its playbook scenario. Verify: fixed-string searches find the refusal line in the runtime and its matching scenario. Evidence: rg over manual-testing-playbook finds no refusal text the cycles replaced; the roster refusal scenario quotes the new line (cycle 07).
@@ -205,7 +205,7 @@ Paths are relative to the repository root. RT is .skilled/skills/system-skilled-
 <!-- ANCHOR:docs -->
 ## Documentation
 
-- [ ] CHK-040 [P1] Spec, plan, tasks and acceptance criteria agree on requirements and closure. Verify: validate.sh PKT --strict prints RESULT: PASSED.
+- [x] CHK-040 [P1] Spec, plan, tasks and acceptance criteria agree on requirements and closure. Verify: validate.sh PKT --strict prints RESULT: PASSED. Evidence: validate.sh --strict printed RESULT: PASSED.
 - [x] CHK-041 [P1] Added code comments contain no spec paths, phase numbers or task identifiers. Verify: git diff -U0 -- '*.ts' '*.js' | rg -n '^\+.*(//|/\*|#)' prints the added comments for review and none includes those values. Evidence: the read-only added-comment search found no new TypeScript or JavaScript comment lines.
 - [x] CHK-042 [P2] Applicable README and reference pages match the shipped behavior. Verify: the playbook package validator prints violations=0. Evidence: playbook validator PASS, 0 violations; catalog validator PASS (cycle 08).
 <!-- /ANCHOR:docs -->

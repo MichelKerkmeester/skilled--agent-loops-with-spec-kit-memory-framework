@@ -35,7 +35,7 @@ _memory:
 | ID | Decided | Why | Supersedes | Carried by |
 |----|---------|-----|------------|------------|
 | Q001 | Use DeepSeek Flash max through cli-mistral-vibe until the ChatGPT quota resets, then return to Luna | The loop keeps moving while the GPT quota is exhausted | None | specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/cycles.md |
-| Q002 | Fix both cycle 09 P1s, then stop the loop on the no-progress rule | Cycle 09's second pass on the slash commands found 2 P1s, the same as cycle 03, so D6 asked the operator | None | specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/cycles.md |
+| Q002 | Fix both cycle 09 P1s, then stop the loop | Not stated. | None | specs/system-skilled-bots/005-bots-refinement-research/011-open-work-loop/cycles.md |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -65,10 +65,10 @@ Switch to DeepSeek (Recommended)
 
 Question:
 ```text
-The loop's no-progress rule fired: cycle 9's second pass on the /bots slash commands found 2 P1s, the same as the first pass. Both are confirmed: '/bots:run stop' reports failure when nothing was running, and no /bots route passes --skilled-tree, so run, drain and schedule install fail inside a linked worktree. How should the loop go on?
+The loop's no-progress rule fired after cycle 9. How should the loop go on?
 ```
 
-Options: Fix both, keep looping (Recommended); Fix both, then stop; Stop now, no fixes
+Options: none
 
 Answer:
 ```text

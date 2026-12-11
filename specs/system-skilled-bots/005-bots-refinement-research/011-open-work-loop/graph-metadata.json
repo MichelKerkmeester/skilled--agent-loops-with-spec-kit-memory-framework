@@ -170,12 +170,6 @@
         "source": "derived"
       },
       {
-        "name": "In Progress",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
         "name": "Parent Spec",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -200,6 +194,12 @@
         "source": "derived"
       },
       {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
         "name": "Implementation Plan",
         "kind": "proper_noun",
         "path": "plan.md",
@@ -208,7 +208,7 @@
     ],
     "causal_summary": "The bots refinement build is present, but several packet records still show open work, three live `/bots` checks have not been run, and the router scorer and architecture verb table have known drift",
     "created_at": "2026-12-10T17:03:42Z",
-    "last_save_at": "2026-12-11T05:39:24.452Z",
+    "last_save_at": "2026-12-11T05:42:12.886Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -220,14 +220,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:498ea6afe58ed2275a20887113e2bf7f5d8ac9a8fbdf5dcfc20b2ef55dd86747",
+    "source_fingerprint": "sha256:65bb2d397a0f86afc15a290a7f4573f6e4449e8c81bb276e33e5d6c514f59c9c",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "5047c6ab7076bef1efce53cafdacfc71e1b1b4ec67cf675199f9e1826b28bb9e",
+      "spec.md": "844f202fb6d088ccc1c5a816bc5aad2ae50128996bcd0ab8cda350e8521ee4e0",
       "plan.md": "3574260ec98badf115ea739399932e8ce77c8015d5b7f1b9a96d6056d429ede4",
-      "tasks.md": "30d156ad2345b63e5e7bbed876cec96f183e75d9c735f94effebd1077196eeab",
-      "decision-record.md": "117fbda67a4fa2fedd489e3fa4f380565dff754e51ce98195066b5c858e1663c",
-      "implementation-summary.md": "9994f44b48960348b6ef1e70dc4cc8e35c01b1c065ece6dc06627074bdabc478"
+      "tasks.md": "f204b080fc714058ab3923d8c7141b3553d80dada40fbafef72343b2c21c0f04",
+      "decision-record.md": "f9e416d6ab5cd41f0ce8dbb71c8991333ccf236adcae903ddc7d25c72f5c1439",
+      "implementation-summary.md": "e222fa911c81540accf6fa6506bfdde59978f6125494bc05076be79828e97198"
     },
     "last_active_at": null
   }
