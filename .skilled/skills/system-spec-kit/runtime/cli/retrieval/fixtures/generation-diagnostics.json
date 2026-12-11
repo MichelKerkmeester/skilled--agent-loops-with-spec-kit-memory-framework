@@ -1,11 +1,11 @@
 {
   "counts": {
     "duplicate-phrase": 49,
-    "missing-frontmatter": 7743,
-    "ok": 21895,
+    "missing-frontmatter": 7738,
+    "ok": 21907,
     "valid-empty-list": 1582
   },
-  "documentsScanned": 31269,
+  "documentsScanned": 31276,
   "ignoredMalformedDocuments": 0,
   "ignoredPaths": [
     {
@@ -27,7 +27,7 @@
     "specs/sk-doc/016-create-diff-mode/014-skill-readme-standardization/012-mcp-chrome-devtools-readme/context/seats/iter-002/deepseek.extracted.md"
   ],
   "malformedDocuments": 0,
-  "manifestHash": "a972a67df15e2778c799379e90beb486451108586efb3a72a78c0113f8a2dbf3",
+  "manifestHash": "28dcecf2a3ebd96fc04ff8bea16ec3ea62efd068340571a430e2b0741ea4611b",
   "parserVersion": "1.0.0",
   "phraseQuality": {
     "documents": {
@@ -45,7 +45,7 @@
       "folder-token-fallback": 31,
       "generic-workflow-word": 3,
       "numeric-only": 27,
-      "ok": 48746,
+      "ok": 48767,
       "prose-sentence": 23,
       "single-token": 154,
       "stop-word-only": 1,
@@ -13190,19 +13190,7 @@
     {
       "category": "missing-frontmatter",
       "line": 1,
-      "path": ".skilled/skills/sk-design/sk-design-md-generator/styles/database/README.md",
-      "reason": "no opening frontmatter delimiter"
-    },
-    {
-      "category": "missing-frontmatter",
-      "line": 1,
       "path": ".skilled/skills/sk-design/sk-design-md-generator/styles/lib/README.md",
-      "reason": "no opening frontmatter delimiter"
-    },
-    {
-      "category": "missing-frontmatter",
-      "line": 1,
-      "path": ".skilled/skills/sk-design/sk-design-md-generator/styles/lib/database/README.md",
       "reason": "no opening frontmatter delimiter"
     },
     {
@@ -28718,25 +28706,7 @@
     {
       "category": "missing-frontmatter",
       "line": 1,
-      "path": ".skilled/skills/sk-design/sk-design-md-generator/styles/tests/database/README.md",
-      "reason": "no opening frontmatter delimiter"
-    },
-    {
-      "category": "missing-frontmatter",
-      "line": 1,
       "path": ".skilled/skills/sk-design/sk-design-md-generator/styles/tests/engine/README.md",
-      "reason": "no opening frontmatter delimiter"
-    },
-    {
-      "category": "missing-frontmatter",
-      "line": 1,
-      "path": ".skilled/skills/sk-design/sk-design-md-generator/styles/tests/oracle/README.md",
-      "reason": "no opening frontmatter delimiter"
-    },
-    {
-      "category": "missing-frontmatter",
-      "line": 1,
-      "path": ".skilled/skills/sk-design/sk-design-md-generator/styles/tests/oracle/golden/README.md",
       "reason": "no opening frontmatter delimiter"
     },
     {
@@ -62455,6 +62425,10 @@
       "reason": "excluded directory"
     },
     {
+      "path": "specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/057-ignore-harness-git-daemon/scratch",
+      "reason": "excluded directory"
+    },
+    {
       "path": "specs/hooks-plugins-extensions/session-handover/002-session-handover-loop/research/lineages",
       "reason": "excluded directory"
     },
@@ -64284,6 +64258,10 @@
     },
     {
       "path": "specs/sk-design/021-deprecate-fundamentals/review/lineages",
+      "reason": "excluded directory"
+    },
+    {
+      "path": "specs/sk-design/022-remove-style-database/scratch",
       "reason": "excluded directory"
     },
     {

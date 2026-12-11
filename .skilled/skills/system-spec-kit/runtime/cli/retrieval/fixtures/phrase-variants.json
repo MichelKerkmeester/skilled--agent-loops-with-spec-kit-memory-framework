@@ -1,5 +1,5 @@
 {
-  "manifestHash": "a972a67df15e2778c799379e90beb486451108586efb3a72a78c0113f8a2dbf3",
+  "manifestHash": "28dcecf2a3ebd96fc04ff8bea16ec3ea62efd068340571a430e2b0741ea4611b",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -5327,6 +5327,9 @@
     ],
     "022 remediation plan": [
       "022 remediation plan"
+    ],
+    "022 remove style database operator decisions": [
+      "022-remove-style-database operator decisions"
     ],
     "022 scope shift remediation to substrate": [
       "022 scope shift remediation to substrate"
@@ -18158,6 +18161,9 @@
     ],
     "bounded review loop fanout": [
       "bounded review loop fanout"
+    ],
+    "bounded source scan": [
+      "bounded source scan"
     ],
     "bounded startup restore panel": [
       "bounded startup restore panel"
@@ -55586,6 +55592,9 @@
     "file line citation check": [
       "file:line citation check"
     ],
+    "file monitor daemon": [
+      "file-monitor daemon"
+    ],
     "file parallelism probe adr": [
       "file parallelism probe adr"
     ],
@@ -66346,6 +66355,18 @@
     ],
     "ignore aware command mirrors": [
       "ignore-aware command mirrors"
+    ],
+    "ignore harness git daemon": [
+      "ignore harness git daemon"
+    ],
+    "ignore harness git daemon implementation summary": [
+      "ignore harness git daemon implementation summary"
+    ],
+    "ignore harness git daemon plan": [
+      "ignore harness git daemon plan"
+    ],
+    "ignore harness git daemon tasks": [
+      "ignore harness git daemon tasks"
     ],
     "ignored folder consistency": [
       "ignored folder consistency"
@@ -83882,6 +83903,9 @@
     ],
     "one skill graph scan": [
       "one skill graph scan"
+    ],
+    "one source scan": [
+      "one source scan"
     ],
     "one status vocabulary": [
       "one status vocabulary"
@@ -104221,6 +104245,21 @@
     "remove stored token": [
       "remove stored token"
     ],
+    "remove style database": [
+      "remove style database"
+    ],
+    "remove style database acceptance criteria": [
+      "remove style database acceptance criteria"
+    ],
+    "remove style database implementation summary": [
+      "remove style database implementation summary"
+    ],
+    "remove style database plan": [
+      "remove style database plan"
+    ],
+    "remove style database tasks": [
+      "remove style database tasks"
+    ],
     "remove subagent dispatch directive": [
       "remove subagent dispatch directive"
     ],
@@ -104262,6 +104301,9 @@
     ],
     "remove the operator s personal account name": [
       "remove the operator s personal account name"
+    ],
+    "remove the sqlite style database and the fts": [
+      "remove the sqlite style database and the fts"
     ],
     "remove the unused nested spec changelog generator templates": [
       "remove the unused nested spec changelog generator templates"
@@ -122460,6 +122502,9 @@
     "sk design md generator 1 1 9 0": [
       "sk-design-md-generator 1.1.9.0"
     ],
+    "sk design md generator 1 2 0 0": [
+      "sk-design-md-generator 1.2.0.0"
+    ],
     "sk design md generator implementation summary": [
       "sk design md generator implementation summary"
     ],
@@ -122471,6 +122516,9 @@
     ],
     "sk design md generator routing": [
       "sk-design-md-generator routing"
+    ],
+    "sk design md generator sqlite removal": [
+      "sk-design-md-generator sqlite removal"
     ],
     "sk design md generator tasks": [
       "sk design md generator tasks"
@@ -122513,6 +122561,9 @@
     ],
     "sk design md generator v1 1 9 0": [
       "sk-design-md-generator v1.1.9.0"
+    ],
+    "sk design md generator v1 2 0 0": [
+      "sk-design-md-generator v1.2.0.0"
     ],
     "sk design metadata cleanup": [
       "sk-design metadata cleanup"
@@ -127272,6 +127323,9 @@
     "skilled v4 2 1 0": [
       "skilled v4.2.1.0"
     ],
+    "skilled v4 2 2 0": [
+      "skilled v4.2.2.0"
+    ],
     "skilled verification phase goal": [
       "skilled verification phase goal"
     ],
@@ -130705,6 +130759,9 @@
     "sqlite namespace scoping": [
       "sqlite namespace scoping"
     ],
+    "sqlite style database": [
+      "SQLite style database"
+    ],
     "sqlite3 shell out replacement": [
       "sqlite3 shell-out replacement"
     ],
@@ -132171,6 +132228,9 @@
     ],
     "stop switches": [
       "stop switches"
+    ],
+    "stop the handover live shell check from counting": [
+      "stop the handover live shell check from counting"
     ],
     "stop timer": [
       "stop timer"
@@ -142387,6 +142447,9 @@
     ],
     "v4 2 1 0 release notes": [
       "v4.2.1.0 release notes"
+    ],
+    "v4 2 2 0 release notes": [
+      "v4.2.2.0 release notes"
     ],
     "v4 changelog": [
       "v4 changelog"
